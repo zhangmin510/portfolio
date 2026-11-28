@@ -1060,3 +1060,15 @@ td button:hover {
     display: none;
   }
 }
+
+.city-entry {
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.detail .city-entry {
+  margin: 8px 0;
+  padding: 7px 10px;
+  color: var(--gold);
+  border: 1px solid #7b8062;
+}

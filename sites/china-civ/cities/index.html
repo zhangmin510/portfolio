@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163d39">
+  <title>城市视图 · 深圳、广州、苏州 | 中华舆图</title>
+  <meta name="description" content="用三地官方年度统计公报和第五次全国经济普查，比较深圳、广州、苏州的产业增加值、法人就业和19个行业门类。">
+  <link rel="icon" href="../compass.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./view.css">
+  <link rel="stylesheet" href="./locator.css">
+</head>
+<body>
+  <nav class="mast" aria-label="舆图导航"><div class="wrap mast-inner">
+    <a class="brand" href="../"><img src="../compass.svg" width="32" height="32" alt="">中华舆图</a>
+    <span class="nav-location">城市视图</span>
+    <a class="map-link" id="city-map" href="../#place=gn-1795565">地图定位 ↗</a>
+  </div></nav>
+  <p id="status" class="wrap" role="status">正在读取三城统计公报…</p>
+  <main id="view" hidden>
+    <section class="hero"><div class="wrap hero-grid">
+      <div>
+        <div class="city-switch" aria-label="选择重点城市"><button data-city="shenzhen" type="button">深圳</button><button data-city="guangzhou" type="button">广州</button><button data-city="suzhou" type="button">苏州</button></div>
+        <h1 id="city-title"></h1>
+        <p id="city-insight"></p>
+        <div id="city-facts" class="facts"></div>
+      </div>
+      <div id="locator"></div>
+    </div></section>
+    <div class="wrap report">
+      <section aria-labelledby="structure-heading">
+        <div class="section-top"><h2 id="structure-heading">三城产业与就业结构</h2><label>图中数值<select id="structure-mode"><option value="share">占比</option><option value="amount">原表数值</option></select></label></div>
+        <div class="structures"><article class="plate" id="gdp-chart"></article><article class="plate" id="jobs-chart"></article></div>
+        <p class="under-note">条形长度表示各产业占比。就业占比以各市二、三产业法人单位从业人员为分母，个体经营户单列。</p>
+      </section>
+      <section class="plate industry-panel" aria-labelledby="industry-heading">
+        <div class="section-top"><div><p class="overline">2023 年末 · 第五次全国经济普查</p><h2 id="industry-heading">行业就业对照</h2></div><label>选择行业<select id="industry"></select></label></div>
+        <div id="industry-chart"></div>
+        <p id="industry-note" class="under-note"></p>
+        <details id="industries"><summary>查看 19 个行业门类完整表</summary>
+          <div class="table-controls"><label>表格指标<select id="industry-unit"><option value="share">就业占比（%）</option><option value="people">从业人数（人）</option></select></label></div>
+          <div class="table-scroll"><table><caption></caption><thead><tr><th scope="col">行业门类</th><th scope="col">深圳</th><th scope="col">广州</th><th scope="col">苏州</th></tr></thead><tbody></tbody></table></div>
+          <p class="under-note">分行业人数保留各市公报的精度。深圳、广州公布到百人，苏州公布到人。占比均按各市公布的就业总数计算。</p>
+        </details>
+      </section>
+      <details class="plate" id="sources"><summary>官方原表与统计口径</summary><div id="source-list"></div></details>
+    </div>
+  </main>
+  <script type="module" src="./view.js"></script>
+</body>
+</html>

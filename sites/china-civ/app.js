@@ -5,6 +5,7 @@ import { renderAlmanac } from './almanac.js'
 import { renderExplorer } from './explorer.js'
 import { esc, fmt, icon, coord, metricValue, json, link } from './ui.js'
 
+const cityProfiles = { 'gn-1795565': 'shenzhen', 'gn-1809858': 'guangzhou', 'gn-1886760': 'suzhou' }
 const $ = (id) => document.getElementById(id)
 const mainMap = $('map'),
   detail = $('detail'),
@@ -518,6 +519,10 @@ function drawDetail(data) {
     const d = cityData.cities[p.id],
       weather = stats.climate[p.name]
     body = '<p>' + esc(p.description || '') + '</p>'
+    if (cityProfiles[p.id]) {
+      body += '<a class="action city-entry" href="./cities/?city=' + cityProfiles[p.id] +
+        '">城市视图 · 三城产业与就业对比 ↗</a>'
+    }
     const local = p.registryLocality || data.twLocality
     if (local) {
       body +=
