@@ -1,7 +1,7 @@
 {
   "version": 1,
   "basePath": "/panoramas/",
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-11-28",
   "vendors": [
     {
       "file": "chart.umd.min.js",
@@ -16,6 +16,22 @@
     }
   ],
   "pages": [
+    {
+      "slug": "official-tenures",
+      "title": "高官任职变动追踪",
+      "subtitle": "中央与省级主要岗位的任职时间轴",
+      "description": "按日期查看中央与省级主要岗位的在任者，沿时间轴查找任期、人物调动和变动记录。资料覆盖 2021 年 10 月至 2026 年 11 月 27 日。",
+      "category": "公共治理",
+      "tags": [
+        "人事任免",
+        "任职时间轴",
+        "省级领导",
+        "历史快照"
+      ],
+      "source": "src/panoramas/official-tenures.html",
+      "updatedAt": "2026-11-28",
+      "sourceSha256": "59a15921e336c2ced2e82cfe26a345dbda5ff8356b231bef1e27623c1ce48bc2"
+    },
     {
       "slug": "riemann-hypothesis",
       "title": "黎曼猜想全景图",
