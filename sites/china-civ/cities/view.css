@@ -110,3 +110,25 @@ tbody tr[data-highlight] {background:#e4eee3}
   td,th {padding:7px 3px;font-size:11px}
   .table-scroll th:first-child {max-width:120px}
 }
+.city-switch {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:max-content;max-width:100%}
+.city-switch button {padding:7px clamp(9px,1.4vw,17px)}
+.city-switch button:nth-child(-n+5) {border-bottom:1px solid #687e6d}
+.city-switch button:nth-child(5n) {border-right:0}
+#rank-line {margin-top:16px;color:#e8d59c;font-size:13px}
+#rank-line+h1 {margin-top:3px}
+.peer-picker {margin:10px 0;color:var(--muted);font-size:13px}
+.peer-picker summary {width:max-content;max-width:100%}
+.peer-actions,#peer-options {display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0}
+.peer-actions button {background:var(--surface);border:1px solid #b5bcae;border-radius:4px;padding:4px 8px}
+#peer-options label {font-size:14px;color:var(--ink);gap:3px}
+#peer-options input {accent-color:#276556}
+.table-scroll th:first-child {position:sticky;left:0;background:var(--surface);min-width:10em}
+.table-scroll thead th:first-child {background:#e7ebde}
+.table-scroll tbody tr[data-highlight] th {background:#e4eee3}
+.table-scroll td,.table-scroll th:not(:first-child) {white-space:nowrap;min-width:5em}
+.table-scroll caption {position:sticky;left:0;width:fit-content;max-width:75vw}
+@media(max-width:520px) {
+  #locator {width:min(100%,300px);max-width:300px}
+  .city-switch {width:100%;max-width:330px}
+  .table-scroll th:first-child {min-width:7.8em;width:7.8em;max-width:7.8em}
+}

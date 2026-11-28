@@ -20,6 +20,9 @@
     "secondary": 494.53,
     "tertiary": 807.89,
     "selfEmployed": 115.79,
+    "industryNotes": {
+      "A": "深圳此行包括农林牧渔专业及辅助性活动，以及兼营第二、三产业活动的农林牧渔业法人单位。"
+    },
     "industry": {
       "A": 0.05,
       "B": 0.47,

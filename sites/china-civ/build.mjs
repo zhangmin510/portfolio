@@ -1,3 +1,4 @@
+import { cityProfiles } from './cities/catalog.js'
 import { copyFile, mkdir } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -10,11 +11,12 @@ const assets = [
   'app.js',
   'cities/index.html',
   'cities/view.js',
+  'cities/catalog.js',
   'cities/view.css',
   'cities/locator.js',
   'cities/locator.css',
   'cities/locator-data.json',
-  ...['shenzhen', 'guangzhou', 'suzhou', 'national'].map((city) => 'source-city-view/' + city + '/data.json'),
+  ...[...Object.values(cityProfiles), 'national'].map((city) => 'source-city-view/' + city + '/data.json'),
   'map.js',
   'ui.js',
   'taiwan.js',

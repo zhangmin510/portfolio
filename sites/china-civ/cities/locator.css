@@ -1,10 +1,10 @@
-.cv-locator-map { display: block; background-color: #1d363b; }
+.cv-locator-map { display: block; width: 100%; height: auto; background-color: #1d363b; border-radius: 4px; }
 .cv-loc-mark { cursor: pointer; outline: none; }
 .cv-loc-mark .loc-label { fill: #203e40; stroke: #789082; stroke-width: .8; }
 .cv-loc-mark .point { fill: #b5c7a2; stroke: #213c3b; stroke-width: 1; }
 .cv-loc-mark .lead { fill: none; stroke: #a8b69a; stroke-width: .8; }
 .cv-loc-mark .halo { fill: none; stroke: transparent; }
-.cv-loc-mark text { fill: #e1e5cf; font: 550 10.5px system-ui, sans-serif; }
+.cv-loc-mark text { fill: #e1e5cf; font: 550 14px system-ui, sans-serif; }
 .cv-loc-mark[aria-pressed="true"] .loc-label { fill: #d9c18a; stroke: #efdba5; }
 .cv-loc-mark[aria-pressed="true"] .point { fill: #f0d58a; }
 .cv-loc-mark[aria-pressed="true"] .halo { stroke: #e9cf8c; stroke-width: 1; }

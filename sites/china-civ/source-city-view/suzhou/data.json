@@ -20,6 +20,9 @@
     "secondary": 452.4,
     "tertiary": 381.4,
     "selfEmployed": 201.9423,
+    "industryNotes": {
+      "G": "苏州法人单位从业人数未计入铁路运输业。"
+    },
     "industry": {
       "A": 0.1506,
       "B": 0.0061,

@@ -4,8 +4,8 @@ import { createMap } from './map.js'
 import { renderAlmanac } from './almanac.js'
 import { renderExplorer } from './explorer.js'
 import { esc, fmt, icon, coord, metricValue, json, link } from './ui.js'
+import { cityProfiles } from './cities/catalog.js'
 
-const cityProfiles = { 'gn-1795565': 'shenzhen', 'gn-1809858': 'guangzhou', 'gn-1886760': 'suzhou' }
 const $ = (id) => document.getElementById(id)
 const mainMap = $('map'),
   detail = $('detail'),
@@ -521,7 +521,7 @@ function drawDetail(data) {
     body = '<p>' + esc(p.description || '') + '</p>'
     if (cityProfiles[p.id]) {
       body += '<a class="action city-entry" href="./cities/?city=' + cityProfiles[p.id] +
-        '">城市视图 · 三城产业与就业对比 ↗</a>'
+        '">城市视图 · 十城产业与就业对比 ↗</a>'
     }
     const local = p.registryLocality || data.twLocality
     if (local) {

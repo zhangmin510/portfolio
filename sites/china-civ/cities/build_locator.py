@@ -1,6 +1,7 @@
 """Build the small city locator from China Civ's Natural Earth and GeoNames extracts."""
 import json
 import math
+import subprocess
 from pathlib import Path
 
 from shapely.geometry import LineString, Polygon, box
@@ -8,12 +9,10 @@ from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
-WIDTH, HEIGHT = 260, 166
-WEST, NORTH, SCALE = 106.8, 33.0, 14.0
-X_SCALE = SCALE * math.cos(math.radians(27))
-# Include the area exposed by the desktop and portrait containers' different aspect ratios.
-WINDOW = box(WEST - 50 / X_SCALE, NORTH - (HEIGHT + 32) / SCALE,
-             WEST + (WIDTH + 50) / X_SCALE, NORTH + 32 / SCALE)
+WIDTH, HEIGHT = 295, 235
+WEST, NORTH, SCALE = 99.3, 41, 12
+X_SCALE = SCALE * math.cos(math.radians(31))
+WINDOW = box(WEST, NORTH - HEIGHT / SCALE, WEST + WIDTH / X_SCALE, NORTH)
 
 
 def project(lon, lat):
@@ -54,12 +53,17 @@ def layer(lines, area=False):
 
 def build():
     geography = json.loads((SITE / 'data/geography.json').read_text())
-    places = json.loads((SITE / 'places.json').read_text())['cities']
+    places = {p['id']: p for p in json.loads((SITE / 'places.json').read_text())['cities']}
+    catalogue = json.loads(subprocess.check_output([
+        'node', '--input-type=module', '-e',
+        "import { cityProfiles } from './catalog.js'; console.log(JSON.stringify(cityProfiles))"
+    ], cwd=HERE))
     cities = {}
-    for slug, geoname in [('shenzhen', 'gn-1795565'), ('guangzhou', 'gn-1809858'), ('suzhou', 'gn-1886760')]:
-        place = next(p for p in places if p['id'] == geoname)
+    for geoname, slug in catalogue.items():
+        place = places[geoname]
         cities[slug] = {'name': place['name'], 'point': project(place['lon'], place['lat'])}
-    return {'land': layer(geography['land'], area=True), 'borders': layer(geography['provinces']),
+    return {'viewBox': f'0 0 {WIDTH} {HEIGHT}',
+            'land': layer(geography['land'], area=True), 'borders': layer(geography['provinces']),
             'rivers': layer(geography['rivers']), 'lakes': layer(geography['lakes'], area=True),
             'cities': cities}
 
