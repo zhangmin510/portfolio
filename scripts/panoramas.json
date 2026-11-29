@@ -20,7 +20,7 @@
       "slug": "official-tenures",
       "title": "高官任职变动追踪",
       "subtitle": "岗位交接、历史快照与人物关系图",
-      "description": "按日期查看中央和省级岗位的任职记录。在人物关系图上逐人展开同地履历，点选连线比较双方的任期和来源。资料截至 2026 年 11 月 27 日，11 月 29 日补充核对。",
+      "description": "从 1990 年起查中央与省级岗位任期，可按年代浏览，或查询任一天的在任名单。在人物关系图上逐人展开同地履历，点选连线比较双方的任期和来源。资料截至 2026 年 11 月 27 日，11 月 29 日补充核对。",
       "category": "公共治理",
       "tags": [
         "人事任免",
@@ -32,7 +32,7 @@
       ],
       "source": "src/panoramas/official-tenures.html",
       "updatedAt": "2026-11-29",
-      "sourceSha256": "f269a9a6c49b495d7e48f04e9144ed5efc7fcde2ef94bb575d21be2a7f3197ae"
+      "sourceSha256": "c0840209e7e10677d134078226f28553f0b8501d40c0439bfc866d8e4ed80d33"
     },
     {
       "slug": "riemann-hypothesis",
