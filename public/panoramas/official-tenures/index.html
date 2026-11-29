@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>高官任职变动追踪</title>
-<meta name="description" content="从 1990 年起查阅中央与省级岗位的任期和历史快照，比较两人在同一省市任职的时间，查看任免公告和履历来源。">
+<meta name="description" content="从 1990 年起查阅中央与省级岗位的任期和历史快照，比较两人在同一中央机构、部委或省市的任职时间，查看任免公告和履历来源。">
 <link rel="canonical" href="https://zhangmin.name/panoramas/official-tenures/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -256,25 +256,26 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 </section>
 
 <section class="view" id="v-relations">
-<h2 id="rel-title">谁曾在同一省市任职</h2>
+<h2 id="rel-title">哪些人曾在同一机构或省市任职</h2>
 <p class="note" id="rel-scope"></p>
-<div class="rel-examples"><span>查看实例</span><a href="#relations?person=王清宪&amp;area=青岛市">王清宪 · 青岛市</a><a href="#relations?person=周乃翔&amp;area=苏州市">周乃翔 · 苏州市</a><a href="#relations?person=刘奇凡&amp;area=云南">刘奇凡 · 云南</a></div>
+<div class="rel-examples"><span>查看实例</span><a href="#relations?person=王毅&amp;scope=institution&amp;area=外交部">王毅 · 外交部</a><a href="#relations?person=钱其琛&amp;scope=institution&amp;area=国务院领导成员">钱其琛 · 国务院</a><a href="#relations?person=王清宪&amp;area=青岛市">王清宪 · 青岛市</a><a href="#relations?person=周乃翔&amp;area=苏州市">周乃翔 · 苏州市</a><a href="#relations?person=刘奇凡&amp;area=云南">刘奇凡 · 云南</a></div>
 <form class="rel-controls" id="rel-form">
 <label>起点人物<input id="rel-person" type="search" list="rel-names" placeholder="输入或选择姓名" required autocomplete="off"></label><datalist id="rel-names"></datalist>
 <button class="btn pri" type="submit">查看关系</button>
-<label>共同任职地<select id="rel-area"></select></label>
-<label>任期关系<select id="rel-kind"><option value="">全部关系</option><option value="overlap">同期任职</option><option value="successive">先后任职</option><option value="uncertain">月份不足以判定</option></select></label>
+<label>关系范围<select id="rel-domain"><option value="all">中央机构与省市</option><option value="institution">仅中央机构与部委</option><option value="geography">仅省市</option></select></label>
+<label><span id="rel-area-label">共同机构或任职地</span><select id="rel-area"></select></label>
+<label>任期关系<select id="rel-kind"><option value="">全部关系</option><option value="overlap">同期任职</option><option value="successive">先后任职</option><option value="uncertain">日期不足以判定</option></select></label>
 </form>
 <p class="note" id="rel-summary" role="status"></p>
 <div class="rel-layout">
-  <figure class="rel-diagram" aria-label="同地任职关系图">
+  <figure class="rel-diagram" aria-label="机构与省市任职关系图">
     <div class="rel-tools" role="group" aria-label="关系图控制">
       <button type="button" class="rel-zoom" id="rel-zoom-in" aria-label="放大关系图" title="放大" aria-controls="rel-map">＋</button>
       <button type="button" class="rel-zoom" id="rel-zoom-out" aria-label="缩小关系图" title="缩小" aria-controls="rel-map">−</button>
       <button type="button" id="rel-fit" aria-controls="rel-map">适应画布</button>
       <button type="button" id="rel-reset" aria-controls="rel-map">重置展开</button>
     </div>
-    <div id="rel-viewport"><svg id="rel-map" role="group" aria-label="人物与同地任职连线" aria-describedby="rel-map-help"></svg></div>
+    <div id="rel-viewport"><svg id="rel-map" role="group" aria-label="人物与共同任职连线" aria-describedby="rel-map-help"></svg></div>
     <figcaption class="rel-caption">
       <div class="rel-keys" aria-label="连线图例">
         <span class="rel-key" data-kind="overlap"><svg aria-hidden="true" viewBox="0 0 25 8"><path d="M1 4H24"/></svg>同期任职</span>
@@ -338,106 +339,106 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <script type="application/json" id="seed">{
 "meta":{"title":"中国高级官员职位变动追踪","window":["1990-01-01","2026-11-27"],"asOf":"2026-11-27","version":4,"scope":"中央政治局及所列党务机关、国家机构负责人、中共中央军委、国务院领导成员和历届组成部门正职，以及 31 个省级行政区党委书记与政府首长。","notes":"中央岗位从 1990 年元旦的在任名单追溯。机构改革按当时职名分列。记录据任免决定、机构沿革及公开履历，部分交接仅能精确到月或日期范围。","reviewedAt":"2026-11-29"},
 "posts":[
-{"id":"GS","name":"中共中央总书记","short":"中共中央总书记","level":"中央","group":"中央·党","region":"","kind":"single"},
-{"id":"PBSC","name":"中央政治局常委","short":"中央政治局常委","level":"中央","group":"中央·党","region":"","kind":"multi"},
-{"id":"PB","name":"中央政治局委员（不含常委）","short":"中央政治局委员（不含常委）","level":"中央","group":"中央·党","region":"","kind":"multi"},
-{"id":"CCDI","name":"中央纪委书记","short":"中央纪委书记","level":"中央","group":"中央·党","region":"","kind":"single"},
-{"id":"GO","name":"中央办公厅主任","short":"中央办公厅主任","level":"中央","group":"中央·党","region":"","kind":"single"},
-{"id":"ORG","name":"中央组织部部长","short":"中央组织部部长","level":"中央","group":"中央·党","region":"","kind":"single"},
-{"id":"PROP","name":"中央宣传部部长","short":"中央宣传部部长","level":"中央","group":"中央·党","region":"","kind":"single"},
-{"id":"UF","name":"中央统战部部长","short":"中央统战部部长","level":"中央","group":"中央·党","region":"","kind":"single"},
-{"id":"PL","name":"中央政法委书记","short":"中央政法委书记","level":"中央","group":"中央·党","region":"","kind":"single","history":"1980 年成立，1988 年撤销。1990 年 3 月 6 日恢复，年初机构见中央政法领导小组。","src":["https://www.xinhuanet.com/politics/2015-06/15/c_127917319.htm","https://hoover-s3-website.s3.us-west-2.amazonaws.com/s3fs-public/uploads/documents/CLM26AM.pdf"],"established":"1990-03-06"},
-{"id":"PL-PRE","name":"中央政法领导小组组长","short":"中央政法领导小组组长","level":"中央","group":"中央·党","region":"","kind":"single","established":"1988-05-19","abolished":"1990-03-06","successor":"PL","history":"1988 年撤销中央政法委员会后成立，1990 年 3 月恢复中央政法委员会。","src":["https://www.xinhuanet.com/politics/2015-06/15/c_127917319.htm","https://hoover-s3-website.s3.us-west-2.amazonaws.com/s3fs-public/uploads/documents/CLM26AM.pdf"]},
-{"id":"PRES","name":"中华人民共和国主席","short":"国家主席","level":"中央","group":"国家机构","region":"","kind":"single"},
-{"id":"VPRES","name":"国家副主席","short":"国家副主席","level":"中央","group":"国家机构","region":"","kind":"single"},
-{"id":"NPC","name":"全国人大常委会委员长","short":"全国人大常委会委员长","level":"中央","group":"国家机构","region":"","kind":"single"},
-{"id":"CPPCC","name":"全国政协主席","short":"全国政协主席","level":"中央","group":"国家机构","region":"","kind":"single"},
-{"id":"NSC","name":"国家监察委员会主任","short":"国家监察委员会主任","level":"中央","group":"国家机构","region":"","kind":"single","established":"2018-03-11","history":"2018年3月宪法修正案增设监察委员会。3月18日全国人大选举首任国家监察委员会主任。原监察部的行政监察职责并入。","src":["https://www.cac.gov.cn/2018-03/11/c_1122521245.htm","https://www.ccdi.gov.cn/xxgkn/lsyg/202409/t20240930_379020.html","https://www.cac.gov.cn/2018-03/18/c_1122552663.htm"]},
-{"id":"SPC","name":"最高人民法院院长","short":"最高人民法院院长","level":"中央","group":"国家机构","region":"","kind":"single"},
-{"id":"SPP","name":"最高人民检察院检察长","short":"最高人民检察院检察长","level":"中央","group":"国家机构","region":"","kind":"single"},
-{"id":"PREM","name":"国务院总理","short":"国务院总理","level":"中央","group":"国务院","region":"","kind":"single"},
-{"id":"VPREM","name":"国务院副总理","short":"国务院副总理","level":"中央","group":"国务院","region":"","kind":"multi"},
-{"id":"STC","name":"国务委员","short":"国务委员","level":"中央","group":"国务院","region":"","kind":"multi"},
-{"id":"SG","name":"国务院秘书长","short":"国务院秘书长","level":"中央","group":"国务院","region":"","kind":"single"},
-{"id":"CMCV","name":"中共中央军委副主席","short":"中共中央军委副主席","level":"中央","group":"中央军委","region":"","kind":"multi","history":"以中共中央决定的任期为准。国家中央军委的任免另行公布。","src":["https://cpc.people.com.cn/GB/64162/64168/64566/65388/4441850.html"]},
-{"id":"CMCM","name":"中共中央军委委员（不含主席、副主席）","short":"中共中央军委委员","level":"中央","group":"中央军委","region":"","kind":"multi","history":"列中共中央军委正式委员。转任副主席的委员在新岗位续记。","src":["https://news.ifeng.com/special/zhongyangjunwei/"]},
-{"id":"CMCCHAIR","name":"中共中央军委主席","short":"中共中央军委主席","level":"中央","group":"中央军委","region":"","kind":"single","history":"以中共中央全会决定的任期为准。国家中央军事委员会主席另由全国人大选举。","src":["https://cpc.people.com.cn/GB/64162/64168/64566/65388/4441850.html","https://cpc.people.com.cn/GB/64162/64168/64569/65412/6348360.html"]},
-{"id":"CMCSG","name":"中共中央军委秘书长","short":"中共中央军委秘书长","level":"中央","group":"中央军委","region":"","kind":"single","abolished":"1992-10-19","history":"十三届中共中央军委设秘书长。十四届一中全会决定的新一届军委组成不再设此职。","src":["https://cpc.people.com.cn/GB/64162/64168/64566/65388/4441850.html","https://cpc.people.com.cn/GB/64162/64168/64567/65393/4441736.html"]},
-{"id":"MFA","name":"外交部部长","short":"外交部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single"},
-{"id":"MND","name":"国防部部长","short":"国防部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single"},
-{"id":"NDRC","name":"国家发展改革委主任","short":"国家发展改革委主任","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2003-03-10","history":"2003年3月全国人大批准将国家发展计划委员会改组为国家发展和改革委员会，并入国务院体改办与国家经贸委的部分职能。主任沿革按国家计委、国家发展计划委、国家发展改革委分列。","src":["https://www.ndrc.gov.cn/xwdt/xwfb/200507/t20050701_958484.html","https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=1","https://upload.wikimedia.org/wikipedia/commons/7/70/中华人民共和国全国人民代表大会常务委员会公报2003年第2号.pdf"]},
-{"id":"MOE","name":"教育部部长","short":"教育部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1998-03-10","history":"本段教育部始于1998年3月的国家教委更名。1990年教育行政正职的法定名称为国家教育委员会主任。","src":["https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-17.pdf","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html"]},
-{"id":"MOST","name":"科学技术部部长","short":"科学技术部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1998-03-10","history":"1998年3月由国家科学技术委员会更名。科技部在2018年、2023年机构改革中先后重新组建，部长职名沿用。","src":["https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-05-24.pdf","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://app.www.gov.cn/govdata/gov/202303/16/498041/article.html","https://paper.people.com.cn/rmlt/html/2023-05/15/content_25999947.htm"]},
-{"id":"MIIT","name":"工业和信息化部部长","short":"工业和信息化部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2008-03-15","history":"2008年3月组建。划入国家发展改革委工业行业管理有关职责、原国防科工委核电管理以外的职责、信息产业部和国务院信息化工作办公室的职责。本图追溯信息产业部及邮电、电子工业两支主要前身。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html","https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-06.pdf"]},
-{"id":"NEAC","name":"国家民委主任","short":"国家民委主任","level":"中央","group":"国务院组成部门","region":"","kind":"single"},
-{"id":"MPS","name":"公安部部长","short":"公安部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single"},
-{"id":"MSS","name":"国家安全部部长","short":"国家安全部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single"},
-{"id":"MCA","name":"民政部部长","short":"民政部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single"},
-{"id":"MOJ","name":"司法部部长","short":"司法部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single"},
-{"id":"MOF","name":"财政部部长","short":"财政部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single"},
-{"id":"MOHRSS","name":"人力资源和社会保障部部长","short":"人力资源和社会保障部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2008-03-15","history":"按人事部、劳动部和劳动和社会保障部三条前身记录。2008 年合并组建人力资源和社会保障部。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"]},
-{"id":"MNR","name":"自然资源部部长","short":"自然资源部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"地质矿产部与国土资源部按当时机构名分列。国家海洋局、国家测绘局等并入职责另见机构改革方案。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"]},
-{"id":"MEE","name":"生态环境部部长","short":"生态环境部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"依次列国务院直属的国家环境保护局、国家环境保护总局、环境保护部和生态环境部。各次改革还划入其他部门部分职责。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"]},
-{"id":"MOHURD","name":"住房和城乡建设部部长","short":"住房和城乡建设部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2008-03-15","history":"建设部与 2008 年组建的住房和城乡建设部分列。王蒙徽赴湖北后于 2022 年 4 月 20 日正式免去部长职务。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"]},
-{"id":"MOT","name":"交通运输部部长","short":"交通运输部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2008-03-15","history":"列交通部、交通运输部正职。民航、公路、水路和后来铁路有关职责整合中的其他机构负责人另见改革方案。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"]},
-{"id":"MWR","name":"水利部部长","short":"水利部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1988-04-09","history":"按 1988 年重设水利部以来的行政部长连续记录。","src":["https://cn.govopendata.com/renminribao/1988/04/10/1/","https://www.gov.cn/gongbao/shuju/1988/gwyb198811.pdf#page=9"]},
-{"id":"MARA","name":"农业农村部部长","short":"农业农村部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"原农业部和 2018 年新设农业农村部的行政部长分列。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"]},
-{"id":"MOFCOM","name":"商务部部长","short":"商务部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2003-03-10","history":"2003 年组建商务部，整合原外经贸部及其他部门的内贸职责。外贸主管部门按当时名称分列，内贸系统另列商业部、物资部和国内贸易部。","src":["https://cn.govopendata.com/renminribao/2003/03/11/4/","https://lvfuyuan.mofcom.gov.cn/article/av/200912/20091206691194.shtml"]},
-{"id":"MCT","name":"文化和旅游部部长","short":"文化和旅游部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"按文化部及文化和旅游部行政首长记录。贺敬之、刘忠德从国务院正式指定代理之日起计。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"]},
-{"id":"NHC","name":"国家卫生健康委主任","short":"国家卫生健康委主任","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"列卫生部、国家卫生和计划生育委员会、国家卫生健康委员会。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"]},
-{"id":"MVA","name":"退役军人事务部部长","short":"退役军人事务部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"2018 年始设，原由民政、人社、军委等多部门分别承担有关职责。","src":["https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html","https://www.mva.gov.cn/sy/xx/bnxx/201812/t20181218_18859.html"]},
-{"id":"MEM","name":"应急管理部部长","short":"应急管理部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"列国家安全生产监督管理局、国家安全生产监督管理总局和 2018 年组建的应急管理部。地震、消防、防汛等其他职责来源未逐一建岗。首任部长王玉普于 2020 年 12 月 8 日在任内逝世。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"]},
-{"id":"PBOC","name":"中国人民银行行长","short":"中国人民银行行长","level":"中央","group":"国务院组成部门","region":"","kind":"single"},
-{"id":"NAO","name":"审计署审计长","short":"审计署审计长","level":"中央","group":"国务院组成部门","region":"","kind":"single"},
-{"id":"NDRC-plan","name":"国家计划委员会主任","short":"国家计委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1952-11","abolished":"1998-03-10","successor":"NDRC-dev-plan","history":"国家计委于1952年11月成立。1998年3月国务院机构改革中，更名为国家发展计划委员会。","src":["https://www.ndrc.gov.cn/fggz/jgbg/xsjw/202105/t20210528_1281646.html","https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=1","https://www.shbb.gov.cn/lsyg1/375.jhtml"]},
-{"id":"NDRC-dev-plan","name":"国家发展计划委员会主任","short":"国家发展计划委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1998-03-10","abolished":"2003-03-10","successor":"NDRC","history":"1998年3月由国家计划委员会更名。2003年3月整合国务院体改办和国家经贸委部分职能，改组为国家发展和改革委员会。","src":["https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=1","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.ndrc.gov.cn/xwdt/xwfb/200507/t20050701_958484.html"]},
-{"id":"MOE-commission","name":"国家教育委员会主任","short":"国家教委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1985-06-18","abolished":"1998-03-10","successor":"MOE","history":"1985年6月全国人大常委会决定设立国家教育委员会、撤销当时的教育部。1998年3月国家教委更名为教育部。","src":["https://qspfw.moe.gov.cn/html/sublaws/20260104/23775.html","https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-17.pdf","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html"]},
-{"id":"MOST-commission","name":"国家科学技术委员会主任","short":"国家科委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1977-09","abolished":"1998-03-10","successor":"MOST","history":"国家科委曾并入中国科学院，1977年恢复。1998年3月，国家科学技术委员会更名为科学技术部。","src":["https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-05-24.pdf","https://files.sciengine.com/pdfs/1000-0224/D7B76F892DB24B11B4D65A7B885977CF.pdf","https://paper.people.com.cn/rmlt/html/2023-05/15/content_25999947.htm"]},
-{"id":"MIIT-posts","name":"邮电部部长","short":"邮电部部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1973-03","abolished":"1998-03-10","successor":"MIIT-information","history":"本段沿用1973年恢复的邮电部。1998年邮电部与电子工业部相关行政职责整合组建信息产业部。邮政业务的后续机构另有沿革。","src":["https://zh.wikisource.org/wiki/国务院、中央军委关于调整邮电体制问题的通知","https://www.gov.cn/zhengce/pdfFile/1973_PDF.pdf","https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-06.pdf"]},
-{"id":"MIIT-machinery-electronics","name":"机械电子工业部部长","short":"机械电子工业部部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1988-04","abolished":"1993-03-22","successor":"MIIT-electronics","history":"1988年由国家机械工业委员会与电子工业部合并组建。1993年分设机械工业部、电子工业部，本图沿电子工业一支连接信息产业部。","src":["https://finance.people.com.cn/n/2013/0311/c1004-20742737-3.html","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf"]},
-{"id":"MIIT-electronics","name":"电子工业部部长","short":"电子工业部部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1993-03-22","abolished":"1998-03-10","successor":"MIIT-information","history":"本段电子工业部于1993年由机械电子工业部分设。1998年与邮电部相关行政职责整合组建信息产业部。","src":["https://www.shbb.gov.cn/lsyg1/376.jhtml","https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-06.pdf","https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf"]},
-{"id":"MIIT-information","name":"信息产业部部长","short":"信息产业部部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1998-03-10","abolished":"2008-03-15","successor":"MIIT","history":"1998年组建信息产业部，统管电子信息产品制造业、通信业和软件业等。2008年信息产业部的职责划入工业和信息化部。","src":["https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-06.pdf","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html"]},
-{"id":"PERSON","name":"人事部部长","short":"人事部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1988-04-09","abolished":"2008-03-15","successor":"MOHRSS","history":"按人事部、劳动部和劳动和社会保障部三条前身记录。2008 年合并组建人力资源和社会保障部。","src":["https://cn.govopendata.com/renminribao/1988/04/10/1/","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"]},
-{"id":"LAB","name":"劳动部部长","short":"劳动部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1988-04-09","abolished":"1998-03-10","successor":"LABSS","history":"按人事部、劳动部和劳动和社会保障部三条前身记录。2008 年合并组建人力资源和社会保障部。","src":["https://cn.govopendata.com/renminribao/1988/04/10/1/","https://www.shbb.gov.cn/lsyg1/375.jhtml"]},
-{"id":"LABSS","name":"劳动和社会保障部部长","short":"劳动和社会保障部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1998-03-10","abolished":"2008-03-15","successor":"MOHRSS","history":"按人事部、劳动部和劳动和社会保障部三条前身记录。2008 年合并组建人力资源和社会保障部。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"]},
-{"id":"GEO","name":"地质矿产部部长","short":"地质矿产部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","abolished":"1998-03-10","successor":"LANDR","history":"地质矿产部与国土资源部按当时机构名分列。国家海洋局、国家测绘局等并入职责另见机构改革方案。","src":["https://www.hunan.gov.cn/szf/hnzb_18/zb9506/202106/19450896/files/24a6c9650cba44e79976e1fd5d576ace.pdf","https://www.shbb.gov.cn/lsyg1/375.jhtml"]},
-{"id":"LANDR","name":"国土资源部部长","short":"国土资源部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1998-03-10","abolished":"2018-03-17","successor":"MNR","history":"地质矿产部与国土资源部按当时机构名分列。国家海洋局、国家测绘局等并入职责另见机构改革方案。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"]},
-{"id":"ENVPR","name":"环境保护部部长","short":"环境保护部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2008-03-15","abolished":"2018-03-17","successor":"MEE","history":"依次列国务院直属的国家环境保护局、国家环境保护总局、环境保护部和生态环境部。各次改革还划入其他部门部分职责。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html","https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"]},
-{"id":"CONSTR","name":"建设部部长","short":"建设部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1988-04-09","abolished":"2008-03-15","successor":"MOHURD","history":"建设部与 2008 年组建的住房和城乡建设部分列。王蒙徽赴湖北后于 2022 年 4 月 20 日正式免去部长职务。","src":["https://cn.govopendata.com/renminribao/1988/04/10/1/","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"]},
-{"id":"TRANS","name":"交通部部长","short":"交通部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","abolished":"2008-03-15","successor":"MOT","history":"列交通部、交通运输部正职。民航、公路、水路和后来铁路有关职责整合中的其他机构负责人另见改革方案。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html","https://cn.govopendata.com/renminribao/1984/07/08/4/"]},
-{"id":"AGR","name":"农业部部长","short":"农业部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1988-04-09","abolished":"2018-03-17","successor":"MARA","history":"原农业部和 2018 年新设农业农村部的行政部长分列。","src":["https://cn.govopendata.com/renminribao/1988/04/10/1/","https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"]},
-{"id":"ECOFT","name":"对外经济贸易部部长","short":"对外经济贸易部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","abolished":"1993-03-22","successor":"FTECO","history":"2003 年组建商务部，整合原外经贸部及其他部门的内贸职责。外贸主管部门按当时名称分列，内贸系统另列商业部、物资部和国内贸易部。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.gov.cn/gongbao/shuju/1985/gwyb198509.pdf"]},
-{"id":"FTECO","name":"对外贸易经济合作部部长","short":"对外贸易经济合作部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1993-03-22","abolished":"2003-03-10","successor":"MOFCOM","history":"2003 年组建商务部，整合原外经贸部及其他部门的内贸职责。外贸主管部门按当时名称分列，内贸系统另列商业部、物资部和国内贸易部。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://cn.govopendata.com/renminribao/2003/03/11/4/","https://upload.wikimedia.org/wikipedia/commons/7/70/中华人民共和国全国人民代表大会常务委员会公报2003年第2号.pdf"]},
-{"id":"CULT","name":"文化部部长","short":"文化部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","abolished":"2018-03-17","successor":"MCT","history":"按文化部及文化和旅游部行政首长记录。贺敬之、刘忠德从国务院正式指定代理之日起计。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://treaty.mfa.gov.cn/tykfiles/20180718/1531876667145.pdf","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"]},
-{"id":"HEALTH","name":"卫生部部长","short":"卫生部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","abolished":"2013-03-14","successor":"NHFPC","history":"列卫生部、国家卫生和计划生育委员会、国家卫生健康委员会。","src":["https://jjjcz.mee.gov.cn/djfg/gjflfg/flgfxwj/201303/t20130301_444596.html","https://www.gov.cn/gongbao/shuju/1987/gwyb198708.pdf"]},
-{"id":"NHFPC","name":"国家卫生和计划生育委员会主任","short":"国家卫生和计划生育委员会主任","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2013-03-14","abolished":"2018-03-17","successor":"NHC","history":"列卫生部、国家卫生和计划生育委员会、国家卫生健康委员会。","src":["https://jjjcz.mee.gov.cn/djfg/gjflfg/flgfxwj/201303/t20130301_444596.html","https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"]},
-{"id":"REFORM","name":"国家经济体制改革委员会主任","short":"国家体改委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1982-03-08","abolished":"1998-03-10","history":"1982年全国人大常委会决定设立国家经济体制改革委员会。1998年3月改为国务院高层次议事机构，退出国务院组成部门序列。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://upload.wikimedia.org/wikipedia/commons/e/e6/中华人民共和国全国人民代表大会常务委员会公报1982年第1号.pdf"]},
-{"id":"DEFSCI-1982","name":"国防科学技术工业委员会主任","short":"国防科工委主任（双重领导）","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1982-08-23","abolished":"1998-03-10","successor":"DEFSCI-1998","history":"1982年在国务院、中央军委领导下设立。1998年改革后重新组建同名的国务院组成部门，原委员会的装备管理职能同时调整。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://upload.wikimedia.org/wikipedia/commons/9/9b/中华人民共和国全国人民代表大会常务委员会公报1982年第3号.pdf","https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/ywzt_675099/wzzt_675579/2296_675789/200207/t20020705_9288314.shtml"]},
-{"id":"ENERGY-1988","name":"能源部部长","short":"能源部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1988-04-09","abolished":"1993-03-22","history":"1988年组建能源部。1993年撤销能源部，分别组建电力工业部和煤炭工业部。","src":["https://www.gov.cn/gongbao/shuju/1988/gwyb198811.pdf","https://upload.wikimedia.org/wikipedia/commons/7/74/中华人民共和国全国人民代表大会常务委员会公报1988年第3号.pdf","https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://politics.people.com.cn/n1/2026/0507/c461001-40714663.html"]},
-{"id":"RAILWAYS","name":"铁道部部长","short":"铁道部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1975-01","abolished":"2013-03-14","history":"1975年1月铁道和交通两部分设，恢复设立铁道部。2013年国务院机构改革将铁路发展规划和政策职责划入交通运输部，另组建国家铁路局和中国铁路总公司，实行铁路政企分开。","src":["https://www.xinhuanet.com/2013lh/2013-03/14/c_115030793.htm","https://source.nra.gov.cn/xwzx/xwxx/xwlb/202204/t20220405_279346.shtml","https://static.sse.com.cn/disclosure/bond/announcement/corporate/c/new/2023-09-25/127999_20230925_BAT7.pdf"]},
-{"id":"AEROSPACE-1988","name":"航空航天工业部部长","short":"航空航天工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1988-04-09","abolished":"1993-03-22","history":"1988年在航空工业部、航天工业部基础上组建，1993年撤销，分别成立中国航空工业总公司和中国航天工业总公司。","src":["https://www.gov.cn/gongbao/shuju/1988/gwyb198811.pdf","https://upload.wikimedia.org/wikipedia/commons/7/74/中华人民共和国全国人民代表大会常务委员会公报1988年第3号.pdf","https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://file.spacechina.com/n25/n142/n152/n174/n4548/c24864/content.html"]},
-{"id":"METALLURGY","name":"冶金工业部部长","short":"冶金工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1998-03-10","history":"1998年撤销冶金工业部，另设国家经贸委管理的国家冶金工业局。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.gov.cn/gongbao/shuju/1998/gwyb199817.pdf"]},
-{"id":"CHEMICAL","name":"化学工业部部长","short":"化学工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1998-03-10","history":"1998年撤销化学工业部，将有关职能转入新设的国家石油和化学工业局等机构。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.gov.cn/gongbao/shuju/1998/gwyb199817.pdf"]},
-{"id":"LIGHTIND","name":"轻工业部部长","short":"轻工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1993-03-22","history":"1993年撤销轻工业部，组建中国轻工总会。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://zh.wikisource.org/zh-hans/国务院办公厅关于印发中国轻工总会机构组建方案的通知"]},
-{"id":"TEXTILES","name":"纺织工业部部长","short":"纺织工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1993-03-22","history":"1993年撤销纺织工业部，组建中国纺织总会。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://zh.wikisource.org/wiki/国务院办公厅关于印发中国纺织总会机构组建方案的通知"]},
-{"id":"FORESTRY","name":"林业部部长","short":"林业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1998-03-10","history":"1998年撤销林业部，设立国务院直属机构国家林业局。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3096/site/attach/zfgb/199905.pdf"]},
-{"id":"COMMERCE-1988","name":"商业部部长","short":"商业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1993-03-22","successor":"DOMTRADE","history":"1993年撤销商业部和物资部，组建国内贸易部。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://cpc.people.com.cn/n1/2020/0821/c87393-31830942.html"]},
-{"id":"MATERIALS-1988","name":"物资部部长","short":"物资部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1988-04-09","abolished":"1993-03-22","successor":"DOMTRADE","history":"1988年组建物资部。1993年撤销物资部和商业部，组建国内贸易部。","src":["https://www.gov.cn/gongbao/shuju/1988/gwyb198811.pdf","https://upload.wikimedia.org/wikipedia/commons/7/74/中华人民共和国全国人民代表大会常务委员会公报1988年第3号.pdf","https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://finance.cnr.cn/gundong/201303/t20130318_512176527_1.shtml"]},
-{"id":"BROADCAST-1986","name":"广播电影电视部部长","short":"广播电影电视部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1986-01-20","abolished":"1998-03-10","history":"1986年由广播电视部改称广播电影电视部。1998年改组为国家广播电影电视总局。","src":["https://www.gov.cn/gongbao/shuju/1986/gwyb198602.pdf","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://zh.wikisource.org/zh-hans/国务院办公厅关于印发国家广播电影电视总局职能配置内设机构和人员编制规定的通知"]},
-{"id":"SPORTS","name":"国家体育运动委员会主任","short":"国家体委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1998-03-10","history":"1998年国家体委改组为国家体育总局，伍绍祖随后转任总局局长。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.sport.gov.cn/n20001280/n20745751/n20767277/c21492636/content.html"]},
-{"id":"SETC","name":"国家经济贸易委员会主任","short":"国家经贸委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1993-03-22","abolished":"2003-03-10","history":"1993年在国务院经济贸易办公室基础上组建。2003年撤销，其职能由国家发改委、国务院国资委、商务部等承接。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://upload.wikimedia.org/wikipedia/commons/7/70/中华人民共和国全国人民代表大会常务委员会公报2003年第2号.pdf","https://www.ndrc.gov.cn/xwdt/xwfb/200507/t20050701_958484.html","https://chinawto.mofcom.gov.cn/article/dh/cyjieshao/201410/20141000767833.shtml"]},
-{"id":"DOMTRADE","name":"国内贸易部部长","short":"国内贸易部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1993-03-22","abolished":"1998-03-10","history":"1993年合并商业部和物资部组建。1998年撤销，组建由国家经贸委管理的国家国内贸易局。 相关国内贸易职责于2003年整合入商务部。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.gov.cn/gongbao/shuju/1998/gwyb199817.pdf"]},
-{"id":"MACHINERY-1993","name":"机械工业部部长","short":"机械工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1993-03-22","abolished":"1998-03-10","history":"1993年撤销机械电子工业部，分别组建机械工业部和电子工业部。1998年撤销机械工业部，另设国家机械工业局。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.gov.cn/gongbao/shuju/1998/gwyb199817.pdf"]},
-{"id":"COAL-1993","name":"煤炭工业部部长","short":"煤炭工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1993-03-22","abolished":"1998-03-10","history":"1993年撤销能源部，恢复组建煤炭工业部。1998年撤销煤炭工业部，另设国家煤炭工业局。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.gov.cn/gongbao/shuju/1998/gwyb199817.pdf","https://cpc.people.com.cn/n1/2022/0619/c64387-32450092.html"]},
-{"id":"POWER-1993","name":"电力工业部部长","short":"电力工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1993-03-22","abolished":"1998-03-10","history":"1993年撤销能源部，恢复组建电力工业部。1998年机构改革撤销电力工业部，将政府职能和电力企业经营职责分开。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.ee.sdu.edu.cn/info/1569/12364.htm"]},
-{"id":"DEFSCI-1998","name":"国防科学技术工业委员会主任","short":"国防科工委主任（国务院）","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1998-03-10","abolished":"2008-03-15","history":"1998年重新组建，负责国防科技工业的行业管理。2008年除核电管理外的职责进入工业和信息化部，组建由工信部管理的国家国防科技工业局。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html","https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/ywzt_675099/wzzt_675579/2296_675789/200207/t20020705_9288314.shtml","https://upload.wikimedia.org/wikipedia/commons/d/d3/中华人民共和国全国人民代表大会常务委员会公报2008年第3号.pdf"]},
-{"id":"FAMILY-1981","name":"国家计划生育委员会主任","short":"国家计生委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1981-03-06","abolished":"2003-03-10","successor":"POP-FAMILY","history":"1981年全国人大常委会决定设立国家计划生育委员会。2003年3月更名为国家人口和计划生育委员会。","src":["https://upload.wikimedia.org/wikipedia/commons/7/70/中华人民共和国全国人民代表大会常务委员会公报2003年第2号.pdf","https://www.ndrc.gov.cn/xwdt/xwfb/200507/t20050701_958484.html","https://upload.wikimedia.org/wikipedia/commons/4/43/State_Council_Gazette_-_1981_-_Issue_03.pdf"]},
-{"id":"POP-FAMILY","name":"国家人口和计划生育委员会主任","short":"国家人口计生委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"2003-03-10","abolished":"2013-03-14","successor":"NHFPC","history":"2003年由国家计划生育委员会更名。2013年计划生育管理和服务职责并入国家卫生和计划生育委员会，研究拟订人口发展战略、规划及人口政策的职责划入国家发展改革委。","src":["https://upload.wikimedia.org/wikipedia/commons/7/70/中华人民共和国全国人民代表大会常务委员会公报2003年第2号.pdf","https://www.ndrc.gov.cn/xwdt/xwfb/200507/t20050701_958484.html","https://www.xinhuanet.com/2013lh/2013-03/14/c_115030793.htm","https://www.xinhuanet.com/2013lh/2013-03/14/c_115030825_2.htm"]},
-{"id":"MOINS","name":"监察部部长","short":"监察部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","successor":"NSC","established":"1986-12","abolished":"2018-03-17","history":"1986年决定恢复设立监察部。2018年国务院机构改革方案决定将监察部并入国家监察委员会。","src":["https://www.ccdi.gov.cn/xxgkn/lsyg/202409/t20240930_379020.html","https://www.cac.gov.cn/2018-03/18/c_1122552663.htm"]},
-{"id":"ENVAG","name":"国家环境保护局局长","short":"国家环境保护局局长","level":"中央","group":"部委历史前身","region":"","kind":"single","established":"1988-04","abolished":"1998-03","successor":"ENVGA","history":"依次列国务院直属的国家环境保护局、国家环境保护总局、环境保护部和生态环境部。各次改革还划入其他部门部分职责。","src":["https://www.mee.gov.cn/gkml/sthjbgw/qt/201310/t20131009_261311.htm","https://cn.govopendata.com/renminribao/1998/04/01/5/"]},
-{"id":"ENVGA","name":"国家环境保护总局局长","short":"国家环境保护总局局长","level":"中央","group":"部委历史前身","region":"","kind":"single","established":"1998-03","abolished":"2008-03","successor":"ENVPR","history":"依次列国务院直属的国家环境保护局、国家环境保护总局、环境保护部和生态环境部。各次改革还划入其他部门部分职责。","src":["https://cn.govopendata.com/renminribao/1998/04/01/5/","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"]},
-{"id":"SAFE","name":"国家安全生产监督管理局局长","short":"国家安全生产监督管理局局长","level":"中央","group":"部委历史前身","region":"","kind":"single","established":"2001-02","abolished":"2005-02","successor":"SAFEGA","history":"列国家安全生产监督管理局、国家安全生产监督管理总局和 2018 年组建的应急管理部。地震、消防、防汛等其他职责来源未逐一建岗。首任部长王玉普于 2020 年 12 月 8 日在任内逝世。","src":["https://cn.govopendata.com/renminribao/2001/02/27/2/","https://www.gov.cn/zhengce/pdfFile/2005_PDF.pdf"]},
-{"id":"SAFEGA","name":"国家安全生产监督管理总局局长","short":"国家安全生产监督管理总局局长","level":"中央","group":"部委历史前身","region":"","kind":"single","established":"2005-02","abolished":"2018-03","successor":"MEM","history":"列国家安全生产监督管理局、国家安全生产监督管理总局和 2018 年组建的应急管理部。地震、消防、防汛等其他职责来源未逐一建岗。首任部长王玉普于 2020 年 12 月 8 日在任内逝世。","src":["https://www.gov.cn/zhengce/pdfFile/2005_PDF.pdf","https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html"]},
+{"id":"GS","name":"中共中央总书记","short":"中共中央总书记","level":"中央","group":"中央·党","region":"","kind":"single","institutionId":"GS","institutionName":"中共中央总书记"},
+{"id":"PBSC","name":"中央政治局常委","short":"中央政治局常委","level":"中央","group":"中央·党","region":"","kind":"multi","institutionId":"PB","institutionName":"中共中央政治局"},
+{"id":"PB","name":"中央政治局委员（不含常委）","short":"中央政治局委员（不含常委）","level":"中央","group":"中央·党","region":"","kind":"multi","institutionId":"PB","institutionName":"中共中央政治局"},
+{"id":"CCDI","name":"中央纪委书记","short":"中央纪委书记","level":"中央","group":"中央·党","region":"","kind":"single","institutionId":"CCDI","institutionName":"中央纪律检查委员会"},
+{"id":"GO","name":"中央办公厅主任","short":"中央办公厅主任","level":"中央","group":"中央·党","region":"","kind":"single","institutionId":"GO","institutionName":"中共中央办公厅"},
+{"id":"ORG","name":"中央组织部部长","short":"中央组织部部长","level":"中央","group":"中央·党","region":"","kind":"single","institutionId":"ORG","institutionName":"中共中央组织部"},
+{"id":"PROP","name":"中央宣传部部长","short":"中央宣传部部长","level":"中央","group":"中央·党","region":"","kind":"single","institutionId":"PROP","institutionName":"中共中央宣传部"},
+{"id":"UF","name":"中央统战部部长","short":"中央统战部部长","level":"中央","group":"中央·党","region":"","kind":"single","institutionId":"UF","institutionName":"中共中央统一战线工作部"},
+{"id":"PL","name":"中央政法委书记","short":"中央政法委书记","level":"中央","group":"中央·党","region":"","kind":"single","history":"1980 年成立，1988 年撤销。1990 年 3 月 6 日恢复，年初机构见中央政法领导小组。","src":["https://www.xinhuanet.com/politics/2015-06/15/c_127917319.htm","https://hoover-s3-website.s3.us-west-2.amazonaws.com/s3fs-public/uploads/documents/CLM26AM.pdf"],"established":"1990-03-06","institutionId":"PL","institutionName":"中共中央政法委员会"},
+{"id":"PL-PRE","name":"中央政法领导小组组长","short":"中央政法领导小组组长","level":"中央","group":"中央·党","region":"","kind":"single","established":"1988-05-19","abolished":"1990-03-06","successor":"PL","history":"1988 年撤销中央政法委员会后成立，1990 年 3 月恢复中央政法委员会。","src":["https://www.xinhuanet.com/politics/2015-06/15/c_127917319.htm","https://hoover-s3-website.s3.us-west-2.amazonaws.com/s3fs-public/uploads/documents/CLM26AM.pdf"],"institutionId":"PL-PRE","institutionName":"中央政法领导小组"},
+{"id":"PRES","name":"中华人民共和国主席","short":"国家主席","level":"中央","group":"国家机构","region":"","kind":"single","institutionId":"PRES","institutionName":"国家主席、副主席"},
+{"id":"VPRES","name":"国家副主席","short":"国家副主席","level":"中央","group":"国家机构","region":"","kind":"single","institutionId":"PRES","institutionName":"国家主席、副主席"},
+{"id":"NPC","name":"全国人大常委会委员长","short":"全国人大常委会委员长","level":"中央","group":"国家机构","region":"","kind":"single","institutionId":"NPC","institutionName":"全国人民代表大会常务委员会"},
+{"id":"CPPCC","name":"全国政协主席","short":"全国政协主席","level":"中央","group":"国家机构","region":"","kind":"single","institutionId":"CPPCC","institutionName":"中国人民政治协商会议全国委员会"},
+{"id":"NSC","name":"国家监察委员会主任","short":"国家监察委员会主任","level":"中央","group":"国家机构","region":"","kind":"single","established":"2018-03-11","history":"2018年3月宪法修正案增设监察委员会。3月18日全国人大选举首任国家监察委员会主任。原监察部的行政监察职责并入。","src":["https://www.cac.gov.cn/2018-03/11/c_1122521245.htm","https://www.ccdi.gov.cn/xxgkn/lsyg/202409/t20240930_379020.html","https://www.cac.gov.cn/2018-03/18/c_1122552663.htm"],"institutionId":"NSC","institutionName":"国家监察委员会"},
+{"id":"SPC","name":"最高人民法院院长","short":"最高人民法院院长","level":"中央","group":"国家机构","region":"","kind":"single","institutionId":"SPC","institutionName":"最高人民法院"},
+{"id":"SPP","name":"最高人民检察院检察长","short":"最高人民检察院检察长","level":"中央","group":"国家机构","region":"","kind":"single","institutionId":"SPP","institutionName":"最高人民检察院"},
+{"id":"PREM","name":"国务院总理","short":"国务院总理","level":"中央","group":"国务院","region":"","kind":"single","institutionId":"SC-EXEC","institutionName":"国务院领导成员"},
+{"id":"VPREM","name":"国务院副总理","short":"国务院副总理","level":"中央","group":"国务院","region":"","kind":"multi","institutionId":"SC-EXEC","institutionName":"国务院领导成员"},
+{"id":"STC","name":"国务委员","short":"国务委员","level":"中央","group":"国务院","region":"","kind":"multi","institutionId":"SC-EXEC","institutionName":"国务院领导成员"},
+{"id":"SG","name":"国务院秘书长","short":"国务院秘书长","level":"中央","group":"国务院","region":"","kind":"single","institutionId":"SC-EXEC","institutionName":"国务院领导成员"},
+{"id":"CMCV","name":"中共中央军委副主席","short":"中共中央军委副主席","level":"中央","group":"中央军委","region":"","kind":"multi","history":"以中共中央决定的任期为准。国家中央军委的任免另行公布。","src":["https://cpc.people.com.cn/GB/64162/64168/64566/65388/4441850.html"],"institutionId":"CMC","institutionName":"中共中央军事委员会"},
+{"id":"CMCM","name":"中共中央军委委员（不含主席、副主席）","short":"中共中央军委委员","level":"中央","group":"中央军委","region":"","kind":"multi","history":"列中共中央军委正式委员。转任副主席的委员在新岗位续记。","src":["https://news.ifeng.com/special/zhongyangjunwei/"],"institutionId":"CMC","institutionName":"中共中央军事委员会"},
+{"id":"CMCCHAIR","name":"中共中央军委主席","short":"中共中央军委主席","level":"中央","group":"中央军委","region":"","kind":"single","history":"以中共中央全会决定的任期为准。国家中央军事委员会主席另由全国人大选举。","src":["https://cpc.people.com.cn/GB/64162/64168/64566/65388/4441850.html","https://cpc.people.com.cn/GB/64162/64168/64569/65412/6348360.html"],"institutionId":"CMC","institutionName":"中共中央军事委员会"},
+{"id":"CMCSG","name":"中共中央军委秘书长","short":"中共中央军委秘书长","level":"中央","group":"中央军委","region":"","kind":"single","abolished":"1992-10-19","history":"十三届中共中央军委设秘书长。十四届一中全会决定的新一届军委组成不再设此职。","src":["https://cpc.people.com.cn/GB/64162/64168/64566/65388/4441850.html","https://cpc.people.com.cn/GB/64162/64168/64567/65393/4441736.html"],"institutionId":"CMC","institutionName":"中共中央军事委员会"},
+{"id":"MFA","name":"外交部部长","short":"外交部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","institutionId":"MFA","institutionName":"外交部"},
+{"id":"MND","name":"国防部部长","short":"国防部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","institutionId":"MND","institutionName":"国防部"},
+{"id":"NDRC","name":"国家发展改革委主任","short":"国家发展改革委主任","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2003-03-10","history":"2003年3月全国人大批准将国家发展计划委员会改组为国家发展和改革委员会，并入国务院体改办与国家经贸委的部分职能。主任沿革按国家计委、国家发展计划委、国家发展改革委分列。","src":["https://www.ndrc.gov.cn/xwdt/xwfb/200507/t20050701_958484.html","https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=1","https://upload.wikimedia.org/wikipedia/commons/7/70/中华人民共和国全国人民代表大会常务委员会公报2003年第2号.pdf"],"institutionId":"NDRC","institutionName":"国家发展和改革委员会"},
+{"id":"MOE","name":"教育部部长","short":"教育部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1998-03-10","history":"本段教育部始于1998年3月的国家教委更名。1990年教育行政正职的法定名称为国家教育委员会主任。","src":["https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-17.pdf","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html"],"institutionId":"MOE","institutionName":"教育部"},
+{"id":"MOST","name":"科学技术部部长","short":"科学技术部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1998-03-10","history":"1998年3月由国家科学技术委员会更名。科技部在2018年、2023年机构改革中先后重新组建，部长职名沿用。","src":["https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-05-24.pdf","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://app.www.gov.cn/govdata/gov/202303/16/498041/article.html","https://paper.people.com.cn/rmlt/html/2023-05/15/content_25999947.htm"],"institutionId":"MOST","institutionName":"科学技术部"},
+{"id":"MIIT","name":"工业和信息化部部长","short":"工业和信息化部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2008-03-15","history":"2008年3月组建。划入国家发展改革委工业行业管理有关职责、原国防科工委核电管理以外的职责、信息产业部和国务院信息化工作办公室的职责。本图追溯信息产业部及邮电、电子工业两支主要前身。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html","https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-06.pdf"],"institutionId":"MIIT","institutionName":"工业和信息化部"},
+{"id":"NEAC","name":"国家民委主任","short":"国家民委主任","level":"中央","group":"国务院组成部门","region":"","kind":"single","institutionId":"NEAC","institutionName":"国家民族事务委员会"},
+{"id":"MPS","name":"公安部部长","short":"公安部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","institutionId":"MPS","institutionName":"公安部"},
+{"id":"MSS","name":"国家安全部部长","short":"国家安全部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","institutionId":"MSS","institutionName":"国家安全部"},
+{"id":"MCA","name":"民政部部长","short":"民政部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","institutionId":"MCA","institutionName":"民政部"},
+{"id":"MOJ","name":"司法部部长","short":"司法部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","institutionId":"MOJ","institutionName":"司法部"},
+{"id":"MOF","name":"财政部部长","short":"财政部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","institutionId":"MOF","institutionName":"财政部"},
+{"id":"MOHRSS","name":"人力资源和社会保障部部长","short":"人力资源和社会保障部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2008-03-15","history":"按人事部、劳动部和劳动和社会保障部三条前身记录。2008 年合并组建人力资源和社会保障部。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"],"institutionId":"MOHRSS","institutionName":"人力资源和社会保障部"},
+{"id":"MNR","name":"自然资源部部长","short":"自然资源部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"地质矿产部与国土资源部按当时机构名分列。国家海洋局、国家测绘局等并入职责另见机构改革方案。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"],"institutionId":"MNR","institutionName":"自然资源部"},
+{"id":"MEE","name":"生态环境部部长","short":"生态环境部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"依次列国务院直属的国家环境保护局、国家环境保护总局、环境保护部和生态环境部。各次改革还划入其他部门部分职责。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"],"institutionId":"MEE","institutionName":"生态环境部"},
+{"id":"MOHURD","name":"住房和城乡建设部部长","short":"住房和城乡建设部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2008-03-15","history":"建设部与 2008 年组建的住房和城乡建设部分列。王蒙徽赴湖北后于 2022 年 4 月 20 日正式免去部长职务。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"],"institutionId":"MOHURD","institutionName":"住房和城乡建设部"},
+{"id":"MOT","name":"交通运输部部长","short":"交通运输部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2008-03-15","history":"列交通部、交通运输部正职。民航、公路、水路和后来铁路有关职责整合中的其他机构负责人另见改革方案。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"],"institutionId":"MOT","institutionName":"交通运输部"},
+{"id":"MWR","name":"水利部部长","short":"水利部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1988-04-09","history":"按 1988 年重设水利部以来的行政部长连续记录。","src":["https://cn.govopendata.com/renminribao/1988/04/10/1/","https://www.gov.cn/gongbao/shuju/1988/gwyb198811.pdf#page=9"],"institutionId":"MWR","institutionName":"水利部"},
+{"id":"MARA","name":"农业农村部部长","short":"农业农村部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"原农业部和 2018 年新设农业农村部的行政部长分列。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"],"institutionId":"MARA","institutionName":"农业农村部"},
+{"id":"MOFCOM","name":"商务部部长","short":"商务部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2003-03-10","history":"2003 年组建商务部，整合原外经贸部及其他部门的内贸职责。外贸主管部门按当时名称分列，内贸系统另列商业部、物资部和国内贸易部。","src":["https://cn.govopendata.com/renminribao/2003/03/11/4/","https://lvfuyuan.mofcom.gov.cn/article/av/200912/20091206691194.shtml"],"institutionId":"MOFCOM","institutionName":"商务部"},
+{"id":"MCT","name":"文化和旅游部部长","short":"文化和旅游部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"按文化部及文化和旅游部行政首长记录。贺敬之、刘忠德从国务院正式指定代理之日起计。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"],"institutionId":"MCT","institutionName":"文化和旅游部"},
+{"id":"NHC","name":"国家卫生健康委主任","short":"国家卫生健康委主任","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"列卫生部、国家卫生和计划生育委员会、国家卫生健康委员会。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"],"institutionId":"NHC","institutionName":"国家卫生健康委员会"},
+{"id":"MVA","name":"退役军人事务部部长","short":"退役军人事务部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"2018 年始设，原由民政、人社、军委等多部门分别承担有关职责。","src":["https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html","https://www.mva.gov.cn/sy/xx/bnxx/201812/t20181218_18859.html"],"institutionId":"MVA","institutionName":"退役军人事务部"},
+{"id":"MEM","name":"应急管理部部长","short":"应急管理部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2018-03-17","history":"列国家安全生产监督管理局、国家安全生产监督管理总局和 2018 年组建的应急管理部。地震、消防、防汛等其他职责来源未逐一建岗。首任部长王玉普于 2020 年 12 月 8 日在任内逝世。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"],"institutionId":"MEM","institutionName":"应急管理部"},
+{"id":"PBOC","name":"中国人民银行行长","short":"中国人民银行行长","level":"中央","group":"国务院组成部门","region":"","kind":"single","institutionId":"PBOC","institutionName":"中国人民银行"},
+{"id":"NAO","name":"审计署审计长","short":"审计署审计长","level":"中央","group":"国务院组成部门","region":"","kind":"single","institutionId":"NAO","institutionName":"审计署"},
+{"id":"NDRC-plan","name":"国家计划委员会主任","short":"国家计委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1952-11","abolished":"1998-03-10","successor":"NDRC-dev-plan","history":"国家计委于1952年11月成立。1998年3月国务院机构改革中，更名为国家发展计划委员会。","src":["https://www.ndrc.gov.cn/fggz/jgbg/xsjw/202105/t20210528_1281646.html","https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=1","https://www.shbb.gov.cn/lsyg1/375.jhtml"],"institutionId":"NDRC-plan","institutionName":"国家计划委员会"},
+{"id":"NDRC-dev-plan","name":"国家发展计划委员会主任","short":"国家发展计划委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1998-03-10","abolished":"2003-03-10","successor":"NDRC","history":"1998年3月由国家计划委员会更名。2003年3月整合国务院体改办和国家经贸委部分职能，改组为国家发展和改革委员会。","src":["https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=1","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.ndrc.gov.cn/xwdt/xwfb/200507/t20050701_958484.html"],"institutionId":"NDRC-dev-plan","institutionName":"国家发展计划委员会"},
+{"id":"MOE-commission","name":"国家教育委员会主任","short":"国家教委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1985-06-18","abolished":"1998-03-10","successor":"MOE","history":"1985年6月全国人大常委会决定设立国家教育委员会、撤销当时的教育部。1998年3月国家教委更名为教育部。","src":["https://qspfw.moe.gov.cn/html/sublaws/20260104/23775.html","https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-17.pdf","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html"],"institutionId":"MOE-commission","institutionName":"国家教育委员会"},
+{"id":"MOST-commission","name":"国家科学技术委员会主任","short":"国家科委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1977-09","abolished":"1998-03-10","successor":"MOST","history":"国家科委曾并入中国科学院，1977年恢复。1998年3月，国家科学技术委员会更名为科学技术部。","src":["https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-05-24.pdf","https://files.sciengine.com/pdfs/1000-0224/D7B76F892DB24B11B4D65A7B885977CF.pdf","https://paper.people.com.cn/rmlt/html/2023-05/15/content_25999947.htm"],"institutionId":"MOST-commission","institutionName":"国家科学技术委员会"},
+{"id":"MIIT-posts","name":"邮电部部长","short":"邮电部部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1973-03","abolished":"1998-03-10","successor":"MIIT-information","history":"本段沿用1973年恢复的邮电部。1998年邮电部与电子工业部相关行政职责整合组建信息产业部。邮政业务的后续机构另有沿革。","src":["https://zh.wikisource.org/wiki/国务院、中央军委关于调整邮电体制问题的通知","https://www.gov.cn/zhengce/pdfFile/1973_PDF.pdf","https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-06.pdf"],"institutionId":"MIIT-posts","institutionName":"邮电部"},
+{"id":"MIIT-machinery-electronics","name":"机械电子工业部部长","short":"机械电子工业部部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1988-04","abolished":"1993-03-22","successor":"MIIT-electronics","history":"1988年由国家机械工业委员会与电子工业部合并组建。1993年分设机械工业部、电子工业部，本图沿电子工业一支连接信息产业部。","src":["https://finance.people.com.cn/n/2013/0311/c1004-20742737-3.html","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf"],"institutionId":"MIIT-machinery-electronics","institutionName":"机械电子工业部"},
+{"id":"MIIT-electronics","name":"电子工业部部长","short":"电子工业部部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1993-03-22","abolished":"1998-03-10","successor":"MIIT-information","history":"本段电子工业部于1993年由机械电子工业部分设。1998年与邮电部相关行政职责整合组建信息产业部。","src":["https://www.shbb.gov.cn/lsyg1/376.jhtml","https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-06.pdf","https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf"],"institutionId":"MIIT-electronics","institutionName":"电子工业部"},
+{"id":"MIIT-information","name":"信息产业部部长","short":"信息产业部部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","established":"1998-03-10","abolished":"2008-03-15","successor":"MIIT","history":"1998年组建信息产业部，统管电子信息产品制造业、通信业和软件业等。2008年信息产业部的职责划入工业和信息化部。","src":["https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-07-06.pdf","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html"],"institutionId":"MIIT-information","institutionName":"信息产业部"},
+{"id":"PERSON","name":"人事部部长","short":"人事部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1988-04-09","abolished":"2008-03-15","successor":"MOHRSS","history":"按人事部、劳动部和劳动和社会保障部三条前身记录。2008 年合并组建人力资源和社会保障部。","src":["https://cn.govopendata.com/renminribao/1988/04/10/1/","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"],"institutionId":"PERSON","institutionName":"人事部"},
+{"id":"LAB","name":"劳动部部长","short":"劳动部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1988-04-09","abolished":"1998-03-10","successor":"LABSS","history":"按人事部、劳动部和劳动和社会保障部三条前身记录。2008 年合并组建人力资源和社会保障部。","src":["https://cn.govopendata.com/renminribao/1988/04/10/1/","https://www.shbb.gov.cn/lsyg1/375.jhtml"],"institutionId":"LAB","institutionName":"劳动部"},
+{"id":"LABSS","name":"劳动和社会保障部部长","short":"劳动和社会保障部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1998-03-10","abolished":"2008-03-15","successor":"MOHRSS","history":"按人事部、劳动部和劳动和社会保障部三条前身记录。2008 年合并组建人力资源和社会保障部。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"],"institutionId":"LABSS","institutionName":"劳动和社会保障部"},
+{"id":"GEO","name":"地质矿产部部长","short":"地质矿产部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","abolished":"1998-03-10","successor":"LANDR","history":"地质矿产部与国土资源部按当时机构名分列。国家海洋局、国家测绘局等并入职责另见机构改革方案。","src":["https://www.hunan.gov.cn/szf/hnzb_18/zb9506/202106/19450896/files/24a6c9650cba44e79976e1fd5d576ace.pdf","https://www.shbb.gov.cn/lsyg1/375.jhtml"],"institutionId":"GEO","institutionName":"地质矿产部"},
+{"id":"LANDR","name":"国土资源部部长","short":"国土资源部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1998-03-10","abolished":"2018-03-17","successor":"MNR","history":"地质矿产部与国土资源部按当时机构名分列。国家海洋局、国家测绘局等并入职责另见机构改革方案。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"],"institutionId":"LANDR","institutionName":"国土资源部"},
+{"id":"ENVPR","name":"环境保护部部长","short":"环境保护部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2008-03-15","abolished":"2018-03-17","successor":"MEE","history":"依次列国务院直属的国家环境保护局、国家环境保护总局、环境保护部和生态环境部。各次改革还划入其他部门部分职责。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html","https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"],"institutionId":"ENVPR","institutionName":"环境保护部"},
+{"id":"CONSTR","name":"建设部部长","short":"建设部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1988-04-09","abolished":"2008-03-15","successor":"MOHURD","history":"建设部与 2008 年组建的住房和城乡建设部分列。王蒙徽赴湖北后于 2022 年 4 月 20 日正式免去部长职务。","src":["https://cn.govopendata.com/renminribao/1988/04/10/1/","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"],"institutionId":"CONSTR","institutionName":"建设部"},
+{"id":"TRANS","name":"交通部部长","short":"交通部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","abolished":"2008-03-15","successor":"MOT","history":"列交通部、交通运输部正职。民航、公路、水路和后来铁路有关职责整合中的其他机构负责人另见改革方案。","src":["https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html","https://cn.govopendata.com/renminribao/1984/07/08/4/"],"institutionId":"TRANS","institutionName":"交通部"},
+{"id":"AGR","name":"农业部部长","short":"农业部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1988-04-09","abolished":"2018-03-17","successor":"MARA","history":"原农业部和 2018 年新设农业农村部的行政部长分列。","src":["https://cn.govopendata.com/renminribao/1988/04/10/1/","https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"],"institutionId":"AGR","institutionName":"农业部"},
+{"id":"ECOFT","name":"对外经济贸易部部长","short":"对外经济贸易部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","abolished":"1993-03-22","successor":"FTECO","history":"2003 年组建商务部，整合原外经贸部及其他部门的内贸职责。外贸主管部门按当时名称分列，内贸系统另列商业部、物资部和国内贸易部。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.gov.cn/gongbao/shuju/1985/gwyb198509.pdf"],"institutionId":"ECOFT","institutionName":"对外经济贸易部"},
+{"id":"FTECO","name":"对外贸易经济合作部部长","short":"对外贸易经济合作部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"1993-03-22","abolished":"2003-03-10","successor":"MOFCOM","history":"2003 年组建商务部，整合原外经贸部及其他部门的内贸职责。外贸主管部门按当时名称分列，内贸系统另列商业部、物资部和国内贸易部。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://cn.govopendata.com/renminribao/2003/03/11/4/","https://upload.wikimedia.org/wikipedia/commons/7/70/中华人民共和国全国人民代表大会常务委员会公报2003年第2号.pdf"],"institutionId":"FTECO","institutionName":"对外贸易经济合作部"},
+{"id":"CULT","name":"文化部部长","short":"文化部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","abolished":"2018-03-17","successor":"MCT","history":"按文化部及文化和旅游部行政首长记录。贺敬之、刘忠德从国务院正式指定代理之日起计。","src":["https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://treaty.mfa.gov.cn/tykfiles/20180718/1531876667145.pdf","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"],"institutionId":"CULT","institutionName":"文化部"},
+{"id":"HEALTH","name":"卫生部部长","short":"卫生部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","abolished":"2013-03-14","successor":"NHFPC","history":"列卫生部、国家卫生和计划生育委员会、国家卫生健康委员会。","src":["https://jjjcz.mee.gov.cn/djfg/gjflfg/flgfxwj/201303/t20130301_444596.html","https://www.gov.cn/gongbao/shuju/1987/gwyb198708.pdf"],"institutionId":"HEALTH","institutionName":"卫生部"},
+{"id":"NHFPC","name":"国家卫生和计划生育委员会主任","short":"国家卫生和计划生育委员会主任","level":"中央","group":"国务院组成部门","region":"","kind":"single","established":"2013-03-14","abolished":"2018-03-17","successor":"NHC","history":"列卫生部、国家卫生和计划生育委员会、国家卫生健康委员会。","src":["https://jjjcz.mee.gov.cn/djfg/gjflfg/flgfxwj/201303/t20130301_444596.html","https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html","https://www.mod.gov.cn/gfbw/sy/tt_214026/4846586.html"],"institutionId":"NHFPC","institutionName":"国家卫生和计划生育委员会"},
+{"id":"REFORM","name":"国家经济体制改革委员会主任","short":"国家体改委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1982-03-08","abolished":"1998-03-10","history":"1982年全国人大常委会决定设立国家经济体制改革委员会。1998年3月改为国务院高层次议事机构，退出国务院组成部门序列。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://upload.wikimedia.org/wikipedia/commons/e/e6/中华人民共和国全国人民代表大会常务委员会公报1982年第1号.pdf"],"institutionId":"REFORM","institutionName":"国家经济体制改革委员会"},
+{"id":"DEFSCI-1982","name":"国防科学技术工业委员会主任","short":"国防科工委主任（双重领导）","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1982-08-23","abolished":"1998-03-10","successor":"DEFSCI-1998","history":"1982年在国务院、中央军委领导下设立。1998年改革后重新组建同名的国务院组成部门，原委员会的装备管理职能同时调整。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://upload.wikimedia.org/wikipedia/commons/9/9b/中华人民共和国全国人民代表大会常务委员会公报1982年第3号.pdf","https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/ywzt_675099/wzzt_675579/2296_675789/200207/t20020705_9288314.shtml"],"institutionId":"DEFSCI-1982","institutionName":"国防科学技术工业委员会（1982–1998）"},
+{"id":"ENERGY-1988","name":"能源部部长","short":"能源部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1988-04-09","abolished":"1993-03-22","history":"1988年组建能源部。1993年撤销能源部，分别组建电力工业部和煤炭工业部。","src":["https://www.gov.cn/gongbao/shuju/1988/gwyb198811.pdf","https://upload.wikimedia.org/wikipedia/commons/7/74/中华人民共和国全国人民代表大会常务委员会公报1988年第3号.pdf","https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://politics.people.com.cn/n1/2026/0507/c461001-40714663.html"],"institutionId":"ENERGY-1988","institutionName":"能源部"},
+{"id":"RAILWAYS","name":"铁道部部长","short":"铁道部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1975-01","abolished":"2013-03-14","history":"1975年1月铁道和交通两部分设，恢复设立铁道部。2013年国务院机构改革将铁路发展规划和政策职责划入交通运输部，另组建国家铁路局和中国铁路总公司，实行铁路政企分开。","src":["https://www.xinhuanet.com/2013lh/2013-03/14/c_115030793.htm","https://source.nra.gov.cn/xwzx/xwxx/xwlb/202204/t20220405_279346.shtml","https://static.sse.com.cn/disclosure/bond/announcement/corporate/c/new/2023-09-25/127999_20230925_BAT7.pdf"],"institutionId":"RAILWAYS","institutionName":"铁道部"},
+{"id":"AEROSPACE-1988","name":"航空航天工业部部长","short":"航空航天工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1988-04-09","abolished":"1993-03-22","history":"1988年在航空工业部、航天工业部基础上组建，1993年撤销，分别成立中国航空工业总公司和中国航天工业总公司。","src":["https://www.gov.cn/gongbao/shuju/1988/gwyb198811.pdf","https://upload.wikimedia.org/wikipedia/commons/7/74/中华人民共和国全国人民代表大会常务委员会公报1988年第3号.pdf","https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://file.spacechina.com/n25/n142/n152/n174/n4548/c24864/content.html"],"institutionId":"AEROSPACE-1988","institutionName":"航空航天工业部"},
+{"id":"METALLURGY","name":"冶金工业部部长","short":"冶金工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1998-03-10","history":"1998年撤销冶金工业部，另设国家经贸委管理的国家冶金工业局。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.gov.cn/gongbao/shuju/1998/gwyb199817.pdf"],"institutionId":"METALLURGY","institutionName":"冶金工业部"},
+{"id":"CHEMICAL","name":"化学工业部部长","short":"化学工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1998-03-10","history":"1998年撤销化学工业部，将有关职能转入新设的国家石油和化学工业局等机构。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.gov.cn/gongbao/shuju/1998/gwyb199817.pdf"],"institutionId":"CHEMICAL","institutionName":"化学工业部"},
+{"id":"LIGHTIND","name":"轻工业部部长","short":"轻工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1993-03-22","history":"1993年撤销轻工业部，组建中国轻工总会。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://zh.wikisource.org/zh-hans/国务院办公厅关于印发中国轻工总会机构组建方案的通知"],"institutionId":"LIGHTIND","institutionName":"轻工业部"},
+{"id":"TEXTILES","name":"纺织工业部部长","short":"纺织工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1993-03-22","history":"1993年撤销纺织工业部，组建中国纺织总会。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://zh.wikisource.org/wiki/国务院办公厅关于印发中国纺织总会机构组建方案的通知"],"institutionId":"TEXTILES","institutionName":"纺织工业部"},
+{"id":"FORESTRY","name":"林业部部长","short":"林业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1998-03-10","history":"1998年撤销林业部，设立国务院直属机构国家林业局。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3096/site/attach/zfgb/199905.pdf"],"institutionId":"FORESTRY","institutionName":"林业部"},
+{"id":"COMMERCE-1988","name":"商业部部长","short":"商业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1993-03-22","successor":"DOMTRADE","history":"1993年撤销商业部和物资部，组建国内贸易部。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://cpc.people.com.cn/n1/2020/0821/c87393-31830942.html"],"institutionId":"COMMERCE-1988","institutionName":"商业部"},
+{"id":"MATERIALS-1988","name":"物资部部长","short":"物资部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1988-04-09","abolished":"1993-03-22","successor":"DOMTRADE","history":"1988年组建物资部。1993年撤销物资部和商业部，组建国内贸易部。","src":["https://www.gov.cn/gongbao/shuju/1988/gwyb198811.pdf","https://upload.wikimedia.org/wikipedia/commons/7/74/中华人民共和国全国人民代表大会常务委员会公报1988年第3号.pdf","https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://finance.cnr.cn/gundong/201303/t20130318_512176527_1.shtml"],"institutionId":"MATERIALS-1988","institutionName":"物资部"},
+{"id":"BROADCAST-1986","name":"广播电影电视部部长","short":"广播电影电视部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1986-01-20","abolished":"1998-03-10","history":"1986年由广播电视部改称广播电影电视部。1998年改组为国家广播电影电视总局。","src":["https://www.gov.cn/gongbao/shuju/1986/gwyb198602.pdf","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://zh.wikisource.org/zh-hans/国务院办公厅关于印发国家广播电影电视总局职能配置内设机构和人员编制规定的通知"],"institutionId":"BROADCAST-1986","institutionName":"广播电影电视部"},
+{"id":"SPORTS","name":"国家体育运动委员会主任","short":"国家体委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"abolished":"1998-03-10","history":"1998年国家体委改组为国家体育总局，伍绍祖随后转任总局局长。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.sport.gov.cn/n20001280/n20745751/n20767277/c21492636/content.html"],"institutionId":"SPORTS","institutionName":"国家体育运动委员会"},
+{"id":"SETC","name":"国家经济贸易委员会主任","short":"国家经贸委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1993-03-22","abolished":"2003-03-10","history":"1993年在国务院经济贸易办公室基础上组建。2003年撤销，其职能由国家发改委、国务院国资委、商务部等承接。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://upload.wikimedia.org/wikipedia/commons/7/70/中华人民共和国全国人民代表大会常务委员会公报2003年第2号.pdf","https://www.ndrc.gov.cn/xwdt/xwfb/200507/t20050701_958484.html","https://chinawto.mofcom.gov.cn/article/dh/cyjieshao/201410/20141000767833.shtml"],"institutionId":"SETC","institutionName":"国家经济贸易委员会"},
+{"id":"DOMTRADE","name":"国内贸易部部长","short":"国内贸易部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1993-03-22","abolished":"1998-03-10","history":"1993年合并商业部和物资部组建。1998年撤销，组建由国家经贸委管理的国家国内贸易局。 相关国内贸易职责于2003年整合入商务部。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.gov.cn/gongbao/shuju/1998/gwyb199817.pdf"],"institutionId":"DOMTRADE","institutionName":"国内贸易部"},
+{"id":"MACHINERY-1993","name":"机械工业部部长","short":"机械工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1993-03-22","abolished":"1998-03-10","history":"1993年撤销机械电子工业部，分别组建机械工业部和电子工业部。1998年撤销机械工业部，另设国家机械工业局。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.gov.cn/gongbao/shuju/1998/gwyb199817.pdf"],"institutionId":"MACHINERY-1993","institutionName":"机械工业部"},
+{"id":"COAL-1993","name":"煤炭工业部部长","short":"煤炭工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1993-03-22","abolished":"1998-03-10","history":"1993年撤销能源部，恢复组建煤炭工业部。1998年撤销煤炭工业部，另设国家煤炭工业局。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.gov.cn/gongbao/shuju/1998/gwyb199817.pdf","https://cpc.people.com.cn/n1/2022/0619/c64387-32450092.html"],"institutionId":"COAL-1993","institutionName":"煤炭工业部"},
+{"id":"POWER-1993","name":"电力工业部部长","short":"电力工业部长","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1993-03-22","abolished":"1998-03-10","history":"1993年撤销能源部，恢复组建电力工业部。1998年机构改革撤销电力工业部，将政府职能和电力企业经营职责分开。","src":["https://www.gov.cn/gongbao/shuju/1993/gwyb199310.pdf","https://www.shbb.gov.cn/lsyg1/376.jhtml","https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.ee.sdu.edu.cn/info/1569/12364.htm"],"institutionId":"POWER-1993","institutionName":"电力工业部"},
+{"id":"DEFSCI-1998","name":"国防科学技术工业委员会主任","short":"国防科工委主任（国务院）","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1998-03-10","abolished":"2008-03-15","history":"1998年重新组建，负责国防科技工业的行业管理。2008年除核电管理外的职责进入工业和信息化部，组建由工信部管理的国家国防科技工业局。","src":["https://www.shbb.gov.cn/lsyg1/375.jhtml","https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737259.html","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html","https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/ywzt_675099/wzzt_675579/2296_675789/200207/t20020705_9288314.shtml","https://upload.wikimedia.org/wikipedia/commons/d/d3/中华人民共和国全国人民代表大会常务委员会公报2008年第3号.pdf"],"institutionId":"DEFSCI-1998","institutionName":"国防科学技术工业委员会（1998–2008）"},
+{"id":"FAMILY-1981","name":"国家计划生育委员会主任","short":"国家计生委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"1981-03-06","abolished":"2003-03-10","successor":"POP-FAMILY","history":"1981年全国人大常委会决定设立国家计划生育委员会。2003年3月更名为国家人口和计划生育委员会。","src":["https://upload.wikimedia.org/wikipedia/commons/7/70/中华人民共和国全国人民代表大会常务委员会公报2003年第2号.pdf","https://www.ndrc.gov.cn/xwdt/xwfb/200507/t20050701_958484.html","https://upload.wikimedia.org/wikipedia/commons/4/43/State_Council_Gazette_-_1981_-_Issue_03.pdf"],"institutionId":"FAMILY-1981","institutionName":"国家计划生育委员会"},
+{"id":"POP-FAMILY","name":"国家人口和计划生育委员会主任","short":"国家人口计生委主任","group":"国务院组成部门","level":"中央","kind":"single","region":"","historic":true,"established":"2003-03-10","abolished":"2013-03-14","successor":"NHFPC","history":"2003年由国家计划生育委员会更名。2013年计划生育管理和服务职责并入国家卫生和计划生育委员会，研究拟订人口发展战略、规划及人口政策的职责划入国家发展改革委。","src":["https://upload.wikimedia.org/wikipedia/commons/7/70/中华人民共和国全国人民代表大会常务委员会公报2003年第2号.pdf","https://www.ndrc.gov.cn/xwdt/xwfb/200507/t20050701_958484.html","https://www.xinhuanet.com/2013lh/2013-03/14/c_115030793.htm","https://www.xinhuanet.com/2013lh/2013-03/14/c_115030825_2.htm"],"institutionId":"POP-FAMILY","institutionName":"国家人口和计划生育委员会"},
+{"id":"MOINS","name":"监察部部长","short":"监察部部长","level":"中央","group":"国务院组成部门","region":"","kind":"single","successor":"NSC","established":"1986-12","abolished":"2018-03-17","history":"1986年决定恢复设立监察部。2018年国务院机构改革方案决定将监察部并入国家监察委员会。","src":["https://www.ccdi.gov.cn/xxgkn/lsyg/202409/t20240930_379020.html","https://www.cac.gov.cn/2018-03/18/c_1122552663.htm"],"institutionId":"MOINS","institutionName":"监察部"},
+{"id":"ENVAG","name":"国家环境保护局局长","short":"国家环境保护局局长","level":"中央","group":"部委历史前身","region":"","kind":"single","established":"1988-04","abolished":"1998-03","successor":"ENVGA","history":"依次列国务院直属的国家环境保护局、国家环境保护总局、环境保护部和生态环境部。各次改革还划入其他部门部分职责。","src":["https://www.mee.gov.cn/gkml/sthjbgw/qt/201310/t20131009_261311.htm","https://cn.govopendata.com/renminribao/1998/04/01/5/"],"institutionId":"ENVAG","institutionName":"国家环境保护局"},
+{"id":"ENVGA","name":"国家环境保护总局局长","short":"国家环境保护总局局长","level":"中央","group":"部委历史前身","region":"","kind":"single","established":"1998-03","abolished":"2008-03","successor":"ENVPR","history":"依次列国务院直属的国家环境保护局、国家环境保护总局、环境保护部和生态环境部。各次改革还划入其他部门部分职责。","src":["https://cn.govopendata.com/renminribao/1998/04/01/5/","https://www.ndrc.gov.cn/fggz/tzgg/ggkx/200803/t20080317_1035700.html"],"institutionId":"ENVGA","institutionName":"国家环境保护总局"},
+{"id":"SAFE","name":"国家安全生产监督管理局局长","short":"国家安全生产监督管理局局长","level":"中央","group":"部委历史前身","region":"","kind":"single","established":"2001-02","abolished":"2005-02","successor":"SAFEGA","history":"列国家安全生产监督管理局、国家安全生产监督管理总局和 2018 年组建的应急管理部。地震、消防、防汛等其他职责来源未逐一建岗。首任部长王玉普于 2020 年 12 月 8 日在任内逝世。","src":["https://cn.govopendata.com/renminribao/2001/02/27/2/","https://www.gov.cn/zhengce/pdfFile/2005_PDF.pdf"],"institutionId":"SAFE","institutionName":"国家安全生产监督管理局"},
+{"id":"SAFEGA","name":"国家安全生产监督管理总局局长","short":"国家安全生产监督管理总局局长","level":"中央","group":"部委历史前身","region":"","kind":"single","established":"2005-02","abolished":"2018-03","successor":"MEM","history":"列国家安全生产监督管理局、国家安全生产监督管理总局和 2018 年组建的应急管理部。地震、消防、防汛等其他职责来源未逐一建岗。首任部长王玉普于 2020 年 12 月 8 日在任内逝世。","src":["https://www.gov.cn/zhengce/pdfFile/2005_PDF.pdf","https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_ad2400529211453dbda6e8ac7e426b5a.html"],"institutionId":"SAFEGA","institutionName":"国家安全生产监督管理总局"},
 {"id":"BJ-sec","name":"北京市委书记","short":"北京·书记","level":"省级","group":"华北","region":"北京","kind":"sec"},
 {"id":"BJ-gov","name":"北京市长","short":"北京·市长","level":"省级","group":"华北","region":"北京","kind":"gov"},
 {"id":"TJ-sec","name":"天津市委书记","short":"天津·书记","level":"省级","group":"华北","region":"天津","kind":"sec"},
@@ -748,9 +749,9 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 {"id":"t244","post":"CMCM","person":"张升民","start":"2017-10-25","startP":"d","end":"2025-10-23","endP":"d","reason":"transfer","note":"→ 中央军委副主席","src":["https://news.ifeng.com/c/8nhqn762mJf"],"conf":"high"},
 {"id":"t245","post":"CMCM","person":"李尚福","start":"2022-10-23","startP":"d","end":"2024-02-26","endP":"d","reason":"probe","note":"2023年8月31日立案。2024年2月26日公开报道显示其已从国防部官网中共中央军委名单撤下。党内军委的正式卸任日期未披露。","src":["https://cpc.people.com.cn/20th/gb/n1/2022/1024/c448334-32550105.html","https://china.caixin.com/2024-02-26/102169156.html","https://www.mod.gov.cn/gfbw/qwfb/16319113.html","https://news.ifeng.com/c/8U99r1aeL9f"],"conf":"medium","endEarliest":"2023-08-31","probeDate":"2023-08-31","probeLabel":"后续披露已立案审查调查","probeAction":"被立案审查调查（日期据后来公布的通报）"},
 {"id":"t246","post":"CMCM","person":"刘振立","start":"2022-10-23","startP":"d","end":"2026-09-21","endP":"d","reason":"probe","note":"1月24日公布立案，8月28日免去国家军委职务。中共中央9月21日公布开除党籍决定，此处按该通报日记。","src":["https://cpc.people.com.cn/20th/gb/n1/2022/1024/c448334-32550105.html","https://www3.xinhuanet.com/politics/20260921/ed84cef8e5ad411e9ebf80c5f43e375e/c.html","https://www.mofcom.gov.cn/xwfb/ldrhd/art/2026/art_fb8c81bfc5fa4e31a625d097c890fb8c.html","https://www.news.cn/politics/20260124/c4f8ab545e844757b1986e8a1c7ade0a/c.html","https://cpc.people.com.cn/n1/2026/0829/c64094-40788423.html","https://www.news.cn/20260921/45d181bd2f6041e0bd1a653a3274d03e/c.html"],"conf":"high","probeDate":"2026-01-24"},
-{"id":"t247","post":"MFA","person":"王毅","start":"2013-03-16","startP":"d","end":"2022-12-30","endP":"d","reason":"transfer","note":"专任中央外办主任","src":["https://paper.people.com.cn/rmrbwap/html/2022-12/31/nw.D110000renmrb_20221231_5-01.htm"],"conf":"high"},
-{"id":"t248","post":"MFA","person":"秦刚","start":"2022-12-30","startP":"d","end":"2023-07-25","endP":"d","reason":"removed","note":"免职，未公布原因","src":["https://paper.people.com.cn/rmrbwap/html/2022-12/31/nw.D110000renmrb_20221231_5-01.htm","https://news.ifeng.com/c/8U99r1aeL9f"],"conf":"high"},
-{"id":"t249","post":"MFA","person":"王毅","start":"2023-07-25","startP":"d","end":null,"endP":null,"reason":null,"note":"再任外长","src":["https://news.ifeng.com/c/8U99r1aeL9f"],"conf":"high"},
+{"id":"t247","post":"MFA","person":"王毅","start":"2013-03-16","startP":"d","end":"2022-12-30","endP":"d","reason":"transfer","note":"专任中央外办主任","src":["https://www.spp.gov.cn/tt/202212/t20221230_597299.shtml","https://paper.people.com.cn/rmrbwap/html/2022-12/31/nw.D110000renmrb_20221231_5-01.htm"],"conf":"high"},
+{"id":"t248","post":"MFA","person":"秦刚","start":"2022-12-30","startP":"d","end":"2023-07-25","endP":"d","reason":"removed","note":"免职，未公布原因","src":["https://www.spp.gov.cn/tt/202212/t20221230_597299.shtml","https://www.spp.gov.cn/spp/tt/202307/t20230725_622579.shtml","https://paper.people.com.cn/rmrbwap/html/2022-12/31/nw.D110000renmrb_20221231_5-01.htm","https://news.ifeng.com/c/8U99r1aeL9f"],"conf":"high"},
+{"id":"t249","post":"MFA","person":"王毅","start":"2023-07-25","startP":"d","end":null,"endP":null,"reason":null,"note":"再任外长","src":["https://www.spp.gov.cn/spp/tt/202307/t20230725_622579.shtml","https://news.ifeng.com/c/8U99r1aeL9f"],"conf":"high"},
 {"id":"t250","post":"MND","person":"魏凤和","start":"2018-03-19","startP":"d","end":"2023-03-12","endP":"d","reason":"exit","note":"","src":["https://www.12371.cn/special/2023qglh/leaders/"],"conf":"high"},
 {"id":"t251","post":"MND","person":"李尚福","start":"2023-03-12","startP":"d","end":"2023-10-24","endP":"d","reason":"probe","note":"免职；2024-06-27 开除党籍","src":["https://paper.people.com.cn/rmrb/html/2023-10/25/nw.D110000renmrb_20231025_3-04.htm","https://news.ifeng.com/c/8U99r1aeL9f"],"conf":"high"},
 {"id":"t252","post":"MND","person":"董军","start":"2023-12-29","startP":"d","end":null,"endP":null,"reason":null,"note":"","src":["https://m.thepaper.cn/newsDetail_forward_25836918"],"conf":"high"},
@@ -1738,6 +1739,7 @@ function clean(kind,r){
     o.name=String(r.name||'').slice(0,40);o.short=o.name;o.level=r.level==='中央'?'中央':'省级';
     o.group=GORDER.includes(r.group)?r.group:'其他';o.region=String(r.region||'').slice(0,10);o.kind=['sec','gov','multi'].includes(r.kind)?r.kind:'single';
     for(const key of ['established','abolished'])if(key in r)o[key]=validDate(r[key])?r[key]:null;
+    for(const key of ['institutionId','institutionName'])if(key in r)o[key]=String(r[key]||'').slice(0,80);
     if('history' in r)o.history=String(r.history||'').slice(0,800);
     if('successor' in r)o.successor=String(r.successor||'').slice(0,40);
     if('src' in r)o.src=(Array.isArray(r.src)?r.src:[]).filter(okUrl);
@@ -1832,7 +1834,7 @@ function header(){
   const starts=D.tenures.filter(t=>inWin(t.start)).length;
   $('#headline').textContent='中国高级官员任职变动追踪';
   const reviewed=base.meta.reviewedAt?' · 最近核对 '+fmt(base.meta.reviewedAt):'';
-  $('#sub').textContent=`资料截至 ${fmt(D.asOf)}${reviewed}。收录 ${D.posts.length} 个中央与省级岗位。可从 1990 年起查任期和同地任职关系，各岗位已收录的年份不同。`;
+  $('#sub').textContent=`资料截至 ${fmt(D.asOf)}${reviewed}。收录 ${D.posts.length} 个中央与省级岗位。可从 1990 年起查任期、同机构和同省市任职关系，各岗位已收录的年份不同。`;
   const k=[[provC+' / '+prov.length,'有换任记录的省级党政正职'],[starts,firstYear+' 年以来开始的任期'],[D.tenures.length,'收录任期'],[D.byPerson.size,'涉及人物']];
   $('#kpis').innerHTML=k.map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 }
@@ -2052,7 +2054,7 @@ function openPerson(name){
   $('#dbody').innerHTML=`<h3>${esc(name)}</h3><p class="note">${ts.length} 段任期 · 点任一来源打开原文</p><ol>${ts.map(t=>`<li><b>${esc(D.P.get(t.post)?.name||t.post)}</b><br><span class="note">${esc(tenureDates(t))} · ${esc(sLab(t))}${t.conf==='medium'?' · 可信度中':''}${t.origin&&t.origin!=='base'?' · '+esc(t.origin)+'追加':''}</span>${t.note?`<br>${esc(t.note)}`:''}<br>${sourceLinks(t.src)}</li>`).join('')}</ol>${ev.length?`<h4>相关事件</h4><ul>${ev.map(e=>`<li>${fmt(e.date)} · ${esc(EVENT_LABEL[e.type]||'其他')}<br>${esc(e.title)}<br>${sourceLinks(e.src)}</li>`).join('')}</ul>`:''}`;
   const relationLink=document.createElement('a');
   relationLink.href=relationUrl(name);
-  relationLink.textContent='查看同省市任职关系 →';
+  relationLink.textContent='查看同机构与省市任职关系 →';
   relationLink.addEventListener('click',closeDrawer);
   $('#dbody h3').after(relationLink);
   $('#drawer').showModal();
@@ -2067,6 +2069,7 @@ function about(params=new URLSearchParams()){
   const wikiOnly=D.tenures.filter(t=>t.src?.length&&t.src.every(u=>okUrl(u)&&new URL(u).hostname==='en.wikipedia.org'));
   const wikiHigh=wikiOnly.filter(t=>t.conf==='high').length;
   $('#aboutx').innerHTML=`<p><b>范围</b>　${esc(base.meta.scope)} 可查询 ${fmt(W0)} 至 ${fmt(base.meta.asOf)}。在起点已任职的人保留实际到任日期。省级书记与政府首长的早期任期参考王贤彬、徐现祥（2013）整理的<a href="https://gitee.com/liuz223/IRE/blob/master/README.md" target="_blank" rel="noopener">岭南学院地方官员数据库</a>，其后部分任期补自蒋俊彦（2018）的<a href="https://www.junyanjiang.com/data.html" target="_blank" rel="noopener">中国政治精英数据库（CPED）</a>。两套资料均使用明确记载的任期起止，研究结束时仍在任的记录另查离任出处。中央岗位按历届党内领导机构、国家机构、国务院及其组成部门和中共中央军委的实名任期收录。中央政治局委员与常委分列，委员栏仅计正式委员。改革前后的机构分别使用当时的名称，已核实的前身和后续岗位可在下方沿革中查阅。部分省份在 2015 年至 2021 年间仍有缺口，快照区分当时尚未设立、已经撤并及任职记录缺载。${D.asOf!==base.meta.asOf?'本机追加后的资料截止日为 '+fmt(D.asOf)+'。':''}</p>
+<p><b>中央任职关系</b>　关系图按任职时的机构匹配。国务院领导成员组包括总理、副总理、国务委员和秘书长。每个部委单列，改革前后的岗位按页面所列机构分期。中央政治局委员与常委均在中央政治局组内比较。同期表示所列任期在查询范围内有重叠。<a href="https://www.mee.gov.cn/zcwj/gwywj/202403/t20240312_1068167.shtml" target="_blank" rel="noopener">国务院组织法</a></p>
 <p><b>市级履历</b>　“任职关系”另选部分城市的历史履历作同地匹配。这些记录单列于关系视图，岗位时间轴和首页统计仍按中央和省级岗位计算。</p>
 <p><b>日期口径</b>　党委书记取中央决定公布日或宣布会议日。政府首长取人大常委会任命代理职务之日，当选日见备注。部委首长取全国人大或其常委会决定任免的日期，代理职务按公开决定另记。仅知年月的日期按月显示，条带按月中定位。只能确定卸任范围时，时间轴标出可能的离任区间，快照按最早与最晚卸任日期判断。未注明结束日期表示资料中未记载离任日期。快照分别标注调查通报、停职检查和事后披露的立案日期，岗位的法定免职另计。</p>
 <p><b>结束原因</b>　“调任/转岗”指已公布新职务。“离任/另有任用”包括到龄、转任人大政协或去向未公布。调查、免职、开除、起诉和审判分别按相应公告记载。原资料部分任期将审查调查或其后处分归为“被查”，已知调查日期的记录单独显示通报日。</p>
@@ -2099,8 +2102,9 @@ function postOptions(){
 }
 
 const DAY=86400000;
-function relationUrl(person,area='',kind=''){
+function relationUrl(person,area='',kind='',scope='all'){
   const query=new URLSearchParams({person});
+  if(scope!=='all')query.set('scope',scope);
   if(area)query.set('area',area);
   if(kind)query.set('kind',kind);
   return '#relations?'+query;
@@ -2111,31 +2115,48 @@ function dateBounds(value){
   return [Date.UTC(year,month-1,1),Date.UTC(year,month,0)];
 }
 function relationSpan(a,b){
-  const startLow=Math.max(a.s[0],b.s[0]),startHigh=Math.max(a.s[1],b.s[1]);
+  const startLow=Math.max(T0,a.s[0],b.s[0]),startHigh=Math.max(T0,a.s[1],b.s[1]);
   const endLow=Math.min(a.e[0],b.e[0]),endHigh=Math.min(a.e[1],b.e[1]);
   if(startHigh<endLow)return {kind:'overlap',from:startHigh,to:endLow-DAY,approx:startLow!==startHigh||endLow!==endHigh};
-  if(startLow>=endHigh)return {kind:'successive'};
+  if(a.e[1]<=b.s[0])return {kind:'successive',first:a.person};
+  if(b.e[1]<=a.s[0])return {kind:'successive',first:b.person};
+  // For an exclusive post, a documented handover month establishes the order.
+  if(a.scope==='institution'&&a.post===b.post&&D.P.get(a.post)?.kind==='single'){
+    const [first,next]=a.s[0]<=b.s[0]?[a,b]:[b,a];
+    if(first.s[1]<next.s[0]&&first.end===next.start&&first.end.length===7){
+      return {kind:'successive',first:first.person,handoverMonth:first.end};
+    }
+  }
   return {kind:'uncertain'};
 }
-function localCareers(){
-  const records=D.tenures.flatMap(t=>{
+function relationCareers(){
+  const records=[];
+  for(const t of D.tenures){
     const p=D.P.get(t.post);
-    return p.level==='省级'&&p.region?[{...t,role:p.name,place:p.region}]:[];
-  });
-  for(const row of base.cityCareers||[])records.push(row);
-  return records.map(r=>({...r,...(D.bounds.get(r.id)||{s:dateBounds(r.start),e:r.end?dateBounds(r.end):[D.lastDay+DAY,D.lastDay+DAY]})}));
+    const central=p.level==='中央';
+    const place=central?p.institutionName||p.name:p.region;
+    if(place)records.push({...t,role:p.name,place,scope:central?'institution':'geography',
+      unit:central?'institution:'+(p.institutionId||p.id):'geography:'+place,...D.bounds.get(t.id)});
+  }
+  for(const r of base.cityCareers||[]){
+    records.push({...r,scope:'geography',unit:'geography:'+r.place,s:dateBounds(r.start),
+      e:r.end?dateBounds(r.end):[D.lastDay+DAY,D.lastDay+DAY]});
+  }
+  return records.filter(r=>r.e[1]>T0&&r.s[0]<=D.lastDay&&r.s[0]<r.e[1]);
 }
-const relLabels={overlap:'同期任职',successive:'先后任职',uncertain:'月份不足以判定'};
-function relationPairHtml(pair){
-  const {a,b,span}=pair,low=Math.min(a.s[0],b.s[0]),high=Math.max(a.e[1],b.e[1]);
+const relLabels={overlap:'同期任职',successive:'先后任职',uncertain:'日期不足以判定'};
+function relationPairHtml({a,b,span}){
   const dayText=d=>new Date(d).toISOString().slice(0,10).replaceAll('-','.');
-  const caption=span.kind==='overlap'?(span.approx?'可确认的交集':'任期交集')+' '+dayText(span.from)+' 至 '+dayText(span.to):span.kind==='successive'?'两段任期没有重叠。':'交接只精确到月份，可能重叠。';
-  const legs=[a,b].map((r,i)=>{
-    const scale=100/Math.max(DAY,high-low);
-    const sources=sourceLinks(r.src);
-    return `<p><b>${esc(r.person)}</b> · ${esc(r.role)}</p><div class="rel-leg">${fmt(r.start)} — ${r.end?(hasEndWindow(r)?endWindowText(r):fmt(r.end)):fmt(D.asOf)+'（资料截止）'}</div><div class="rel-track" aria-hidden="true"><i style="margin-left:${(r.s[0]-low)*scale}%;width:${(r.e[1]-r.s[0])*scale}%;background:var(${i?'--c-tr':'--red'})"></i></div><div class="rel-links">${sources}</div>`;
+  const caption=span.kind==='overlap'?(span.approx?'可确认的交集':'任期交集')+' '+dayText(span.from)+' 至 '+dayText(span.to):
+    span.kind==='successive'?span.first+'在先，'+(span.first===a.person?b.person:a.person)+'在后。'+(span.handoverMonth?'交接于 '+fmt(span.handoverMonth)+'，具体日期待核。':''):'交接日期尚不能确定两段任期是否重叠。';
+  const low=Math.min(a.s[0],b.s[0]),high=Math.max(a.e[1],b.e[1]),scale=100/Math.max(DAY,high-low);
+  const ordered=a.s[0]<=b.s[0]?[a,b]:[b,a];
+  const legs=ordered.map((r,i)=>{
+    const acting=r.actingUntil?(r.actingUntil===r.end?'（代理）':'（'+fmt(r.actingUntil)+' 前代理）'):'';
+    const dates=hasEndWindow(r)?tenureDates(r):fmt(r.start)+' — '+(r.end?fmt(r.end):fmt(D.asOf)+'（资料截止）');
+    return `<p><b>${esc(r.person)}</b> · ${esc(r.role+acting)}</p><div class="rel-leg">${esc(dates)}</div><div class="rel-track" aria-hidden="true"><i style="margin-left:${(r.s[0]-low)*scale}%;width:${(r.e[1]-r.s[0])*scale}%;background:var(${i?'--c-tr':'--red'})"></i></div><div class="rel-links">${sourceLinks(r.src)}</div>`;
   }).join('');
-  return `<div class="rel-pair"><p><strong>${relLabels[span.kind]}</strong> · ${caption}</p>${legs}</div>`;
+  return `<div class="rel-pair"><p><strong>${relLabels[span.kind]}</strong> · ${esc(caption)}</p>${legs}</div>`;
 }
 function placeRelationNeighbors(positions, anchor, neighbors, portrait) {
   const stepX = portrait ? 118 : 146;
@@ -2184,10 +2205,11 @@ function indexRelations(careers,area,kind){
   const places=new Map(), edges=new Map(), adjacent=new Map();
   for(const record of careers){
     if(area&&record.place!==area)continue;
-    if(!places.has(record.place))places.set(record.place,[]);
-    places.get(record.place).push(record);
+    if(!places.has(record.unit))places.set(record.unit,[]);
+    places.get(record.unit).push(record);
   }
-  for(const [place,records] of places){
+  for(const records of places.values()){
+    const place=records[0].place;
     for(let i=0;i<records.length;i++)for(let j=i+1;j<records.length;j++){
       let a=records[i],b=records[j];
       if(a.person===b.person)continue;
@@ -2223,7 +2245,7 @@ function fitRelationMap(points,automatic=false){
   const xs=points.map(p=>p.x),ys=points.map(p=>p.y);
   const left=Math.min(...xs)-65,right=Math.max(...xs)+65,top=Math.min(...ys)-40,bottom=Math.max(...ys)+40;
   const scale=Math.min(1.4,mapSvg.clientWidth/(right-left),mapSvg.clientHeight/(bottom-top));
-  relationMap.camera={x:(left+right)/2,y:(top+bottom)/2,scale:automatic?Math.max(0.65,scale):scale};
+  relationMap.camera={x:(left+right)/2,y:(top+bottom)/2,scale:automatic&&points.length>12?Math.max(0.65,scale):scale};
   relationMap.fitMode=automatic?'auto':'all';
   updateMapView();
 }
@@ -2239,47 +2261,117 @@ function zoomRelationMap(factor){
   updateMapView();
 }
 
-// Curve around intervening name labels when an edge would otherwise be hidden.
-function relationEdgePath(a,b,positions){
-  const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy);
-  let best=null;
-  for(const bend of [0,42,-42,86,-86,145,-145]){
-    const x=(a.x+b.x)/2-bend*dy/length,y=(a.y+b.y)/2+bend*dx/length;
-    let hits=0;
-    for(const p of positions.values()){
-      if(p===a||p===b)continue;
-      const steps=Math.max(8,Math.ceil(length/25));
-      for(let i=1;i<steps;i++){
-        const t=i/steps,s=1-t;
-        if(Math.abs(s*s*a.x+2*s*t*x+t*t*b.x-p.x)<54&&Math.abs(s*s*a.y+2*s*t*y+t*t*b.y-p.y)<22){hits++;break}
+// Index the boxes occupied by labels so each curve sample checks only its own cell.
+function relationObstacles(positions){
+  const columns=new Map(),size=112;
+  for(const point of positions.values()){
+    const left=Math.floor((point.x-54)/size),right=Math.floor((point.x+54)/size);
+    const top=Math.floor((point.y-22)/size),bottom=Math.floor((point.y+22)/size);
+    for(let col=left;col<=right;col++){
+      if(!columns.has(col))columns.set(col,new Map());
+      const rows=columns.get(col);
+      for(let row=top;row<=bottom;row++){
+        if(!rows.has(row))rows.set(row,[]);
+        rows.get(row).push(point);
       }
     }
-    if(!best||hits<best.hits)best={x,y,hits};
-    if(hits===0)break;
   }
-  return 'M '+a.x+' '+a.y+' Q '+best.x+' '+best.y+' '+b.x+' '+b.y;
+  return (x,y)=>columns.get(Math.floor(x/size))?.get(Math.floor(y/size));
+}
+function relationEdgePath(a,b,obstacles){
+  const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy);
+  const steps=Math.max(8,Math.ceil(length/25));
+  let bestX=(a.x+b.x)/2,bestY=(a.y+b.y)/2,bestHits=Infinity;
+  for(const bend of [0,42,-42,86,-86,145,-145]){
+    const x=(a.x+b.x)/2-bend*dy/length,y=(a.y+b.y)/2+bend*dx/length;
+    const hits=new Set();
+    for(let i=1;i<steps&&hits.size<bestHits;i++){
+      const t=i/steps,s=1-t;
+      const px=s*s*a.x+2*s*t*x+t*t*b.x,py=s*s*a.y+2*s*t*y+t*t*b.y;
+      const nearby=obstacles(px,py);
+      if(nearby)for(const point of nearby){
+        if(point!==a&&point!==b&&Math.abs(px-point.x)<54&&Math.abs(py-point.y)<22)hits.add(point);
+      }
+    }
+    if(hits.size<bestHits){bestX=x;bestY=y;bestHits=hits.size}
+    if(!bestHits)break;
+  }
+  return 'M '+a.x+' '+a.y+' Q '+bestX+' '+bestY+' '+b.x+' '+b.y;
 }
 function renderGraphDetail(){
   const edge=relationMap.visible.get(relationMap.selected);
   if(!edge){
-    $('#rel-detail').innerHTML=relationMap.visible.size?'<p class="note">点选一条连线，查看两人的共同任职地、任期和来源。</p>':'<p class="note">当前条件下没有可查看的连线。</p>';
+    $('#rel-detail').innerHTML=relationMap.visible.size?'<p class="note">点选一条连线，查看两人的共同机构或省市、各自职务和任期来源。</p>':'<p class="note">当前条件下没有可查看的连线。</p>';
     return;
   }
   const groups=[...edge.places].map(([place,pairs])=>`<section><h4>${esc(place)}</h4>${pairs.map(relationPairHtml).join('')}</section>`);
   $('#rel-detail').innerHTML=`<h3>${esc(edge.people.join(' 与 '))}</h3>${groups.join('')}<button class="btn rel-back" type="button">返回图中连线</button>`;
 }
-function renderGraphList(){
-  const {active,adjacent}=relationMap;
-  $('#rel-results').innerHTML=(adjacent.get(active)||[]).flatMap(edge=>[...edge.places].map(([place,pairs])=>{
-    const peer=peerOf(edge,active),first=pairs[0];
-    return `<article class="rel-result"><h3><a href="${esc(relationUrl(peer,place))}">${esc(peer)}</a> <span>· ${esc(place)}</span></h3><p>${esc([...new Set(pairs.map(p=>relLabels[p.span.kind]))].join('、'))}</p><details><summary>${esc(first.a.role)}与${esc(first.b.role)} · 任期与来源</summary>${pairs.map(relationPairHtml).join('')}</details></article>`;
-  })).join('')||'<p>当前人物没有符合条件的同地履历。</p>';
+const relationTextList=$('.rel-text-list'),relationResults=$('#rel-results');
+function appendRelationListPage(){
+  const g=relationMap,first=g.listShown,last=Math.min(first+24,g.listRows.length);
+  const html=g.listRows.slice(first,last).map(({edge,place,pairs},offset)=>{
+    const peer=peerOf(edge,g.active),example=pairs[0];
+    return `<article class="rel-result"><h3><a href="${esc(relationUrl(peer,place,g.kind,g.scope))}">${esc(peer)}</a> <span>· ${esc(place)}</span></h3><p>${esc([...new Set(pairs.map(p=>relLabels[p.span.kind]))].join('、'))}</p><button class="btn" type="button" data-list-edge="${esc(edge.id)}">在图中查看连线</button><details data-list-row="${first+offset}"><summary>${esc(example.a.role)}与${esc(example.b.role)} · 任期与来源</summary></details></article>`;
+  }).join('');
+  let more=relationResults.querySelector('[data-list-more]');
+  if(more)more.insertAdjacentHTML('beforebegin',html);
+  else relationResults.insertAdjacentHTML('beforeend',html);
+  g.listShown=last;
+  if(last===g.listRows.length){more?.remove();return}
+  if(!more){
+    more=document.createElement('button');more.type='button';more.className='btn';more.dataset.listMore='';
+    relationResults.append(more);
+  }
+  more.textContent='显示更多（剩余 '+(g.listRows.length-last)+' 项）';
 }
+function renderGraphList(){
+  const g=relationMap;
+  if(!relationTextList.open||g.listPerson===g.active)return;
+  g.listPerson=g.active;g.listShown=0;
+  g.listRows=(g.adjacent.get(g.active)||[]).flatMap(edge=>[...edge.places].map(([place,pairs])=>({edge,place,pairs})));
+  relationResults.replaceChildren();
+  if(g.listRows.length)appendRelationListPage();
+  else relationResults.textContent='当前人物没有符合条件的共同任职记录。';
+}
+relationTextList.addEventListener('toggle',e=>{
+  if(e.target===relationTextList){
+    if(relationTextList.open&&relationMap)renderGraphList();
+    return;
+  }
+  const details=e.target;
+  if(!details.open||!details.hasAttribute('data-list-row')||details.children.length>1)return;
+  const row=relationMap?.listRows?.[Number(details.dataset.listRow)];
+  if(row&&relationResults.contains(details))details.insertAdjacentHTML('beforeend',row.pairs.map(relationPairHtml).join(''));
+},true);
+relationResults.addEventListener('click',e=>{
+  if(e.target.closest('[data-list-more]')){
+    const first=relationMap.listShown;
+    appendRelationListPage();
+    if(e.detail===0)relationResults.children[first]?.querySelector('a')?.focus();
+    return;
+  }
+  const button=e.target.closest('[data-list-edge]');
+  if(!button)return;
+  const edge=mapSvg.querySelector('.rel-edge[data-edge="'+CSS.escape(button.dataset.listEdge)+'"]');
+  if(edge){
+    selectGraphEdge(edge,true);
+    $('#rel-detail').scrollIntoView({block:'nearest'});
+  }
+});
 function drawRelationMap(){
   const g=relationMap;
+  // Node positions stay fixed between expansions. New obstacles invalidate old routes.
+  if(g.routePositions!==g.positions||g.routeCount!==g.positions.size){
+    g.routePositions=g.positions;g.routeCount=g.positions.size;
+    g.obstacles=relationObstacles(g.positions);g.paths=new Map();
+  }
   const edges=[...g.visible.values()].map(edge=>{
-    const [a,b]=edge.people.map(name=>g.positions.get(name));
-    const path=relationEdgePath(a,b,g.positions);
+    if(!g.paths.has(edge.id)){
+      const [a,b]=edge.people.map(name=>g.positions.get(name));
+      g.paths.set(edge.id,relationEdgePath(a,b,g.obstacles));
+    }
+    const path=g.paths.get(edge.id);
     const label=edge.people.join('与')+'，'+[...edge.places.keys()].join('、')+'，'+edgeLabel(edge);
     const selected=g.selected===edge.id;
     return `<g class="rel-edge${selected?' selected':''}" data-edge="${esc(edge.id)}" data-kind="${edgeKind(edge)}" role="button" tabindex="0" aria-pressed="${selected}" aria-label="${esc(label)}"><title>${esc(label)}</title><path class="rel-stroke" d="${path}"/><path class="rel-hit" d="${path}"/></g>`;
@@ -2294,7 +2386,7 @@ function drawRelationMap(){
     return `<g class="${classes}" transform="translate(${point.x} ${point.y})" data-person="${esc(name)}" role="button" tabindex="0" aria-label="${esc(label)}"><title>${esc(label)}</title><rect x="-48" y="-18" width="96" height="36" rx="18"/><text x="${more?-6:0}" ${fitText}>${esc(name)}</text>${more?'<path class="rel-more" d="M30 0h9 M34.5 -4.5v9"/>':''}</g>`;
   });
   mapSvg.innerHTML=edges.join('')+nodes.join('');
-  const message=!g.names.has(g.root)?'未收录此人，可输入姓名或从候选名单选择。':!g.hasLocal?'尚未收录此人的省市任职履历。':'当前条件下没有共同任职记录。';
+  const message=!g.names.has(g.root)?'未收录此人，可输入姓名或从候选名单选择。':!g.hasCareers?'此人在所选范围内没有 1990 年以来的任职记录。':'当前条件下没有共同任职记录。';
   $('#rel-summary').textContent=g.visible.size?`当前人物：${g.active} · 已展开 ${g.expanded.size} 人 · 图中 ${g.positions.size} 人、${g.visible.size} 条连线`:message;
   if(!g.positions.size)mapViewport.dataset.empty='请输入已收录的人物姓名。';
   else delete mapViewport.dataset.empty;
@@ -2330,21 +2422,26 @@ function resetRelationMap(){
   else drawRelationMap();
 }
 function relations(params){
-  const person=(params.get('person')||'王清宪').trim(),careers=localCareers();
-  const names=new Set([...D.byPerson.keys(),...careers.map(r=>r.person)]);
+  const scope=params.get('scope');
+  const domain=['institution','geography'].includes(scope)?scope:'all';
+  const person=(params.get('person')||(domain==='geography'?'王清宪':'项怀诚')).trim();
+  const all=relationCareers();
+  const careers=domain==='all'?all:all.filter(r=>r.scope===domain);
+  const names=new Set([...D.byPerson.keys(),...all.map(r=>r.person)]);
   const areas=[...new Set(careers.filter(r=>r.person===person).map(r=>r.place))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
   const area=areas.includes(params.get('area'))?params.get('area'):'';
   const kind=Object.hasOwn(relLabels,params.get('kind'))?params.get('kind'):'';
-  $('#rel-scope').textContent='连线取自同一省级任职地或同一城市的履历，市级履历含青岛、苏州、深圳的部分岗位。每条连线可查双方的职务、日期和出处。';
-  $('#rel-person').value=person;
+  $('#rel-scope').textContent='从 1990 年 1 月 1 日起比较同机构、同部委或同省市的任期。国务院领导成员与各部委分别匹配，历史机构沿用当时名称。';
+  $('#rel-person').value=person;$('#rel-domain').value=domain;
   $('#rel-names').innerHTML=[...names].sort((a,b)=>a.localeCompare(b,'zh-CN')).map(n=>`<option value="${esc(n)}"></option>`).join('');
-  $('#rel-area').innerHTML='<option value="">全部任职地</option>'+areas.map(a=>`<option>${esc(a)}</option>`).join('');
+  const areaLabel=domain==='institution'?'机构或部委':domain==='geography'?'任职地':'机构或任职地';
+  $('#rel-area-label').textContent='共同'+areaLabel;
+  $('#rel-area').innerHTML='<option value="">全部'+areaLabel+'</option>'+areas.map(a=>`<option>${esc(a)}</option>`).join('');
   $('#rel-area').value=area;$('#rel-kind').value=kind;
-  if(relationMap?.data===D&&relationMap.root===person&&relationMap.area===area&&relationMap.kind===kind){updateMapView();return}
-  relationMap={data:D,root:person,area,kind,names,hasLocal:areas.length>0,adjacent:indexRelations(careers,area,kind),camera:{x:0,y:0,scale:1}};
+  if(relationMap?.data===D&&relationMap.root===person&&relationMap.area===area&&relationMap.kind===kind&&relationMap.scope===domain){updateMapView();return}
+  relationMap={data:D,root:person,area,kind,scope:domain,names,hasCareers:areas.length>0,adjacent:indexRelations(careers,area,kind),camera:{x:0,y:0,scale:1}};
   resetRelationMap();
 }
-
 function selectGraphEdge(el,fromKeyboard){
   const g=relationMap;
   g.selected=el.dataset.edge;
@@ -2419,11 +2516,13 @@ mapSvg.addEventListener('keydown',e=>{
 
 $('#rel-form').addEventListener('submit',e=>{
   e.preventDefault();
-  const person=$('#rel-person').value.trim();
-  const previous=new URLSearchParams(location.hash.split('?')[1]).get('person')||'王清宪';
-  location.hash=previous===person?relationUrl(person,$('#rel-area').value,$('#rel-kind').value):relationUrl(person);
+  const person=$('#rel-person').value.trim(),same=person===relationMap.root;
+  location.hash=relationUrl(person,same?$('#rel-area').value:'',$('#rel-kind').value,$('#rel-domain').value);
 });
-for(const key of ['area','kind'])$('#rel-'+key).addEventListener('change',()=>{location.hash=relationUrl($('#rel-person').value.trim(),$('#rel-area').value,$('#rel-kind').value)});
+for(const key of ['area','kind','domain'])$('#rel-'+key).addEventListener('change',()=>{
+  const area=key==='domain'?'':$('#rel-area').value;
+  location.hash=relationUrl($('#rel-person').value.trim(),area,$('#rel-kind').value,$('#rel-domain').value);
+});
 function renderAll(){merge();header();legend();postOptions();route();}
 function route(){
   const [v,query]=(location.hash||'#timeline').slice(1).split('?');
