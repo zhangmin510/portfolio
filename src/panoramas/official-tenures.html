@@ -136,6 +136,9 @@ summary{cursor:pointer;font-weight:700}
 .rel-controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:16px 0}
 .rel-controls label{display:grid;gap:4px;font-size:13px}
 .rel-controls input{width:min(220px,100%)}
+.rel-period-fields{display:flex;flex-wrap:wrap;align-items:end;gap:10px;max-width:100%}
+.rel-period-fields [hidden]{display:none}
+.rel-period-fields input[type=date]{width:9.5rem;max-width:100%}
 .rel-examples{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px}
 .rel-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:12px}
 .rel-result{border:1px solid var(--line);border-radius:8px;padding:16px;overflow-wrap:anywhere}
@@ -246,6 +249,13 @@ table{font-size:13px}.stack,.stack tbody{display:block}.stack thead{display:none
 <label>关系范围<select id="rel-domain"><option value="all">中央机构与省市</option><option value="institution">仅中央机构与部委</option><option value="geography">仅省市</option></select></label>
 <label><span id="rel-area-label">共同机构或任职地</span><select id="rel-area"></select></label>
 <label>任期关系<select id="rel-kind"><option value="">全部关系</option><option value="overlap">同期任职</option><option value="successive">先后任职</option><option value="uncertain">日期不足以判定</option></select></label>
+<div class="rel-period-fields">
+  <label>时间范围<select id="rel-period"><option value="all">全部时间</option><option value="year">单一年份</option><option value="range">年份区间</option><option value="dates">自选日期</option></select></label>
+  <label hidden><span id="rel-from-label">年份</span><select id="rel-from" disabled></select></label>
+  <label hidden>结束年份<select id="rel-to" disabled></select></label>
+  <label hidden>开始日期<input id="rel-date-from" type="date" disabled></label>
+  <label hidden>结束日期<input id="rel-date-to" type="date" disabled></label>
+</div>
 </form>
 <p class="note" id="rel-summary" role="status"></p>
 <div class="rel-layout">
@@ -2034,7 +2044,7 @@ function openPerson(name){
   const ev=D.events.filter(e=>e.title.includes(name));
   $('#dbody').innerHTML=`<h3>${esc(name)}</h3><p class="note">${ts.length} 段任期 · 点任一来源打开原文</p><ol>${ts.map(t=>`<li><b>${esc(D.P.get(t.post)?.name||t.post)}</b><br><span class="note">${esc(tenureDates(t))} · ${esc(sLab(t))}${t.conf==='medium'?' · 可信度中':''}${t.origin&&t.origin!=='base'?' · '+esc(t.origin)+'追加':''}</span>${t.note?`<br>${esc(t.note)}`:''}<br>${sourceLinks(t.src)}</li>`).join('')}</ol>${ev.length?`<h4>相关事件</h4><ul>${ev.map(e=>`<li>${fmt(e.date)} · ${esc(EVENT_LABEL[e.type]||'其他')}<br>${esc(e.title)}<br>${sourceLinks(e.src)}</li>`).join('')}</ul>`:''}`;
   const relationLink=document.createElement('a');
-  relationLink.href=relationUrl(name);
+  relationLink.href=relationUrl(name,'','','all',relationMap?.period);
   relationLink.textContent='查看同机构与省市任职关系 →';
   relationLink.addEventListener('click',closeDrawer);
   $('#dbody h3').after(relationLink);
@@ -2083,21 +2093,95 @@ function postOptions(){
 }
 
 const DAY=86400000;
-function relationUrl(person,area='',kind='',scope='all'){
+function makeRelationPeriod(mode,from='',to=''){
+  const first=W0.slice(0,4),last=D.asOf.slice(0,4);
+  if(mode==='dates'){
+    if(![from,to].every(v=>validDate(v)&&v.length===10))mode='all';
+  }else if(mode==='year'||mode==='range'){
+    if(![from,to].every(v=>/^\d{4}$/.test(v)))mode='all';
+  }else mode='all';
+  if(mode==='all')return {mode,from:'',to:'',start:T0,end:D.lastDay+DAY,label:'全部时间'};
+  const dates=mode==='dates',min=dates?W0:first,max=dates?D.asOf:last;
+  const clamp=v=>v<min?min:v>max?max:v;
+  [from,to]=[clamp(from),clamp(to)].sort();
+  if(mode==='year')to=from;
+  const start=dates?Date.parse(from):Math.max(T0,Date.UTC(Number(from),0,1));
+  const end=dates?Date.parse(to)+DAY:Math.min(D.lastDay+DAY,Date.UTC(Number(to)+1,0,1));
+  let label=dates?(from===to?fmt(from):fmt(from)+' 至 '+fmt(to)):from===to?from+' 年':from+'–'+to+' 年';
+  if(!dates&&to===last&&!D.asOf.endsWith('-12-31'))label+='（截至 '+fmt(D.asOf)+'）';
+  return {mode,from,to,start,end,label};
+}
+function relationPeriodFromUrl(params){
+  const from=params.get('from')||'',to=params.get('to')||from;
+  if(!from)return makeRelationPeriod('all');
+  if(from.length===10)return makeRelationPeriod('dates',from,to);
+  const mode=from===to&&params.get('period')!=='range'?'year':'range';
+  return makeRelationPeriod(mode,from,to);
+}
+function relationUrl(person,area='',kind='',scope='all',period){
   const query=new URLSearchParams({person});
   if(scope!=='all')query.set('scope',scope);
   if(area)query.set('area',area);
   if(kind)query.set('kind',kind);
+  if(period&&period.mode!=='all'){
+    query.set('from',period.from);query.set('to',period.to);
+    if(period.mode==='range'&&period.from===period.to)query.set('period','range');
+  }
   return '#relations?'+query;
+}
+function renderRelationPeriod(period){
+  const mode=period.mode;
+  const fromDate=new Date(period.start).toISOString().slice(0,10);
+  const toDate=new Date(period.end-DAY).toISOString().slice(0,10);
+  $('#rel-period').value=mode;
+  $('#rel-from-label').textContent=mode==='range'?'开始年份':'年份';
+  for(const [id,value,visible] of [
+    ['rel-from',fromDate.slice(0,4),mode==='year'||mode==='range'],
+    ['rel-to',toDate.slice(0,4),mode==='range'],
+    ['rel-date-from',fromDate,mode==='dates'],
+    ['rel-date-to',toDate,mode==='dates']
+  ]){
+    const input=document.getElementById(id);
+    input.parentElement.hidden=!visible;
+    input.disabled=!visible;
+    if(input.type==='date'){
+      input.min=W0;input.max=D.asOf;input.defaultValue=value;
+    }else if(input.lastElementChild?.value!==D.asOf.slice(0,4)){
+      const years=[];
+      for(let year=firstYear;year<=Number(D.asOf.slice(0,4));year++)years.push(new Option(String(year),String(year)));
+      input.replaceChildren(...years);
+    }
+    input.value=value;
+  }
+}
+function readRelationPeriod(changedId){
+  const mode=$('#rel-period').value;
+  if(mode==='all')return makeRelationPeriod('all','','');
+  if(mode==='year'){
+    const year=changedId==='rel-period'?$('#rel-to').value:$('#rel-from').value;
+    return makeRelationPeriod(mode,year,year);
+  }
+  const dated=mode==='dates';
+  const fromInput=$(dated?'#rel-date-from':'#rel-from'),toInput=$(dated?'#rel-date-to':'#rel-to');
+  if(dated){
+    for(const input of [fromInput,toInput]){
+      if(!input.value||!input.validity.valid)input.value=input.defaultValue;
+    }
+  }
+  if(fromInput.value>toInput.value){
+    if(changedId===toInput.id)fromInput.value=toInput.value;
+    else toInput.value=fromInput.value;
+  }
+  return makeRelationPeriod(mode,fromInput.value,toInput.value);
 }
 function dateBounds(value){
   if(value.length===10){const day=Date.parse(value);return [day,day]}
   const [year,month]=value.split('-').map(Number);
   return [Date.UTC(year,month-1,1),Date.UTC(year,month,0)];
 }
-function relationSpan(a,b){
-  const startLow=Math.max(T0,a.s[0],b.s[0]),startHigh=Math.max(T0,a.s[1],b.s[1]);
-  const endLow=Math.min(a.e[0],b.e[0]),endHigh=Math.min(a.e[1],b.e[1]);
+function relationSpan(a,b,period){
+  const startLow=Math.max(period.start,a.s[0],b.s[0]),startHigh=Math.max(period.start,a.s[1],b.s[1]);
+  const endLow=Math.min(period.end,a.e[0],b.e[0]),endHigh=Math.min(period.end,a.e[1],b.e[1]);
   if(startHigh<endLow)return {kind:'overlap',from:startHigh,to:endLow-DAY,approx:startLow!==startHigh||endLow!==endHigh};
   if(a.e[1]<=b.s[0])return {kind:'successive',first:a.person};
   if(b.e[1]<=a.s[0])return {kind:'successive',first:b.person};
@@ -2128,14 +2212,18 @@ function relationCareers(){
 const relLabels={overlap:'同期任职',successive:'先后任职',uncertain:'日期不足以判定'};
 function relationPairHtml({a,b,span}){
   const dayText=d=>new Date(d).toISOString().slice(0,10).replaceAll('-','.');
+  const period=relationMap.period,filtered=period.mode!=='all';
   const caption=span.kind==='overlap'?(span.approx?'可确认的交集':'任期交集')+' '+dayText(span.from)+' 至 '+dayText(span.to):
     span.kind==='successive'?span.first+'在先，'+(span.first===a.person?b.person:a.person)+'在后。'+(span.handoverMonth?'交接于 '+fmt(span.handoverMonth)+'，具体日期待核。':''):'交接日期尚不能确定两段任期是否重叠。';
-  const low=Math.min(a.s[0],b.s[0]),high=Math.max(a.e[1],b.e[1]),scale=100/Math.max(DAY,high-low);
+  const low=Math.max(filtered?period.start:-Infinity,Math.min(a.s[0],b.s[0]));
+  const high=Math.min(period.end,Math.max(a.e[1],b.e[1])),scale=100/Math.max(DAY,high-low);
   const ordered=a.s[0]<=b.s[0]?[a,b]:[b,a];
   const legs=ordered.map((r,i)=>{
     const acting=r.actingUntil?(r.actingUntil===r.end?'（代理）':'（'+fmt(r.actingUntil)+' 前代理）'):'';
     const dates=hasEndWindow(r)?tenureDates(r):fmt(r.start)+' — '+(r.end?fmt(r.end):fmt(D.asOf)+'（资料截止）');
-    return `<p><b>${esc(r.person)}</b> · ${esc(r.role+acting)}</p><div class="rel-leg">${esc(dates)}</div><div class="rel-track" aria-hidden="true"><i style="margin-left:${(r.s[0]-low)*scale}%;width:${(r.e[1]-r.s[0])*scale}%;background:var(${i?'--c-tr':'--red'})"></i></div><div class="rel-links">${sourceLinks(r.src)}</div>`;
+    const start=Math.max(filtered?r.s[1]:r.s[0],low),end=Math.min(filtered?r.e[0]:r.e[1],high);
+    const inPeriod=start<end?'期间可确认　'+dayText(start)+' 至 '+dayText(end-DAY):'期间有任职记录，具体日期待核';
+    return `<p><b>${esc(r.person)}</b> · ${esc(r.role+acting)}</p><div class="rel-leg">${filtered?'完整任期　':''}${esc(dates)}</div>${filtered?`<div class="rel-leg">${inPeriod}</div>`:''}<div class="rel-track" aria-hidden="true"><i style="margin-left:${(start-low)*scale}%;width:${Math.max(0,end-start)*scale}%;background:var(${i?'--c-tr':'--red'})"></i></div><div class="rel-links">${sourceLinks(r.src)}</div>`;
   }).join('');
   return `<div class="rel-pair"><p><strong>${relLabels[span.kind]}</strong> · ${esc(caption)}</p>${legs}</div>`;
 }
@@ -2182,7 +2270,7 @@ function placeRelationNeighbors(positions, anchor, neighbors, portrait) {
   return positions;
 }
 
-function indexRelations(careers,area,kind){
+function indexRelations(careers,area,kind,period){
   const places=new Map(), edges=new Map(), adjacent=new Map();
   for(const record of careers){
     if(area&&record.place!==area)continue;
@@ -2195,7 +2283,7 @@ function indexRelations(careers,area,kind){
       let a=records[i],b=records[j];
       if(a.person===b.person)continue;
       if(a.person>b.person)[a,b]=[b,a];
-      const span=relationSpan(a,b);
+      const span=relationSpan(a,b,period);
       if(kind&&span.kind!==kind)continue;
       const id=JSON.stringify([a.person,b.person]);
       if(!edges.has(id)){
@@ -2286,14 +2374,14 @@ function renderGraphDetail(){
     return;
   }
   const groups=[...edge.places].map(([place,pairs])=>`<section><h4>${esc(place)}</h4>${pairs.map(relationPairHtml).join('')}</section>`);
-  $('#rel-detail').innerHTML=`<h3>${esc(edge.people.join(' 与 '))}</h3>${groups.join('')}<button class="btn rel-back" type="button">返回图中连线</button>`;
+  $('#rel-detail').innerHTML=`<h3>${esc(edge.people.join(' 与 '))}</h3>${relationMap.period.mode==='all'?'':`<p class="note">比较期间　${esc(relationMap.period.label)}</p>`}${groups.join('')}<button class="btn rel-back" type="button">返回图中连线</button>`;
 }
 const relationTextList=$('.rel-text-list'),relationResults=$('#rel-results');
 function appendRelationListPage(){
   const g=relationMap,first=g.listShown,last=Math.min(first+24,g.listRows.length);
   const html=g.listRows.slice(first,last).map(({edge,place,pairs},offset)=>{
     const peer=peerOf(edge,g.active),example=pairs[0];
-    return `<article class="rel-result"><h3><a href="${esc(relationUrl(peer,place,g.kind,g.scope))}">${esc(peer)}</a> <span>· ${esc(place)}</span></h3><p>${esc([...new Set(pairs.map(p=>relLabels[p.span.kind]))].join('、'))}</p><button class="btn" type="button" data-list-edge="${esc(edge.id)}">在图中查看连线</button><details data-list-row="${first+offset}"><summary>${esc(example.a.role)}与${esc(example.b.role)} · 任期与来源</summary></details></article>`;
+    return `<article class="rel-result"><h3><a href="${esc(relationUrl(peer,place,g.kind,g.scope,g.period))}">${esc(peer)}</a> <span>· ${esc(place)}</span></h3><p>${esc([...new Set(pairs.map(p=>relLabels[p.span.kind]))].join('、'))}</p><button class="btn" type="button" data-list-edge="${esc(edge.id)}">在图中查看连线</button><details data-list-row="${first+offset}"><summary>${esc(example.a.role)}与${esc(example.b.role)} · 任期与来源</summary></details></article>`;
   }).join('');
   let more=relationResults.querySelector('[data-list-more]');
   if(more)more.insertAdjacentHTML('beforebegin',html);
@@ -2367,8 +2455,8 @@ function drawRelationMap(){
     return `<g class="${classes}" transform="translate(${point.x} ${point.y})" data-person="${esc(name)}" role="button" tabindex="0" aria-label="${esc(label)}"><title>${esc(label)}</title><rect x="-48" y="-18" width="96" height="36" rx="18"/><text x="${more?-6:0}" ${fitText}>${esc(name)}</text>${more?'<path class="rel-more" d="M30 0h9 M34.5 -4.5v9"/>':''}</g>`;
   });
   mapSvg.innerHTML=edges.join('')+nodes.join('');
-  const message=!g.names.has(g.root)?'未收录此人，可输入姓名或从候选名单选择。':!g.hasCareers?'此人在所选范围内没有 1990 年以来的任职记录。':'当前条件下没有共同任职记录。';
-  $('#rel-summary').textContent=g.visible.size?`当前人物：${g.active} · 已展开 ${g.expanded.size} 人 · 图中 ${g.positions.size} 人、${g.visible.size} 条连线`:message;
+  const message=!g.names.has(g.root)?'未收录此人，可输入姓名或从候选名单选择。':!g.hasCareers?(g.period.mode==='all'?'此人在所选范围内没有 1990 年以来的任职记录。':'在所选期间及范围内未查到此人的确定任职记录。'):'当前条件下没有共同任职记录。';
+  $('#rel-summary').textContent=(g.period.mode==='all'?'':g.period.label+' · ')+(g.visible.size?`当前人物：${g.active} · 已展开 ${g.expanded.size} 人 · 图中 ${g.positions.size} 人、${g.visible.size} 条连线`:message);
   if(!g.positions.size)mapViewport.dataset.empty='请输入已收录的人物姓名。';
   else delete mapViewport.dataset.empty;
   $('#rel-reset').disabled=g.expanded.size<=1;
@@ -2406,21 +2494,30 @@ function relations(params){
   const scope=params.get('scope');
   const domain=['institution','geography'].includes(scope)?scope:'all';
   const person=(params.get('person')||(domain==='geography'?'王清宪':'项怀诚')).trim();
+  const period=relationPeriodFromUrl(params);
+  renderRelationPeriod(period);
   const all=relationCareers();
   const careers=domain==='all'?all:all.filter(r=>r.scope===domain);
   const names=new Set([...D.byPerson.keys(),...all.map(r=>r.person)]);
   const areas=[...new Set(careers.filter(r=>r.person===person).map(r=>r.place))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
   const area=areas.includes(params.get('area'))?params.get('area'):'';
   const kind=Object.hasOwn(relLabels,params.get('kind'))?params.get('kind'):'';
-  $('#rel-scope').textContent='从 1990 年 1 月 1 日起比较同机构、同部委或同省市的任期。国务院领导成员与各部委分别匹配，历史机构沿用当时名称。';
+  // Each person must have served at some time in the window, even for a successive pair.
+  // A month-only handover can prove service in a year without proving any particular day.
+  const included=careers.filter(r=>r.s[1]<period.end&&r.e[0]>period.start);
+  for(const link of document.querySelectorAll('.rel-examples a')){
+    const sample=new URLSearchParams(link.hash.split('?')[1]);
+    link.href=relationUrl(sample.get('person'),sample.get('area'),sample.get('kind'),sample.get('scope')||'all',period);
+  }
+  $('#rel-scope').textContent='选择期间后，只连接双方都能确认在该期间任过职的人。可比较同一省市或机构的任期，国务院领导成员与各部委单独匹配。';
   $('#rel-person').value=person;$('#rel-domain').value=domain;
   $('#rel-names').innerHTML=[...names].sort((a,b)=>a.localeCompare(b,'zh-CN')).map(n=>`<option value="${esc(n)}"></option>`).join('');
   const areaLabel=domain==='institution'?'机构或部委':domain==='geography'?'任职地':'机构或任职地';
   $('#rel-area-label').textContent='共同'+areaLabel;
   $('#rel-area').innerHTML='<option value="">全部'+areaLabel+'</option>'+areas.map(a=>`<option>${esc(a)}</option>`).join('');
   $('#rel-area').value=area;$('#rel-kind').value=kind;
-  if(relationMap?.data===D&&relationMap.root===person&&relationMap.area===area&&relationMap.kind===kind&&relationMap.scope===domain){updateMapView();return}
-  relationMap={data:D,root:person,area,kind,scope:domain,names,hasCareers:areas.length>0,adjacent:indexRelations(careers,area,kind),camera:{x:0,y:0,scale:1}};
+  if(relationMap?.data===D&&relationMap.root===person&&relationMap.area===area&&relationMap.kind===kind&&relationMap.scope===domain&&relationMap.period.mode===period.mode&&relationMap.period.start===period.start&&relationMap.period.end===period.end){updateMapView();return}
+  relationMap={data:D,root:person,area,kind,scope:domain,period,names,hasCareers:included.some(r=>r.person===person&&(!area||r.place===area)),adjacent:indexRelations(included,area,kind,period),camera:{x:0,y:0,scale:1}};
   resetRelationMap();
 }
 function selectGraphEdge(el,fromKeyboard){
@@ -2498,11 +2595,14 @@ mapSvg.addEventListener('keydown',e=>{
 $('#rel-form').addEventListener('submit',e=>{
   e.preventDefault();
   const person=$('#rel-person').value.trim(),same=person===relationMap.root;
-  location.hash=relationUrl(person,same?$('#rel-area').value:'',$('#rel-kind').value,$('#rel-domain').value);
+  location.hash=relationUrl(person,same?$('#rel-area').value:'',$('#rel-kind').value,$('#rel-domain').value,relationMap.period);
 });
-for(const key of ['area','kind','domain'])$('#rel-'+key).addEventListener('change',()=>{
-  const area=key==='domain'?'':$('#rel-area').value;
-  location.hash=relationUrl($('#rel-person').value.trim(),area,$('#rel-kind').value,$('#rel-domain').value);
+$('#rel-form').addEventListener('change',e=>{
+  const id=e.target.id;
+  if(id==='rel-person')return;
+  const area=id==='rel-domain'?'':$('#rel-area').value;
+  const period=readRelationPeriod(id);
+  location.hash=relationUrl($('#rel-person').value.trim(),area,$('#rel-kind').value,$('#rel-domain').value,period);
 });
 function renderAll(){merge();header();legend();postOptions();route();}
 function route(){
