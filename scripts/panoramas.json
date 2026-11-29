@@ -1,7 +1,7 @@
 {
   "version": 1,
   "basePath": "/panoramas/",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "vendors": [
     {
       "file": "chart.umd.min.js",
@@ -19,18 +19,19 @@
     {
       "slug": "official-tenures",
       "title": "高官任职变动追踪",
-      "subtitle": "中央与省级主要岗位的任职时间轴",
-      "description": "按日期查看中央与省级主要岗位的在任者，沿时间轴查找任期、人物调动和变动记录。资料覆盖 2021 年 10 月至 2026 年 11 月 27 日。",
+      "subtitle": "岗位交接、历史快照与同省市任职关系",
+      "description": "按日期查看中央和省级岗位的任职记录，比较两人在同一省市的任期与出处。资料截至 2026 年 11 月 27 日，11 月 29 日补充核对。",
       "category": "公共治理",
       "tags": [
         "人事任免",
         "任职时间轴",
         "省级领导",
-        "历史快照"
+        "历史快照",
+        "同地任职关系"
       ],
       "source": "src/panoramas/official-tenures.html",
-      "updatedAt": "2026-11-28",
-      "sourceSha256": "59a15921e336c2ced2e82cfe26a345dbda5ff8356b231bef1e27623c1ce48bc2"
+      "updatedAt": "2026-11-29",
+      "sourceSha256": "cbdf2f9fba63b309bc68ef291b08584c54b3415f7b748c3768d1c79ca1e41c74"
     },
     {
       "slug": "riemann-hypothesis",
