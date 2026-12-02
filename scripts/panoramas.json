@@ -1,7 +1,7 @@
 {
   "version": 1,
   "basePath": "/panoramas/",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-02",
   "vendors": [
     {
       "file": "chart.umd.min.js",
@@ -20,7 +20,7 @@
       "slug": "official-tenures",
       "title": "高官任职变动追踪",
       "subtitle": "岗位交接、历史快照与人物关系图",
-      "description": "从 1990 年元旦查中央、国务院和省级岗位的任职名单。按当年的机构名称查看部委首长、历任交接与撤并沿革，或按单年、年份区间和具体日期筛选人物关系图，查看两人在同机构、同部委或同省市的职务与任期交集。资料截至 2026 年 11 月 27 日。",
+      "description": "从 1990 年元旦查中央、国务院和省级岗位的任职名单。按当年的机构名称查看部委首长、历任交接与撤并沿革，或按单年、年份区间和具体日期筛选人物关系图，查看两人在同机构、同部委或同省市的职务与任期交集。资料截至 2026 年 12 月 2 日。",
       "category": "公共治理",
       "tags": [
         "人事任免",
@@ -31,8 +31,8 @@
         "人物关系图"
       ],
       "source": "src/panoramas/official-tenures.html",
-      "updatedAt": "2026-11-29",
-      "sourceSha256": "0da5c07372766e19c2adecfb3497bb4cf098753aa8ac52e7dace174d795058fb"
+      "updatedAt": "2026-12-02",
+      "sourceSha256": "39ac67f2acef27898f8207ebf2a0ec208c46744342904d3ceef387f34f13a80c"
     },
     {
       "slug": "riemann-hypothesis",
