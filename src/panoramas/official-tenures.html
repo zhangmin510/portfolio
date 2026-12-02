@@ -193,8 +193,149 @@ summary{cursor:pointer;font-weight:700}
 @media(max-width:820px){.rel-layout{grid-template-columns:minmax(0,1fr)}.rel-evidence{border-left:0;border-top:1px solid var(--line)}#rel-detail{max-height:none;overflow:visible}#rel-viewport{height:clamp(285px,52svh,470px)}}
 @media(max-width:600px){:root{--labw:92px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gantt{min-width:640px;font-size:12px}.form{grid-template-columns:minmax(0,1fr)}
 table{font-size:13px}.stack,.stack tbody{display:block}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;overflow-wrap:anywhere}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+/* The relationship view gives the map the first screen; the other views retain the full masthead. */
+.relation-view{--work-paper:light-dark(#f8f8f5,#141718);--work-rule:light-dark(#d6dbd8,#363d3d);--work-accent:light-dark(#9c2737,#ffa4af);--work-accent-tint:light-dark(#f9ebed,#38232a);background:var(--work-paper)}
+.relation-view .band,.relation-view>.rule{display:none}
+.relation-view .view-tabs{border-top:3px solid var(--band)}
+.relation-view main{padding:clamp(14px,2vw,28px) clamp(12px,3vw,46px) 50px}
+.relation-view main>.wrap,.relation-view .tabs{max-width:1450px}
+.rel-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.rel-heading h1{font-size:clamp(28px,3.2vw,44px);letter-spacing:.015em}
+.rel-heading p{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:7px 0 0;color:var(--mute);font-size:14px}
+#rel-coverage{font-size:12px;font-weight:600;letter-spacing:.05em;white-space:nowrap}
+.rel-directory-open,.rel-filter-toggle,.rel-next{min-height:40px;border:1px solid var(--work-rule);border-radius:6px;background:var(--bg);padding:6px 12px;cursor:pointer;font-size:14px}
+.rel-directory-open span{margin-left:5px;color:var(--work-accent)}
+.rel-directory-open:hover,.rel-filter-toggle:hover,.rel-next:hover,.rel-peer-row:hover{border-color:var(--work-accent);color:var(--work-accent)}
+.rel-controls{display:block;padding:12px 16px;margin:0 0 14px;background:var(--bg);border:1px solid var(--work-rule);border-radius:10px}
+.rel-main-controls,.rel-extra{display:flex;align-items:end;gap:10px 16px;flex-wrap:wrap}
+.rel-controls label,.rel-directory-select label,.rel-peer-query{font-size:12px;font-weight:600;color:var(--mute)}
+.rel-controls input,.rel-controls select,.rel-directory-select select,.rel-peer-query input{color:var(--ink);font-weight:500;border-color:var(--work-rule)}
+.rel-person-label{flex:1 1 260px;max-width:400px}
+.rel-search-box{display:flex;align-items:stretch;background:var(--bg);border:1px solid var(--work-rule);border-radius:6px}
+.rel-search-box:focus-within{outline:2px solid var(--work-accent);outline-offset:1px}
+.rel-search-box input{flex:1;width:100%;border:0;background:transparent;outline:0;min-height:40px}
+.rel-search-box button{background:var(--ink);color:var(--bg);border:0;min-width:62px;margin:3px;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer}
+.rel-main-controls .rel-period-fields input,.rel-main-controls .rel-period-fields select,.rel-extra select{min-height:42px}
+.rel-extra{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.rel-extra[hidden],#rel-more[hidden]{display:none}
+@media(min-width:1000px){
+ .rel-controls{display:flex;align-items:end;gap:12px 16px;flex-wrap:wrap}
+ .rel-main-controls{flex:1 1 auto}
+ .rel-main-controls .rel-person-label{min-width:168px}
+ .rel-extra{margin:0;padding:0;border:0;flex-wrap:wrap}
+ #rel-filter-toggle{display:none}
+}
+.rel-layout{grid-template-columns:minmax(0,1fr) clamp(280px,28%,375px);border-color:var(--work-rule);border-radius:12px;box-shadow:0 4px 18px rgba(27,34,33,.05)}
+.rel-diagram{display:flex;flex-direction:column;min-width:0}
+.rel-tools{gap:4px;padding:7px 12px;border-color:var(--work-rule)}
+.rel-tools button{padding:3px 8px;min-height:36px;min-width:34px;background:transparent}
+#rel-count{flex:1;text-wrap:balance;font-size:13px;font-weight:650;line-height:1.35}
+#rel-count:empty{display:none}
+#rel-count span{display:inline-block}#rel-count i{font-style:normal}
+@media(max-width:600px){#rel-count span{display:block}#rel-count i{display:none}}
+#rel-viewport{background-color:light-dark(#fafaf7,#171b1d);background-image:radial-gradient(light-dark(#c8ceca,#3a4243) .8px,transparent .9px);background-size:18px 18px;height:clamp(340px,51vh,600px)}
+.rel-node rect{stroke:light-dark(#818e8b,#99a9a7);stroke-width:1.3;filter:drop-shadow(0 2px 2px rgba(30,38,40,.1))}
+.rel-node.root rect,.rel-node.root.active rect{fill:var(--band);stroke:var(--band)}
+#v-relations [data-kind="successive"]{--edge-ink:light-dark(#346367,#98c2c5)}
+#rel-map.has-selection .rel-edge:not(.selected):not(:hover):not(:focus-visible){opacity:.25}
+#rel-map.has-selection .rel-node:not(.endpoint):not(:hover):not(:focus-visible){opacity:.48}
+.rel-caption{margin-top:auto;border-color:var(--work-rule);padding:9px 12px}
+.rel-caption-head{display:flex;align-items:center;gap:6px 12px;justify-content:space-between;flex-wrap:wrap}
+.rel-node .rel-node-place{font:500 9.5px/1 "Noto Sans SC",sans-serif;fill:var(--mute)}
+.rel-node.root .rel-node-place{fill:#fff;opacity:.9}
+.rel-node .rel-node-name{font-size:14px}
+.rel-permalink{display:inline-flex;align-items:center;min-height:36px;font-size:13px;text-underline-offset:3px}
+.rel-next{background:var(--work-accent-tint);color:var(--work-accent);border-color:transparent;font-weight:650;min-height:36px}
+.rel-caption .note{font-size:12px}.rel-method{margin:10px 2px}
+.rel-evidence{border-color:var(--work-rule);padding:15px 16px;background:var(--bg)}
+.rel-evidence>h3{font:600 13px/1.4 "Noto Sans SC",sans-serif;color:var(--mute);margin:0 0 10px}
+#rel-detail{scrollbar-gutter:stable;max-height:clamp(390px,60vh,720px);padding-right:3px}
+#rel-detail h3{font-size:22px;line-height:1.3;margin:5px 0 10px;font-family:"Noto Serif SC","Songti SC",serif}
+#rel-detail .rel-person-heading small{display:block;font:500 13px/1.5 "Noto Sans SC",sans-serif;color:var(--mute);margin-top:4px}
+.rel-peer-query{display:grid;gap:4px;margin:10px 0}
+.rel-peer-query input{width:100%;min-height:40px}
+.rel-peer-list{display:grid;gap:4px}
+.rel-peer-row{display:grid;grid-template-columns:minmax(4.8em,auto) 1fr;gap:2px 8px;align-items:center;padding:8px 10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}
+.rel-peer-row strong{font-size:15px}
+.rel-peer-row span{grid-column:1/3;grid-row:2;color:var(--mute);font-size:12px}
+.rel-peer-row small{grid-column:2;grid-row:1;justify-self:end;color:var(--work-accent);font-size:12px}
+.rel-text-list{border-color:var(--work-rule);background:var(--bg)}
+.rel-directory{width:min(560px,calc(100% - 24px));max-height:min(82dvh,720px);overflow:auto;color:var(--ink);background:var(--bg);border:1px solid var(--work-rule);border-radius:12px;padding:18px;box-shadow:0 20px 100px #10151640}
+.rel-directory::backdrop{background:rgba(18,24,24,.48)}
+.rel-directory-top,.rel-directory-select{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 15px}
+.rel-directory-top h2{font-size:22px}
+.rel-directory-select label{display:grid;gap:4px;flex:1}
+.rel-directory-select select{width:100%}
+#rel-dir-people{max-height:36dvh;overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--work-rule)}
+#rel-dir-people a{display:grid;grid-template-columns:5.6em 1fr auto;align-items:center;gap:8px;min-height:43px;padding:7px 3px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+#rel-dir-people a:hover{background:var(--work-paper)}
+#rel-dir-people span{color:var(--mute);font-size:13px}
+#rel-dir-people i{font-style:normal;color:var(--work-accent)}
+.rel-examples{margin-top:14px;gap:8px 12px}
+.rel-examples>span{width:100%;font-size:12px;color:var(--mute)}
+@media(max-width:820px){
+ .rel-layout{grid-template-columns:minmax(0,1fr)}
+ .rel-heading{gap:8px;margin-bottom:11px}
+ .rel-heading p{font-size:12px;gap:2px 8px}
+ .rel-directory-open{font-size:13px}
+ .rel-caption{margin:0}
+ #rel-viewport{height:clamp(315px,46svh,440px)}
+ #rel-detail{max-height:none;padding-right:0}
+ .rel-peer-list{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+}
+@media(max-width:600px){
+ .relation-view .tabs a{padding:8px 10px;font-size:14px}
+ .relation-view .tabs{padding:0 4px}
+ .rel-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+ .rel-heading div{display:contents}
+ .rel-heading p{grid-column:1/-1;grid-row:2;margin:0}
+ .rel-directory-open{min-height:36px;padding:4px 8px}
+ .rel-controls{padding:9px 10px;margin-bottom:8px}
+ .rel-main-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:end}
+ .rel-person-label{grid-column:1}
+ .rel-main-controls .rel-period-fields{grid-column:1/-1;grid-row:2;gap:6px 10px;align-items:center}
+ .rel-period-fields label{display:flex;align-items:center;gap:5px}
+ .rel-period-fields select,.rel-period-fields input[type=date]{font-size:14px;min-height:36px!important;padding:4px}
+ .rel-main-controls .rel-filter-toggle{grid-column:2;grid-row:1;max-width:124px;font-size:12px;padding:4px 7px}
+ .rel-extra{gap:6px}.rel-extra label{flex:1 1 auto}
+ .rel-tools{gap:4px;padding:5px 7px}.rel-tools button{font-size:12px;padding:3px 5px}.rel-tools .rel-zoom{font-size:19px}
+ .rel-keys{gap:4px 10px}.rel-key svg{width:18px}
+ .rel-method{font-size:12px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="relation-evidence-style">
+.rel-pair{--pair-first:light-dark(#385a74,#91b7d1);--pair-second:light-dark(#89582d,#dfb487);--pair-joint:var(--red)}
+.rel-pair .pair-verdict{display:grid;justify-items:start;gap:4px;margin:8px 0;font-size:13px}
+.pair-verdict strong{color:var(--c-tr);font-size:14px}
+.rel-pair[data-verdict=overlap] .pair-verdict strong{color:var(--pair-joint)}
+.rel-pair[data-verdict=successive] .pair-verdict strong{color:light-dark(#346367,#98c2c5)}
+.rel-pair[data-verdict=uncertain] .pair-verdict strong{color:light-dark(#84662c,#dfc38a)}
+.pair-scale{margin:10px 0 12px;padding:10px 9px 9px;background:var(--zone);border:1px solid var(--line);border-radius:6px}
+.pair-chart{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:5px 8px}
+.pair-axis{grid-column:2;display:flex;justify-content:space-between;gap:4px;color:var(--mute);font:10px/1.3 ui-monospace,Menlo,monospace}
+.pair-axis.single{justify-content:center}
+.pair-name{max-width:7em;font-size:12px;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+.pair-lane{height:12px;position:relative;border-inline:1px solid var(--line);background:linear-gradient(90deg,transparent 49.8%,var(--line) 50%,transparent 50.2%),var(--bg)}
+.pair-lane span{position:absolute;display:block;top:2px;height:8px;min-width:1px;border-radius:1px}
+.pair-row-first{--row-color:var(--pair-first)}.pair-row-second{--row-color:var(--pair-second)}
+.pair-lane .pair-possible,.pair-swatch.possible{background:repeating-linear-gradient(135deg,var(--row-color,var(--mute)) 0 1px,transparent 1px 4px)}
+.pair-confirmed{background:var(--row-color)}
+.pair-lane .pair-shared,.pair-swatch.shared{background:repeating-linear-gradient(90deg,var(--pair-joint) 0 3px,transparent 3px 4px),var(--bg);border-block:1px solid var(--pair-joint)}
+.pair-scale figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:7px 0 0;color:var(--mute);font-size:11px;line-height:1.4}
+.pair-scale figcaption>span{display:inline-flex;gap:4px;align-items:center}
+.pair-swatch{display:inline-block;width:13px;height:6px;border-radius:1px}
+.pair-person{border-top:1px solid var(--line);padding:7px 0}
+.pair-person h5{display:flex;align-items:baseline;gap:5px 9px;flex-wrap:wrap;margin:0 0 2px;font-size:14px}
+.pair-person h5 span{font-weight:500;color:var(--ink)}
+.pair-person .rel-leg{font-size:12px;line-height:1.5;color:var(--mute)}
+.pair-person .rel-links{align-items:baseline;gap:3px 10px;margin-top:3px;font-size:12px}
+.pair-source-label{color:var(--mute);margin-right:2px}
+.pair-person a{text-underline-offset:2px}
+@media(forced-colors:active){.pair-lane{border:1px solid CanvasText}.pair-lane span{forced-color-adjust:none}
+.pair-lane .pair-confirmed{background:CanvasText}.pair-lane .pair-shared{background:Highlight;border-color:Highlight}
+.pair-lane .pair-possible{background:repeating-linear-gradient(135deg,CanvasText 0 1px,Canvas 1px 4px)}}
+</style>
 </head>
 <body>
 <header class="band"><div class="wrap">
@@ -205,7 +346,7 @@ table{font-size:13px}.stack,.stack tbody{display:block}.stack thead{display:none
 </div></header>
 <div class="rule"></div>
 <nav class="view-tabs" aria-label="全景图视图"><div class="tabs" id="tabs">
-<a href="#timeline">岗位时间轴</a><a href="#relations">任职关系</a><a href="#snapshot">时点快照</a><a href="#people">人物轨迹</a><a href="#log">变动日志</a><a href="#update">更新数据</a><a href="#about">说明与来源</a>
+<a href="#relations">人物关系图</a><a href="#timeline">岗位时间轴</a><a href="#snapshot">时点快照</a><a href="#people">人物轨迹</a><a href="#log">变动日志</a><a href="#update">更新数据</a><a href="#about">说明与来源</a>
 </div></nav>
 <main><div class="wrap">
 <div class="filters" id="filters">
@@ -240,15 +381,13 @@ table{font-size:13px}.stack,.stack tbody{display:block}.stack thead{display:none
 </section>
 
 <section class="view" id="v-relations">
-<h2 id="rel-title">哪些人曾在同一机构或省市任职</h2>
-<p class="note" id="rel-scope"></p>
-<div class="rel-examples"><span>查看实例</span><a href="#relations?person=王毅&amp;scope=institution&amp;area=外交部">王毅 · 外交部</a><a href="#relations?person=钱其琛&amp;scope=institution&amp;area=国务院领导成员">钱其琛 · 国务院</a><a href="#relations?person=王清宪&amp;area=青岛市">王清宪 · 青岛市</a><a href="#relations?person=周乃翔&amp;area=苏州市">周乃翔 · 苏州市</a><a href="#relations?person=刘奇凡&amp;area=云南">刘奇凡 · 云南</a></div>
+<header class="rel-heading">
+  <div><h1 id="rel-title">人物任职关系图</h1><p>查同一机构、部委或省市的任职交集 <span id="rel-coverage"></span></p></div>
+  <button type="button" class="rel-directory-open" id="rel-directory-open" aria-haspopup="dialog">按机构或省市找人 <span aria-hidden="true">↗</span></button>
+</header>
 <form class="rel-controls" id="rel-form">
-<label>起点人物<input id="rel-person" type="search" list="rel-names" placeholder="输入或选择姓名" required autocomplete="off"></label><datalist id="rel-names"></datalist>
-<button class="btn pri" type="submit">查看关系</button>
-<label>关系范围<select id="rel-domain"><option value="all">中央机构与省市</option><option value="institution">仅中央机构与部委</option><option value="geography">仅省市</option></select></label>
-<label><span id="rel-area-label">共同机构或任职地</span><select id="rel-area"></select></label>
-<label>任期关系<select id="rel-kind"><option value="">全部关系</option><option value="overlap">同期任职</option><option value="successive">先后任职</option><option value="uncertain">日期不足以判定</option></select></label>
+  <div class="rel-main-controls">
+    <label class="rel-person-label">起点人物<span class="rel-search-box"><input id="rel-person" type="search" list="rel-names" placeholder="输入姓名" required autocomplete="off"><button type="submit" aria-label="查看关系">查看 <span aria-hidden="true">→</span></button></span></label><datalist id="rel-names"></datalist>
 <div class="rel-period-fields">
   <label>时间范围<select id="rel-period"><option value="all">全部时间</option><option value="year">单一年份</option><option value="range">年份区间</option><option value="dates">自选日期</option></select></label>
   <label hidden><span id="rel-from-label">年份</span><select id="rel-from" disabled></select></label>
@@ -256,11 +395,23 @@ table{font-size:13px}.stack,.stack tbody{display:block}.stack thead{display:none
   <label hidden>开始日期<input id="rel-date-from" type="date" disabled></label>
   <label hidden>结束日期<input id="rel-date-to" type="date" disabled></label>
 </div>
+    <button type="button" class="rel-filter-toggle" id="rel-filter-toggle" aria-controls="rel-extra" aria-expanded="false">更多筛选</button>
+  </div>
+  <div class="rel-extra" id="rel-extra" hidden><label>关系范围<select id="rel-domain"><option value="all">中央机构与省市</option><option value="institution">仅中央机构与部委</option><option value="geography">仅省市</option></select></label>
+<label><span id="rel-area-label">共同机构或任职地</span><select id="rel-area"></select></label>
+<label>任期关系<select id="rel-kind"><option value="">全部关系</option><option value="overlap">同期任职</option><option value="successive">先后任职</option><option value="uncertain">日期不足以判定</option></select></label>
+  </div>
 </form>
-<p class="note" id="rel-summary" role="status"></p>
+<dialog class="rel-directory" id="rel-directory" aria-labelledby="rel-directory-title">
+  <div class="rel-directory-top"><h2 id="rel-directory-title">按任职机构或省市找人</h2><button type="button" class="btn" id="rel-directory-close">关闭</button></div>
+  <div class="rel-directory-select"><label>类别<select id="rel-dir-domain"><option value="institution">中央机构与部委</option><option value="geography">省级与市级</option></select></label><label>机构或任职地<select id="rel-dir-area"></select></label></div>
+  <p id="rel-dir-info" class="note" role="status"></p><div id="rel-dir-people"></div>
+<div class="rel-examples"><span>也可以从这些人物开始</span><a href="#relations?person=王毅&amp;scope=institution&amp;area=外交部">王毅 · 外交部</a><a href="#relations?person=钱其琛&amp;scope=institution&amp;area=国务院领导成员">钱其琛 · 国务院</a><a href="#relations?person=王清宪&amp;area=青岛市">王清宪 · 青岛市</a><a href="#relations?person=周乃翔&amp;area=苏州市">周乃翔 · 苏州市</a><a href="#relations?person=刘奇凡&amp;area=云南">刘奇凡 · 云南</a></div>
+</dialog>
 <div class="rel-layout">
   <figure class="rel-diagram" aria-label="机构与省市任职关系图">
     <div class="rel-tools" role="group" aria-label="关系图控制">
+      <span id="rel-count" aria-live="polite"></span>
       <button type="button" class="rel-zoom" id="rel-zoom-in" aria-label="放大关系图" title="放大" aria-controls="rel-map">＋</button>
       <button type="button" class="rel-zoom" id="rel-zoom-out" aria-label="缩小关系图" title="缩小" aria-controls="rel-map">−</button>
       <button type="button" id="rel-fit" aria-controls="rel-map">适应画布</button>
@@ -268,12 +419,14 @@ table{font-size:13px}.stack,.stack tbody{display:block}.stack thead{display:none
     </div>
     <div id="rel-viewport"><svg id="rel-map" role="group" aria-label="人物与共同任职连线" aria-describedby="rel-map-help"></svg></div>
     <figcaption class="rel-caption">
-      <div class="rel-keys" aria-label="连线图例">
+      <div class="rel-caption-head"><div class="rel-keys" aria-label="连线图例">
         <span class="rel-key" data-kind="overlap"><svg aria-hidden="true" viewBox="0 0 25 8"><path d="M1 4H24"/></svg>同期任职</span>
         <span class="rel-key" data-kind="successive"><svg aria-hidden="true" viewBox="0 0 25 8"><path d="M1 4H24"/></svg>先后任职</span>
         <span class="rel-key" data-kind="uncertain"><svg aria-hidden="true" viewBox="0 0 25 8"><path d="M1 4H24"/></svg>日期待核</span>
         <span class="rel-key" data-kind="mixed"><svg aria-hidden="true" viewBox="0 0 25 8"><path d="M1 4H24"/></svg>多种关系</span>
       </div>
+      <button type="button" class="rel-next" id="rel-more" hidden>展开更多</button></div>
+      <p class="note" id="rel-summary" role="status"></p>
       <p class="note" id="rel-map-help">点带＋的人物可继续展开，点连线查看双方任期与来源。拖动画布可平移。</p>
     </figcaption>
   </figure>
@@ -283,6 +436,7 @@ table{font-size:13px}.stack,.stack tbody{display:block}.stack thead{display:none
   </section>
 </div>
 <details class="rel-text-list"><summary>查看文字列表与来源</summary><div class="rel-results" id="rel-results"></div></details>
+<p class="note rel-method" id="rel-scope"></p>
 </section>
 
 <section class="view" id="v-log">
@@ -2249,19 +2403,72 @@ const relLabels={overlap:'同期任职',successive:'先后任职',uncertain:'日
 function relationPairHtml({a,b,span}){
   const dayText=d=>new Date(d).toISOString().slice(0,10).replaceAll('-','.');
   const period=relationMap.period,filtered=period.mode!=='all';
-  const caption=span.kind==='overlap'?(span.approx?'可确认的交集':'任期交集')+' '+dayText(span.from)+' 至 '+dayText(span.to):
-    span.kind==='successive'?span.first+'在先，'+(span.first===a.person?b.person:a.person)+'在后。'+(span.handoverMonth?'交接于 '+fmt(span.handoverMonth)+'，具体日期待核。':''):'交接日期尚不能确定两段任期是否重叠。';
-  const low=Math.max(filtered?period.start:-Infinity,Math.min(a.s[0],b.s[0]));
-  const high=Math.min(period.end,Math.max(a.e[1],b.e[1])),scale=100/Math.max(DAY,high-low);
   const ordered=a.s[0]<=b.s[0]?[a,b]:[b,a];
-  const legs=ordered.map((r,i)=>{
+  const lastDrawn=r=>!r.end&&r.statusUnknownFrom?r.e[0]:r.e[1];
+  const low=filtered?period.start:Math.max(period.start,Math.min(a.s[0],b.s[0]));
+  const high=filtered?period.end:Math.min(period.end,Math.max(lastDrawn(a),lastDrawn(b)));
+  const scale=100/Math.max(DAY,high-low);
+  function bar(css,start,end){
+    const from=Math.max(low,start),to=Math.min(high,end);
+    if(from>=to)return '';
+    return `<span class="${css}" style="left:${(from-low)*scale}%;width:${(to-from)*scale}%"></span>`;
+  }
+  let caption;
+  if(span.kind==='overlap'){
+    caption=(span.approx?'可确认的交集':'任期交集')+' '+dayText(span.from)+' 至 '+dayText(span.to);
+  }else if(span.kind==='successive'){
+    caption=span.first+'在先，'+(span.first===a.person?b.person:a.person)+'在后。';
+    if(span.handoverMonth)caption+='交接于 '+fmt(span.handoverMonth)+'，具体日期待核。';
+  }else{
+    caption='交接日期尚不能确定两段任期是否重叠。';
+  }
+
+  const shared=span.kind==='overlap'?bar('pair-shared',span.from,span.to+DAY):'';
+  let hasUncertainBoundary=false;
+  const lanes=ordered.map((r,i)=>{
+    const early=bar('pair-possible',r.s[0],Math.min(r.s[1],lastDrawn(r)));
+    const late=bar('pair-possible',Math.max(r.e[0],r.s[0]),lastDrawn(r));
+    if(early||late)hasUncertainBoundary=true;
+    const solid=bar('pair-confirmed',r.s[1],r.e[0]);
+    return `<span class="pair-name">${esc(r.person)}</span><div class="pair-lane pair-row-${i?'second':'first'}">${early}${late}${solid}${shared}</div>`;
+  }).join('');
+  const oneDay=high-low===DAY;
+  const axis=`<div class="pair-axis${oneDay?' single':''}"><span>${dayText(low)}</span>${oneDay?'':'<span>'+dayText(high-DAY)+'</span>'}</div>`;
+  const key=[];
+  if(shared)key.push('<span><i class="pair-swatch shared" aria-hidden="true"></i>两人同期</span>');
+  if(hasUncertainBoundary)key.push('<span><i class="pair-swatch possible" aria-hidden="true"></i>起止日待核</span>');
+
+  const publishers={'gov.cn':'中国政府网','npc.gov.cn':'全国人大','ccdi.gov.cn':'中央纪委国家监委',
+    'court.gov.cn':'最高人民法院','spp.gov.cn':'最高人民检察院','moe.gov.cn':'教育部','neac.gov.cn':'国家民委',
+    'mfa.gov.cn':'外交部','fmprc.gov.cn':'外交部','mod.gov.cn':'国防部','12371.cn':'共产党员网',
+    'paper.people.com.cn':'人民日报','cpc.people.com.cn':'中国共产党新闻网','bjnews.com.cn':'新京报',
+    'thepaper.cn':'澎湃新闻','district.ce.cn':'中国经济网','chinanews.com.cn':'中国新闻网',
+    'en.wikipedia.org':'英文维基百科','zh.wikipedia.org':'中文维基百科'};
+  function citations(r){
+    const counts=new Map();
+    const links=(r.src||[]).filter(okUrl).map(url=>{
+      const host=new URL(url).hostname.replace(/^(www\.|m\.)/,'');
+      let label=publishers[host]||host;
+      if(/(^|\.)(news\.cn|xinhuanet\.com)$/.test(host))label='新华社';
+      else if(!publishers[host]&&/(^|\.)people\.com\.cn$/.test(host))label='人民网';
+      const number=(counts.get(label)||0)+1;
+      counts.set(label,number);
+      return {url,label,number};
+    });
+    return links.map(({url,label,number})=>{
+      const name=counts.get(label)>1?label+' '+number:label;
+      return `<a href="${esc(url)}" target="_blank" rel="noopener" title="${esc(url)}">${esc(name)}</a>`;
+    }).join('');
+  }
+  const legs=ordered.map(r=>{
     const pending=!r.end&&r.statusUnknownFrom;
     const dates=pending||hasEndWindow(r)?tenureDates(r):fmt(r.start)+' — '+(r.end?fmt(r.end):fmt(D.asOf)+'（资料截止）');
-    const start=Math.max(filtered?r.s[1]:r.s[0],low),end=Math.min(filtered||pending?r.e[0]:r.e[1],high);
+    const start=Math.max(r.s[1],low),end=Math.min(r.e[0],high);
     const inPeriod=start<end?'期间可确认　'+dayText(start)+' 至 '+dayText(end-DAY):'期间有任职记录，具体日期待核';
-    return `<p><b>${esc(r.person)}</b> · ${esc(roleWithActing(r.role,r))}</p><div class="rel-leg">${filtered?'完整任期　':''}${esc(dates)}</div>${filtered?`<div class="rel-leg">${inPeriod}</div>`:''}<div class="rel-track" aria-hidden="true"><i style="margin-left:${(start-low)*scale}%;width:${Math.max(0,end-start)*scale}%;background:var(${i?'--c-tr':'--red'})"></i></div><div class="rel-links">${sourceLinks(r.src)}</div>`;
+    return `<div class="pair-person"><h5><b>${esc(r.person)}</b><span>${esc(roleWithActing(r.role,r))}</span></h5><div class="rel-leg">完整任期　${esc(dates)}</div>${filtered?`<div class="rel-leg">${esc(inPeriod)}</div>`:''}<div class="rel-links" role="group" aria-label="${esc(r.person)}的任职来源"><span class="pair-source-label">来源</span>${citations(r)||'未附链接'}</div></div>`;
   }).join('');
-  return `<div class="rel-pair"><p><strong>${relLabels[span.kind]}</strong> · ${esc(caption)}</p>${legs}</div>`;
+  const chart=`<figure class="pair-scale" aria-label="两人任期使用同一日期刻度"><div class="pair-chart" aria-hidden="true">${axis}${lanes}</div>${key.length?'<figcaption>'+key.join('')+'</figcaption>':''}</figure>`;
+  return `<div class="rel-pair" data-verdict="${span.kind}"><p class="pair-verdict"><strong>${relLabels[span.kind]}</strong><span>${esc(caption)}</span></p>${chart}${legs}</div>`;
 }
 function placeRelationNeighbors(positions, anchor, neighbors, portrait) {
   const stepX = portrait ? 118 : 146;
@@ -2279,7 +2486,7 @@ function placeRelationNeighbors(positions, anchor, neighbors, portrait) {
     positions.set(anchor, {x, y: 0});
   }
 
-  const pending = [...new Set(neighbors)].filter(name => !positions.has(name)).sort();
+  const pending = [...new Set(neighbors)].filter(name => !positions.has(name));
   const center = positions.get(anchor);
   const atRoot = center.x === 0 && center.y === 0;
   const heading = Math.atan2(center.y / stepY, center.x / stepX);
@@ -2288,9 +2495,9 @@ function placeRelationNeighbors(positions, anchor, neighbors, portrait) {
   // The first person expands in all directions. Subsequent rings fan out from their parent.
   for (let ring = 1; placed < pending.length; ring++) {
     const capacity = Math.max(3, Math.floor(6 * ring * (atRoot ? 1 : 0.65)));
-    const count = Math.min(capacity, pending.length - placed);
+    const count = positions.size === 1 ? Math.min(capacity, pending.length - placed) : capacity;
     const sweep = Math.min(1.3 * Math.PI, (count - 1) * Math.PI / 3);
-    for (let index = 0; index < count; index++) {
+    for (let index = 0; index < count && placed < pending.length; index++) {
       let offset = 0;
       if (atRoot) {
         offset = 2 * Math.PI * index / count + (ring % 2 === 0 ? Math.PI / count : 0);
@@ -2403,14 +2610,58 @@ function relationEdgePath(a,b,obstacles){
   }
   return 'M '+a.x+' '+a.y+' Q '+bestX+' '+bestY+' '+b.x+' '+b.y;
 }
+// Prioritize people who share several workplaces, then those with confirmed concurrent service.
+const peerNameOrder=new Intl.Collator('zh-CN');
+function orderedNeighbors(name){
+  const g=relationMap;
+  if(!g.sorted.has(name)){
+    const edges=[...(g.adjacent.get(name)||[])].sort((a,b)=>peerNameOrder.compare(peerOf(a,name),peerOf(b,name)));
+    // Within a tier, alternate matching workplaces and roles so one office cannot fill the first page.
+    const counts=new Map();
+    const ranked=edges.map(edge=>{
+      const overlap=Number(edge.kinds.has('overlap'));
+      const [place,pairs]=edge.places.entries().next().value;
+      const {a,b}=pairs[0],role=a.person===name?b.role:a.role;
+      const group=JSON.stringify([edge.places.size,overlap,place,role]);
+      const position=counts.get(group)||0;
+      counts.set(group,position+1);
+      return {edge,overlap,position};
+    });
+    ranked.sort((a,b)=>b.edge.places.size-a.edge.places.size||b.overlap-a.overlap||a.position-b.position);
+    g.sorted.set(name,ranked.map(item=>item.edge));
+  }
+  return g.sorted.get(name);
+}
+function renderPeerRows(){
+  const g=relationMap,edges=orderedNeighbors(g.active);
+  const matches=edges.filter(e=>peerOf(e,g.active).includes(g.peerQuery)||[...e.places.keys()].some(p=>p.includes(g.peerQuery)));
+  const rows=matches.slice(0,g.peerLimit).map(edge=>{
+    const places=[...edge.places.keys()],peer=peerOf(edge,g.active);
+    return `<button class="rel-peer-row" type="button" data-peer-edge="${esc(edge.id)}"><strong>${esc(peer)}</strong><span>${esc(places.join('、'))}</span><small>${esc(edgeLabel(edge))}</small></button>`;
+  }).join('');
+  $('#rel-peer-rows').innerHTML=rows||'<p class="note">没有匹配的人物或任职地。</p>';
+  if(matches.length>g.peerLimit){
+    $('#rel-peer-rows').insertAdjacentHTML('beforeend',`<button type="button" class="btn" data-more-peers>查看更多人物（还有 ${matches.length-g.peerLimit} 位）</button>`);
+  }
+}
 function renderGraphDetail(){
-  const edge=relationMap.visible.get(relationMap.selected);
+  const g=relationMap,edge=g.visible.get(g.selected);
+  $('#rel-detail-title').textContent=edge?'连线详情':'关联人物';
   if(!edge){
-    $('#rel-detail').innerHTML=relationMap.visible.size?'<p class="note">点选一条连线，查看两人的共同机构或省市、各自职务和任期来源。</p>':'<p class="note">当前条件下没有可查看的连线。</p>';
+    const edges=orderedNeighbors(g.active);
+    if(!edges.length){
+      $('#rel-detail').innerHTML='<p class="note">当前条件下没有可查看的共同任职记录。</p>';
+      return;
+    }
+    const search=edges.length>8?`<label class="rel-peer-query">查找关联人物<input type="search" id="rel-peer-query" autocomplete="off" placeholder="按姓名、机构或任职地查找" value="${esc(g.peerQuery)}"></label>`:'';
+    $('#rel-detail').innerHTML=`<h3 class="rel-person-heading">${esc(g.active)}<small>${edges.length} 位关联人物</small></h3>${search}<div class="rel-peer-list" id="rel-peer-rows"></div>`;
+    renderPeerRows();
     return;
   }
   const groups=[...edge.places].map(([place,pairs])=>`<section><h4>${esc(place)}</h4>${pairs.map(relationPairHtml).join('')}</section>`);
-  $('#rel-detail').innerHTML=`<h3>${esc(edge.people.join(' 与 '))}</h3>${relationMap.period.mode==='all'?'':`<p class="note">比较期间　${esc(relationMap.period.label)}</p>`}${groups.join('')}<button class="btn rel-back" type="button">返回图中连线</button>`;
+  const anchor=edge.people.includes(g.active)?g.active:edge.people[0];
+  const link=relationUrl(anchor,g.area,g.kind,g.scope,g.period)+'&peer='+encodeURIComponent(peerOf(edge,anchor));
+  $('#rel-detail').innerHTML=`<button type="button" class="btn" data-show-peers>← ${esc(g.active)}的关联人物</button><h3>${esc(edge.people.join(' 与 '))}</h3>${g.period.mode==='all'?'':`<p class="note">比较期间　${esc(g.period.label)}</p>`}${groups.join('')}<button class="btn rel-back" type="button">返回图中连线</button><a class="rel-permalink" href="${esc(link)}">此连线的固定链接</a>`;
 }
 const relationTextList=$('.rel-text-list'),relationResults=$('#rel-results');
 function appendRelationListPage(){
@@ -2434,7 +2685,7 @@ function renderGraphList(){
   const g=relationMap;
   if(!relationTextList.open||g.listPerson===g.active)return;
   g.listPerson=g.active;g.listShown=0;
-  g.listRows=(g.adjacent.get(g.active)||[]).flatMap(edge=>[...edge.places].map(([place,pairs])=>({edge,place,pairs})));
+  g.listRows=orderedNeighbors(g.active).flatMap(edge=>[...edge.places].map(([place,pairs])=>({edge,place,pairs})));
   relationResults.replaceChildren();
   if(g.listRows.length)appendRelationListPage();
   else relationResults.textContent='当前人物没有符合条件的共同任职记录。';
@@ -2458,11 +2709,7 @@ relationResults.addEventListener('click',e=>{
   }
   const button=e.target.closest('[data-list-edge]');
   if(!button)return;
-  const edge=mapSvg.querySelector('.rel-edge[data-edge="'+CSS.escape(button.dataset.listEdge)+'"]');
-  if(edge){
-    selectGraphEdge(edge,true);
-    $('#rel-detail').scrollIntoView({block:'nearest'});
-  }
+  showNeighborEvidence(button.dataset.listEdge);
 });
 function drawRelationMap(){
   const g=relationMap;
@@ -2481,55 +2728,75 @@ function drawRelationMap(){
     const selected=g.selected===edge.id;
     return `<g class="rel-edge${selected?' selected':''}" data-edge="${esc(edge.id)}" data-kind="${edgeKind(edge)}" role="button" tabindex="0" aria-pressed="${selected}" aria-label="${esc(label)}"><title>${esc(label)}</title><path class="rel-stroke" d="${path}"/><path class="rel-hit" d="${path}"/></g>`;
   });
+  // A node's subtitle describes its link to the active person, or the link that first introduced it.
+  const contextEdges=new Map();
+  for(const edge of g.visible.values())for(const person of edge.people){
+    if(!contextEdges.has(person)||(person!==g.active&&edge.people.includes(g.active)))contextEdges.set(person,edge);
+  }
   const nodes=[...g.positions].map(([name,point])=>{
     const expanded=g.expanded.has(name),neighbors=g.adjacent.get(name)||[];
     const more=neighbors.some(e=>!g.visible.has(e.id));
-    const label=name+'，'+neighbors.length+'位关联人物，'+(more?'点击继续展开':'已显示全部关联');
+    const context=contextEdges.get(name),places=context?[...context.places.keys()]:[];
+    const place=places[0]||'',suffix=places.length>1?'等'+places.length+'处':'';
+    const short=place.replace(/^中华人民共和国/,'').replace('中共中央军事委员会','中共中央军委').replace('国家民族事务委员会','国家民委');
+    const room=8-[...suffix].length;
+    const clipped=[...short].length>room?[...short].slice(0,room-1).join('')+'…':short;
+    const subtitle=name===g.root?'起点人物':clipped+suffix;
+    const contextLabel=name!==g.root&&context?'，与'+peerOf(context,name)+'共同任职于'+places.join('、'):'';
+    const label=name+contextLabel+'，'+neighbors.length+'位关联人物，'+(more?'点击继续展开':'已显示全部关联');
     const endpoint=g.visible.get(g.selected)?.people.includes(name);
     const classes=['rel-node',name===g.root?'root':'',name===g.active?'active':'',expanded?'expanded':'',endpoint?'endpoint':''].join(' ').trim();
     const fitText=[...name].length>(more?4:5)?`textLength="${more?62:78}" lengthAdjust="spacingAndGlyphs"`:'';
-    return `<g class="${classes}" transform="translate(${point.x} ${point.y})" data-person="${esc(name)}" role="button" tabindex="0" aria-label="${esc(label)}"><title>${esc(label)}</title><rect x="-48" y="-18" width="96" height="36" rx="18"/><text x="${more?-6:0}" ${fitText}>${esc(name)}</text>${more?'<path class="rel-more" d="M30 0h9 M34.5 -4.5v9"/>':''}</g>`;
+    return `<g class="${classes}" transform="translate(${point.x} ${point.y})" data-person="${esc(name)}" role="button" tabindex="0" aria-label="${esc(label)}"><title>${esc(label)}</title><rect x="-48" y="-22" width="96" height="44" rx="12"/><text class="rel-node-name" x="${more?-6:0}" y="-7" ${fitText}>${esc(name)}</text><text class="rel-node-place" x="0" y="10">${esc(subtitle)}</text>${more?'<path class="rel-more" transform="translate(0 -7)" d="M30 0h9 M34.5 -4.5v9"/>':''}</g>`;
   });
+  mapSvg.classList.toggle('has-selection',!!g.selected);
   mapSvg.innerHTML=edges.join('')+nodes.join('');
   const message=!g.names.has(g.root)?'未收录此人，可输入姓名或从候选名单选择。':!g.hasCareers?(g.period.mode==='all'?'此人在所选范围内没有 1990 年以来的任职记录。':'在所选期间及范围内未查到此人的确定任职记录。'):'当前条件下没有共同任职记录。';
   $('#rel-summary').textContent=(g.period.mode==='all'?'':g.period.label+' · ')+(g.visible.size?`当前人物：${g.active} · 已展开 ${g.expanded.size} 人 · 图中 ${g.positions.size} 人、${g.visible.size} 条连线`:message);
   if(!g.positions.size)mapViewport.dataset.empty='请输入已收录的人物姓名。';
   else delete mapViewport.dataset.empty;
-  $('#rel-reset').disabled=g.expanded.size<=1;
+  const neighbors=orderedNeighbors(g.active),shown=neighbors.filter(e=>g.visible.has(e.id)).length;
+  $('#rel-count').innerHTML=neighbors.length?`<span>${esc(g.active)}的关联人物</span><i> · </i><span>图中 ${shown} / ${neighbors.length} 位</span>`:'';
+  const moreButton=$('#rel-more'),remaining=neighbors.length-shown;
+  moreButton.hidden=!remaining;moreButton.disabled=!remaining;
+  moreButton.textContent='再展开 '+Math.min(g.batch,remaining)+' 位';
+  $('#rel-reset').disabled=g.active===g.root&&g.expanded.size<=1&&g.visible.size<=g.batch;
   for(const id of ['rel-fit','rel-zoom-in','rel-zoom-out'])$('#'+id).disabled=!g.positions.size;
   renderGraphDetail();renderGraphList();
 }
-function expandRelationPerson(name,initial=false){
-  const g=relationMap,previous=g.active,edges=g.adjacent.get(name)||[];
-  const added=!g.expanded.has(name);
-  if(added){
-    placeRelationNeighbors(g.positions,name,edges.map(e=>peerOf(e,name)),g.portrait);
-    for(const edge of edges)g.visible.set(edge.id,edge);
-    g.expanded.add(name);
-  }
-  g.active=name;
-  if(!g.visible.get(g.selected)?.people.includes(name)){
-    g.selected=edges.find(e=>e.people.includes(previous))?.id||edges[0]?.id||null;
-  }
+function addNeighborEdges(name,edges){
+  const g=relationMap;
+  placeRelationNeighbors(g.positions,name,edges.map(e=>peerOf(e,name)),g.portrait);
+  for(const edge of edges)g.visible.set(edge.id,edge);
+}
+function expandRelationPerson(name,initial=false,more=false){
+  const g=relationMap,edges=orderedNeighbors(name);
+  const add=initial||more||!g.expanded.has(name);
+  const batch=add?edges.filter(e=>!g.visible.has(e.id)).slice(0,g.batch):[];
+  if(g.active!==name||initial){g.peerQuery='';g.peerLimit=8}
+  g.active=name;g.selected=null;g.expanded.add(name);
+  addNeighborEdges(name,batch);
   drawRelationMap();
-  if(initial||added){
-    const points=[...g.positions.values()];
-    fitRelationMap(points,true);
-    // In a large network keep the explored branch in sight at a readable zoom.
-    if(!initial&&g.camera.scale===0.65)fitRelationMap([g.positions.get(name),...edges.map(e=>g.positions.get(peerOf(e,name)))],true);
+  if(initial||batch.length){
+    fitRelationMap([...g.positions.values()],true);
+    // New branches should remain readable inside a large, manually expanded network.
+    if(!initial&&g.camera.scale===0.65){
+      fitRelationMap([g.positions.get(name),...batch.map(e=>g.positions.get(peerOf(e,name)))],true);
+    }
   }
 }
 function resetRelationMap(){
   const g=relationMap;
   g.positions=new Map();g.expanded=new Set();g.visible=new Map();g.selected=null;g.active=g.root;
-  g.portrait=mapSvg.clientWidth<500;
+  g.portrait=mapSvg.clientWidth<500;g.batch=g.portrait?6:8;
+  g.peerLimit=8;g.peerQuery='';
   if(g.names.has(g.root))expandRelationPerson(g.root,true);
   else drawRelationMap();
 }
 function relations(params){
   const scope=params.get('scope');
   const domain=['institution','geography'].includes(scope)?scope:'all';
-  const person=(params.get('person')||(domain==='geography'?'王清宪':'项怀诚')).trim();
+  const person=(params.get('person')||(domain==='institution'?'项怀诚':'王清宪')).trim();
   const period=relationPeriodFromUrl(params);
   renderRelationPeriod(period);
   const all=relationCareers();
@@ -2553,19 +2820,20 @@ function relations(params){
   $('#rel-area').innerHTML='<option value="">全部'+areaLabel+'</option>'+areas.map(a=>`<option>${esc(a)}</option>`).join('');
   $('#rel-area').value=area;$('#rel-kind').value=kind;
   if(relationMap?.data===D&&relationMap.root===person&&relationMap.area===area&&relationMap.kind===kind&&relationMap.scope===domain&&relationMap.period.mode===period.mode&&relationMap.period.start===period.start&&relationMap.period.end===period.end){updateMapView();return}
-  relationMap={data:D,root:person,area,kind,scope:domain,period,names,hasCareers:included.some(r=>r.person===person&&(!area||r.place===area)),adjacent:indexRelations(included,area,kind,period),camera:{x:0,y:0,scale:1}};
+  relationMap={data:D,root:person,area,kind,scope:domain,period,names,sorted:new Map(),hasCareers:included.some(r=>r.person===person&&(!area||r.place===area)),adjacent:indexRelations(included,area,kind,period),camera:{x:0,y:0,scale:1}};
   resetRelationMap();
 }
-function selectGraphEdge(el,fromKeyboard){
+function selectGraphEdge(el,fromKeyboard,allowFocus=true){
   const g=relationMap;
   g.selected=el.dataset.edge;
+  mapSvg.classList.add('has-selection');
   for(const node of mapSvg.querySelectorAll('.rel-edge')){
     const selected=node===el;
     node.classList.toggle('selected',selected);node.setAttribute('aria-pressed',String(selected));
   }
   for(const node of mapSvg.querySelectorAll('.rel-node'))node.classList.toggle('endpoint',g.visible.get(g.selected).people.includes(node.dataset.person));
   renderGraphDetail();
-  if(fromKeyboard||matchMedia('(max-width:820px)').matches){
+  if(allowFocus&&(fromKeyboard||matchMedia('(max-width:820px)').matches)){
     $('#rel-detail').focus({preventScroll:true});
     if(matchMedia('(max-width:820px)').matches)$('#rel-detail').scrollIntoView({block:'nearest'});
   }
@@ -2573,14 +2841,49 @@ function selectGraphEdge(el,fromKeyboard){
 function activateMapItem(el,fromKeyboard){
   if(el.hasAttribute('data-person')){
     const person=el.dataset.person;
-    expandRelationPerson(person);
+    expandRelationPerson(person,false,true);
     if(fromKeyboard)mapSvg.querySelector('[data-person="'+CSS.escape(person)+'"]')?.focus({preventScroll:true});
   }else selectGraphEdge(el,fromKeyboard);
 }
+function showNeighborEvidence(id,allowFocus=true){
+  const g=relationMap,edge=orderedNeighbors(g.active).find(e=>e.id===id);
+  if(!edge)return false;
+  if(!g.visible.has(id)){addNeighborEdges(g.active,[edge]);drawRelationMap()}
+  const line=mapSvg.querySelector('.rel-edge[data-edge="'+CSS.escape(id)+'"]');
+  const points=edge.people.map(name=>g.positions.get(name)),view=mapSvg.viewBox.baseVal;
+  if(points.some(p=>p.x-50<view.x||p.x+50>view.x+view.width||p.y-20<view.y||p.y+20>view.y+view.height))fitRelationMap(points);
+  selectGraphEdge(line,true,allowFocus);
+  if(allowFocus)$('#rel-detail').scrollIntoView({block:'nearest'});
+  return true;
+}
+$('#rel-detail').addEventListener('input',e=>{
+  if(e.target.id!=='rel-peer-query')return;
+  relationMap.peerQuery=e.target.value.trim();relationMap.peerLimit=8;
+  renderPeerRows();
+});
 $('#rel-detail').addEventListener('click',e=>{
+  const peer=e.target.closest('[data-peer-edge]');
+  if(peer){showNeighborEvidence(peer.dataset.peerEdge);return}
+  if(e.target.closest('[data-more-peers]')){
+    const before=relationMap.peerLimit;
+    relationMap.peerLimit+=12;renderPeerRows();
+    if(e.detail===0)$('#rel-peer-rows').children[before]?.focus({preventScroll:true});
+    return;
+  }
+  if(e.target.closest('[data-show-peers]')){
+    const id=relationMap.selected;
+    relationMap.selected=null;drawRelationMap();
+    const current=$('#rel-detail').querySelector('[data-peer-edge="'+CSS.escape(id)+'"]');
+    (current||$('#rel-detail')).focus({preventScroll:true});return;
+  }
   if(!e.target.closest('.rel-back'))return;
   const selected=mapSvg.querySelector('.rel-edge.selected');
   if(selected){selected.focus({preventScroll:true});mapViewport.scrollIntoView({block:'center'})}
+});
+$('#rel-more').addEventListener('click',()=>{
+  const active=relationMap.active;
+  expandRelationPerson(active,false,true);
+  if($('#rel-more').hidden)mapSvg.querySelector('[data-person="'+CSS.escape(active)+'"]')?.focus({preventScroll:true});
 });
 $('#rel-fit').addEventListener('click',()=>fitRelationMap([...relationMap.positions.values()]));
 $('#rel-reset').addEventListener('click',resetRelationMap);
@@ -2640,10 +2943,64 @@ $('#rel-form').addEventListener('change',e=>{
   const period=readRelationPeriod(id);
   location.hash=relationUrl($('#rel-person').value.trim(),area,$('#rel-kind').value,$('#rel-domain').value,period);
 });
+const filterToggle=$('#rel-filter-toggle'),extraFilters=$('#rel-extra');
+const wideFilters=matchMedia('(min-width: 1000px)');
+function updateRelationFilterToggle(){
+  const selected=[$('#rel-domain').value!=='all'?$('#rel-domain').selectedOptions[0]?.textContent:'',$('#rel-area').value,$('#rel-kind').value?$('#rel-kind').selectedOptions[0]?.textContent:''].filter(Boolean);
+  filterToggle.textContent=extraFilters.hidden?(selected.length?'筛选 · '+selected.join(' / '):'更多筛选'):'收起筛选';
+  filterToggle.setAttribute('aria-expanded',String(!extraFilters.hidden));
+}
+function setRelationFilterLayout(){
+  extraFilters.hidden=!wideFilters.matches;
+  updateRelationFilterToggle();
+}
+filterToggle.addEventListener('click',()=>{
+  extraFilters.hidden=!extraFilters.hidden;
+  updateRelationFilterToggle();
+});
+wideFilters.addEventListener('change',setRelationFilterLayout);
+setRelationFilterLayout();
+
+const directory=$('#rel-directory'),dirDomain=$('#rel-dir-domain'),dirArea=$('#rel-dir-area');
+let directoryRecords=[];
+function showDirectoryPeople(){
+  const selected=directoryRecords.filter(r=>r.scope===dirDomain.value&&r.place===dirArea.value)
+    .sort((a,b)=>b.s[0]-a.s[0]||a.person.localeCompare(b.person,'zh-CN'));
+  const people=new Map();
+  for(const r of selected)if(!people.has(r.person))people.set(r.person,r);
+  const period=relationMap.period;
+  $('#rel-dir-info').textContent=(period.mode==='all'?'全部时间':period.label)+' · '+people.size+' 人，按最近一次到任排序';
+  $('#rel-dir-people').innerHTML=[...people.values()].map(r=>{
+    const label=roleWithActing(r.role,r);
+    return '<a href="'+esc(relationUrl(r.person,r.place,'',r.scope,period))+'"><b>'+esc(r.person)+'</b><span>'+esc(label)+' · '+esc(fmt(r.start))+' 起</span><i aria-hidden="true">→</i></a>';
+  }).join('')||'<p class="note">此期间没有可确认的任职记录。</p>';
+}
+function showDirectoryAreas(preferred){
+  const areas=[...new Set(directoryRecords.filter(r=>r.scope===dirDomain.value).map(r=>r.place))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+  dirArea.replaceChildren(...areas.map(a=>new Option(a,a)));
+  const first=dirDomain.value==='institution'?'国务院领导成员':'北京';
+  if(areas.includes(preferred))dirArea.value=preferred;
+  else if(areas.includes(first))dirArea.value=first;
+  showDirectoryPeople();
+}
+$('#rel-directory-open').addEventListener('click',()=>{
+  const {period,scope,root,area}=relationMap;
+  directoryRecords=relationCareers().filter(r=>r.s[1]<period.end&&r.e[0]>period.start);
+  const preferred=directoryRecords.find(r=>r.person===root&&(!area||r.place===area)&&(scope==='all'||r.scope===scope));
+  dirDomain.value=scope!=='all'?scope:preferred?.scope||'institution';
+  showDirectoryAreas(area||preferred?.place);
+  directory.showModal();
+});
+dirDomain.addEventListener('change',()=>showDirectoryAreas(''));
+dirArea.addEventListener('change',showDirectoryPeople);
+$('#rel-directory-close').addEventListener('click',()=>directory.close());
+directory.addEventListener('click',e=>{if(e.target.closest('a[href^="#relations"]'))directory.close()});
 function renderAll(){merge();header();legend();postOptions();route();}
 function route(){
-  const [v,query]=(location.hash||'#timeline').slice(1).split('?');
+  const [v,query]=(location.hash||'#relations').slice(1).split('?');
   const ok=['timeline','snapshot','people','relations','log','update','about'];const cur=ok.includes(v)?v:'timeline';
+  document.body.classList.toggle('relation-view',cur==='relations');
+  if(cur!=='relations'&&$('#rel-directory').open)$('#rel-directory').close();
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+cur));
   document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#filters').style.display=['relations','update','about'].includes(cur)?'none':'';
@@ -2660,7 +3017,21 @@ function route(){
     snapshot();return;
   }
   if(cur==='about')about(new URLSearchParams(query));
-  else if(cur==='relations')relations(new URLSearchParams(query));
+  else if(cur==='relations'){
+    const params=new URLSearchParams(query);
+    relations(params);
+    const peer=params.get('peer');
+    if(peer&&peer!==relationMap.root&&relationMap.names.has(relationMap.root)){
+      if(relationMap.active!==relationMap.root)expandRelationPerson(relationMap.root);
+      const edgeId=JSON.stringify([relationMap.root,peer].sort());
+      if(relationMap.selected!==edgeId)showNeighborEvidence(edgeId,false);
+    }else if(relationMap.linkedPeer&&relationMap.names.has(relationMap.root)){
+      expandRelationPerson(relationMap.root);
+    }
+    relationMap.linkedPeer=peer;
+    $('#rel-coverage').textContent=firstYear+' — '+fmt(D.asOf);
+    updateRelationFilterToggle();
+  }
   else ({timeline:gantt,people:people,log:log,update:updatesTable})[cur]();
 }
 
