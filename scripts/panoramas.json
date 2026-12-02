@@ -17,6 +17,22 @@
   ],
   "pages": [
     {
+      "slug": "communication-principles",
+      "title": "《沟通的原则》交互全景图",
+      "subtitle": "从四条原则走进日常对话",
+      "description": "对读熊浩的听书与电子书，探索四项沟通原则、作者报告的 TKI 样本与五种冲突应对方式，在四段日常对话中比较十二种回应。",
+      "category": "生活与成长",
+      "tags": [
+        "沟通原则",
+        "人际沟通",
+        "情境练习",
+        "TKI 冲突处理模型"
+      ],
+      "source": "src/panoramas/communication-principles.html",
+      "updatedAt": "2026-12-02",
+      "sourceSha256": "27832f34d5edfb8e6e202d46f7853bff362a15403fd2a6be7757d51c3cc3561f"
+    },
+    {
       "slug": "china-balance-sheet",
       "title": "中国资产负债表全景图",
       "subtitle": "一笔债务，如何串起居民、企业与政府的账本",

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>沟通的原则 · 熊浩作品交互全景图</title>
+<meta name="description" content="跟随熊浩的作者解读与电子书，探索清晰、友善、应变、重启四项原则，在冲突坐标与四段原创对话中练习下一句话。">
+<link rel="canonical" href="https://zhangmin.name/panoramas/communication-principles/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:title" content="沟通的原则 · 交互全景图">
+<meta property="og:description" content="从一次谈不拢的对话出发，找出此刻最值得做的事。">
+<meta property="og:image" content="https://zhangmin.name/panoramas/communication-principles/conversation.webp">
+<meta property="og:url" content="https://zhangmin.name/panoramas/communication-principles/">
+<style>
+:root{--paper:#f8f5eb;--ink:#133d34;--black:#222f29;--muted:#55655a;--rust:#aa3f28;--line:#bdc1ac;--serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",SimSun,Georgia,serif;--sans:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:"IBM Plex Mono",Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--black);background:var(--paper);font:16px/1.72 var(--sans);-webkit-font-smoothing:antialiased}
+main a,footer a{color:var(--ink);text-underline-offset:4px}button{font:inherit;cursor:pointer}main :focus-visible,footer :focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+::selection{background:#eed1a2;color:#193c32}
+.atlas-wrap{width:min(1184px,calc(100% - 88px));margin:0 auto}
+main [id]{scroll-margin-top:68px}.skip-atlas{position:fixed;z-index:999999;left:12px;top:-10em;padding:.5em 1em;background:white}.skip-atlas:focus{top:8px}
+.cover{padding-top:24px}.mast{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ink);padding:0 0 12px;color:var(--ink);font-size:12px;letter-spacing:.08em}.mast-brand{display:flex;align-items:center;gap:11px;font-weight:750}.mast-mark{width:21px;height:17px;border:2px solid var(--rust);border-radius:5px 5px 5px 0;position:relative}.mast-mark:after{content:"";position:absolute;left:3px;right:3px;top:4px;border-top:2px solid var(--rust);box-shadow:0 4px var(--rust)}.mast-right{font:11px var(--mono);letter-spacing:.13em}
+.cover-grid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:clamp(28px,5vw,84px);padding:clamp(36px,5.1vw,76px) 0 clamp(29px,4.4vw,62px)}
+.overline{display:flex;align-items:center;gap:11px;margin:0 0 17px;color:var(--rust);font:700 12px/1.5 var(--sans);letter-spacing:.14em}.overline:before{content:"";width:32px;height:2px;background:var(--rust)}.cover h1{font:800 clamp(54px,6.15vw,94px)/1.13 var(--serif);margin:0 0 19px;color:var(--ink);letter-spacing:-.075em;white-space:nowrap}.cover .deck{font:600 clamp(18px,2vw,29px)/1.5 var(--serif);color:var(--ink);margin:0 0 14px}.cover .lead{max-width:32em;font-size:15px;color:var(--muted);margin:0;line-height:1.85}.actions{display:flex;gap:21px;align-items:center;flex-wrap:wrap;margin-top:25px}.btn-main{display:inline-flex;align-items:center;justify-content:space-between;gap:23px;padding:10px 19px;background:var(--ink);color:var(--paper);text-decoration:none;border:1px solid var(--ink);font-size:14px;font-weight:650;border-radius:3px}.btn-main:hover{background:#215448}.text-action{font-size:13px;font-weight:650;text-decoration:none;border-bottom:1px solid #a4ab94;padding:5px 0}.text-action:hover{border-color:var(--rust);color:var(--rust)}
+.print{margin:0;align-self:center}.print img{display:block;width:100%;height:auto;border:1px solid #c5b99d}.print figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font:11px/1.45 var(--sans);color:var(--muted)}.print figcaption span:last-child{font-family:var(--mono);letter-spacing:.08em}
+.contents{display:flex;align-items:stretch;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink)}.contents a{flex:1;display:flex;gap:10px;justify-content:center;align-items:center;color:var(--ink);text-decoration:none;font-weight:650;font-size:14px;padding:15px 4px;position:relative}.contents a+a:before{content:"";position:absolute;top:28%;bottom:28%;left:0;border-left:1px solid var(--line)}.contents a:hover{background:#eeeadd}.contents small{font:11px var(--mono);color:var(--rust)}
+.map-section{padding:clamp(40px,6vw,82px) 0 0}
+.section-head{margin-bottom:21px}.section-head h2,.source-section h2{font:750 clamp(30px,3.5vw,50px)/1.2 var(--serif);color:var(--ink);margin:0 0 12px;letter-spacing:-.055em}.section-head p:last-child{color:var(--muted);font-size:15px;max-width:49em;margin:0}.section-head .overline{margin-bottom:9px}
+.map-board{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.12fr);border:1px solid #a8b09a;background:#fbf9f0}
+.diagram-side{padding:23px clamp(12px,2.8vw,40px);background-color:#eeeedf;background-image:radial-gradient(#b7bda5 .75px,transparent .85px);background-size:10px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid #bbc0ab}.diagram-side>p{font-size:12px;color:#425846;text-align:center;margin:14px 0 0;background:#eeeedf;padding:0 8px}.orbit{width:min(100%,410px);aspect-ratio:1.2;position:relative;isolation:isolate}.orbit:before{content:"";position:absolute;inset:12% 11%;border:1.6px dashed #728974;border-radius:50%;z-index:-1}.orbit:after{content:"";position:absolute;inset:27% 26%;border:1px dotted #8f9a85;border-radius:50%;z-index:-1}
+.orbit-heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:27%;aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-content:center;text-align:center;font:700 clamp(15px,1.65vw,23px)/1.35 var(--serif);box-shadow:0 0 0 5px #e7e8d8}
+.node{background:#fbf9ee;border:1.4px solid var(--ink);color:var(--ink);border-radius:4px;position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:24%;padding:8px 5px;line-height:1.3;box-shadow:2px 3px 0 #c4cbb5}.node strong{font:750 clamp(19px,2vw,28px)/1.2 var(--serif)}.node small{font-size:11px}.node[data-key="clear"]{left:50%;top:2%;transform:translateX(-50%)}.node[data-key="kind"]{right:0;top:50%;transform:translateY(-50%)}.node[data-key="adapt"]{bottom:2%;left:50%;transform:translateX(-50%)}.node[data-key="reset"]{left:0;top:50%;transform:translateY(-50%)}.node[aria-pressed="true"]{background:var(--rust);border-color:var(--rust);color:white;box-shadow:2px 3px 0 #d3ab95}.node:hover{border-color:var(--rust)}
+.map-article{padding:clamp(22px,3vw,38px);min-width:0}.map-article .chapter{font:700 11px/1.5 var(--mono),var(--sans);letter-spacing:.09em;color:var(--rust);margin:0 0 7px}.map-article h3{font:750 clamp(23px,2.4vw,34px)/1.35 var(--serif);letter-spacing:-.04em;color:var(--ink);margin:0 0 10px}.map-article .orientation{margin:0 0 14px;color:#485448;font-size:14px}.map-article dl{margin:0}.map-item{display:grid;grid-template-columns:5em 1fr;gap:12px;padding:9px 0;border-top:1px solid #d9dacb;font-size:14px;line-height:1.62}.map-item dt{color:var(--ink);font-weight:700}.map-item dd{margin:0}.map-example{border-left:3px solid var(--rust);padding:8px 11px;background:#f3ecdc;color:var(--black);font-size:14px;margin:13px 0 0}.map-example strong{display:block;font-size:11px;color:var(--rust);margin-bottom:3px}.map-foot{font-size:12px;color:var(--muted);margin:10px 0 0}
+.source-section{margin:56px 0 26px;border-top:2px solid var(--ink);padding-top:26px}.source-section h2{font-size:clamp(26px,3vw,38px)}.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:17px 0}.source-grid>div{border-top:1px solid var(--line);padding:12px 0}.source-grid b{display:block;font-size:14px;color:var(--ink)}.source-grid p,.source-note{font-size:13px;line-height:1.75;color:var(--muted);margin:6px 0}.source-grid a{font-size:13px}.source-note{max-width:78em}.end-line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--ink);padding:18px 0 30px;font-size:12px;color:var(--muted)}
+.audio-point{border-top:1px solid #d9dacb;padding-top:10px;color:var(--muted);font-size:13px;margin:3px 0}.audio-point b{color:var(--rust);margin-right:.65em}.panel-next{display:inline-block;margin-top:11px;color:var(--rust);font-size:13px;font-weight:650;text-underline-offset:4px}[hidden]{display:none!important}
+@media(max-width:820px){.atlas-wrap{width:calc(100% - 42px)}.cover-grid{gap:26px}.cover h1{font-size:clamp(40px,6.6vw,65px)}.cover .deck{font-size:20px}.map-board{grid-template-columns:.85fr 1.15fr}.diagram-side{padding:18px 12px}.node{padding:7px 4px}.node small{font-size:10px}}
+@media(max-width:650px){.atlas-wrap{width:calc(100% - 34px)}.cover{padding-top:16px}.cover-grid{grid-template-columns:1fr;gap:22px;padding:25px 0}.cover h1{font-size:clamp(45px,11.7vw,72px);margin-bottom:9px}.overline{margin-bottom:10px}.cover .deck{font-size:21px;margin-bottom:6px}.cover .lead{font-size:14px}.actions{margin-top:15px;gap:17px}.print{width:100%}.print img{max-height:260px;object-fit:cover;object-position:50% 55%}.print figcaption{margin-top:4px;font-size:10px}.contents{display:grid;grid-template-columns:repeat(2,1fr)}.contents a{font-size:13px;padding:9px 3px;justify-content:flex-start;gap:6px}.contents a:before{display:none}.contents a:nth-child(n+3){border-top:1px solid #d3d4c5}.map-section{padding-top:34px}.map-board{grid-template-columns:1fr}.diagram-side{border-right:none;border-bottom:1px solid var(--line);padding:19px 16px 12px}.orbit{width:min(100%,355px);aspect-ratio:1.45}.orbit-heart{width:24%;font-size:17px}.node strong{font-size:22px}.map-article{padding:20px 17px}.map-item{grid-template-columns:4.5em 1fr;gap:6px}.source-grid{grid-template-columns:1fr;gap:0}.source-section{margin-top:36px}.source-grid>div{padding:10px 0}.source-section h2{margin-bottom:6px}}
+@media(max-width:365px){.atlas-wrap{width:calc(100% - 24px)}.mast-right{font-size:9px}.actions{gap:10px}.btn-main{padding:8px 12px;gap:12px}.node strong{font-size:20px}.map-item{font-size:13px}.cover-grid{gap:17px}}
+@media(prefers-reduced-motion:no-preference){.btn-main,.node,.contents a{transition:background-color .16s,color .16s}}
+</style>
+<style>
+
+.survey{margin:clamp(42px,6vw,80px) 0 0;padding:clamp(23px,3.5vw,44px);background:#173c32;color:#f9f5e9;border-top:4px solid #c58d46}
+.survey .overline{color:#edc184;margin-bottom:10px}.survey .overline:before{background:#edc184}.survey h2{color:#f8f4e6;font:700 clamp(27px,3.2vw,44px)/1.25 var(--serif);letter-spacing:-.045em;margin:0 0 16px}
+.sv-grid{display:grid;grid-template-columns:.94fr 1.12fr;gap:clamp(25px,5vw,72px);align-items:start}.survey p{margin:0;color:#dfe5d8;font-size:14px}.sv-lede{max-width:37em}.sv-sample{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;margin:23px 0 0;padding:13px 0;border-block:1px solid #628072;align-items:center}.sv-sample strong{font:600 clamp(23px,2.8vw,39px)/1.15 Georgia,serif;color:#efe8cb;font-variant-numeric:tabular-nums;display:block}.sv-sample span{font-size:12px;color:#e0e7d9}.sv-sample i{font-style:normal;color:#e9bb78;font-size:19px}.survey figure{margin:0}.sv-choices{display:inline-flex;flex-wrap:wrap;border:1px solid #718e80;border-radius:3px;padding:2px;gap:2px}.sv-choices button{border:0;background:transparent;color:#dce3d7;padding:6px 13px;font-size:13px;border-radius:2px}.sv-choices button[aria-pressed="true"]{background:#f2ddb4;color:#173c32;font-weight:700}.sv-amount{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:12px 0 10px;color:#f3c37c}.sv-amount strong{font:700 clamp(34px,4.1vw,55px)/1.12 Georgia,var(--serif);letter-spacing:-.035em}.sv-amount span{font-size:13px;color:#e6eadc}
+.sv-bar{display:flex;height:23px;width:100%;gap:0;border:1px solid #dbe2cb44}.sv-bar span{height:100%;border-right:2px solid #173c32}.sv-bar span:last-child{border:0}.sv-a{background:#f2c077}.sv-b{background:#d8895e}.sv-c{background:#b8cc9a}.sv-d{background:repeating-linear-gradient(-45deg,#527269 0 4px,#68877a 4px 6px)}
+.sv-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:11px 0 0;padding:0;list-style:none}.sv-legend li{display:flex;align-items:center;gap:6px;font-size:13px;color:#eef0df}.sv-legend b{font:650 13px/1.5 var(--mono);margin-left:auto}.sv-legend i{height:10px;width:10px;flex:none;border-radius:2px}.survey .sv-insight{border-top:1px solid #506d60;margin-top:13px;padding-top:9px;font-size:13px}.survey .sv-approx{border-left:3px solid #ebc084;padding-left:12px;line-height:1.8}
+.survey details{border-top:1px solid #678275;padding-top:10px;margin-top:20px}.survey summary{font-size:13px;color:#f1d8aa;cursor:pointer;width:fit-content}.survey details p{max-width:78em;margin-top:8px}.survey a{color:#f4d293}.survey :focus-visible{outline-color:#ffd381}
+@media(max-width:700px){.sv-grid{grid-template-columns:1fr;gap:20px}.survey{padding:21px 17px}.sv-sample{margin-top:13px}.sv-amount{margin-top:10px}.sv-sample strong{font-size:28px}.sv-legend{gap:6px 13px}.sv-legend li,.sv-legend b{font-size:12px}}
+
+
+.tk-section,.pr-section{color:#183e35;scroll-margin-top:7rem;margin-block:clamp(3.5rem,8vw,7rem);font-family:inherit}
+.tk-section *,.pr-section *{box-sizing:border-box}
+.tk-heading,.pr-heading{margin:0 0 .5rem;color:#133d34;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:650;font-size:clamp(1.85rem,3.2vw,3rem);line-height:1.28;letter-spacing:-.035em}
+.tk-intro,.pr-intro{margin:0 0 1.55rem;color:#4a6056;font-size:1rem;line-height:1.8;text-wrap:pretty}
+.tk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-block:1px solid #a0ae9e}
+.tk-figure{margin:0;padding:clamp(1rem,2.7vw,2.25rem) clamp(.7rem,2.5vw,2rem) 1.1rem 0}
+.tk-plot{width:100%;min-width:0;display:grid;grid-template-columns:1.4em minmax(0,1fr);grid-template-rows:minmax(11.5rem,1fr) auto;column-gap:.6rem;min-height:15rem;aspect-ratio:1.62}
+.tk-yaxis,.tk-xaxis{color:#3d594c;font-size:.8rem;font-weight:650;line-height:1.1;display:flex;justify-content:center;align-items:center;gap:.45em}
+.tk-yaxis{grid-column:1;grid-row:1;writing-mode:vertical-rl;letter-spacing:.08em}
+.tk-yaxis b,.tk-xaxis b{color:#9c3e2a;font:700 1rem/1 system-ui;writing-mode:horizontal-tb}
+.tk-xaxis{grid-column:2;grid-row:2;padding-top:.65rem}
+.tk-pad{grid-column:2;grid-row:1;display:grid;grid-template:repeat(3,1fr)/repeat(3,minmax(0,1fr));justify-items:center;align-items:center;position:relative;isolation:isolate;border-left:1px solid #5d7164;border-bottom:1px solid #5d7164;background-color:#e8eada;background-image:linear-gradient(to right,transparent calc(50% - .5px),#acb6a4 calc(50% - .5px),#acb6a4 calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(to top,transparent calc(50% - .5px),#acb6a4 calc(50% - .5px),#acb6a4 calc(50% + .5px),transparent calc(50% + .5px))}
+.tk-pad::before,.tk-pad::after{content:"";position:absolute;display:block;width:6px;height:6px;border:solid #5d7164;border-width:1px 1px 0 0}
+.tk-pad::before{top:0;left:-3.5px;transform:rotate(-45deg)}
+.tk-pad::after{right:0;bottom:-3.5px;transform:rotate(45deg)}
+.tk-point,.pr-tab,.pr-option{font:inherit;cursor:pointer;line-height:1.55;-webkit-tap-highlight-color:transparent}
+.tk-point{min-height:44px;min-width:55px;display:flex;align-items:center;justify-content:center;gap:.35em;border:1px solid #7c8c7c;border-radius:100px;background:#f8f5eb;color:#183e35;padding:.3em .68em;font-size:clamp(.85rem,1.4vw,1.04rem);font-weight:650}
+.tk-point::before{content:"";width:.45em;height:.45em;border:1px solid currentColor;border-radius:50%}
+.tk-point[aria-pressed=true]{background:#133d34;border-color:#133d34;color:#fffbed}
+.tk-point[aria-pressed=true]::before{background:#f6ce7e}
+.tk-point[data-tk=compete]{grid-area:1/1}.tk-point[data-tk=collaborate]{grid-area:1/3}.tk-point[data-tk=compromise]{grid-area:2/2}.tk-point[data-tk=avoid]{grid-area:3/1}.tk-point[data-tk=accommodate]{grid-area:3/3}
+.tk-caption{margin:.9rem 0 0 2rem;color:#526357;font-size:.81rem;line-height:1.65}
+.tk-section a,.pr-section a{color:#8a3826;text-decoration:underline;text-underline-offset:3px}
+.tk-detail{padding:clamp(1.2rem,2.5vw,2rem);background:#eeeedf;border-inline-start:1px solid #a0ae9e;align-self:stretch}
+.tk-detail-head{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.tk-detail-head h3,.pr-card h3{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(1.4rem,2.2vw,2rem);font-weight:650;line-height:1.45;margin:0;color:#133d34}
+.tk-name-en{font:.83rem/1.5 ui-monospace,monospace;color:#576d60}
+.tk-quote{margin:1rem 0!important;border:0!important;border-left:3px solid #b7452d!important;padding:0 0 0 .85rem!important;font-size:1.05rem;color:#173f35;line-height:1.75}
+.tk-facts{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.55rem .85rem;font-size:.9rem;line-height:1.7}
+.tk-facts dt,.pr-result strong{color:#89402c;font-weight:700}
+.tk-facts dd{margin:0;color:#304a3e}
+.tk-source{margin:.7rem 0 0;font-size:.81rem;line-height:1.65;color:#526357}
+.pr-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.pr-tab{min-height:44px;padding:.45rem .9rem;border:1px solid #9aa88e;border-radius:2px;background:transparent;color:#24493b;font-size:.95rem}
+.pr-tab[aria-pressed=true]{background:#133d34;color:#fffbed;border-color:#133d34;font-weight:650}
+.pr-card{padding:clamp(1.1rem,3.2vw,2.5rem);border:1px solid #a3ae99;background:#f4f1e5}
+.pr-context{max-width:60ch;margin:.65rem 0 1.3rem;line-height:1.8;color:#385345}
+.pr-prompt{margin:0 0 .65rem;font-size:.9rem;font-weight:650}
+.pr-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.pr-option{display:block;min-height:52px;width:100%;text-align:left;align-self:stretch;padding:.9rem 1rem;background:#faf8ef;color:#183e35;border:1px solid #a7b09d;border-radius:2px;font-size:.95rem}
+.pr-option[aria-pressed=true]{border-color:#133d34;background:#e3eada;box-shadow:inset 3px 0 #133d34}
+.pr-result{margin-top:1rem;border-top:1px solid #b8bfae;padding-top:.9rem}
+.pr-result[hidden]{display:none!important}
+.pr-result h4{margin:0 0 .4rem;font-size:1.06rem;font-weight:700;line-height:1.5;color:#133d34}
+.pr-result p{margin:.35rem 0;font-size:.94rem;line-height:1.75;color:#304a3e}
+.pr-result a{display:inline-block;margin-top:.4rem;font-size:.9rem}
+.tk-section :focus-visible,.pr-section :focus-visible{outline:3px solid #ac442e;outline-offset:3px}
+@media(hover:hover){.tk-point:hover,.pr-tab:hover,.pr-option:hover{border-color:#133d34;box-shadow:inset 0 0 0 1px #133d34}}
+@media(max-width:760px){.tk-grid{grid-template-columns:minmax(0,1fr)}.tk-figure{padding:1rem .25rem 1rem 0}.tk-detail{border-inline-start:0;border-top:1px solid #a0ae9e}.pr-options{grid-template-columns:1fr}.tk-plot{min-height:13rem;max-height:20rem}}
+@media(max-width:390px){.tk-plot{column-gap:.25rem;grid-template-columns:1rem minmax(0,1fr)}.tk-caption{margin-left:1.25rem}.tk-point{padding:.3em .45em}.tk-facts{column-gap:.55rem}.pr-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pr-tab{padding:.45rem .35rem}}
+
+
+    .rv-reading{--rv-paper:#f7f3e8;--rv-ink:#203e35;--rv-muted:#4e6257;--rv-accent:#a4412a;--rv-rule:#b3b7a6;margin-block:clamp(48px,7vw,96px);padding:clamp(20px,4vw,52px);background:var(--rv-paper);color:var(--rv-ink);border-block:2px solid var(--rv-ink);scroll-margin-top:100px;font-family:inherit}
+    .rv-reading *{box-sizing:border-box}
+    .rv-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,.7fr);gap:18px 40px;align-items:end;margin:0 0 24px}
+    .rv-head h2{margin:0;font-family:inherit;font-weight:650;font-size:clamp(27px,4vw,48px);line-height:1.24;letter-spacing:-.045em;color:var(--rv-ink)}
+    .rv-kicker{display:block;margin:0 0 10px;font-size:13px;line-height:1.4;letter-spacing:.09em;color:var(--rv-accent);font-weight:700}
+    .rv-lede{margin:0;max-width:36em;font-size:15px;line-height:1.8;color:var(--rv-muted)}
+    .rv-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:11px 0;border-top:1px solid var(--rv-rule)}
+    .rv-controls button{font:inherit;font-size:13px;font-weight:600;color:var(--rv-ink);background:transparent;border:1px solid var(--rv-rule);border-radius:3px;min-height:36px;padding:6px 13px;cursor:pointer;letter-spacing:0}
+    .rv-controls button[aria-pressed=true]{background:var(--rv-ink);color:var(--rv-paper);border-color:var(--rv-ink)}
+    .rv-reading :is(button,summary):focus-visible{outline:3px solid var(--rv-accent);outline-offset:3px}
+    .rv-list{margin:0;border-bottom:1px solid var(--rv-rule)}
+    .rv-item{border:0;border-top:1px solid var(--rv-rule);border-radius:0;margin:0;background:transparent;padding:0}
+    .rv-item[hidden]{display:none}
+    .rv-item summary{display:grid;grid-template-columns:7.5em minmax(0,1fr) 20px;gap:14px;align-items:center;list-style:none;cursor:pointer;padding:16px 3px;font:inherit;color:var(--rv-ink);background:transparent;line-height:1.5}
+    .rv-item summary::-webkit-details-marker{display:none}
+    .rv-item summary::after{content:'＋';font-size:19px;align-self:center;justify-self:end;color:var(--rv-ink)}
+    .rv-item[open] summary::after{content:'−'}
+    .rv-tag{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--rv-muted)}
+    .rv-tag::before{content:'';display:block;width:8px;height:8px;flex:none;border-radius:50%;background:var(--rv-ink)}
+    .rv-item[data-scope=extended] .rv-tag::before{background:transparent;border:2px solid var(--rv-accent)}
+    .rv-question{font-family:inherit;font-size:clamp(17px,2vw,22px);font-weight:650;letter-spacing:-.02em}
+    .rv-body{margin:0 0 19px calc(7.5em + 17px);max-width:760px}
+    .rv-body p{margin:0 0 8px;font-size:15px;line-height:1.8;color:var(--rv-ink)}
+    .rv-body .rv-case{margin:10px 0 0;padding:7px 0 7px 13px;border-left:2px solid var(--rv-accent);color:var(--rv-muted)}
+    .rv-case b{margin-right:8px;color:var(--rv-accent);font-size:13px}
+    .rv-feedback{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+    @media(max-width:680px){.rv-head{display:block}.rv-lede{margin-top:10px}.rv-item summary{grid-template-columns:minmax(0,1fr) 20px;gap:2px 8px}.rv-tag{grid-column:1}.rv-question{grid-column:1}.rv-item summary::after{grid-column:2;grid-row:1/3}.rv-body{margin-left:3px}.rv-controls button{min-height:42px}}
+    @media(max-width:360px){.rv-reading{padding:18px 12px}.rv-controls{gap:4px}.rv-controls button{padding-inline:8px}}
+    @media print{.rv-controls{display:none}.rv-reading{margin:0;padding:18px 0}}
+
+</style>
+<!-- portfolio-nav:start --><style>
+.portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
+.portfolio-navigation a,.portfolio-navigation summary{box-sizing:border-box;color:inherit;text-decoration:none;font:inherit;cursor:pointer;letter-spacing:normal}
+.portfolio-navigation>a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;padding:0 5px}
+.portfolio-navigation a:hover{text-decoration:underline;text-underline-offset:4px}
+.portfolio-navigation :focus-visible{outline:2px solid #41836a;outline-offset:3px}
+.portfolio-navigation details{position:relative;margin:0;padding:0;border:0;background:none}
+.portfolio-navigation summary{display:list-item;min-height:40px;align-content:center;white-space:nowrap;padding:0 5px}
+.portfolio-navigation details>div{position:absolute;right:0;top:100%;width:min(300px,calc(100vw - 24px));max-height:65dvh;overflow:auto;padding:14px;background:#fff;color:#34483f;border:1px solid #cad7ce;border-radius:12px;box-shadow:0 12px 36px #172d2626;z-index:10000;text-align:left}
+.portfolio-navigation details a{display:block;padding:9px 10px;min-height:38px;border-radius:5px;white-space:normal}
+.portfolio-navigation details strong{display:block;padding:7px 10px;font-size:11px;color:#65796e}
+.portfolio-navigation[data-placement="page"]{position:sticky;top:0;z-index:10000;justify-content:flex-end;min-height:44px;padding:0 18px;background:#f8fbf8;color:#34483f;border-bottom:1px solid #cad7ce}
+.portfolio-navigation .portfolio-title{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%;font-weight:600}
+@media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
+@media print{.portfolio-navigation{display:none}}
+
+body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
+body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
+body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
+</style><!-- portfolio-nav:end --></head>
+<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">《沟通的原则》交互全景图</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/girl-growth-1-7/">成长花园</a><strong>其他网站</strong><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
+<a class="skip-atlas" href="#map">跳到原则地图</a>
+<main class="atlas-wrap">
+<header class="cover">
+<div class="mast"><span class="mast-brand"><i class="mast-mark" aria-hidden="true"></i>交互阅读室</span><span class="mast-right" lang="en">COMMUNICATION ATLAS</span></div>
+<div class="cover-grid"><div>
+<p class="overline">熊浩著作 · 图解与练习</p>
+<h1>沟通的原则</h1>
+<p class="deck">一句话说出口，对方听到了什么？</p>
+<p class="lead">结合熊浩的电子书与作者亲述，从一次误解、一场争执或一次道歉出发，练习找到下一句值得说的话。</p>
+<div class="actions"><a class="btn-main" href="#map">探索原则地图 <span aria-hidden="true">↓</span></a><a class="text-action" href="#practice">直接做情景练习 ↗</a></div>
+</div><figure class="print"><img src="/panoramas/communication-principles/conversation.webp" width="1180" height="787" alt="一绿一红的两个人侧身相对，交织的色带在两人之间流动。" fetchpriority="high"><figcaption><span>图一　表达与接收之间</span><span lang="en">TWO VOICES</span></figcaption></figure></div>
+<nav class="contents" aria-label="本页目录"><a href="#map"><small>01</small> 四项原则</a><a href="#survey"><small>02</small> 样本与冲突坐标</a><a href="#practice"><small>03</small> 情景练习</a><a href="#reading"><small>04</small> 听读对照</a></nav>
+</header>
+<section class="map-section" id="map" aria-labelledby="map-title">
+<div class="section-head"><p class="overline">原则地图</p><h2 id="map-title">这次对话，卡在哪里？</h2><p>同一场谈话可能用到好几项原则。点选图中的困境，看对应章节如何解释，再试着说出自己的一句话。</p></div>
+<div class="map-board"><div class="diagram-side"><div class="orbit" role="group" aria-label="选择要探索的沟通原则">
+<div class="orbit-heart" aria-hidden="true">一次<br>对话</div>
+<button class="node" type="button" id="principle-clear" data-key="clear" aria-controls="principle-detail" aria-pressed="true"><strong>清晰</strong><small>意思没对上</small></button>
+<button class="node" type="button" id="principle-kind" data-key="kind" aria-controls="principle-detail" aria-pressed="false"><strong>友善</strong><small>对方在防备</small></button>
+<button class="node" type="button" id="principle-adapt" data-key="adapt" aria-controls="principle-detail" aria-pressed="false"><strong>应变</strong><small>诉求有分歧</small></button>
+<button class="node" type="button" id="principle-reset" data-key="reset" aria-controls="principle-detail" aria-pressed="false"><strong>重启</strong><small>旧账绕不开</small></button>
+</div><p>选择一个节点，查看判断线索和说法。</p></div>
+<article class="map-article" id="principle-detail" aria-live="polite" aria-atomic="true"><div class="principle-panel" data-panel="clear">
+<p class="chapter">第一章　／　<span lang="en">BE CLEAR</span></p>
+<h3>你说的“尽快”，是哪一天？</h3><p class="orientation">同一个词落到两个人耳朵里，可能是两个期限。第一章把清晰拆成消息本身、听者的处境和说话者愿意透露的心事。</p>
+<dl><div class="map-item"><dt>厘清信息</dt><dd>找出双方能一起核对的细节。交付什么、给谁看、何时算完成，各说一遍往往就能发现差异。</dd></div><div class="map-item"><dt>适应语境</dt><dd>原书从目标、角色和场景谈语境。一句“准备一下”，对明天上台主讲的人，和对临时来旁听的人，意味着两种准备。</dd></div><div class="map-item"><dt>袒露自己</dt><dd>说出这件事为什么让你着急。对方知道你的顾虑，才有机会提出另一种解法。</dd></div></dl><p class="audio-point"><b>作者解读</b>有时细节都交代了，真正的顾虑却没说出口。作者提醒，愿意告诉对方自己怕什么，也是把话说清的一部分。</p><p class="map-example"><strong>试着这样说 · 原创示例</strong>“我说尽快，是因为周三上午要给客户演示。周二下班前，我能先看到两张核心图吗？”</p><a class="panel-next" href="#reading">查看听读对照 →</a></div><div class="principle-panel" data-panel="kind" hidden>
+<p class="chapter">第二章　／　<span lang="en">BE NICE</span></p>
+<h3>他反对的是提议，还是被安排的感觉？</h3><p class="orientation">第二章从互惠、觉知、召唤讲友善。一个人愿意先付出一点时间或选择权，对方才可能放下防备，谈真正介意的事。</p>
+<dl><div class="map-item"><dt>互惠</dt><dd>先做一件自己承担得起的小事。比如把反复改稿的地方整理好，让对方能把精力用在决定上。</dd></div><div class="map-item"><dt>觉知</dt><dd>留心努力被看见、感到归属、保有选择权这三种需要。书中调解一例提醒：双方都愿意来谈，本身就是可以确认的共同点。</dd></div><div class="map-item"><dt>召唤</dt><dd>说出对方曾做过的一件值得信任的事，再提出邀请。越具体，越容易让人听出你的诚意。</dd></div></dl><p class="audio-point"><b>作者解读</b>先向对方伸手，需要有可以付出的余力。知道自己能让多少，更容易给出能兑现的善意。</p><p class="map-example"><strong>试着这样说 · 原创示例</strong>“上次是你发现了漏掉的条件。这次我先把有分歧的两处列出来，我们一起决定先改哪处，好吗？”</p><a class="panel-next" href="#case-dinner">练习回应朋友改约 →</a></div><div class="principle-panel" data-panel="adapt" hidden>
+<p class="chapter">第三章　／　<span lang="en">BE RESPONSIVE</span></p>
+<h3>这一次，该坚持、让步，还是换个办法？</h3><p class="orientation">第三章借 TKI 冲突模型讨论人怎样应对分歧，并在“对人的识别”中分析调查样本。从观察到的倾向出发，还要核对眼前这个人真正看重什么。</p>
+<dl><div class="map-item"><dt>看见两方</dt><dd>先问这件事对各自有多重要。有人在争发言顺序，有人真正担心的是自己的工作从议程里消失。</dd></div><div class="map-item"><dt>选一种回应</dt><dd>当两边的顾虑都重要、时间也允许，寻找能兼顾的安排。临近截止时，可以先谈一个双方都能接受的临时办法。</dd></div><div class="map-item"><dt>重看条件</dt><dd>把决定设成可复查的约定。多了一小时、有人能帮忙、影响范围扩大，都可能值得换一种方式。</dd></div></dl><p class="audio-point"><b>作者解读</b>熊浩把现场判断分为感觉、验证、选择。觉察到气氛变了，先问一句确认自己的判断，再决定这次要争取什么。</p><p class="map-example"><strong>试着这样说 · 原创示例</strong>“今天场地只剩半小时。你最想保住哪一段？我想留十分钟收问题；有些案例我们能不能会后发？”</p><a class="panel-next" href="#modes">比较五种应对方式 →</a></div><div class="principle-panel" data-panel="reset" hidden>
+<p class="chapter">第四章　／　<span lang="en">BE FORGIVING</span></p>
+<h3>道歉以后，我们具体改变哪件事？</h3><p class="orientation">第四章谈沟通的盲点、停顿点与道歉信。书中借邻里车辆剐蹭说明，写下来可以让人暂时离开现场情绪，把歉意与可兑现的补救交代完整。</p>
+<dl><div class="map-item"><dt>发现盲点</dt><dd>同一场争执，双方可能都把自己的行为看成回击。试着从对方记得的那个时刻，把经过再听一遍。</dd></div><div class="map-item"><dt>约好停顿</dt><dd>情绪升高时，说明为什么想停、何时再回来。给对方一个能等到的时间，暂停才有下文。</dd></div><div class="map-item"><dt>修复以后</dt><dd>承担属于自己的部分，给出可以看见的补救，也给对方决定的空间。关系的恢复可能需要多次兑现。</dd></div></dl><p class="audio-point"><b>作者解读</b>道歉时要说清对方受到了什么影响、自己承担哪部分、怎样补救，以及以后准备怎样相处。对方可以决定何时回应。</p><p class="map-example"><strong>试着这样说 · 原创示例</strong>“昨天我当众打断了你，你没能讲完。下次会上我会把这段时间留给你。你愿意先告诉我，当时还有什么我没看到的吗？”</p><a class="panel-next" href="#case-apology">练习修复家务争执 →</a></div></article></div>
+<p class="map-foot">四个节点对应电子书四章。连线表示可以切换原则，节点位置与面积仅用于排版。</p>
+</section>
+<section id="survey" aria-labelledby="survey-title" class="survey">
+
+<div class="sv-grid"><div><p class="overline">数据读本 · TKI 样本</p><h2 id="survey-title">分歧面前，人们倾向于怎么做？</h2><p class="sv-lede">熊浩在第三章用一组城市样本讨论人们遇到分歧时的惯常选择。电子书脚注给出了听书里一句“近七成”背后的计算方法。</p>
+<div class="sv-sample" aria-label="从 37,908 名城市地区受访者中随机抽取 1,668 人分析"><div><strong>37,908</strong><span>城市地区受访者</span></div><i aria-hidden="true">→</i><div><strong>1,668</strong><span>随机抽取的分析样本</span></div></div></div>
+<figure aria-label="电子书数据与作者听书概括对照"><div class="sv-choices" role="group" aria-label="选择数据来源"><button type="button" data-sv="book" aria-pressed="true" aria-controls="sv-book">电子书脚注</button><button type="button" data-sv="audio" aria-pressed="false" aria-controls="sv-audio">作者听书</button></div>
+<div id="sv-book"><div class="sv-amount"><strong>63.79%</strong><span>三种首选风格合计</span></div>
+<div class="sv-bar" aria-hidden="true"><span class="sv-a" style="width:27.28%"></span><span class="sv-b" style="width:27.10%"></span><span class="sv-c" style="width:9.41%"></span><span class="sv-d" style="width:36.21%"></span></div>
+<ul class="sv-legend"><li><i class="sv-a"></i>回避<b>27.28%</b></li><li><i class="sv-b"></i>妥协<b>27.10%</b></li><li><i class="sv-c"></i>退让<b>9.41%</b></li><li><i class="sv-d"></i>其余合计<b>36.21%</b></li></ul><p class="sv-insight">回避与妥协只差 <b>0.18 个百分点</b>。原书改按每道题的选择统计时，妥协排在了回避前面。</p></div>
+<div id="sv-audio" hidden><div class="sv-amount"><strong>近七成</strong><span>作者的口头概括</span></div><p class="sv-approx">听书把结果概括为模型“下半区”接近七成。回到原书，作者在这一组中计入了回避、妥协和退让；妥协在标准 TKI 图中位于中心。</p></div></figure></div>
+<details><summary>分母是什么？这些数字可以说明什么？</summary><p id="survey-limits">电子书第三章“对人的识别”脚注按每个人在问卷中选得最多的风格归类，分母是抽出的 1,668 人。前三项相加为 63.79%，图中“其余合计”由 100% 减去这三项得到。电子书还用了另一种算法：把所有题目的选择都纳入，此时妥协排第一、回避排第二。两种排名回答的是不同问题。</p><p>作者用这批受访者讨论中国城市中产阶级的冲突倾向。书中此处未标明调查年份，这组结果也无法代表全国人口，或说明哪种回应更有效。</p></details>
+<script>
+(() => {
+  const buttons = [...document.querySelectorAll('[data-sv]')];
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const item of buttons) {
+        const active = item === button;
+        item.setAttribute('aria-pressed', String(active));
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+      }
+    });
+  }
+})();
+</script>
+</section>
+
+
+<section id="modes" class="tk-section" aria-labelledby="tk-heading">
+  <h2 id="tk-heading" class="tk-heading">分歧中的五种选择</h2>
+  <p class="tk-intro">你想在工作坊里留出提问时间，同伴想讲完三个案例。点选图中的一种方式，看同一场分歧可以怎样处理。</p>
+  <div class="tk-grid">
+    <figure class="tk-figure">
+      <div class="tk-plot">
+        <div class="tk-yaxis"><b aria-hidden="true">↑</b>争取自己的诉求</div>
+        <div class="tk-pad" role="group" aria-label="TKI 冲突模式。向上表示更努力争取自己的诉求，向右表示更努力满足对方的诉求。">
+          <button type="button" class="tk-point" data-tk="compete" aria-pressed="false" aria-controls="tk-detail">竞争</button>
+          <button type="button" class="tk-point" data-tk="collaborate" aria-pressed="true" aria-controls="tk-detail">协作</button>
+          <button type="button" class="tk-point" data-tk="compromise" aria-pressed="false" aria-controls="tk-detail">妥协</button>
+          <button type="button" class="tk-point" data-tk="avoid" aria-pressed="false" aria-controls="tk-detail">回避</button>
+          <button type="button" class="tk-point" data-tk="accommodate" aria-pressed="false" aria-controls="tk-detail">迁就</button>
+        </div>
+        <div class="tk-xaxis">满足对方的诉求<b aria-hidden="true">→</b></div>
+      </div>
+      <figcaption class="tk-caption">位置表示这一次对双方诉求所投入的努力。时间和条件改变时，同一个人也可以换一种做法。</figcaption>
+    </figure>
+    <div id="tk-detail" class="tk-detail" aria-live="polite" aria-atomic="true">
+      <div class="tk-detail-head"><h3 id="tk-name">协作</h3><span class="tk-name-en" id="tk-en" lang="en">Collaborating</span></div>
+      <blockquote class="tk-quote" id="tk-quote">“你想让大家记住三个案例，我想知道他们哪里没听懂。能不能让他们先提问，再挑对应的案例讲？”</blockquote>
+      <dl class="tk-facts">
+        <dt>适用时机</dt><dd id="tk-when">双方都看重自己的目标，也愿意花时间一起重新设计环节。</dd>
+        <dt>可能代价</dt><dd id="tk-cost">需要排练，还可能遇到现场问题与案例对不上的情况。</dd>
+        <dt>何时换挡</dt><dd id="tk-shift">离开场只剩五分钟时，先议定提问和案例各占几分钟。</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="tk-source">图中两条轴与五种模式取自 Thomas–Kilmann 冲突模型，工作坊对话为本站原创。</p>
+</section>
+<section id="practice" class="pr-section" aria-labelledby="pr-heading">
+  <h2 id="pr-heading" class="pr-heading">换你来接这句话</h2>
+  <p class="pr-intro">挑一个原创场景，试着回应，再换一句，比较谈话可能走向哪里。</p>
+  <div class="pr-tabs" role="group" aria-label="选择练习场景">
+    <button type="button" class="pr-tab" id="case-handover" data-pr="handover" aria-pressed="true" aria-controls="pr-card">工作交接</button>
+    <button type="button" class="pr-tab" id="case-dinner" data-pr="dinner" aria-pressed="false" aria-controls="pr-card">朋友改约</button>
+    <button type="button" class="pr-tab" id="case-space" data-pr="space" aria-pressed="false" aria-controls="pr-card">会议室撞期</button>
+    <button type="button" class="pr-tab" id="case-apology" data-pr="apology" aria-pressed="false" aria-controls="pr-card">家务争执</button>
+  </div>
+  <div class="pr-card" id="pr-card">
+    <h3 id="pr-title">“周五之前，给我一版能看的。”</h3>
+    <p class="pr-context" id="pr-context">同事请你代做客户演示。你周四只有两小时，手里还有一份旧模板。你会怎么接？</p>
+    <p class="pr-prompt" id="pr-prompt">选择一句回应</p>
+    <div class="pr-options" id="pr-options" role="group" aria-labelledby="pr-prompt"></div>
+    <div class="pr-result" id="pr-result" aria-live="polite" aria-atomic="true" hidden>
+      <h4 id="pr-result-title"></h4><p id="pr-effect"></p><p><strong>下一句可以说　</strong><span id="pr-follow"></span></p><a id="pr-link" href="#principle-clear">回看「清晰」</a>
+    </div>
+    <noscript>开启 JavaScript 即可比较各句回应的后续。</noscript>
+  </div>
+</section>
+<script>
+(() => {
+  const modes = {
+    compete: {
+      name: '竞争', en: 'Competing', quote: '“邀请函已经承诺留十分钟答疑，这一项我会保留。请你决定先删哪个案例。”',
+      when: '你负责兑现公开承诺，现场又已经没有延长时间的余地。',
+      cost: '决定快，但同伴看重的案例可能被删掉，也可能觉得自己的意见分量太轻。',
+      shift: '守住承诺以后，听听同伴最想保留哪一段，再一起排顺序。'
+    },
+    collaborate: {
+      name: '协作', en: 'Collaborating', quote: '“你想让大家记住三个案例，我想知道他们哪里没听懂。能不能让他们先提问，再挑对应的案例讲？”',
+      when: '双方都看重自己的目标，也愿意花时间一起重新设计环节。',
+      cost: '需要排练，还可能遇到现场问题与案例对不上的情况。',
+      shift: '离开场只剩五分钟时，先议定提问和案例各占几分钟。'
+    },
+    compromise: {
+      name: '妥协', en: 'Compromising', quote: '“我把自由提问从十分钟减到五分钟，你把第三个案例改成一句话。我们按这个版本走一遍？”',
+      when: '排练即将开始，双方都能接受先放下一小部分目标。',
+      cost: '两边都能交代，却可能出现案例讲得不透、问题也答得匆忙的局面。',
+      shift: '排练后如果两头都挤，下次再一起试试让案例直接回答现场问题。'
+    },
+    avoid: {
+      name: '回避', en: 'Avoiding', quote: '“现在连会场给多少分钟都没确定。我们先各自备好，三点拿到议程再回来谈。”',
+      when: '眼下缺少决定性的事实，立刻争论只会重复各自的立场。',
+      cost: '两个人暂时都没有得到安排。若错过约定的回谈时间，准备工作会继续卡住。',
+      shift: '三点拿到时间表后，重新谈可用的分钟数和要保留的内容。'
+    },
+    accommodate: {
+      name: '迁就', en: 'Accommodating', quote: '“这场本来就是请你演示完整做法，三个案例都留着吧。我把收问题的环节放到散场后。”',
+      when: '案例对同伴这次展示特别重要，而你能接受现场暂时没有答疑。',
+      cost: '散场后有人会直接离开，你可能听不到关键疑问。',
+      shift: '如果主办方确认必须当场回答问题，把这条新要求带回来重谈。'
+    }
+  };
+  const byId = id => document.getElementById(id);
+  document.querySelectorAll('.tk-point').forEach(button => {
+    button.addEventListener('click', () => {
+      const mode = modes[button.dataset.tk];
+      document.querySelectorAll('.tk-point').forEach(point => point.setAttribute('aria-pressed', String(point === button)));
+      for (const field of ['name','en','quote','when','cost','shift']) byId('tk-' + field).textContent = mode[field];
+    });
+  });
+
+  const scenes = {
+    handover: {
+      principle: ['clear','清晰'], title: '“周五之前，给我一版能看的。”',
+      context: '同事请你代做客户演示。你周四只有两小时，手里还有一份旧模板。你会怎么接？',
+      options: [
+        ['“我先把旧版的封面改好，今晚发你看看。”','先拿样稿对齐','样稿能让对方指出哪里不合适。但如果对方等的是新的业务数据，一张封面只能验证外观。','“我先放一页数据进去。你最需要客户看懂哪个变化？”'],
+        ['“要给谁看？两小时我能出五页草稿，你最需要哪几页？”','把期待落实到交付物','你说明了时间和产出，对方能给任务排序。还需要确认对方多久能提供数据，避免让等待吃掉两小时。','“周四中午前能发我数据吗？我下午四点给你五页草稿。”'],
+        ['“没问题，交给我。”','先让对方放心','对方很快得到了答复，却可能把它理解成一份能直接对外展示的终稿。双方心里的完成标准仍然不同。','“我刚才答应得有点快，先跟你确认那一版会怎么用。”']
+      ]
+    },
+    dinner: {
+      principle: ['kind','友善'], title: '“今晚又得改天了，抱歉。”',
+      context: '朋友已经是第二次临时改约。这次餐厅收了订金，你也推掉了别的安排。',
+      options: [
+        ['“你先忙，我们下次再说。”','给对方喘息的空间','如果她正忙到无法解释，这句能让她先处理眼前的事。但订金和你空出的时间都还悬着。','“你有空时跟我说一下订金怎么处理，好吗？”'],
+        ['“我有点失落，也担心你那边出事了。你现在方便说两句吗？”','给关心和失落都留位置','你让对方知道改约对你的影响，也让她决定现在能否说明情况。餐厅仍需要一个具体答复。','“我先问问能否改期，等你忙完我们再一起定。”'],
+        ['“餐厅六点前还能改。你想改期，还是我另约朋友？”','先处理有时限的小事','你让对方参与选择，也保住订金。有了选项，她却未必知道你其实很失望。','“订位我处理好了。连续两次临时变动，我有点难受，明天想和你聊聊。”']
+      ]
+    },
+    space: {
+      principle: ['adapt','应变'], title: '“这间会议室，三点我们也要用。”',
+      context: '你约了客户线上签收演示，另一个小组约了候选人面谈。两边都希望安静，眼下还有十五分钟。',
+      options: [
+        ['“我有已确认的预订，客户也进会了。这次请先留给我。”','守住正在发生的承诺','另一组知道房间不会空出来，有机会及时改安排。如果只说到这里，找替代场地的压力会全部落在他们身上。','“我把空电话间的位置发给你，你看看面谈能不能先在那里开始。”'],
+        ['“你们要保密，我只需要安静。咱们看一下隔壁小间能不能投屏？”','找出两边实际需要的条件','当房间的设备不同，这个问题可能找到兼顾双方的安排。可用时间有限，找房也需要有截止点。','“我们用三分钟找，找不到就按已经确认的预订走。”'],
+        ['“我们各用二十分钟，好吗？”','快速分摊空间','如果两场会议都能切段，这个安排容易执行。但客户或候选人可能无法中断，平均分未必合用。','“你们哪一段必须连续？我先核对客户可以离线的时间。”']
+      ]
+    },
+    apology: {
+      principle: ['reset','重启'], title: '“你昨天在大家面前说我从来不管家里。”',
+      context: '昨天聚餐，你因为没人收拾厨房说了重话。今天伴侣重新提起，你还惦记着家务怎么分。',
+      options: [
+        ['“厨房昨天确实只有我在收。”','说清事实，修复暂时搁下','这可能说清昨天发生了什么，但伴侣问的是当众被否定的感受。沿着厨房细节继续争，旧场面可能会重演。','“厨房分工一会儿再谈。我先说，昨天当众那句话伤到你了。”'],
+        ['“我当众说你从来不管，话说过头了。对不起。你愿意告诉我当时什么感受吗？”','先承担自己说过的话','你指出具体行为，也把发言的机会交给对方。对方可能暂时不想回答，收拾厨房的问题也还需要另找时间处理。','“你想晚点说也可以。等你准备好，我们再定下次怎么分工。”'],
+        ['“我现在还有点上火，吃完饭七点我来找你谈，可以吗？”','约一个能重新开始的时刻','停顿可以减少第二次失控。对方可能把它听成拖延，七点能否主动回来就很重要。','“昨天我让你难堪了。我记着说好的时间，七点我先来听你说。”']
+      ]
+    }
+  };
+  const scenePicks = new Map();
+  const choices = byId('pr-options');
+  const result = byId('pr-result');
+  function selectOption(sceneId, index) {
+    const scene = scenes[sceneId];
+    const [,title,effect,follow] = scene.options[index];
+    scenePicks.set(sceneId,index);
+    for (const [i,button] of Array.from(choices.children).entries()) button.setAttribute('aria-pressed', String(i === index));
+    byId('pr-result-title').textContent = title;
+    byId('pr-effect').textContent = effect;
+    byId('pr-follow').textContent = follow;
+    byId('pr-link').textContent = '回看「' + scene.principle[1] + '」';
+    byId('pr-link').setAttribute('href','#principle-' + scene.principle[0]);
+    result.hidden = false;
+  }
+  function showScene(sceneId) {
+    const scene = scenes[sceneId];
+    document.querySelectorAll('.pr-tab').forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.pr === sceneId)));
+    byId('pr-title').textContent = scene.title;
+    byId('pr-context').textContent = scene.context;
+    result.hidden = true;
+    const buttons = scene.options.map(([line],index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'pr-option';
+      button.textContent = line;
+      button.setAttribute('aria-pressed','false');
+      button.setAttribute('aria-controls','pr-result');
+      button.addEventListener('click',() => selectOption(sceneId,index));
+      return button;
+    });
+    choices.replaceChildren(...buttons);
+    if (scenePicks.has(sceneId)) selectOption(sceneId,scenePicks.get(sceneId));
+  }
+  const tabs = [...document.querySelectorAll('.pr-tab')];
+  function sceneFromLink() {
+    const tab = tabs.find(item => '#' + item.id === location.hash);
+    if (tab) showScene(tab.dataset.pr);
+  }
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      showScene(tab.dataset.pr);
+      history.replaceState(null, '', '#' + tab.id);
+    });
+  }
+  showScene('handover');
+  sceneFromLink();
+  window.addEventListener('hashchange', sceneFromLink);
+})();
+</script>
+
+<section id="reading" class="rv-reading" aria-labelledby="rv-title">
+
+  <div class="rv-head">
+    <div><span class="rv-kicker">原书与解读对照</span><h2 id="rv-title">七个常见的沟通误会</h2></div>
+    <p class="rv-lede">原书引言讨论了七个误会，得到的音频解读把重点放在其中四个。点开问题，可以看到它在日常对话里是什么样子。</p>
+  </div>
+  <div class="rv-controls" role="group" aria-label="筛选材料范围" hidden>
+    <button type="button" data-rv-filter="all" aria-pressed="true">全部 7</button>
+    <button type="button" data-rv-filter="shared" aria-pressed="false">两者重合 4</button>
+    <button type="button" data-rv-filter="extended" aria-pressed="false">原书延伸 3</button>
+  </div>
+  <p class="rv-feedback" role="status"></p>
+  <div class="rv-list">
+    <details class="rv-item" data-scope="shared" open>
+      <summary><span class="rv-tag">两者重合</span><span class="rv-question">发出的消息，对方理解成了什么？</span></summary>
+      <div class="rv-body"><p>一条消息可以顺利送达，两个人却各自带走一种理解。请对方说说接下来准备怎么做，就能听出差异。</p><p class="rv-case"><b>原创情境</b>编辑说“周五交稿”，作者以为交提纲。两人对了一句“周五要交到什么程度”，才发现编辑等的是完整初稿。</p></div>
+    </details>
+    <details class="rv-item" data-scope="shared">
+      <summary><span class="rv-tag">两者重合</span><span class="rv-question">对方停下来时，我听懂了多少？</span></summary>
+      <div class="rv-body"><p>说得流畅，很容易掩盖自己还没听懂的地方。先复述对方最在意的事，留出让对方修正的机会。</p><p class="rv-case"><b>原创情境</b>同事说排班吃不消，你正想分享时间管理方法，先问“是哪一段最难安排？”才知道他要赶在六点去接孩子。</p></div>
+    </details>
+    <details class="rv-item" data-scope="shared">
+      <summary><span class="rv-tag">两者重合</span><span class="rv-question">出现分歧，能帮我们看见什么？</span></summary>
+      <div class="rv-body"><p>分歧让原本看不见的需求浮现。把各自担心的后果摆出来，才有机会比较方案。</p><p class="rv-case"><b>原创情境</b>两个人为要不要换租争执。一个在意采光，一个担心通勤。他们把傍晚看房和早高峰试乘都排进了日程。</p></div>
+    </details>
+    <details class="rv-item" data-scope="shared">
+      <summary><span class="rv-tag">两者重合</span><span class="rv-question">彼此都听懂了，事情就一定能解决吗？</span></summary>
+      <div class="rv-body"><p>理解能让选择更清楚，预算、规则和个人意愿仍然发挥作用。一段对话也可以以讲清边界结束。</p><p class="rv-case"><b>原创情境</b>主管理解团队缺人，也说明本季没有招聘名额。双方仍然缺人，但可以一起决定哪项工作延期。</p></div>
+    </details>
+    <details class="rv-item" data-scope="extended">
+      <summary><span class="rv-tag">原书延伸</span><span class="rv-question">这件事值得谈到什么程度？</span></summary>
+      <div class="rv-body"><p>判断一件事会影响谁、影响多久，再决定谈多深。关系和后果不同，需要投入的注意力也不同。</p><p class="rv-case"><b>原创情境</b>室友偶尔把杯子放在餐桌上，你随口提醒就够了。如果公共区域每天都堆着东西，就值得坐下来约定各自的收拾时间。</p></div>
+    </details>
+    <details class="rv-item" data-scope="extended">
+      <summary><span class="rv-tag">原书延伸</span><span class="rv-question">省下一次确认，后面要付出什么代价？</span></summary>
+      <div class="rv-body"><p>协调会占用时间，含糊的约定也会带来等待、返工和重新协商。估算这些交易成本，有助于决定先澄清哪一件事。</p><p class="rv-case"><b>原创情境</b>设计师开工前请客户圈出这版海报的最终审批人，避免做好三套方案后才发现还有一位负责人没看过需求。</p></div>
+    </details>
+    <details class="rv-item" data-scope="extended">
+      <summary><span class="rv-tag">原书延伸</span><span class="rv-question">一次对话里，哪一个动作可以练？</span></summary>
+      <div class="rv-body"><p>把沟通能力拆成可以观察的动作，就能练习和复盘。一次只选一个，例如听完一个完整回答，再问下一句。</p><p class="rv-case"><b>原创情境</b>你发现自己在周会上常替同事说完句子。下一次你等他说完，再问“还有什么要补充？”会后请他反馈这次的节奏。</p></div>
+    </details>
+  </div>
+  <script>
+    (() => {
+      const section = document.getElementById('reading');
+      const controls = section.querySelector('.rv-controls');
+      const buttons = [...controls.querySelectorAll('button')];
+      const rows = [...section.querySelectorAll('.rv-item')];
+      const status = section.querySelector('.rv-feedback');
+      controls.hidden = false;
+      controls.addEventListener('click', (event) => {
+        const chosen = event.target.closest('[data-rv-filter]');
+        if (!chosen) return;
+        const scope = chosen.dataset.rvFilter;
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(button === chosen)));
+        rows.forEach(row => { row.hidden = scope !== 'all' && row.dataset.scope !== scope; });
+        status.textContent = '已显示 ' + rows.filter(row => !row.hidden).length + ' 个问题';
+      });
+    })();
+  </script>
+</section>
+
+<section class="source-section" id="sources" aria-labelledby="sources-title"><h2 id="sources-title">来源与读法</h2>
+<div class="source-grid">
+<div><b>作者解读 · 得到听书</b><p>熊浩撰稿并讲述，时长 29 分 45 秒，2026 年 11 月 23 日上架。四个误会出现在文稿开头，样本的口头概括出现在“应变”一节。</p></div>
+<div><b>原书 · 《沟通的原则》</b><p>熊浩著，湖南文艺出版社，2025 年 9 月。ISBN 9787572625763。样本规模与三项百分比出自第三章“对人的识别”脚注。</p></div>
+<div><b>从材料到图谱</b><p>四项原则与七个引言议题取自原书。图中提问、练习对白和分支反馈均为本站原创示例，选项呈现可能的结果。</p><a href="#map">回到原则地图 ↑</a></div>
+</div>
+<p class="source-note" id="scope-note">核读范围：熊浩的完整听书文稿、得到电子书四章代表段落、第三章“对人的识别”数据脚注，以及同版目录、前言和后记。样本数据按作者报告的口径呈现，其余计数为本页整理的材料条目数。</p>
+</section></main>
+<footer class="atlas-wrap end-line"><a href="/panoramas/">← 返回全景图目录</a><span>沟通的原则 · 交互阅读室</span></footer>
+<script>
+(() => {
+  const nodes = [...document.querySelectorAll('.orbit .node')];
+  const panels = [...document.querySelectorAll('.principle-panel')];
+  function show(key) {
+    for (const node of nodes) node.setAttribute('aria-pressed', String(node.dataset.key === key));
+    for (const panel of panels) panel.hidden = panel.dataset.panel !== key;
+  }
+  function followFragment() {
+    const target = nodes.find(node => '#' + node.id === location.hash);
+    if (target) show(target.dataset.key);
+  }
+  for (const node of nodes) {
+    node.addEventListener('click', () => {
+      show(node.dataset.key);
+      history.replaceState(null, '', '#' + node.id);
+    });
+  }
+  window.addEventListener('hashchange', followFragment);
+  followFragment();
+})();
+</script>
+</body></html>

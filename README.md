@@ -9,7 +9,7 @@
 
 - 简洁的单栏终端主页，保留个人介绍、命令输入和轻量导航
 - 首页直接提供十二个网站入口，`sites` / `websites` 命令可查看介绍，`cd sites` 可按目录浏览
-- `panoramas` 命令与全景图入口，连接 29 张独立目录发布的交互图谱
+- `panoramas` 命令与全景图入口，连接 30 张独立目录发布的交互图谱
 - 评测探索局：12 关游戏式知识地图、24 道情境挑战、4 个实验与全书阅读，进度本地保存
 - 全景图目录支持主题筛选、关键词搜索与手机浏览
 - 真实表单驱动的命令行交互，兼容键盘、触屏与屏幕阅读器
@@ -71,6 +71,7 @@ Ctrl+L 清屏，Ctrl+A / E 移动到行首 / 行尾。页面内容以终端输�
 
 | 全景图 | 目录链接 |
 | --- | --- |
+| 《沟通的原则》交互全景图 | [communication-principles/](https://zhangmin.name/panoramas/communication-principles/) |
 | 中国资产负债表全景图 | [china-balance-sheet/](https://zhangmin.name/panoramas/china-balance-sheet/) |
 | 高官任职变动追踪 | [official-tenures/](https://zhangmin.name/panoramas/official-tenures/) |
 | 黎曼猜想全景图 | [riemann-hypothesis/](https://zhangmin.name/panoramas/riemann-hypothesis/) |
