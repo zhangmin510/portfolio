@@ -36,17 +36,18 @@
       "slug": "china-balance-sheet",
       "title": "中国资产负债表全景图",
       "subtitle": "一笔债务，如何串起居民、企业与政府的账本",
-      "description": "从房贷和土地出让收入读懂部门间的联系，对照中国公开统计与上市公司年报，观察资产价格、到期债务和还款现金流如何影响决策。",
+      "description": "填写个人资产负债表，试算提前还贷和住房跌价怎样影响净值与现金，再对照中国宏观统计、部门债务和三家上市公司的年报。",
       "category": "市场与产业链",
       "tags": [
         "资产负债表",
+        "个人资产负债表",
         "宏观杠杆率",
         "政府债务",
         "企业年报"
       ],
       "source": "src/panoramas/china-balance-sheet.html",
       "updatedAt": "2026-12-02",
-      "sourceSha256": "abb5892dba50147ad61181726a589b1b4aadc642e850490430d1d376f82c743c"
+      "sourceSha256": "7f0488bbcb82975fde6e5eca3fe4149b5c3c8a9c1166a59a38217971a126d2b0"
     },
     {
       "slug": "official-tenures",

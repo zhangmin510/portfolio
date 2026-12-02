@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>中国资产负债表全景图 · ZhangMin.name</title>
-  <meta name="description" content="从一笔房贷读懂五张部门账本。用中国公开统计和三家上市公司年报，理解杠杆、现金流与资产负债表修复。">
+  <meta name="description" content="从个人账本到国家与企业报表，动手盘点净资产、现金和负债，试算提前还贷与房价变化，再对照中国公开数据。">
   <link rel="canonical" href="https://zhangmin.name/panoramas/china-balance-sheet/">
   <meta property="og:title" content="中国资产负债表全景图">
   <script src="/panoramas/vendor/chart.umd.min.js"></script>
@@ -168,12 +168,35 @@ h1{font-family:"STIX Two Text","Songti SC","STSong","Noto Serif CJK SC",serif;fo
 .chapter{margin:72px 0 0;scroll-margin-top:16px}.chapter-intro{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:end;margin-bottom:24px}.chapter-intro>p{font-size:15px;max-width:36em}.kicker{font-weight:650;color:var(--accent);margin-bottom:7px}.chapter h2{font-family:"STIX Two Text","Songti SC","STSong",serif;font-size:clamp(30px,3.2vw,47px);letter-spacing:-.045em}.chapter h3{font-size:clamp(21px,1.95vw,28px);letter-spacing:-.03em}.reading-pair,.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}.essay{border-top:3px solid var(--accent);background:var(--surface);padding:24px 27px 22px}.essay:nth-child(2){border-color:var(--accent-secondary)}.essay-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;font-size:12px;color:var(--accent)}.essay-top span{color:inherit;font-weight:700}.essay-top time{color:var(--text-secondary)}.essay:nth-child(2) .essay-top{color:var(--accent-secondary)}.essay p,.fold-content p,.closing p,.sheet-read p{line-height:1.87;margin:12px 0;font-size:15px}.essay .ref{display:inline-block;margin-top:6px}.equations{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;padding:20px 0;gap:20px}.equations small{display:block;color:var(--accent);font-size:12px}.equations b{display:block;margin:4px 0;font-size:19px}.equations p{font-size:14px}
 .fold{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:20px}.fold summary{display:flex;align-items:center;justify-content:space-between;padding:14px 3px;font-weight:650}.fold summary:after{content:"＋";font-size:17px;color:var(--accent)}.fold[open] summary:after{content:"−"}.fold-content{padding:0 8px 16px 2px;max-width:80ch}.pairs{display:grid;grid-template-columns:max-content 1fr;gap:9px 22px;font-size:15px}.pairs dt{font-weight:650}.pairs dd{margin:0}.choices{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:18px}.choices button{color:var(--text);background:transparent;border:1px solid var(--border);border-radius:2px;font-size:14px;line-height:1.4;padding:8px 13px}.choices button:hover{border-color:var(--accent)}.choices button[aria-pressed=true]{color:var(--bg);background:var(--text);border-color:var(--text)}.network-box,.chart-shell,.firm-panel,.national-card{background:var(--surface);border:1px solid var(--border);padding:clamp(18px,3vw,32px);border-radius:3px}.network-box>.choices,.firm-panel>.choices,.chart-shell>.choices{border-bottom:1px solid var(--border);margin-bottom:24px}
 .flow{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin-top:20px}.account{background:var(--surface-hover);border-left:4px solid var(--accent);padding:16px 19px}.account:last-child{border-color:var(--accent-secondary)}.account small,.signal-title{color:var(--text-secondary);font-size:13px}.account b{display:block;margin-top:2px}.flow>span{color:var(--accent);font-size:27px}.flow-note{display:grid;grid-template-columns:auto 1fr;gap:14px;margin-top:20px;font-size:15px}.flow-note b{color:var(--accent)}.meta{font-size:12px}.national-card h3,.firm-panel h3,.chart-shell h3{margin:6px 0 10px}.subtle,.source-note{font-size:14px;line-height:1.8}.source-note{margin:12px 0 0}.national-figure,.macro-value{font-size:clamp(35px,4vw,55px);font-weight:550;color:var(--accent);line-height:1.25;margin:10px 0}.identity{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 10px}.identity div{flex:1;min-width:80px;border-top:1px solid var(--border);padding-top:8px}.identity small{display:block;font-size:12px;color:var(--text-secondary)}.identity b{font-size:21px;white-space:nowrap;font-variant-numeric:tabular-nums}.identity>span{color:var(--text-secondary)}.table-wrap,.policy-table{margin-top:16px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid var(--border);padding:10px 8px;font-size:14px}th{font-weight:650}th:first-child,td:first-child{padding-left:0}.number{text-align:right}thead th{color:var(--text-secondary);font-weight:500;font-size:12px}.table-link{font-size:13px}.source-links,.refs{display:flex;flex-wrap:wrap;gap:7px 17px;margin-top:14px}.source-links a,.refs a{font-size:13px;color:var(--accent);text-underline-offset:3px}
-.lev-panel{margin-top:22px}.bar-row{display:grid;grid-template-columns:minmax(64px,1fr) minmax(85px,4fr) 67px;align-items:center;gap:12px;margin:9px 0;font-size:14px}.bar-track{height:12px;background:var(--surface-hover)}.bar-track i{display:block;height:100%;background:var(--accent)}.bar-row strong{text-align:right;font-variant-numeric:tabular-nums}.chart-layout{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:32px}.canvas-wrap{height:310px;min-width:0}.chart-shell .source-note{margin-top:8px}.signal-short{font-size:16px;margin:12px 0}.quarter{border-left:3px solid var(--accent-secondary);margin-top:18px;padding:3px 0 3px 14px;font-size:14px}.firm-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px}.firm-bars{margin:15px 0}.balance-bar{display:flex;height:19px;background:var(--surface-hover);border:1px solid var(--border)}.balance-bar i{height:100%}.balance-bar i:first-child{background:var(--accent)}.balance-bar i:last-child{background:#abbd88}.bar-year{display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);margin:7px 0 4px}.firm-legend{font-size:12px;display:flex;gap:14px}.firm-legend i{width:9px;height:9px;display:inline-block;margin-right:5px}.firm-legend span:first-child i{background:var(--accent)}.firm-legend span:last-child i{background:#abbd88}.sheet-read{background:var(--surface-hover);padding:18px 22px;align-self:start}.sheet-read strong{font-size:16px}.policy-table th:first-child{width:19%}.policy-table td{width:40%;vertical-align:top}.policy-table tbody th{vertical-align:top}.closing{margin:25px 0;background:var(--surface-hover);padding:22px 26px;border-left:4px solid var(--accent-secondary)}.closing p{margin-bottom:0}.end{display:flex;justify-content:space-between;gap:12px;border-top:2px solid var(--text);margin:60px 0 0;padding:24px 0 42px}.end a{white-space:nowrap}.viz-menu{right:10px}.viz-menu-toggle{width:32px;height:32px;background:var(--surface);border-color:var(--border)}.viz-menu-dropdown{min-width:168px}.refs a{display:inline-block}
+.lev-panel{margin-top:22px}.bar-row{display:grid;grid-template-columns:minmax(64px,1fr) minmax(85px,4fr) 67px;align-items:center;gap:12px;margin:9px 0;font-size:14px}.bar-track{height:12px;background:var(--surface-hover)}.bar-track i{display:block;height:100%;background:var(--accent)}.bar-row strong{text-align:right;font-variant-numeric:tabular-nums}.chart-layout{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:32px}.canvas-wrap{height:310px;min-width:0}.canvas-wrap canvas{max-width:100%}.chart-shell .source-note{margin-top:8px}.signal-short{font-size:16px;margin:12px 0}.quarter{border-left:3px solid var(--accent-secondary);margin-top:18px;padding:3px 0 3px 14px;font-size:14px}.firm-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px}.firm-bars{margin:15px 0}.balance-bar{display:flex;height:19px;background:var(--surface-hover);border:1px solid var(--border)}.balance-bar i{height:100%}.balance-bar i:first-child{background:var(--accent)}.balance-bar i:last-child{background:#abbd88}.bar-year{display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);margin:7px 0 4px}.firm-legend{font-size:12px;display:flex;gap:14px}.firm-legend i{width:9px;height:9px;display:inline-block;margin-right:5px}.firm-legend span:first-child i{background:var(--accent)}.firm-legend span:last-child i{background:#abbd88}.sheet-read{background:var(--surface-hover);padding:18px 22px;align-self:start}.sheet-read strong{font-size:16px}.policy-table th:first-child{width:19%}.policy-table td{width:40%;vertical-align:top}.policy-table tbody th{vertical-align:top}.closing{margin:25px 0;background:var(--surface-hover);padding:22px 26px;border-left:4px solid var(--accent-secondary)}.closing p{margin-bottom:0}.end{display:flex;justify-content:space-between;gap:12px;border-top:2px solid var(--text);margin:60px 0 0;padding:24px 0 42px}.end a{white-space:nowrap}.viz-menu{right:10px}.viz-menu-toggle{width:32px;height:32px;background:var(--surface);border-color:var(--border)}.viz-menu-dropdown{min-width:168px}.refs a{display:inline-block}
 @media(max-width:850px){.wrap{width:calc(100% - 48px)}.cover{gap:24px}.plate{padding:20px}.legend{gap:9px}.deck{font-size:15px}.cover-links{gap:12px}.front-stats a{padding:0 13px}.firm-grid{gap:20px}}
 @media(max-width:680px){html{scroll-padding-top:62px}.wrap{width:calc(100% - 32px)}.cover{grid-template-columns:1fr;padding:32px 0 22px;gap:21px}.eyeline{font-size:12px}h1{font-size:clamp(43px,10vw,59px);margin:12px 0}h1 br{display:none}h1 em{display:inline-block}.cover-links{margin:15px 0 8px}.plate{padding:18px 20px}.plate-result{padding:12px 0}.waffle{gap:2px}.waffle i{height:7px}.chapters{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px 8px}.chapters a{padding:5px 0}.front-stats{grid-template-columns:1fr;gap:0;padding:4px 0}.front-stats a,.front-stats a:first-child{padding:11px 0;display:grid;grid-template-columns:1fr auto;gap:0 12px;border:0}.front-stats a+a{border-top:1px dashed var(--border)}.front-stats strong{grid-column:2;grid-row:1/3;font-size:25px;align-self:center}.front-stats strong span{font-size:11px}.front-stats small,.front-stats p{font-size:11px}.chapter{margin-top:45px}.chapter-intro,.reading-pair,.two-col,.firm-grid,.chart-layout{grid-template-columns:1fr;gap:13px}.chapter-intro{margin-bottom:18px}.chapter-intro>p{font-size:14px}.essay{padding:18px}.equations{grid-template-columns:1fr;gap:14px;padding:8px 0}.equations>div{border-left:2px solid var(--border);padding-left:12px}.equations b{font-size:17px}.flow{gap:7px;grid-template-columns:1fr 18px 1fr}.account{padding:12px 9px}.account b{font-size:15px}.flow>span{font-size:20px}.flow-note{grid-template-columns:1fr;gap:3px}.choices{gap:6px}.choices button{font-size:13px;padding:7px 8px}.chart-layout{gap:6px}.canvas-wrap{height:255px}.policy-table td,.policy-table th,th,td{font-size:12px;padding:8px 4px}.end{display:grid}.firm-grid{gap:14px}.sheet-read{padding:15px}.national-card{min-width:0}.identity{gap:5px}.identity b{font-size:18px}.identity div{min-width:57px}.identity small{font-size:11px}.plate figcaption{font-size:11px}}
 @media(max-width:375px){body{overflow-x:hidden}.wrap{width:calc(100% - 24px)}.plate{padding:16px}.front-stats a{gap:5px}.source-note{overflow-wrap:anywhere}}
 @media print{.wrap{width:100%}.cover{padding-top:0}.chapter{margin-top:24px}.viz-menu,.cover-links,.chapters,.range,.end a{display:none!important}.cover,.chapter-intro,.reading-pair,.two-col,.firm-grid,.chart-layout{display:block}.plate,.essay,.national-card,.sheet-read{break-inside:avoid;margin:12px 0}.plate{print-color-adjust:exact}.front-stats,.bar-track,.balance-bar,.waffle{print-color-adjust:exact}.choices button[aria-pressed=false]{display:none}h2,h3{break-after:avoid}}
 
+
+/* Personal balance sheet */
+.household-evidence{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px;background:var(--surface-hover);border-left:4px solid var(--accent);padding:20px 26px;margin:0 0 22px}
+.household-evidence>strong{font:600 clamp(33px,4vw,56px)/1.05 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.06em;color:var(--accent);font-variant-numeric:tabular-nums}
+.household-evidence>strong span{font-size:.45em}.household-evidence h3{font-size:19px;margin-bottom:5px}.household-evidence p,.personal-head p,.personal-hint,.personal-kpis p{color:var(--text-secondary);font-size:14px;line-height:1.7}
+.personal-sheet,.personal-sim{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:clamp(17px,3vw,32px)}
+.personal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:19px}.personal-head p{margin-top:6px;max-width:70ch}
+.personal-actions{display:flex;gap:8px;flex-wrap:wrap}.personal-actions button{border:1px solid var(--border);font:inherit;font-size:13px;padding:8px 11px;border-radius:3px;color:var(--text);background:var(--surface);white-space:nowrap}.personal-actions button:last-child{background:var(--text);color:var(--bg);border-color:var(--text)}
+.personal-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.personal-sheet fieldset{min-width:0;border:1px solid var(--border);padding:12px 18px 14px;margin:0}
+.personal-sheet legend{color:var(--accent);font-size:16px;font-weight:650;padding:0 6px}
+.personal-columns fieldset{display:flex;flex-direction:column;align-items:stretch}
+.personal-sheet label,.personal-sim label{font-size:14px;line-height:1.6;color:var(--text)}
+.personal-columns label{margin-top:9px;display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,42%);align-items:center;gap:8px}
+.personal-sheet .amount-input,.personal-sim .amount-input{display:flex;align-items:center;gap:5px;border:1px solid var(--border);border-radius:3px;background:var(--bg);padding:2px 7px;min-width:0;min-height:38px}.amount-input input{flex:1 1 0;min-width:0;width:100%;border:0;background:transparent;color:var(--text);font-family:inherit;font-size:16px;font-variant-numeric:tabular-nums;padding:4px;text-align:right;appearance:textfield}.amount-input input::-webkit-inner-spin-button,.amount-input input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.amount-input small{flex:none;font-size:11px;color:var(--text-secondary)}.amount-input:focus-within{outline:2px solid var(--accent);outline-offset:1px}.amount-input input:focus-visible{outline:0}
+.personal-columns label+.personal-hint{margin:12px 0}.personal-total{margin:auto 0 0;padding-top:16px;display:flex;gap:9px;justify-content:space-between;align-items:baseline;font-size:14px}.personal-total strong,.personal-comparison td{font-variant-numeric:tabular-nums}
+.personal-sheet .personal-month{margin-top:16px}.personal-trio,.personal-whatif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}.personal-trio .amount-input,.personal-whatif .amount-input{margin-top:4px}
+.personal-kpis{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-left:3px solid var(--accent);background:var(--surface-hover)}.personal-kpis>div{padding:11px 16px;min-width:0}.personal-kpis small{display:block;font-size:13px;color:var(--text-secondary)}.personal-kpis b{font:600 clamp(22px,2.4vw,31px)/1.25 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere;color:var(--accent);font-variant-numeric:tabular-nums}.personal-kpis b span{font:500 12px/1.4 system-ui,sans-serif;color:var(--text-secondary)}.personal-kpis p{font-size:12px;margin:4px 0 0}
+.personal-error:not(:empty){color:var(--negative);font-size:14px;margin-top:10px}.personal-sim{margin-top:16px}.personal-whatif{grid-template-columns:1fr 1fr;max-width:680px}.personal-comparison{margin:12px 0 8px}.personal-comparison td,.personal-comparison thead th:not(:first-child){text-align:right}.personal-comparison td:last-child{font-weight:650;color:var(--accent)}#personal-scenario-note{margin-top:12px}
+@media(max-width:720px){.personal-head{display:block}.personal-actions{margin-top:10px}.personal-columns{grid-template-columns:1fr;gap:12px}.personal-sheet fieldset{padding:10px 12px 12px}.personal-trio{grid-template-columns:1fr;gap:9px}.personal-trio label{display:grid;grid-template-columns:minmax(0,1fr) 45%;gap:8px;align-items:center}.personal-trio .amount-input{margin:0}.personal-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.personal-kpis>div{padding:10px}.personal-whatif{grid-template-columns:1fr;gap:10px}.household-evidence{display:block;padding:16px 18px}.household-evidence>strong{display:block;margin-bottom:8px}}
+@media print{.personal-actions{display:none}.personal-kpis,.household-evidence{print-color-adjust:exact}.personal-comparison tr{break-inside:avoid}}
+
+.amount-input:has(input[aria-invalid="true"]){outline:2px solid var(--negative)}
   </style>
 <!-- portfolio-nav:start --><style>
 .portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
@@ -232,7 +255,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     <figcaption id="experiment-note">每格 1 元。先借 80 元，再投入 20 元自有资金。假设债务本金固定，资产跌价的损失由净值吸收。</figcaption>
   </figure>
 </header>
-<nav class="chapters" aria-label="图谱章节"><a href="#lessons">两讲精读</a><a href="#network">部门传导</a><a href="#national">国家账本</a><a href="#signals">宏观指标</a><a href="#firms">企业账本</a><a href="#repair">修复与验证</a></nav>
+<nav class="chapters" aria-label="图谱章节"><a href="#lessons">两讲精读</a><a href="#personal">个人账本</a><a href="#network">部门传导</a><a href="#national">国家账本</a><a href="#signals">宏观指标</a><a href="#firms">企业账本</a><a href="#repair">修复与验证</a></nav>
 <div class="front-stats">
   <a href="#national"><small>居民债务 / GDP · 2026 年三季度</small><strong>56.4<span>%</span></strong><p>较 2024 年一季度低 5.9 个百分点</p></a>
   <a href="#signals"><small>个人住房贷款余额 · 2025 年末</small><strong>37.01<span>万亿元</span></strong><p>2023 年末为 38.17 万亿元</p></a>
@@ -264,6 +287,70 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     <dt>币种</dt><dd>收入为人民币、债务以美元计价，人民币贬值会抬高偿债成本。查外币敞口和套期保值安排。</dd>
     <dt>估值</dt><dd>抵押物跌价，名义本金照旧。抵押品估值下调会影响续贷额度；按会计准则确认减值时，账面净值才会相应减少。</dd>
   </dl></div></details>
+</section>
+<section id="personal" class="chapter">
+  <div class="chapter-intro"><div><p class="kicker">个人账本</p><h2>做一张个人资产负债表</h2></div><p>房子值多少钱、还欠多少本金、下个月的账单从哪里付？选定同一个盘点日，用个人或家庭的同一套口径，把这三个问题算清楚。</p></div>
+  <aside class="household-evidence">
+    <strong>59.1<span>%</span></strong>
+    <div><h3>住房在家庭账本里占多大分量？</h3><p>2019 年 10 月，人民银行调查统计司课题组调查了 30 个省级行政区的 3 万余户城镇居民家庭。住房占样本家庭<strong>总资产的 59.1%</strong>，占<strong>实物资产的 74.2%</strong>。这组历史数据解释了为什么要把住房和可用现金分开列。<a class="table-link" href="https://finance.sina.com.cn/money/bank/yhpl/2020-04-24/doc-iirczymi8103959.shtml" target="_blank" rel="noopener">城镇家庭调查数据 ↗</a></p></div>
+  </aside>
+  <div class="personal-sheet">
+    <div class="personal-head"><div><h3>我的账本</h3><p>初始数字是虚构的家庭示例。可直接修改，或清空后从头填写。金额仅在当前页面计算，刷新后恢复示例。</p></div><div class="personal-actions"><button type="button" id="personal-clear">清空填写</button><button type="button" id="personal-example">载入示例</button></div></div>
+    <div class="personal-columns">
+      <fieldset><legend>资产</legend><p class="personal-hint">用盘点日的可变现估值。共有资产按自己或家庭所占份额填。</p>
+        <label>可用现金及活期存款 <span class="amount-input"><input type="number" inputmode="decimal" autocomplete="off" min="0" step="any" data-field="cash" value="20"><small>万元</small></span></label>
+        <label>投资及其他金融资产 <span class="amount-input"><input type="number" inputmode="decimal" autocomplete="off" min="0" step="any" data-field="investments" value="10"><small>万元</small></span></label>
+        <label>住房当前估值 <span class="amount-input"><input type="number" inputmode="decimal" autocomplete="off" min="0" step="any" data-field="home" value="200"><small>万元</small></span></label>
+        <label>车辆等其他资产 <span class="amount-input"><input type="number" inputmode="decimal" autocomplete="off" min="0" step="any" data-field="otherAssets" value="0"><small>万元</small></span></label>
+        <p class="personal-total">总资产 <strong><output data-result="assets">230</output> 万元</strong></p>
+      </fieldset>
+      <fieldset><legend>负债</legend><p class="personal-hint">用盘点日尚欠的余额。房贷本金单列，房屋估值按扣除房贷前的金额填。</p>
+        <label>房贷剩余本金 <span class="amount-input"><input type="number" inputmode="decimal" autocomplete="off" min="0" step="any" data-field="mortgage" value="120"><small>万元</small></span></label>
+        <label>其他欠款余额 <span class="amount-input"><input type="number" inputmode="decimal" autocomplete="off" min="0" step="any" data-field="otherDebt" value="0"><small>万元</small></span></label>
+        <p class="personal-hint">车贷、消费贷和信用卡已欠金额记在这里。若为家庭合并填表，家庭成员之间的借款应抵销。</p>
+        <p class="personal-total">总负债 <strong><output data-result="debt">120</output> 万元</strong></p>
+      </fieldset>
+    </div>
+    <fieldset class="personal-month"><legend>每月现金流</legend><p class="personal-hint">用同一月份或近几个月的平均值。生活支出与还债分开填，还债包括当月应还本金和利息。</p>
+      <div class="personal-trio">
+        <label>税后到手收入 <span class="amount-input"><input type="number" inputmode="decimal" autocomplete="off" min="0" step="any" data-field="income" value="20000"><small>元/月</small></span></label>
+        <label>生活支出（不含还款） <span class="amount-input"><input type="number" inputmode="decimal" autocomplete="off" min="0" step="any" data-field="expenses" value="8000"><small>元/月</small></span></label>
+        <label>全部债务月还款 <span class="amount-input"><input type="number" inputmode="decimal" autocomplete="off" min="0" step="any" data-field="payment" value="6000"><small>元/月</small></span></label>
+      </div>
+    </fieldset>
+    <p class="personal-error" id="personal-error" role="status"></p>
+    <div class="personal-kpis">
+      <div><small>净资产</small><b><output data-result="net">110</output><span> 万元</span></b><p>总资产减总负债</p></div>
+      <div><small>资产负债率</small><b><output data-result="ratio">52.17</output><span>%</span></b><p>总负债 ÷ 总资产</p></div>
+      <div><small>可立即动用的现金</small><b><output data-result="liquid">20</output><span> 万元</span></b><p>仅计上表第一项</p></div>
+      <div><small>每月收支结余</small><b><output data-result="monthly">6,000</output><span> 元</span></b><p>收入减生活支出与还款</p></div>
+      <div><small>现金可覆盖</small><b><output data-result="runway">14.3</output><span> 个月</span></b><p>可用现金 ÷ 每月生活支出及还款</p></div>
+      <div><small>月还款占收入</small><b><output data-result="service">30</output><span>%</span></b><p>全部债务月还款 ÷ 税后月收入</p></div>
+    </div>
+  </div>
+  <div class="personal-sim">
+    <div class="personal-head"><div><h3>提前还贷和房价下跌，各改变什么？</h3><p>可以单独改变一项，也可以叠加两项。比较的是变化发生的当下，假设当期没有利息、手续费和其他收支。</p></div></div>
+    <div class="personal-whatif">
+      <label>拟用现金提前还房贷本金 <span class="amount-input"><input type="number" inputmode="decimal" autocomplete="off" min="0" step="any" data-field="prepay" value="0"><small>万元</small></span></label>
+      <label>假设住房估值跌幅 <span class="amount-input"><input type="number" inputmode="decimal" autocomplete="off" min="0" max="100" step="any" data-field="homeFall" value="0"><small>%</small></span></label>
+    </div>
+    <p id="personal-scenario-note" class="personal-hint" role="status"></p>
+    <table class="personal-comparison"><thead><tr><th scope="col">项目</th><th scope="col">盘点日</th><th scope="col">情景发生后</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">住房估值（万元）</th><td data-result="baseHome">200</td><td data-result="scenarioHome">200</td></tr>
+        <tr><th scope="row">可用现金（万元）</th><td data-result="baseCash">20</td><td data-result="scenarioCash">20</td></tr>
+        <tr><th scope="row">总负债（万元）</th><td data-result="baseDebt">120</td><td data-result="scenarioDebt">120</td></tr>
+        <tr><th scope="row">净资产（万元）</th><td data-result="baseNet">110</td><td data-result="scenarioNet">110</td></tr>
+        <tr><th scope="row">现金可覆盖（月）</th><td data-result="baseRunway">14.3</td><td data-result="scenarioRunway">14.3</td></tr>
+      </tbody></table>
+    <p class="personal-hint">覆盖月数沿用原月还款额。实际提前还款后的月供、期限和利息取决于贷款合同与重算安排。分母为零时显示「—」。</p>
+  </div>
+  <details class="fold"><summary>怎样用这张表观察自己的变化？</summary><div class="fold-content">
+    <p><strong>每次都用同一口径。</strong>每月末用银行和贷款对账单更新余额，投资用当天市值，房屋注明估值日期。未到账工资属于未来收入，信用卡可用额度属于融资额度，两项都不计入当期资产。</p>
+    <p><strong>按自己实际拥有的项目填。</strong>租房者可以将住房和房贷填零，房租计入生活支出。定期存款、基金和股票列在其他金融资产；保单如有可查的退保现金价值，可按该金额列入。保险保额代表约定条件下的给付金额。</p>
+    <p><strong>把净值和流动性分开看。</strong>在示例里先还 10 万元本金，现金和债务各少 10 万元，净资产仍有 110 万元，可用现金只够约 7.1 个月。若只让房屋估值下跌 10%，净资产会降至 90 万元，现金覆盖月数仍约为 14.3 个月。</p>
+    <p><strong>再追问净资产为何变化。</strong>把本次和上次账本摆在一起，区分储蓄积累、资产价格变化和赠与等一次性收支。当月还本会减少现金流结余，也会等额降低负债；利息支出则会消耗净值。</p>
+  </div></details>
 </section>
 <section id="network" class="chapter">
   <div class="chapter-intro"><div><p class="kicker">部门传导</p><h2>谁的负债，谁的资产？</h2></div><p>选一个部门，查看同一笔交易在两张表上怎样记账，以及压力可能沿哪条路径传出去。</p></div>
@@ -739,6 +826,85 @@ function renderNational(d){
   });
 }
 renderNational(window.NATIONAL_DATA);
+
+// Household entries are transient. Use the HTML example values as reset defaults.
+function initPersonalLedger() {
+  const section = document.getElementById('personal');
+  const fields = [...section.querySelectorAll('[data-field]')];
+  const results = Object.fromEntries([...section.querySelectorAll('[data-result]')].map(node => [node.dataset.result, node]));
+  const scenarioFields = new Set(['prepay', 'homeFall']);
+  const scenarioNote = document.getElementById('personal-scenario-note');
+  const error = document.getElementById('personal-error');
+  const digits = {runway: 1, baseRunway: 1, scenarioRunway: 1, ratio: 2, service: 2, monthly: 2};
+
+  function show(values) {
+    for (const [key, value] of Object.entries(values)) {
+      results[key].textContent = Number.isFinite(value)
+        ? value.toLocaleString('zh-CN', {maximumFractionDigits: digits[key] ?? 4})
+        : '—';
+    }
+  }
+
+  function render() {
+    const values = {};
+    const invalid = [];
+    for (const field of fields) {
+      const key = field.dataset.field;
+      values[key] = field.value === '' ? 0 : field.valueAsNumber;
+      field.setAttribute('aria-invalid', String(!field.validity.valid));
+      if (!field.validity.valid) invalid.push(key);
+    }
+    const invalidBase = invalid.some(key => !scenarioFields.has(key));
+    error.textContent = invalidBase ? '请把标出的账目改为非负数，空白项目按零计算。' : '';
+    if (invalidBase) {
+      Object.values(results).forEach(node => { node.textContent = '—'; });
+      scenarioNote.textContent = '修正盘点日的金额后即可试算。';
+      return;
+    }
+
+    const {cash, investments, home, otherAssets, mortgage, otherDebt, income, expenses, payment, prepay, homeFall} = values;
+    const assets = cash + investments + home + otherAssets;
+    const debt = mortgage + otherDebt;
+    const net = assets - debt;
+    const monthlyOutflow = expenses + payment;
+    const monthsCovered = available => monthlyOutflow > 0 ? available * 10000 / monthlyOutflow : null;
+    const runway = monthsCovered(cash);
+    show({
+      assets, debt, net, liquid: cash, ratio: assets > 0 ? debt / assets * 100 : null,
+      monthly: income - monthlyOutflow, service: income > 0 ? payment / income * 100 : null,
+      runway, baseHome: home, baseCash: cash, baseDebt: debt, baseNet: net, baseRunway: runway
+    });
+
+    if (invalid.length) {
+      show({scenarioCash:null, scenarioHome:null, scenarioDebt:null, scenarioNet:null, scenarioRunway:null});
+      scenarioNote.textContent = '提前还本金额须为非负数，住房估值跌幅须在 0% 到 100% 之间。';
+      return;
+    }
+    const repayment = Math.min(prepay, cash, mortgage);
+    const cashAfter = cash - repayment;
+    const homeLoss = home * homeFall / 100;
+    show({scenarioCash:cashAfter, scenarioHome:home-homeLoss, scenarioDebt:debt-repayment, scenarioNet:net-homeLoss, scenarioRunway:monthsCovered(cashAfter)});
+    const amount = n => n.toLocaleString('zh-CN', {maximumFractionDigits:4});
+    if (prepay > repayment) {
+      scenarioNote.textContent = '拟还金额超过可用现金或剩余房贷，本次按可还上限 '+amount(repayment)+' 万元试算。住房估值变化使净资产减少 '+amount(homeLoss)+' 万元。';
+    } else if (repayment || homeFall) {
+      scenarioNote.textContent = '还本让现金和负债各减少 '+amount(repayment)+' 万元；本次净资产的变化来自住房估值下降 '+amount(homeLoss)+' 万元。';
+    } else {
+      scenarioNote.textContent = '两项均为零时，情景与盘点日相同。可以先填 10 万元提前还本，观察现金与净资产的变化。';
+    }
+  }
+
+  function reset(useExample) {
+    for (const field of fields) field.value = useExample ? field.defaultValue : '';
+    render();
+  }
+  for (const field of fields) field.addEventListener('input', render);
+  document.getElementById('personal-example').addEventListener('click', () => reset(true));
+  document.getElementById('personal-clear').addEventListener('click', () => reset(false));
+  reset(true);
+}
+initPersonalLedger();
+
 
   </script>
 </body>
