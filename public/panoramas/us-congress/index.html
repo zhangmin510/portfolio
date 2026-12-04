@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美国国会运作与听证全景图</title>
+<meta name="description" content="从参众两院的分工和一项法案的路线，到委员会听证室的五分钟提问。对照议员日程与待遇，切换证人身份和回应方式，观察国会如何行使监督权。">
+<link rel="canonical" href="https://zhangmin.name/panoramas/us-congress/">
+<link rel="icon" href="/favicon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+:where(#operations){color-scheme:light dark;--bg:light-dark(#fff,#0b1322);--ink:light-dark(#0c1a30,#e6ebf3);--mute:light-dark(#4d5a6e,#9daabd);--rule:light-dark(#d5dbe5,#26324a);--blue:light-dark(#0a3161,#86aef0);--red:light-dark(#b31942,#ff6f8a);--field:light-dark(#0a3161,#0d2247);--tint:light-dark(#f3f6fa,#111c30)}
+:where(#operations) *{box-sizing:border-box;min-width:0}
+:where(#operations){margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+:where(#operations) h2,:where(#operations) h3,:where(#operations) h4{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+:where(#operations) h3{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+:where(#operations) h4{font-size:21px;margin:36px 0 12px}
+:where(#operations) p{margin:.4em 0 .9em;max-width:72ch}
+:where(#operations) a{color:var(--blue)}
+:where(#operations) .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+:where(#operations) .wrap{max-width:1240px;margin-inline:auto}
+:where(#operations) .scroll{overflow-x:auto}
+:where(#operations) .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+:where(#operations) .note{font-size:13px;color:var(--mute)}
+:where(#operations) table{border-collapse:collapse;width:100%;font-size:15px}
+:where(#operations) th,:where(#operations) td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+:where(#operations) thead th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+@media(max-width:600px){:where(#operations) table{font-size:14px}:where(#operations) .stack thead{display:none}:where(#operations) .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}:where(#operations) .stack th,:where(#operations) .stack td{border:0;padding:3px 0}:where(#operations) .stack th{font-size:16px}:where(#operations) .stack td{display:flow-root;padding-inline-start:5.5em}:where(#operations) .stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-size:13px}}
+@media (prefers-reduced-motion:reduce){:where(#operations) *,:where(#operations) *::before,:where(#operations) *::after{animation:none!important;transition:none!important}}
+
+
+:where(#operations) .hero{background:var(--field);color:#fff;padding-bottom:28px}
+:where(#operations) .hero h2{font-size:clamp(32px,5vw,52px);max-width:22ch}
+:where(#operations) .hero .lead{font-size:17px;color:#dbe4f2;max-width:66ch;margin-top:14px}
+:where(#operations) .capitol{display:block;width:100%;height:auto;margin-top:18px}
+:where(#operations) .wings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:14px;color:#c9d6ea;border-top:1px solid #2f5487;padding-top:10px}
+:where(#operations) .wings b{color:#fff;font-size:16px;margin-right:4px}
+:where(#operations) .wings span:nth-child(2){text-align:center}:where(#operations) .wings span:nth-child(3){text-align:right}
+:where(#operations) .hero .cap{font-size:13px;color:#a9bcd8;margin-top:8px;max-width:none}
+:where(#operations) .kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:18px 28px;margin-top:26px}
+:where(#operations) .kf div{border-top:2px solid #fff;padding-top:10px}
+:where(#operations) .kf b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+:where(#operations) .kf span{font-size:14px;color:#c9d6ea}
+:where(#operations) .lamp{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.35}}
+@media(max-width:600px){:where(#operations) .capitol{height:200px}:where(#operations) .wings{font-size:13px}:where(#operations) .wings b{display:block}}
+
+
+:where(#operations) .alt{background:var(--tint)}
+:where(#operations) .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:24px 48px;margin-top:20px}
+:where(#operations) .sched{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 18px}
+:where(#operations) .sched dt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;padding:12px 0;border-top:1px solid var(--rule);color:var(--blue);font-size:17px}
+:where(#operations) .sched dd{margin:0;padding:12px 0;border-top:1px solid var(--rule)}
+:where(#operations) .tag{display:inline-block;font-size:13px;padding:0 7px;margin-left:6px;border-radius:3px;border:1px solid var(--rule);color:var(--mute);white-space:nowrap}
+:where(#operations) .tag.r{border-color:var(--red);color:var(--red)}
+:where(#operations) .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:18px 28px;margin-top:32px}
+:where(#operations) .stats div{border-top:2px solid var(--blue);padding-top:8px}
+:where(#operations) .stats b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.1;color:var(--blue);font-variant-numeric:tabular-nums}
+:where(#operations) .stats span{font-size:14px;color:var(--mute)}
+:where(#operations) .cmp ul{margin:0;padding-left:1.1em}:where(#operations) .cmp li{margin:6px 0}
+
+
+@media(min-width:601px){:where(#operations) #duties td:last-child{white-space:nowrap}}
+:where(#operations) .route{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
+:where(#operations) .route::before{content:"";position:absolute;left:0;right:0;top:11px;height:6px;background:var(--blue);border-radius:3px}
+:where(#operations) .route li{position:relative;padding:34px 10px 0 0}
+:where(#operations) .route li::before{content:"";position:absolute;top:2px;left:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--blue)}
+:where(#operations) .route li:last-child::before{border-color:var(--red)}
+:where(#operations) .route b{display:block;font-size:17px;margin-bottom:4px}
+:where(#operations) .route span{font-size:14px;color:var(--mute);line-height:1.5;display:block}
+@media(max-width:900px){:where(#operations) .route{grid-template-columns:1fr}:where(#operations) .route::before{left:9px;right:auto;top:0;bottom:0;width:6px;height:auto}:where(#operations) .route li{padding:0 0 18px 42px}:where(#operations) .route li::before{top:0}}
+
+
+:where(#operations) .temple{max-width:880px;margin:24px auto 8px}
+:where(#operations) .ped{height:clamp(60px,9vw,96px);background:var(--field);clip-path:polygon(50% 0,100% 100%,0 100%);display:grid;place-items:end center;color:#fff;font-weight:700;font-size:clamp(15px,2vw,19px);padding-bottom:8px}
+:where(#operations) .ent{background:var(--field);color:#fff;text-align:center;padding:9px 12px;margin-top:3px;font-size:15px;border-top:1px solid #3b6299}
+:where(#operations) .ent small{color:#bccbe2;font-size:13px}
+:where(#operations) .cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,2vw,20px);padding-inline:clamp(4px,2vw,20px)}
+:where(#operations) .col{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 4px 12px;background:var(--tint);border-inline:1px solid var(--rule);min-height:250px}
+:where(#operations) .col b{writing-mode:vertical-rl;font-size:clamp(16px,2vw,19px);letter-spacing:.18em;flex:1;font-family:"Songti SC","STSong","Noto Serif SC",serif}
+:where(#operations) .col small{font-size:13px;color:var(--mute);text-align:center;line-height:1.35}
+:where(#operations) .base div{background:var(--field);color:#fff;text-align:center;padding:9px 12px;font-size:15px;margin-top:3px}
+:where(#operations) .base div:first-child{margin-inline:clamp(4px,1.5vw,14px)}
+:where(#operations) .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr));gap:8px 48px;margin-top:20px}
+:where(#operations) .grid4 ul{margin:0;padding-left:1.1em}:where(#operations) .grid4 li{margin:7px 0}
+:where(#operations) .grid4 i{font-style:normal;color:var(--mute);font-size:14px}
+
+
+:where(#operations) .bars{margin-top:22px;max-width:980px}
+:where(#operations) .bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 6.5em;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--rule)}
+:where(#operations) .bar>span:first-child{font-size:15px;line-height:1.4}
+:where(#operations) .bar i{display:block;height:20px;background:var(--blue);opacity:.75;border-radius:0 2px 2px 0}
+:where(#operations) .bar.me i{background:var(--red);opacity:1}
+:where(#operations) .bar.hyp i{background:repeating-linear-gradient(135deg,var(--blue) 0 6px,transparent 6px 10px);opacity:.8}
+:where(#operations) .bar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+:where(#operations) .myth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:4px 40px;margin-top:8px}
+:where(#operations) .myth p{margin:10px 0;padding-top:10px;border-top:1px solid var(--rule)}
+:where(#operations) .myth s{color:var(--mute)}
+:where(#operations) .myth em{font-style:normal;color:var(--red);font-weight:700;margin-right:4px}
+@media(max-width:600px){:where(#operations) .bar{grid-template-columns:minmax(0,1fr) 6em}:where(#operations) .bar>span:first-child{grid-column:1/-1}}
+
+
+:where(#operations) .src{background:var(--field);color:#dbe4f2}
+:where(#operations) .src h3{color:#fff}
+:where(#operations) .src ol{margin:0;padding-left:1.3em;columns:2 26em;column-gap:48px}
+:where(#operations) .src li{margin:0 0 8px;break-inside:avoid;font-size:15px}
+:where(#operations) .src a{color:#fff}
+:where(#operations) .src .note{color:#a9bcd8;margin-top:18px}
+
+:where(#hearings){color-scheme:light dark;--bg:light-dark(#fff,#0d1412);--ink:light-dark(#111816,#e8eeeb);--mut:light-dark(#4b5753,#a3b1ac);--line:light-dark(#d6dfdb,#28342f);--pan:light-dark(#f2f6f4,#141e1b);--fld:light-dark(#0f4537,#0a2b23);--fi:#f1f6f3;--g:#1f9d5c;--a:#e9a400;--r:#d43d28}
+:where(#hearings) *{box-sizing:border-box;min-width:0}
+:where(#hearings){margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+:where(#hearings) .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+:where(#hearings) .in{max-width:1240px;margin:0 auto}
+:where(#hearings) h2,:where(#hearings) h3,:where(#hearings) h4{line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0}
+:where(#hearings) h3{font-size:clamp(24px,3vw,32px);font-weight:800}
+:where(#hearings) h4{font-size:18px;font-weight:700}
+:where(#hearings) p{margin:.5em 0}
+:where(#hearings) a{color:inherit;text-underline-offset:3px}
+:where(#hearings) .fig{position:relative}:where(#hearings) .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+:where(#hearings) .scroll{overflow-x:auto}
+:where(#hearings) .dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+:where(#hearings) .lt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){:where(#hearings) *,:where(#hearings) *::before,:where(#hearings) *::after{animation:none!important;transition:none!important}}
+
+
+:where(#hearings) .top{background:var(--fld);color:var(--fi)}
+:where(#hearings) .top h2{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.05}
+:where(#hearings) .lead{font-size:17px;max-width:46em;margin:14px 0 0;color:#d9e7e0}
+:where(#hearings) .kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px 24px;margin:20px 0 0;padding:14px 0 0;border-top:1px solid #ffffff33}
+:where(#hearings) .kf b{display:block;font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.1;white-space:nowrap}
+:where(#hearings) .kf span{font-size:14px;color:#c7dad1}
+:where(#hearings) .room{height:clamp(320px,44vw,430px);margin-top:18px}
+:where(#hearings) #room text{font-size:14px;font-weight:600;fill:#f1f6f3;paint-order:stroke;stroke:var(--fld);stroke-width:4px}
+:where(#hearings) .legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:14px;color:#d9e7e0;margin-top:8px}
+:where(#hearings) .play{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #ffffff80;background:transparent;color:var(--fi);cursor:pointer}
+:where(#hearings) .play:hover{background:#ffffff1a}:where(#hearings) .play:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+:where(#hearings) .cap{font-size:13.5px;color:#b9cfc5;margin:10px 0 0;max-width:60em}
+@media(max-width:600px){:where(#hearings) #room text{font-size:13px}}
+
+
+:where(#hearings) .sec-h{display:grid;gap:6px;margin-bottom:20px;max-width:52em}
+:where(#hearings) .sec-h p{color:var(--mut);margin:0}
+:where(#hearings) .types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+:where(#hearings) .ty{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:18px}
+:where(#hearings) .ty .en{font-size:14px;color:var(--mut);font-weight:600}
+:where(#hearings) .ty h4{margin:2px 0 8px;font-size:20px}
+:where(#hearings) .ty p{margin:0;font-size:15.5px}
+@media(max-width:900px){:where(#hearings) .types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){:where(#hearings) .types{grid-template-columns:minmax(0,1fr)}}
+
+
+:where(#hearings) .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+:where(#hearings) .sys{border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;align-content:start;background:var(--bg)}
+:where(#hearings) .dg{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+:where(#hearings) .bx{border:2px solid var(--ink);border-radius:8px;padding:10px 12px;font-weight:700;font-size:15px;flex:1 1 8em}
+:where(#hearings) .bx small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}
+:where(#hearings) .chip{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:600;background:var(--pan);border-radius:6px;padding:2px 8px}
+:where(#hearings) .arw{align-self:center;font-weight:700;color:var(--g);white-space:nowrap;font-size:14px}
+:where(#hearings) .sys p{margin:0}
+:where(#hearings) .rules{margin:0;padding-left:1.2em;max-width:60em}
+:where(#hearings) .rules li{margin:.35em 0}
+@media(max-width:700px){:where(#hearings) .vs{grid-template-columns:minmax(0,1fr)}}
+
+
+:where(#hearings) .rs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+:where(#hearings) .r{padding:18px 0;border-top:2px solid var(--ink)}
+:where(#hearings) .r h4{font-size:19px;margin-bottom:6px}
+:where(#hearings) .r p{margin:0}
+@media(max-width:700px){:where(#hearings) .rs{grid-template-columns:minmax(0,1fr)}}
+
+
+:where(#hearings) .simg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+:where(#hearings) .ctl{display:grid;gap:14px;margin-bottom:20px}
+:where(#hearings) fieldset{border:0;padding:0;margin:0}
+:where(#hearings) legend{font-weight:700;font-size:15px;margin-bottom:6px;padding:0}
+:where(#hearings) .seg{display:flex;flex-wrap:wrap;gap:8px}
+:where(#hearings) .seg label{position:relative}
+:where(#hearings) .seg input{position:absolute;opacity:0;inset:0;margin:0}
+:where(#hearings) .seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;font-size:15px;cursor:pointer;background:var(--bg)}
+:where(#hearings) .seg input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+:where(#hearings) .seg input:focus-visible+span{outline:3px solid var(--a);outline-offset:2px}
+:where(#hearings) .route{list-style:none;margin:0;padding:0}
+:where(#hearings) .route li{position:relative;padding:0 0 18px 34px}
+:where(#hearings) .route li::before{content:"";position:absolute;left:8px;top:24px;bottom:0;width:2px;background:var(--line)}
+:where(#hearings) .route li:last-child::before{display:none}
+:where(#hearings) .route i{position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--line)}
+:where(#hearings) .route b{display:block;font-size:16.5px}
+:where(#hearings) .route p{margin:2px 0 0;font-size:15.5px;color:var(--mut)}
+:where(#hearings) .out{border-radius:10px;padding:14px 16px;border:2px solid var(--line)}
+:where(#hearings) .out b{display:block;font-size:17px}
+:where(#hearings) .out p{margin:.3em 0 0}
+:where(#hearings) .out .jd{font-size:14px;color:var(--mut)}
+:where(#hearings) .asm{background:var(--pan);border-radius:10px;padding:18px;font-size:15px}
+:where(#hearings) .asm h4{font-size:16px;margin-bottom:8px}
+:where(#hearings) .asm ul{margin:0;padding-left:1.1em}
+:where(#hearings) .asm li{margin:.35em 0}
+@media(max-width:800px){:where(#hearings) .simg{grid-template-columns:minmax(0,1fr)}}
+
+
+:where(#hearings) .tl{position:relative;height:110px;margin:6px 0 4px}
+:where(#hearings) .tl .ax{position:absolute;left:0;right:0;top:52px;height:4px;background:var(--ink);border-radius:2px}
+:where(#hearings) .tl .m{position:absolute;top:45px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+:where(#hearings) .tl .y{position:absolute;font-weight:800;font-size:15px;white-space:nowrap}
+:where(#hearings) .tl .y.u{top:16px}:where(#hearings) .tl .y.d{top:70px}
+:where(#hearings) .tlk{font-size:14px;color:var(--mut);display:flex;gap:8px 18px;flex-wrap:wrap;margin:0 0 14px}
+:where(#hearings) .ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;list-style:none;padding:0;margin:0}
+:where(#hearings) .ev li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+:where(#hearings) .ev .yr{font-weight:800;font-size:18px;white-space:nowrap;display:inline-flex;gap:7px;align-items:center;align-self:start}
+:where(#hearings) .ev b{display:block}
+:where(#hearings) .ev p{margin:2px 0 0;font-size:15.5px;color:var(--mut)}
+:where(#hearings) .bnd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;margin-top:30px}
+:where(#hearings) .bd{border-left:4px solid var(--a);padding:2px 0 2px 14px}
+:where(#hearings) .bd h4{font-size:17px;margin-bottom:4px}
+:where(#hearings) .bd p{margin:0;font-size:15.5px}
+@media(max-width:700px){:where(#hearings) .ev,:where(#hearings) .bnd{grid-template-columns:minmax(0,1fr)}}
+
+
+:where(#hearings) .ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+:where(#hearings) .ck ul{margin:8px 0 0;padding-left:1.1em}
+:where(#hearings) .ck li{margin:.4em 0;font-size:15.5px}
+:where(#hearings) .src a{overflow-wrap:anywhere}
+:where(#hearings) .foot{font-size:13.5px;color:var(--mut);margin-top:24px}
+@media(max-width:700px){:where(#hearings) .ck{grid-template-columns:minmax(0,1fr)}}
+
+:root {
+  color-scheme: light dark;
+  --site-bar: 0px;
+  --chapter-bar: 48px;
+  --paper: light-dark(#fff, #101924);
+  --text: light-dark(#122a47, #e6ebf3);
+  --rule: light-dark(#d4dce6, #39495a);
+  scroll-padding-top: calc(var(--site-bar) + var(--chapter-bar) + 8px);
+}
+:root:has(body > .portfolio-navigation) { --site-bar: 44px; }
+body { margin: 0; background: var(--paper); color: var(--text); }
+.chapter-nav {
+  position: sticky;
+  top: var(--site-bar);
+  z-index: 10;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  font: 600 15px/1.4 system-ui, sans-serif;
+}
+.chapter-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 4vw, 40px);
+  width: min(90%, 1240px);
+  min-height: calc(var(--chapter-bar) - 1px);
+  margin: 0 auto;
+}
+.chapter-nav a, .chapter-nav summary { color: inherit; text-decoration: none; }
+.chapter-inner > a, .chapter-nav summary { padding-block: 12px; white-space: nowrap; }
+.chapter-nav a:hover, .chapter-nav summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.chapter-nav :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.chapter-nav details { position: relative; margin-inline-start: auto; }
+.chapter-nav summary { cursor: pointer; }
+.chapter-list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  box-sizing: border-box;
+  width: min(28rem, 90vw);
+  max-height: calc(100dvh - var(--site-bar) - var(--chapter-bar) - 12px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 0 0 8px 8px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px #16294026;
+}
+.chapter-list strong, .chapter-list a { display: block; padding: 8px 4px; }
+.chapter-list strong { border-bottom: 1px solid var(--rule); }
+.chapter-list a { font-weight: 400; }
+#operations .hero h1 {
+  font: 700 clamp(32px, 5vw, 58px)/1.12 "Songti SC", "STSong", "Noto Serif SC", serif;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+#operations .hero h2 { max-width: none; margin: 0; font-size: clamp(19px, 2.3vw, 26px); }
+@media print {
+  .chapter-nav { display: none; }
+}
+</style>
+<!-- portfolio-nav:start --><style>
+.portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
+.portfolio-navigation a,.portfolio-navigation summary{box-sizing:border-box;color:inherit;text-decoration:none;font:inherit;cursor:pointer;letter-spacing:normal}
+.portfolio-navigation>a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;padding:0 5px}
+.portfolio-navigation a:hover{text-decoration:underline;text-underline-offset:4px}
+.portfolio-navigation :focus-visible{outline:2px solid #41836a;outline-offset:3px}
+.portfolio-navigation details{position:relative;margin:0;padding:0;border:0;background:none}
+.portfolio-navigation summary{display:list-item;min-height:40px;align-content:center;white-space:nowrap;padding:0 5px}
+.portfolio-navigation details>div{position:absolute;right:0;top:100%;width:min(300px,calc(100vw - 24px));max-height:65dvh;overflow:auto;padding:14px;background:#fff;color:#34483f;border:1px solid #cad7ce;border-radius:12px;box-shadow:0 12px 36px #172d2626;z-index:10000;text-align:left}
+.portfolio-navigation details a{display:block;padding:9px 10px;min-height:38px;border-radius:5px;white-space:normal}
+.portfolio-navigation details strong{display:block;padding:7px 10px;font-size:11px;color:#65796e}
+.portfolio-navigation[data-placement="page"]{position:sticky;top:0;z-index:10000;justify-content:flex-end;min-height:44px;padding:0 18px;background:#f8fbf8;color:#34483f;border-bottom:1px solid #cad7ce}
+.portfolio-navigation .portfolio-title{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%;font-weight:600}
+@media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
+@media print{.portfolio-navigation{display:none}}
+
+body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
+body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
+body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
+</style><!-- portfolio-nav:end --></head>
+<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">美国国会运作与听证全景图</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/official-tenures/">高官任职变动追踪</a><strong>其他网站</strong><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
+<nav class="chapter-nav" aria-label="全景图章节">
+  <div class="chapter-inner">
+    <a href="#operations">国会运作</a>
+    <a href="#hearings">听证与质询</a>
+    <details>
+      <summary>章节目录</summary>
+      <div class="chapter-list">
+        <div>
+          <strong>国会运作</strong>
+          <a href="#structure">两院结构</a>
+          <a href="#daily">日常活动</a>
+          <a href="#duties">职责</a>
+          <a href="#powers">权力来源</a>
+          <a href="#pay">议员待遇</a>
+          <a href="#sources">来源</a>
+        </div>
+        <div>
+          <strong>听证与质询</strong>
+          <a href="#types">四类听证会</a>
+          <a href="#why-summon">为什么是“叫来问”</a>
+          <a href="#reasons">存在的理由</a>
+          <a href="#sim">证人不配合会怎样</a>
+          <a href="#law">法律依据与边界</a>
+          <a href="#check">核查与来源</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</nav>
+<main>
+<article id="operations" aria-labelledby="operations-title">
+<header class="hero band">
+<div class="wrap">
+<h1>美国国会运作与听证全景图</h1>
+<h2 id="operations-title">美国国会：每天做什么、管什么、凭什么、拿多少</h2>
+<p class="lead">国会由参议院 Senate 和众议院 House of Representatives 组成，是联邦政府的立法与财政中枢。它的权力几乎全部写在宪法第一条及后来的修正案里；开会周的时间主要花在委员会、全院投票和见选民上。普通议员年薪 $174,000，自 2009 年 1 月以来没变过。</p>
+<svg class="capitol" viewBox="0 -30 1000 370" preserveAspectRatio="xMidYMax slice" role="img" aria-label="国会大厦西立面示意：左翼参议院，右翼众议院，中央圆顶">
+<defs>
+<linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bccadd"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3161" stop-opacity="0"/><stop offset="1" stop-color="#1b4c86"/></linearGradient>
+<pattern id="pc" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#7a91b3"/><rect x="2" width="6" height="8" fill="#f8fafc"/><rect x="8" width="1.6" height="8" fill="#c6d1e1"/></pattern>
+<pattern id="pw" width="20" height="24" patternUnits="userSpaceOnUse"><rect width="20" height="24" fill="#eef2f8"/><rect x="6" y="5" width="8" height="12" rx="1" fill="#5c779f"/></pattern>
+<pattern id="pd" width="16" height="22" patternUnits="userSpaceOnUse"><rect width="16" height="22" fill="#e4eaf3"/><rect x="5" y="6" width="6" height="10" rx="3" fill="#5c779f"/></pattern>
+<g id="flag"><line x1="0" y1="0" x2="0" y2="30" stroke="#dfe6f0" stroke-width="1.5"/><rect width="24" height="14" fill="#fff"/><path d="M0 0h24v2H0zM0 4h24v2H0zM0 8h24v2H0zM0 12h24v2H0z" fill="#b31942"/><rect width="10" height="8" fill="#0a3161"/></g>
+<g id="tree"><ellipse rx="46" ry="38"/><ellipse cx="34" cy="10" rx="36" ry="30"/><ellipse cx="-30" cy="14" rx="32" ry="26"/></g>
+<g id="wing">
+<rect y="182" width="252" height="8" fill="#e3e9f2"/>
+<rect y="198" width="252" height="98" fill="url(#pw)"/>
+<rect x="-6" y="190" width="264" height="10" fill="#fff"/>
+<rect x="81" y="214" width="90" height="82" fill="url(#pc)"/>
+<rect x="75" y="204" width="102" height="12" fill="#fff"/>
+<path d="M71 204 126 174 181 204Z" fill="#fff"/><path d="M84 201 126 180 168 201Z" fill="#d8e1ed"/>
+<rect x="232" y="198" width="20" height="98" fill="#0a3161" opacity=".14"/>
+<use href="#flag" x="126" y="144"/>
+</g>
+</defs>
+<use href="#tree" x="30" y="262" fill="#123f78"/><use href="#tree" x="975" y="258" fill="#123f78"/>
+<rect y="318" width="1000" height="22" fill="#082850"/>
+<rect x="30" y="296" width="940" height="22" fill="#c8d3e3"/><rect x="30" y="296" width="940" height="3" fill="#fff"/>
+<path d="M430 296h140l24 22H406z" fill="#e9eef5"/><path d="M424 302h152M418 308h164M412 314h176" stroke="#bfcbe0"/>
+<rect x="418" y="166" width="164" height="16" fill="#e3e9f2"/>
+<rect x="426" y="112" width="148" height="56" fill="url(#pc)"/>
+<rect x="420" y="104" width="160" height="9" fill="#fff"/>
+<rect x="434" y="82" width="132" height="22" fill="url(#pd)"/>
+<rect x="430" y="78" width="140" height="5" fill="#fff"/>
+<rect x="556" y="82" width="18" height="86" fill="#0a3161" opacity=".12"/>
+<path d="M436 78C436 40 468 18 500 16C532 18 564 40 564 78Z" fill="url(#gd)"/>
+<path d="M454 78C456 48 476 26 500 17M472 78C474 46 486 24 500 17M500 78V17M528 78C526 46 514 24 500 17M546 78C544 48 524 26 500 17M442 60C470 55 530 55 558 60" stroke="#a9b9cf" stroke-width="1.3" fill="none"/>
+<rect x="488" y="-2" width="24" height="19" fill="#f3f6fa"/><rect class="lamp" x="492" y="2" width="16" height="11" fill="#ffd66b"/>
+<path d="M486-2Q500-14 514-2Z" fill="#fff"/><path d="M497-12h6l-1-10-2-4-2 4z" fill="#4a5b70"/>
+<rect x="318" y="216" width="94" height="80" fill="url(#pw)"/><rect x="314" y="208" width="102" height="9" fill="#fff"/>
+<rect x="588" y="216" width="94" height="80" fill="url(#pw)"/><rect x="584" y="208" width="102" height="9" fill="#fff"/>
+<use href="#wing" x="66"/><use href="#wing" x="682"/>
+<rect x="412" y="188" width="176" height="108" fill="url(#pw)"/>
+<rect x="406" y="180" width="188" height="10" fill="#fff"/>
+<rect x="444" y="206" width="112" height="90" fill="url(#pc)"/>
+<rect x="438" y="196" width="124" height="12" fill="#fff"/>
+<path d="M432 196 500 158 568 196Z" fill="#fff"/><path d="M446 193 500 164 554 193Z" fill="#d8e1ed"/>
+<rect x="570" y="188" width="18" height="108" fill="#0a3161" opacity=".14"/>
+</svg>
+<div class="wings"><span><b>参议院</b>Senate · 北翼</span><span><b>圆顶</b>下方为圆形大厅 Rotunda</span><span><b>众议院</b>House · 南翼</span></div>
+<p class="cap">示意图为西立面（从国家广场方向看）。两翼上方的国旗只在该院开会时升起；任一院夜间开会时，圆顶顶端的灯笼会亮灯。</p>
+<div class="kf">
+<div><b>100 + 435</b><span>参议员 + 有表决权的众议员；另有 6 名无表决权代表</span></div>
+<div><b>$174,000</b><span>普通议员年薪，2009 年 1 月起冻结</span></div>
+<div><b>2 年 / 6 年</b><span>众议员 / 参议员任期</span></div>
+<div><b>70 小时</b><span>开会周议员自报的平均每周工时</span></div>
+</div>
+</div>
+</header>
+
+<section id="structure" class="band"><div class="wrap">
+<h3>两院分工：众议院按人口、贴近选民；参议院按州、更慢更审慎</h3>
+<p>当前为第 119 届国会（2025–2027）。按第二十修正案，2026 年 11 月中期选举产生的第 120 届国会将于 2027 年 1 月 3 日中午开幕。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>项目</th><th>众议院 House</th><th>参议院 Senate</th></tr></thead>
+<tbody>
+<tr><th>席位</th><td>435 名有表决权议员 + 6 名无表决权代表（哥伦比亚特区、波多黎各及 4 个领地）</td><td>100 名，每州 2 名</td></tr>
+<tr><th>任期</th><td>2 年，每次全部改选</td><td>6 年，每 2 年改选约三分之一</td></tr>
+<tr><th>资格</th><td>年满 25 岁，成为公民满 7 年，居住于该州</td><td>年满 30 岁，成为公民满 9 年，居住于该州</td></tr>
+<tr><th>席位分配</th><td>按人口，每 10 年人口普查后重新分配</td><td>各州平等</td></tr>
+<tr><th>主持者</th><td>议长 Speaker，由全院选举，通常是多数党领袖人物</td><td>副总统（仅平票时投票）；日常由临时议长 President pro tempore 或轮值议员主持</td></tr>
+<tr><th>议事风格</th><td>规则委员会 Rules Committee 为重要法案设定辩论规则，多数党控场</td><td>大量事务靠一致同意 unanimous consent；可冗长辩论 filibuster，终止辩论通常需 60 票</td></tr>
+<tr><th>专属权力</th><td>收入法案须由众议院提出；提出弹劾</td><td>批准条约；确认任命；审理弹劾</td></tr>
+<tr><th>常设委员会</th><td class="n">20 个</td><td class="n">16 个</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="daily" class="band alt"><div class="wrap">
+<h3>日常活动：开会周在委员会和投票之间奔走，休会周回选区</h3>
+<p>议员的时间分两种：在华盛顿的“开会周”和回本选区或本州的“选区工作周” district work period。下面是众议院常见的一周和一天，按公开日程的常见模式整理，用来说明节奏，不是某位议员的真实日程。</p>
+<div class="two">
+<div>
+<h4 style="margin-top:0">在华盛顿的一周</h4>
+<dl class="sched">
+<dt>周一</dt><dd>傍晚从选区飞回，约 18:30 举行本周首轮投票。周一至周三常排“暂停规则”suspension 程序：争议小的法案限 40 分钟辩论、不许修正，2/3 多数通过。</dd>
+<dt>周二–周三</dt><dd>委员会听证和 markup 最密集；两党党团每周例会；重大法案进入全院辩论与表决。</dd>
+<dt>周四</dt><dd>中午到下午完成最后一轮投票，议员赶航班回选区。</dd>
+<dt>周五–周日</dt><dd>在选区：社区活动、走访企业和学校、town hall 选民见面会。</dd>
+</dl>
+</div>
+<div>
+<h4 style="margin-top:0">开会日的一天（示意）</h4>
+<dl class="sched">
+<dt>08:00</dt><dd>党团或本州代表团早餐会<span class="tag">党务</span></dd>
+<dt>09:30</dt><dd>委员会听证 hearing：质询政府官员和专家<span class="tag">立法</span></dd>
+<dt>11:00</dt><dd>会见来访选民、地方团体与游说者<span class="tag">选民</span></dd>
+<dt>12:30</dt><dd>党团午餐；参议院两党每周二午餐是固定惯例<span class="tag">党务</span></dd>
+<dt>14:00</dt><dd>委员会 markup：逐条修改并表决法案<span class="tag">立法</span></dd>
+<dt>15:30</dt><dd>投票铃响，步行或乘国会地下小火车到议场，电子投票一般给 15 分钟<span class="tag">立法</span></dd>
+<dt>17:00</dt><dd>媒体采访、录视频、审阅选民来信回复<span class="tag">选民</span></dd>
+<dt>18:00</dt><dd>筹款电话或筹款活动；规定不得在国会办公楼内进行，通常去附近的党部<span class="tag r">竞选</span></dd>
+</dl>
+</div>
+</div>
+<div class="stats">
+<div><b>70 小时</b><span>开会周平均每周工时（议员自报）</span></div>
+<div><b>59 小时</b><span>选区工作周平均每周工时（议员自报）</span></div>
+<div><b>33 周</b><span>众议院 2027 年日程草案中的开会周数</span></div>
+</div>
+<p class="note">工时数据来自国会管理基金会 CMF 与 SHRM 2013 年调查，样本只有 25 名众议员。2027 年日程为即将接任的多数党领袖 11 月公布的草案，可能调整。</p>
+
+<h4>两院议事节奏不同</h4>
+<div class="two cmp">
+<div><b>众议院</b><ul>
+<li>规则委员会为每个重要法案定“规则”：辩论多久、能否修正，多数党借此掌控议程。</li>
+<li>少数派可发起“解除委员会审议请愿”discharge petition，凑满 218 人签名即可绕过委员会把法案送上全院。</li>
+<li>议员多，发言时间按分钟分配，单人影响力小于参议员。</li>
+</ul></div>
+<div><b>参议院</b><ul>
+<li>日常排程主要靠一致同意，任何一名参议员反对都能卡住；事先声明要反对叫“搁置”hold。</li>
+<li>辩论默认不限时，可冗长辩论；终止辩论 cloture 需全体五分之三，通常 60 票。</li>
+<li>例外：预算协调 reconciliation 法案、人事任命的终止辩论只需简单多数（任命规则 2013 和 2017 年两次修改）。</li>
+</ul></div>
+</div>
+
+<h4>选区工作周做什么</h4>
+<p>议员在选区设办公室，幕僚常年处理 casework：帮选民与联邦机构打交道，比如社保金、退伍军人福利、护照、税务和移民申请卡住了。议员还要出席社区活动、走访企业、开 town hall，为本地争取项目拨款，并向西点等军事院校推荐考生。</p>
+</div></section>
+
+<section id="duties" class="band"><div class="wrap">
+<h3>十项职责：立法和管钱之外，还要监督、任免、弹劾和服务选民</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>职责</th><th>做什么</th><th>关键门槛 / 工具</th><th>谁负责</th></tr></thead>
+<tbody>
+<tr><th>立法 Legislation</th><td>起草、审议并通过联邦法律</td><td>两院通过同一文本 + 总统签署；否决后两院各 2/3 可推翻</td><td>两院</td></tr>
+<tr><th>钱袋权 Power of the purse</th><td>征税、举债；每年通过 12 个拨款法案，财年从 10 月 1 日开始</td><td>收入法案须由众议院提出；到期未拨款就要靠临时拨款 CR，否则政府停摆</td><td>两院</td></tr>
+<tr><th>监督调查 Oversight</th><td>听证、调阅文件、发传票，审查行政部门如何执行法律和花钱</td><td>委员会传票权；审计署 GAO 审计；藐视国会 contempt</td><td>两院委员会</td></tr>
+<tr><th>人事同意 Advice and consent</th><td>确认内阁成员、大使、联邦法官等约 1,200–1,300 个职位</td><td>参议院简单多数确认</td><td>参议院</td></tr>
+<tr><th>批准条约</th><td>批准总统缔结的条约</td><td>出席参议员 2/3</td><td>参议院</td></tr>
+<tr><th>弹劾 Impeachment</th><td>追究总统、副总统、法官等联邦官员</td><td>众议院简单多数弹劾 → 参议院审理，出席者 2/3 定罪</td><td>众提，参审</td></tr>
+<tr><th>战争与军队</th><td>宣战，组建和供养陆海军，制定军队条例</td><td>1973 年《战争权力决议》：总统出兵 48 小时内须报告，60 天内未获授权须撤回（另有 30 天撤离期）</td><td>两院</td></tr>
+<tr><th>选举认证</th><td>清点总统选举人票；无人过半时由众议院选总统（每州一票）、参议院选副总统</td><td>第十二修正案；2022 年《选举计票改革法》</td><td>两院联席</td></tr>
+<tr><th>修宪</th><td>提出宪法修正案</td><td>两院各 2/3 通过，再经 3/4 的州批准</td><td>两院</td></tr>
+<tr><th>代表与选民服务</th><td>反映选区利益，处理选民个案</td><td>华盛顿办公室 + 选区办公室幕僚</td><td>每位议员</td></tr>
+</tbody></table></div>
+
+<h4>一项法案的路线</h4>
+<ol class="route">
+<li><b>提出</b><span>议员提交并编号，众议院为 H.R.，参议院为 S.</span></li>
+<li><b>委员会</b><span>听证、markup 逐条修改；绝大多数法案止步于此</span></li>
+<li><b>排上议程</b><span>众：规则委员会定规则；参：一致同意或 60 票终止辩论</span></li>
+<li><b>全院表决</b><span>简单多数通过</span></li>
+<li><b>另一院</b><span>重走委员会和全院程序</span></li>
+<li><b>文本统一</b><span>两院来回修改，或组协商委员会 conference</span></li>
+<li><b>总统</b><span>10 天内（周日不计）签署或否决</span></li>
+<li><b>推翻否决</b><span>两院各 2/3，法案仍成为法律</span></li>
+</ol>
+</div></section>
+
+<section id="powers" class="band alt"><div class="wrap">
+<h3>权力来源：全部写在宪法里，再由判例和自定规则延伸</h3>
+<p>国会只拥有宪法“授予”的权力。底座是选民授权，柱子是具体条款，横梁是“必要且适当”条款带来的隐含权力。</p>
+<figure class="temple" aria-label="国会权力来源结构图">
+<div class="ped">国会的权力</div>
+<div class="ent">必要且适当条款 Necessary and Proper Clause <small>· 第一条第八款第 18 项 → 隐含权力</small></div>
+<div class="cols">
+<div class="col"><b>列举权力</b><small>第一条<br>§8</small></div>
+<div class="col"><b>钱袋权</b><small>第一条<br>§7 §9</small></div>
+<div class="col"><b>任命与条约</b><small>第二条<br>§2</small></div>
+<div class="col"><b>弹劾与修宪</b><small>第一条 §2–3<br>第五条</small></div>
+<div class="col"><b>修正案授权</b><small>第 13–26<br>修正案</small></div>
+</div>
+<div class="base"><div>选民授权：众议员每 2 年由选区直选；参议员自 1913 年第十七修正案起由各州选民直选</div></div>
+</figure>
+<div class="grid4">
+<div><h4>宪法明文</h4><ul>
+<li><b>第一条第一款</b>：本宪法授予的全部立法权属于国会。“授予”二字意味着权力以列举为限。</li>
+<li><b>第一条第八款</b>：征税与举债；管理对外、州际及与印第安部落的贸易；归化与破产；铸币和度量衡；邮政；专利与版权；设立下级联邦法院；宣战；供养陆海军；管理民兵；管辖首都特区。</li>
+<li><b>第一条第七、九款</b>：收入法案由众议院提出；不依法律拨款，不得从国库支出一分钱。</li>
+<li><b>第二条第二款</b>：条约与高级任命须经参议院“建议与同意”。</li>
+<li><b>第四条、第五条</b>：接纳新州、管理联邦领土；提出宪法修正案。</li>
+<li><b>修正案</b>：第 13、14、15、19、23、24、26 条都写明国会可以立法实施；第 16 条授权征收所得税；第 27 条规定议员薪酬变动要隔一次众议院选举才生效。</li>
+</ul></div>
+<div><h4>隐含权力与判例</h4><ul>
+<li><b>McCulloch v. Maryland（1819）</b>：设立国家银行合宪，确认“必要且适当”条款带来隐含权力。<i>扩权</i></li>
+<li><b>McGrain v. Daugherty（1927）</b>：调查和强制作证是立法权的必要附属，这是国会传票权的根据。<i>扩权</i></li>
+<li><b>Wickard v. Filburn（1942）</b>：贸易条款可管到对州际市场有累积影响的本地活动。<i>扩权</i></li>
+<li><b>United States v. Lopez（1995）</b>：校区持枪禁令超出贸易条款，被判违宪。<i>限权</i></li>
+<li><b>NFIB v. Sebelius（2012）</b>：医保个人强制在征税权下成立，但不能靠贸易条款强迫购买。<i>限权</i></li>
+</ul></div>
+<div><h4>自定规则与法律工具</h4><ul>
+<li><b>第一条第五款</b>：各院自定议事规则、审查议员资格、惩戒议员，开除需 2/3。filibuster、规则委员会都出自这里。</li>
+<li><b>第一条第六款</b>：“言论或辩论条款”，议员不因院内发言在别处被追究。</li>
+<li><b>1974 年《国会预算与截留控制法》</b>：建立年度预算程序，设立国会预算办公室 CBO。</li>
+<li><b>1996 年《国会审查法》CRA</b>：可用快速程序推翻新出台的行政规章。</li>
+<li><b>支撑机构</b>：审计署 GAO、预算办公室 CBO、国会研究服务处 CRS、国会图书馆。</li>
+</ul></div>
+<div><h4>制约</h4><ul>
+<li><b>总统否决</b>：两院各 2/3 才能推翻。</li>
+<li><b>司法审查</b>：Marbury v. Madison（1803）起，法院可宣布国会立法违宪。</li>
+<li><b>第一条第九款禁令</b>：不得通过剥夺公权法案、溯及既往的法律，不得授予贵族头衔，非叛乱或入侵不得暂停人身保护令。</li>
+<li><b>权利法案与第十修正案</b>：未授予联邦的权力保留给各州或人民。</li>
+<li><b>选民</b>：众议院每 2 年全部改选。</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="pay" class="band"><div class="wrap">
+<h3>议员年薪近 18 年未涨，已低于顶级幕僚的薪资上限</h3>
+<p>议员薪资由国会自己用法律决定（宪法第一条第六款）。1989 年的法律本应每年自动按生活成本调整 COLA，但国会从 2010 年起每年立法把它取消。如果 2009 年后没有冻结，2026 年的普通议员年薪约为 $223,800，与议长现在的薪资相当。</p>
+<div class="bars">
+<div class="bar me"><span>普通议员（参众两院相同）</span><i style="width:69.6%"></i><b>$174,000</b></div>
+<div class="bar"><span>两院多数 / 少数党领袖、参议院临时议长</span><i style="width:77.4%"></i><b>$193,400</b></div>
+<div class="bar"><span>众议长</span><i style="width:89.4%"></i><b>$223,500</b></div>
+<div class="bar hyp"><span>若 2009 年后未冻结（CRS 测算，2026）</span><i style="width:89.5%"></i><b>$223,800</b></div>
+<div class="bar"><span>国会幕僚薪资上限（2026）</span><i style="width:91.2%"></i><b>$228,000</b></div>
+</div>
+<p class="note">条形长度以 $250,000 为满格。斜纹为假设值。</p>
+
+<h4>待遇一览（2026 年）</h4>
+<div class="scroll"><table class="stack">
+<thead><tr><th>项目</th><th>规定</th><th>说明</th></tr></thead>
+<tbody>
+<tr><th>年薪</th><td>$174,000；议长 $223,500；两院多数 / 少数党领袖和参议院临时议长 $193,400</td><td>2026 年 9 月的临时拨款法把冻结延到 12 月 11 日；2027 财年立法分支拨款草案拟继续冻结。若不冻结，2027 年 1 月最多可涨 2.8%（$4,900）</td></tr>
+<tr><th>停摆期间</th><td>照常领薪</td><td>议员薪资从 1983 财年起由永久拨款支付，不依赖年度拨款；议员可自愿退还</td></tr>
+<tr><th>外部收入</th><td>劳务收入上限 <span class="n">$33,855</span></td><td>等于联邦行政序列第二级薪资的 15%；投资收益不算劳务收入</td></tr>
+<tr><th>酬金与兼职</th><td>禁止收演讲等酬金 honoraria</td><td>1991 年起生效；众议员还不得有偿担任董事或在提供受托专业服务的公司挂名（医疗除外）</td></tr>
+<tr><th>医疗保险</th><td>通过 DC Health Link 投保</td><td>2014 年起依《平价医疗法》改到交易所购买，不再参加联邦雇员健康计划 FEHB。国会主治医师办公室提供急救，增强服务年费 $650</td></tr>
+<tr><th>寿险</th><td>可参加联邦雇员团体寿险 FEGLI</td><td>保额按所选档次</td></tr>
+<tr><th>社会保障</th><td>强制参加并缴税</td><td>1984 年 1 月 1 日起</td></tr>
+<tr><th>退休金</th><td>FERS：服务满 5 年且年满 62 岁；或 50 岁且满 20 年；或任何年龄满 25 年</td><td>金额取决于服务年限和最高三年平均薪资。缴费率：2013 年前参保 1.3%，2013 年 3.1%，2014 年起 4.4%；2013 年后新参保者的累积比例与普通联邦雇员相同</td></tr>
+<tr><th>税收</th><td>无特殊减免</td><td>2017 年税改取消了每年最多 $3,000 的在华盛顿生活费扣除</td></tr>
+<tr><th>众议员办公经费</th><td>MRA 约 <span class="n">$185 万–$209 万</span>，平均约 $193 万</td><td>与 2025 年持平。其中幕僚工资部分 $1,434,751；另含办公、差旅、邮寄和选区租金。最多雇 18 名长期雇员，另加 4 名兼职、共享、带薪实习或临时雇员；不得用于个人或竞选开支，结余用于减少赤字</td></tr>
+<tr><th>参议员办公经费</th><td>SOPOEA 约 <span class="n">$430 万–$662 万</span>，平均约 $466 万</td><td>按州人口和距华盛顿远近分档：行政幕僚 $349 万–$550 万、立法助理 $67.7 万（人人相同）、办公费 $12.9 万–$44.9 万；超支由参议员自付</td></tr>
+<tr><th>幕僚薪资</th><td>两院上限 <span class="n">$228,000</span></td><td>众议院最低 $45,000</td></tr>
+</tbody></table></div>
+
+<h4>常见误解</h4>
+<div class="myth">
+<p><em>误解</em><s>干一届就领终身全薪退休金。</s><br>至少服务 5 年才有养老金，金额按服务年限和最高三年平均薪资计算，只占薪资的一部分。</p>
+<p><em>误解</em><s>议员不交社保。</s><br>1984 年起强制参加社会保障。</p>
+<p><em>误解</em><s>政府停摆时议员也停薪。</s><br>薪资来自永久拨款，停摆期间照领，个别议员选择退还或捐出。</p>
+<p><em>误解</em><s>议员有专属免费医疗。</s><br>2014 年起和普通人一样在交易所投保；国会医务室的增强服务另收年费。</p>
+</div>
+
+<h4>2026 年正在变化的规则</h4>
+<dl class="sched">
+<dt>4 月 30 日</dt><dd><b>预测市场</b>：参议院通过 S.Res. 708，禁止参议员及参议院官员、雇员参与预测市场交易。</dd>
+<dt>5 月</dt><dd><b>薪资诉讼</b>：多名现任和前任议员在联邦索赔法院起诉要求补发被取消的 COLA（Davis v. United States）。法官 Eric Bruggink 认定阻止 COLA 的法律属于第 27 修正案所说的“改变”议员薪酬，案件进入赔偿等后续审理；按本页查到的报道，尚无最终判决。</dd>
+<dt>7 月 22 日</dt><dd><b>股票交易</b>：现行 2012 年 STOCK Act 只要求申报交易并禁止利用非公开信息。众议院以 232 比 198 通过《Stop Insider Trading Act》，禁止议员及家属买入新股票，但可保留和卖出现有持仓；该法案捆绑了选民须出示带照片身份证件的条款，参议院未跟进。</dd>
+<dt>11 月</dt><dd>众议院领导层准备把股票交易禁令拆出来单独再表决（H.R. 11142）。</dd>
+</dl>
+</div></section>
+
+<section id="sources" class="band src"><div class="wrap">
+<h3>来源</h3>
+<ol>
+<li><a href="https://www.everycrsreport.com/files/2026-09-10_RL30064_c40290c4e11425f06a8f0e7264352e42e645018c.html">CRS RL30064：Congressional Salaries and Allowances: In Brief（2026-09-10）</a></li>
+<li><a href="https://www.everycrsreport.com/files/2026-11-18_97-1011_cabc1a85fc52d88ad4ff28cff5e47779fd9bb6d2.html">CRS 97-1011：Salaries of Members of Congress（2026-11-18）</a></li>
+<li><a href="https://www.everycrsreport.com/files/2026-10-13_R40962_296731f68dc958ee1324dbdf144471db4138ca92.html">CRS R40962：Members' Representational Allowance（2026-10-13）</a></li>
+<li><a href="https://sgp.fas.org/crs/misc/RL30631.pdf">CRS RL30631：Retirement Benefits for Members of Congress</a></li>
+<li><a href="https://www.everycrsreport.com/files/2026-07-29_R48641_9b6bf9d1d30d89a7f883f954573828d533cce5b4.html">CRS R48641：Proposals to Limit Member Financial Activities（2026-07-29）</a></li>
+<li><a href="https://clerk.house.gov/documents/Salary.pdf">众议院书记官：Salary（2026-05-01）</a></li>
+<li><a href="https://www.congressfoundation.org/revitalizing-congress/life-in-congress/the-member-perspective">CMF：Life in Congress: The Member Perspective（2013）</a></li>
+<li><a href="https://www.govinfo.gov/content/pkg/CCAL-119hcal-2026-05-13/html/CCAL-119hcal-2026-05-13-pt20.htm">GPO：House Calendars, 119th Congress, 2nd Session</a></li>
+<li><a href="https://news.bgov.com/bloomberg-government-news/house-democrats-release-proposed-calendar-for-120th-congress">Bloomberg Government：2027 年众议院日程草案（2026-11-20）</a></li>
+<li><a href="https://rollcall.com/2026/05/21/judge-weighs-in-on-lawmaker-cost-of-living-case/">Roll Call：Judge weighs in on lawmaker cost-of-living case（2026-05-21）</a></li>
+<li><a href="https://www.semafor.com/article/07/23/2026/congressional-stock-trading-ban-could-fizzle-in-senate">Semafor：众议院 232 比 198 通过股票交易禁令（2026-07-23）</a></li>
+<li><a href="https://news.bloomberglaw.com/bloomberg-government-news/lawmaker-stock-trading-ban-teed-up-for-another-vote-in-the-house">Bloomberg Government：股票禁令再次排上表决（2026-11-25）</a></li>
+<li><a href="https://constitution.congress.gov/">Constitution Annotated：美国宪法及注释</a></li>
+</ol>
+<p class="note">数据截至 2026 年 12 月 4 日。日程与一天时间线为常见模式示意；数字以所列来源为准。</p>
+</div></section>
+</article>
+<article id="hearings" aria-labelledby="hearings-title">
+<header class="band top"><div class="in">
+<h2 id="hearings-title">美国国会的听证与质询</h2>
+<p class="lead">听证会（hearing）是国会委员会召集证人、正式收集信息的会议。“质询”是议员在听证会上轮流向证人提问。在三权分立下，国会用这套机制取得立法和监督所需的信息。</p>
+<div class="kf">
+<div><b>4 类</b><span>立法、监督、调查、确认</span></div>
+<div><b>1927 年</b><span>最高法院确认国会调查权</span></div>
+<div><b>1857 年</b><span>藐视国会成为联邦罪行</span></div>
+<div><b>5 分钟</b><span>众议院每位议员一轮提问</span></div>
+</div>
+<div class="fig room"><svg id="room" role="img" aria-label="委员会听证室平面示意图：弧形两层议员席，中间是主席；对面是证人席和计时灯；后方是旁听席"></svg></div>
+<div class="legend">
+<button class="play" id="play" type="button">演示五分钟规则（压缩为 5 秒）</button>
+<span class="lt"><i class="dot" style="background:var(--g)"></i>绿灯：计时中</span>
+<span class="lt"><i class="dot" style="background:var(--a)"></i>黄灯：约剩 1 分钟</span>
+<span class="lt"><i class="dot" style="background:var(--r)"></i>红灯：时间到</span>
+</div>
+<p class="cap">示意图：常见的委员会听证室布局，各房间不同。多数党议员坐在主席右手边。本页沿用这三种颜色：绿 = 正常程序，黄 = 边界和限制，红 = 强制手段。</p>
+</div></header>
+
+<section class="band" id="types"><div class="in">
+<div class="sec-h"><h3>四类听证会，目的都是收集信息</h3><p>国会研究服务处（CRS）把委员会听证会分为四类。四类常常重叠。收集到的信息多数最后用于立法。</p></div>
+<div class="types">
+<article class="ty"><div class="en">Legislative</div><h4>立法听证</h4><p>为起草或修改法案收集信息。有时在法案提出之前召开。</p></article>
+<article class="ty"><div class="en">Oversight</div><h4>监督听证</h4><p>审查行政部门怎样执行法律、怎样使用预算。</p></article>
+<article class="ty"><div class="en">Investigative</div><h4>调查听证</h4><p>调查涉嫌的不当行为或失职。常和传票（subpoena）一起使用。</p></article>
+<article class="ty"><div class="en">Confirmation</div><h4>确认听证</h4><p>参议院审核总统提名的部长、联邦法官等人选，行使“建议与同意”（advice and consent）权。</p></article>
+</div></div></section>
+
+<section class="band" id="why-summon" style="background:var(--pan)"><div class="in">
+<div class="sec-h"><h3>美国没有“首相答问”，所以国会把人叫来问</h3><p>“质询”在美国不是单独的程序。它是听证会里的提问环节。</p></div>
+<div class="vs">
+<div class="sys">
+<h4>议会制（例如英国）</h4>
+<div class="dg"><div class="bx">议会<small>首相和部长本身是议员</small><span class="chip">Question Time 当场答问</span></div></div>
+<p>行政首长坐在议会里。议员在全院会议上直接提问。</p>
+</div>
+<div class="sys">
+<h4>美国（总统制）</h4>
+<div class="dg"><div class="bx">国会<small>委员会召开听证会</small></div><div class="arw">邀请 / 传票 →</div><div class="bx">行政部门<small>官员不能兼任议员</small></div></div>
+<p>宪法第一条第六款禁止行政官员同时担任国会议员（Incompatibility Clause）。国会只能邀请官员来作证。官员不来时，委员会可以签发传票。</p>
+</div>
+</div>
+<h4 style="margin:24px 0 8px">听证会上的提问规则</h4>
+<ul class="rules">
+<li>证人通常宣誓作证。向国会作虚假陈述，可以依 18 U.S.C. §1001 或伪证罪追究刑事责任。</li>
+<li>议员按顺序轮流提问。众议院规则给每位议员 5 分钟（five-minute rule）。参议院各委员会有各自的规则。</li>
+<li>证人席上的计时灯显示剩余时间：绿灯计时，黄灯提示快到时间，红灯表示时间到。</li>
+<li>主席通常让多数党和少数党议员交替提问。</li>
+</ul>
+</div></section>
+
+<section class="band" id="reasons"><div class="in">
+<div class="sec-h"><h3>四个理由：没有信息，国会既不能立法也不能制衡</h3></div>
+<div class="rs">
+<div class="r"><h4>立法需要信息</h4><p>国会要写法律，就要先知道事实。最高法院在 Trump v. Mazars（2020）中说，没有信息，国会就是 “shooting in the dark”（摸黑开枪）。</p></div>
+<div class="r"><h4>授出的权力要有人看管</h4><p>国会把大量权力授权给联邦机构。CRS 说明，监督的根本目标是让行政官员为执行这些授权负责。国会还掌握预算权（power of the purse），所以有理由检查钱的用途。</p></div>
+<div class="r"><h4>让公众看到政府在做什么</h4><p>公开听证本身就是信息公开。Woodrow Wilson 把这称为国会的“告知职能”（informing function）。</p></div>
+<div class="r"><h4>它也是政治舞台</h4><p>CRS 把监督的目的分为三类：programmatic（项目）、political（政治）、institutional（机构）。听证会也是党派竞争和面向媒体表达立场的场合。</p></div>
+</div></div></section>
+
+<section class="band" id="sim" style="border-top:1px solid var(--line)"><div class="in">
+<div class="sec-h"><h3>证人不配合会怎样：结果取决于证人是谁</h3><p>选择证人身份和证人的回应，查看程序会走到哪一步。</p></div>
+<div class="simg">
+<div>
+<div class="ctl">
+<fieldset><legend>证人身份</legend><div class="seg" id="who">
+<label><input type="radio" name="who" id="who-private" value="private"><span>私人证人（公民、企业高管）</span></label>
+<label><input type="radio" name="who" id="who-official" value="official" checked><span>行政部门官员</span></label>
+</div></fieldset>
+<fieldset><legend>证人的回应</legend><div class="seg" id="act">
+<label><input type="radio" name="act" id="act-comply" value="comply"><span>配合作证</span></label>
+<label><input type="radio" name="act" id="act-refuse" value="refuse" checked><span>拒绝出席或拒交文件</span></label>
+<label><input type="radio" name="act" id="act-fifth" value="fifth"><span>援引第五修正案</span></label>
+<label><input type="radio" name="act" id="act-priv" value="priv"><span>主张行政特权</span></label>
+</div></fieldset>
+</div>
+<ol class="route" id="route" aria-live="polite"></ol>
+<div class="out" id="out"></div>
+</div>
+<aside class="asm">
+<h4>这个演示的假设和简化</h4>
+<ul>
+<li>演示的是常见路径，不是每个案件的必然结果。</li>
+<li>不区分众议院和参议院的规则差异。</li>
+<li>传票的签发方式由各委员会规则决定：有的由主席签发，有的需要委员会表决。</li>
+<li>“藐视国会”的委员会表决、全院表决和移交，被压缩成一步。</li>
+<li>政治因素会大幅影响结果，例如哪个党控制国会、哪个党控制白宫。演示没有为这些因素建模。</li>
+<li>演示只反映本页的简化模型，不能用来判断具体案件。</li>
+</ul>
+</aside>
+</div></div></section>
+
+<section class="band" id="law" style="border-top:1px solid var(--line)"><div class="in">
+<div class="sec-h"><h3>调查权写在判例里，不写在宪法条文里</h3><p>宪法没有明文授予国会调查权。最高法院在 1927 年确认它是立法权的隐含权力。之后的判例主要在划边界。</p></div>
+<div class="tl" id="tl" aria-hidden="true"></div>
+<p class="tlk"><span class="lt"><i class="dot" style="background:var(--g)"></i>确立权力</span><span class="lt"><i class="dot" style="background:var(--a)"></i>设定边界</span><span class="lt"><i class="dot" style="background:var(--r)"></i>强制手段</span></p>
+<ol class="ev" id="ev"></ol>
+<div class="bnd">
+<div class="bd"><h4>必须有立法目的</h4><p>调查权来自立法权。调查只能覆盖国会可以立法的事项，不能深挖纯私人事务。</p></div>
+<div class="bd"><h4>第五修正案</h4><p>证人可以拒绝回答可能使自己负刑事责任的问题。国会可以通过法院授予豁免，强制证人作证。</p></div>
+<div class="bd"><h4>行政特权</h4><p>总统可以对部分行政部门信息主张行政特权（executive privilege）。特权的范围有争议，通常靠谈判解决。</p></div>
+<div class="bd"><h4>法院很少当裁判</h4><p>行政部门和国会之间的调查争议，大多由两个政治分支自己博弈解决。法院介入的案件，多数涉及国会向私人取证。</p></div>
+</div>
+</div></section>
+
+<section class="band" id="check" style="background:var(--pan)"><div class="in">
+<div class="sec-h"><h3>核查与来源</h3><p>本页是原始资料的简化视图，不是证据。左栏的论断来自一般知识，没有在本次检索中逐条核对。</p></div>
+<div class="ck">
+<div><h4>仍需对照一手来源核查</h4><ul>
+<li>宪法第一条第六款（Incompatibility Clause）的具体措辞。</li>
+<li>众议院计时灯的颜色顺序，以及黄灯亮起的时间点。</li>
+<li>多数党坐在主席右侧、少数党首席坐在主席旁边的座位惯例。</li>
+<li>主席交替安排两党议员提问的做法。</li>
+<li>1792 年 St. Clair 调查、1881 年 Kilbourn 案、1957 年 Watkins 案的年份和要点。</li>
+<li>2 U.S.C. §192 的刑罚（轻罪，1 到 12 个月监禁）。</li>
+<li>“固有藐视”约 1935 年后没有再使用。</li>
+<li>司法部通常不起诉按总统指示主张行政特权的官员，这是司法部法律顾问办公室（OLC）的长期立场。</li>
+<li>Trump v. Mazars 列出的考量因素。</li>
+<li>Woodrow Wilson 的“告知职能”说法。</li>
+</ul></div>
+<div><h4>来源</h4><ul class="src">
+<li><a href="https://www.everycrsreport.com/reports/98-317.html">CRS 98-317：Types of Committee Hearings（2026 年 4 月更新）</a></li>
+<li><a href="https://www.congress.gov/crs_external_products/IF/PDF/IF10015/IF10015.6.pdf">CRS IF10015：Congressional Oversight and Investigations</a></li>
+<li><a href="https://apps.dtic.mil/sti/pdfs/ADA516402.pdf">CRS：Congressional Oversight: An Overview（2010）</a></li>
+<li><a href="https://www.law.cornell.edu/supremecourt/text/273/135">McGrain v. Daugherty, 273 U.S. 135（1927）</a></li>
+<li><a href="https://www.law.cornell.edu/constitution-conan/article-1/section-8/clause-1/overview-of-congresss-investigation-and-oversight-powers">Constitution Annotated：国会调查与监督权概述</a></li>
+<li><a href="https://www.ebsco.com/research-starters/law/congressional-power-investigation-and-supreme-court">EBSCO：Congressional power of investigation and the Supreme Court</a></li>
+</ul></div>
+</div>
+<p class="foot">整理日期：2026 年 12 月 4 日。</p>
+</div></section>
+</article>
+</main>
+<script>
+{
+  for (const t of document.querySelectorAll('table.stack')) {
+    const heads = [...t.rows[0].cells].map(c => c.textContent);
+    for (const r of [...t.tBodies[0].rows]) {
+      let i = 0;
+      for (const c of r.cells) { if (c.tagName === 'TD') c.dataset.l = heads[i] || ''; i += c.colSpan; }
+    }
+  }
+}
+
+{
+const $=id=>document.getElementById(id);
+const C={g:'#1f9d5c',a:'#e9a400',r:'#d43d28'};
+const s=$('room');
+let rem=null,iv=null,rt=null;
+function drawRoom(){
+  const W=s.clientWidth,H=s.clientHeight;
+  if(!W||!H)return;
+  const nr=W<520,f=n=>n.toFixed(1),d=Math.PI/180;
+  const cx=W/2,cy=H*0.6;
+  const R1=Math.min(W*0.44,H*0.6-56),R2=R1-Math.max(36,R1*0.2);
+  const a0=200*d,a1=340*d,P=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+  const bench=r=>{const o=r+8,i=r-8,[x1,y1]=P(o,a0),[x2,y2]=P(o,a1),[x3,y3]=P(i,a1),[x4,y4]=P(i,a0);return `M${f(x1)} ${f(y1)}A${f(o)} ${f(o)} 0 0 1 ${f(x2)} ${f(y2)}L${f(x3)} ${f(y3)}A${f(i)} ${f(i)} 0 0 0 ${f(x4)} ${f(y4)}Z`};
+  const ang=(k,n)=>a0+0.07+(a1-a0-0.14)*k/(n-1);
+  const n1=nr?9:13,n2=nr?7:11,mid=(n1-1)/2;
+  const rw=Math.min(W-12,2*(R1+16)+320),rl=cx-rw/2;
+  let g=`<defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8774f"/><stop offset="1" stop-color="#6f4a2f"/></linearGradient></defs>`;
+  g+=`<rect x="${f(rl)}" y="6" width="${f(rw)}" height="${f(H-10)}" rx="10" fill="#ffffff0d" stroke="#ffffff38"/>`;
+  for(const r of [R1,R2]){const p=bench(r);g+=`<path d="${p}" fill="#000" opacity=".28" transform="translate(0 5)"/><path d="${p}" fill="url(#wd)" stroke="#c99c72" stroke-width="1"/>`}
+  for(let k=0;k<n2;k++){const [x,y]=P(R2+16,ang(k,n2));g+=`<circle cx="${f(x)}" cy="${f(y)}" r="6" fill="#dfe9e3"/>`}
+  for(let k=0;k<n1;k++){const [x,y]=P(R1+16,ang(k,n1)),big=k===mid||k===mid+1;g+=`<circle cx="${f(x)}" cy="${f(y)}" r="${big?8.5:6}" fill="${big?'#fff':'#dfe9e3'}"/>`}
+  const [chx,chy]=P(R1+16,ang(mid,n1)),[rx,ry]=P(R1+16,ang(mid+1,n1));
+  g+=`<text x="${f(chx-12)}" y="${f(chy-13)}" text-anchor="end">主席</text><text x="${f(rx+6)}" y="${f(ry-13)}">少数党首席</text>`;
+  const [lx]=P(R1+16,ang(0,n1)),xL=Math.max(rl+8,lx-4);
+  g+=`<text x="${f(xL)}" y="${f(cy+6)}">多数党议员</text><text x="${f(2*cx-xL)}" y="${f(cy+6)}" text-anchor="end">少数党议员</text>`;
+  const sy=cy-R2*0.5-8;
+  g+=`<rect x="${f(cx-30)}" y="${f(sy)}" width="60" height="16" rx="3" fill="url(#wd)"/><text x="${f(cx)}" y="${f(cy-24)}" text-anchor="middle">速记员</text>`;
+  const tw=Math.min(220,W*0.42),tx=cx-tw/2,ty=cy+14;
+  g+=`<rect x="${f(tx)}" y="${f(ty+4)}" width="${f(tw)}" height="30" rx="3" fill="#000" opacity=".28"/><rect x="${f(tx)}" y="${f(ty)}" width="${f(tw)}" height="30" rx="3" fill="url(#wd)" stroke="#c99c72"/>`;
+  const st=rem===null?'':rem>1?'g':rem===1?'a':'r';
+  g+=`<rect x="${f(cx-26)}" y="${f(ty+3)}" width="52" height="15" rx="4" fill="#161a18"/>`;
+  for(const [k,o] of [['g',-15],['a',0],['r',15]]){const on=st===k;g+=(on?`<circle cx="${f(cx+o)}" cy="${f(ty+10.5)}" r="9" fill="${C[k]}" opacity=".45"/>`:'')+`<circle cx="${f(cx+o)}" cy="${f(ty+10.5)}" r="4.5" fill="${C[k]}" opacity="${on?1:.3}"/>`}
+  g+=`<text x="${f(cx)}" y="${f(cy+8)}" text-anchor="middle">${rem===null?'计时灯':'剩余 '+rem+':00'}</text>`;
+  for(const o of [-tw/3,0,tw/3]){g+=`<rect x="${f(cx+o-11)}" y="${f(ty+21)}" width="22" height="6" rx="1" fill="#f1f6f3"/><circle cx="${f(cx+o)}" cy="${f(ty+44)}" r="7" fill="#dfe9e3"/>`}
+  g+=`<text x="${f(tx+tw+10)}" y="${f(ty+20)}">证人席</text>`;
+  const pr=tx-30,pl=pr-90;
+  if(pl>=rl+10){for(const [x,anc,lx2] of [[pl,'start',pl],[2*cx-pr,'end',2*cx-pl]]){g+=`<rect x="${f(x)}" y="${f(ty+6)}" width="90" height="18" rx="3" fill="#ffffff2e"/><text x="${f(lx2)}" y="${f(ty+40)}" text-anchor="${anc}">媒体席</text>`}}
+  const pw=nr?W*0.56:Math.min(W*0.6,520),y0=cy+78;
+  for(let y=y0;y+9<=H-12;y+=16)for(let x=cx-pw/2;x<=cx+pw/2-12;x+=18){if(Math.abs(x+6-cx)<16)continue;g+=`<rect x="${f(x)}" y="${f(y)}" width="12" height="9" rx="2" fill="#ffffff45"/>`}
+  g+=`<text x="${f(cx+pw/2+8)}" y="${f(y0+9)}">旁听席</text>`;
+  s.innerHTML=g;
+}
+const roomRO=new ResizeObserver(drawRoom);
+roomRO.observe(s);
+$('play').addEventListener('click',()=>{
+  clearInterval(iv);clearTimeout(rt);rem=5;drawRoom();
+  iv=setInterval(()=>{rem--;drawRoom();if(rem<=0){clearInterval(iv);rt=setTimeout(()=>{rem=null;drawRoom()},1800)}},1000);
+});
+
+const S={
+  inv:['g','邀请出席','委员会发出书面邀请，说明主题和日期。'],
+  invO:['g','邀请出席','委员会邀请部门负责人或其他官员出席。官员通常先提交书面证词。'],
+  oath:['g','宣誓作证','证人宣誓。向国会作虚假陈述，可以被追究刑事责任。'],
+  five:['g','议员轮流提问','每位议员一轮。众议院每轮 5 分钟。'],
+  rec:['g','进入记录','证词和书面材料进入听证会记录，通常公开。'],
+  sub:['a','签发传票','证人拒绝邀请。委员会签发传票（subpoena），强制出席或提交文件。'],
+  vote:['r','表决“藐视国会”','证人仍不服从。先由委员会表决，再由全院表决。'],
+  come:['g','出席听证','援引第五修正案的证人，通常仍须出席。'],
+  fifth:['a','逐题援引第五修正案','证人可以拒绝回答可能使自己负刑事责任的问题。公司等组织不能援引，官员只能以个人身份援引。'],
+  imm:['a','国会可以授予豁免','经表决，国会可以请法院签发豁免令（18 U.S.C. §6002、§6005）。证人必须作证，但证词及其衍生证据不能用来起诉本人。'],
+  neg:['a','协商（accommodation）','国会和行政部门谈判：交哪些文件、派哪一级官员。多数争议在这一步结束。']
+};
+const okO={c:'g',t:'程序正常结束',d:'这是最常见的情况。',w:'委员会'};
+const fifthO={c:'a',t:'沉默有边界',d:'第五修正案保护个人。豁免会让以后对这名证人的刑事起诉更难，所以国会要权衡。',w:'委员会，必要时由法院签发豁免令'};
+const PATHS={
+  'private|comply':{s:[S.inv,S.oath,S.five,S.rec],o:okO},
+  'official|comply':{s:[S.invO,S.oath,S.five,S.rec],o:okO},
+  'private|refuse':{s:[S.inv,S.sub,S.vote,['r','三条执行路线','① 刑事：移交联邦检察官，依 2 U.S.C. §192 起诉，轻罪，可判 1 到 12 个月监禁。② 民事：起诉到法院，请法院强制执行传票。③ 固有藐视：由国会警卫官拘押，约 1935 年后没有再使用。']],o:{c:'r',t:'可能被定罪',d:'法院可以裁决。法院介入的调查争议，多数正是国会向私人取证的情形。',w:'联邦法院'}},
+  'official|refuse':{s:[S.invO,S.sub,S.neg,S.vote,['r','执行困难','刑事起诉要由司法部提出，而司法部本身属于行政部门。国会也可以提起民事诉讼，但诉讼可能持续数年。']],o:{c:'a',t:'多半变成政治拉锯',d:'行政部门和国会之间的调查争议，大多由两个政治分支自己博弈解决，很少由法院裁决。国会还可以用预算和人事确认施压。',w:'主要是政治博弈'}},
+  'private|fifth':{s:[S.inv,S.come,S.fifth,S.imm],o:fifthO},
+  'official|fifth':{s:[S.invO,S.come,S.fifth,S.imm],o:fifthO},
+  'private|priv':{s:[['r','不适用','行政特权属于总统和行政部门。私人证人不能自行主张。如果涉及与总统的通信，要由总统一方主张，情况复杂且有争议。']],o:{c:'r',t:'不适用',d:'请选择其他回应：配合作证、拒绝或援引第五修正案。',w:'—'}},
+  'official|priv':{s:[S.invO,['a','主张行政特权','总统指示官员不提供特定信息，例如总统通信或内部决策讨论。'],['a','协商','双方谈判可交的范围，例如只供查阅、删减后提交。'],['r','藐视表决与执行','按司法部的长期立场，司法部通常不起诉按总统指示主张特权的官员。国会可以提起民事诉讼。'],['a','如果进入法院','法院可能裁决特权的范围。国会调取总统个人信息时，Trump v. Mazars（2020）要求法院权衡多项因素。']],o:{c:'a',t:'结果难预测',d:'行政特权的范围在法律上仍有争议。多数争议靠谈判结束。',w:'先谈判，少数由法院裁决'}}
+};
+function render(){
+  const who=document.querySelector('input[name=who]:checked').value;
+  const act=document.querySelector('input[name=act]:checked').value;
+  const p=PATHS[who+'|'+act];
+  $('route').innerHTML=p.s.map(([c,t,x])=>`<li><i style="background:var(--${c})"></i><b>${t}</b><p>${x}</p></li>`).join('');
+  const o=$('out');
+  o.style.borderColor=`var(--${p.o.c})`;
+  o.innerHTML=`<b>结果：${p.o.t}</b><p>${p.o.d}</p><p class="jd">谁来裁决：${p.o.w}</p>`;
+}
+$('who').addEventListener('change',render);
+$('act').addEventListener('change',render);
+render();
+
+const EV=[
+  [1792,'g','首次国会调查','众议院成立特别委员会，调查 St. Clair 将军的军事失利。'],
+  [1857,'r','藐视国会入刑','国会立法，把藐视国会定为联邦罪行（今 2 U.S.C. §192）。'],
+  [1881,'a','Kilbourn v. Thompson','最高法院限制国会调查纯私人事务。'],
+  [1927,'g','McGrain v. Daugherty','案件源于 Teapot Dome 丑闻调查。法院确认：宪法没有明文规定调查权，但它是立法权的隐含权力，国会可以强制证人作证。'],
+  [1957,'a','Watkins v. United States','调查必须服务正当的立法目的，不能为曝光而曝光。'],
+  [2020,'a','Trump v. Mazars','国会调取总统个人信息时，法院要权衡立法目的、调取范围、证据和对总统的负担。']
+];
+$('tl').innerHTML='<div class="ax"></div>'+EV.map(([y,c],i)=>{const p=((y-1780)/250*100).toFixed(1);return `<i class="m" style="left:${p}%;border-color:var(--${c})"></i><span class="y ${i%2?'d':'u'}" style="left:clamp(0px,calc(${p}% - 19px),calc(100% - 40px))">${y}</span>`}).join('');
+$('ev').innerHTML=EV.map(([y,c,t,x])=>`<li><span class="yr"><i class="dot" style="background:var(--${c})"></i>${y}</span><div><b>${t}</b><p>${x}</p></div></li>`).join('');
+}
+
+const chapterNav = document.querySelector('.chapter-nav');
+const chapters = chapterNav.querySelector('details');
+chapterNav.addEventListener('click', event => {
+  if (!event.target.closest('a')) return;
+  if (chapters.open) chapters.open = false;
+});
+document.addEventListener('click', event => {
+  if (!chapterNav.contains(event.target)) chapters.open = false;
+});
+chapterNav.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && chapters.open) {
+    chapters.open = false;
+    chapters.querySelector('summary').focus();
+  }
+});
+</script>
+</body>
+</html>

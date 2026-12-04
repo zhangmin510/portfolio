@@ -1,7 +1,7 @@
 {
   "version": 1,
   "basePath": "/panoramas/",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-04",
   "vendors": [
     {
       "file": "chart.umd.min.js",
@@ -16,6 +16,23 @@
     }
   ],
   "pages": [
+    {
+      "slug": "us-congress",
+      "title": "美国国会运作与听证全景图",
+      "subtitle": "从国会大厦走进委员会听证室",
+      "description": "从参众两院的分工和一项法案的路线，到委员会听证室的五分钟提问。对照议员日程与待遇，切换证人身份和回应方式，观察国会如何行使监督权。",
+      "category": "公共治理",
+      "tags": [
+        "美国国会",
+        "参众两院",
+        "立法流程",
+        "听证与质询",
+        "国会监督"
+      ],
+      "source": "src/panoramas/us-congress.html",
+      "updatedAt": "2026-12-04",
+      "sourceSha256": "e9847bb0419c427dcd53db6ad9215e77a0e06340904452bf6d95e1b4f7f64b6e"
+    },
     {
       "slug": "communication-principles",
       "title": "《沟通的原则》交互全景图",
