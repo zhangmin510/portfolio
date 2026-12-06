@@ -2714,6 +2714,13 @@
         "date": "2026-11-09",
         "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
         "result": "71.1%（原始），67.7%（长度校正，max）"
+      },
+      {
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol（11 月 23 日 ChatGPT 版本）",
+        "date": "2026-11-23",
+        "url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt/healthbench-professional",
+        "result": "表 12，长度校正分 58.4/100；原始分 67.3，平均可见回答 5,035 字符。"
       }
     ]
   },
@@ -5357,6 +5364,101 @@
         "date": "2024-12-05",
         "url": "https://cdn.openai.com/o1-system-card-20241205.pdf",
         "result": "93.6%（附录表 20，250 道良性题）"
+      }
+    ]
+  },
+  {
+    "id": "mentalhealthbench",
+    "name": "MentalHealthBench",
+    "category": "可靠性与安全",
+    "about": "通过模拟多轮对话，评估模型回应不同程度心理健康需求的质量。",
+    "example": "模拟用户说最近难以集中注意力。按该对话的专家标准评价助手的回应。",
+    "metric": "逐任务裁剪至 0–100 分后取平均；误差按任务均值计算。",
+    "method": "1,215 个合成对话。每个任务独立生成 4 个回答，按临床专家拟定的规则评分。",
+    "origin": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt/healthbench-professional",
+    "uses": [
+      {
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol（11 月 23 日 ChatGPT 版本）",
+        "date": "2026-11-23",
+        "url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt/healthbench-professional",
+        "result": "表 13，总分 53.31 ± 1.00（标准误），不是实际患者结局指标。"
+      }
+    ]
+  },
+  {
+    "id": "omniinteract",
+    "name": "OmniInteract",
+    "category": "视觉与多模态",
+    "about": "要求模型一边接收连续的音视频，一边决定何时回应和如何回应。",
+    "example": "听到“举起蓝卡时告诉我”后持续观察，到蓝卡出现时再回答。",
+    "metric": "Global IA-QTF1，结合回应时机与内容。",
+    "method": "250 个视频含单问单答和长时监测任务；只能使用当下已经到达的输入。",
+    "origin": "https://arxiv.org/abs/2605.26485",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini 4 Live (High)",
+        "date": "2026-12-02",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-4-live/",
+        "result": "Global IA-QTF1 0.620；High 设置，报告图 4 页，依原项目流程。"
+      }
+    ]
+  },
+  {
+    "id": "proactivevideoqa",
+    "name": "ProactiveVideoQA",
+    "category": "视觉与多模态",
+    "about": "流式视频中的主动问答，需要在适当时间报告画面变化。",
+    "example": "“水烧开时提醒我。”设备收到画面流，看见沸腾时再回应。",
+    "metric": "PAUC，同时考虑回复质量与时机；Google 图表采用 ω=0.5。",
+    "method": "Google 使用 WEB 和 EGO 两个子集，合计占原数据 82.7% 的交互轮次。文本提示合成为语音后通过生产 API 运行。",
+    "origin": "https://arxiv.org/abs/2507.09313",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini 4 Live (High)",
+        "date": "2026-12-02",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-4-live/",
+        "result": "PAUC@0.5 为 49.8（WEB + EGO；报告第 5 页）。"
+      }
+    ]
+  },
+  {
+    "id": "tau-voice-v2",
+    "name": "Tau Voice v2",
+    "category": "工具与智能体",
+    "about": "在全双工语音交流中考查客服智能体的任务执行。",
+    "example": "顾客口头要求变更订单，智能体在追问必要信息后更新记录并口头确认。",
+    "metric": "任务完成得分，厂商报告以百分比列出。",
+    "method": "在语音对话中调用业务工具，按相应任务规则检查结果。不同语音基准版本与子集应分别比较。",
+    "origin": "https://github.com/sierra-research/tau2-bench/releases",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini 4 Live",
+        "date": "2026-12-02",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "result": "79.6%，同一发布文中列出的 Gemini 3.8 Live 比较值为 65.1%。"
+      }
+    ]
+  },
+  {
+    "id": "s2s-auto-mqm",
+    "name": "S2S AutoMQM",
+    "category": "语言与阅读",
+    "about": "针对流式语音翻译，自动识别并分类译文错误。",
+    "example": "对照参考译文，标注一段同传中漏掉的时间和错译的地名。",
+    "metric": "翻译错误型指标；结合起始延迟和词级延迟阅读。",
+    "method": "FLORAS、ACL 60/60、MCIF 合计 1,500 段语音，12 个语言对；Google 以内部实现比较五个系统。",
+    "origin": "https://deepmind.google/models/evals-methodology/gemini-4-live-translate/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini 4 Live Translate",
+        "date": "2026-12-02",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-4-live-translate/",
+        "result": "报告第 2 至 4 页与起始延迟及 S2S YAAL 并列。相对于上一代，报告描述翻译质量改善、起始等待接近减半。"
       }
     ]
   }

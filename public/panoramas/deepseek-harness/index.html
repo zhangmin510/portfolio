@@ -257,7 +257,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
 body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
 body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
 </style><!-- portfolio-nav:end --></head><body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">DeepSeek Harness 全景图</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/recursive-self-improvement/">RSI · 递归自我改进全景图</a><a href="https://zhangmin.name/panoramas/search-panorama/">联网搜索全景</a><a href="https://zhangmin.name/panoramas/search-technology/">联网搜索技术图谱</a><strong>其他网站</strong><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end --><a class="skip-to-content" href="#architecture">跳至系统架构</a><main id="main-content">
-<header class="mast"><div class="brand"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span>智能体系统图谱 <span class="folio" lang="en">/ FIELD ATLAS</span></div><div class="issue mono"><span>资料核对 · </span><time datetime="2026-11-20">2026.11.20</time></div>
+<header class="mast"><div class="brand"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span>智能体系统图谱 <span class="folio" lang="en">/ FIELD ATLAS</span></div><div class="issue mono"><span>资料核对 · </span><time datetime="2026-12-06">2026.12.06</time></div>
   <div class="viz-menu">
     <button class="viz-menu-toggle" onclick="toggleMenu()" aria-label="显示与导出" aria-expanded="false" aria-controls="vizMenuDropdown">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -275,7 +275,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <section class="hero" aria-labelledby="page-title"><div class="animate"><p class="eyeline">系统架构手册 / AGENT SYSTEMS</p>
 <h1 id="page-title">DeepSeek<br> <span class="word">Harness</span><span class="zh-title">全景图</span></h1>
 <p class="dek">模型提出下一步，工具读写工作区，会话记住结果。沿着一次文件读取，看 DeepSeek 如何用插件组装出能动手工作的智能体。</p>
-<div class="hero-actions"><a class="primary" href="#architecture">探索系统架构 ↓</a><a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.5">预览版 v0.2.2-rc.5 ↗</a></div></div>
+<div class="hero-actions"><a class="primary" href="#architecture">探索系统架构 ↓</a><a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4">12 月 5 日预发布 v0.2.3-alpha.4 ↗</a></div></div>
 <figure><div class="plate"><svg role="img" aria-labelledby="diagram-title diagram-desc" viewBox="0 0 580 410" xmlns="http://www.w3.org/2000/svg">
 <title id="diagram-title">DeepSeek Harness 分层示意图</title><desc id="diagram-desc">交互入口位于上层，Agent Loop 在中间协调模型与工具，工具通过运行环境访问工作区。各层由 Cordis 插件装配。</desc>
 <defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#85a6d4" opacity=".38"/></pattern></defs>
@@ -420,14 +420,14 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <circle cx="382" cy="318" r="2.5" fill="#ffd3a7"/><g fill="#e2ecfa"><text x="456" y="303" font-family="system-ui,sans-serif" font-size="14">工具与工作区</text><text x="456" y="319" font-family="monospace" font-size="9.5" letter-spacing=".8">WORKSPACE</text></g>
 <path d="M18 377v12h12m520 0h12v-12" fill="none" stroke="#8daace"/><text x="37" y="389" fill="#b3cce7" font-size="10" font-family="monospace" letter-spacing="1.2">CORDIS PLUGIN RUNTIME</text></svg></div><figcaption class="figure-caption"><span>交互入口、循环与工作区的关系示意</span><span>DSH / FIG. 01</span></figcaption></figure></section>
 <nav class="index-nav" aria-label="图谱章节"><a href="#architecture" aria-current="location">系统架构</a><a href="#scenarios">使用场景</a><a href="#cases">公开案例</a><a href="#ecosystem">插件生态</a><a href="#plugins">热门插件</a></nav><section id="architecture"><div class="section-head"><p class="kicker">运行时 / ARCHITECTURE</p><h2>一次文件读取，怎样走完一轮对话？</h2><p>点选节点，跟踪一句“项目怎么启动”如何变成有文件依据的回答。</p></div>
-<div class="arch-grid"><div class="trace"><p class="trace-name mono">README.md / 示例调用路径</p><div class="nodes"><button class="node" type="button" aria-pressed="true" aria-controls="part-input" data-node="input"><strong>任务入口</strong><small>Workspace</small></button><button class="node" type="button" aria-pressed="false" aria-controls="part-session" data-node="session"><strong>会话日志</strong><small>Session</small></button><button class="node" type="button" aria-pressed="false" aria-controls="part-loop" data-node="loop"><strong>代理循环</strong><small>Agent Loop</small></button><button class="node" type="button" aria-pressed="false" aria-controls="part-model" data-node="model"><strong>模型适配器</strong><small>LLM Adapter</small></button><button class="node" type="button" aria-pressed="false" aria-controls="part-tool" data-node="tool"><strong>工具执行</strong><small>Tool Registry</small></button><button class="node" type="button" aria-pressed="false" aria-controls="part-result" data-node="result"><strong>结果回流</strong><small>Next Step</small></button></div><p class="trace-foot">↺ 工具返回后，循环取出新的会话记录，再次请求模型。</p></div><div class="node-reader"><div id="readout" aria-live="polite"><article id="part-input"><span class="step-count">STEP 01 / 06</span><h3>给工作区一个具体问题</h3><p>桌面端或 Web 界面把用户消息交给当前会话。工作目录给文件工具提供路径起点，同一目录里的不同会话可以分别保留自己的历史。</p><blockquote>用户问“读一下 README.md，告诉我项目用什么命令启动？”</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/architecture.zh.md">官方架构说明 ↗</a></article><article id="part-session"><span class="step-count">STEP 02 / 06</span><h3>这次提问有一份连续记录</h3><p>会话用追加事件记录交互。运行时从这些事件还原模型能看到的历史，随后加入的工具结果也会成为下一次请求的上下文。</p><blockquote>示例中，提问进入这次会话，稍后读取 README.md 的结果也会记在同一处。</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/subsystems/session.zh.md">Session 会话机制 ↗</a></article><article id="part-loop"><span class="step-count">STEP 03 / 06</span><h3>准备模型需要的上下文</h3><p>循环领取待处理的输入，组合当前会话的提示、模型选择和可用工具说明。一次用户交互可以包含多次模型请求，每次请求及其工具调用组成一个 step。</p><blockquote>第一步把问题和 read 的参数说明交给模型，此时还没有文件正文。</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/architecture.zh.md">官方回合流程 ↗</a></article><article id="part-model"><span class="step-count">STEP 04 / 06</span><h3>模型决定是否需要工具</h3><p>适配器把请求交给选定的模型，并将返回的文本或工具调用转成运行时统一的流式消息。需要操作工作区时，模型可以给出工具名和参数。</p><blockquote>模型请求 read，目标路径是 README.md。文件读取在下一环节执行。</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/subsystems/llm-streaming.zh.md">模型与流式响应 ↗</a></article><article id="part-tool"><span class="step-count">STEP 05 / 06</span><h3>在授权范围内读取文件</h3><p>运行时找到已注册的工具，校验调用，并按当前策略及文件访问范围处理。成功时返回内容。文件不存在或权限不足时，错误也会作为结果返回。</p><blockquote>在这个示例里，read 可以访问工作区内的 README.md，并从文件中读到启动命令 npm run dev。</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/subsystems/tools.zh.md">工具执行机制 ↗</a></article><article id="part-result"><span class="step-count">STEP 06 / 06</span><h3>用读到的内容完成回答</h3><p>工具结果写进会话，循环据此发起下一次模型请求。模型可以继续调用工具，也可以给出答复。待处理工作清空后，这一回合结束。</p><blockquote>第二次请求有了 README.md 的正文，模型答复“启动命令是 npm run dev”。这是示例项目的命令。</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/architecture.zh.md">官方回合流程 ↗</a></article></div><div class="controls"><button type="button" id="previous">← 上一步</button><button type="button" id="next">下一步 →</button></div></div></div><section class="assembly" aria-labelledby="assembly-title">
+<div class="arch-grid"><div class="trace"><p class="trace-name mono">README.md / 示例调用路径</p><div class="nodes"><button class="node" type="button" aria-pressed="true" aria-controls="part-input" data-node="input"><strong>任务入口</strong><small>Workspace</small></button><button class="node" type="button" aria-pressed="false" aria-controls="part-session" data-node="session"><strong>会话日志</strong><small>Session</small></button><button class="node" type="button" aria-pressed="false" aria-controls="part-loop" data-node="loop"><strong>代理循环</strong><small>Agent Loop</small></button><button class="node" type="button" aria-pressed="false" aria-controls="part-model" data-node="model"><strong>模型适配器</strong><small>LLM Adapter</small></button><button class="node" type="button" aria-pressed="false" aria-controls="part-tool" data-node="tool"><strong>工具执行</strong><small>Tool Registry</small></button><button class="node" type="button" aria-pressed="false" aria-controls="part-result" data-node="result"><strong>结果回流</strong><small>Next Step</small></button></div><p class="trace-foot">↺ 工具返回后，循环取出新的会话记录，再次请求模型。</p></div><div class="node-reader"><div id="readout" aria-live="polite"><article id="part-input"><span class="step-count">STEP 01 / 06</span><h3>给工作区一个具体问题</h3><p>桌面端或 Web 界面把用户消息交给当前会话。工作目录给文件工具提供路径起点，同一目录里的不同会话可以分别保留自己的历史。</p><blockquote>用户问“读一下 README.md，告诉我项目用什么命令启动？”</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/docs/architecture.zh.md">官方架构说明 ↗</a></article><article id="part-session"><span class="step-count">STEP 02 / 06</span><h3>这次提问有一份连续记录</h3><p>会话用追加事件记录交互。运行时从这些事件还原模型能看到的历史，随后加入的工具结果也会成为下一次请求的上下文。</p><blockquote>示例中，提问进入这次会话，稍后读取 README.md 的结果也会记在同一处。</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/docs/subsystems/session.zh.md">Session 会话机制 ↗</a></article><article id="part-loop"><span class="step-count">STEP 03 / 06</span><h3>准备模型需要的上下文</h3><p>循环领取待处理的输入，组合当前会话的提示、模型选择和可用工具说明。一次用户交互可以包含多次模型请求，每次请求及其工具调用组成一个 step。</p><blockquote>第一步把问题和 read 的参数说明交给模型，此时还没有文件正文。</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/docs/architecture.zh.md">官方回合流程 ↗</a></article><article id="part-model"><span class="step-count">STEP 04 / 06</span><h3>模型决定是否需要工具</h3><p>适配器把请求交给选定的模型，并将返回的文本或工具调用转成运行时统一的流式消息。需要操作工作区时，模型可以给出工具名和参数。</p><blockquote>模型请求 read，目标路径是 README.md。文件读取在下一环节执行。</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/docs/subsystems/llm-streaming.zh.md">模型与流式响应 ↗</a></article><article id="part-tool"><span class="step-count">STEP 05 / 06</span><h3>在授权范围内读取文件</h3><p>运行时找到已注册的工具，校验调用，并按当前策略及文件访问范围处理。成功时返回内容。文件不存在或权限不足时，错误也会作为结果返回。</p><blockquote>在这个示例里，read 可以访问工作区内的 README.md，并从文件中读到启动命令 npm run dev。</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/docs/subsystems/tools.zh.md">工具执行机制 ↗</a></article><article id="part-result"><span class="step-count">STEP 06 / 06</span><h3>用读到的内容完成回答</h3><p>工具结果写进会话，循环据此发起下一次模型请求。模型可以继续调用工具，也可以给出答复。待处理工作清空后，这一回合结束。</p><blockquote>第二次请求有了 README.md 的正文，模型答复“启动命令是 npm run dev”。这是示例项目的命令。</blockquote><a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/docs/architecture.zh.md">官方回合流程 ↗</a></article></div><div class="controls"><button type="button" id="previous">← 上一步</button><button type="button" id="next">下一步 →</button></div></div></div><section class="assembly" aria-labelledby="assembly-title">
   <h3 id="assembly-title">启动时，能力如何装进工作区？</h3>
   <ol class="assembly-steps">
     <li><strong>Profile 选择运行方式</strong><p>Web 提供浏览器界面，headless 适合执行一次任务，SDK 面向程序调用，ACP 用于协议接入。每份配置都会列出要加载的组合包。</p></li>
     <li><strong>Bundle 提供一组能力</strong><p>Web、headless、SDK 和 ACP 共用基础包，再加载各自的应用包。极简 SDK 单独组装。用户可以用配置补丁替换或加入插件。</p></li>
     <li><strong>Cordis 挂载插件树</strong><p>插件向共享上下文注册服务、监听事件，卸载时撤销注册。模型适配器、工具表、会话日志，甚至驱动每一轮任务的循环都可以替换。</p></li>
   </ol>
-  <p class="assembly-source"><a href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/architecture.zh.md">官方架构文档 ↗</a> · <a href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/cordis-primer.zh.md">Cordis 入门 ↗</a></p>
+  <p class="assembly-source"><a href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/docs/architecture.zh.md">官方架构文档 ↗</a> · <a href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/docs/cordis-primer.zh.md">Cordis 入门 ↗</a></p>
 </section>
 </section><section id="scenarios" aria-labelledby="scenarios-title">
   <div class="section-head">
@@ -511,7 +511,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     <article>
       <span class="kicker">官方运行时</span><h3>DeepSeek Harness</h3>
       <p>上游项目提供 dsh、内置插件和扩展文档。作者可发布带有 <code>dsh.bundle</code> 声明的包，并标明兼容的宿主版本。</p>
-      <a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/guide/plugin-market.zh.md">官方插件索引规范 ↗</a>
+      <a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/docs/user/guide/plugin-market.zh.md">官方插件索引规范 ↗</a>
     </article>
     <article>
       <span class="kicker">社区索引</span><h3>Awesome DSH Plugin</h3>
@@ -531,54 +531,55 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
   </div>
   <details class="eco-install">
     <summary>如何把社区索引接入自己的 Harness？</summary>
+    <p>12 月 5 日的 alpha.4 开始拆分会话存储接口，部分自定义插件需要迁移。升级前可对照<a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4">该版兼容性说明</a>检查插件。</p>
     <ol>
       <li>在目标配置档（profile）的「插件 → 实验性插件」中打开「自定义插件索引」。</li>
       <li>进入「发现 → 添加索引源」，填入社区清单提供的地址，例如 <code>https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json</code>。</li>
       <li>搜索插件，查看与当前宿主兼容的版本。点「安装」后核对 npm 包或 Git 提交，再确认安装。完成后在「已安装」查看组合包，按作者说明配置和启用。</li>
     </ol>
-    <a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/guide/plugin-market.zh.md">查看 0.2.2-rc.5 操作说明 ↗</a>
+    <a class="source" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/docs/user/guide/plugin-market.zh.md">查看 0.2.3-alpha.4 操作说明 ↗</a>
   </details>
 </section>
 
 <section id="plugins" aria-labelledby="plugin-title">
   <div class="section-head">
     <div><span class="kicker">PLUGIN DIRECTORY</span><h2 id="plugin-title">热门插件</h2></div>
-    <p>从不同用途选出六个受到关注的社区插件。★ 为 2026 年 11 月 20 日查询的 GitHub 仓库星标数，反映社区对仓库的关注程度。</p>
+    <p>从不同用途选出六个受到关注的社区插件。★ 为 2026 年 12 月 6 日查询的 GitHub 仓库星标数，反映社区对仓库的关注程度。</p>
   </div>
   <div class="plugin-list">
     <article>
-      <span class="kicker">发现与管理</span><h3>dsh-market</h3><span class="star" style="--fraction:100.0%" aria-label="13058 个 GitHub 星标">★ 13,058</span>
+      <span class="kicker">发现与管理</span><h3>dsh-market</h3><span class="star" style="--fraction:100.0%" aria-label="14254 个 GitHub 星标">★ 14,254</span>
       <p>想给 Web 界面增加能力时，在可视化市场里搜索、安装或升级社区插件。其 npm 包名为 <code>dshmarket</code>。</p>
       <a class="source" href="https://github.com/dsh-market/dsh-market">作者仓库 ↗</a>
     </article>
     <article>
-      <span class="kicker">终端交互</span><h3>dsh-TUI</h3><span class="star" style="--fraction:61.4%" aria-label="8023 个 GitHub 星标">★ 8,023</span>
+      <span class="kicker">终端交互</span><h3>dsh-TUI</h3><span class="star" style="--fraction:61.4%" aria-label="8747 个 GitHub 星标">★ 8,747</span>
       <p>在终端中续接会话、查看工具审批、切换侧栏。适合希望把代码变更和模型对话放在同一个命令行工作环境的开发者。</p>
       <a class="source" href="https://github.com/ccch1mneyyy/dsh-TUI">作者仓库 ↗</a>
     </article>
     <article>
-      <span class="kicker">界面与创作</span><h3>dsh-pet</h3><span class="star" style="--fraction:50.5%" aria-label="6588 个 GitHub 星标">★ 6,588</span>
+      <span class="kicker">界面与创作</span><h3>dsh-pet</h3><span class="star" style="--fraction:49.6%" aria-label="7067 个 GitHub 星标">★ 7,067</span>
       <p>在 Harness 界面加入透明动画宠物。可调整大小与位置，也能用自己的视频制作动作素材并替换角色。</p>
       <a class="source" href="https://github.com/PC2005-cloud/dsh-pet">作者仓库 ↗</a>
     </article>
     <article>
-      <span class="kicker">上下文诊断</span><h3>dsh-context</h3><span class="star" style="--fraction:41.0%" aria-label="5350 个 GitHub 星标">★ 5,350</span>
+      <span class="kicker">上下文诊断</span><h3>dsh-context</h3><span class="star" style="--fraction:39.8%" aria-label="5672 个 GitHub 星标">★ 5,672</span>
       <p>长会话逐渐占满上下文时，可查看每轮输入的构成和变化。运行多智能体任务时，还能检查参与者之间的消息。</p>
       <a class="source" href="https://github.com/bowenliang123/dsh-context">作者仓库 ↗</a>
     </article>
     <article>
-      <span class="kicker">消息渠道</span><h3>dsh-im</h3><span class="star" style="--fraction:28.6%" aria-label="3735 个 GitHub 星标">★ 3,735</span>
+      <span class="kicker">消息渠道</span><h3>dsh-im</h3><span class="star" style="--fraction:28.0%" aria-label="3997 个 GitHub 星标">★ 3,997</span>
       <p>连接飞书、钉钉、Slack 等平台的机器人，把收到的消息送入绑定的工作区和会话，再通过对应渠道返回回复。</p>
       <a class="source" href="https://github.com/xmanrui/dsh-im">作者仓库 ↗</a>
     </article>
     <article>
-      <span class="kicker">三维制作</span><h3>DSH × Blender</h3><span class="star" style="--fraction:17.0%" aria-label="2214 个 GitHub 星标">★ 2,214</span>
+      <span class="kicker">三维制作</span><h3>DSH × Blender</h3><span class="star" style="--fraction:17.1%" aria-label="2441 个 GitHub 星标">★ 2,441</span>
       <p>接入正在运行的 Blender，让智能体查看选中的物体、修改场景并检查渲染帧。交互模式需要在 Blender 中安装配套桥接扩展。</p>
       <a class="source" href="https://github.com/sixtysevenlf/dsh-blender-plugin">作者仓库 ↗</a>
     </article>
   </div>
 </section>
-<footer><span class="mono">DSH / FIELD ATLAS · 2026.11.20</span><a href="#page-title">返回顶部 ↑</a></footer></main><script>
+<footer><span class="mono">DSH / FIELD ATLAS · 2026.12.06</span><a href="#page-title">返回顶部 ↑</a></footer></main><script>
 var nodeButtons = Array.from(document.querySelectorAll('[data-node]'));
 var selected = 0;
 function showStep(index) {

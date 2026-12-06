@@ -354,21 +354,22 @@ def fund_memberships(active):
         (
             "botz",
             "Global X BOTZ",
-            "2026-11-19",
-            "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261119.csv",
+            "2026-12-04",
+            "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261204.csv",
         ),
         (
             "humn",
             "Roundhill HUMN",
-            "2026-11-20",
-            "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_11192026.csv",
+            "2026-12-04",
+            "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12032026.csv",
         ),
     ]
     by_code = {}
     for i, (slug, name, date, url) in enumerate(funds):
-        text = cached("fund" + str(i) + ".csv", lambda: response(url).content).decode(
-            "utf-8-sig"
-        )
+        text = cached(f"fund-{slug}-{date}.csv", lambda: response(url).content).decode("utf-8-sig")
+        file_date = datetime.strptime(date, "%Y-%m-%d").strftime("%m/%d/%Y")
+        if slug == "botz":
+            assert text.splitlines()[1].strip() == "Fund Holdings Data as of " + file_date
         source_rows = csv.DictReader(
             io.StringIO(text)
             if i == 1
@@ -379,7 +380,7 @@ def fund_memberships(active):
             if i == 1 and row.get("Account") != "HUMN":
                 continue
             if i == 1:
-                assert row["Date"] == "11/20/2026"
+                assert row["Date"] == file_date
             matched = re.fullmatch(
                 r"(\d{6}) (C1|C2)",
                 (row.get("Ticker") or row.get("StockTicker") or "").strip(),

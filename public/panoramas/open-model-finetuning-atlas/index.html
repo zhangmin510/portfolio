@@ -258,7 +258,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <div class="page-shell" id="top">
 <section class="hero animate">
   <div><div class="eyebrow"><span class="status-dot"></span> FROM OPEN WEIGHTS TO YOUR MODEL</div><h1>开源模型<span class="title-line">微调<span class="serif">全景</span><span class="title-mark">↗</span></span></h1><p class="hero-copy">从一个已有模型出发，把领域数据、任务目标和算力预算，<br class="desktop-only">变成可验证、可部署的专属能力。</p></div>
-  <div class="hero-side"><div class="edition"><span>FIELD NOTES / 01</span><span>2026.11.12</span></div><p class="big-thought">先定义能力缺口，<br>再决定怎么训练。</p><div class="hero-equation"><span>已有权重</span><b>＋</b><span>高质量反馈</span><b>→</b><strong>任务适配</strong></div><p class="scope-note">以 LLM 为主线 · 延伸至视觉、语音与检索<br>“开源”含开放权重示例；许可需逐模型确认。</p></div>
+  <div class="hero-side"><div class="edition"><span>FIELD NOTES / 01</span><span>2026.12.06</span></div><p class="big-thought">先定义能力缺口，<br>再决定怎么训练。</p><div class="hero-equation"><span>已有权重</span><b>＋</b><span>高质量反馈</span><b>→</b><strong>任务适配</strong></div><p class="scope-note">以 LLM 为主线 · 延伸至视觉、语音与检索<br>“开源”含开放权重示例；许可需逐模型确认。</p></div>
 </section>
 <section id="panorama" class="panorama-section animate delay-1">
   <div class="section-top"><div><span class="section-kicker">01 / THE BIG PICTURE</span><h2>一张图，看清完整路径</h2></div><span class="interaction-hint">点击节点，展开实施要点 <span aria-hidden="true">↙</span></span></div>
@@ -312,7 +312,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
   <script>
 var stages = [
  {id:'goal',n:'01',title:'目标与基线',en:'TASK & BASELINE',short:'先确认能力缺口',lane:0,optional:false,intro:'把“模型不好用”变成可测量的问题，先让原模型完成一次真实任务测试。',input:'业务任务、代表性失败案例、延迟与成本约束。',action:'建立固定评估集；比较 Prompt / Few-shot、RAG 和原始 checkpoint，找出微调能解决的行为缺口。',output:'任务定义、基线报告、验收指标与测试集。',risk:'频繁变化的事实知识优先外置检索；不要用测试集调参。',links:[['评估工具','https://github.com/EleutherAI/lm-evaluation-harness'],['数据泄漏','https://scikit-learn.org/stable/common_pitfalls.html']]},
- {id:'base',n:'02',title:'基座选择',en:'BASE CHECKPOINT',short:'能力 × 预算 × 许可',lane:0,optional:false,intro:'选择具体 checkpoint 和 revision；模型家族名称并不足以确定能力、模板与使用条款。',input:'任务基线、可用硬件、目标语言、模态与上下文长度。',action:'用小样本比较 Base / Instruct；核对架构、tokenizer、训练框架与推理引擎兼容性。',output:'锁定的模型版本、配套处理器与许可记录。',risk:'开放权重不自动等于可自由商用；最大上下文也不等于默认启用长度。',links:[['模型卡示例','https://huggingface.co/Qwen/Qwen2.5-7B-Instruct'],['聊天模板','https://huggingface.co/docs/transformers/main/en/chat_templating']]},
+ {id:'base',n:'02',title:'基座选择',en:'BASE CHECKPOINT',short:'能力 × 预算 × 许可',lane:0,optional:false,intro:'先固定 checkpoint、tokenizer 和 revision。以 12 月 4 日公开的 Qwen4-35B-A3B 为例，官方参考 tokenizer 能区分控制与普通 Token；兼容 Jinja 模板即使产生相同文字，也可能得到不同 ID。用一条含工具消息的样例先比对训练和推理编码。',input:'任务基线、可用硬件、目标语言、模态与上下文长度。',action:'用小样本比较 Base / Instruct；核对架构、tokenizer、训练框架与推理引擎兼容性。',output:'锁定的模型版本、配套处理器与许可记录。',risk:'开放权重不自动等于可自由商用；最大上下文也不等于默认启用长度。',links:[['Qwen4 团队的模板说明','https://huggingface.co/Qwen/Qwen4-35B-A3B'],['模型卡示例','https://huggingface.co/Qwen/Qwen2.5-7B-Instruct'],['聊天模板','https://huggingface.co/docs/transformers/main/en/chat_templating']]},
  {id:'data',n:'03',title:'数据工程',en:'DATA PIPELINE',short:'清洗、切分、模板',lane:0,optional:false,intro:'把真实任务转换为与训练目标一致的数据。数据质量和分布覆盖通常比盲目增加样本更重要。',input:'领域文本、任务示范、偏好标注或可验证的题目。',action:'授权与脱敏；去重；按文档、用户、时间等关系切分；检查截断、EOS 与目标 token 标签。',output:'训练 / 验证 / 测试集，数据卡与处理脚本。',risk:'近重复和同源样本跨集合会污染评估；不要把助手答案全屏蔽。',links:[['去重研究','https://arxiv.org/abs/2107.06499'],['分组切分','https://scikit-learn.org/stable/modules/cross_validation.html']]},
  {id:'cpt',n:'04',title:'继续预训练',en:'CPT / DAPT',short:'适应领域文本分布',lane:1,optional:true,intro:'在已有权重上延续语言建模。DAPT 侧重领域语料，TAPT 侧重任务相关的未标注文本。',input:'足够高质量的领域文本，通常不要求逐条标注答案。',action:'使用语言建模目标；选择全参或参数高效更新；评估领域收益及通用能力遗忘。',output:'更贴近领域分布的 checkpoint 或 adapter。',risk:'不是每个业务都需要 CPT。领域词汇适应不等于学会指令遵循。',links:[['DAPT / TAPT 论文','https://arxiv.org/abs/2004.10964'],['语言建模','https://huggingface.co/docs/transformers/tasks/language_modeling']]},
  {id:'sft',n:'05',title:'监督微调',en:'SUPERVISED FINE-TUNING',short:'从好答案学习行为',lane:1,optional:false,intro:'用示范答案教模型如何完成任务，是格式、风格、流程与工具调用定制的常见起点。',input:'指令—回答、对话或工具调用轨迹；独立的验证数据。',action:'匹配 chat template；明确 loss mask；先小样本试跑，再用验证集选择学习率、训练轮数和检查点。以 Clef-omni 为例，Cloudflare 冻结基座并用 LoRA 训练决策输出，同时把概率校准纳入损失。',output:'SFT checkpoint / adapter，加上同条件的前后对比报告。',risk:'loss 降低不代表业务提升；过拟合和能力遗忘必须用独立评估发现。',links:[['TRL SFT','https://huggingface.co/docs/trl/main/en/sft_trainer'],['PEFT LoRA','https://huggingface.co/docs/peft/main/package_reference/lora'],['Clef-omni：LoRA 与概率校准','https://blog.cloudflare.com/clef-faster-cheaper-multimodal/']]},
@@ -340,6 +340,7 @@ var samples = [
  {id:'cpt',name:'CPT',explain:'领域原始文本，继续语言建模。真实流水线还需分词、长度控制和训练 / 评估切分。',shape:'text',data:{text:'工业设备维护记录：泵体异常振动时，应检查轴承、联轴器和安装基础。检修完成后记录工况与复测结果。'}}
 ];
 var modelExamples = [
+ ['Qwen4 · 35B-A3B', '文本、图像、视频输入 / 稀疏 MoE', '2026-12-04 · Apache-2.0；约 35B 主干和 20.5B PLE 的权重均需纳入显存或分层卸载预算', 'https://huggingface.co/Qwen/Qwen4-35B-A3B'],
  ['Qwen2.5 · 7B','Instruct / 文本','Apache-2.0（该 checkpoint）','https://huggingface.co/Qwen/Qwen2.5-7B-Instruct'],
  ['Llama 3.1 · 8B','Instruct / 文本','Llama 3.1 Community License','https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct'],
  ['Gemma 3 · 4B','IT / 文本＋视觉','Gemma 自定义使用条款','https://huggingface.co/google/gemma-3-4b-it'],
@@ -347,7 +348,7 @@ var modelExamples = [
 ];
 var toolsData = [
  ['01 / 适配器','PEFT','LoRA、DoRA 与其他参数高效方法；管理适配器保存、加载与合并。','官方文档','https://huggingface.co/docs/peft/en/index'],
- ['02 / 后训练','TRL','SFT、DPO、GRPO 等训练器；定义数据格式、损失与训练循环。','官方文档','https://huggingface.co/docs/trl/en/index'],
+ ['02 / 后训练','TRL','2026-12-04 的 Qwen4 告警分流示例用异步 GRPO 更新 LoRA：对同一告警采样一组回答，按组内相对奖励调整适配器；可分别检查分流正确率和工具调用格式。','官方文档','https://huggingface.co/docs/trl/en/index'],
  ['03 / 集成入口','LLaMA-Factory','CLI / Web UI 组织数据、训练与导出，适合搭建完整微调流程。','官方仓库','https://github.com/hiyouga/LlamaFactory'],
  ['04 / 效率优化','Unsloth','针对支持的模型优化微调显存与速度；以实际硬件和支持矩阵为准。','官方仓库','https://github.com/unslothai/unsloth'],
  ['05 / 配置化训练','Axolotl','用配置组织模型、数据、训练和评估；适合维护可复现实验。','官方文档','https://docs.axolotl.ai/'],
@@ -357,6 +358,7 @@ var toolsData = [
 ];
 var checks = ['任务指标和原模型基线已固定','数据授权、脱敏、去重与切分已检查','模型 / 数据 / 框架版本已记录','样本模板、EOS、截断与 loss mask 已核对','小样本试跑通过，峰值显存已测量','验证集选方案，独立测试集做验收','任务效果、通用能力和部署成本已回归','实际部署权重已复测，灰度与回滚已准备'];
 var sources = [
+ ['Qwen4 团队模型卡 · 参考 tokenizer / processor', 'https://huggingface.co/Qwen/Qwen4-35B-A3B'], ['2026-12-04 · Hugging Face 的 Qwen4 LoRA / GRPO 示例', 'https://huggingface.co/blog/qwen4'],
  ['LoRA 原始论文','https://arxiv.org/abs/2106.09685'],['QLoRA 原始论文','https://arxiv.org/abs/2305.14314'],['DAPT / TAPT：Don’t Stop Pretraining','https://arxiv.org/abs/2004.10964'],
  ['TRL：SFT Trainer','https://huggingface.co/docs/trl/main/en/sft_trainer'],['TRL：DPO Trainer','https://huggingface.co/docs/trl/main/en/dpo_trainer'],['TRL：GRPO Trainer','https://huggingface.co/docs/trl/main/en/grpo_trainer'],
  ['DeepSeekMath：GRPO 来源','https://arxiv.org/abs/2402.03300'],['PEFT：LoRA 参数与行为','https://huggingface.co/docs/peft/main/package_reference/lora'],['PEFT：Checkpoint 格式','https://huggingface.co/docs/peft/main/en/developer_guides/checkpoint'],

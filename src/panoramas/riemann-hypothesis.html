@@ -1893,7 +1893,7 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
   </script>
 </section>
 <section id="proof" class="chapter" aria-labelledby="proof-title">
-  <p class="chap-label">2026.11.20 — 11.26 · 形式化证明</p>
+  <p class="chap-label">2026.11.20 — 12.06 · 形式化证明与解读</p>
   <h2 id="proof-title">最近的证明</h2>
   <p class="proof-intro">11 月 20 日，Levent Alpöge 公布了他与 Claude 完成的 Lean 形式化证明，结论涵盖经典黎曼猜想和狄利克雷 <i>L</i> 函数的广义黎曼猜想。次日，Lean FRO 与 Mathlib Initiative 联合确认，形式化的 RH 命题与证明均正确。<a class="proof-ref" href="https://alpo.ge/remark.pdf">作者公告</a><a class="proof-ref" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">联合核验声明</a></p>
   <div class="proof-route">
@@ -1909,8 +1909,11 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
       <p>在有限域曲线上，Stepanov 构造一个辅助函数，让它在要数的点处多次消失。如果每个点至少贡献 m 重零，而零点总重数受函数次数约束，用总数除以 m 就得到点数上界。</p>
       <p>Alpöge 在公告中写道，转向整数上的素数幂和时，难点是从哪里取得类似的重数。他与 Claude 转而研究连续的 θ 提升，让提升链的长度在不等式中承担放大倍数的作用。这说明了方法的来源；整数情形所需的格与估计则在新证明中另行建立。<a class="proof-ref" href="https://alpo.ge/remark.pdf">作者说明，第 1 页</a><a class="proof-ref" href="#hist-weil">回看有限域路线</a></p>
     </details>
-    <details open><summary>11 月 25–26 日 · 两份缩短版通过独立核验</summary>
-      <p>Luke Sernau 与 Anthropic 同事、Claude 发布了同一路线的两份改写，按仓库统计约 30 万行和 7.6 万行。11 月 26 日 02:50 UTC，MIT 数学家 Andrew Sutherland 更新记录，两版均通过严格模式检查，对每个版本，两台机器独立导出的五项定理证明文件均逐字节相同。仓库说明目前完成的是机器核验，数学家正合作整理可通读的论证。<a class="proof-ref" href="https://github.com/lsernau/grh-lean/tree/72fead10">短版与阅读指南</a><a class="proof-ref" href="https://math.mit.edu/~drew/shortgrh/">独立核验日志</a><a class="proof-ref" href="https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/">Polymath 项目</a></p>
+    <details open><summary>11 月 25–27 日 · 两份缩短版通过独立核验</summary>
+      <p>Luke Sernau 与 Anthropic 同事、Claude 发布了同一路线的两份改写，按仓库统计约 30 万行和 7.6 万行。MIT 数学家 Andrew Sutherland 的 11 月 27 日核验记录显示，两台机器为每版独立导出的五项定理证明文件均逐字节相同。紧凑版在两台机器上都通过了完整严格检查。可读版在大内存机器上通过，另一台因内存不足中止。团队还从紧凑版推出 Schoenfeld 对素数幂计数函数 ψ(x) 的显式误差界，并用严格模式核验。<a class="proof-ref" href="https://github.com/lsernau/grh-lean/tree/72fead10">短版与阅读指南</a><a class="proof-ref" href="https://math.mit.edu/~drew/shortgrh/">独立核验日志</a><a class="proof-ref" href="https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/">Polymath 项目</a></p>
+    </details>
+    <details open><summary>12 月 5 日 · 从机器证明到可读讲义</summary>
+      <p>一份独立整理的短版讲义在第 40 版中，把紧凑版证明拆成 24 个单元、47 篇笔记，方便读者沿依赖关系逐段查阅。作者把它标为经程序检查、尚未经过人工同行评审的工作稿。<a class="proof-ref" href="https://nasqret.github.io/riemann-rev/writeup/index.html">讲义与版本记录</a></p>
     </details>
     <details><summary>为什么一个上界就能排除零点？</summary>
       <p>取辅助模数 q₀ 为 18480 的正倍数，d 是模 q₀ 余 q₀/2 − 1 的素数。用 Λ(n) 表示素数幂权重，用 (n/d) 表示勒让德符号。对 n ≤ x 且 n ≡ 1 (mod q₀) 求和，每项取 Λ(n)(1 − (n/d))(1/n − 1/x)。减去 log(x)/φ(q₀) 与使余项趋于零的常数，便得到 R<sub>d,q₀</sub>(x)。</p>
@@ -1927,7 +1930,7 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
       <p>Alessandro Maria Masullo 在《The Music of the Primes》中尝试用迹公式处理数域上的 Hecke <i>L</i> 函数。发布者 Ravi Vakil 后来收到多处问题报告。作者保留了 11 月 20 日的原稿供查阅，表示仍需修订。这一路线有待验证。<a class="proof-ref" href="https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf">原始手稿</a><a class="proof-ref" href="https://sites.google.com/view/tmotp/home">作者更新</a><a class="proof-ref" href="https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/">Vakil 的说明</a></p>
     </details>
     <details><summary>克雷研究所现在如何标记这道题？</summary>
-      <p>截至 2026 年 11 月 26 日，克雷数学研究所把黎曼猜想列为 <span lang="en">Active</span>，尚未宣布颁奖。其规则要求成果在符合条件的渠道发表，此后至少经过两年，并获得国际数学界广泛接受。<a class="proof-ref" href="https://www.claymath.org/millennium/riemann-hypothesis/">题目状态</a><a class="proof-ref" href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">奖金规则</a></p>
+      <p>截至 2026 年 12 月 6 日，克雷数学研究所把黎曼猜想列为 <span lang="en">Active</span>，尚未宣布颁奖。其规则要求成果在符合条件的渠道发表，此后至少经过两年，并获得国际数学界广泛接受。<a class="proof-ref" href="https://www.claymath.org/millennium/riemann-hypothesis/">题目状态</a><a class="proof-ref" href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">奖金规则</a></p>
     </details>
   </div>
 </section>
@@ -2082,7 +2085,7 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
   </script>
 </section>
 </main>
-<footer class="wrap address"><span>数学图志 · 资料核对至 <time datetime="2026-11-26">2026 年 11 月 26 日</time></span><a href="#top">回到开头 ↑</a></footer>
+<footer class="wrap address"><span>数学图志 · 资料核对至 <time datetime="2026-12-06">2026 年 12 月 6 日</time></span><a href="#top">回到开头 ↑</a></footer>
 <script>
 (() => {
   const zeroLabels = ['ρ₁ ≈ ½ + 14.134725i','ρ₂ ≈ ½ + 21.022040i','ρ₃ ≈ ½ + 25.010858i'];

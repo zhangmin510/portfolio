@@ -31,7 +31,7 @@
       ],
       "source": "src/panoramas/us-congress-institutions.html",
       "updatedAt": "2026-12-06",
-      "sourceSha256": "2545dc833232fed41c3da8fc87fa3fc1d6eca225732c83f621e1ce34af169b6c"
+      "sourceSha256": "af17ff84c5e261dd09c5b304dfd2d6db59d44225dc9235873041d6c2f9289af1"
     },
     {
       "slug": "toddler-dance",
@@ -63,8 +63,8 @@
         "国会监督"
       ],
       "source": "src/panoramas/us-congress.html",
-      "updatedAt": "2026-12-04",
-      "sourceSha256": "e9847bb0419c427dcd53db6ad9215e77a0e06340904452bf6d95e1b4f7f64b6e"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "1dea182c8f5756354d2886f2ecd0e2c278a900a157e1f5dee314e9d7d3b2dda7"
     },
     {
       "slug": "communication-principles",
@@ -86,7 +86,7 @@
       "slug": "china-balance-sheet",
       "title": "中国资产负债表全景图",
       "subtitle": "一笔债务，如何串起居民、企业与政府的账本",
-      "description": "填写个人资产负债表，试算提前还贷和住房跌价怎样影响净值与现金，再对照中国宏观统计、部门债务和三家上市公司的年报。",
+      "description": "填写个人资产负债表，再对照宏观部门债务、三家上市公司的年报和 2026 年三季报，观察资产、负债与现金的变化。",
       "category": "市场与产业链",
       "tags": [
         "资产负债表",
@@ -96,14 +96,14 @@
         "企业年报"
       ],
       "source": "src/panoramas/china-balance-sheet.html",
-      "updatedAt": "2026-12-02",
-      "sourceSha256": "7f0488bbcb82975fde6e5eca3fe4149b5c3c8a9c1166a59a38217971a126d2b0"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "15bd6b84cefb50a132b14f16aecbc3e9be563bc9851e812bf7d792050b658b3d"
     },
     {
       "slug": "official-tenures",
       "title": "高官任职变动追踪",
       "subtitle": "人物关系图、岗位交接与历史快照",
-      "description": "从人物、中央机构、部委或省市进入任职关系图，按年份或日期展开人物，在同一时间轴比较双方职务、任期和交集。另可查询 1990 年以来的岗位交接、机构沿革和历史快照。资料截至 2026 年 12 月 2 日。",
+      "description": "从人物、中央机构、部委或省市进入任职关系图，按年份或日期展开人物，在同一时间轴比较双方职务、任期和交集。另可查询 1990 年以来的岗位交接、机构沿革和历史快照。资料截至 2026 年 12 月 6 日。",
       "category": "公共治理",
       "tags": [
         "人事任免",
@@ -114,8 +114,8 @@
         "人物关系图"
       ],
       "source": "src/panoramas/official-tenures.html",
-      "updatedAt": "2026-12-02",
-      "sourceSha256": "242086233652916f834cb056b3dd9d1df541618962976edbab7275105f52d573"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "1296be3bf1b7efb11d42e757ce96797fe19321ebb98b9469b32e3c4fd401239c"
     },
     {
       "slug": "riemann-hypothesis",
@@ -130,8 +130,8 @@
         "形式化证明"
       ],
       "source": "src/panoramas/riemann-hypothesis.html",
-      "updatedAt": "2026-11-26",
-      "sourceSha256": "8c4d856f253b9a9e67813bfc26bd5ae1f58d6f587ebf683ac423e4da2b311b4b"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "0724ce7463ac0c95acd7a9ae907897079360e5c1947ef8681977a3c53c9cf210"
     },
     {
       "slug": "hongguo-short-drama",
@@ -146,8 +146,8 @@
         "发行上线"
       ],
       "source": "src/panoramas/hongguo-short-drama.html",
-      "updatedAt": "2026-11-20",
-      "sourceSha256": "4bd0bfe282ff26522026a17506d43bd1c8e718a5de4b65fed6ec012e0f32e2c1"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "d6d733ff12114d651c786ddb82925746a7e06a5b9406d6e073c30729c0164120"
     },
     {
       "slug": "ai-equity-atlas",
@@ -162,14 +162,14 @@
         "ETF 与指数"
       ],
       "source": "src/panoramas/ai-equity-atlas.html",
-      "updatedAt": "2026-11-20",
-      "sourceSha256": "4b225f1bca6efc989634b44176a431c5a592cbf79982676ab7ccd08e2f544757"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "8642b0a24cce6f49d29fc8aa5bdff9f2c9ae07c1972ee4fc58dbda0ffb9e9faf"
     },
     {
       "slug": "ai-infra-book",
       "title": "AI Infra 交互读本",
       "subtitle": "《深入理解 AI Infra》十二章交互阅读版",
-      "description": "阅读李博杰的完整中文书稿，逐章做自测，用参数实验计算模型所需的显存、推理时间和通信开销。",
+      "description": "阅读李博杰 2026 年 12 月 4 日版《深入理解 AI Infra》的前言与十二章，检索正文、做自测，用参数实验计算显存、推理时间和通信开销。",
       "category": "行业与基础设施",
       "tags": [
         "AI Infra",
@@ -178,8 +178,8 @@
       ],
       "source": "src/panoramas/ai-infra-book.html",
       "chapterTemplateCount": 13,
-      "updatedAt": "2026-11-20",
-      "sourceSha256": "33f816c76face846df8b547aa49461de657b597d10433910d7b7e98ccc23ce4c"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "989d5ab530ba6c0f92db159a9b36d82c51c64759c665e669906941c5184492be"
     },
     {
       "slug": "deepseek-harness",
@@ -194,8 +194,8 @@
         "插件"
       ],
       "source": "src/panoramas/deepseek-harness.html",
-      "updatedAt": "2026-11-20",
-      "sourceSha256": "92100c39e33e5d885490371982eb2418f4e69f41c4dda727bcd58e32ba33f067"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "0eba0a25dd21f0e2599a131053ffe6b1ba297fbed234bde5cbc0252ee0d764b6"
     },
     {
       "slug": "model-benchmark-atlas",
@@ -210,8 +210,8 @@
         "Google"
       ],
       "source": "src/panoramas/model-benchmark-atlas.html",
-      "updatedAt": "2026-11-20",
-      "sourceSha256": "0598b5e1880dd02a20299d630d1ac4bb88f343951b4dfe508a10e586e2c40521"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "100333864639e68eac8a693814103434ada63c51d0663ba5d7971937de44e4a7"
     },
     {
       "slug": "mac-mini-use-cases",
@@ -226,8 +226,8 @@
         "本地 AI"
       ],
       "source": "src/panoramas/mac-mini-use-cases.html",
-      "updatedAt": "2026-11-20",
-      "sourceSha256": "6a1a70721488d8736a41461d249daf1aacb09d9eceaf6f4faa8f9b6c04f8c3a6"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "f06b0f388b35afc2641f221232f964ad27ff4a06534b9f89643e5f53c462f934"
     },
     {
       "slug": "gta-series",
@@ -242,8 +242,8 @@
         "开放世界"
       ],
       "source": "src/panoramas/gta-series.html",
-      "updatedAt": "2026-11-20",
-      "sourceSha256": "f3c49e157603407d88bd459167eba4416723d03e86a65458d9b72dcb451716de"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "ef6888f9e4b0b16e59d7946d1dc4ddd29e489d9f4d7d3cd275cc6472cdb1313d"
     },
     {
       "slug": "recursive-self-improvement",
@@ -257,14 +257,14 @@
         "逐轮交互案例"
       ],
       "source": "src/panoramas/recursive-self-improvement.html",
-      "updatedAt": "2026-11-13",
-      "sourceSha256": "2acc494d5b17b0f15c651f06ed020d0ff081c3f3b62502c6b32680de3098158d"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "989f28a90c77fe1ab7793cbf9cd974bf206ea06401324140c8b5f27761eb9a57"
     },
     {
       "slug": "ai-subscription-token-atlas",
       "title": "AI 订阅与 Token Plan 全景图",
       "subtitle": "重度编程与 Agent 的月度成本",
-      "description": "对照 27 个订阅和 Token Plan 与 12 个 API 模型，按任务、缓存和重试估算月度成本。订阅快照为 2026-10-23，2026-11-12 补录两款 API 模型。",
+      "description": "比较订阅套餐和 API 按量计价，试算不同任务量、缓存和重试率的月度成本。查看 GPT-6.2 的价格，以及 ChatGPT Pro、Claude 和 Grok Build 的套餐变化。",
       "category": "行业与基础设施",
       "tags": [
         "AI 订阅",
@@ -272,8 +272,8 @@
         "成本测算"
       ],
       "source": "../html/ai-subscription-token-atlas.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "4be8061c417aaccc8d2a8343ba19c4193dfb1e7a989c9e570bfbc6a02631288f"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "9bc4aef0066bb0b19014e6314e05c76d4494907b92e1a655a5204db21d4609b1"
     },
     {
       "slug": "minimind-nanochat-panorama",
@@ -287,8 +287,8 @@
         "从零训练"
       ],
       "source": "../html/minimind-nanochat-panorama.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "39d3263bc395c41cb7e4f9e7a48fe3b4b9609ad28836262fada9c36e8b8427bd"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "93d9c2955ace6194549c7af0ea5ccffd22d03af54a02cb8a3e3b23a6b2804d1c"
     },
     {
       "slug": "girl-growth-1-7",
@@ -317,8 +317,8 @@
         "模型生态"
       ],
       "source": "../html/video-generation-atlas.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "f80dd426ad2345afd2ae31a88a6295e0717316aa5eb4a37d5231dec188a2eef2"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "a28a539f65481effb2a815801ed8a5a601dcec8456a71e5a2467b8c356d7eb80"
     },
     {
       "slug": "search-panorama",
@@ -332,8 +332,8 @@
         "技术与评测"
       ],
       "source": "../html/search-panorama.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "5944f46a98c604259ab9b3fb9c6b666eaa96958de7e1e835bc01feeb8ed0c0f8"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "a0e991ec5ef4656b36a112f89b783a63cff4a3c52bd350b3bfb54e99286b68b8"
     },
     {
       "slug": "search-technology",
@@ -347,8 +347,8 @@
         "技术节点"
       ],
       "source": "../html/search-technology.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "d405d44f22b797b70541c892bc8167033dd7aa05f40e28bb0f4a86b4df73d5e9"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "79fa984209869c40f460e73d63dad32f3090f53196ab726aaeeb121eb479c81e"
     },
     {
       "slug": "search-evaluation",
@@ -362,8 +362,8 @@
         "交互图谱"
       ],
       "source": "../html/search-evaluation.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "11a84850a072701a5d4ede4a8b946deced4af870f2adf9f5ea2419cfc23f5b53"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "edc8dbe825d7be4164f2e94853f6af419180eaf380232ce58c04542bd6a37072"
     },
     {
       "slug": "agent-evolution-atlas",
@@ -377,8 +377,8 @@
         "历史与趋势"
       ],
       "source": "../html/agent-evolution-atlas.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "664f0fd0f8842543d3eaf9965fedfc4fb5f10534f02073607c25d3e484e5ea5c"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "80e416c3853a0d32f00e85c636b37ff237c00ae95a41b8b1abafda6d5c59a365"
     },
     {
       "slug": "open-model-finetuning-atlas",
@@ -392,8 +392,8 @@
         "数据与训练"
       ],
       "source": "../html/open-model-finetuning-atlas.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "95d72e21769550df150cd9239769f7039422f9c7ad403a3ed22e6d2c3d43a565"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "afc0a4898e4300f3a2031f28b78ec10c1a4b12cd2ffa2c7bb5e54f683a1833c0"
     },
     {
       "slug": "llm-distillation-atlas",
@@ -407,8 +407,8 @@
         "训练方法"
       ],
       "source": "../html/llm-distillation-atlas.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "78789053e86a579d82cb1474c865afc51fcc53cf665d45007a2b48a78ee5e39e"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "eab2465f816d08e5c4c80afbda629d8945b3b058a9ec634a3c2b9cd95bc21f17"
     },
     {
       "slug": "ai-evaluation-panorama",
@@ -422,8 +422,8 @@
         "前沿趋势"
       ],
       "source": "../html/ai-evaluation-panorama.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "bef3cd2b55d4ae5986086c7504d20a6cd84b81568e47aa358c8ba5dcf048562a"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "8cef3e4290a29b006a230b290ba427f640fb9f2be1dfc9dde1fbc4d4835bfefe"
     },
     {
       "slug": "ai-compute-atlas",
@@ -437,8 +437,8 @@
         "数据中心"
       ],
       "source": "../html/ai-compute-atlas.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "cdec2c35de059718ae4436e0248f02e3cbd4204962d827b766352fac05619d79"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "74484a73050b0b1ff0f0e757b94cdb22464bcd73a9ef020dccf6d8a923dcc88f"
     },
     {
       "slug": "ai-company-atlas",
@@ -452,8 +452,8 @@
         "2025—2026"
       ],
       "source": "../html/ai-company-atlas.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "f7753db784ad2a030a09150b65d3bbf44b3452458c6f163583f91cce385796c4"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "492223c109207cfdeba7c16c20f8ef0cab75676aab90e9dd650636abce288fb1"
     },
     {
       "slug": "llm-landscape-atlas",
@@ -467,8 +467,8 @@
         "2025—2026"
       ],
       "source": "../html/llm-landscape-atlas.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "7084feaa7b7c43cfdf738c36df5c5c36734977f7fa2ab0af8a10b26018a9b42f"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "51e673296d93987a828b7a1d05f42677721493a9ea3c08c7879dc223cbfe02f5"
     },
     {
       "slug": "llm-training-atlas",
@@ -482,8 +482,8 @@
         "交互图谱"
       ],
       "source": "../html/llm-training-atlas.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "4d0c1782fbb7cc0762c2eb0e0b3c1a1f5c5e417076956fd415a4b81fbc686c98"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "ad4ba47a346e49d8abc25027ef0c3d02d984b41ae25e118938a1ba12c05f186b"
     },
     {
       "slug": "ai-evaluation-atlas",
@@ -497,8 +497,8 @@
         "能力维度"
       ],
       "source": "../html/ai-evaluation-atlas.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "902e53c6093181b7e1f75ca80c5598267fb18a87e2490f1cd7e9305e1940605b"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "6c4916741328211ced38956959eb4c998fa5e09cccd2c38c67f646c93b770ad0"
     },
     {
       "slug": "eval-quest",
@@ -527,8 +527,8 @@
         "案例演示"
       ],
       "source": "src/panoramas/managed-agent-atlas.html",
-      "updatedAt": "2026-11-12",
-      "sourceSha256": "55f6884f000cc816fbcd6e3c2501200ab78b813cb80a35feb7550797b3543583"
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "3b1c352e6bffbde7b39f845c79d5a73b1db4a012b60798c52f68022603f6d6d7"
     }
   ]
 }

@@ -9,7 +9,7 @@
     "theme": "AI 与大数据",
     "detail": "覆盖 AI 产品及服务、数据分析硬件，组合包含美股和海外股票。 可查阅该期持仓在三地名录中匹配的证券。",
     "url": "https://www.globalxetfs.com/funds/aiq",
-    "asOf": "2026-11-19",
+    "asOf": "2026-12-04",
     "benchmark": "Indxx Artificial Intelligence & Big Data Index",
     "related": [
       "IAIQ"
@@ -17,7 +17,16 @@
     "memberSources": [
       "aiq"
     ],
-    "holdingsUrl": "https://assets.globalxetfs.com/funds/holdings/aiq_full-holdings_20261119.csv"
+    "holdingsUrl": "https://assets.globalxetfs.com/funds/holdings/aiq_full-holdings_20261204.csv",
+    "memberListings": [
+      "HK-00100",
+      "HK-00700",
+      "HK-02513",
+      "HK-02718",
+      "HK-03690"
+    ],
+    "membershipBasis": "holdings",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -29,7 +38,7 @@
     "theme": "机器人与自动化",
     "detail": "聚焦工业机器人、自动化系统、自主设备与支持其运作的技术公司。 可查阅该期持仓在三地名录中匹配的证券。",
     "url": "https://www.globalxetfs.com/funds/botz",
-    "asOf": "2026-11-19",
+    "asOf": "2026-12-04",
     "benchmark": "Indxx Global Robotics & Artificial Intelligence Thematic Index",
     "related": [
       "IBOTZ"
@@ -37,7 +46,37 @@
     "memberSources": [
       "botz"
     ],
-    "holdingsUrl": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261119.csv"
+    "holdingsUrl": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261204.csv",
+    "memberListings": [
+      "CN-002747",
+      "CN-002896",
+      "CN-300024",
+      "CN-300124",
+      "CN-300757",
+      "CN-603486",
+      "CN-603666",
+      "CN-688017",
+      "CN-688160",
+      "CN-688165",
+      "CN-688169",
+      "CN-688277",
+      "CN-688297",
+      "CN-688686",
+      "HK-01021",
+      "HK-01810",
+      "HK-02252",
+      "HK-02431",
+      "HK-02432",
+      "HK-02498",
+      "HK-02590",
+      "HK-02675",
+      "HK-02729",
+      "HK-03881",
+      "HK-09660",
+      "HK-09880"
+    ],
+    "membershipBasis": "holdings",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -49,7 +88,7 @@
     "theme": "模型与 AI 基础设施",
     "detail": "从全球的软件、基础设施和服务企业中，选择参与人工智能产业的公司。 名录关联该期持仓中已匹配的美股代码。",
     "url": "https://www.ishares.com/us/products/297905/ishares-future-ai-tech-etf-arty",
-    "asOf": "2026-11-19",
+    "asOf": "2026-12-04",
     "benchmark": "Morningstar Global Artificial Intelligence Select Index",
     "related": [
       "MSGAISNU"
@@ -57,7 +96,8 @@
     "memberSources": [
       "arty"
     ],
-    "holdingsUrl": "https://www.ishares.com/us/products/297905/ishares-future-ai-tech-etf/latest-holdings.csv?asOfDate=20261119"
+    "holdingsUrl": "https://www.ishares.com/us/products/297905/ishares-future-ai-tech-etf/latest-holdings.csv?asOfDate=20261204",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -69,11 +109,12 @@
     "theme": "全产业链",
     "detail": "主动管理，同时布局 AI 基础设施、智能技术与应用服务。基金可持有未上市公司。 名录关联该期持仓中已匹配的美股代码。",
     "url": "https://www.ishares.com/us/products/339081/ishares-a-i-innovation-and-tech-active-etf-bai",
-    "asOf": "2026-11-19",
+    "asOf": "2026-12-04",
     "memberSources": [
       "bai"
     ],
-    "holdingsUrl": "https://www.ishares.com/us/products/339081/ishares-a-i-innovation-and-tech-active-etf/latest-holdings.csv?asOfDate=20261119"
+    "holdingsUrl": "https://www.ishares.com/us/products/339081/ishares-a-i-innovation-and-tech-active-etf/latest-holdings.csv?asOfDate=20261204",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -85,11 +126,12 @@
     "theme": "生成式 AI",
     "detail": "主动管理，投资于生成式 AI 的模型、计算基础设施、应用与软件。 名录关联该期持仓中已匹配的美股代码。",
     "url": "https://www.roundhillinvestments.com/etf/chat/",
-    "asOf": "2026-11-20",
+    "asOf": "2026-12-04",
     "memberSources": [
       "chat"
     ],
-    "holdingsUrl": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_11192026.csv"
+    "holdingsUrl": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12032026.csv",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -101,11 +143,30 @@
     "theme": "人形机器人",
     "detail": "主动管理，覆盖人形机器人整机、零部件以及提供感知与计算能力的企业。 可查阅该期持仓在三地名录中匹配的证券。",
     "url": "https://www.roundhillinvestments.com/etf/humn/",
-    "asOf": "2026-11-20",
+    "asOf": "2026-12-04",
     "memberSources": [
       "humn"
     ],
-    "holdingsUrl": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_11192026.csv"
+    "holdingsUrl": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12032026.csv",
+    "memberListings": [
+      "CN-002472",
+      "CN-002979",
+      "CN-300124",
+      "CN-601100",
+      "CN-601689",
+      "CN-688017",
+      "CN-688322",
+      "HK-00425",
+      "HK-01810",
+      "HK-02050",
+      "HK-02432",
+      "HK-02498",
+      "HK-02692",
+      "HK-02715",
+      "HK-09880"
+    ],
+    "membershipBasis": "holdings",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -125,7 +186,8 @@
     "memberSources": [
       "aipo"
     ],
-    "holdingsUrl": "https://www.defianceetfs.com/aipo-full-holdings/"
+    "holdingsUrl": "https://www.defianceetfs.com/aipo-full-holdings/",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -145,7 +207,8 @@
     "memberSources": [
       "ainf"
     ],
-    "holdingsUrl": "https://www.defianceetfs.com/ainf-full-holdings/"
+    "holdingsUrl": "https://www.defianceetfs.com/ainf-full-holdings/",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -157,7 +220,7 @@
     "theme": "AI 与机器人",
     "detail": "跟踪 Nasdaq 与 CTA 分类的 AI、机器人相关企业，涵盖提供、采用和强化这些技术的公司。 名录关联该期持仓中已匹配的美股代码。",
     "url": "https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=ROBT",
-    "asOf": "2026-11-19",
+    "asOf": "2026-12-04",
     "benchmark": "Nasdaq CTA Artificial Intelligence and Robotics Index",
     "related": [
       "NQROBO"
@@ -165,7 +228,16 @@
     "memberSources": [
       "robt"
     ],
-    "holdingsUrl": "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=ROBT"
+    "holdingsUrl": "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=ROBT",
+    "memberListings": [
+      "HK-00100",
+      "HK-00700",
+      "HK-02513",
+      "HK-09660",
+      "HK-09880"
+    ],
+    "membershipBasis": "holdings",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -177,7 +249,7 @@
     "theme": "全产业链",
     "detail": "投资开发、支持或使用人工智能解决方案的全球公司。 名录关联该期持仓中已匹配的美股代码。",
     "url": "https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=FAI",
-    "asOf": "2026-11-19",
+    "asOf": "2026-12-04",
     "benchmark": "Bloomberg Artificial Intelligence Index",
     "related": [
       "BAIT"
@@ -185,7 +257,13 @@
     "memberSources": [
       "fai"
     ],
-    "holdingsUrl": "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAI"
+    "holdingsUrl": "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAI",
+    "memberListings": [
+      "HK-00100",
+      "HK-02513"
+    ],
+    "membershipBasis": "holdings",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -197,7 +275,7 @@
     "theme": "数据、云与行业应用",
     "detail": "覆盖 AI 计算、数据和云服务，以及应用这些技术的行业公司。 名录关联该期持仓中已匹配的美股代码。",
     "url": "https://www.roboglobaletfs.com/thnq",
-    "asOf": "2026-11-19",
+    "asOf": "2026-12-03",
     "benchmark": "ROBO Global Artificial Intelligence Index",
     "related": [
       "THNQTR"
@@ -205,7 +283,8 @@
     "memberSources": [
       "thnq"
     ],
-    "holdingsUrl": "https://www.roboglobaletfs.com/thnq"
+    "holdingsUrl": "https://www.roboglobaletfs.com/thnq",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -217,11 +296,16 @@
     "theme": "AI 芯片与量子计算",
     "detail": "覆盖服务于 AI 的半导体与量子计算产业链，组合也包含量子计算企业。",
     "url": "https://www.globalxetfs.com/funds/chpx",
-    "asOf": "2026-11-20",
+    "asOf": "2026-12-04",
     "benchmark": "Global X AI Semiconductor & Quantum Index",
     "related": [
       "GXCHPXUN"
-    ]
+    ],
+    "memberSources": [
+      "chpx"
+    ],
+    "holdingsUrl": "https://assets.globalxetfs.com/funds/holdings/chpx_full-holdings_20261204.csv",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -237,7 +321,8 @@
     "memberSources": [
       "cool"
     ],
-    "holdingsUrl": "https://vegasharesetfs.com/download/holdings/COOL"
+    "holdingsUrl": "https://vegasharesetfs.com/download/holdings/COOL",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -249,7 +334,8 @@
     "theme": "光通信与光互连",
     "detail": "主动管理，投资光子与光学技术企业，组合可包括上市及非上市公司。",
     "url": "https://kraneshares.com/etf/luma/",
-    "asOf": "2026-11-20"
+    "asOf": "2026-11-20",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -265,7 +351,8 @@
     "benchmark": "STOXX World AC NexGen Software Development Index",
     "related": [
       "STXSOFTV"
-    ]
+    ],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -279,7 +366,8 @@
     "url": "https://www.wisdomtree.com/us/products/megatrends/wtai",
     "asOf": "2026-11-20",
     "benchmark": "WisdomTree Artificial Intelligence & Innovation Index",
-    "related": []
+    "related": [],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -293,7 +381,8 @@
     "url": "https://kraneshares.com/etf/koid/",
     "asOf": "2026-11-20",
     "benchmark": "MerQube Global Humanoid Robotics and Physical AI Index",
-    "related": []
+    "related": [],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -305,7 +394,8 @@
     "theme": "医疗 AI",
     "detail": "主动管理，涵盖药物发现、诊断、临床和患者护理等使用 AI 的企业。",
     "url": "https://temaetfs.com/hlth",
-    "asOf": "2026-11-20"
+    "asOf": "2026-11-20",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -321,7 +411,8 @@
     "benchmark": "BITA US Agentic AI Select Index",
     "related": [
       "BUAAIS"
-    ]
+    ],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -337,7 +428,8 @@
     "benchmark": "BITA AI Capacitors & MLCC Index",
     "related": [
       "BAICLI"
-    ]
+    ],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -351,7 +443,8 @@
     "url": "https://www.defianceetfs.com/pram/",
     "asOf": "2026-11-20",
     "benchmark": "Solactive Memory and Photonics Index",
-    "related": []
+    "related": [],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -367,7 +460,8 @@
     "benchmark": "Morningstar US Artificial Intelligence Beneficiaries Select Index",
     "related": [
       "MSUAIBTU"
-    ]
+    ],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -379,11 +473,12 @@
     "theme": "数据中心基础设施",
     "detail": "主动管理，覆盖维持 AI 算力运行所需的电力、网络、制冷和其他基础设施。 名录关联该期持仓中已匹配的美股代码。",
     "url": "https://tortoisecapital.com/etf/tortoise-ai-infrastructure-etf/",
-    "asOf": "2026-11-19",
+    "asOf": "2026-12-04",
     "memberSources": [
       "tcai"
     ],
-    "holdingsUrl": "https://tortoisecapital.com/etf/tortoise-ai-infrastructure-etf/#holdings"
+    "holdingsUrl": "https://tortoisecapital.com/etf/tortoise-ai-infrastructure-etf/#holdings",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -399,7 +494,8 @@
     "benchmark": "BITA China Generative AI Select Index",
     "related": [
       "BCGAIS"
-    ]
+    ],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -411,7 +507,8 @@
     "theme": "AI 与自动化",
     "detail": "主动管理，将 AI、机器人及生产自动化作为股票投资主题。",
     "url": "https://etf.am.pictet.com/",
-    "asOf": "2026-11-20"
+    "asOf": "2026-11-20",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -427,7 +524,8 @@
     "benchmark": "MarketVector Data Center Supply Chain Index",
     "related": [
       "MVRACK"
-    ]
+    ],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -439,7 +537,8 @@
     "theme": "全产业链",
     "detail": "主动管理，投资与 AI 相关的高性能半导体、应用与数据中心企业。",
     "url": "https://www.vistashares.com/wp-content/uploads/2026/11/AIS_Factsheet_9.30.26.pdf",
-    "asOf": "2026-11-20"
+    "asOf": "2026-11-20",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -451,7 +550,8 @@
     "theme": "AI 网络安全",
     "detail": "主动管理，配置利用 AI 技术进行网络防御或帮助客户应对相关威胁的公司。",
     "url": "https://bitwiseinvestments.com/newsroom/bitwise-launches-zday-an-etf-for-ai-cyber-defense",
-    "asOf": "2026-11-20"
+    "asOf": "2026-11-20",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -463,16 +563,18 @@
     "theme": "机器人与自动化",
     "detail": "主动管理，投资机器人及配套技术企业。 可查阅该期持仓在三地名录中匹配的证券。",
     "url": "https://www.ishares.com/us/products/354128/ishares-future-robotics-and-related-technologies-active-etf-rbtx",
-    "asOf": "2026-11-19",
+    "asOf": "2026-12-04",
     "memberSources": [
       "rbtx"
     ],
-    "holdingsUrl": "https://www.ishares.com/us/products/354128/ishares-future-robotics-and-related-technologies-active-etf/latest-holdings.csv?asOfDate=20261119",
+    "holdingsUrl": "https://www.ishares.com/us/products/354128/ishares-future-robotics-and-related-technologies-active-etf/latest-holdings.csv?asOfDate=20261204",
     "memberListings": [
+      "CN-002472",
       "CN-688017",
       "HK-09880"
     ],
-    "membershipBasis": "holdings"
+    "membershipBasis": "holdings",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -488,7 +590,8 @@
     "benchmark": "Indxx High Performance Computing Index",
     "related": [
       "IBMIIT"
-    ]
+    ],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -504,7 +607,8 @@
     "benchmark": "Bloomberg AI Value Chain Equal Weight Total Return Index",
     "related": [
       "BAIVT"
-    ]
+    ],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -520,7 +624,8 @@
     "benchmark": "Nasdaq Global Artificial Intelligence and Big Data Index",
     "related": [
       "NYGBIG"
-    ]
+    ],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -545,7 +650,8 @@
       "CN-688008",
       "CN-688521"
     ],
-    "membershipBasis": "holdings"
+    "membershipBasis": "holdings",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -557,7 +663,8 @@
     "theme": "生成式 AI 与私募科技",
     "detail": "主动管理，可同时持有公开上市股票与非上市 AI 科技企业。",
     "url": "https://kraneshares.com/etf/agix/",
-    "asOf": "2026-11-20"
+    "asOf": "2026-11-20",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -569,7 +676,8 @@
     "theme": "全产业链",
     "detail": "主动管理，在全球上市公司中选择开发人工智能技术或受益于其应用的企业。",
     "url": "https://www.janushenderson.com/en-us/investor/product/global-artificial-intelligence-etf-jhai/",
-    "asOf": "2026-11-20"
+    "asOf": "2026-11-20",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -583,7 +691,8 @@
     "url": "https://themesetfs.com/documents/SummaryProspectus/Summary-Prospectus-Themes-Generative-Artificial-Intelligence-ETF.pdf",
     "asOf": "2026-11-20",
     "benchmark": "Solactive Generative Artificial Intelligence Index",
-    "related": []
+    "related": [],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -597,7 +706,8 @@
     "url": "https://www.roboglobaletfs.com/robo",
     "asOf": "2026-11-20",
     "benchmark": "ROBO Global Robotics and Automation Index",
-    "related": []
+    "related": [],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -609,11 +719,21 @@
     "theme": "数据中心与数字基建",
     "detail": "覆盖数据中心、通信塔等数字基础设施，部分公司的业务也面向传统通信网络。",
     "url": "https://www.globalxetfs.com/funds/dtcr",
-    "asOf": "2026-11-20",
+    "asOf": "2026-12-04",
     "benchmark": "Solactive Data Center REITs & Digital Infrastructure Index",
     "related": [
       "SOLVPN"
-    ]
+    ],
+    "memberSources": [
+      "dtcr"
+    ],
+    "holdingsUrl": "https://assets.globalxetfs.com/funds/holdings/dtcr_full-holdings_20261204.csv",
+    "memberListings": [
+      "HK-00788",
+      "HK-01686"
+    ],
+    "membershipBasis": "holdings",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -625,7 +745,8 @@
     "theme": "自主系统与机器人",
     "detail": "主动管理，投资自动驾驶、机器人及其他自主技术的开发与应用企业。",
     "url": "https://www.ark-funds.com/funds/arkq",
-    "asOf": "2026-11-20"
+    "asOf": "2026-11-20",
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -641,7 +762,8 @@
     "benchmark": "BlueStar Robotics Index",
     "related": [
       "BRBT"
-    ]
+    ],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -655,7 +777,8 @@
     "url": "https://www.wisdomtree.com/us/products/megatrends/wdrn",
     "asOf": "2026-11-20",
     "benchmark": "WisdomTree Physical AI, Humanoids and Drones Index",
-    "related": []
+    "related": [],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "etf",
@@ -671,7 +794,8 @@
     "benchmark": "Solactive Dan IVES Wedbush AI Revolution Index",
     "related": [
       "SOLIVES"
-    ]
+    ],
+    "listingVerified": "2026-12-04"
   },
   {
     "type": "index",

@@ -319,8 +319,8 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
           <div class="platform-labels" aria-hidden="true"><span>产品与官方来源</span><span>托管范围</span><span>会话、工具与发布</span></div>
           <ul class="platform-list" id="platform-list">
             <li class="platform" data-mode="loop">
-              <div><h3>OpenAI Agents API</h3><div class="sources"><a href="https://developers.openai.com/api/docs/guides/agents-api/overview">产品概览</a><a href="https://developers.openai.com/api/docs/guides/agents-api/architecture">架构</a></div></div>
-              <p data-label="托管范围">托管 Codex 编排循环。保存 Agent 配置后，通过 API 创建并推进异步会话。</p>
+              <div><h3>OpenAI Agents API</h3><div class="sources"><a href="https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder">旧工作流迁移</a><a href="https://developers.openai.com/api/docs/guides/agents-api/overview">产品概览</a><a href="https://developers.openai.com/api/docs/guides/agents-api/architecture">架构</a></div></div>
+              <p data-label="托管范围">保存配置后，通过托管的 Codex 编排循环推进异步会话。可视化 Agent Builder 已于 11 月 30 日关闭，其迁移指南分别列出自托管 SDK、Workspace Agents 和长时托管会话的适用条件。</p>
               <p data-label="状态与工具">会话可保留任务进度，支持 SSE 和 Webhook。执行环境可选 OpenAI 托管沙箱、自带环境或无沙箱。</p>
             </li>
             <li class="platform" data-mode="loop">
@@ -329,8 +329,8 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
               <p data-label="状态与工具">内置工具、应用工具与 MCP。需显式挂载 Memory Store 才能跨会话保留资料。Deployments 可按定时规则触发会话。</p>
             </li>
             <li class="platform" data-mode="loop runtime">
-              <div><h3>Amazon Bedrock AgentCore</h3><div class="sources"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html">Harness</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html">运行会话</a></div></div>
-              <p data-label="托管范围">AgentCore Harness 提供配置驱动的编排，AgentCore Runtime 也可运行自带 Agent 代码。</p>
+              <div><h3>Amazon Bedrock AgentCore</h3><div class="sources"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">版本记录</a><a href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-harness-generally-available/">正式发布</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html">Harness</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html">运行会话</a></div></div>
+              <p data-label="托管范围">AgentCore Harness 已正式可用，提供配置驱动的编排。Runtime 也可运行自带代码。12 月发布说明已列出 Rust SDK 对 Runtime 和 Identity 的支持。</p>
               <p data-label="状态与工具">隔离运行会话，可选 AgentCore Memory。工具可通过 Gateway、MCP 或内置浏览器和代码执行器接入。</p>
             </li>
             <li class="platform" data-mode="loop">
@@ -340,7 +340,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
             </li>
             <li class="platform" data-mode="loop runtime">
               <div><h3>Gemini Enterprise Agent Platform</h3><div class="sources"><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/managed-agents">Managed Agents API</a><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents">Agent Platform</a></div></div>
-              <p data-label="托管范围">Managed Agents API 提供声明式托管沙箱与编排，目前为预览。自带 ADK 等代码可部署到 Agent Runtime。</p>
+              <p data-label="托管范围">Antigravity harness 为 Managed Agents API 提供托管沙箱与编排。该 API 处于 Pre-GA 阶段，产品说明限定测试和评估用途。自带 ADK 等代码可部署到 Agent Runtime。</p>
               <p data-label="状态与工具">Managed Agents 可用交互 ID 延续对话，环境 ID 用于继续使用沙箱文件。按需配置工具、网络与 Cloud Storage。</p>
             </li>
             <li class="platform" data-mode="loop runtime">
@@ -456,7 +456,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       <div class="wrap">
         <header class="section-header">
           <h2>来源与口径</h2>
-          <p>平台信息于 <time datetime="2026-11-12">2026 年 11 月 12 日</time> 按官方文档核对。地区、预览资格、数据保留、配额和计费应按目标部署核实。</p>
+          <p>平台信息于 <time datetime="2026-12-06">2026 年 12 月 6 日</time> 按官方文档核对。地区、预览资格、数据保留、配额和计费应按目标部署核实。</p>
         </header>
         <ul class="source-notes">
           <li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic · 工作流与 Agent 架构</a></li>

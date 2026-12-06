@@ -1,23 +1,23 @@
 {
   "market": "HK",
-  "asOf": "2026-11-20",
-  "methodology": "以港交所 2026-11-20 主板和 GEM 日报交叉核对常规港币股本证券代码，并按公司代码、国际证券识别码和公司资料排除无效及临时代码。在可匹配的 2,731 个代码中，扫描 2,727 份非空公司简介的人工智能、模型、机器人、智能驾驶、算力、数据中心及光互连等关键词，人工复核业务描述。同时收录香港交易所、恒生及中证公布的 15 个主题指数所含的全部香港上市成分，以及三个主题基金的港股持仓，并用发行人披露补录。指数、持仓和公司档案的日期各异，供应链延伸环节可能只占公司少部分业务，通用基础设施不等于已有 AI 订单。资料源和关键词仍可能遗漏未披露及新开展的业务。",
+  "asOf": "2026-12-06",
+  "methodology": "12 月 4 日港交所交易日报可核对本页 282 个主板及 11 个 GEM 股本证券代码。11 月 20 日的基础筛查匹配 2,731 个代码，检索其中 2,727 份非空公司简介中的人工智能、机器人、智能驾驶、算力、数据中心及光互连等关键词，并人工复核业务描述。本期更新 4 个中证主题指数和 3 只主题基金的 12 月 4 日港股成分。另从 Global X 香港 12 月 3 日的逐日持仓核对 10 只港股 ETF。港交所科技 100 和港美科技指数已反映 11 月 27 日临时剔除。港交所 5 个所列指数的 12 月定期调整均在 12 月 14 日生效。其他指数、公司档案和发行人证据按各条所列日期保留。",
   "sources": [
     {
       "id": "hk-main",
       "kind": "exchange",
       "title": "香港交易所 · 主板证券日报表",
-      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261120e.htm",
-      "asOf": "2026-11-20",
-      "scope": "按当日主板交易记录核对代码与上市身份；包含停牌记录。"
+      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+      "asOf": "2026-12-04",
+      "scope": "12 月 4 日交易日报中核对到本页 282 个已收录股本证券代码。"
     },
     {
       "id": "hk-gem",
       "kind": "exchange",
       "title": "香港交易所 · GEM 证券日报表",
-      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/GEM/e_G261120.htm",
-      "asOf": "2026-11-20",
-      "scope": "按当日 GEM 日报核对常规股本证券代码。"
+      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/GEM/e_G261204.htm",
+      "asOf": "2026-12-04",
+      "scope": "12 月 4 日交易日报中核对到本页 11 个已收录股本证券代码。"
     },
     {
       "id": "hk-f10",
@@ -33,7 +33,7 @@
       "title": "香港交易所人工智能指数 · 全部 40 股",
       "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/HKEXAI/FULL-Constituents-List/HKEXAI-full-cons_20261030.csv",
       "asOf": "2026-10-30",
-      "scope": "完整 40 个港股样本；港交所涵盖 AI 芯片、基础设施、模型及应用。"
+      "scope": "完整 40 个港股样本；港交所涵盖 AI 芯片、基础设施、模型及应用。 11 月 27 日公布的季度调整于 12 月 14 日生效。"
     },
     {
       "id": "hk-hsait",
@@ -79,25 +79,25 @@
       "id": "hk-aiq",
       "kind": "fund",
       "title": "Global X AIQ · 港股持仓",
-      "url": "https://assets.globalxetfs.com/funds/holdings/aiq_full-holdings_20261119.csv",
-      "asOf": "2026-11-19",
+      "url": "https://assets.globalxetfs.com/funds/holdings/aiq_full-holdings_20261204.csv",
+      "asOf": "2026-12-04",
       "scope": "从人工智能与科技 ETF 完整持仓中提取全部 5 个港股代码。"
     },
     {
       "id": "hk-botz",
       "kind": "fund",
       "title": "Global X BOTZ · 港股持仓",
-      "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261119.csv",
-      "asOf": "2026-11-19",
+      "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261204.csv",
+      "asOf": "2026-12-04",
       "scope": "从机器人与人工智能 ETF 完整持仓中提取全部 12 个港股代码。"
     },
     {
       "id": "hk-humn",
       "kind": "fund",
       "title": "Roundhill HUMN · 人形机器人港股持仓",
-      "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_11192026.csv",
-      "asOf": "2026-11-20",
-      "scope": "取基金管理人文件中标记 11/20/2026、账户为 HUMN 的全部 8 个香港股票仓位。"
+      "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12032026.csv",
+      "asOf": "2026-12-04",
+      "scope": "取基金管理人文件中标记 12/04/2026、账户为 HUMN 的全部 8 个香港股票仓位。"
     },
     {
       "id": "hk-pahealth",
@@ -352,7 +352,7 @@
       "kind": "index",
       "title": "中证港股通人工智能主题指数 · 40 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932493cons.xls",
-      "asOf": "2026-11-20",
+      "asOf": "2026-12-04",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。从港股通中选取为 AI 提供基础资源、技术及应用的公司。"
     },
     {
@@ -360,7 +360,7 @@
       "kind": "index",
       "title": "中证香港人工智能主题指数 · 40 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932587cons.xls",
-      "asOf": "2026-11-20",
+      "asOf": "2026-12-04",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。聚焦在香港上市、提供人工智能基础资源、技术或应用的公司。"
     },
     {
@@ -368,7 +368,7 @@
       "kind": "index",
       "title": "中证港股通机器人主题指数 · 30 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932599cons.xls",
-      "asOf": "2026-11-20",
+      "asOf": "2026-12-04",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。选取港股通范围内从事机器人本体、感知决策、运动执行及相关算力业务的公司。"
     },
     {
@@ -376,8 +376,136 @@
       "kind": "index",
       "title": "中证港股通人工智能应用指数 · 31 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932775cons.xls",
-      "asOf": "2026-11-20",
+      "asOf": "2026-12-04",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。选取可经港股通交易的人工智能技术平台、模型及应用公司。"
+    },
+    {
+      "id": "hk-hkexai-review-202612",
+      "kind": "index",
+      "title": "香港交易所人工智能指数 · 2026 年 12 月季审通告",
+      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/HKEXAI/Circular/202612-Review/202612_EN_HKEXAI_REVIEW_RESULT.pdf",
+      "asOf": "2026-11-27",
+      "scope": "通告 HKEXIB/26/028 列明 12 月 14 日生效的三进三出。当前成分另见完整名单。"
+    },
+    {
+      "id": "hk-gxhk-02807",
+      "kind": "fund",
+      "title": "Global X 中国机器人及人工智能 ETF · 管理人每日持仓",
+      "url": "https://www.globalxetfs.com.hk/funds/global-x-china-robotics-ai-etf/#Holdings",
+      "asOf": "2026-12-03",
+      "scope": "管理人逐日披露的 38 行持仓，按交易场所及代码去重后在本市场已有样本中匹配 6 个证券代码。"
+    },
+    {
+      "id": "hk-gxhk-02826",
+      "kind": "fund",
+      "title": "Global X 中国云计算 ETF · 管理人每日持仓",
+      "url": "https://www.globalxetfs.com.hk/funds/china-cloud-computing-etf/#Holdings",
+      "asOf": "2026-12-03",
+      "scope": "管理人逐日披露的 49 行持仓，按交易场所及代码去重后在本市场已有样本中匹配 6 个证券代码。"
+    },
+    {
+      "id": "hk-gxhk-03119",
+      "kind": "fund",
+      "title": "Global X 亚洲半导体 ETF · 管理人每日持仓",
+      "url": "https://www.globalxetfs.com.hk/funds/asia-semiconductor-etf/#Holdings",
+      "asOf": "2026-12-03",
+      "scope": "管理人逐日披露的 42 行持仓，按交易场所及代码去重后在本市场已有样本中匹配 2 个证券代码。"
+    },
+    {
+      "id": "hk-gxhk-03402",
+      "kind": "fund",
+      "title": "Global X 中美科技 ETF · 管理人每日持仓",
+      "url": "https://www.globalxetfs.com.hk/funds/g2-tech-etf/#Holdings",
+      "asOf": "2026-12-03",
+      "scope": "管理人逐日披露的 30 行持仓，按交易场所及代码去重后在本市场已有样本中匹配 19 个证券代码。"
+    },
+    {
+      "id": "hk-gxhk-03448",
+      "kind": "fund",
+      "title": "Global X 中国核心科技 ETF · 管理人每日持仓",
+      "url": "https://www.globalxetfs.com.hk/funds/china-core-tech-etf/#Holdings",
+      "asOf": "2026-12-03",
+      "scope": "管理人逐日披露的 31 行持仓，按交易场所及代码去重后在本市场已有样本中匹配 14 个证券代码。"
+    },
+    {
+      "id": "hk-gxhk-03006",
+      "kind": "fund",
+      "title": "Global X 人工智能与创新科技主动型 ETF · 管理人每日持仓",
+      "url": "https://www.globalxetfs.com.hk/funds/ai-and-innovative-technology-active-etf/#Holdings",
+      "asOf": "2026-12-03",
+      "scope": "管理人逐日披露的 30 行持仓，按交易场所及代码去重后在本市场已有样本中匹配 2 个证券代码。"
+    },
+    {
+      "id": "hk-gxhk-03139",
+      "kind": "fund",
+      "title": "Global X 电动车及人形机器人主动型 ETF · 管理人每日持仓",
+      "url": "https://www.globalxetfs.com.hk/funds/ev-and-humanoid-robot-active-etf/#Holdings",
+      "asOf": "2026-12-03",
+      "scope": "管理人逐日披露的 28 行持仓，按交易场所及代码去重后在本市场已有样本中匹配 6 个证券代码。"
+    },
+    {
+      "id": "hk-gxhk-02837",
+      "kind": "fund",
+      "title": "Global X 恒生科技 ETF · 管理人每日持仓",
+      "url": "https://www.globalxetfs.com.hk/funds/hang-seng-tech-etf/#Holdings",
+      "asOf": "2026-12-03",
+      "scope": "管理人逐日披露的 30 行持仓，按交易场所及代码去重后在本市场已有样本中匹配 29 个证券代码。"
+    },
+    {
+      "id": "hk-hkexkrxs-review-202612",
+      "kind": "index",
+      "title": "香港交易所韩国交易所半导体指数 · 2026 年 12 月定期调整",
+      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/KRX/Circular/202612-Review/202612_EN_HKEXKRXS_REVIEW_RESULT.pdf",
+      "asOf": "2026-11-27",
+      "scope": "纳入 9 只、剔除 9 只，于 12 月 14 日生效。"
+    },
+    {
+      "id": "hk-hkexsemi-review-202612",
+      "kind": "index",
+      "title": "香港交易所半导体指数 · 2026 年 12 月定期调整",
+      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/HKEXSEMI/Circular/202612-Review/202612_EN_HKEXSEMI_REVIEW_RESULT.pdf",
+      "asOf": "2026-11-27",
+      "scope": "纳入 3 只、剔除 3 只，于 12 月 14 日生效。"
+    },
+    {
+      "id": "hk-hkext100-review-202612",
+      "kind": "index",
+      "title": "香港交易所科技100指数 · 2026 年 12 月定期调整",
+      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/Tech-100/Circular/202612-Review/202612_EN_HKEXT100_REVIEW_RESULT.pdf",
+      "asOf": "2026-11-27",
+      "scope": "纳入 6 只、剔除 7 只，于 12 月 14 日生效。"
+    },
+    {
+      "id": "hk-hkext100-removal-202611",
+      "kind": "index",
+      "title": "香港交易所科技100指数 · 微创医疗、微创机器人剔除公告",
+      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/Tech-100/Circular/20261125-Removal/20261125_EN_HKEXT100_ADHOC_CHG.pdf",
+      "asOf": "2026-11-25",
+      "scope": "公告于 11 月 27 日开市生效。成分关联以 10 月 30 日完整名单合并该调整。"
+    },
+    {
+      "id": "hk-hkexust-review-202612",
+      "kind": "index",
+      "title": "香港交易所科技及美国科技100指数 · 2026 年 12 月定期调整",
+      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/HKEX-Tech-US-Tech-100/Circular/202612-Review/202612_EN_HKEXUST_REVIEW_RESULT.pdf",
+      "asOf": "2026-11-27",
+      "scope": "纳入 11 只、剔除 13 只，于 12 月 14 日生效。"
+    },
+    {
+      "id": "hk-hkexust-fast-ant",
+      "kind": "index",
+      "title": "香港交易所科技及美国科技100指数 · 快速纳入 Anthropic",
+      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/HKEX-Tech-US-Tech-100/Circular/20261120-Fast-Entry/20261120_EN_HKEXUST_FAST_ENTRY.pdf",
+      "asOf": "2026-11-20",
+      "scope": "ANT 于 12 月 14 日与定期调整同时生效。"
+    },
+    {
+      "id": "hk-hkexust-removal-202611",
+      "kind": "index",
+      "title": "香港交易所科技及美国科技100指数 · 微创医疗、微创机器人剔除公告",
+      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/HKEX-Tech-US-Tech-100/Circular/20261125-Removal/20261125_EN_HKEXUST_ADHOC_CHG.pdf",
+      "asOf": "2026-11-25",
+      "scope": "公告于 11 月 27 日开市生效。成分关联以 10 月 30 日完整名单合并该调整。"
     }
   ],
   "companies": [
@@ -401,7 +529,10 @@
         "hk-932587",
         "hk-932775",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02807",
+        "hk-gxhk-02826",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "SenseTime",
@@ -479,7 +610,10 @@
         "hk-hssccpt",
         "hk-hsscai",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02807",
+        "hk-gxhk-02826",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "稀宇科技",
@@ -549,7 +683,8 @@
       "sources": [
         "hk-hsami",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03139"
       ],
       "aliases": [
         "吉利汽车控股有限公司",
@@ -595,7 +730,8 @@
         "hk-932587",
         "hk-932775",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "阿里健康信息技术有限公司",
@@ -647,7 +783,8 @@
         "hk-hssii",
         "hk-932599",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "比亚迪电子(国际)有限公司",
@@ -671,7 +808,9 @@
         "hk-hsusrt",
         "hk-932599",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "美的集团股份有限公司",
@@ -1129,7 +1268,11 @@
         "hk-932599",
         "hk-932775",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02826",
+        "hk-gxhk-03402",
+        "hk-gxhk-03006",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "Tencent",
@@ -1535,7 +1678,8 @@
       "sources": [
         "hk-mobile",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402"
       ],
       "aliases": [
         "中国移动有限公司",
@@ -1568,7 +1712,11 @@
         "hk-932587",
         "hk-932599",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03119",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "SMIC",
@@ -1597,7 +1745,10 @@
         "hk-hkexsemi",
         "hk-hkexkrxs",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "Lenovo",
@@ -1647,7 +1798,8 @@
         "hk-932587",
         "hk-932775",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "Kuaishou",
@@ -1827,7 +1979,11 @@
       "sources": [
         "hk-hsami",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448",
+        "hk-gxhk-03139",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "比亚迪股份有限公司",
@@ -1975,7 +2131,8 @@
       "detail": "把人工智能用于药物研发流程。",
       "sources": [
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03448"
       ],
       "aliases": [
         "江苏恒瑞医药股份有限公司",
@@ -2098,7 +2255,11 @@
         "hk-932587",
         "hk-932599",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03119",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "华虹半导体",
@@ -2586,7 +2747,11 @@
         "hk-hkexkrxs",
         "hk-932599",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448",
+        "hk-gxhk-03139",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "小米",
@@ -2890,7 +3055,8 @@
       "sources": [
         "hk-hsami",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "理想汽车-W",
@@ -3014,7 +3180,8 @@
       "sources": [
         "hk-humn",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03139"
       ],
       "aliases": [
         "浙江三花智能控制股份有限公司",
@@ -3485,7 +3652,8 @@
         "hk-hkexkrxs",
         "hk-932599",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "舜宇光学科技(集团)有限公司",
@@ -3710,7 +3878,9 @@
       "detail": "企业通信产品包括高速互连、光模块、散热模块和电源。",
       "sources": [
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448"
       ],
       "aliases": [
         "立讯精密工业股份有限公司",
@@ -3738,7 +3908,9 @@
         "hk-hssccpt",
         "hk-hsscai",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448"
       ],
       "aliases": [
         "胜宏科技(惠州)股份有限公司",
@@ -3905,7 +4077,12 @@
         "hk-hssccpt",
         "hk-hsscai",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02807",
+        "hk-gxhk-02826",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "智谱华章",
@@ -4951,7 +5128,9 @@
         "hk-hkexai",
         "hk-hkexsemi",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448"
       ],
       "aliases": [
         "中际旭创股份有限公司",
@@ -5076,7 +5255,8 @@
       "sources": [
         "hk-hsami",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03139"
       ],
       "aliases": [
         "福耀玻璃工业集团股份有限公司",
@@ -5189,7 +5369,10 @@
         "hk-longcat",
         "hk-aiq",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02826",
+        "hk-gxhk-03402",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "美团-W",
@@ -5306,7 +5489,8 @@
         "hk-932587",
         "hk-932775",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02807"
       ],
       "aliases": [
         "金山软件有限公司",
@@ -5388,7 +5572,9 @@
         "hk-hkexsemi",
         "hk-hkexkrxs",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448"
       ],
       "aliases": [
         "兆易创新科技集团股份有限公司",
@@ -5660,7 +5846,8 @@
         "hk-932587",
         "hk-932775",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "京东健康股份有限公司",
@@ -5891,7 +6078,9 @@
       "sources": [
         "hk-932599",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "海尔智家股份有限公司",
@@ -5983,7 +6172,9 @@
         "hk-hsscai",
         "hk-hkexsemi",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448"
       ],
       "aliases": [
         "澜起科技股份有限公司",
@@ -6035,7 +6226,8 @@
         "hk-932587",
         "hk-932599",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03448"
       ],
       "aliases": [
         "长飞光纤光缆股份有限公司",
@@ -6120,7 +6312,9 @@
       "detail": "提供光通信陶瓷插芯和半导体陶瓷封装基座等材料。",
       "sources": [
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-03448"
       ],
       "aliases": [
         "潮州三环(集团)股份有限公司",
@@ -6549,7 +6743,8 @@
       "sources": [
         "hk-jd",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "京东",
@@ -6575,7 +6770,8 @@
       "sources": [
         "hk-bili",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "哔哩哔哩-W",
@@ -6634,7 +6830,10 @@
         "hk-932599",
         "hk-932775",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02807",
+        "hk-gxhk-02826",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "Horizon Robotics",
@@ -6776,7 +6975,8 @@
       "sources": [
         "hk-hsami",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "浙江零跑科技股份有限公司",
@@ -6797,7 +6997,8 @@
       "detail": "整车产品布局辅助驾驶；汽车业务也包括大量与 AI 无关的部分。",
       "sources": [
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "蔚来-SW",
@@ -6822,7 +7023,8 @@
         "hk-hsami",
         "hk-932599",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "小鹏集团-W",
@@ -6876,7 +7078,8 @@
         "hk-932599",
         "hk-932775",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02807"
       ],
       "aliases": [
         "深圳市优必选科技股份有限公司",
@@ -6923,7 +7126,9 @@
         "hk-hkexai",
         "hk-932587",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03139",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "百度",
@@ -6983,7 +7188,8 @@
         "hk-932587",
         "hk-932599",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "上海天数智芯半导体股份有限公司",
@@ -7094,7 +7300,8 @@
       "sources": [
         "hk-trip",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "携程集团-S",
@@ -7187,7 +7394,9 @@
         "hk-932599",
         "hk-932775",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "Alibaba",
@@ -7215,7 +7424,10 @@
         "hk-fuxi",
         "hk-932587",
         "hk-f10",
-        "hk-main"
+        "hk-main",
+        "hk-gxhk-03402",
+        "hk-gxhk-03006",
+        "hk-gxhk-02837"
       ],
       "aliases": [
         "网易股份有限公司",
