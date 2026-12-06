@@ -17,6 +17,23 @@
   ],
   "pages": [
     {
+      "slug": "us-congress-institutions",
+      "title": "美国国会制度全景图",
+      "subtitle": "从两院的由来到一项法案的表决",
+      "description": "沿时间轴看两院如何形成，比较众议院与参议院的选举周期，切换不同的立法程序，探索国会如何立法、制衡和监督。",
+      "category": "公共治理",
+      "tags": [
+        "美国国会",
+        "宪政史",
+        "议员选举",
+        "三权制衡",
+        "立法程序"
+      ],
+      "source": "src/panoramas/us-congress-institutions.html",
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "2545dc833232fed41c3da8fc87fa3fc1d6eca225732c83f621e1ce34af169b6c"
+    },
+    {
       "slug": "toddler-dance",
       "title": "1–3岁宝宝律动舞",
       "subtitle": "跟着动画和鼓点，和宝宝一起跳舞",

@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="theme-dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美国国会全景图 | 宪政来源、组织架构、立法运作与监督机制</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="/panoramas/vendor/html-to-image.js"></script>
+  <script src="/panoramas/vendor/chart.umd.min.js"></script>
+  <script>Chart.defaults.animation = false;</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { interpolate-size: allow-keywords; }
+
+    /* ===== THEMES (class-based ONLY — no @media prefers-color-scheme) ===== */
+    html.theme-dark {
+      --bg: #0A0C10;
+      --surface: #12161F;
+      --surface-hover: #1A202D;
+      --border: rgba(255,255,255,0.08);
+      --text: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --accent: #3B82F6;
+      --accent-secondary: #EF4444;
+      --positive: #10B981;
+      --negative: #F43F5E;
+      --warning: #F59E0B;
+    }
+    html.theme-light {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-hover: #F1F5F9;
+      --border: rgba(15,23,42,0.09);
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --accent: #1D4ED8;
+      --accent-secondary: #B91C1C;
+      --positive: #059669;
+      --negative: #E11D48;
+      --warning: #D97706;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 18% 8%, rgba(59, 130, 246, 0.08), transparent 38%),
+                        radial-gradient(circle at 82% 4%, rgba(239, 68, 68, 0.06), transparent 34%),
+                        radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.01em;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      scrollbar-gutter: stable;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+    h1 { font-size: clamp(2.5rem, 4.5vw, 3.5rem); font-weight: 700; }
+    h2 { font-size: clamp(2rem, 3vw, 2.35rem); font-weight: 600; }
+    h3 { font-size: 1.5rem; font-weight: 500; }
+    h4 { font-size: 1.15rem; font-weight: 600; }
+    p, li, td, th, span, label { color: var(--text); font-weight: 400; }
+    .text-secondary { color: var(--text-secondary); }
+
+    /* ===== CONTAINER & SECTIONS ===== */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+    section.panorama-section {
+      margin-bottom: 56px;
+      scroll-margin-top: 84px;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: 0 0 0 1px var(--border), 0 10px 24px rgba(0,0,0,0.12);
+    }
+
+    /* ===== GRIDS ===== */
+    .grid-2 {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grid-3 {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .grid-4 {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .grid-auto {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .span-2 { grid-column: span 2; }
+
+    /* ===== HERO & KPI ===== */
+    .hero-card {
+      position: relative;
+      padding: 36px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .hero-lead {
+      margin-top: 16px;
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 820px;
+      line-height: 1.7;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .badge-accent { color: var(--accent); border-color: rgba(59,130,246,0.28); }
+    .badge-secondary { color: var(--accent-secondary); border-color: rgba(239,68,68,0.28); }
+
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 22px 24px;
+    }
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-value {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .kpi-value.kpi-primary { color: var(--accent); }
+    .kpi-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* ===== STICKY NAV & SEARCH TOOLBAR ===== */
+    .control-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 900;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.14);
+      margin-bottom: 48px;
+      backdrop-filter: blur(12px);
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      color: var(--text);
+      background: var(--surface-hover);
+      border-color: var(--border);
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 260px;
+      max-width: 360px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+    }
+    .search-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .search-box input::placeholder { color: var(--text-secondary); }
+    .search-clear {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: none;
+    }
+    .search-clear.visible { display: inline-block; }
+    .search-clear:hover { background: var(--surface-hover); color: var(--text); }
+    .search-status {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* Search filtering & highlights */
+    .searchable-item.is-hidden { display: none !important; }
+    .searchable-item.is-match {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59,130,246,0.35);
+    }
+    mark.kw-mark {
+      background: rgba(245, 158, 11, 0.25);
+      color: var(--text);
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* ===== TIMELINE (Module 1) ===== */
+    .timeline-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .timeline-node {
+      cursor: pointer;
+      padding: 18px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .timeline-node:hover, .timeline-node.active {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+    .timeline-year {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .timeline-detail-box {
+      margin-top: 16px;
+      padding: 20px 24px;
+      border-radius: 10px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+    }
+
+    /* ===== TABLES ===== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    table.data-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    table.data-table th, table.data-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.data-table th {
+      font-weight: 600;
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    .col-house { color: var(--accent); font-weight: 600; }
+    .col-senate { color: var(--accent-secondary); font-weight: 600; }
+
+    /* ===== ORG TREE (Module 2) ===== */
+    .org-chamber {
+      padding: 22px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .org-tier {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .org-connector {
+      width: 2px;
+      height: 16px;
+      background: var(--border);
+      margin: -4px auto 6px;
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* ===== INTERACTIVE CHECKS & BALANCES SVG (Module 3) ===== */
+    .svg-stage {
+      width: 100%;
+      overflow-x: auto;
+      padding: 12px 0;
+    }
+    .tri-svg {
+      width: 100%;
+      min-width: 560px;
+      height: auto;
+      display: block;
+    }
+    .branch-node { cursor: pointer; transition: opacity 0.15s ease; }
+    .branch-node:hover rect { stroke: var(--accent); stroke-width: 2.5; }
+    .branch-node.active rect { stroke: var(--accent); stroke-width: 3; }
+
+    /* ===== ELECTION CYCLE GRID (Module 4) ===== */
+    .class-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .cycle-cell {
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 0.78rem;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .cycle-cell.elect {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .cycle-cell.elect-senate {
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+      border-color: var(--accent-secondary);
+      font-weight: 600;
+    }
+
+    /* ===== LEGISLATIVE PIPELINE (Module 5) ===== */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .pipe-step {
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+      opacity: 0.55;
+    }
+    .pipe-step.active-step {
+      opacity: 1;
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    .pipe-step.special-step {
+      opacity: 1;
+      border-color: var(--warning);
+      background: var(--surface-hover);
+    }
+    .pipe-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .scenario-note {
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: 8px;
+      background: var(--surface-hover);
+      border-left: 3px solid var(--accent);
+      font-size: 0.94rem;
+    }
+
+    /* ===== CHARTS ===== */
+    .chart-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .chart-container {
+      container-type: inline-size;
+      position: relative;
+      width: 100%;
+      height: 380px;
+      min-height: 360px;
+      padding: 28px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    @container (max-width: 400px) {
+      .chart-container { padding: 16px; }
+    }
+
+    /* ===== DETAILS ACCORDION (Module 7) ===== */
+    details.hearing-accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.hearing-accordion summary {
+      padding: 18px 22px;
+      font-weight: 600;
+      font-size: 1.04rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.hearing-accordion summary::-webkit-details-marker { display: none; }
+    details.hearing-accordion summary:hover { background: var(--surface-hover); }
+    details.hearing-accordion .acc-body {
+      padding: 0 22px 20px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    details.hearing-accordion[open] summary svg.chev { transform: rotate(180deg); }
+    summary svg.chev { transition: transform 0.2s ease; flex-shrink: 0; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate { animation: fadeInUp 0.55s ease-out both; }
+    .animate.delay-1 { animation-delay: 0.08s; }
+    .animate.delay-2 { animation-delay: 0.16s; }
+    .animate.delay-3 { animation-delay: 0.24s; }
+    .animate.delay-4 { animation-delay: 0.32s; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ===== MENU ===== */
+    .viz-menu { position: fixed; top: 16px; right: 16px; z-index: 9999; }
+    .viz-menu-toggle {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      backdrop-filter: blur(12px); transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.16);
+    }
+    .viz-menu-toggle:hover { background: var(--surface-hover); }
+    .viz-menu-dropdown {
+      position: absolute; top: 52px; right: 0; min-width: 210px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px;
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: all 0.2s; backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    }
+    .viz-menu-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0); }
+    .viz-menu-dropdown button {
+      width: 100%; padding: 10px 14px; border: none; border-radius: 8px;
+      background: transparent; color: var(--text); font-size: 14px;
+      font-family: inherit; cursor: pointer; text-align: left;
+      display: flex; align-items: center; gap: 10px; transition: background 0.15s;
+    }
+    .viz-menu-dropdown button:hover { background: var(--surface-hover); }
+
+    /* ===== SKIP TO CONTENT ===== */
+    .skip-to-content {
+      position: absolute; top: -48px; left: 12px; background: var(--accent);
+      color: white; padding: 8px 14px; text-decoration: none;
+      border-radius: 6px; opacity: 0; pointer-events: none;
+      transition: all 0.2s; z-index: 10000;
+    }
+    .skip-to-content:focus { top: 12px; opacity: 1; pointer-events: auto; }
+
+    /* ===== POPOVER ===== */
+    [popover] {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px; max-width: 360px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.28); color: var(--text);
+      margin: auto;
+    }
+    [popover]::backdrop { background: rgba(0,0,0,0.45); }
+
+    /* Align the page controls with the portfolio header on the published site. */
+    body > .portfolio-navigation[data-placement="page"] { padding-right: 64px; }
+    .portfolio-navigation .portfolio-title { color: inherit; }
+    body:has(> .portfolio-navigation[data-placement="page"]) > div.viz-menu {
+      top: 2px; right: 10px; z-index: 10001;
+    }
+    body:has(> .portfolio-navigation) .viz-menu-toggle { width: 40px; height: 40px; }
+    @media (min-width: 769px) {
+      body:has(> .portfolio-navigation) .control-bar { top: 52px; flex-wrap: nowrap; }
+      body:has(> .portfolio-navigation) .nav-pills { min-width: 0; }
+      body:has(> .portfolio-navigation) .search-box { min-width: 180px; }
+      body:has(> .portfolio-navigation) .panorama-section { scroll-margin-top: 128px; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .container { padding: 20px 16px 64px; }
+      .hero-card { padding: 24px 20px; }
+      .grid-2, .grid-3, .grid-4, .pipeline-grid { grid-template-columns: minmax(0, 1fr); }
+      .span-2 { grid-column: span 1; }
+      .chart-container { height: 320px; min-height: 300px; padding: 18px; }
+      .control-bar { position: static; margin-bottom: 36px; }
+    }
+    @media (max-width: 375px) {
+      body { overflow-x: clip; }
+      .class-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .card { padding: 16px; }
+      .kpi-value { font-size: 1.9rem; }
+      .hero-card { padding: 20px 16px; }
+    }
+
+    body.exporting-image .reveal, body.exporting-image .animate {
+      opacity: 1; transform: none; animation: none; transition: none;
+    }
+    body.exporting-image .control-bar { position: static; }
+
+    /* ===== PRINT ===== */
+    @media print {
+      body { background: white !important; color: black !important; background-image: none !important; }
+      .viz-menu, .control-bar, .skip-to-content { display: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .card, .hero-card, .org-chamber { break-inside: avoid; border: 1px solid #cbd5e1; box-shadow: none; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; transition: none !important; }
+    }
+    @page { margin: 0.8in; @bottom-center { content: "Page " counter(page); font-size: 9pt; color: #64748b; } }
+  </style>
+<!-- portfolio-nav:start --><style>
+.portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
+.portfolio-navigation a,.portfolio-navigation summary{box-sizing:border-box;color:inherit;text-decoration:none;font:inherit;cursor:pointer;letter-spacing:normal}
+.portfolio-navigation>a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;padding:0 5px}
+.portfolio-navigation a:hover{text-decoration:underline;text-underline-offset:4px}
+.portfolio-navigation :focus-visible{outline:2px solid #41836a;outline-offset:3px}
+.portfolio-navigation details{position:relative;margin:0;padding:0;border:0;background:none}
+.portfolio-navigation summary{display:list-item;min-height:40px;align-content:center;white-space:nowrap;padding:0 5px}
+.portfolio-navigation details>div{position:absolute;right:0;top:100%;width:min(300px,calc(100vw - 24px));max-height:65dvh;overflow:auto;padding:14px;background:#fff;color:#34483f;border:1px solid #cad7ce;border-radius:12px;box-shadow:0 12px 36px #172d2626;z-index:10000;text-align:left}
+.portfolio-navigation details a{display:block;padding:9px 10px;min-height:38px;border-radius:5px;white-space:normal}
+.portfolio-navigation details strong{display:block;padding:7px 10px;font-size:11px;color:#65796e}
+.portfolio-navigation[data-placement="page"]{position:sticky;top:0;z-index:10000;justify-content:flex-end;min-height:44px;padding:0 18px;background:#f8fbf8;color:#34483f;border-bottom:1px solid #cad7ce}
+.portfolio-navigation .portfolio-title{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%;font-weight:600}
+@media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
+@media print{.portfolio-navigation{display:none}}
+
+body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
+body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
+body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
+</style><!-- portfolio-nav:end --></head>
+<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">美国国会制度全景图</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/us-congress/">美国国会运作与听证全景图</a><a href="https://zhangmin.name/panoramas/official-tenures/">高官任职变动追踪</a><strong>其他网站</strong><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
+  <a href="#main-content" class="skip-to-content">跳转到正文内容</a>
+
+  <!-- MENU -->
+  <div class="viz-menu">
+    <button class="viz-menu-toggle" onclick="toggleMenu()" aria-label="功能菜单">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+      </svg>
+    </button>
+    <div class="viz-menu-dropdown" id="vizMenuDropdown">
+      <button onclick="cycleTheme()">
+        <span id="themeIcon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </span>
+        <span id="themeLabel">切换亮色主题</span>
+      </button>
+      <button onclick="downloadImage()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>导出为 PNG 图片</span>
+      </button>
+      <button onclick="window.print()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>打印 / 导出 PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main-content" role="main" class="container">
+
+    <!-- HERO + KPI OVERVIEW -->
+    <section id="sec-hero" class="panorama-section" aria-label="美国国会全景概览">
+      <header class="hero-card animate">
+        <div class="hero-eyebrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>
+          <span>THE UNITED STATES CONGRESS · 宪政制度全景图谱</span>
+        </div>
+        <h1>美国国会制度全景图</h1>
+        <p class="hero-lead">
+          依据《美利坚合众国宪法》第一条设立的最高联邦立法机关。全景解析国会的历史起源、两院制组织架构、权力来源与三权制衡、议员选举周期、日常立法运作、法定薪酬与办公经费边界，以及听证会与监督权体系。
+        </p>
+        <div class="hero-badges">
+          <span class="badge badge-accent">宪法第1条 · 立法权起点</span>
+          <span class="badge badge-secondary">两院制 · 参议院 + 众议院</span>
+          <span class="badge">两年一届 · 第119届国会 (2025–2027)</span>
+          <span class="badge">华盛顿特区 · 国会山</span>
+        </div>
+      </header>
+
+      <div class="grid-4">
+        <article class="card kpi-card animate delay-1">
+          <div class="kpi-label">
+            <span>正式投票席位总数</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="kpi-value kpi-primary" data-count="535">535</div>
+          <div class="kpi-sub">100 名参议员 + 435 名正式众议员（另有 6 名无表决权代表）</div>
+        </article>
+
+        <article class="card kpi-card animate delay-2">
+          <div class="kpi-label">
+            <span>两院任期错位设计</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="kpi-value">2年 / 6年</div>
+          <div class="kpi-sub">众院每 2 年全员改选；参院分三组每 2 年改选约 1/3</div>
+        </article>
+
+        <article class="card kpi-card animate delay-3">
+          <div class="kpi-label">
+            <span>议员基础法定年薪</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="kpi-value" data-count="174000" data-prefix="$">$174,000</div>
+          <div class="kpi-sub">自 2009 年冻结至今；议长 $223,500，领袖 $193,400</div>
+        </article>
+
+        <article class="card kpi-card animate delay-4">
+          <div class="kpi-label">
+            <span>每届提案成法比例</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div class="kpi-value">~2.5%</div>
+          <div class="kpi-sub">单届约 12,000+ 项提案中，仅约 300–400 项最终签署成法</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STICKY NAVIGATION & SEARCH -->
+    <nav class="control-bar" aria-label="全景图章节导航与筛选">
+      <div class="nav-pills">
+        <a href="#sec-origin" class="nav-pill">1. 历史来源</a>
+        <a href="#sec-org" class="nav-pill">2. 组织架构</a>
+        <a href="#sec-power" class="nav-pill">3. 权力与制衡</a>
+        <a href="#sec-election" class="nav-pill">4. 议员选举</a>
+        <a href="#sec-daily" class="nav-pill">5. 日常与立法</a>
+        <a href="#sec-salary" class="nav-pill">6. 薪酬经费</a>
+        <a href="#sec-hearing" class="nav-pill">7. 听证监督</a>
+      </div>
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="globalSearch" type="text" placeholder="检索关键词（如：弹劾、传票、薪酬、冗长辩论）" aria-label="检索国会全景图内容">
+        <button id="searchClear" class="search-clear" type="button" onclick="clearSearch()">清空</button>
+      </div>
+      <span id="searchStatus" class="search-status">全部 7 大板块</span>
+    </nav>
+
+    <!-- MODULE 1: ORIGIN & CONSTITUTIONAL FOUNDATION -->
+    <section id="sec-origin" class="panorama-section" data-reveal>
+      <div class="section-header">
+        <div>
+          <div class="section-tag">01 · ORIGIN &amp; CONSTITUTIONAL FOUNDATION</div>
+          <h2>历史来源与宪政基石</h2>
+        </div>
+        <p class="section-subtitle">从 1787 年费城制宪会议的大妥协出发，美国国会被设计为兼具“民意响应速度”与“制度冷却缓冲”的双院制结构。</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 22px;">
+        <article class="card searchable-item" data-keywords="来源 制宪会议 弗吉尼亚方案 新泽西方案 康涅狄格妥协 大妥协">
+          <h3>大妥协的产物 (1787)</h3>
+          <p class="text-secondary" style="margin-top: 10px;">
+            制宪会议上，人口大州支持按人口分配席位的<strong>弗吉尼亚方案</strong>，小州坚持每州平等投票的<strong>新泽西方案</strong>。最终通过<strong>康涅狄格妥协（Great Compromise）</strong>：众议院按州人口分配，参议院每州固定 2 席。
+          </p>
+        </article>
+
+        <article class="card searchable-item" data-keywords="来源 宪法第一条 立法权至上 两院制 冷却盘">
+          <h3>《宪法》第一条优先地位</h3>
+          <p class="text-secondary" style="margin-top: 10px;">
+            制宪者将国会置于宪法<strong>第 1 条（Article I）</strong>，早于第 2 条总统与第 3 条法院，明确“全部立法权授予合众国国会”。乔治·华盛顿曾比喻：众议院是滚烫的茶，参议院是用来降温的茶托。
+          </p>
+        </article>
+
+        <article class="card searchable-item" data-keywords="来源 邦联条例 征税权 跨州贸易 联邦制">
+          <h3>取代《邦联条例》软弱性</h3>
+          <p class="text-secondary" style="margin-top: 10px;">
+            早期《邦联条例》下的单院制大陆会议无直接征税权、无跨州贸易管制权且缺乏执行力。新宪法赋予国会直接征税、举债、铸币、规制州际贸易与宣战等硬核权力，奠定联邦政府财政与主权基础。
+          </p>
+        </article>
+      </div>
+
+      <div class="card searchable-item" data-keywords="时间轴 1789 1800 1913 第17修正案 1929 435席 1946 1974 CBO 1992 第27修正案">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+          <h3>关键历史演进时间轴（点击年份节点查看详情）</h3>
+          <div class="timeline-tabs" role="group" aria-label="历史阶段筛选">
+            <button type="button" class="tab-btn active" onclick="filterTimeline('all', this)">全部里程碑</button>
+            <button type="button" class="tab-btn" onclick="filterTimeline('early', this)">奠基期 (1789–1800)</button>
+            <button type="button" class="tab-btn" onclick="filterTimeline('modern', this)">制度化改造 (1913–1992)</button>
+          </div>
+        </div>
+        <div class="timeline-track" id="timelineTrack">
+          <div class="timeline-node active" data-era="early" onclick="selectTimeline(0, this)">
+            <div class="timeline-year">1789</div>
+            <h4>首届国会召开</h4>
+            <p class="text-secondary" style="font-size:0.88rem; margin-top:4px;">纽约联邦大厅，通过《权利法案》</p>
+          </div>
+          <div class="timeline-node" data-era="early" onclick="selectTimeline(1, this)">
+            <div class="timeline-year">1800</div>
+            <h4>迁入国会山</h4>
+            <p class="text-secondary" style="font-size:0.88rem; margin-top:4px;">华盛顿特区国会大厦正式启用</p>
+          </div>
+          <div class="timeline-node" data-era="modern" onclick="selectTimeline(2, this)">
+            <div class="timeline-year">1913</div>
+            <h4>第 17 修正案</h4>
+            <p class="text-secondary" style="font-size:0.88rem; margin-top:4px;">参议员由州议会推举改为选民直选</p>
+          </div>
+          <div class="timeline-node" data-era="modern" onclick="selectTimeline(3, this)">
+            <div class="timeline-year">1929</div>
+            <h4>锁定 435 席</h4>
+            <p class="text-secondary" style="font-size:0.88rem; margin-top:4px;">《常设分配法》固定众院席位上限</p>
+          </div>
+          <div class="timeline-node" data-era="modern" onclick="selectTimeline(4, this)">
+            <div class="timeline-year">1946 &amp; 1974</div>
+            <h4>现代委员会与 CBO</h4>
+            <p class="text-secondary" style="font-size:0.88rem; margin-top:4px;">立法重组法与预算控制法重塑专业化</p>
+          </div>
+          <div class="timeline-node" data-era="modern" onclick="selectTimeline(5, this)">
+            <div class="timeline-year">1992</div>
+            <h4>第 27 修正案</h4>
+            <p class="text-secondary" style="font-size:0.88rem; margin-top:4px;">议员自定加薪须待下届大选后生效</p>
+          </div>
+        </div>
+        <div class="timeline-detail-box" id="timelineDetail">
+          <strong>1789 年 · 首届美国国会（纽约联邦大厅）：</strong> 1789 年 3 月 4 日正式运作，确立两院议事规则，设立国务院、财政部与战争部等首批行政部门，并通过《司法法》构建联邦法院体系，同时提出后来成为《权利法案》的前十条宪法修正案。
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: ORGANIZATION & STRUCTURE -->
+    <section id="sec-org" class="panorama-section" data-reveal>
+      <div class="section-header">
+        <div>
+          <div class="section-tag">02 · ORGANIZATION &amp; LEADERSHIP</div>
+          <h2>组织架构与权力中枢</h2>
+        </div>
+        <p class="section-subtitle">两院地位在宪法上平等，但内部议事规则、席位规模、领导层集中度与委员会分工截然不同。</p>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-wrap searchable-item" data-keywords="组织 众议院 参议院 对比 席位 任期 议长 副总统 领袖 党鞭" style="margin-bottom: 24px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">核心制度维度</th>
+              <th style="width:40%;" class="col-house">众议院 (House of Representatives)</th>
+              <th style="width:40%;" class="col-senate">参议院 (Senate)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>席位构成</strong></td>
+              <td><strong>435 名</strong>正式议员（按州人口比例分配，每州至少 1 席）+ 6 名无终局表决权代表（特区与海外领地）</td>
+              <td><strong>100 名</strong>正式议员（50 个州每州固定 2 席，不论人口多少）</td>
+            </tr>
+            <tr>
+              <td><strong>任期与改选</strong></td>
+              <td><strong>2 年</strong>一任，每逢偶数年 435 席<strong>全员改选</strong></td>
+              <td><strong>6 年</strong>一任，分三组每 2 年<strong>错峰改选约 1/3</strong>（33 或 34 席）</td>
+            </tr>
+            <tr>
+              <td><strong>宪法主持人</strong></td>
+              <td><strong>众议院议长 (Speaker)</strong>：由多数党推举、全院选出，同时担任总统继任第 2 顺位</td>
+              <td><strong>美国副总统</strong>为名义议长（仅平票 50:50 时投决胜票）；日常多由<strong>临时议长</strong>或轮值议员主持</td>
+            </tr>
+            <tr>
+              <td><strong>实际权力枢纽</strong></td>
+              <td>高度集权于议长与<strong>规则委员会 (Rules Committee)</strong>，控制哪些法案能上院会以及修正案上限</td>
+              <td><strong>参议院多数党领袖</strong>掌控议程，但单名参议员拥有强议事拖延与搁置权，需跨党协商</td>
+            </tr>
+            <tr>
+              <td><strong>政治气质定位</strong></td>
+              <td>直接代表选区民意，“人民之院”；党派纪律较强，辩论时间受严格限制</td>
+              <td>代表州利益与外交/人事审查，“最审慎的立法机构”；允许无限辩论传统</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Hierarchy Diagram -->
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <article class="org-chamber searchable-item" data-keywords="组织 众议院 议长 领袖 党鞭 常设委员会 拨款 筹款 规则">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <h3 class="col-house">众议院指挥链与委员会</h3>
+            <span class="badge badge-accent">20 个常设委员会</span>
+          </div>
+          <div class="org-tier">
+            <strong>第 1 层 · 众议院议长 (Speaker of the House)</strong>
+            <div class="text-secondary" style="font-size:0.88rem;">全院最高领导、议程总闸门、委员会席位指派者，总统继任第 2 顺位</div>
+          </div>
+          <div class="org-connector" aria-hidden="true"></div>
+          <div class="org-tier">
+            <strong>第 2 层 · 多数党 / 少数党领袖与党鞭 (Leaders &amp; Whips)</strong>
+            <div class="text-secondary" style="font-size:0.88rem;">领袖协调立法日程；党鞭（Whip）负责摸底票数、维持党内投票纪律</div>
+          </div>
+          <div class="org-connector" aria-hidden="true"></div>
+          <div class="org-tier" style="margin-bottom:0;">
+            <strong>第 3 层 · 核心常设委员会（部分“超级委员会”）</strong>
+            <div class="pill-list">
+              <span class="pill">拨款委员会 Appropriations</span>
+              <span class="pill">筹款委员会 Ways &amp; Means</span>
+              <span class="pill">规则委员会 Rules</span>
+              <span class="pill">能源与商务</span>
+              <span class="pill">司法委员会</span>
+              <span class="pill">军事委员会</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="org-chamber searchable-item" data-keywords="组织 参议院 副总统 临时议长 多数党领袖 财政 司法 外交">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <h3 class="col-senate">参议院指挥链与委员会</h3>
+            <span class="badge badge-secondary">16 个常设委员会</span>
+          </div>
+          <div class="org-tier">
+            <strong>第 1 层 · 副总统 (名义议长) &amp; 临时议长 (President pro tempore)</strong>
+            <div class="text-secondary" style="font-size:0.88rem;">副总统平时不参与辩论仅投平票；临时议长通常由多数党资历最深参议员担任</div>
+          </div>
+          <div class="org-connector" aria-hidden="true"></div>
+          <div class="org-tier">
+            <strong>第 2 层 · 参院多数党 / 少数党领袖与党鞭</strong>
+            <div class="text-secondary" style="font-size:0.88rem;">多数党领袖拥有“优先发言权（Right of First Recognition）”，主导排期与终止辩论动议</div>
+          </div>
+          <div class="org-connector" aria-hidden="true"></div>
+          <div class="org-tier" style="margin-bottom:0;">
+            <strong>第 3 层 · 核心常设委员会（权力重镇）</strong>
+            <div class="pill-list">
+              <span class="pill">财政委员会 Finance</span>
+              <span class="pill">拨款委员会 Appropriations</span>
+              <span class="pill">司法委员会 Judiciary</span>
+              <span class="pill">外交关系 Foreign Relations</span>
+              <span class="pill">军事委员会</span>
+              <span class="pill">情报特设委员会</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4 Committee Types & 4 Support Agencies -->
+      <div class="grid-2">
+        <article class="card searchable-item" data-keywords="委员会 常设 特设 联合 两院协调 Conference">
+          <h3>四类委员会分工机制</h3>
+          <ul style="margin-top:12px; padding-left:20px; display:flex; flex-direction:column; gap:8px;" class="text-secondary">
+            <li><strong style="color:var(--text);">常设委员会 (Standing)：</strong>永久性机构，承担绝大部分法案起草、修改与初审筛选。</li>
+            <li><strong style="color:var(--text);">特设委员会 (Select / Special)：</strong>针对特定调查或专题设立（如情报、老龄化或特别事件调查）。</li>
+            <li><strong style="color:var(--text);">联合委员会 (Joint)：</strong>由两院议员共同组成，负责经济研究、税务、图书馆与印刷事务，通常无直接立法权。</li>
+            <li><strong style="color:var(--text);">两院协调委员会 (Conference)：</strong>当众参两院通过的同一法案文本不一致时临时组建，弥合分歧后再交两院终审表决。</li>
+          </ul>
+        </article>
+
+        <article class="card searchable-item" data-keywords="支撑机构 CBO GAO CRS 国会预算办公室 政府问责局 国会研究处">
+          <h3>无党派专业支撑机构</h3>
+          <ul style="margin-top:12px; padding-left:20px; display:flex; flex-direction:column; gap:8px;" class="text-secondary">
+            <li><strong style="color:var(--text);">国会预算办公室 (CBO)：</strong>独立评估每项重大法案未来 10 年对联邦赤字与财政成本的精算影响（Score）。</li>
+            <li><strong style="color:var(--text);">国会研究处 (CRS)：</strong>隶属国会图书馆，为议员提供中立、保密的政策研究与法律分析备忘录。</li>
+            <li><strong style="color:var(--text);">政府问责局 (GAO)：</strong>“国会看门狗”，专职审计联邦行政部门资金流向、项目绩效与浪费欺诈。</li>
+            <li><strong style="color:var(--text);">国会大厦建筑师与国会警察局：</strong>负责国会山建筑运维及全天候安保执法。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODULE 3: POWER SOURCES & CHECKS AND BALANCES -->
+    <section id="sec-power" class="panorama-section" data-reveal>
+      <div class="section-header">
+        <div>
+          <div class="section-tag">03 · CONSTITUTIONAL POWERS &amp; CHECKS</div>
+          <h2>权力来源与三权制衡</h2>
+        </div>
+        <p class="section-subtitle">国会的权力源自《宪法》第一条明确列举与“必要与适当条款”的延伸，同时与总统及联邦最高法院构成动态制衡三角。</p>
+      </div>
+
+      <!-- Interactive Checks and Balances SVG -->
+      <div class="card searchable-item" data-keywords="权利来源 三权分立 制衡 总统 否决 最高法院 司法审查 弹劾 钱袋子权" style="margin-bottom: 22px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+          <h3>交互式三权制衡关系图（点击任一权力分支节点）</h3>
+          <span class="badge">点击切换视角</span>
+        </div>
+        <div class="svg-stage">
+          <svg class="tri-svg" viewBox="0 0 820 260" role="img" aria-label="美国立法、行政、司法三权分立制衡互动示意图">
+            <defs>
+              <marker id="arrowAccent" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <!-- Connecting Lines -->
+            <line x1="230" y1="75" x2="330" y2="75" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
+            <line x1="490" y1="75" x2="590" y2="75" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
+            <path d="M135,130 C135,215 685,215 685,130" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
+
+            <text x="280" y="64" text-anchor="middle" fill="var(--text-secondary)" font-size="12">立法 ↔ 行政</text>
+            <text x="540" y="64" text-anchor="middle" fill="var(--text-secondary)" font-size="12">行政 ↔ 司法</text>
+            <text x="410" y="212" text-anchor="middle" fill="var(--text-secondary)" font-size="12">立法 ↔ 司法（违宪审查 / 设庭、拨款与弹劾）</text>
+
+            <!-- Node: Congress -->
+            <g class="branch-node active" id="node-congress" onclick="selectBranch('congress', this)">
+              <rect x="40" y="28" width="190" height="96" rx="12" fill="var(--surface-hover)" stroke="var(--accent)" stroke-width="2.5"/>
+              <text x="135" y="64" text-anchor="middle" fill="var(--text)" font-size="17" font-weight="700">美国国会 (立法)</text>
+              <text x="135" y="90" text-anchor="middle" fill="var(--text-secondary)" font-size="12">宪法第 1 条 · 立法 / 拨款 / 监督</text>
+            </g>
+
+            <!-- Node: President -->
+            <g class="branch-node" id="node-president" onclick="selectBranch('president', this)">
+              <rect x="330" y="28" width="160" height="96" rx="12" fill="var(--surface-hover)" stroke="var(--border)" stroke-width="1.5"/>
+              <text x="410" y="64" text-anchor="middle" fill="var(--text)" font-size="17" font-weight="700">总统 (行政)</text>
+              <text x="410" y="90" text-anchor="middle" fill="var(--text-secondary)" font-size="12">宪法第 2 条 · 执行 / 否决</text>
+            </g>
+
+            <!-- Node: Judiciary -->
+            <g class="branch-node" id="node-judiciary" onclick="selectBranch('judiciary', this)">
+              <rect x="590" y="28" width="190" height="96" rx="12" fill="var(--surface-hover)" stroke="var(--border)" stroke-width="1.5"/>
+              <text x="685" y="64" text-anchor="middle" fill="var(--text)" font-size="17" font-weight="700">联邦法院 (司法)</text>
+              <text x="685" y="90" text-anchor="middle" fill="var(--text-secondary)" font-size="12">宪法第 3 条 · 解释法律 / 违宪审查</text>
+            </g>
+          </svg>
+        </div>
+        <div id="branchDetail" class="timeline-detail-box">
+          <strong>国会（立法部门）核心制衡武器：</strong>
+          <ul style="margin-top:8px; padding-left:20px; color:var(--text-secondary); display:flex; flex-direction:column; gap:4px;">
+            <li><strong>制衡总统：</strong>掌握“钱袋子权”（无国会拨款则联邦政府无法花钱）；两院均以 2/3 多数推翻总统否决；参院批准高级任命与国际条约；众院弹劾、参院审理罢免总统。</li>
+            <li><strong>制衡司法：</strong>参院确认所有联邦法官（含最高法院大法官）提名；国会可设立/裁撤下级联邦法院、决定大法官席位数、提出宪法修正案推翻最高法院判例，并可弹劾罢免联邦法官。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card searchable-item" data-keywords="列举权 第1条第8款 默示权 必要与适当条款 弹性条款">
+          <h3>权力来源：列举权 vs 默示权</h3>
+          <div style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+            <div style="padding:14px; border-radius:8px; background:var(--surface-hover); border:1px solid var(--border);">
+              <strong>明文列举权 (宪法第 1 条第 8 款，18 项)：</strong>
+              <p class="text-secondary" style="font-size:0.9rem; margin-top:4px;">征收税款与关税、以美国信用举债、规制州际与对外贸易、制定归化与破产统一法、铸币并定币值、设邮政、保护专利版权、组建海陆军、正式宣战。</p>
+            </div>
+            <div style="padding:14px; border-radius:8px; background:var(--surface-hover); border:1px solid var(--border);">
+              <strong>默示权 / 弹性条款 (Necessary and Proper Clause)：</strong>
+              <p class="text-secondary" style="font-size:0.9rem; margin-top:4px;">授权国会制定为履行列举权力所“必要且适当”的一切法律。1819 年 <em>麦卡洛克诉马里兰州案</em> 确认该条款赋予国会设立联邦银行、监管航空与互联网等现代治理能力。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card searchable-item" data-keywords="专属权力 众议院 参议院 财税法案 弹劾 建议与同意 条约">
+          <h3>两院专属宪法权力对照</h3>
+          <div style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+            <div style="padding:14px; border-radius:8px; background:var(--surface-hover); border-left:3px solid var(--accent);">
+              <strong class="col-house">众议院专属权：</strong>
+              <ul style="margin-top:6px; padding-left:18px; font-size:0.9rem;" class="text-secondary">
+                <li><strong>发起财税法案 (Origination Clause)：</strong>所有征税法案必须首先在众议院提出（参议院可提出修正案）。</li>
+                <li><strong>提出弹劾权 (Impeachment)：</strong>以简单多数表决对总统、副总统、内阁官员或联邦法官发起弹劾指控。</li>
+                <li><strong>选举总统兜底：</strong>当选举人团无人过半时，由众院按“一州一票”选出总统。</li>
+              </ul>
+            </div>
+            <div style="padding:14px; border-radius:8px; background:var(--surface-hover); border-left:3px solid var(--accent-secondary);">
+              <strong class="col-senate">参议院专属权：</strong>
+              <ul style="margin-top:6px; padding-left:18px; font-size:0.9rem;" class="text-secondary">
+                <li><strong>人事确认权 (Advice &amp; Consent)：</strong>简单多数批准总统提名的内阁部长、联邦法官及驻外大使。</li>
+                <li><strong>条约批准权：</strong>需出席参议员 <strong>2/3</strong> 同意，国际条约方能生效。</li>
+                <li><strong>弹劾审理权：</strong>担任弹劾法庭，需出席参议员 <strong>2/3</strong> 定罪方可罢免；审理总统时由最高法院首席大法官主持。</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODULE 4: ELECTIONS & APPORTIONMENT -->
+    <section id="sec-election" class="panorama-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">04 · ELECTIONS &amp; APPORTIONMENT</div>
+          <h2>议员选举与席位机制</h2>
+        </div>
+        <p class="section-subtitle">从宪法硬门槛、十年一次的席位重分配，到每两年交替上演的中期选举与连任优势规律。</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 22px;">
+        <article class="card searchable-item" data-keywords="议员选举 参选资格 年龄 公民年限 居住地">
+          <h3>宪法参选硬门槛</h3>
+          <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+            <div style="padding:12px; border-radius:8px; background:var(--surface-hover);">
+              <strong class="col-house">众议员 (第1条第2款)</strong>
+              <p class="text-secondary" style="font-size:0.9rem; margin-top:4px;">年满 <strong>25 周岁</strong> · 成为美国公民至少 <strong>7 年</strong> · 当选时居住在所代表之州（惯例居住于选区）。</p>
+            </div>
+            <div style="padding:12px; border-radius:8px; background:var(--surface-hover);">
+              <strong class="col-senate">参议员 (第1条第3款)</strong>
+              <p class="text-secondary" style="font-size:0.9rem; margin-top:4px;">年满 <strong>30 周岁</strong> · 成为美国公民至少 <strong>9 年</strong> · 当选时居住在所代表之州。</p>
+            </div>
+          </div>
+          <p class="text-secondary" style="font-size:0.84rem; margin-top:10px;">注：宪法未对国会议员设置任期届数上限（1995 年最高法院判各州不得单方面增设联邦议员任期限制）。</p>
+        </article>
+
+        <article class="card span-2 searchable-item" data-keywords="选举周期 错峰改选 Class I II III 中期选举 延续性">
+          <h3>错峰改选与选举周期图解（2024 – 2034 连续 6 届周期）</h3>
+          <p class="text-secondary" style="font-size:0.9rem; margin-top:6px;">众议院每届全部洗牌；参议院分成 Class I (33席)、Class II (33席)、Class III (34席) 三组，每次大选仅改选 1/3，确保任何时刻至少 2/3 参议员留任。</p>
+          <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px; font-size:0.86rem;">
+            <div>
+              <strong>众议院 435 席（全员 2 年一选）</strong>
+              <div class="class-bar">
+                <div class="cycle-cell elect">2024 全选</div>
+                <div class="cycle-cell elect">2026 中期</div>
+                <div class="cycle-cell elect">2028 大选</div>
+                <div class="cycle-cell elect">2030 中期</div>
+                <div class="cycle-cell elect">2032 大选</div>
+                <div class="cycle-cell elect">2034 中期</div>
+              </div>
+            </div>
+            <div>
+              <strong>参议院 Class I（33 席 · 6 年一选）</strong>
+              <div class="class-bar">
+                <div class="cycle-cell elect-senate">2024 改选</div>
+                <div class="cycle-cell">在任第2年</div>
+                <div class="cycle-cell">在任第4年</div>
+                <div class="cycle-cell elect-senate">2030 改选</div>
+                <div class="cycle-cell">在任第2年</div>
+                <div class="cycle-cell">在任第4年</div>
+              </div>
+            </div>
+            <div>
+              <strong>参议院 Class II（33 席 · 6 年一选）</strong>
+              <div class="class-bar">
+                <div class="cycle-cell">在任第4年</div>
+                <div class="cycle-cell elect-senate">2026 改选</div>
+                <div class="cycle-cell">在任第2年</div>
+                <div class="cycle-cell">在任第4年</div>
+                <div class="cycle-cell elect-senate">2032 改选</div>
+                <div class="cycle-cell">在任第2年</div>
+              </div>
+            </div>
+            <div>
+              <strong>参议院 Class III（34 席 · 6 年一选）</strong>
+              <div class="class-bar">
+                <div class="cycle-cell">在任第2年</div>
+                <div class="cycle-cell">在任第4年</div>
+                <div class="cycle-cell elect-senate">2028 改选</div>
+                <div class="cycle-cell">在任第2年</div>
+                <div class="cycle-cell">在任第4年</div>
+                <div class="cycle-cell elect-senate">2034 改选</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-3">
+        <article class="card searchable-item" data-keywords="人口普查 席位重分配 选区重划 杰利蝾螈 Gerrymandering">
+          <h3>十年普查与“杰利蝾螈”</h3>
+          <p class="text-secondary" style="margin-top:10px; font-size:0.92rem;">
+            每逢整十年（如 2020、2030）开展全国人口普查后，按“亨廷顿-希尔法”在 50 州间重新分配 435 个众院席位（<strong>Reapportionment</strong>）。随后各州立法机构或独立委员会重划选区边界（<strong>Redistricting</strong>），执政党常通过“集中打包”或“分散稀释”对手选民操纵边界，即<strong>杰利蝾螈 (Gerrymandering)</strong>。
+          </p>
+        </article>
+
+        <article class="card searchable-item" data-keywords="初选 大选 FEC 竞选筹款 PAC 超级政治行动委员会">
+          <h3>竞选流程与资金监管</h3>
+          <p class="text-secondary" style="margin-top:10px; font-size:0.92rem;">
+            通常分为<strong>党内初选 (Primary)</strong> 与<strong>11 月首个周二后的大选 (General Election)</strong>（多数州采用“胜者全得”制，路易斯安那等州采用两轮决选）。资金受<strong>联邦选举委员会 (FEC)</strong> 监管：个人和普通 PAC 对候选人的直接捐款受法定上限约束，而 <strong>Super PAC</strong> 可无限额筹款用于独立广告支出，但依法不得与候选人竞选团队协调。
+          </p>
+        </article>
+
+        <article class="card searchable-item" data-keywords="中期选举 连任率 在任者优势">
+          <h3>中期选举与连任优势</h3>
+          <p class="text-secondary" style="margin-top:10px; font-size:0.92rem;">
+            历史统计显示，总统所属政党在<strong>中期选举 (Midterms)</strong> 中往往在众议院失去席位（选民对执政党的中期公投效应）。与此同时，在任议员（Incumbents）凭借知名度、选区服务资源与“安全选区”划分，众议院连任成功率长期高达 <strong>90%+</strong>，参议院通常也在 <strong>80%–90%</strong> 区间。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODULE 5: DAILY WORK & LEGISLATIVE PROCESS -->
+    <section id="sec-daily" class="panorama-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">05 · LEGISLATIVE ENGINE &amp; DAILY RHYTHM</div>
+          <h2>日常工作与立法引擎</h2>
+        </div>
+        <p class="section-subtitle">从提案起草到总统签署，法案要穿越严苛的委员会筛选与参议院规则关卡；议员的时间则切分在华盛顿议程与选区工作之间。</p>
+      </div>
+
+      <!-- Interactive Legislative Pipeline -->
+      <div class="card searchable-item" data-keywords="立法流程 法案 委员会 规则委员会 冗长辩论 Filibuster 终结辩论 Cloture 预算和解 Reconciliation 否决" style="margin-bottom: 24px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <h3>交互式法案成法 8 步引擎（切换不同议事通道）</h3>
+          <div class="timeline-tabs" style="margin-bottom:0;" role="group" aria-label="立法场景切换">
+            <button type="button" class="tab-btn active" onclick="setBillScenario('standard', this)">标准立法路径</button>
+            <button type="button" class="tab-btn" onclick="setBillScenario('filibuster', this)">参院冗长辩论 (60票门槛)</button>
+            <button type="button" class="tab-btn" onclick="setBillScenario('reconciliation', this)">预算和解快车道 (51票)</button>
+            <button type="button" class="tab-btn" onclick="setBillScenario('veto', this)">总统否决与 2/3 推翻</button>
+          </div>
+        </div>
+
+        <div class="pipeline-grid" id="pipelineGrid">
+          <div class="pipe-step active-step" data-step="1">
+            <div class="pipe-num">1</div>
+            <h4>提案引入 (H.R. / S.)</h4>
+            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">仅议员可正式提交法案，众院编号 H.R.，参院编号 S.，交由议长分派。</p>
+          </div>
+          <div class="pipe-step active-step" data-step="2">
+            <div class="pipe-num">2</div>
+            <h4>委员会与小组会</h4>
+            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">超 85% 法案在此“静默搁置”；通过者进入听证、逐条修订 (Markup) 与投票。</p>
+          </div>
+          <div class="pipe-step active-step" data-step="3">
+            <div class="pipe-num">3</div>
+            <h4>院会排期与辩论</h4>
+            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">众院由规则委员会定辩论规则；参院须先通过程序性动议并协调辩论限制。</p>
+          </div>
+          <div class="pipe-step active-step" data-step="4">
+            <div class="pipe-num">4</div>
+            <h4>首次全院表决</h4>
+            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">众院简单多数 (218 票满员过半) 通过后，送交另一院重复审议流程。</p>
+          </div>
+          <div class="pipe-step active-step" data-step="5">
+            <div class="pipe-num">5</div>
+            <h4>另一院审议关卡</h4>
+            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">参院允许议员发表无限期演讲阻挠，通常需 60 票终结辩论 (Cloture) 方可投票。</p>
+          </div>
+          <div class="pipe-step active-step" data-step="6">
+            <div class="pipe-num">6</div>
+            <h4>两院文本协调</h4>
+            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">两院版本有差异时，组建协调委员会合并出完全一致文本，再由两院分别复决。</p>
+          </div>
+          <div class="pipe-step active-step" data-step="7">
+            <div class="pipe-num">7</div>
+            <h4>呈交总统签署</h4>
+            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">总统拥有 10 天（不含周日）决定签署成法、不签自动生效或退回否决。</p>
+          </div>
+          <div class="pipe-step active-step" data-step="8">
+            <div class="pipe-num">8</div>
+            <h4>成法入典或推翻否决</h4>
+            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">签署后编入《美国法典》；若遭否决，两院各自以 2/3 多数可强行立法。</p>
+          </div>
+        </div>
+        <div class="scenario-note" id="scenarioNote">
+          <strong>当前视角 · 标准立法路径：</strong> 任何联邦法律必须由众议院和参议院以<strong>一字不差</strong>的文本分别表决通过，并送交总统签署或经两院 2/3 推翻否决后才能正式生效。
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <article class="card chart-card searchable-item" data-keywords="立法漏斗 提案成法率 数据图表">
+          <div>
+            <h3>单届国会立法筛选漏斗（典型规模）</h3>
+            <p class="text-secondary" style="font-size:0.88rem; margin-top:4px;">平均每届约 12,000 份提案与决议案，真正通过委员会并成法仅约 2%–3%</p>
+          </div>
+          <div role="img" aria-label="单届国会立法各阶段筛选数量水平条形图：约12000件提案引入，1800件获委员会报告，800件通过至少一院，350件最终签署成法">
+            <div class="chart-container">
+              <canvas id="funnelChart"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card searchable-item" data-keywords="日常工作 议员时间分配 会期 听证 选民 募款">
+          <div>
+            <h3>国会议员会期周典型精力分配</h3>
+            <p class="text-secondary" style="font-size:0.88rem; margin-top:4px;">除院会投票外，委员会工作、利益相关方沟通与连任筹款占据大量日程</p>
+          </div>
+          <div role="img" aria-label="国会议员华盛顿会期周典型时间分配环形图：委员会与听证30%，选民与游说方会见24%，党团协调与幕僚简报18%，院会辩论与点名投票16%，筹款与公共传播12%">
+            <div class="chart-container">
+              <canvas id="timeChart"></canvas>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Weekly Schedule Contrast -->
+      <div class="grid-2">
+        <article class="card searchable-item" data-keywords="华盛顿会期周 周二 周三 周四 投票 党团午餐">
+          <h3>华盛顿会期周 (In-Session Week)</h3>
+          <p class="text-secondary" style="margin-top:8px; font-size:0.92rem;">
+            为方便议员往返本州选区，国会山高度压缩核心投票时间：周一傍晚议员飞抵华盛顿进行程序性点名；<strong>周二至周四</strong>为高密度核心立法日（上午委员会听证与党团闭门午餐会，下午至深夜院会辩论与密集串联投票）；周五上午收尾后多数议员乘机返乡。
+          </p>
+        </article>
+        <article class="card searchable-item" data-keywords="选区工作周 休会期 市政厅会议 选民服务 Casework">
+          <h3>选区工作周 (District / State Work Period)</h3>
+          <p class="text-secondary" style="margin-top:8px; font-size:0.92rem;">
+            非华盛顿会期并非“休假”，议员返回本州/选区举办<strong>市政厅会议 (Town Halls)</strong>、调研地方医院/农场/军工企业、出席社区活动，并督导地方办公室处理<strong>选民个案服务 (Constituent Casework)</strong>（例如协调退伍军人医疗、护照或社保卡件）。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODULE 6: COMPENSATION, BENEFITS & ALLOWANCES -->
+    <section id="sec-salary" class="panorama-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">06 · COMPENSATION &amp; OFFICE ALLOWANCES</div>
+          <h2>薪酬、福利与办公经费边界</h2>
+        </div>
+        <p class="section-subtitle">议员个人法定薪资自 2009 年冻结至今；百万美元级“办公经费”与个人钱包之间存在严格的法律防火墙。</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <article class="card chart-card searchable-item" data-keywords="薪酬 年薪 174000 议长 223500 领袖 193400 2009冻结">
+          <div>
+            <h3>法定个人年薪阶梯（美元 / 年）</h3>
+            <p class="text-secondary" style="font-size:0.88rem; margin-top:4px;">自 2009 年起国会每年均通过法案冻结自动生活成本调薪（COLA），名义薪资保持不变</p>
+          </div>
+          <div role="img" aria-label="美国国会法定年薪阶梯柱状图：普通参众议员174000美元，两院多数与少数党领袖及参院临时议长193400美元，众议院议长223500美元">
+            <div class="chart-container">
+              <canvas id="salaryChart"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <article class="card searchable-item" data-keywords="办公经费 MRA SOPOEA 幕僚薪资 禁止挪用 福利 医保 FERS TSP STOCK Act">
+          <h3>个人薪资 vs 办公经费 · 法律防火墙</h3>
+          <div style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+            <div style="padding:14px; border-radius:8px; background:var(--surface-hover); border:1px solid var(--border);">
+              <strong>办公与代表经费（严禁装入个人口袋）</strong>
+              <p class="text-secondary" style="font-size:0.9rem; margin-top:4px;">
+                众议员享有年度 <strong>MRA</strong>（约 $1.6M–$2.1M），参议员按所在州人口与距华盛顿距离享有 <strong>SOPOEA</strong>（约 $3.6M–$6M+）。上述公款由财政部直接核销，仅用于支付<strong>15–40 名全职幕僚薪资、华盛顿及选区办公室租赁、公务差旅与邮政通信</strong>，剩余款项全部退回国库。
+              </p>
+            </div>
+            <div style="padding:14px; border-radius:8px; background:var(--surface-hover); border:1px solid var(--border);">
+              <strong>养老、医保与第 27 修正案约束</strong>
+              <ul style="margin-top:6px; padding-left:18px; font-size:0.88rem;" class="text-secondary">
+                <li><strong>退休金：</strong>纳入联邦雇员退休体系 (FERS + TSP 401k 类储蓄 + 社保)，按工龄核算，<strong>绝非传言的“干一届终身领全薪”</strong>。</li>
+                <li><strong>医保：</strong>自 2014 年起须在平价医疗法案 (ACA) D.C. 交易所参保，并非免费终身特供医疗。</li>
+                <li><strong>兼职与股票披露：</strong>受外部兼职收入上限（约为基本年薪 15%）限制；依据 <strong>STOCK Act</strong> 须在 45 天内披露超过 $1,000 的证券交易；受宪法第 27 修正案限制，加薪须在下次众院大选后才能生效。</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-3">
+        <article class="card searchable-item" data-keywords="误区 辟谣 终身全薪 免费医保 办公经费">
+          <span class="badge badge-secondary" style="margin-bottom:8px;">常见误区辟谣 01</span>
+          <h4>“干满一届即可领全额退休金”？</h4>
+          <p class="text-secondary" style="font-size:0.9rem; margin-top:8px;">
+            <strong>不实。</strong>须年满 62 岁且任满至少 5 年（或年满 50 岁任满 20 年）才可申领，且金额按“服役年数 × 1%–1.7%”计算，依法不得超过最终薪资的 80%。
+          </p>
+        </article>
+        <article class="card searchable-item" data-keywords="误区 辟谣 自行加薪 通胀 冻结">
+          <span class="badge badge-secondary" style="margin-bottom:8px;">常见误区辟谣 02</span>
+          <h4>“议员随时投票给自己大涨工资”？</h4>
+          <p class="text-secondary" style="font-size:0.9rem; margin-top:8px;">
+            <strong>不实。</strong>除宪法第 27 修正案强制延迟至下届生效外，由于担心选民反弹，国会自 2009 年以来已连续十余年立法冻薪，实际购买力已被通胀侵蚀逾 30%。
+          </p>
+        </article>
+        <article class="card searchable-item" data-keywords="误区 辟谣 免费邮寄 特权 Franking">
+          <span class="badge badge-secondary" style="margin-bottom:8px;">常见误区辟谣 03</span>
+          <h4>“议员寄信全部无限免费”？</h4>
+          <p class="text-secondary" style="font-size:0.9rem; margin-top:8px;">
+            <strong>部分误读。</strong>议员确有“免邮资特权 (Franking Privilege)”用于向选民汇报政务，但费用从其受总额封顶的年度办公经费中扣除，且大选前 60–90 天严格禁用于拉票性质的群发。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODULE 7: HEARINGS & OVERSIGHT -->
+    <section id="sec-hearing" class="panorama-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">07 · HEARINGS &amp; CONGRESSIONAL OVERSIGHT</div>
+          <h2>听证会与国会监督权</h2>
+        </div>
+        <p class="section-subtitle">听证会是国会收集立法事实、审验提名人选并向行政机构及大型企业施加公众问责压力的核心舞台。</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 22px;">
+        <div class="searchable-item" data-keywords="听证会 类型 立法听证 监督听证 人事确认 实地听证">
+          <h3 style="margin-bottom:14px;">四大听证会类型（点击展开详情）</h3>
+
+          <details class="hearing-accordion" name="hearing-type" open>
+            <summary>
+              <span>1. 立法听证会 (Legislative Hearings)</span>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              在法案修改投票前召开，邀请行业专家、学者、监管官员与受影响公民就某一具体法案的必要性、可行性及财政影响作证，为随后修改条文（Markup）提供正式记录支撑。
+            </div>
+          </details>
+
+          <details class="hearing-accordion" name="hearing-type">
+            <summary>
+              <span>2. 监督与调查听证会 (Oversight &amp; Investigative)</span>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              围绕行政部门失职、联邦资金浪费、国家安全事件或大型科技/金融/医药企业公共争议展开。典型形式如众院监督委员会、能源与商务委员会对高管与部长的公开质询。
+            </div>
+          </details>
+
+          <details class="hearing-accordion" name="hearing-type">
+            <summary>
+              <span>3. 人事确认听证会 (Confirmation Hearings)</span>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <strong>参议院专属程序。</strong>由对应常设委员会（如司法委员会审大法官、外交委员会审国务卿与大使）公开盘问总统提名人选的执政理念、法律立场、过往言行与财务利益冲突，随后投票决定是否推荐全院表决。
+            </div>
+          </details>
+
+          <details class="hearing-accordion" name="hearing-type">
+            <summary>
+              <span>4. 地方实地听证会 (Field Hearings)</span>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              委员会走出华盛顿国会山，前往受灾地区、边境口岸或特定产业带举行现场听证，听取基层执法人员、农场主或小企业主的一线证词。
+            </div>
+          </details>
+        </div>
+
+        <article class="card searchable-item" data-keywords="听证会流程 5分钟规则 Five-Minute Rule 宣誓 书面追问 QFR">
+          <h3>听证会标准运行流程与“5 分钟规则”</h3>
+          <ol style="margin-top:14px; padding-left:20px; display:flex; flex-direction:column; gap:10px;" class="text-secondary">
+            <li><strong style="color:var(--text);">开场定调：</strong>委员会主席 (多数党) 与资深少数党成员 (Ranking Member) 各自宣读开场声明。</li>
+            <li><strong style="color:var(--text);">证人宣誓与陈述：</strong>监督类听证证人通常须起立举右手宣誓“所言全属实情”；每人做约 5 分钟口头摘要（完整书面证词提前 48 小时提交并入《国会记录》）。</li>
+            <li><strong style="color:var(--text);">“5 分钟轮流质询” (Five-Minute Rule)：</strong>按资历由高到低、在多数党与少数党议员之间<strong>严格交替</strong>进行，每人连问带答限时 5 分钟，计时器归零即敲槌截断。</li>
+            <li><strong style="color:var(--text);">会后书面追问 (Questions for the Record, QFR)：</strong>议员可将未问完的技术问题以书面形式发给证人，要求在数周内提交正式书面答复存档。</li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="card searchable-item" data-keywords="传票权 Subpoena 伪证罪 藐视国会罪 Contempt 拨款杠杆">
+          <h3>国会监督的四大“牙齿”</h3>
+          <div style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
+            <div style="padding:14px; border-radius:8px; background:var(--surface-hover);">
+              <strong>传票权 (Subpoena)</strong>
+              <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">委员会主席或投票授权签发法律传票，强制证人到场作证或交出内部文件。</p>
+            </div>
+            <div style="padding:14px; border-radius:8px; background:var(--surface-hover);">
+              <strong>联邦伪证罪刑责</strong>
+              <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">根据《美国法典》18 U.S.C. § 1001，即使未宣誓，向国会故意作虚假陈述也构成联邦重罪。</p>
+            </div>
+            <div style="padding:14px; border-radius:8px; background:var(--surface-hover);">
+              <strong>藐视国会罪 (Contempt)</strong>
+              <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">抗拒传票者可经全院表决认定藐视国会，移交司法部提起刑事起诉或诉诸民事强制执行。</p>
+            </div>
+            <div style="padding:14px; border-radius:8px; background:var(--surface-hover);">
+              <strong>拨款挂钩杠杆</strong>
+              <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">若行政机构拒不配合监督调查，国会可在下一财年拨款法案中削减或附带限制其预算。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card searchable-item" data-keywords="C-SPAN 社交媒体 政治剧场 公开问责">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <h3>媒体时代的“政治剧场”双面效应</h3>
+            <button type="button" class="tab-btn" popovertarget="hearingPopover" style="padding:5px 10px; font-size:0.8rem;">查看经典制度背景</button>
+          </div>
+          <p class="text-secondary" style="margin-top:12px; font-size:0.92rem;">
+            自 C-SPAN 电视直播普及与短视频兴起以来，由于单轮质询仅有 5 分钟，部分议员倾向于抛出极具戏剧性的“是或否”尖锐追问以截取 30 秒社交媒体切片，而非展开细腻的技术追问。尽管如此，公开听证的镜头压力、宣誓记录与后续立法威慑，依然是美国民主体制中迫使行政机关与商业巨头正面回应公众关切的关键机制。
+          </p>
+          <div id="hearingPopover" popover>
+            <h4>听证会何以成为宪法隐含权？</h4>
+            <p class="text-secondary" style="font-size:0.88rem; margin-top:8px;">
+              美国宪法并未明文写出“调查听证权”，但联邦最高法院在 <em>McGrain v. Daugherty (1927)</em> 等判例中确立：为有效行使立法权与拨款权，国会拥有强制获取信息与传唤证人的“辅助性固有权力”，前提是调查必须服务于合法的立法目的。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer style="padding-top: 24px; border-top: 1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:0.86rem;" class="text-secondary">
+      <span>美国国会制度全景图 · 基于《美国宪法》及国会公开制度资料整理</span>
+      <span>支持右上角菜单切换明暗主题、导出高清 PNG 或打印为 PDF</span>
+    </footer>
+  </main>
+
+  <script>
+    // === Top-level var declarations (no let/const at top level) ===
+    var savedTheme = null;
+    var currentTheme = 'dark';
+    var chartsBuilt = false;
+    var timelineData = [
+      '<strong>1789 年 · 首届美国国会（纽约联邦大厅）：</strong> 1789 年 3 月 4 日正式运作，确立两院议事规则，设立国务院、财政部与战争部等首批行政部门，并通过《司法法》构建联邦法院体系，同时提出后来成为《权利法案》的前十条宪法修正案。',
+      '<strong>1800 年 · 迁入华盛顿国会大厦：</strong> 第 6 届国会第 2 次会期起，国会从费城正式迁入尚未完全竣工的华盛顿特区国会大厦（U.S. Capitol），象征立法机构永久地理中心形成。',
+      '<strong>1913 年 · 第 17 修正案生效：</strong> 此前参议员由各州州议会间接选举产生，常导致州议会僵局与腐败指控；第 17 修正案将其全面改为由各州选民直接普选，增强了参议院的民主合法性。',
+      '<strong>1929 年 · 《常设分配法》锁定 435 席：</strong> 为防止众议院随美国人口增长无限膨胀导致议事瘫痪，国会通过法案将正式众议员人数永久锁定为 435 人，此后每十年人口普查仅在各州间重新分配这 435 席。',
+      '<strong>1946 年与 1974 年 · 专业化与预算独立：</strong> 1946 年《立法重组法》精简并制度化常设委员会；1974 年《国会预算与扣押控制法》设立国会预算办公室 (CBO) 与预算委员会，赋予国会独立于白宫的财政测算能力。',
+      '<strong>1992 年 · 第 27 修正案（议员调薪限制）：</strong> 最初由麦迪逊于 1789 年提出，历时 202 年获足够州批准生效。规定任何改变国会议员薪酬的法律，必须等到下一次众议院全面改选完成之后方能生效。'
+    ];
+    var branchDetails = {
+      congress: '<strong>国会（立法部门）核心制衡武器：</strong><ul style="margin-top:8px; padding-left:20px; color:var(--text-secondary); display:flex; flex-direction:column; gap:4px;"><li><strong>制衡总统：</strong>掌握“钱袋子权”（无国会拨款则联邦政府无法花钱）；两院均以 2/3 多数推翻总统否决；参院批准高级任命与国际条约；众院弹劾、参院审理罢免总统。</li><li><strong>制衡司法：</strong>参院确认所有联邦法官（含最高法院大法官）提名；国会可设立/裁撤下级联邦法院、决定大法官席位数、提出宪法修正案推翻最高法院判例，并可弹劾罢免联邦法官。</li></ul>',
+      president: '<strong>总统（行政部门）对国会的制衡工具：</strong><ul style="margin-top:8px; padding-left:20px; color:var(--text-secondary); display:flex; flex-direction:column; gap:4px;"><li><strong>法案否决权 (Veto) 与口袋否决 (Pocket Veto)：</strong>退回国会通过的法案并附否决理由，迫使两院筹集 2/3 绝对多数才可推翻；或在国会休会前 10 天内不予签署使其失效。</li><li><strong>议程引领与特别会议：</strong>通过年度《国情咨文》设定立法优先级；宪法授权总统在非常情况下召集国会召开特别会议，拥有行政命令与外交谈判主导权。</li></ul>',
+      judiciary: '<strong>联邦最高法院（司法部门）对国会的制衡工具：</strong><ul style="margin-top:8px; padding-left:20px; color:var(--text-secondary); display:flex; flex-direction:column; gap:4px;"><li><strong>违宪审查权 (Judicial Review)：</strong>自 1803 年 <em>马伯里诉麦迪逊案</em> 确立，最高法院可裁定国会通过的联邦法律违反美国宪法而无效。</li><li><strong>法定解释权与弹劾主持：</strong>法院在适用法律时通过解释界定国会授权边界（如近年收紧“重大问题原则”）；当参议院审理总统弹劾案时，由最高法院首席大法官主持庭审。</li></ul>'
+    };
+    var billScenarios = {
+      standard: {
+        active: [1,2,3,4,5,6,7,8],
+        special: [],
+        note: '<strong>当前视角 · 标准立法路径：</strong> 任何联邦法律必须由众议院和参议院以<strong>一字不差</strong>的文本分别表决通过，并送交总统签署或经两院 2/3 推翻否决后才能正式生效。'
+      },
+      filibuster: {
+        active: [1,2,3,4,6,7,8],
+        special: [5],
+        note: '<strong>当前视角 · 参议院冗长辩论 (Filibuster)：</strong> 在第 5 步，参议院没有像众院那样的时间封顶，少数党可通过拖延辩论阻挠表决。因此绝大多数普通重大法案在参院实质需要 <strong>60 票（终结辩论动议 Cloture）</strong> 而非 51 票才能进入终局投票。'
+      },
+      reconciliation: {
+        active: [1,2,4,6,7,8],
+        special: [3,5],
+        note: '<strong>当前视角 · 预算和解快速通道 (Budget Reconciliation)：</strong> 针对税收、支出和债务上限且符合“伯德规则（Byrd Rule）”的法案，每年可使用预算和解程序绕开参院 60 票门槛——<strong>辩论限时 20 小时，参院仅需简单多数（51 票或 50+副总统决胜票）即可通过</strong>。'
+      },
+      veto: {
+        active: [1,2,3,4,5,6],
+        special: [7,8],
+        note: '<strong>当前视角 · 总统否决与国会反制：</strong> 第 7 步若总统行使否决权将法案退回国会，法案并非直接死亡；众参两院可各自重新投票，只要<strong>两院均达到出席议员的 2/3 以上赞成</strong>，即可推翻总统否决强行成法。'
+      }
+    };
+
+    var ChartManager = {
+      charts: new Map(),
+      safeInit: function(canvasId, config) {
+        if (typeof Chart === 'undefined') {
+          console.error('Chart.js not loaded');
+          return null;
+        }
+        try {
+          if (this.charts.has(canvasId)) {
+            this.charts.get(canvasId).destroy();
+            this.charts.delete(canvasId);
+          }
+          var ctx = document.getElementById(canvasId);
+          if (!ctx) {
+            console.error('Canvas element not found: ' + canvasId);
+            return null;
+          }
+          if (ctx.chart) {
+            ctx.chart.destroy();
+            delete ctx.chart;
+          }
+          ctx.setAttribute('role', 'img');
+          if (!ctx.getAttribute('aria-label')) {
+            ctx.setAttribute('aria-label', 'Chart visualization');
+          }
+          var chart = new Chart(ctx, config);
+          this.charts.set(canvasId, chart);
+          return chart;
+        } catch (error) {
+          console.error('Chart initialization failed for ' + canvasId + ':', error);
+          return null;
+        }
+      },
+      destroyAll: function() {
+        this.charts.forEach(function(chart) {
+          try { chart.destroy(); } catch (e) {}
+        });
+        this.charts.clear();
+      }
+    };
+
+    // === Menu ===
+    function toggleMenu() {
+      var dropdown = document.getElementById('vizMenuDropdown');
+      if (dropdown) dropdown.classList.toggle('open');
+    }
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.viz-menu')) {
+        var dropdown = document.getElementById('vizMenuDropdown');
+        if (dropdown) dropdown.classList.remove('open');
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        var dropdown = document.getElementById('vizMenuDropdown');
+        if (dropdown) dropdown.classList.remove('open');
+      }
+    });
+
+    // === Theme ===
+    savedTheme = localStorage.getItem('viz-theme');
+    currentTheme = savedTheme || 'dark';
+    function applyTheme(t) {
+      document.documentElement.className = 'theme-' + t;
+      var iconEl = document.getElementById('themeIcon');
+      var labelEl = document.getElementById('themeLabel');
+      if (iconEl && labelEl) {
+        if (t === 'dark') {
+          iconEl.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+          labelEl.textContent = '切换浅色主题';
+        } else {
+          iconEl.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
+          labelEl.textContent = '切换深色主题';
+        }
+      }
+      localStorage.setItem('viz-theme', t);
+      currentTheme = t;
+      if (typeof onThemeChange === 'function') onThemeChange();
+    }
+    function cycleTheme() {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    }
+    applyTheme(currentTheme);
+
+    // === Scroll Reveal ===
+    document.querySelectorAll('[data-reveal]').forEach(function(el) {
+      el.classList.add('reveal');
+    });
+    var revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      revealObserver.observe(el);
+    });
+
+    // === Number Counter ===
+    function displayCounter(el, value) {
+      el.textContent = (el.dataset.prefix || '') + Math.round(value).toLocaleString('en-US') + (el.dataset.suffix || '');
+    }
+    function finishCounters() {
+      document.querySelectorAll('[data-count]').forEach(function(el) {
+        el.dataset.counted = 'complete';
+        displayCounter(el, Number(el.dataset.count));
+      });
+    }
+    function animateCounters() {
+      document.querySelectorAll('[data-count]').forEach(function(el) {
+        if (el.dataset.counted) return;
+        el.dataset.counted = '1';
+        var target = parseFloat(el.dataset.count);
+        var start = performance.now();
+        var duration = 1000;
+        (function tick(now) {
+          if (el.dataset.counted === 'complete') return;
+          var p = Math.min((now - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          displayCounter(el, target * eased);
+          if (p < 1) requestAnimationFrame(tick);
+        })(start);
+      });
+    }
+    var counterEl = document.querySelector('[data-count]');
+    if (counterEl) {
+      var cObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            animateCounters();
+            cObs.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+      cObs.observe(counterEl);
+    }
+
+    // === Interactive Module Functions ===
+    function selectTimeline(idx, el) {
+      document.querySelectorAll('.timeline-node').forEach(function(n) { n.classList.remove('active'); });
+      if (el) el.classList.add('active');
+      var detail = document.getElementById('timelineDetail');
+      if (detail && timelineData[idx]) detail.innerHTML = timelineData[idx];
+    }
+
+    function filterTimeline(era, btn) {
+      var parent = btn.parentNode;
+      parent.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var firstVisible = null;
+      document.querySelectorAll('.timeline-node').forEach(function(node) {
+        var match = era === 'all' || node.dataset.era === era;
+        node.style.display = match ? '' : 'none';
+        if (match && !firstVisible) firstVisible = node;
+      });
+      if (firstVisible) firstVisible.click();
+    }
+
+    function selectBranch(branchKey, groupEl) {
+      document.querySelectorAll('.branch-node').forEach(function(g) {
+        g.classList.remove('active');
+        var r = g.querySelector('rect');
+        if (r) { r.setAttribute('stroke', 'var(--border)'); r.setAttribute('stroke-width', '1.5'); }
+      });
+      if (groupEl) {
+        groupEl.classList.add('active');
+        var rect = groupEl.querySelector('rect');
+        if (rect) { rect.setAttribute('stroke', 'var(--accent)'); rect.setAttribute('stroke-width', '2.5'); }
+      }
+      var box = document.getElementById('branchDetail');
+      if (box && branchDetails[branchKey]) box.innerHTML = branchDetails[branchKey];
+    }
+
+    function setBillScenario(key, btn) {
+      var parent = btn.parentNode;
+      parent.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var cfg = billScenarios[key];
+      if (!cfg) return;
+      document.querySelectorAll('#pipelineGrid .pipe-step').forEach(function(step) {
+        var num = parseInt(step.dataset.step, 10);
+        step.classList.remove('active-step', 'special-step');
+        if (cfg.special.indexOf(num) !== -1) {
+          step.classList.add('special-step');
+        } else if (cfg.active.indexOf(num) !== -1) {
+          step.classList.add('active-step');
+        }
+      });
+      var noteEl = document.getElementById('scenarioNote');
+      if (noteEl) noteEl.innerHTML = cfg.note;
+    }
+
+    // === Global Search Filter ===
+    var searchInput = document.getElementById('globalSearch');
+    var clearBtn = document.getElementById('searchClear');
+    var statusEl = document.getElementById('searchStatus');
+
+    function runSearch() {
+      var q = (searchInput.value || '').trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+      var items = document.querySelectorAll('.searchable-item');
+      var visibleCount = 0;
+      items.forEach(function(item) {
+        if (!q) {
+          item.classList.remove('is-hidden', 'is-match');
+          visibleCount++;
+          return;
+        }
+        var kw = (item.dataset.keywords || '').toLowerCase();
+        var txt = (item.textContent || '').toLowerCase();
+        var hit = kw.indexOf(q) !== -1 || txt.indexOf(q) !== -1;
+        item.classList.toggle('is-hidden', !hit);
+        item.classList.toggle('is-match', hit);
+        if (hit) visibleCount++;
+      });
+      if (statusEl) {
+        statusEl.textContent = q ? ('匹配 ' + visibleCount + ' 个模块') : '全部 7 大板块';
+      }
+    }
+    if (searchInput) searchInput.addEventListener('input', runSearch);
+    function clearSearch() {
+      if (searchInput) { searchInput.value = ''; runSearch(); searchInput.focus(); }
+    }
+
+    // === Charts (ChartManager + Chart.defaults.animation = false) ===
+    function buildCharts() {
+      if (chartsBuilt || typeof Chart === 'undefined') return;
+      var styles = getComputedStyle(document.documentElement);
+      var textColor = styles.getPropertyValue('--text').trim() || '#F1F5F9';
+      var secondaryColor = styles.getPropertyValue('--text-secondary').trim() || '#94A3B8';
+      var accentColor = styles.getPropertyValue('--accent').trim() || '#3B82F6';
+      var secAccentColor = styles.getPropertyValue('--accent-secondary').trim() || '#EF4444';
+      var positiveColor = styles.getPropertyValue('--positive').trim() || '#10B981';
+      var warningColor = styles.getPropertyValue('--warning').trim() || '#F59E0B';
+      var isDark = document.documentElement.classList.contains('theme-dark');
+      var gridColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)';
+
+      Chart.defaults.color = secondaryColor;
+      Chart.defaults.font.family = "'Inter', 'Noto Sans SC', sans-serif";
+      Chart.defaults.font.size = 13;
+
+      // Chart 1: Legislative Funnel
+      ChartManager.safeInit('funnelChart', {
+        type: 'bar',
+        data: {
+          labels: ['1. 正式引入提案与决议', '2. 委员会审议报告流出', '3. 至少通过一院全院表决', '4. 两院一致并签署成法'],
+          datasets: [{
+            label: '单届国会典型数量 (件)',
+            data: [12000, 1800, 820, 350],
+            backgroundColor: [
+              'rgba(59, 130, 246, 0.35)',
+              'rgba(59, 130, 246, 0.55)',
+              'rgba(59, 130, 246, 0.78)',
+              positiveColor
+            ],
+            borderRadius: 6,
+            barThickness: 32
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 10, right: 24, bottom: 10, left: 10 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              enabled: true,
+              padding: 12,
+              cornerRadius: 8,
+              callbacks: {
+                label: function(ctx) {
+                  var val = ctx.raw;
+                  var pct = ((val / 12000) * 100).toFixed(1);
+                  return ' 约 ' + val.toLocaleString('en-US') + ' 件（占初始提案 ' + pct + '%）';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: gridColor },
+              ticks: { color: secondaryColor, maxRotation: 0 }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: textColor, font: { size: 13, weight: '500' },
+                callback: function(value) {
+                  if (this.chart.width >= 440) return this.getLabelForValue(value);
+                  return ['提案引入', '委员会报告', '一院通过', '签署成法'][value];
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Chart 2: Member Time Allocation
+      ChartManager.safeInit('timeChart', {
+        type: 'doughnut',
+        data: {
+          labels: ['委员会审议与听证', '选民与游说方会见', '党团会议与幕僚简报', '院会辩论与点名投票', '连任筹款与媒体传播'],
+          datasets: [{
+            data: [30, 24, 18, 16, 12],
+            backgroundColor: [accentColor, '#6366F1', positiveColor, warningColor, secAccentColor],
+            borderColor: styles.getPropertyValue('--surface').trim() || '#12161F',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          layout: { padding: 14 },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: textColor, padding: 14, boxWidth: 12, font: { size: 12 } }
+            },
+            tooltip: {
+              enabled: true,
+              padding: 12,
+              cornerRadius: 8,
+              callbacks: {
+                label: function(ctx) {
+                  return ' ' + ctx.label + ': 约 ' + ctx.raw + '%';
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Chart 3: Statutory Salaries
+      ChartManager.safeInit('salaryChart', {
+        type: 'bar',
+        data: {
+          labels: ['普通参 / 众议员', '两院领袖 / 临时议长', '众议院议长 (Speaker)'],
+          datasets: [{
+            label: '法定年薪 (美元)',
+            data: [174000, 193400, 223500],
+            backgroundColor: [accentColor, '#6366F1', secAccentColor],
+            borderRadius: 6,
+            barThickness: 46
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 16, right: 20, bottom: 10, left: 10 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              enabled: true,
+              padding: 12,
+              cornerRadius: 8,
+              callbacks: {
+                label: function(ctx) {
+                  return ' 法定年薪: $' + ctx.raw.toLocaleString('en-US') + '（自 2009 年起未上调）';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: textColor, maxRotation: 0, autoSkip: false, font: { size: 13, weight: '500' },
+                callback: function(value) {
+                  if (this.chart.width >= 440) return this.getLabelForValue(value);
+                  return ['普通议员', ['两院领袖', '临时议长'], '众议长'][value];
+                }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 250000,
+              grid: { color: gridColor },
+              ticks: {
+                color: secondaryColor,
+                callback: function(v) { return '$' + (v / 1000) + 'k'; }
+              }
+            }
+          }
+        }
+      });
+
+      chartsBuilt = true;
+    }
+
+    function onThemeChange() {
+      chartsBuilt = false;
+      setTimeout(buildCharts, 60);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', buildCharts);
+    } else {
+      buildCharts();
+    }
+
+    // Use the light palette for paper and redraw canvas labels in the same theme.
+    function setPrintPalette(theme) {
+      var root = document.documentElement;
+      if (root.classList.contains('theme-' + theme)) return;
+      root.classList.toggle('theme-light', theme === 'light');
+      root.classList.toggle('theme-dark', theme === 'dark');
+      chartsBuilt = false;
+      buildCharts();
+    }
+    window.addEventListener('beforeprint', function() {
+      finishCounters();
+      setPrintPalette('light');
+    });
+    window.addEventListener('afterprint', function() { setPrintPalette(currentTheme); });
+
+    // === Download PNG ===
+    async function downloadImage() {
+      if (document.body.classList.contains('exporting-image')) return;
+      document.body.classList.add('exporting-image');
+      try {
+        finishCounters();
+        var url = await htmlToImage.toPng(document.body, {
+          pixelRatio: 2,
+          skipFonts: true,
+          filter: function(n) {
+            return !(n.matches && n.matches('.viz-menu, .portfolio-navigation, .skip-to-content'));
+          }
+        });
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'us-congress-panorama.png';
+        a.click();
+      } catch (e) {
+        console.error('Download failed:', e);
+      } finally {
+        document.body.classList.remove('exporting-image');
+      }
+    }
+  </script>
+</body>
+</html>
