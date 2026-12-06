@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1–3岁宝宝律动舞</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>
+/* VOICE everyday and playful-tender: a parent teaching a toddler at home, from first steps to age three
+   IDEA a set of kindergarten 律动 cue cards that move, sorted into three age drawers
+   PICTURE parent and toddler dancing hand in hand to the built-in drum; an animated demo on every card
+   COLOUR sunshine yellow band, white ground, tomato accent, cobalt support, crayon tints per card
+   TYPE ZCOOL KuaiLe for titles and chants + PingFang / Noto Sans SC body
+   LAYOUT laptop: title, scene + drum, age switch, route, cards 3-up; phone: title, scene, drum, age switch, one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16132a);--ink:light-dark(#221b3a,#f3efff);--mute:light-dark(#5b5374,#bdb5da);--soft:light-dark(#f5f2ff,#221d3b);--line:light-dark(#e4def3,#352d55);--tom:#ff5a36;--tomt:light-dark(#cf3814,#ff8a6c);--cob:light-dark(#2f5bff,#86a2ff);--sun:#ffd23f;--dark:#221b3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"ZCOOL KuaiLe",-apple-system,"PingFang SC",sans-serif;font-weight:400}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0 0 8px}
+.lead{font-size:17px;color:var(--mute);max-width:46em;margin:0}
+.tiny{font-size:13px;color:var(--mute);margin:10px 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<style>
+.hero{background:var(--sun);color:var(--dark)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.6vw,32px)}
+.htitle{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 28px}
+.hero h1{font-size:clamp(38px,5.6vw,60px);line-height:1.05;margin:0;text-wrap:balance}
+.hero .sub{margin:0 0 6px;font-size:17px;max-width:31em}
+.scene{position:relative;min-height:320px;border-radius:28px;background:#fff3b8;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+#notes{transition:transform .1s}
+#notes.bop{transform:translateY(-9px)}
+.drum{background:#fff;color:var(--dark);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 3px 0 rgba(34,27,58,.14)}
+.dhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dhead b{font-size:26px}
+.dhead span{font-size:14px;color:#5b5374}
+.drow{display:flex;gap:18px;align-items:center}
+.pad{flex:none;width:118px;height:118px;border-radius:50%;border:0;background:var(--tom);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:inset 0 -9px 0 rgba(0,0,0,.16),0 6px 0 #b83514;transition:transform .08s}
+.pad.hit{transform:scale(1.07)}
+.pad .disp{font-size:30px;line-height:1}
+.pad small{font-size:13px}
+.stat{font-size:36px;line-height:1.1}
+.stat.stop{color:#cf3814}
+.drow p{margin:4px 0 0;font-size:15px;color:#5b5374}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:52px;border-radius:14px;border:2px solid #e4def3;background:#fff;color:var(--dark);font-size:14px;font-weight:600;line-height:1.25;padding:6px 4px}
+.seg button b{display:block;font-size:17px}
+.seg button[aria-pressed=true]{border-color:var(--dark);background:var(--dark);color:#fff}
+.tog{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px;font-weight:600}
+.tog input{width:22px;height:22px;accent-color:#ff5a36;flex:none}
+.drum .tiny{color:#5b5374;margin:0}
+@media(max-width:780px){.hgrid{grid-template-columns:minmax(0,1fr)}.scene{min-height:230px}}
+</style>
+<div class="wrap hgrid">
+  <div class="htitle">
+    <h1 class="disp">1–3岁宝宝律动舞</h1>
+    <p class="sub">按年龄分三段，共 23 支亲子小舞。每支都有动画示范和一首可以跟着唱的原创儿歌，你先看动画学会，再对着孩子做。</p>
+  </div>
+  <div class="scene" id="scene" role="img" aria-label="家长和宝宝手拉手跟着鼓点跳舞"></div>
+  <div class="drum">
+    <div class="dhead"><b class="disp">节拍小鼓</b><span>手边没音乐也能跳</span></div>
+    <div class="drow">
+      <button class="pad" id="pad" aria-label="开始或停止节拍"><span class="disp" id="padT">开始</span><small id="padB">100 拍/分</small></button>
+      <div><div class="disp stat" id="stat">点鼓开始</div><p id="hint">跟着鼓点颠一颠、拍拍手</p></div>
+    </div>
+    <div class="seg" role="group" aria-label="鼓点速度">
+      <button data-b="70" aria-pressed="false"><b>慢</b>抱抱 · 气球</button>
+      <button data-b="100" aria-pressed="true"><b>中</b>大多数舞</button>
+      <button data-b="126" aria-pressed="false"><b>快</b>快走 · 跑</button>
+    </div>
+    <label class="tog"><input type="checkbox" id="frz">木头人模式：随机停几秒（配“停停舞”“红绿灯”）</label>
+    <p class="tiny">音量开到你们还能正常说话的程度；iPhone 请先关掉侧边静音键。</p>
+  </div>
+</div>
+</header>
+
+<section class="band ages" id="ages">
+<style>
+.ages{padding-block:clamp(22px,3vw,36px)}
+.ages h2{font-size:clamp(24px,3vw,32px)}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.age{border:2px solid var(--line);background:var(--bg);border-radius:22px;padding:14px 18px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.age b{font-size:clamp(22px,3vw,32px);line-height:1.1}
+.age span{font-size:14px;color:var(--mute);font-weight:600}
+.age em{font-style:normal;font-size:15px;margin-top:4px}
+.age[aria-pressed=true]{border-color:var(--tom);background:light-dark(#fff1ec,#3a1f1a)}
+.age[aria-pressed=true] span{color:var(--tomt)}
+@media(max-width:600px){.age em{display:none}.age{padding:10px 12px}}
+</style>
+<div class="wrap">
+  <h2 class="disp">孩子现在多大？</h2>
+  <p class="lead">选一个年龄段，下面的能力参考、练习顺序和舞蹈都会跟着换。按孩子实际能做到的来选，不必卡月龄。</p>
+  <div class="agrid" id="agrid" role="group" aria-label="选择年龄段"></div>
+</div>
+</section>
+
+<nav class="nav" aria-label="页面导航">
+<style>
+.nav{background:var(--bg);border-bottom:1px solid var(--line);border-top:1px solid var(--line);z-index:5}
+@media(min-width:900px){
+  .nav{position:sticky;top:0}
+  .portfolio-navigation[data-placement="page"] ~ .nav{top:44px}
+  html:has(.portfolio-navigation[data-placement="page"]){scroll-padding-top:114px}
+}
+.nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:2px;overflow-x:auto;padding:6px max(5vw,16px)}
+.nav a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
+.nav a:hover{background:var(--soft)}
+.nav a.chip{background:light-dark(#fff1ec,#3a1f1a);color:var(--tomt)}
+#prog{margin-left:auto;flex:none;padding:6px 14px;border-radius:999px;background:var(--soft);font-weight:700;white-space:nowrap}
+</style>
+<div class="in"><a class="chip" href="#ages" id="curAge">1–1.5 岁</a><a href="#how">怎么教</a><a href="#safe">安全</a><a href="#plan">练习顺序</a><a href="#dances">舞蹈动画</a><a href="#next">接下来</a><span id="prog">已学会 0/9</span></div>
+</nav>
+
+<section class="band" id="how">
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.box{background:var(--soft);border-radius:22px;padding:20px 22px}
+.box.warn{background:light-dark(#fff0eb,#36201c)}
+.box h3{font-size:22px;line-height:1.2;margin:0 0 10px}
+.box ol,.box ul{margin:0;padding-left:1.3em}
+.box li{margin:7px 0}
+.box b{color:var(--tomt)}
+@media(max-width:980px){.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.three>:last-child{grid-column:1/-1}}
+@media(max-width:620px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+  <h2 class="disp">开始之前，先看这三块</h2>
+  <p class="lead">1–3 岁的“跳舞”，就是跟着节奏动起来、模仿你、和你一起笑。不追求跳对。</p>
+  <div class="three">
+    <div class="box">
+      <h3 class="disp">怎么教</h3>
+      <ol>
+        <li>你先看动画跟着做两三遍，口令念顺了再教孩子。</li>
+        <li>一支舞配一句固定口令，每次一字不差。孩子靠重复认出“这是哪支舞”。</li>
+        <li>动作做大、做慢。你先完整做三遍，孩子看懂了才会学。</li>
+        <li>做出一点点像的动作，就具体地夸：“你踮起脚尖啦！”</li>
+        <li>每次 5–10 分钟，趁还开心的时候结束。2 岁以后多让孩子当“领头的”，你跟着学。</li>
+      </ol>
+    </div>
+    <div class="box warn" id="safe">
+      <h3 class="disp">安全第一</h3>
+      <ul>
+        <li><b>不要拉着孩子的双手把他提起来、悠起来或甩着转圈。</b>1–4 岁最容易“牵拉肘”（桡骨头半脱位）。需要托时扶腋下或腰。</li>
+        <li>转圈：小的抱在怀里慢转；大一点自己转两三圈就停，防止头晕摔倒。</li>
+        <li>跳的动作在软垫上做，不从沙发、台阶上往下跳。</li>
+        <li>纱巾、彩带用完收好，不让孩子独自拿长丝带玩，也不绕脖子。</li>
+        <li>防滑地面，光脚或穿防滑袜；先挪开桌角、电线和小物件。</li>
+        <li>揉眼睛、扭开头、开始哭闹，就是今天到此为止。</li>
+      </ul>
+    </div>
+    <div class="box" id="can">
+      <h3 class="disp" id="canH">这个阶段大多能做到</h3>
+      <ul id="canList"></ul>
+      <p class="tiny" id="canNot"></p>
+      <p class="tiny">参考美国 CDC 发育里程碑（15、18、24、30、36 个月），个体差异很大。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band plan" id="plan">
+<style>
+.plan{background:light-dark(#e9f0ff,#1a1e3c)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.stages button{min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--cob);background:transparent;font-weight:700}
+.stages button[aria-pressed=true]{background:var(--cob);color:light-dark(#fff,#16132a)}
+#sdesc{margin:0 0 18px;font-weight:600}
+#total{font-size:15px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--bg);white-space:nowrap}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:16px;position:relative}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:60px;border-top:3px dashed var(--cob)}
+.route li{position:relative;background:var(--bg);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.route .t{font-size:30px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.route .mini{height:100px;border-radius:14px;position:relative}
+.route .mini svg{position:absolute;inset:0;width:100%;height:100%}
+.route .nm{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.route .ph{font-size:13px;padding:1px 10px;border-radius:999px;background:var(--sun);color:var(--dark);font-weight:700}
+.route a{font-size:19px;font-weight:700;color:var(--ink);text-underline-offset:4px}
+.route .du{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.route{grid-template-columns:minmax(0,1fr)}.route::before{left:44px;right:auto;top:24px;bottom:24px;border-top:0;border-left:3px dashed var(--cob)}.route li{display:grid;grid-template-columns:62px 110px minmax(0,1fr);align-items:center;gap:12px}.route .t{font-size:24px}.route .mini{height:72px}}
+</style>
+<div class="wrap">
+  <div class="phead"><div><h2 class="disp">每次 10 分钟左右，照这个顺序</h2><p class="lead">一个组合固定练一两周，熟了再换下一组。点舞名去看动画。</p></div><span id="total"></span></div>
+  <div class="stages" id="stages" role="group" aria-label="练习组合"></div>
+  <p id="sdesc"></p>
+  <ol class="route" id="route"></ol>
+</div>
+</section>
+
+<section class="band" id="dances">
+<style>
+.dlead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}
+.key{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.key i{width:16px;height:16px;border-radius:5px;display:inline-block}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card[hidden]{display:none}
+.pic{aspect-ratio:8/5;position:relative;cursor:pointer}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.rt{position:absolute;left:14px;top:14px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:#fff;color:var(--dark)}
+.ctrl{display:flex;align-items:center;gap:8px;padding:12px 20px 0;flex-wrap:wrap}
+.ctrl button{min-height:44px;padding:0 12px;border-radius:999px;font-weight:700;font-size:15px}
+.pp{border:0;background:var(--ink);color:var(--bg)}
+.sp{border:2px solid var(--line);background:transparent}
+.sp[aria-pressed=true]{border-color:var(--cob);background:var(--cob);color:light-dark(#fff,#16132a)}
+.mu{border:2px solid var(--tom);background:transparent;color:var(--tomt)}
+.mu[aria-pressed=true]{background:var(--tom);color:#fff}
+.dots{margin-left:auto;display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--tom)}
+.cb{padding:14px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.cb h3{font-size:30px;line-height:1.1;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.meta span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mute);font-weight:600}
+.need{margin:0;font-size:15px;font-weight:600}
+.chant{margin:0;background:light-dark(#fff5c9,#2d2813);border-radius:16px;padding:12px 16px;font-size:22px;line-height:1.5}
+.chant small{display:block;font:700 13px/1.4 -apple-system,"PingFang SC",sans-serif;color:var(--mute);margin-bottom:4px}
+.ln{display:block;border-radius:8px;padding:0 8px;margin:1px -8px;transition:background .15s,color .15s}
+.ln.on{background:var(--tom);color:#fff}
+.steps{margin:0;padding-left:1.3em}
+.steps li{margin:5px 0}
+.tip{margin:0;font-size:15px;color:var(--mute)}
+.done{margin-top:auto;align-self:flex-start;min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--tom);background:transparent;color:var(--tomt);font-weight:700}
+.done[aria-pressed=true]{background:var(--tom);color:#fff}
+@media(max-width:1020px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+  <h2 class="disp" id="dHead">舞蹈动画</h2>
+  <p class="lead">每支舞 16 拍一循环，4 句口令各占 4 拍。动画走到哪句，下面亮哪句。点“♪ 配乐”就有儿歌伴奏：每支舞都是一首原创儿歌，口令一字一音，就是歌词，可以跟着唱。一次只响一支；看不清就点“慢速”，音乐也会一起变慢。iPhone 请先关掉侧边静音键。</p>
+  <div class="dlead">
+    <span class="key"><i style="background:#2f5bff"></i>蓝上衣是你</span>
+    <span class="key"><i style="background:#ff5a36"></i>红裙子是孩子</span>
+    <span class="tiny" style="margin:0">孩子会慢半拍、做不全，这就是真实的样子，不用纠正。</span>
+  </div>
+  <div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band" id="next">
+<style>
+#next{background:var(--soft)}
+#next .box{background:var(--bg)}
+#next .box.warn{background:light-dark(#fff0eb,#36201c)}
+#nextGo{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 16px;border-radius:999px;background:var(--tom);color:#fff;font-weight:700;text-decoration:none}
+.foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+</style>
+<div class="wrap">
+  <h2 class="disp">接下来</h2>
+  <div class="three">
+    <div class="box">
+      <h3 class="disp" id="nextH">下一阶段可以慢慢加</h3>
+      <ul id="nextList"></ul>
+      <a id="nextGo" href="#age2">去看下一阶段</a>
+    </div>
+    <div class="box">
+      <h3 class="disp">配什么音乐</h3>
+      <ul>
+        <li>每张舞卡点“♪ 配乐”就是一首能跟着唱的儿歌。想换别的儿歌，选节奏明快、词句重复的，速度大约每分钟 90–120 拍。</li>
+        <li>抱抱慢舞、吹气球、纱巾舞用摇篮曲或轻柔的钢琴曲。</li>
+        <li>同一首歌反复用，比每次换新歌效果好。</li>
+        <li>随时能哼的老旋律：《小星星》《两只老虎》《划船歌》《伦敦桥》。</li>
+      </ul>
+    </div>
+    <div class="box warn">
+      <h3 class="disp">这些情况问问儿保医生</h3>
+      <ul id="docList"></ul>
+    </div>
+  </div>
+  <p class="foot">口令和儿歌旋律均为原创，旋律按口令一字一音写成，由网页现场合成。本页是亲子游戏参考，不替代儿保医生的发育评估。</p>
+</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INK='#221b3a',DRESS='#ff5a36',TOP='#2f5bff',BOW='#ff6f9a',SKIN='#f3c39c',R=Math.PI/180;
+const f=n=>Math.round(n*10)/10,L=(a,b,t)=>a+(b-a)*t,cl=x=>Math.max(0,Math.min(1,x)),ez=t=>t*t*(3-2*t);
+const seg=(x,a,b)=>ez(cl((x-a)/(b-a))),dn=x=>(1+Math.cos(2*Math.PI*x))/2,LN=b=>[Math.floor(b/4),b%4];
+const A2=v=>Array.isArray(v)?v:[v,v],sn=Math.sin,PI=Math.PI;
+const step=(x,m)=>{const i=Math.floor(x)%2,a=sn(PI*(x-Math.floor(x)));return{lL:i?0:m*a,lR:i?m*a:0}};
+const norm=p=>{const o=Object.assign({sq:0,lL:0,lR:0,rot:0,dx:0,dy:0,hide:0,seat:0},p);o.al=A2(p.al??10);o.ar=A2(p.ar??10);return o};
+const mix=(a,b,t)=>{const o={};for(const k in b){const x=a[k],y=b[k];o[k]=Array.isArray(y)?[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t]:x+(y-x)*t}return o};
+const P={kid:{leg:20,tor:22,hr:11,arm:17,sh:8,hip:5,w:7},ad:{leg:48,tor:42,hr:12,arm:36,sh:13,hip:8,w:9}};
+
+function person(o){
+  const kid=!o.kind,k=P[kid?'kid':'ad'],s=o.s||1,w=k.w,sq=o.sq||0,rot=o.rot||0,seat=!!o.seat,pv=seat?-6:0;
+  const hipY=seat?-6:-(k.leg*(1-.35*sq)),topY=hipY-k.tor,hy=topY-k.hr+1,sy=topY+5,hr=k.hr;
+  const X=o.x+(o.dx||0)*s,Y=o.y+(o.dy||0)*s,cr=Math.cos(rot*R),sr=sn(rot*R);
+  const ab=(x,y)=>{const yy=y-pv;return[X+s*(x*cr-yy*sr),Y+s*(x*sr+yy*cr+pv)]};
+  let legs='',arms='',hd={};
+  for(const sd of [-1,1]){
+    let kx,ky,fx,fy;
+    if(seat){kx=sd*(k.hip+k.leg*.4);ky=-3;fx=sd*(k.hip+k.leg*.7);fy=0}
+    else{const t=sd<0?(o.lL||0):(o.lR||0);
+      kx=L(sd*(k.hip+k.leg*.3*sq),sd*(k.hip+k.leg*.35),t);ky=L(hipY/2,hipY+k.leg*.35,t);
+      fx=L(sd*(k.hip+2),sd*(k.hip+k.leg*.25),t);fy=L(0,hipY+k.leg*.7,t)}
+    legs+=`<polyline points="${f(sd*k.hip)},${f(hipY)} ${f(kx)},${f(ky)} ${f(fx)},${f(fy)}"/><ellipse cx="${f(fx+sd*2.5)}" cy="${f(fy)}" rx="${w*.8}" ry="${w*.5}" fill="${INK}" stroke="none"/>`;
+    const a=A2(sd<0?(o.al??10):(o.ar??10)),Lh=k.arm/2;
+    let x=sd*k.sh,y=sy,pts=`${f(x)},${f(y)}`;
+    for(const d of a){x+=sd*sn(d*R)*Lh;y+=Math.cos(d*R)*Lh;pts+=` ${f(x)},${f(y)}`}
+    arms+=`<polyline points="${pts}"/><circle cx="${f(x)}" cy="${f(y)}" r="${w*.62}" fill="${SKIN}" stroke="none"/>`;
+    hd[sd<0?'l':'r']=ab(x,y);
+  }
+  const torso=kid
+    ?`<path d="M${-k.sh} ${f(topY+2)}Q0 ${f(topY-3)} ${k.sh} ${f(topY+2)}L${k.sh+6} ${f(hipY+5)}Q0 ${f(hipY+9)} ${-k.sh-6} ${f(hipY+5)}Z" fill="${DRESS}" stroke="none"/><path d="M${k.sh+6} ${f(hipY+5)}Q0 ${f(hipY+9)} ${-k.sh-6} ${f(hipY+5)}l1 -4Q0 ${f(hipY+4)} ${k.sh+5} ${f(hipY+1)}Z" fill="#c9381a" stroke="none"/>`
+    :`<rect x="${-k.sh}" y="${f(topY)}" width="${k.sh*2}" height="${k.tor+4}" rx="${k.sh*.7}" fill="${TOP}" stroke="none"/><rect x="${k.sh*.25}" y="${f(topY+4)}" width="${k.sh*.5}" height="${k.tor-6}" rx="3" fill="#fff" opacity=".22" stroke="none"/>`;
+  const head=`<circle cx="0" cy="${f(hy)}" r="${hr}" fill="${SKIN}" stroke="none"/><path d="M${-hr} ${f(hy)}Q${-hr} ${f(hy-hr*1.3)} 0 ${f(hy-hr*1.1)}Q${hr} ${f(hy-hr*1.3)} ${hr} ${f(hy)}Q0 ${f(hy-hr*.5)} ${-hr} ${f(hy)}Z" fill="${INK}" stroke="none"/>`
+    +`<circle cx="${f(-hr*.38)}" cy="${f(hy+hr*.15)}" r="1.4" fill="${INK}" stroke="none"/><circle cx="${f(hr*.38)}" cy="${f(hy+hr*.15)}" r="1.4" fill="${INK}" stroke="none"/><path d="M-3 ${f(hy+hr*.45)}Q0 ${f(hy+hr*.72)} 3 ${f(hy+hr*.45)}" stroke-width="1.3"/>`
+    +`<circle cx="${f(-hr*.62)}" cy="${f(hy+hr*.45)}" r="2.2" fill="#ff8fab" stroke="none"/><circle cx="${f(hr*.62)}" cy="${f(hy+hr*.45)}" r="2.2" fill="#ff8fab" stroke="none"/>`
+    +(kid?`<circle cx="${f(hr*.5-3.6)}" cy="${f(hy-hr*.95)}" r="3.6" fill="${BOW}" stroke="none"/><circle cx="${f(hr*.5+3.6)}" cy="${f(hy-hr*.95)}" r="3.6" fill="${BOW}" stroke="none"/><circle cx="${f(hr*.5)}" cy="${f(hy-hr*.95)}" r="2" fill="#fff" stroke="none"/>`
+         :`<circle cx="-3" cy="${f(hy-hr*1.15)}" r="5" fill="${INK}" stroke="none"/>`);
+  const inner=o.part==='arms'?arms:o.part==='body'?legs+torso+head:(o.hide>.5?legs+arms+torso+head:legs+torso+head+arms);
+  return{svg:`<g transform="translate(${f(X)} ${f(Y)}) scale(${f(s)})"><g transform="rotate(${f(rot)} 0 ${pv})" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${inner}</g></g>`,l:hd.l,r:hd.r,h:[...ab(0,hy),hr*s]};
+}
+const sh=(x,rx,y=115)=>`<ellipse cx="${f(x)}" cy="${y}" rx="${rx}" ry="4" fill="rgba(34,27,58,.14)"/>`;
+const note=(x,y,c,s=1)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(-14) scale(${s})" fill="${c}"><ellipse rx="9" ry="6.5"/><rect x="6" y="-30" width="3.4" height="30"/><path d="M9.4 -30q12 5 8 18q-2 -8 -8 -10z"/></g>`;
+const join=(a,b,w)=>`<path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}" stroke="${INK}" stroke-width="${w}" stroke-linecap="round"/>`;
+const cue=(x,y,t,sz,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" font-family="ZCOOL KuaiLe,PingFang SC,sans-serif" fill="${c}" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+const rays=(p,q,thr)=>{const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d>thr)return'';const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;
+  return`<g stroke="${TOP}" stroke-width="2.4" stroke-linecap="round">${[-160,-125,-55,-20].map(a=>`<path d="M${f(mx+Math.cos(a*R)*9)} ${f(my+sn(a*R)*9)}L${f(mx+Math.cos(a*R)*15)} ${f(my+sn(a*R)*15)}"/>`).join('')}</g>`};
+const pause=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="${DRESS}"/><rect x="${x-6.5}" y="${y-7}" width="4.5" height="14" rx="1.5" fill="#fff"/><rect x="${x+2}" y="${y-7}" width="4.5" height="14" rx="1.5" fill="#fff"/>`;
+const heart=(x,y,s)=>`<path transform="translate(${f(x)} ${f(y)}) scale(${f(s)})" d="M0 5C-7 -1 -11 -6 -7 -10C-4 -13 0 -10 0 -8C0 -10 4 -13 7 -10C11 -6 7 -1 0 5Z" fill="#ff4f86"/>`;
+const LC={r:'#ff3b30',y:'#ffc400',g:'#2fbf4a'};
+const lamps=(x,y,list,lit)=>`<rect x="${x-10}" y="${y}" width="20" height="${list.length*13+4}" rx="6" fill="${INK}"/>`+list.map((c,i)=>`<circle cx="${x}" cy="${y+8.5+i*13}" r="5" fill="${c===lit?LC[c]:'#5b5470'}"/>`).join('');
+const label=(t,c=INK)=>cue(100,22,t,15,c);
+
+const D=[
+/* ---------- 1–1.5 岁 ---------- */
+ {id:'bounce',ag:[1,2],n:'颠颠舞',role:'热身',pose:'站着（可扶）',t:'1–2 分钟',g:'节奏感 · 腿部力量',c:'#ffe680',bpm:100,rep:4,
+  ch:['小膝盖，弯一弯，','颠颠颠，颠颠颠；','音乐响，动起来，','颠颠颠——停！'],
+  st:['面对面站好，孩子可以扶着你的手指或沙发边。','你跟着鼓点屈膝上下颠，幅度做大，边颠边念。','念到“停！”两人一起定住，停一秒，笑着再来。'],
+  tip:'很多宝宝听到音乐会自己上下颠，这就是最早的跳舞。从已经会的开始，最容易成功。',
+  p(b){const[l,lb]=LN(b);
+    if(l===0){const s=(1-Math.cos(PI*lb))/2;return{sq:.75*s,al:20+30*s,ar:20+30*s}}
+    if(l===1){const s=dn(lb);return{sq:.12+.5*s,al:30+12*s,ar:30+12*s}}
+    if(l===2){const s=dn(lb),w=sn(PI*lb);return{sq:.12+.5*s,al:115+40*w,ar:115-40*w}}
+    if(lb<2){const s=dn(lb);return{sq:.12+.5*s,al:55,ar:55}}
+    return{sq:.35,al:100,ar:100}},
+  fx(b){return{back:b<14?note(100,34+4*sn(PI*b),DRESS,.7):'',front:b>=14?cue(100,24,'停！',24,'#cf3814'):''}}},
+ {id:'clap',ag:[1],n:'拍拍藏藏',pose:'坐着',t:'1–2 分钟',g:'双手配合 · 模仿',c:'#ffc9d6',bpm:92,rep:4,seat:1,
+  ch:['拍拍拍，拍拍拍，','小手拍拍响；','藏一藏，藏一藏——','哇！在这里！'],
+  st:['面对面坐，膝盖碰膝盖。','跟着节拍慢慢拍手；念到“藏一藏”，双手背到身后。','“哇！”的时候双手一起亮出来，表情夸张一点。'],
+  tip:'“不见了又出现”是这个月龄最爱的游戏。玩几次后，宝宝会抢先把手藏起来。',
+  p(b){const[l,lb]=LN(b),mx=t=>[L(60,20,t),L(-20,-110,t)];
+    if(l<2){const a=mx(dn(lb)**3);return{al:a,ar:a}}
+    if(l===2)return{al:[-14,-14],ar:[-14,-14],hide:1,rot:5*sn(PI*lb)};
+    if(lb<2)return{al:[125,150],ar:[125,150]};
+    const a=mx(dn(lb)**3);return{al:a,ar:a}},
+  fx(b,A,K){const h=b>=8&&b<12;return{front:(h?'':rays(A.l,A.r,8)+rays(K.l,K.r,10))+(b>=12&&b<13.6?cue(100,26,'哇！',24,'#cf3814'):'')+(h?cue(100,36,'藏起来',15,INK):'')}}},
+ {id:'boat',ag:[1],n:'划小船',pose:'坐着',t:'2 分钟',g:'核心力量 · 平衡',c:'#c4e2ff',bpm:76,rep:.5,seat:1,gy:104,kx:138,noSh:1,
+  ch:['摇呀摇，划小船，','往前摇，往后摇；','大浪来啦——','呼！歪一歪！'],
+  st:['坐在地垫上，腿伸开，让宝宝坐在你两腿之间或对面。','让宝宝握住你的大拇指，你轻轻扶住她的前臂，一起前后慢摇。','念到“大浪来啦”，两人一起慢慢往一边歪，再坐回来。'],
+  tip:'可以哼《划船歌》的旋律。摇的力气来自你的身体，不要往回拽孩子的胳膊。',
+  p(b,k){const[l,lb]=LN(b);let r;
+    if(l<2)r=13*sn(PI*lb);else if(l===2)r=-8*seg(lb,0,2.5);else r=24*seg(lb,0,.7)*(1-seg(lb,2.4,3.8));
+    return k?{al:[100,100],ar:[30,30],rot:l===3?r:-r}:{al:[20,20],ar:[78,78],rot:r}},
+  fx(b,A,K,pa){const o=-((b*12)%20);
+    return{back:join(A.r,K.l,6),front:`<g transform="rotate(${f(pa.rot*.15)} 100 110)"><path d="M14 99H186L170 117H30Z" fill="#c8682c"/><path d="M14 99H186L183 104H17Z" fill="#ec9a5c"/></g><path d="M${f(o-20)} 120q5-5 10 0${'t10 0'.repeat(25)}" stroke="${TOP}" stroke-width="3" fill="none"/>`+(b>=12&&b<13.6?cue(100,30,'呼！',24,TOP):'')}}},
+ {id:'body',ag:[1],n:'摸摸头，拍拍肚',pose:'站着或坐着',t:'1–2 分钟',g:'认识身体 · 听指令',c:'#ffd6ad',bpm:88,rep:.25,
+  ch:['摸摸头，摸摸头；','拍拍肚，拍拍肚；','跺跺脚，跺跺脚；','抱一抱！'],
+  st:['你先做、宝宝跟着，每句念两遍，速度放慢。','找不到位置时，轻轻带着她的手放上去，同时说出部位名称。','最后“抱一抱”张开双臂，等她扑过来。'],
+  tip:'先只用头、肚子、脚三个部位；能自己指出来以后，再换成眼睛、鼻子、手。',
+  p(b,k){const[l,lb]=LN(b);
+    if(l===0){const v=6*sn(2*PI*lb),a=k?[166+v,166+v]:[150,-110+v];return{al:a,ar:a,sq:.1*dn(lb)}}
+    if(l===1){const v=14*dn(lb);return{al:[10,-80+v],ar:[10,-80+v],sq:.1*dn(lb)}}
+    if(l===2){const a=step(lb,.8);return{al:[35,35],ar:[35,35],...a,sq:.1}}
+    if(lb<1.6)return{al:[100,100],ar:[100,100]};
+    return{al:[60,-110],ar:[60,-110],rot:k?-8:8}},
+  fx(b){return{front:label(['摸摸头','拍拍肚','跺跺脚','抱一抱'][Math.floor(b/4)])}}},
+ {id:'walk',ag:[1],n:'大象和小猫',pose:'站着',t:'2 分钟',g:'快慢轻重 · 身体控制',c:'#e0d6ff',bpm:84,rep:4.5,
+  ch:['大象来了，','咚，咚，咚，咚；','小猫来了，','嗒嗒嗒嗒嗒。'],
+  st:['“大象”：慢慢地、重重地踏步，一只手臂在面前晃，当长鼻子。','“小猫”：两手放在脸边当爪子，轻轻地、快快地走小碎步。','熟了以后改成敲锅：重而慢是大象，轻而快是小猫，让她听声音换走法。'],
+  tip:'能分出快和慢、重和轻，就是这个阶段的进步，不需要踩准拍子。',
+  p(b,k){const[l,lb]=LN(b);
+    if(l<2){const sw=22*sn(PI*lb),tr=[-18+sw,-10+sw],s=l===0?step(lb/2,.8):step(lb,1),a=l===0?sn(PI*((lb/2)%1)):sn(PI*(lb%1));
+      return{al:tr,ar:[15,15],...s,sq:.18+.22*(1-a)}}
+    const paw=k?[160,-170]:[120,-95];
+    if(l===2)return{al:paw,ar:paw,dy:-2,rot:5*sn(PI*lb)};
+    return{al:paw,ar:paw,...step(lb*2,.45),dy:-2}},
+  fx(b){const[l,lb]=LN(b);let s=label(l<2?'大象':'小猫');
+    if(l===1&&lb%1<.3)s+=cue(100,66,'咚',24,TOP);
+    if(l===3&&(lb*2)%1<.4)s+=cue(100,70,'嗒',17,'#cf3814');return{front:s}}},
+ {id:'bird',ag:[1],n:'小鸟飞飞',pose:'站着',t:'1–2 分钟',g:'手臂大动作 · 蹲下站起',c:'#c4e2ff',bpm:96,rep:.25,
+  ch:['小鸟小鸟飞呀飞，','飞到东，飞到西；','飞累了，蹲下来，','啄啄米——再飞起！'],
+  st:['双臂张开上下扇，慢慢在屋里绕圈。','念到“蹲下来”一起蹲，手指在地上点点，假装啄米。','“再飞起”一起站起来，继续飞。'],
+  tip:'蹲下再站起正好练腿部力量。还站不太稳时，你在身后扶着她的腰。',
+  p(b){const[l,lb]=LN(b),fl=sn(2*PI*b);
+    if(l===0)return{al:95+35*fl,ar:95+35*fl,sq:.12*dn(b)};
+    if(l===1){const t=seg(lb,1.6,2.4);return{al:95+35*fl,ar:95+35*fl,rot:10-20*t,dx:8-16*t}}
+    if(l===2){if(lb<2){const m=70+20*sn(PI*lb);return{al:m,ar:m}}const t=seg(lb,2,3.4);return{al:L(70,30,t),ar:L(70,30,t),sq:1.6*t}}
+    if(lb<2){const q=dn(lb*2);return{al:[40,15],ar:[40,15],sq:1.6,dy:2.5*q,rot:(Math.floor(lb*2)%2?5:-5)*q}}
+    const t=seg(lb,2,2.8),a=L(30,100,t)+30*fl*t;return{al:a,ar:a,sq:1.6*(1-t)}},
+  fx(b){const[l,lb]=LN(b),x=(b*9)%230-20;let s=`<path d="M${f(x)} 24q5-6 10 0q5-6 10 0" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    if(l===3&&lb<2)s+=`<g fill="${INK}" opacity=".55"><circle cx="50" cy="114" r="1.6"/><circle cx="58" cy="112" r="1.6"/><circle cx="74" cy="113" r="1.6"/><circle cx="132" cy="114" r="1.6"/><circle cx="150" cy="112" r="1.6"/></g>`;
+    return{back:s}}},
+ {id:'scarf',ag:[1],n:'纱巾舞',pose:'站着或坐着',t:'2 分钟',g:'追视 · 抓握 · 想象',c:'#ffc9d6',bpm:66,rep:.5,need:'一条轻薄透明的纱巾或丝巾',
+  ch:['纱巾飘呀飘，','飘高高，飘低低；','呼——落下来，','咦？宝宝在哪里？'],
+  st:['配慢音乐，在宝宝面前让纱巾上下、左右飘，让她伸手去抓。','念到“落下来”，把纱巾往上一抛，一起看它慢慢落下。','落在她头上就玩躲猫猫：“在哪里？在这里！”'],
+  tip:'透明纱巾盖头不容易吓到宝宝。跳完收好，不留给她独自玩，也不要绕在脖子上。',
+  p(b,k){const[l,lb]=LN(b);
+    if(!k){
+      if(l===0){const v=sn(PI*lb);return{al:20,ar:125+35*v,rot:3*v}}
+      if(l===1){const a=L(170,60,seg(lb,1.4,2.4));return{al:20,ar:a,sq:.5*seg(lb,1.4,2.4)}}
+      if(l===2){const a=L(L(60,175,seg(lb,0,.5)),25,seg(lb,.6,1.4));return{al:20,ar:a}}
+      if(lb<2.6)return{al:[50,95],ar:[50,95],rot:6*sn(PI*lb)};
+      return{al:20,ar:95}}
+    if(l<2){const v=sn(PI*b);return{al:40,ar:140+20*v,sq:l===1&&lb>=2?.5:.08*dn(b)}}
+    if(l===2)return{al:150,ar:150};
+    if(lb<2.6)return{al:25,ar:25,rot:4*sn(2*PI*lb)};
+    return{al:140,ar:140}},
+  fx(b,A,K){const ah=A.r,kh=K.h,fl=4*sn(2*PI*b);
+    const cloth=(x,y,r)=>`<path transform="translate(${f(x)} ${f(y)}) rotate(${f(r)})" d="M-22 -3c8 -8 16 4 24 -2s14 -8 20 0l-2 10c-8 -6 -14 4 -22 -1s-14 6 -20 -2z" fill="${BOW}" opacity=".82"/>`;
+    let s;
+    if(b<8.6)s=`<path d="M${f(ah[0])} ${f(ah[1])}c8 ${f(-10+fl)} 18 ${f(4-fl)} 28 ${f(-4+fl)}s16 ${f(-10-fl)} 26 0l-4 12c-10 -8 -16 4 -26 -2s-16 6 -24 -6z" fill="${BOW}" opacity=".82"/>`;
+    else if(b<11.6){const t=ez((b-8.6)/3);s=cloth(L(100,kh[0],t)+8*sn(2*PI*t),L(14,kh[1]-kh[2]-4,t),14*sn(3*PI*t))}
+    else if(b<15){const[x,y,r]=kh;s=`<path d="M${f(x-r*1.4)} ${f(y+r*.5)}Q${f(x)} ${f(y-r*2.3)} ${f(x+r*1.4)} ${f(y+r*.5)}Q${f(x+r*1.5)} ${f(y+r*1.3)} ${f(x+r)} ${f(y+r*1.6)}Q${f(x)} ${f(y+r*1.1)} ${f(x-r)} ${f(y+r*1.6)}Q${f(x-r*1.5)} ${f(y+r*1.3)} ${f(x-r*1.4)} ${f(y+r*.5)}Z" fill="${BOW}" opacity=".72"/>`}
+    else{const t=ez(b-15);s=cloth(L(kh[0],ah[0]+20,t),L(kh[1]-kh[2],ah[1],t),-10*t)}
+    const c=b>=12&&b<14.6?cue(150,24,'在哪里？',15,INK):b>=14.6?cue(150,24,'在这里！',15,'#cf3814'):'';
+    return{front:s+c}}},
+ {id:'freeze',ag:[1],n:'停停舞',pose:'站着',t:'2 分钟',g:'专心听 · 自我控制的萌芽',c:'#ffe680',bpm:108,rep:6,
+  ch:['音乐响，跳跳跳；','音乐停——','变成木头人！','音乐响，哈哈，继续跳！'],
+  st:['打开上方小鼓的“木头人模式”，或者自己放儿歌、随手按暂停。','鼓声响时随意摇摆；一停，你夸张地定住、憋着笑。','鼓声再响时一起笑出来，接着跳。'],
+  tip:'这个月龄还不会真的停住，宝宝会觉得你定住很好笑。动画里她晃来晃去就是真实的样子；2 岁半以后换成“红绿灯”。',
+  p(b,k){const[l,lb]=LN(b),dance=x=>{const s=dn(x),w=sn(PI*x);return{sq:.12+.4*s,al:115+40*w,ar:115-40*w,rot:5*w}};
+    if(l===0)return dance(lb);
+    if(l===3)return Object.assign(dance(lb),{rot:9*sn(PI*lb)});
+    if(!k)return{al:150,ar:80,lL:.7,sq:.2,rot:-6};
+    if(l===1&&lb<1.2)return dance(lb);
+    return{al:140,ar:140,sq:.15,rot:(l===1?4:2.5)*sn(1.5*PI*b)}},
+  fx(b){const[l]=LN(b);let back='',front='';
+    if(l===0||l===3)back=note(100,32+4*sn(2*PI*b),DRESS,.7)+note(116,50,TOP,.5);
+    if(l===1)front=pause(100,28);if(l===2)front=cue(100,34,'木头人！',17,'#cf3814');if(l===3)front=cue(100,76,'哈哈',15,INK);
+    return{back,front}}},
+ {id:'hug',ag:[1,2],n:'抱抱慢舞',role:'收尾',pose:'抱着',t:'1–2 分钟',g:'平静下来 · 安全感',c:'#e0d6ff',bpm:60,rep:.5,
+  ch:['抱宝宝，摇一摇；','电梯下楼喽……','电梯上楼喽……','转一圈，亲一亲。'],
+  st:['把孩子抱在胸前，跟着慢音乐左右轻轻摇。','念到“下楼”你慢慢屈膝下蹲，“上楼”再慢慢站起来。','抱紧慢慢转一圈，换个方向再转一圈。'],
+  tip:'每次都用这支收尾，孩子会知道“抱抱舞就是跳完了”，比突然停下更容易过渡到下一件事。',
+  p(b){const[l,lb]=LN(b);
+    if(l===0)return{rot:6*sn(PI*lb)};
+    if(l===1)return{sq:1.4*seg(lb,0,3.6)};
+    if(l===2)return{sq:1.4*(1-seg(lb,0,3.6))};
+    return{rot:lb<2?0:-5}}},
+/* ---------- 1.5–2 岁 ---------- */
+ {id:'car',ag:[2],n:'嘀嘀开汽车',role:'热身',pose:'站着走',t:'2 分钟',g:'走跑 · 听口令停',c:'#c4e2ff',bpm:100,rep:1.5,
+  ch:['小汽车，嘀嘀嘀，','握好方向盘，开呀开；','红灯亮——停！','绿灯亮，嘀嘀，再出发！'],
+  st:['两手在胸前握一个看不见的方向盘，左右转一转。','边念边在屋里小步“开车”，孩子跟在你后面或旁边。','念到“红灯亮”一起停住；“绿灯亮”再出发。'],
+  tip:'这里的红灯、绿灯只是口令，还不需要认识颜色。可以举一个红色、一个绿色的玩具当信号灯，为 2 岁半以后的“红绿灯”打底。',
+  p(b){const[l,lb]=LN(b),w=12*sn(PI*b/2),arm={al:[40+w,-70+w],ar:[40-w,-70-w]},dx=10*sn(PI*b/4);
+    if(l===2&&lb>=1)return{al:[40,-70],ar:[40,-70],dx:10*sn(PI*9/4)};
+    return{...arm,...step(b,.45),dx}},
+  fx(b,A,K){const[l,lb]=LN(b),red=l===2&&lb>=1;
+    const wh=(p,r,a)=>{const mx=(p.l[0]+p.r[0])/2,my=(p.l[1]+p.r[1])/2;return`<g transform="translate(${f(mx)} ${f(my)}) rotate(${f(a)})" stroke="${INK}" fill="none"><circle r="${r}" stroke-width="2.6"/><path d="M${-r} 0H${r}M0 ${-r}V${r}" stroke-width="1.4"/></g>`};
+    return{front:wh(A,7,red?0:48*sn(PI*b/2))+wh(K,6,red?0:48*sn(PI*(b-.3)/2))+lamps(100,4,['r','g'],red?'r':'g')+(red&&lb<2.6?cue(100,64,'停！',20,'#cf3814'):'')}}},
+ {id:'shoulders',ag:[2],n:'从头摸到脚',pose:'站着',t:'1–2 分钟',g:'身体部位 · 弯腰蹲起',c:'#ffd6ad',bpm:84,rep:4.5,
+  ch:['小手摸头顶，','小手拍肩膀；','弯弯腰，摸膝盖，','蹲下来，摸小脚！'],
+  st:['面对面站，每句做一个动作，从上往下慢慢摸。','“弯腰”和“蹲下”时，看孩子能不能自己站回来。','熟了以后加快一点，或者倒过来从脚摸到头。'],
+  tip:'2 岁前后能指出两三个身体部位。边摸边清楚说出名字，比做得快更重要。',
+  p(b,k){const[l,lb]=LN(b),v=6*dn(lb);
+    if(l===0){const a=k?[166+v,166+v]:[150,-110+v];return{al:a,ar:a}}
+    if(l===1)return{al:[20,175-v],ar:[20,175-v]};
+    if(l===2)return{al:[25,15],ar:[25,15],sq:.9+.1*dn(lb)};
+    return{al:[8,5],ar:[8,5],sq:1.6+.1*dn(lb)}},
+  fx(b){return{front:label(['头顶','肩膀','膝盖','小脚'][Math.floor(b/4)])}}},
+ {id:'crab',ag:[2],n:'螃蟹横着走',pose:'站着',t:'2 分钟',g:'平衡 · 身体两侧协调',c:'#ffc9d6',bpm:92,rep:1,
+  ch:['小螃蟹，横着走，','往这边，走一走；','往那边，走一走，','钳子夹一夹——咔咔！'],
+  st:['两手举在身体两侧当“钳子”，手指一开一合。','面对面，跟着节拍往一边横着迈步，再往回走。','最后用“钳子”轻轻夹一下对方的手或肚子，逗孩子笑。'],
+  tip:'横着走练平衡和身体两侧协调。还不稳就扶着沙发边走；熟了可以试试倒着走几步“倒车”。',
+  p(b,k){const[l,lb]=LN(b),c=10*dn(lb*2),claw=[80,150+c];
+    if(l===0)return{al:claw,ar:claw,sq:.15+.1*dn(lb)};
+    if(l<3)return{al:claw,ar:claw,...step(lb*2,.35),dx:l===1?16*lb/4:16-16*lb/4,sq:.2};
+    const t=seg(lb,0,1)*(1-seg(lb,2.5,3.5));
+    return k?{al:[L(80,95,t),L(150+c,95,t)],ar:claw,rot:-6*t}:{al:claw,ar:[L(80,92,t),L(150+c,92,t)],rot:6*t}},
+  fx(b){const[l,lb]=LN(b);let s='';
+    if(l===1)s=cue(100,30,'往这边 →',13,INK);if(l===2)s=cue(100,30,'← 往那边',13,INK);
+    if(l===3&&lb>.8&&lb<2.2)s=cue(100,34,'咔咔！',20,'#cf3814');return{front:s}}},
+ {id:'giraffe',ag:[2],n:'长颈鹿和小乌龟',pose:'站着',t:'2 分钟',g:'踮脚 · 蹲走 · 高和低',c:'#ffe680',bpm:80,rep:1,
+  ch:['长颈鹿，高高高，','踮起脚尖走一走；','小乌龟，低低低，','蹲下慢慢爬一爬。'],
+  st:['“长颈鹿”：双手举高，踮起脚尖走几步。','“小乌龟”：蹲下，双手放在膝盖上，慢慢挪步。','熟了以后你只说“高”或“低”，看孩子能不能做对。'],
+  tip:'踮脚走多在 2 岁前后才稳，可以扶着一只手。顺便学会“高”和“低”这对词。',
+  p(b){const[l]=LN(b);
+    if(l<2)return{al:[172,178],ar:[172,178],dy:-3,...step(b,.3)};
+    return{al:[30,10],ar:[30,10],sq:1.5,...step(b/2,.25)}},
+  fx(b){return{front:b<8?label('高高',TOP):label('低低','#cf3814')}}},
+ {id:'kick',ag:[2],n:'小脚踢球',pose:'站着',t:'2 分钟',g:'单脚平衡 · 腿部发力',c:'#e0d6ff',bpm:88,rep:12.6,need:'一个大一点的软球',
+  ch:['小皮球，圆溜溜，','放在脚边看一看；','抬起小脚——','踢！球儿滚呀滚！'],
+  st:['面对面站，相隔一两步，把软球放在脚边。','你先示范：一只脚站稳，另一只脚往前踢，把球踢给孩子。','念到“踢！”轮到孩子踢回来，踢歪了就一起去追。'],
+  tip:'2 岁前后大多能踢球。不用在意踢得准不准，先能单脚短暂站稳再踢出去，就是很好的平衡练习。',
+  p(b,k){const[l,lb]=LN(b);
+    if(!k){
+      if(l===0)return{al:[60,60],ar:[20,20]};
+      if(l===1)return{al:[25,25],ar:[25,25],sq:.5};
+      if(l===2)return{al:[60,60],ar:[50,50],lR:.9*seg(lb,0,1),rot:-4*seg(lb,0,1)};
+      return{al:[70,70],ar:[30,30],lR:.9*(1-seg(lb,.4,1.2)),rot:L(-4,6,seg(lb,0,.35))*(1-seg(lb,1,2))}}
+    if(l<3)return{al:[25,25],ar:[25,25],sq:.1*dn(lb)};
+    const t=seg(lb,2.6,3)*(1-seg(lb,3.4,3.9));return{al:[60,60],ar:[60,60],lL:.8*t,rot:-5*t}},
+  fx(b){let x;if(b<12)x=82;else if(b<13.4)x=L(82,124,ez((b-12)/1.4));else if(b<14.9)x=124;else x=L(124,82,ez((b-14.9)/1.1));
+    return{front:`<ellipse cx="${f(x)}" cy="115" rx="7" ry="2.5" fill="rgba(34,27,58,.18)"/><g transform="translate(${f(x)} 107.5) rotate(${f(x*7)})"><circle r="7" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M-7 0H7M0 -7Q5 0 0 7" stroke="${DRESS}" stroke-width="2" fill="none"/></g>`+(b>=12&&b<13.3?cue(100,40,'踢！',22,'#cf3814'):'')+(b>=14.9&&b<15.9?cue(100,40,'踢回来',14,INK):'')}}},
+ {id:'ring',ag:[2],n:'转圈圈，扑通坐',pose:'手拉手走',t:'2 分钟',g:'跟着节奏 · 一起玩',c:'#ffd6ad',bpm:96,rep:1,
+  ch:['手拉手，转圈圈，','转呀转，转呀转；','转到哪里去？','扑通！坐下来！'],
+  st:['和孩子面对面手拉手（牵着就好，不要拽），一起横着小步走圈。','两三个人一起玩更热闹，可以拉上家里其他大人。','念到“扑通！”大家一起坐到垫子上，然后哈哈大笑。'],
+  tip:'“一起坐下”的那一刻是这个游戏的笑点。地上铺好软垫，只坐不摔；手拉手是牵着走，不是拽着转。',
+  p(b,k){const[l,lb]=LN(b),hand=k?{al:[110,110],ar:[30,30]}:{al:[30,30],ar:[72,72]},dx=12*sn(PI*b/4);
+    if(l<2)return{...hand,...step(b,.35),dx};
+    if(l===2)return{...hand,...step(b/2,.3),dx,rot:4*sn(PI*lb)};
+    if(lb<.35)return{...hand,sq:1.5*seg(lb,0,.3)};
+    return{...hand,seat:1}},
+  fx(b,A,K){return{back:join(A.r,K.l,6),front:b>=12.3&&b<13.8?cue(100,36,'扑通！',22,'#cf3814'):''}}},
+/* ---------- 2–3 岁 ---------- */
+ {id:'mirror',ag:[3],n:'照镜子',role:'热身',pose:'面对面站',t:'2 分钟',g:'模仿 · 专注 · 轮流',c:'#c4e2ff',bpm:84,rep:2.5,lag:1,
+  ch:['照镜子，照镜子，','我做什么你做什么；','举起手，叉叉腰，','蹲一蹲，学得真像！'],
+  st:['面对面站，像照镜子：你做一个动作，停一两拍，等孩子学。','从大动作开始：举手、伸手、叉腰、蹲下。','熟了以后交换：孩子来当领头的，你学他。'],
+  tip:'动画里孩子比你慢一拍，正是“你做、他学”的节奏。2 岁以后模仿越来越准，让孩子当领头的特别能调动积极性。',
+  p(b,k){const[l,lb]=LN(b),sw=12*sn(2*PI*b);let q;
+    if(l===0)q=lb<2?{al:[160+sw,160+sw],ar:[160-sw,160-sw]}:{al:[20,20],ar:[160+sw,160+sw]};
+    else if(l===1)q=lb<2?{al:[95,95],ar:[20,20]}:{al:[20,20],ar:[95,95]};
+    else if(l===2)q=lb<2?{al:[172,172],ar:[172,172],dy:-2}:{al:[50,-45],ar:[50,-45]};
+    else q=lb<2?{al:[80,80],ar:[80,80],sq:1.2}:{al:[130,130],ar:[130,130],rot:6*sn(PI*lb)};
+    return k?{...q,al:q.ar,ar:q.al,rot:-(q.rot||0)}:q},
+  fx(){return{back:`<path d="M100 34V112" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 5" opacity=".45"/>`+cue(100,26,'镜子',12,INK)}}},
+ {id:'frog',ag:[3],n:'小青蛙跳荷叶',pose:'蹲着 · 跳',t:'2 分钟',g:'双脚跳 · 腿部力量',c:'#c4e2ff',bpm:80,rep:12.5,noSh:1,need:'一个枕头或软垫当荷叶',
+  ch:['小青蛙，蹲下来，','呱呱呱，准备好；','一，二，三——','跳！跳到荷叶上！'],
+  st:['先一起蹲下，两手放在两脚中间的地上。','数“一、二、三”时身体往下压一压，攒足劲。','“跳！”两只脚一起离地往前跳，落地时膝盖弯一弯。'],
+  tip:'双脚一起离地跳多在 2 岁半前后出现。一开始可能只是一只脚先离地，或者原地踮一下，都算成功。',
+  p(b,k){const[l,lb]=LN(b),J=k?9:16;
+    if(l===0){const t=seg(lb,0,1.5);return{sq:1.6*t,al:[L(10,5,t),L(10,0,t)],ar:[L(10,5,t),L(10,0,t)]}}
+    if(l===1)return{sq:1.6,al:[5,0],ar:[5,0],dy:1.5*dn(lb)};
+    if(l===2)return{sq:1.3+.4*dn(lb),al:[5,0],ar:[5,0]};
+    if(lb<1)return{sq:lb<.12||lb>.88?1:0,dy:-J*sn(PI*lb),al:[150,165],ar:[150,165]};
+    const t=seg(lb,1.6,3.2);return{sq:L(.8,1.6,t),al:[L(60,5,t),L(60,0,t)],ar:[L(60,5,t),L(60,0,t)]}},
+  fx(b){const[l,lb]=LN(b);let s='';
+    if(l===1)s=cue(100,44,'呱呱',17,'#2f8f45');
+    if(l===2&&lb<3)s=cue(100,46,['一','二','三'][Math.floor(lb)],24,TOP);
+    if(l===3&&lb<1.2)s=cue(100,30,'跳！',24,'#cf3814');
+    return{back:`<ellipse cx="62" cy="115" rx="30" ry="6" fill="#5cc26e"/><path d="M62 115L88 112" stroke="#3f9a52" stroke-width="2"/><ellipse cx="142" cy="115" rx="24" ry="5" fill="#5cc26e"/><path d="M142 115L162 112.5" stroke="#3f9a52" stroke-width="2"/>`,front:s}}},
+ {id:'flamingo',ag:[3],n:'火烈鸟站一站',pose:'站着',t:'1–2 分钟',g:'单脚平衡 · 专注',c:'#ffc9d6',bpm:72,rep:9,
+  ch:['火烈鸟，站一站，','抬起一只脚；','一，二，三——','换一只脚，站一站！'],
+  st:['双臂张开像翅膀，帮身体保持平衡。','抬起一只脚，一起数“一、二、三”，放下。','换另一只脚再来；站不稳就扶着墙或你的手。'],
+  tip:'单脚站一两秒多在 3 岁前后才做到。扶着站完全可以，数到“一”就算成功。动画里孩子中途放下脚，就是最常见的样子。',
+  p(b,k){const[l,lb]=LN(b),wob=sn(PI*b*1.7),arms={al:[95+6*wob,95+6*wob],ar:[95-6*wob,95-6*wob]};
+    if(l===0)return{...arms,rot:3*sn(PI*lb/2)};
+    if(l===1)return{...arms,lL:.9*seg(lb,0,1),rot:2*wob};
+    if(l===2)return{...arms,lL:k&&lb>1.6&&lb<2.6?.2:.9,rot:(k?6:2)*wob};
+    return{...arms,lL:.9*(1-seg(lb,0,1)),lR:.9*seg(lb,.6,1.6),rot:(k?5:2)*wob}},
+  fx(b){const[l,lb]=LN(b);let s='';
+    if(l===2&&lb<3)s=cue(100,28,['1','2','3'][Math.floor(lb)],26,TOP);
+    if(l===3&&lb<1.5)s=cue(100,26,'换脚',16,INK);return{front:s}}},
+ {id:'light',ag:[3],n:'红灯绿灯',pose:'走 · 停',t:'2 分钟',g:'认颜色 · 说停就停',c:'#ffe680',bpm:104,rep:9.6,need:'红、黄、绿三张纸或三样颜色的玩具',
+  ch:['绿灯亮，快快走，','黄灯亮，慢慢走；','红灯亮——停！','绿灯又亮啦，走走走！'],
+  st:['你举起哪种颜色，就做哪种动作：绿 = 快走，黄 = 慢走，红 = 停住。','先让孩子看你举牌跟着走，停的时候你夸张地定住。','熟了让孩子来举牌、你来走，他会特别得意。'],
+  tip:'2 岁半前后很多孩子开始认识一两种颜色。这个游戏同时练认颜色和“说停就停”，是 1 岁时停停舞的升级版。',
+  p(b){const[l,lb]=LN(b),walk=(x,m)=>{const w=14*sn(PI*x);return{...step(x,m),al:[20+w,20+w],ar:[20-w,20-w]}};
+    if(l===0||l===3)return walk(b*2,.5);
+    if(l===1||lb<1)return{...walk(b/2,.6),sq:.1};
+    return{al:[20,20],ar:[20,20],sq:.1}},
+  fx(b){const[l,lb]=LN(b),red=l===2&&lb>=1,lit=l===1?'y':red?'r':'g';
+    return{front:lamps(100,3,['r','y','g'],lit)+cue(100,66,red?'停！':l===1?'慢慢走':'快快走',red?20:14,red?'#cf3814':INK)}}},
+ {id:'combo',ag:[3],n:'先拍手，再跺脚',pose:'站着',t:'2 分钟',g:'两步指令 · 动作衔接',c:'#ffd6ad',bpm:88,rep:4.5,
+  ch:['拍拍手，跺跺脚，','举高高，蹲低低；','转一个圈——','坐下来，休息啦！'],
+  st:['每句都是两个动作连在一起，先慢慢做，孩子跟上第一个就好。','熟了以后你只说口令不做动作，看他能不能自己接下去。','“转一个圈”让孩子自己慢慢转，转完扶一下，防止晕了摔倒。'],
+  tip:'2 到 3 岁之间，孩子渐渐能听懂“先……再……”的两步指令。这支舞就是用动作来练这个。',
+  spin(b){const[l,lb]=LN(b);return l===2?seg(lb,0,3.2):0},
+  p(b){const[l,lb]=LN(b);
+    if(l===0){if(lb<2){const c=dn(lb)**3,a=[L(60,20,c),L(-20,-110,c)];return{al:a,ar:a}}return{al:[35,35],ar:[35,35],...step(lb-2,.8),sq:.1}}
+    if(l===1)return lb<2?{al:[175,175],ar:[175,175],dy:-2}:{al:[30,30],ar:[30,30],sq:1.5};
+    if(l===2)return{al:[95,95],ar:[95,95],sq:.1};
+    if(lb<.6)return{al:[30,30],ar:[30,30],sq:1.5*seg(lb,0,.5)};
+    return{al:[30,30],ar:[30,30],seat:1}},
+  fx(b,A,K){const[l,lb]=LN(b);return{front:label([lb<2?'拍拍手':'跺跺脚',lb<2?'举高高':'蹲低低','转一圈','坐下来'][l])+(l===0&&lb<2?rays(A.l,A.r,8)+rays(K.l,K.r,10):'')}}},
+ {id:'animals',ag:[3],n:'动物模仿秀',pose:'站着',t:'2–3 分钟',g:'假装游戏 · 多种动作',c:'#e0d6ff',bpm:90,rep:4.5,
+  ch:['大狗熊，走一走，','小兔子，跳一跳；','小蛇扭呀扭，','大象甩鼻子——呜！'],
+  st:['每说一种动物，做一个最像的动作：熊重重地走，兔子小小地跳，蛇扭来扭去，大象甩鼻子。','一起学动物叫：“嗷呜”“嘶嘶”“呜——”。','熟了让孩子来出题：他说一种动物，你来学。'],
+  tip:'2–3 岁正是假装游戏变多的时候。不用学得像，有“我在当小兔子”的投入感就够了。',
+  p(b,k){const[l,lb]=LN(b);
+    if(l===0)return{al:[150,-170],ar:[150,-170],...step(b,.7),sq:.3,rot:6*sn(PI*b)};
+    if(l===1){const h=Math.abs(sn(PI*lb)),ear=k?[166,166]:[150,-110];return{al:ear,ar:ear,dy:-(k?5:8)*h,sq:.3*(1-h)}}
+    if(l===2){const w=sn(2*PI*b);return{al:[176,176],ar:[176,176],rot:9*w,dx:5*w}}
+    const sw=22*sn(PI*lb);return{al:[-18+sw,-10+sw],ar:[15,15],...step(b,.8),sq:.2}},
+  fx(b){const l=Math.floor(b/4);return{front:label(['大狗熊','小兔子','小蛇','大象'][l])+cue(100,64,['嗷呜','蹦蹦','嘶嘶','呜——'][l],14,'#cf3814')}}},
+ {id:'ribbon',ag:[3],n:'彩带画圈圈',pose:'站着',t:'2 分钟',g:'大臂画圈 · 手眼协调',c:'#ffc9d6',bpm:70,rep:5,raw:1,need:'1 米以内的丝带，系在短棒或纸卷筒上',
+  ch:['小彩带，飘呀飘，','画个大太阳；','画条小波浪，','彩带飞上天——呼！'],
+  st:['拿着彩带，跟着慢音乐用整条手臂画大圆圈。','再在身前左右摆，画出波浪。','“飞上天”时手臂举高抖一抖。玩完收好，不留孩子独自玩长丝带。'],
+  tip:'3 岁前后很多孩子能模仿画出圆圈。先用整条手臂在空中画，比在纸上画更容易，是握笔画画前的好练习。',
+  p(b){const[l,lb]=LN(b);let a;
+    if(l===0)a=L(172,140+30*sn(PI*lb),seg(lb,0,.5));
+    else if(l===1)a=140+360*(lb/2);
+    else if(l===2)a=L(140,60+40*sn(2*PI*lb),seg(lb,0,.5));
+    else a=L(60,172+8*sn(4*PI*lb),seg(lb,0,.5));
+    return{al:[20,20],ar:[a,a],sq:.08*dn(lb)}},
+  fx(b){const d=byId.ribbon,kb=(b+15.7)%16;
+    const trail=(t0,k,c,w)=>{const pts=[];for(let i=0;i<14;i++){const t=((t0-i*.05)%16+16)%16,p=norm(d.p(t,k));pts.push(person({...p,kind:k?undefined:'ad',x:k?142:62,y:114,s:k?d.ks:.82}).r)}
+      return`<path d="M${pts.map(p=>f(p[0])+' '+f(p[1])).join('L')}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`};
+    return{front:trail(b,false,'#ff4f86',4)+trail(kb,true,'#7b61ff',3.2)+label(['飘呀飘','画太阳','画波浪','飞上天'][Math.floor(b/4)])}}},
+ {id:'balloon',ag:[3],n:'吹气球',role:'收尾',pose:'站着到坐下',t:'1–2 分钟',g:'放松 · 呼吸 · 平静',c:'#e0d6ff',bpm:56,rep:6,
+  ch:['吸一口气，吹气球，','气球变大，变大，变大；','噗——漏气啦，','慢慢变小，坐下来。'],
+  st:['双手在胸前合拢，慢慢吸气，双手一点点往外张开，像气球在变大。','张到最大时停一下，然后“噗——”地慢慢吐气，双手合拢、身体慢慢蹲下。','最后坐在地上，再深呼吸一次。'],
+  tip:'用来收尾，帮孩子从兴奋慢慢平静下来。2–3 岁还不太会控制呼吸，你夸张地做“吸”和“噗”给他看就好。',
+  p(b){const[l,lb]=LN(b),arm=t=>({al:[L(20,95,t),L(-110,40,t)],ar:[L(20,95,t),L(-110,40,t)]});
+    if(l===0)return arm(.35*seg(lb,0,4));
+    if(l===1)return arm(L(.35,1,seg(lb,0,3.5)));
+    if(l===2)return{...arm(L(1,.45,seg(lb,0,3))),sq:.6*seg(lb,0,3)};
+    if(lb<2.6){const t=seg(lb,0,2.4);return{...arm(L(.45,0,t)),sq:L(.6,1.6,t)}}
+    return{...arm(0),seat:1}},
+  fx(b,A,K){const bl=(p,c)=>{const r=Math.max(4,Math.hypot(p.l[0]-p.r[0],p.l[1]-p.r[1])/2*.9),x=(p.l[0]+p.r[0])/2,y=(p.l[1]+p.r[1])/2-r*.15;
+      return`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}"/><ellipse cx="${f(x-r*.35)}" cy="${f(y-r*.4)}" rx="${f(r*.22)}" ry="${f(r*.14)}" fill="#fff" opacity=".6"/>`};
+    const l=Math.floor(b/4);
+    return{back:bl(A,'#8fb4ff')+bl(K,'#ff9fb6'),front:l<2?label('吸——',TOP):l===2?label('噗——','#cf3814'):''}}}
+];
+D.forEach(d=>{d.ks=d.ag[0]===3?1.2:d.ag[0]===2?1.12:1.05});
+const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+
+/* ---------- 配乐：原创儿歌，口令一字一音，每句 4 拍 ---------- */
+const MU={
+ bounce:{st:'b',q:[[14.5,16]],ch:['C','Am','C','C','F','C','G','C'],
+  m:'C4:.5 E4:.5 G4:1 A4:.5 G4:.5 E4:1 | G4:.5 G4:.5 G4:1 E4:.5 E4:.5 E4:1 | A4:.5 A4:.5 C5:1 G4:.5 E4:.5 G4:1 | E4:.5 D4:.5 E4:1 C4:.5 R:1.5'},
+ clap:{st:'b',nc:1,ch:['C','C','F','C','G','G','C','C'],p:'clap:1 clap:1 clap:1 clap:1 clap:1 clap:1 clap:1 clap:1 R:4 up:2 clap:1 clap:1',
+  m:'E4:.5 E4:.5 E4:1 G4:.5 G4:.5 G4:1 | A4:.5 G4:.5 E4:.5 D4:.5 C4:2 | D4:.5 E4:.5 D4:1 E4:.5 G4:.5 E4:1 | C5:1.5 G4:.5 A4:.5 C5:1.5'},
+ boat:{st:'l',ch:['C','C','C','C','F','F','C','C'],p:'R:12 swish:4',
+  m:'G4:.5 A4:.5 G4:1 E4:.5 D4:.5 C4:1 | C4:.5 D4:.5 E4:1 E4:.5 D4:.5 C4:1 | G4:.5 A4:.5 C5:.5 A4:2.5 | C5:1 G4:.5 E4:.5 C4:2'},
+ body:{st:'b',ch:['C','C','C','C','C','C','F','C'],p:'R:8 kick:1 kick:1 kick:1 kick:1 R:4',
+  m:'G4:.5 G4:.5 C5:1 G4:.5 G4:.5 C5:1 | E4:.5 E4:.5 G4:1 E4:.5 E4:.5 G4:1 | C4:.5 C4:.5 E4:1 C4:.5 C4:.5 E4:1 | G4:1 A4:1 C5:2'},
+ walk:{st:'b',ch:['C','C','C','G','C','C','G','C'],p:'R:4 kick:1 kick:1 kick:1 kick:1 R:8',
+  m:'C4:1 C4:1 G3:1 C4:1 | G3:1 C4:1 G3:1 C4:1 | E5:1 G5:1 E5:1 C5:1 | E5:.5 D5:.5 C5:.5 D5:.5 E5:2'},
+ bird:{st:'b',ch:['C','C','F','C','C','Am','C','C'],p:'R:12 wood:.5 wood:.5 wood:3',
+  m:'G4:.5 E4:.5 G4:.5 E4:.5 A4:.5 G4:.5 E4:1 | C5:.5 A4:.5 G4:1 E4:.5 D4:.5 C4:1 | E4:.5 G4:.5 E4:1 D4:.5 C4:.5 A3:1 | C4:.5 C4:.5 C4:1 E4:.5 G4:.5 C5:1'},
+ scarf:{st:'l',ch:['C','C','C','C','F','C','F','G'],p:'R:8 down:8',
+  m:'E4:.5 G4:.5 A4:1 G4:.5 E4:1.5 | G4:.5 C5:.5 C5:1 E4:.5 C4:.5 C4:1 | C5:1.5 A4:.5 G4:.5 E4:1.5 | A4:1 G4:.5 E4:.5 D4:.5 E4:.5 G4:1'},
+ freeze:{st:'b',q:[[5.5,12]],ch:['C','F','C','N','N','N','F','C'],
+  m:'C4:.5 E4:.5 G4:1 A4:.5 A4:.5 G4:1 | G4:.5 E4:.5 C4:.5 R:2.5 | R:4 | G4:.5 A4:.5 C5:.5 A4:.25 G4:.25 E4:.5 D4:.5 C4:1'},
+ hug:{st:'l',ch:['C','C','Am','G','C','F','C','C'],
+  m:'E4:.5 G4:.5 E4:1 D4:.5 E4:.5 C4:1 | C5:.5 A4:.5 G4:.5 E4:.5 D4:2 | C4:.5 D4:.5 E4:.5 G4:.5 A4:2 | G4:.5 A4:.5 G4:1 E4:.5 D4:.5 C4:1'},
+ car:{st:'b',q:[[9.5,12]],ch:['C','C','F','C','C','N','C','C'],p:'R:2 beep:.5 beep:.5 beep:10.5 beep:.5 beep:2',
+  m:'C4:.5 E4:.5 G4:1 C5:.5 C5:.5 C5:1 | A4:.5 A4:.5 G4:.5 E4:.25 G4:.75 E4:.5 D4:.5 C4:.5 | E4:1/3 E4:1/3 G4:1/3 C5:.5 R:2.5 | C4:.5 E4:.5 G4:.5 C5:.5 C5:.5 G4:.5 E4:.5 C4:.5'},
+ shoulders:{st:'b',ch:['C','C','F','C','Am','G','Am','C'],
+  m:'G4:.5 A4:.5 C5:.5 D5:.5 E5:2 | G4:.5 A4:.5 C5:.5 A4:.5 C5:2 | A4:.5 G4:.5 E4:1 G4:.5 E4:.5 D4:1 | D4:.5 C4:.5 A3:1 C4:.5 D4:.5 C4:1'},
+ crab:{st:'b',ch:['C','C','C','F','F','C','C','C'],p:'R:14 wood:.5 wood:1.5',
+  m:'C4:.5 E4:.5 G4:1 A4:.5 G4:.5 E4:1 | C4:.5 D4:.5 E4:1 G4:.5 A4:.5 C5:1 | C5:.5 A4:.5 G4:1 E4:.5 D4:.5 C4:1 | E4:.5 G4:.5 A4:.5 G4:.5 E4:1 C5:.5 C5:.5'},
+ giraffe:{st:'b',ch:['C','C','C','C','C','F','F','C'],
+  m:'G4:.5 A4:.5 C5:1 E5:.5 E5:.5 G5:1 | E5:.5 D5:.5 C5:.5 D5:.5 E5:.5 D5:.5 C5:1 | E4:.5 D4:.5 C4:1 A3:.5 A3:.5 G3:1 | A3:.5 C4:.5 D4:.5 E4:.5 D4:.5 E4:.5 C4:1'},
+ kick:{st:'b',ch:['C','C','C','G','Am','G','C','C'],p:'R:12 kick:2.9 kick:1.1',
+  m:'C4:.5 E4:.5 G4:1 A4:.5 G4:.5 E4:1 | D4:.5 E4:.5 G4:.5 E4:.5 D4:.5 C4:.5 D4:1 | E4:.5 G4:.5 A4:.5 D5:2.5 | C5:1 A4:.5 G4:.5 E4:.5 D4:.5 C4:1'},
+ ring:{st:'b',ch:['C','C','C','C','F','G','C','C'],p:'R:12 down:4',
+  m:'G4:.5 E4:.5 G4:1 A4:.5 G4:.5 E4:1 | G4:.5 E4:.5 G4:1 A4:.5 G4:.5 E4:1 | G4:.5 A4:.5 C5:.5 A4:.5 G4:2 | G4:.5 C4:1 E4:.5 D4:.5 C4:1.5'},
+ mirror:{st:'b',ch:['C','F','C','G','C','F','C','C'],
+  m:'C4:.5 E4:.5 G4:1 C5:.5 A4:.5 G4:1 | E4:.5 E4:.5 G4:.5 E4:.5 D4:.5 D4:.5 E4:.5 C4:.5 | G4:.5 A4:.5 C5:1 A4:.5 A4:.5 G4:1 | E4:.5 D4:.5 C4:1 E4:.5 G4:.5 A4:.5 C5:.5'},
+ frog:{st:'b',ch:['C','C','C','C','C','G','C','C'],p:'R:4 croak:.5 croak:.5 croak:7 up:4',
+  m:'G4:.5 A4:.5 G4:1 E4:.5 D4:.5 C4:1 | C4:.5 C4:.5 C4:1 E4:.5 D4:.5 E4:1 | C4:1 E4:1 G4:2 | C5:1 A4:.5 G4:.5 E4:.5 G4:.5 C5:1'},
+ flamingo:{st:'l',ch:['C','C','F','C','C','C','Am','C'],
+  m:'E4:.5 G4:.5 A4:1 G4:.5 E4:.5 G4:1 | A4:.5 C5:.5 A4:.5 G4:.5 E4:2 | G4:1 A4:1 C5:2 | C5:.5 A4:.5 G4:.5 E4:.5 D4:.5 E4:.5 C4:1'},
+ light:{st:'b',q:[[9.5,12]],ch:['C','F','C','G','C','N','C','C'],p:'R:9 kick:7',
+  m:'C4:.5 E4:.5 G4:1 A4:.5 A4:.5 G4:1 | G4:.5 G4:.5 E4:1 D4:.75 D4:.75 C4:.5 | E4:1/3 E4:1/3 G4:1/3 C5:.5 R:2.5 | C4:.5 E4:.5 G4:.5 A4:.5 G4:.5 E4:.5 D4:.5 C4:.5'},
+ combo:{st:'b',nc:1,ch:['C','C','C','C','F','C','F','C'],p:'clap:1 clap:1 kick:1 kick:1 R:4 swish:8',
+  m:'G4:.5 G4:.5 C5:1 C4:.5 C4:.5 E4:1 | C5:.5 E5:.5 G5:1 E4:.5 C4:.5 G3:1 | G4:.5 A4:.5 C5:.5 E5:2.5 | D5:.5 C5:.5 A4:1 G4:.5 E4:.5 C4:1'},
+ animals:{st:'b',ch:['C','C','C','F','C','G','C','C'],p:'kick:1 kick:1 kick:1 kick:1 wood:1 wood:1 wood:1 wood:1 shake:.5 shake:.5 shake:.5 shake:.5 shake:.5 shake:.5 shake:.5 shake:.5 R:3 trumpet:1',
+  m:'C4:.5 C4:.5 G3:1 C4:.5 E4:.5 C4:1 | G4:.5 A4:.5 G4:1 C5:.5 A4:.5 C5:1 | E4:.5 D4:.5 E4:1 D4:.5 E4:1.5 | G3:.5 C4:.5 E4:.5 G4:.5 E4:1 C4:1'},
+ ribbon:{st:'l',ch:['C','F','C','C','C','F','G','C'],p:'R:15 swish:1',
+  m:'E4:.5 G4:.5 A4:1 C5:.5 A4:.5 G4:1 | G4:.5 A4:.5 C5:.5 E5:.5 C5:2 | E4:.5 G4:.5 E4:.5 G4:.5 A4:2 | G4:.5 A4:.5 C5:.5 D5:.5 E5:1 C5:1'},
+ balloon:{st:'l',ch:['C','C','F','G','C','C','C','C'],p:'R:8 deflate:8',
+  m:'C4:.5 D4:.5 E4:.5 G4:.5 E4:.5 G4:.5 A4:1 | G4:.5 A4:.5 C5:.5 C5:.5 D5:.5 D5:.5 E5:.5 E5:.5 | E5:1.5 C5:.5 A4:.5 G4:1.5 | G4:.5 E4:.5 D4:.5 C4:.5 D4:.5 E4:.5 C4:1'}
+};
+const CH={C:[48,[52,55,60],43],F:[41,[53,57,60],48],G:[43,[55,59,62],50],Am:[45,[57,60,64],52]};
+const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const midi=nm=>{const m=nm.match(/^([A-G])([#b]?)(\d)$/);return(+m[3]+1)*12+SEMI[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)};
+const dur=ds=>ds.includes('/')?ds.split('/')[0]/ds.split('/')[1]:+ds;
+D.forEach(d=>{const mu=MU[d.id],ev=[],q=mu.q||[],quiet=b=>q.some(([a,c])=>b>=a-1e-6&&b<c);
+  d.mu=mu;d.lineTot=[];d.lineN=[];let b=0;
+  mu.m.split('|').forEach(line=>{let lt=0,nn=0;for(const tk of line.trim().split(/\s+/)){const[nm,ds]=tk.split(':'),du=dur(ds);if(nm!=='R'){ev.push({b,d:du,i:'toy',n:midi(nm)});nn++}b+=du;lt+=du}d.lineTot.push(Math.round(lt*1000)/1000);d.lineN.push(nn)});
+  d.pTot=16;if(mu.p){let pb=0;for(const tk of mu.p.trim().split(/\s+/)){const[nm,ds]=tk.split(':');if(nm!=='R')ev.push({b:pb,d:.1,i:'perc',n:nm});pb+=dur(ds)}d.pTot=Math.round(pb*1000)/1000}
+  mu.ch.forEach((c,i)=>{if(c==='N')return;const[r,tr,fi]=CH[c],t0=2*i;
+    if(mu.st==='l'){ev.push({b:t0,d:2,i:'bass',n:r});[tr[0],tr[1],tr[2],tr[1]].forEach((n,j)=>ev.push({b:t0+j*.5,d:.5,i:'keys',n}))}
+    else{ev.push({b:t0,d:1,i:'bass',n:i%2?fi:r});tr.forEach(n=>ev.push({b:t0+1,d:.5,i:'keys',n}))}});
+  for(let x=0;x<16;x+=.5){const whole=x%1===0;
+    if(mu.st==='l'){if(whole&&x%2===0)ev.push({b:x,d:.1,i:'perc',n:'tick'})}
+    else if(!whole)ev.push({b:x,d:.1,i:'perc',n:'shk'});
+    else if(x%2===1&&!mu.nc)ev.push({b:x,d:.1,i:'perc',n:'clp'})}
+  d.ev=ev.filter(e=>!(quiet(e.b)&&(e.i==='bass'||e.i==='keys'||['shk','clp','tick'].includes(e.n))))});
+
+/* ---------- 网页合成器 ---------- */
+let ac=null,mg=null,comp=null,nb=null;
+const ensureAC=()=>{try{
+  if(!ac){const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();
+    mg=ac.createGain();mg.gain.value=.8;mg.connect(ac.destination);
+    comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;const mv=ac.createGain();mv.gain.value=.9;comp.connect(mv);mv.connect(ac.destination);
+    nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const ch=nb.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
+    const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)}
+  const r=ac.resume();r&&r.catch&&r.catch(()=>{});return true}catch(e){return false}};
+const ENV=(g,t,a,pk,h,r)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+a);g.gain.setValueAtTime(pk,t+a+h);g.gain.exponentialRampToValueAtTime(.0001,t+a+h+r);return t+a+h+r+.05};
+const OSC=(type,fq,t,end,out,to,tt)=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(fq,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+tt);o.connect(out);o.start(t);o.stop(end);return o};
+const GN=(out,v=1)=>{const g=ac.createGain();g.gain.value=v;g.connect(out);return g};
+const FL=(out,type,fq,q=1)=>{const x=ac.createBiquadFilter();x.type=type;x.frequency.value=fq;x.Q.value=q;x.connect(out);return x};
+const NZ=(t,dur,out)=>{const s=ac.createBufferSource();s.buffer=nb;s.connect(out);s.start(t);s.stop(t+dur)};
+const playNote=(i,n,t,dur,out)=>{const fq=440*2**((n-69)/12),g=GN(out,0);let e;
+  if(i==='toy'){e=ENV(g,t,.004,.26,Math.min(.12,dur*.3),.75);OSC('sine',fq,t,e,g);OSC('sine',fq*2,t,e,GN(g,.28));OSC('triangle',fq*3,t,e,GN(g,.06));
+    const g2=GN(out,0),e2=ENV(g2,t,.002,.06,0,.25);OSC('sine',fq*4,t,e2,g2)}
+  else if(i==='keys'){e=ENV(g,t,.006,.085,Math.min(.15,dur*.4),.28);OSC('triangle',fq,t,e,g);OSC('sine',fq*2,t,e,GN(g,.2))}
+  else{e=ENV(g,t,.006,.3,Math.min(.25,dur*.4),.2);OSC('sine',fq,t,e,g);OSC('triangle',fq,t,e,GN(g,.5))}};
+const playPerc=(n,t,out)=>{const g=GN(out,0);let e;
+  switch(n){
+    case'tick':e=ENV(g,t,.001,.05,0,.03);OSC('triangle',1800,t,e,g);break;
+    case'shk':e=ENV(g,t,.002,.06,0,.05);NZ(t,e-t,FL(g,'highpass',6000));break;
+    case'clp':e=ENV(g,t,.002,.16,0,.1);NZ(t,e-t,FL(g,'bandpass',1500,.8));break;
+    case'clap':e=ENV(g,t,.002,.45,0,.13);NZ(t,e-t,FL(g,'bandpass',1300,.7));break;
+    case'kick':e=ENV(g,t,.002,.7,0,.3);OSC('sine',150,t,e,g,45,.16);break;
+    case'wood':e=ENV(g,t,.001,.3,0,.07);OSC('sine',1000,t,e,g,780,.06);break;
+    case'up':e=ENV(g,t,.01,.22,.12,.1);OSC('sine',320,t,e,g,960,.22);break;
+    case'down':e=ENV(g,t,.01,.25,.2,.15);OSC('sine',760,t,e,g,200,.35);break;
+    case'swish':{e=ENV(g,t,.05,.22,.2,.2);const x=FL(g,'bandpass',400,1.2);x.frequency.setValueAtTime(400,t);x.frequency.exponentialRampToValueAtTime(3200,t+.4);NZ(t,e-t,x);break}
+    case'beep':e=ENV(g,t,.005,.1,.1,.05);OSC('square',660,t,e,FL(g,'lowpass',2200));break;
+    case'croak':e=ENV(g,t,.005,.3,.05,.08);OSC('sawtooth',120,t,e,FL(g,'lowpass',700),85,.12);break;
+    case'shake':e=ENV(g,t,.003,.16,0,.06);NZ(t,e-t,FL(g,'highpass',5000));break;
+    case'trumpet':e=ENV(g,t,.03,.2,.35,.2);OSC('sawtooth',200,t,e,FL(g,'lowpass',1400),420,.3);break;
+    case'deflate':e=ENV(g,t,.05,.13,1.1,.3);OSC('sawtooth',420,t,e,FL(g,'lowpass',900),110,1.4);break;
+  }};
+const startMusic=st=>{if(!ac)return;st.m={g:GN(comp,1),t0:ac.currentTime+.06,B0:st.t,sch:st.t,rate:st.d.bpm/60*st.speed}};
+const stopMusic=st=>{const m=st.m;if(!m)return;st.m=null;try{m.g.gain.setTargetAtTime(0,ac.currentTime,.02);setTimeout(()=>m.g.disconnect(),500)}catch(e){}};
+const sched=st=>{const m=st.m,now=ac.currentTime;let B=m.B0+(now-m.t0)*m.rate;if(B<m.B0)B=m.B0;st.t=((B%16)+16)%16;
+  const until=B+.35*m.rate;
+  for(let k=Math.floor(m.sch/16);k<=Math.floor(until/16);k++)for(const e of st.d.ev){const ab=k*16+e.b;if(ab<m.sch||ab>=until)continue;
+    const t=Math.max(now,m.t0+(ab-m.B0)/m.rate);e.i==='perc'?playPerc(e.n,t,m.g):playNote(e.i,e.n,t,e.d/m.rate,m.g)}
+  m.sch=until};
+const btnM=st=>{st.mb.setAttribute('aria-pressed',st.mOn);st.mb.textContent=st.mOn?'♪ 配乐中':'♪ 配乐'};
+const toggleMusic=st=>{if(!ensureAC()){st.mb.textContent='放不出声音';return}
+  const want=!st.mOn;S.forEach(x=>{if(x.mOn){x.mOn=false;btnM(x)}});st.mOn=want;
+  if(want){st.play=true;btn(st);if(on){on=false;clearInterval(tm);frozen=false;show()}}btnM(st)};
+
+
+const STG=[
+ {n:'1–1.5 岁',m:'12–18 个月',e:'会走几步、爱模仿',
+  can:['自己走几步。有的已经走稳，有的还要扶着，都正常。','高兴时拍手，会挥手再见。','模仿你的简单动作和表情。','听到音乐会自己上下颠、左右晃。','能听懂带手势的简单指令，如“给我”“过来”。'],
+  not:'还做不到：双脚离地跳、单脚站、记住一长串动作。所以这一段每支舞只用一两个动作。',
+  doc:['18 个月还不能自己走。','不模仿你的任何动作或声音，对互动游戏没兴趣。','已经会的本领（走、拍手、说过的词）退步了。','总是一侧手脚用得明显少，或走路一瘸一拐。'],
+  nh:'18–24 个月可以慢慢加',next:['横着走、倒着走几步。','踮脚尖走，蹲下再站起来。','踢一个大软球。','手拉手转圈，再一起坐下。'],
+  plan:[{n:'第 1–2 周',d:'先熟悉：最容易跟上的动作',ids:['bounce','clap','body','hug']},{n:'第 3–4 周',d:'加入大动作：摇、飞、蹲下站起',ids:['bounce','boat','bird','hug']},{n:'第 5–6 周',d:'加入听和看：快慢、飘落、停住',ids:['bounce','walk','scarf','freeze','hug']}]},
+ {n:'1.5–2 岁',m:'18–24 个月',e:'走得稳、开始跑',
+  can:['走得稳了，开始小跑，能横着、倒着走几步。','能蹲下玩一会儿，再自己站起来。','2 岁前后能踢球，扶着能上几级台阶。','不用手势也能听懂一步指令，比如“把球拿过来”。','喜欢模仿你做家务；能指出两三个身体部位。'],
+  not:'还做不到：双脚同时离地跳、单脚站稳、按顺序连做两个动作。',
+  doc:['2 岁还走不稳，或者完全不会跑。','不会模仿你做简单动作或家务。','2 岁还不会说两个词连在一起的短句，比如“要喝水”。','已经会的本领退步了。','总是一侧手脚用得明显少。'],
+  nh:'2–3 岁可以慢慢加',next:['双脚一起离地跳。','单脚站一两秒（先扶着）。','两步指令：“先拍手，再跺脚”。','认颜色的红绿灯游戏。'],
+  plan:[{n:'第 1–2 周',d:'先上手：开汽车、从头摸到脚、横着走',ids:['car','shoulders','crab','hug']},{n:'第 3–4 周',d:'高低和踢球',ids:['car','giraffe','kick','hug']},{n:'第 5–6 周',d:'一起玩：转圈坐下',ids:['bounce','ring','shoulders','hug']}]},
+ {n:'2–3 岁',m:'24–36 个月',e:'会跳、能听两步指令',
+  can:['跑得稳，2 岁半前后能双脚离地跳。','能踮脚走；3 岁前后很多孩子能单脚站一小会儿。','能听懂两步指令，比如“先拍手，再跺脚”。','爱玩假装游戏：喂娃娃、学小动物。','2 岁半前后开始认识一两种颜色。','喜欢说“看我！”，开始和别的小朋友一起玩。'],
+  not:'还做不到：单脚连续跳（多在 4–5 岁）、跳绳、记住很长的舞步。',
+  doc:['3 岁还经常摔倒，或者上下楼梯很吃力。','听不懂简单指令，不玩任何假装游戏。','说的话家里人也大多听不懂。','已经会的本领退步了。'],
+  nh:'3 岁以后',next:['单脚跳（多在 4–5 岁）。','接住一个大球。','跟着音乐连续做一串动作。','和小朋友一起玩集体律动、丢手绢这类游戏。'],
+  plan:[{n:'第 1–2 周',d:'跳和站：练平衡',ids:['mirror','frog','flamingo','balloon']},{n:'第 3–4 周',d:'听指令：两步动作和红绿灯',ids:['mirror','combo','light','balloon']},{n:'第 5–6 周',d:'想象力：动物和彩带',ids:['animals','ribbon','frog','balloon']}]}
+];
+
+function hugScene(b,pa){
+  const ax=100,gy=114,sa=.92,sq=pa.sq,[l,lb]=LN(b),sp=l===3?seg(lb,0,2):0,cs=Math.cos(2*PI*sp);
+  const topY=-(48*(1-.35*sq))-42;
+  const body=person({kind:'ad',x:ax,y:gy,s:sa,sq,part:'body'}).svg;
+  const kid=person({x:ax+sa*17.6,y:gy+sa*(topY+33.2),s:sa*.97,seat:1,al:130,ar:30}).svg;
+  const arms=person({kind:'ad',x:ax,y:gy,s:sa,sq,al:[20,-100],ar:[20,-100],part:'arms'}).svg;
+  let fx='';
+  const arr=`stroke="${TOP}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  if(l===1)fx=`<path d="M170 44v34M163 71l7 7 7-7" ${arr}/>`+cue(170,96,'下楼',14,INK);
+  if(l===2)fx=`<path d="M170 78v-34M163 51l7-7 7 7" ${arr}/>`+cue(170,96,'上楼',14,INK);
+  if(l===3&&lb<2.2)fx=`<path d="M58 112a42 8 0 0 0 84 0M135 107l7 5-7 5" ${arr}/>`;
+  if(b>=14)fx+=heart(ax+10,26-(b-14)*7,1.1-.3*(b-14));
+  return sh(ax,34)+`<g transform="rotate(${f(pa.rot)} ${ax} ${gy}) translate(${ax} 0) scale(${f(cs)} 1) translate(${-ax} 0)">${body}${kid}${arms}</g>`+fx;
+}
+const spinWrap=(svg,x,sp)=>sp?`<g transform="translate(${f(x)} 0) scale(${f(Math.cos(2*PI*sp))} 1) translate(${f(-x)} 0)">${svg}</g>`:svg;
+function scene(d,b,pa,pk){
+  if(d.id==='hug')return hugScene(b,pa);
+  const gy=d.gy||114,ax=62,kx=d.kx||142,sA=!!d.seat||pa.seat>.5,sK=!!d.seat||pk.seat>.5,kb=(b+16-(d.lag??.3))%16;
+  const A=person({...pa,kind:'ad',x:ax,y:gy,s:.82,seat:sA}),K=person({...pk,x:kx,y:gy,s:sK?d.ks*1.07:d.ks,seat:sK});
+  const fx=d.fx?d.fx(b,A,K,pa,pk):{};
+  const as=d.spin?spinWrap(A.svg,ax+pa.dx*.82,d.spin(b)):A.svg,ks=d.spin?spinWrap(K.svg,kx+pk.dx*d.ks,d.spin(kb)):K.svg;
+  return(fx.back||'')+(d.noSh?'':sh(ax+pa.dx*.82,sA?34:24)+sh(kx+pk.dx*d.ks,sK?26:18))+as+ks+(fx.front||'');
+}
+const kidT=(d,b)=>(b+16-(d.lag??.3))%16;
+const still=(d,b)=>scene(d,b,norm(d.p(b,false)),norm(d.p(b,true)));
+const mini=(d,lab)=>`<svg viewBox="0 0 200 125" role="img" aria-label="${lab}">${still(d,d.rep)}</svg>`;
+
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('dance15-done')||'[]'))}catch(e){}
+$('#cards').innerHTML=D.map(d=>`<article class="card" id="d-${d.id}">
+  <div class="pic" style="background:${d.c}" title="点画面暂停或继续"><svg viewBox="0 0 200 125" role="img" aria-label="${d.n}动画示范"><g></g></svg>${d.role?`<span class="rt">${d.role}</span>`:''}</div>
+  <div class="ctrl"><button class="pp" type="button">暂停</button><button class="sp" type="button" aria-pressed="false" title="半速播放">慢速</button><button class="mu" type="button" aria-pressed="false">♪ 配乐</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="cb">
+    <h3 class="disp">${d.n}</h3>
+    <p class="meta"><span>${d.ag.map(a=>STG[a-1].n).join(' / ')}</span><span>${d.pose}</span><span>${d.t}</span><span>练：${d.g}</span></p>
+    ${d.need?`<p class="need">准备：${d.need}</p>`:''}
+    <p class="chant disp"><small>唱口令 · 口令就是歌词，亮到哪句唱哪句</small>${d.ch.map(x=>`<span class="ln">${x}</span>`).join('')}</p>
+    <ol class="steps">${d.st.map(x=>`<li>${x}</li>`).join('')}</ol>
+    <p class="tip">${d.tip}</p>
+    <button class="done" type="button" data-id="${d.id}" aria-pressed="false">学会了</button>
+  </div></article>`).join('');
+
+const S=D.map(d=>{const el=document.getElementById('d-'+d.id);
+  return{d,el,g:el.querySelector('.pic g'),lines:[...el.querySelectorAll('.ln')],dots:[...el.querySelectorAll('.dots i')],pp:el.querySelector('.pp'),sp:el.querySelector('.sp'),mb:el.querySelector('.mu'),mOn:false,m:null,play:!RM,speed:1,t:RM?d.rep:0,vis:false,acc:0,pa:null,pk:null,li:-1,bi:-1}});
+const mark=st=>{const li=Math.floor(st.t/4),bi=Math.floor(st.t%4);
+  if(li!==st.li){st.lines.forEach((x,i)=>x.classList.toggle('on',i===li));st.li=li}
+  if(bi!==st.bi){st.dots.forEach((x,i)=>x.classList.toggle('on',i===bi));st.bi=bi}};
+const draw=(st,dt)=>{const d=st.d,b=st.t,ta=norm(d.p(b,false)),tk=norm(d.p(kidT(d,b),true));
+  if(d.raw||!st.pa){st.pa=ta;st.pk=tk}else{const a=1-Math.exp(-dt*20);st.pa=mix(st.pa,ta,a);st.pk=mix(st.pk,tk,a)}
+  st.g.innerHTML=scene(d,b,st.pa,st.pk);mark(st)};
+const btn=st=>{st.pp.textContent=st.play?'暂停':'播放';st.sp.setAttribute('aria-pressed',st.speed<1)};
+S.forEach(st=>{st.g.innerHTML=still(st.d,st.t);mark(st);btn(st)});
+
+let cur=1,combo=[0,0,0];
+const paint=()=>{
+  document.querySelectorAll('.done').forEach(b=>{const on=done.has(b.dataset.id);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ 学会了':'学会了'});
+  const ids=D.filter(d=>d.ag.includes(cur)).map(d=>d.id);
+  $('#prog').textContent=`本段已学会 ${ids.filter(i=>done.has(i)).length}/${ids.length}`;
+};
+$('#cards').addEventListener('click',e=>{
+  const card=e.target.closest('.card');if(!card)return;const st=S.find(x=>x.el===card);
+  if(e.target.closest('.pp')||e.target.closest('.pic')){st.play=!st.play;btn(st);return}
+  if(e.target.closest('.sp')){st.speed=st.speed<1?1:.5;btn(st);if(st.m)stopMusic(st);return}
+  if(e.target.closest('.mu')){toggleMusic(st);return}
+  const b=e.target.closest('.done');if(!b)return;
+  done.has(b.dataset.id)?done.delete(b.dataset.id):done.add(b.dataset.id);
+  try{localStorage.setItem('dance15-done',JSON.stringify([...done]))}catch(err){}
+  paint();
+});
+
+const showPlan=i=>{
+  combo[cur-1]=i;const p=STG[cur-1].plan[i];let t=0;
+  $('#stages').innerHTML=STG[cur-1].plan.map((q,j)=>`<button data-i="${j}" aria-pressed="${j===i}">${q.n}</button>`).join('');
+  $('#sdesc').textContent=p.d;
+  const r=$('#route');r.style.setProperty('--n',p.ids.length);
+  r.innerHTML=p.ids.map((id,j)=>{const d=byId[id],ph=j===0?'热身':j===p.ids.length-1?'收尾':'跳舞',row=`<li><span class="t">${t}:00</span><div class="mini" style="background:${d.c}">${mini(d,d.n)}</div><div class="nm"><span class="ph">${ph}</span><a href="#d-${id}">${d.n}</a><span class="du">约 2 分钟</span></div></li>`;t+=2;return row}).join('');
+  $('#total').textContent=`共约 ${t} 分钟`;
+};
+$('#stages').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPlan(+b.dataset.i)});
+
+$('#agrid').innerHTML=STG.map((s,i)=>`<button class="age" type="button" data-a="${i+1}" aria-pressed="false"><b class="disp">${s.n}</b><span>${s.m} · ${D.filter(d=>d.ag.includes(i+1)).length} 支舞</span><em>${s.e}</em></button>`).join('');
+const setStage=n=>{
+  cur=n;const s=STG[n-1];
+  document.querySelectorAll('.age').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===n));
+  $('#curAge').textContent=s.n;
+  $('#canH').textContent=`${s.n}（${s.m}）大多能做到`;
+  $('#canList').innerHTML=s.can.map(x=>`<li>${x}</li>`).join('');
+  $('#canNot').textContent=s.not;
+  $('#docList').innerHTML=s.doc.map(x=>`<li>${x}</li>`).join('');
+  $('#nextH').textContent=s.nh;
+  $('#nextList').innerHTML=s.next.map(x=>`<li>${x}</li>`).join('');
+  const ng=$('#nextGo');if(n<3){ng.hidden=false;ng.href='#age'+(n+1);ng.textContent=`去看 ${STG[n].n} 的舞`}else ng.hidden=true;
+  let c=0;S.forEach((st,i)=>{const on=st.d.ag.includes(n);st.el.hidden=!on;st.el.style.order=st.d.role==='收尾'?99:st.d.role==='热身'?0:i+1;if(on)c++});
+  $('#dHead').textContent=`${s.n}：${c} 支舞，看动画学`;
+  showPlan(combo[n-1]);paint();
+  try{localStorage.setItem('dance-age',n)}catch(e){}
+};
+$('#agrid').addEventListener('click',e=>{const b=e.target.closest('.age');if(!b)return;setStage(+b.dataset.a);try{history.replaceState(null,'','#age'+b.dataset.a)}catch(err){}});
+const fromHash=()=>{const m=location.hash.match(/^#age([123])$/);return m?+m[1]:0};
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n){setStage(n);$('#dances').scrollIntoView()}});
+let start=fromHash();
+if(!start){try{start=+localStorage.getItem('dance-age')||1}catch(e){start=1}}
+setStage(Math.min(3,Math.max(1,start)));
+
+const flags=Array.from({length:14},(_,i)=>{const t=i/13,x=20+i*46,y=(1-t)**2*24+2*(1-t)*t*70+t**2*24,c=[DRESS,'#f5a300',TOP,BOW,'#7b61ff'][i%5];return `<path d="M${f(x-14)} ${f(y)}L${f(x+14)} ${f(y)}L${f(x)} ${f(y+26)}Z" fill="${c}"/>`}).join('');
+$('#scene').innerHTML=`<svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMax slice">
+  <path d="M0 24Q320 70 640 24" stroke="${INK}" stroke-width="2" fill="none"/>${flags}
+  <rect y="236" width="640" height="64" fill="#ffe27a"/>
+  <ellipse cx="335" cy="260" rx="260" ry="30" fill="#ff9fb6"/><ellipse cx="335" cy="260" rx="228" ry="21" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 9"/>
+  <g transform="translate(132 254)"><ellipse rx="48" ry="9" fill="rgba(34,27,58,.16)"/><path d="M-40 -52v44a40 10 0 0 0 80 0v-44z" fill="${TOP}"/><path d="M-40 -52v44a40 10 0 0 0 40 9.8v-44z" fill="#1d3fbf"/><path d="M-36 -40l9 20 9-20 9 20 9-20 9 20 9-20 9 20 9-20" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><ellipse cy="-52" rx="40" ry="10" fill="#e4ebff" stroke="#1d3fbf" stroke-width="3"/><path d="M-34 -92L4 -58M34 -96L-2 -60" stroke="#b8612a" stroke-width="6" stroke-linecap="round"/><circle cx="-34" cy="-92" r="7" fill="${BOW}"/><circle cx="34" cy="-96" r="7" fill="${BOW}"/></g>
+  <path d="M520 256c10-14 26-2 38-12s24-6 34 4l-6 12c-12-6-22 4-34 0s-22 6-32-4z" fill="${BOW}" opacity=".8"/>
+  ${sh(290,44,252)}${sh(380,30,252)}<g id="hfig"></g>
+  <g id="notes">${note(206,118,DRESS)}${note(236,70,TOP,.9)}${note(470,92,'#7b61ff')}${note(548,148,DRESS,.85)}</g>
+</svg>`;
+const hfig=document.getElementById('hfig');
+const drawHero=b=>{const w=sn(PI*b),v=sn(PI*(b-.3));
+  const A=person({kind:'ad',x:290,y:250,s:1.4,sq:.3*dn(b),al:[150+15*w,170],ar:40});
+  const K=person({x:380,y:250,s:1.55,sq:.1+.35*dn(b-.3),al:125,ar:150+20*v});
+  hfig.innerHTML=join(A.r,K.l,11)+A.svg+K.svg};
+drawHero(0);
+
+let tm=null,bpm=100,n=0,frz=false,frozen=false,flip=0,on=false,hb=0,hacc=0,heroVis=true;
+const pad=$('#pad'),padT=$('#padT'),padB=$('#padB'),stat=$('#stat'),hint=$('#hint');
+const show=()=>{
+  if(!on){stat.textContent='点鼓开始';stat.className='disp stat';padT.textContent='开始';return}
+  padT.textContent='停止';
+  stat.textContent=frozen?'停！木头人':'跳！';stat.className=frozen?'disp stat stop':'disp stat';
+};
+const hit=acc=>{
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(acc?190:150,t);o.frequency.exponentialRampToValueAtTime(48,t+.18);
+  g.gain.setValueAtTime(acc?.95:.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);
+  o.connect(g);g.connect(mg);o.start(t);o.stop(t+.32);
+  if(acc){const c=ac.createOscillator(),h=ac.createGain();c.type='triangle';c.frequency.value=880;h.gain.setValueAtTime(.16,t);h.gain.exponentialRampToValueAtTime(.001,t+.08);c.connect(h);h.connect(mg);c.start(t);c.stop(t+.1)}
+};
+const tick=()=>{
+  const now=performance.now();
+  if(frz&&now>=flip){frozen=!frozen;flip=now+(frozen?2200+Math.random()*1800:4000+Math.random()*5000);show()}
+  if(frozen)return;
+  hit(n%4===0);n++;hb=Math.round(hb);
+  const ns=document.getElementById('notes');
+  pad.classList.add('hit');ns&&ns.classList.add('bop');
+  setTimeout(()=>{pad.classList.remove('hit');ns&&ns.classList.remove('bop')},110);
+};
+const run=()=>{clearInterval(tm);tm=setInterval(tick,60000/bpm)};
+pad.addEventListener('click',()=>{
+  try{
+    if(on){on=false;clearInterval(tm);frozen=false;show();return}
+    if(!ensureAC())throw new Error('no audio');S.forEach(x=>{if(x.mOn){x.mOn=false;btnM(x)}});
+    on=true;n=0;frozen=false;flip=performance.now()+4000+Math.random()*4000;show();tick();run();
+  }catch(e){on=false;clearInterval(tm);stat.textContent='放不出声音';hint.textContent='可以改用手机里的儿歌，手动按暂停。'}
+});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  bpm=+b.dataset.b;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  padB.textContent=`${bpm} 拍/分`;if(on)run();
+}));
+$('#frz').addEventListener('change',e=>{
+  frz=e.target.checked;frozen=false;flip=performance.now()+3000+Math.random()*3000;show();
+  hint.textContent=frz?'鼓声一停，就一起定住！':'跟着鼓点颠一颠、拍拍手';
+});
+
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.id==='scene')heroVis=e.isIntersecting;else{const st=S.find(x=>x.el.contains(e.target));if(st)st.vis=e.isIntersecting}}),{threshold:.1});
+  io.observe($('#scene'));S.forEach(st=>io.observe(st.el.querySelector('.pic')));
+}else S.forEach(st=>st.vis=true);
+
+let last=performance.now();
+const loop=now=>{
+  const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
+  for(const st of S){
+    const act=st.mOn&&st.play&&st.vis&&!st.el.hidden;
+    if(act&&!st.m)startMusic(st);else if(!act&&st.m)stopMusic(st);
+    if(!st.play||!st.vis||st.el.hidden)continue;
+    if(st.m)sched(st);else st.t=(st.t+dt*st.d.bpm/60*st.speed)%16;
+    st.acc+=dt;if(st.acc>=1/30){draw(st,st.acc);st.acc=0}
+  }
+  if(heroVis&&!RM&&!(on&&frozen)){hb+=dt*bpm/60;hacc+=dt;if(hacc>=1/30){drawHero(hb);hacc=0}}
+  requestAnimationFrame(loop);
+};
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

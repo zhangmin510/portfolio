@@ -1,7 +1,7 @@
 {
   "version": 1,
   "basePath": "/panoramas/",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-06",
   "vendors": [
     {
       "file": "chart.umd.min.js",
@@ -16,6 +16,22 @@
     }
   ],
   "pages": [
+    {
+      "slug": "toddler-dance",
+      "title": "1–3岁宝宝律动舞",
+      "subtitle": "跟着动画和鼓点，和宝宝一起跳舞",
+      "description": "按年龄挑选 23 支亲子律动舞。看慢动作学姿势，跟着伴奏唱四句口令，再按热身、跳舞、收尾的顺序练一组，记下宝宝学会的舞。",
+      "category": "生活与成长",
+      "tags": [
+        "亲子陪伴",
+        "律动舞",
+        "儿歌",
+        "节拍练习"
+      ],
+      "source": "src/panoramas/toddler-dance.html",
+      "updatedAt": "2026-12-06",
+      "sourceSha256": "22c50cb731120176ba28948dba795ea49ab48de82542cfedaa552cb802fc21ae"
+    },
     {
       "slug": "us-congress",
       "title": "美国国会运作与听证全景图",
