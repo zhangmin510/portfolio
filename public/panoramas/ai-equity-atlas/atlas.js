@@ -372,6 +372,18 @@ try {
   const data = await res.json()
   prepare(data)
   prepareFunds(data.instruments || [])
+  // Keep searches entered before the listing and fund data arrived.
+  const url = new URL(location.href)
+  for (const [field, param] of [['query', 'q'], ['evidence', 'evidence']]) {
+    if ($(field).value) {
+      url.searchParams.set(param, $(field).value)
+      url.searchParams.delete('page')
+    }
+  }
+  if (url.href !== location.href) history.replaceState(history.state, '', url)
+  fundState.q = $('fund-query').value
+  fundState.market = $('fund-market').value
+  fundState.type = $('fund-type').value
   renderFunds()
   renderOverview()
   renderMatrix()

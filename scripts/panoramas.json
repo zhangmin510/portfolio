@@ -77,7 +77,7 @@
       ],
       "source": "src/panoramas/fed-rate-cycles.html",
       "updatedAt": "2026-12-10",
-      "sourceSha256": "0656a2df4bdddf2fedc02afa118c99af10656290d2b5e4bd113a8e950800fefc",
+      "sourceSha256": "73a6fe4ade97d45353f8bdab011062cd90696fbf89da7c80f723a1f071be6ac0",
       "updateSummary": "补入 12 月 9 日的表决与执行说明，区分目标区间和准备金利率，标明资产走势尚未覆盖这次调息。"
     },
     {
@@ -265,7 +265,7 @@
       ],
       "source": "src/panoramas/ai-equity-atlas.html",
       "updatedAt": "2026-12-10",
-      "sourceSha256": "f16a05c41ef5fbd076f4d2f8e4547c0556d0270293fe4db6d51e29d4c632e30f",
+      "sourceSha256": "0eb44a83f7327348f3e7ab24578507f8e781444a9a1cb73fb770c49ab965bac5",
       "updateSummary": "核对三地挂牌资料，更新 17 只美股 ETF、10 只港股 ETF 的持仓，以及沪深 186 只 ETF 与 54 个关联指数的资料。"
     },
     {
@@ -316,7 +316,7 @@
       ],
       "source": "src/panoramas/model-benchmark-atlas.html",
       "updatedAt": "2026-12-10",
-      "sourceSha256": "8b6beaf5274787494212c76243a90b4c11c74772427d2438c8c32f52a9c53e49",
+      "sourceSha256": "b96e76e739edba231b69e828e6aaf8c2257cb6752c4b79d631bf7142a8ad320b",
       "updateSummary": "补录 Nano Banana 3 模型卡的文字渲染、透明背景、分层 SVG 和图层拆分评测，共收录 163 项基准。"
     },
     {

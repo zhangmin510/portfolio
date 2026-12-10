@@ -207,6 +207,13 @@ async function init() {
   $('total-bench').textContent=entries.length;
   $('total-uses').textContent=uses.length;
   $('total-report').textContent=unique(uses.map(u=>u.url.split('#')[0])).length;
+  // A reader may have searched or chosen a filter while records.json was loading.
+  // Merge only those selections so links with other filters still work.
+  const url = new URL(location.href);
+  for (const key of ['query', 'provider', 'year']) {
+    if ($(key).value) url.searchParams.set(key, $(key).value.trim());
+  }
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
   matrix(); bind(); syncLocation();
 }
 init().catch(()=>{
