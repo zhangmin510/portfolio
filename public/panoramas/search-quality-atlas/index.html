@@ -1,0 +1,3123 @@
+<!doctype html>
+<html lang="zh-CN" class="theme-light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中美搜索产品评测全景图 · 张敏</title>
+    <meta
+      name="description"
+      content="百度、Google、微信搜一搜、Bing 和联网 AI 如何判断搜索质量？并排查看产品评测、人工标注、线上实验与原始资料，动手试算排名和引文指标。"
+    />
+    <meta name="theme-color" content="#102c29" />
+    <link rel="canonical" href="https://zhangmin.name/panoramas/search-quality-atlas/" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" />
+    <meta property="og:title" content="中美搜索产品评测全景图" />
+    <meta property="og:description" content="逐项对照中美搜索产品怎样出题、怎样判分，以及怎样用真实流量验证。" />
+    <script src="/panoramas/vendor/chart.umd.min.js"></script>
+    <script>
+      if (window.Chart) Chart.defaults.animation = false;
+    </script>
+    <script src="/panoramas/vendor/html-to-image.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        interpolate-size: allow-keywords;
+      } /* Enable smooth height:auto transitions (Chrome 129+) */
+
+      /* ===== THEMES (class-based ONLY — no @media prefers-color-scheme) ===== */
+      html.theme-dark {
+        --bg: #0a0a0a;
+        --surface: #141414;
+        --surface-hover: #1c1c1c;
+        --border: rgba(255, 255, 255, 0.04);
+        --text: #ededed;
+        --text-secondary: #888;
+        --accent: #3b82f6;
+        --accent-secondary: #8b5cf6;
+        --positive: #10b981;
+        --negative: #f43f5e;
+        --warning: #f59e0b;
+      }
+      html.theme-light {
+        --bg: #fafaf9;
+        --surface: #ffffff;
+        --surface-hover: #f5f5f4;
+        --border: rgba(0, 0, 0, 0.06);
+        --text: #0f172a;
+        --text-secondary: #64748b;
+        --accent: #2563eb;
+        --accent-secondary: #7c3aed;
+        --positive: #059669;
+        --negative: #e11d48;
+        --warning: #d97706;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        letter-spacing: -0.01em;
+        font-feature-settings: "cv11", "ss01";
+        transition:
+          background 0.3s,
+          color 0.3s;
+        scrollbar-gutter: stable;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        color: var(--text);
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        text-wrap: balance;
+      }
+      h1 {
+        font-weight: 700;
+      }
+      h2 {
+        font-weight: 600;
+      }
+      body,
+      p,
+      li,
+      td,
+      th,
+      span,
+      label {
+        font-weight: 400;
+      }
+      p,
+      li,
+      td,
+      th,
+      span,
+      label {
+        color: var(--text);
+      }
+      .text-secondary {
+        color: var(--text-secondary);
+      }
+
+      /* ===== CARD ===== */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 24px;
+        transition: box-shadow 0.2s ease;
+      }
+      .card:hover {
+        box-shadow:
+          0 0 0 1px var(--border),
+          0 8px 16px rgba(0, 0, 0, 0.08);
+      }
+
+      /* ===== ANIMATIONS (CSS-first — always reliable) ===== */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .animate {
+        animation: fadeInUp 0.6s ease-out both;
+      }
+      .animate.delay-1 {
+        animation-delay: 0.1s;
+      }
+      .animate.delay-2 {
+        animation-delay: 0.2s;
+      }
+      .animate.delay-3 {
+        animation-delay: 0.3s;
+      }
+      .animate.delay-4 {
+        animation-delay: 0.4s;
+      }
+      .animate.delay-5 {
+        animation-delay: 0.5s;
+      }
+      .animate.delay-6 {
+        animation-delay: 0.6s;
+      }
+
+      /* Scroll-triggered: JS adds .reveal, then .visible on scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ===== PRINT ===== */
+      @media print {
+        body {
+          background: white !important;
+          color: black !important;
+        }
+        .viz-menu,
+        .reveal {
+          display: revert;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .card {
+          break-inside: avoid;
+          border: 1px solid #ddd;
+          box-shadow: none;
+        }
+        * {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+      }
+      @page {
+        margin: 1in;
+        @bottom-center {
+          content: "Page " counter(page);
+          font-size: 9pt;
+          color: #666;
+        }
+      }
+
+      /* ===== MENU ===== */
+      .viz-menu {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 9999;
+      }
+      .viz-menu-toggle {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(12px);
+        transition: all 0.2s;
+      }
+      .viz-menu-toggle:hover {
+        background: var(--surface-hover);
+      }
+      .viz-menu-dropdown {
+        position: absolute;
+        top: 52px;
+        right: 0;
+        min-width: 200px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: all 0.2s;
+        backdrop-filter: blur(16px);
+      }
+      .viz-menu-dropdown.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .viz-menu-dropdown button {
+        width: 100%;
+        padding: 10px 14px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text);
+        font-size: 14px;
+        font-family: inherit;
+        cursor: pointer;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: background 0.15s;
+      }
+      .viz-menu-dropdown button:hover {
+        background: var(--surface-hover);
+      }
+
+      /* ===== SKIP TO CONTENT (accessibility) ===== */
+      .skip-to-content {
+        position: absolute;
+        top: -40px;
+        left: 6px;
+        background: var(--accent);
+        color: white;
+        padding: 8px 12px;
+        text-decoration: none;
+        border-radius: 4px;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.2s;
+        z-index: 10000;
+      }
+      .skip-to-content:focus {
+        top: 6px;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* ===== DETAILS ACCORDION (Chrome 120+ exclusive, 131+ animated) ===== */
+      main details {
+        overflow: hidden;
+      }
+      main details summary {
+        cursor: pointer;
+        list-style: none;
+      }
+      main details summary::-webkit-details-marker {
+        display: none;
+      }
+      main ::details-content {
+        transition:
+          block-size 0.3s ease,
+          opacity 0.3s ease;
+        block-size: 0;
+        opacity: 0;
+        overflow: hidden;
+      }
+      main details[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+
+      /* ===== POPOVER (Chrome 114+, zero-JS tooltips/panels) ===== */
+      [popover] {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px;
+        max-width: 320px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        color: var(--text);
+      }
+      [popover]::backdrop {
+        background: rgba(0, 0, 0, 0.3);
+      }
+
+      html.theme-light {
+        --bg: #f7f6f0;
+        --surface: #fffef9;
+        --surface-hover: #e9eee5;
+        --text: #182d2a;
+        --text-secondary: #4d625c;
+        --border: #c9d1c6;
+        --accent: #00604f;
+        --accent-secondary: #9a4432;
+        --positive: #22754e;
+        --negative: #934936;
+        --warning: #8b650c;
+      }
+      html.theme-dark {
+        --bg: #142321;
+        --surface: #1c2b28;
+        --surface-hover: #2a3c37;
+        --text: #eff2e7;
+        --text-secondary: #b5c5be;
+        --border: #425650;
+        --accent: #8addbb;
+        --accent-secondary: #f2ac92;
+        --positive: #8addbb;
+        --negative: #f2ac92;
+        --warning: #e0c372;
+      }
+      body {
+        font-family: Inter, "PingFang SC", "Microsoft Yahei", system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      .shell {
+        width: min(1184px, calc(100% - 88px));
+        margin-inline: auto;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 4px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid #c58927;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        text-wrap: initial;
+      }
+      .mast {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 23px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 720;
+        text-decoration: none;
+        letter-spacing: 0.06em;
+      }
+      .brand-icon {
+        width: 31px;
+        height: 30px;
+        background: var(--accent);
+        border-radius: 6px;
+        display: inline-grid;
+        place-items: center;
+        position: relative;
+      }
+      .brand-icon:before {
+        content: "";
+        display: block;
+        width: 12px;
+        height: 12px;
+        border: 2px solid var(--bg);
+        border-radius: 50%;
+        transform: translate(-2px, -2px);
+      }
+      .brand-icon:after {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 2px;
+        background: var(--bg);
+        transform: translate(6px, 6px) rotate(44deg);
+      }
+      .edition {
+        margin-right: 48px;
+        font:
+          12px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.065em;
+        color: var(--text-secondary);
+      }
+      .edition b {
+        opacity: 0.48;
+      }
+      body .viz-menu,
+      body:has(> .portfolio-navigation[data-placement="page"]) .viz-menu {
+        position: absolute;
+        top: 19px;
+        right: max(14px, calc((100vw - 1184px) / 2));
+        z-index: 100;
+      }
+      body:has(> .portfolio-navigation[data-placement="page"]) .viz-menu {
+        top: 63px;
+      }
+      .viz-menu-toggle {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: transparent;
+        border-color: var(--border);
+      }
+      .viz-menu-dropdown {
+        top: 42px;
+        box-shadow: 0 8px 28px #152c2826;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.06fr 1fr;
+        gap: clamp(26px, 6vw, 100px);
+        padding-block: 58px 63px;
+        align-items: center;
+      }
+      .eyeline,
+      .eyeline span {
+        font:
+          650 12px/1.4 Inter,
+          "PingFang SC",
+          sans-serif;
+        letter-spacing: 0.15em;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .eyeline i {
+        width: 23px;
+        height: 2px;
+        background: var(--accent);
+      }
+      h1 {
+        font:
+          730 clamp(56px, 6.4vw, 91px)/1.09 "Songti SC",
+          "STSong",
+          "Noto Serif CJK SC",
+          serif;
+        letter-spacing: -0.055em;
+        margin: 19px 0 23px;
+      }
+      h1 span {
+        color: var(--accent);
+        font: inherit;
+      }
+      .intro {
+        color: var(--text-secondary);
+        max-width: 34em;
+        font-size: 17px;
+        line-height: 1.95;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-top: 26px;
+      }
+      .cta,
+      .plainlink {
+        font-size: 14px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        padding: 10px 17px;
+        background: var(--text);
+        color: var(--bg);
+        border-radius: 5px;
+      }
+      .cta span {
+        color: inherit;
+      }
+      .cta:hover {
+        background: var(--accent);
+      }
+      .plainlink:hover,
+      .end a:hover {
+        text-decoration: underline;
+      }
+      .instrument {
+        background: #102c29;
+        color: #eef6eb;
+        padding: 23px 27px 20px;
+        border: 1px solid #294943;
+        border-radius: 14px;
+        min-width: 0;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 0 -3px #84998530;
+      }
+      .inst-head {
+        border-bottom: 1px solid #3b534d;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 12px;
+      }
+      .inst-head span {
+        color: #a7c9bc;
+        font:
+          600 11px/1.6 ui-monospace,
+          "PingFang SC",
+          monospace;
+        letter-spacing: 0.12em;
+      }
+      .live-dot {
+        background: #d8ed9b;
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+      .instrument h2 {
+        margin-top: 17px;
+        font-size: clamp(19px, 2.15vw, 29px);
+        color: #f0f6e8;
+        letter-spacing: -0.035em;
+      }
+      .chart-wrap {
+        height: 138px;
+        width: 100%;
+        position: relative;
+        margin: 17px 0 10px;
+      }
+      .chart-response {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        border-top: 1px solid #3b534d;
+        padding-top: 10px;
+      }
+      .chart-read {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .chart-read strong {
+        color: #dbed9f;
+        font:
+          550 35px/1.2 ui-monospace,
+          monospace;
+        letter-spacing: -0.07em;
+      }
+      .chart-read span,
+      .position-control label,
+      .instrument figcaption {
+        color: #b6c9bd;
+        font-size: 11px;
+      }
+      .position-control {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 112px;
+      }
+      .position-control label {
+        color: #e5eee0;
+      }
+      .position-control input {
+        max-width: 140px;
+        width: 100%;
+        cursor: pointer;
+        accent-color: #d4eba0;
+      }
+      .instrument figcaption {
+        display: block;
+        margin-top: 10px;
+        line-height: 1.65;
+      }
+      .indexbar {
+        border-block: 1px solid var(--border);
+      }
+      .indexbar > div {
+        display: flex;
+        align-items: center;
+        gap: clamp(12px, 3vw, 40px);
+        min-height: 52px;
+      }
+      .index-name {
+        font-size: 12px;
+        color: var(--text-secondary);
+        padding-right: 22px;
+        border-right: 1px solid var(--border);
+        letter-spacing: 0.08em;
+      }
+      .indexbar a {
+        display: inline-block;
+        font-size: 14px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+      }
+      .indexbar a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+      .chapter {
+        padding-top: 66px;
+        scroll-margin-top: 49px;
+      }
+      .sectionhead {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 23px;
+      }
+      .sectionhead > p {
+        max-width: 34em;
+        width: 43%;
+        color: var(--text-secondary);
+        font-size: 14px;
+        line-height: 1.85;
+      }
+      .chapter h2 {
+        font-weight: 680;
+        font-size: clamp(29px, 3vw, 43px);
+        line-height: 1.25;
+        letter-spacing: -0.045em;
+      }
+      .sectionhead h2 {
+        margin-top: 9px;
+      }
+      .presets,
+      .filters,
+      .filter-group,
+      .key,
+      .pair-foot {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .presets {
+        gap: 7px;
+        margin-bottom: 14px;
+      }
+      .presets button,
+      .filter-group button {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface);
+        padding: 6px 13px;
+        color: var(--text-secondary);
+        font-weight: 570;
+        font-size: 13px;
+      }
+      .presets button:hover,
+      .presets button[aria-pressed="true"],
+      .filter-group button:hover,
+      .filter-group button[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--bg);
+      }
+      .pair-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .pair-rows {
+        display: contents;
+      }
+      .pair-title {
+        padding: 19px 23px;
+        background: var(--surface-hover);
+        min-width: 0;
+        border-top: 3px solid var(--accent);
+      }
+      .pair-title.side-b {
+        border-top-color: var(--accent-secondary);
+        border-left: 1px solid var(--border);
+      }
+      .pair-title label,
+      .pair-title small {
+        display: block;
+        color: var(--text-secondary);
+        font-size: 12px;
+      }
+      .pair-title label {
+        font-weight: 700;
+      }
+      .pair-title select {
+        max-width: 100%;
+        background: transparent;
+        color: var(--text);
+        font-weight: 650;
+        border: 0;
+        border-radius: 0;
+        font-size: clamp(18px, 2vw, 26px);
+        margin: 3px 0;
+        letter-spacing: -0.045em;
+        padding-right: 4px;
+      }
+      select option {
+        background: var(--surface);
+        color: var(--text);
+      }
+      .row-label {
+        grid-column: 1/-1;
+        padding: 6px 22px;
+        background: var(--bg);
+        color: var(--text-secondary);
+        border-top: 1px solid var(--border);
+        font-size: 11px;
+        font-weight: 720;
+        letter-spacing: 0.08em;
+      }
+      .row-cell {
+        font-size: 14px;
+        line-height: 1.85;
+        border-top: 1px solid var(--border);
+        padding: 13px 22px;
+        color: var(--text);
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .row-cell.right {
+        border-left: 1px solid var(--border);
+      }
+      .row-cell.summary {
+        font-weight: 650;
+        color: var(--accent);
+      }
+      .row-cell.right.summary {
+        color: var(--accent-secondary);
+      }
+      .src-link {
+        display: block;
+        margin: 3px 0;
+        font-size: 13px;
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      .src-link small {
+        font-size: 0.85em;
+        color: var(--text-secondary);
+      }
+      .pair-foot {
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .pair-foot span,
+      .aside-note,
+      .filters label,
+      #matrixCount {
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+      .filters {
+        gap: 14px;
+      }
+      .filter-group {
+        gap: 4px;
+      }
+      .filter-group button {
+        padding: 6px 11px;
+      }
+      .select-filter select {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface);
+        color: var(--text);
+        padding: 5px;
+        font-size: 13px;
+      }
+      #matrixCount {
+        margin-left: auto;
+      }
+      .key {
+        gap: 16px;
+        margin: 17px 0 12px;
+      }
+      .key span {
+        font-size: 12px;
+        color: var(--text-secondary);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .mark {
+        width: 9px;
+        height: 9px;
+        display: inline-block;
+        flex: 0 0 auto;
+      }
+      .mark.official {
+        background: var(--accent);
+        border-radius: 50%;
+      }
+      .mark.study {
+        border: 2px solid var(--accent);
+        border-radius: 50%;
+      }
+      .mark.audit {
+        border: 2px solid var(--accent-secondary);
+        transform: rotate(45deg);
+        width: 8px;
+        height: 8px;
+      }
+      .mark.none {
+        height: 1px;
+        background: var(--text-secondary);
+      }
+      .matrix-box,
+      .source-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .matrix-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        table-layout: fixed;
+      }
+      .matrix-table th:first-child {
+        width: 35%;
+      }
+      .matrix-table th,
+      .matrix-table td {
+        padding: 11px 14px;
+      }
+      .matrix-table th {
+        background: var(--surface-hover);
+        font-size: 12px;
+        color: var(--text-secondary);
+        font-weight: 650;
+      }
+      .matrix-table th span {
+        color: inherit;
+        font: inherit;
+      }
+      .matrix-table tbody tr:not(:last-child) {
+        border-bottom: 1px solid var(--border);
+      }
+      .matrix-table tbody tr:hover {
+        background: var(--bg);
+      }
+      .mproduct {
+        display: block;
+        border: 0;
+        background: none;
+        color: var(--text);
+        text-align: left;
+        font-weight: 680;
+        line-height: 1.4;
+        font-size: 15px;
+        padding: 0;
+        overflow-wrap: anywhere;
+      }
+      .mproduct:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+      .mproduct small {
+        display: block;
+        margin-top: 2px;
+        color: var(--text-secondary);
+        font-weight: 400;
+        font-size: 11px;
+      }
+      .signal {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        white-space: nowrap;
+        color: var(--text-secondary);
+      }
+      .aside-note {
+        padding: 12px 0;
+        line-height: 1.85;
+      }
+      #matrixEmpty {
+        padding: 20px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .bench-grid {
+        display: grid;
+        grid-template-columns: minmax(210px, 0.65fr) minmax(0, 1.35fr);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+      .bench-list {
+        display: grid;
+        align-content: start;
+        border-right: 1px solid var(--border);
+      }
+      .bench-list button {
+        line-height: 1.5;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 16px;
+        text-align: left;
+      }
+      .bench-list button:last-child {
+        border-bottom: 0;
+      }
+      .bench-list button:hover,
+      .bench-list button[aria-pressed="true"] {
+        color: var(--accent);
+        background: var(--surface-hover);
+        box-shadow: inset 3px 0 var(--accent);
+      }
+      .bench-list button span {
+        font-size: 11px;
+        display: block;
+        color: var(--text-secondary);
+      }
+      .bench-reader {
+        padding: clamp(18px, 3vw, 34px);
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .bench-reader .stamp {
+        font:
+          600 12px/1.5 ui-monospace,
+          monospace;
+        color: var(--accent);
+      }
+      .bench-reader h3 {
+        font-size: clamp(23px, 2.5vw, 32px);
+        margin: 8px 0 19px;
+      }
+      .bench-reader dl {
+        display: grid;
+        row-gap: 6px;
+      }
+      .bench-reader dt {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .bench-reader dd {
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 6px;
+      }
+      .bench-reader .src-link {
+        margin-top: 18px;
+      }
+      .source-list details {
+        border-bottom: 1px solid var(--border);
+      }
+      .source-list details:last-child {
+        border-bottom: 0;
+      }
+      .source-list summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        gap: 10px;
+      }
+      .source-list summary:hover {
+        background: var(--surface-hover);
+      }
+      .source-list summary span {
+        display: inline-block;
+        flex-shrink: 0;
+        color: var(--text-secondary);
+        font-weight: 450;
+        font-size: 12px;
+      }
+      .source-list details > div {
+        padding: 2px 18px 14px;
+      }
+      .source-list .src-link {
+        margin: 7px 0;
+      }
+      .end {
+        border-top: 1px solid var(--border);
+        margin-top: 55px;
+        padding-block: 20px 36px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+      }
+      .end span {
+        color: var(--text-secondary);
+      }
+      #top {
+        scroll-margin-top: 54px;
+      }
+      @media (max-width: 850px) {
+        .shell {
+          width: calc(100% - 48px);
+        }
+        .hero {
+          gap: 26px;
+          padding-block: 39px;
+        }
+        .hero h1 {
+          font-size: clamp(49px, 8.6vw, 76px);
+        }
+        .instrument {
+          padding: 18px;
+        }
+        .intro {
+          font-size: 15px;
+        }
+        .sectionhead > p {
+          width: 40%;
+        }
+        .chapter {
+          padding-top: 50px;
+        }
+      }
+      @media (max-width: 650px) {
+        .shell {
+          width: calc(100% - 32px);
+        }
+        .mast {
+          padding: 14px 0;
+        }
+        .brand {
+          font-size: 14px;
+        }
+        .edition {
+          font-size: 10px;
+          margin-right: 40px;
+        }
+        .brand-icon {
+          width: 26px;
+          height: 26px;
+        }
+        body .viz-menu {
+          top: 12px;
+          right: 16px;
+        }
+        body:has(> .portfolio-navigation[data-placement="page"]) .viz-menu {
+          top: 56px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          padding-top: 28px;
+          padding-bottom: 26px;
+          gap: 24px;
+        }
+        .hero h1 {
+          font-size: clamp(50px, 11vw, 66px);
+          margin: 12px 0 13px;
+        }
+        .intro {
+          line-height: 1.8;
+        }
+        .hero-actions {
+          margin-top: 16px;
+        }
+        .instrument {
+          padding: 15px;
+          border-radius: 9px;
+        }
+        .instrument h2 {
+          margin-top: 11px;
+        }
+        .chart-wrap {
+          height: 112px;
+          margin-block: 9px;
+        }
+        .chart-read strong {
+          font-size: 28px;
+        }
+        .index-name {
+          display: none;
+        }
+        .indexbar > div {
+          min-height: 43px;
+          justify-content: space-between;
+          gap: 5px;
+        }
+        .indexbar a {
+          font-size: 12px;
+        }
+        .sectionhead {
+          display: block;
+          margin-bottom: 16px;
+        }
+        .sectionhead > p {
+          width: auto;
+          max-width: none;
+          margin-top: 10px;
+        }
+        .chapter {
+          padding-top: 38px;
+        }
+        .chapter h2 {
+          font-size: 29px;
+        }
+        .presets {
+          gap: 5px;
+        }
+        .presets button {
+          font-size: 11px;
+          padding: 5px 7px;
+        }
+        .pair-title {
+          padding: 13px 10px;
+        }
+        .row-label {
+          padding: 5px 10px;
+        }
+        .row-cell {
+          padding: 10px;
+          font-size: 13px;
+          line-height: 1.75;
+        }
+        .pair-foot span {
+          font-size: 11px;
+        }
+        .filters {
+          gap: 8px;
+        }
+        .key {
+          gap: 10px;
+        }
+        .key span {
+          font-size: 11px;
+        }
+        .filter-group button {
+          padding: 5px 7px;
+        }
+        .matrix-table td,
+        .matrix-table th {
+          padding: 8px 4px;
+          text-align: center;
+        }
+        .matrix-table td:first-child,
+        .matrix-table th:first-child {
+          text-align: left;
+          padding-left: 8px;
+        }
+        .matrix-table th:first-child {
+          width: 34%;
+        }
+        .matrix-table th span {
+          display: block;
+        }
+        .mproduct {
+          font-size: 13px;
+        }
+        .mproduct small {
+          font-size: 10px;
+        }
+        .signal {
+          font-size: 10px;
+          gap: 3px;
+        }
+        .bench-grid {
+          display: block;
+        }
+        .bench-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+        }
+        .bench-list button {
+          padding: 8px 10px;
+          font-size: 12px;
+        }
+        .bench-list button:nth-child(odd) {
+          border-right: 1px solid var(--border);
+        }
+        .bench-list button span {
+          font-size: 10px;
+        }
+        .end {
+          flex-wrap: wrap;
+        }
+        .instrument figcaption {
+          font-size: 10px;
+        }
+      }
+      @media (max-width: 375px) {
+        body {
+          overflow-x: hidden;
+        }
+        .key {
+          gap: 7px;
+        }
+        .signal .mark {
+          display: none;
+        }
+        .chart-read {
+          gap: 3px;
+        }
+        .chart-read span {
+          font-size: 10px;
+        }
+        .pair-title select {
+          font-size: 16px;
+        }
+        .source-list summary {
+          padding: 10px;
+        }
+      }
+      @media print {
+        .viz-menu,
+        .hero-actions,
+        .presets,
+        .indexbar,
+        .pair-foot,
+        .filters,
+        .end a {
+          display: none !important;
+        }
+        .shell {
+          width: 100%;
+        }
+        .hero {
+          padding-block: 12px;
+        }
+        .chapter {
+          padding-top: 24px;
+        }
+        .instrument {
+          print-color-adjust: exact;
+        }
+        .pair-grid,
+        .matrix-box,
+        .source-list {
+          overflow: visible;
+        }
+        .sectionhead {
+          break-after: avoid;
+        }
+        .pair-title select {
+          appearance: none;
+        }
+        .source-list details::details-content {
+          display: block;
+          content-visibility: visible;
+          block-size: auto;
+          opacity: 1;
+        }
+      }
+      .glossary {
+        margin-top: 12px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 14px 16px;
+        background: var(--surface);
+      }
+      .glossary summary {
+        font-weight: 650;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .glossary dl {
+        display: grid;
+        grid-template-columns: minmax(170px, 0.57fr) 1.43fr;
+        gap: 0;
+        margin-top: 12px;
+      }
+      .glossary dt,
+      .glossary dd {
+        padding: 10px 4px;
+        border-top: 1px solid var(--border);
+        font-size: 14px;
+      }
+      .glossary dt {
+        font-weight: 650;
+        color: var(--accent);
+      }
+      .coverage {
+        margin-top: 15px;
+        font-size: 12px;
+        color: var(--text-secondary);
+        letter-spacing: 0.035em;
+      }
+      .preset-read {
+        font-size: 14px;
+        color: var(--text-secondary);
+        padding: 0 0 13px;
+        line-height: 1.7;
+      }
+      @media (max-width: 650px) {
+        .glossary dl {
+          display: block;
+        }
+        .glossary dd {
+          border: 0;
+          padding-top: 0;
+        }
+        .coverage {
+          font-size: 11px;
+        }
+      }
+
+      #matrixMode {
+        display: none;
+      }
+      .matrix-table .method-cell {
+        width: 32%;
+        text-align: left;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--text-secondary);
+      }
+      @media (min-width: 851px) {
+        .matrix-table th:first-child {
+          width: 22%;
+        }
+      }
+      @media (max-width: 850px) {
+        #matrixMode {
+          display: inline-block;
+          font-size: 12px;
+          border: 0;
+          border-bottom: 1px solid var(--accent);
+          background: none;
+          color: var(--accent);
+          padding: 3px 0;
+        }
+        .matrix-table .method-cell {
+          display: none;
+        }
+        .show-methods .method-cell {
+          display: table-cell;
+          width: 63%;
+          padding: 9px;
+          text-align: left;
+        }
+        .show-methods :is(th, td):nth-child(n + 3) {
+          display: none;
+        }
+      }
+    </style>
+  <!-- portfolio-nav:start --><style>
+.portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
+.portfolio-navigation a,.portfolio-navigation summary{box-sizing:border-box;color:inherit;text-decoration:none;font:inherit;cursor:pointer;letter-spacing:normal}
+.portfolio-navigation>a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;padding:0 5px}
+.portfolio-navigation a:hover{text-decoration:underline;text-underline-offset:4px}
+.portfolio-navigation :focus-visible{outline:2px solid #41836a;outline-offset:3px}
+.portfolio-navigation details{position:relative;margin:0;padding:0;border:0;background:none}
+.portfolio-navigation summary{display:list-item;min-height:40px;align-content:center;white-space:nowrap;padding:0 5px}
+.portfolio-navigation details>div{position:absolute;right:0;top:100%;width:min(300px,calc(100vw - 24px));max-height:65dvh;overflow:auto;padding:14px;background:#fff;color:#34483f;border:1px solid #cad7ce;border-radius:12px;box-shadow:0 12px 36px #172d2626;z-index:10000;text-align:left}
+.portfolio-navigation details a{display:block;padding:9px 10px;min-height:38px;border-radius:5px;white-space:normal}
+.portfolio-navigation details strong{display:block;padding:7px 10px;font-size:11px;color:#65796e}
+.portfolio-navigation[data-placement="page"]{position:sticky;top:0;z-index:10000;justify-content:flex-end;min-height:44px;padding:0 18px;background:#f8fbf8;color:#34483f;border-bottom:1px solid #cad7ce}
+.portfolio-navigation .portfolio-title{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%;font-weight:600}
+@media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
+@media print{.portfolio-navigation{display:none}}
+
+body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
+body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
+body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
+</style><!-- portfolio-nav:end --></head>
+  <body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">中美搜索产品评测全景图</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/deepseek-harness/">DeepSeek Harness 全景图</a><a href="https://zhangmin.name/panoramas/recursive-self-improvement/">RSI · 递归自我改进全景图</a><a href="https://zhangmin.name/panoramas/search-panorama/">联网搜索全景</a><strong>其他网站</strong><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
+    <a class="skip-to-content" href="#main-content">跳到内容</a>
+    <div class="viz-menu">
+      <button
+        class="viz-menu-toggle"
+        onclick="toggleMenu()"
+        aria-label="页面工具"
+        aria-expanded="false"
+        aria-controls="vizMenuDropdown"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="3" y1="5" x2="17" y2="5" />
+          <line x1="3" y1="10" x2="17" y2="10" />
+          <line x1="3" y1="15" x2="17" y2="15" />
+        </svg>
+      </button>
+      <div class="viz-menu-dropdown" id="vizMenuDropdown">
+        <button onclick="cycleTheme()"><span id="themeLabel">切换配色</span></button>
+        <button onclick="downloadImage()"><span>导出指标图解 PNG</span></button>
+        <button onclick="window.print()"><span>打印当前页面</span></button>
+      </div>
+    </div>
+
+    <header class="mast shell">
+      <a class="brand" href="#top" aria-label="搜索评测图谱首页"
+        ><i class="brand-icon" aria-hidden="true"></i>搜索评测图谱</a
+      ><span class="edition">中美产品研究 <b>／</b> 2026.12</span>
+    </header>
+    <main id="main-content">
+      <section class="hero shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy animate">
+          <p class="eyeline"><i></i> 中美搜索产品比较</p>
+          <h1 id="hero-title">一次搜索，<br />怎样才算<span>好？</span></h1>
+          <p class="intro">
+            排在首位的网页能解决问题吗？AI
+            给出的引用撑得住结论吗？对照中美搜索团队的公开资料，看他们怎样出题、判分，再决定是否上线。
+          </p>
+          <p class="coverage" data-coverage>14 款中国产品 · 8 款美国产品 · 8 项公共测评</p>
+          <div class="hero-actions">
+            <a class="cta" href="#compare">对照两款产品 <span>↓</span></a
+            ><a class="plainlink" href="#lab">试算评测指标 ↗</a>
+          </div>
+        </div>
+        <figure class="instrument animate delay-1" aria-labelledby="fig-title">
+          <div class="inst-head">
+            <span><i class="live-dot"></i> 指标图解</span><span>nDCG</span>
+          </div>
+          <h2 id="fig-title">同一条结果，位置有多重要？</h2>
+          <div class="chart-wrap">
+            <canvas
+              id="discountChart"
+              role="img"
+              aria-label="前五个位置的折扣系数依次约为 1、0.63、0.50、0.43、0.39"
+            ></canvas>
+          </div>
+          <div class="chart-response">
+            <div class="chart-read"><strong id="weight">0.63</strong><span>位置折扣系数</span></div>
+            <div class="position-control">
+              <label for="position">把结果放在第 <b id="positionLabel">2</b> 位</label
+              ><input type="range" id="position" value="2" min="1" max="5" step="1" aria-label="结果位置" />
+            </div>
+          </div>
+          <figcaption>相同相关性得分，在第 2 位只计入约 63% 的增益。拖动滑杆试试。</figcaption>
+        </figure>
+      </section>
+      <nav aria-label="本页目录" class="indexbar">
+        <div class="shell">
+          <span class="index-name">图内导航</span><a href="#compare">产品对照</a><a href="#matrix">证据矩阵</a
+          ><a href="#lab">指标实验</a><a href="#bench">公共测评</a><a href="#sources">来源索引</a>
+        </div>
+      </nav>
+      <div class="shell article-flow">
+        <section id="compare" class="chapter">
+          <div class="sectionhead">
+            <div>
+              <p class="eyeline"><i></i> 产品对照</p>
+              <h2>两款产品，逐项拆解</h2>
+            </div>
+            <p>从一个问题开始，也可以自由配对。每列都标明实验对象、数据来自哪里，以及结论适用到哪一步。</p>
+          </div>
+          <div class="presets" aria-label="推荐对照">
+            <button type="button" data-preset="classic">网页排序怎么验？</button
+            ><button type="button" data-preset="traffic">线上实验看什么？</button
+            ><button type="button" data-preset="answers">AI 答案怎么评？</button>
+          </div>
+          <p id="presetRead" class="preset-read"></p>
+          <div id="pair" class="pair-grid">
+            <div class="pair-title side-a">
+              <label for="leftProduct">产品 A</label
+              ><select id="leftProduct"></select
+              ><small id="leftMeta"></small>
+            </div>
+            <div class="pair-title side-b">
+              <label for="rightProduct">产品 B</label
+              ><select id="rightProduct"></select
+              ><small id="rightMeta"></small>
+            </div>
+            <div id="pairRows" class="pair-rows"></div>
+          </div>
+          <div class="pair-foot">
+            <a id="pairLink" class="plainlink" href="#compare">这组对照的固定链接 ↗</a
+            ><span>选择产品后，地址栏同步更新。</span>
+          </div>
+        </section>
+        <section id="matrix" class="chapter">
+          <div class="sectionhead">
+            <div>
+              <p class="eyeline"><i></i> 证据矩阵</p>
+              <h2>哪些环节有公开记录？</h2>
+            </div>
+            <p>每个格子标出一种可追溯的出处。选择产品名进入对照，查看实验细节与原文。</p>
+          </div>
+          <div class="filters">
+            <div class="filter-group" aria-label="按地区筛选">
+              <button class="region" aria-pressed="true" data-region="全部">全部地区</button
+              ><button class="region" aria-pressed="false" data-region="中国">中国</button
+              ><button class="region" aria-pressed="false" data-region="美国">美国</button>
+            </div>
+            <label for="typeFilter" class="select-filter"
+              >产品类型
+              <select id="typeFilter">
+                <option>全部类型</option>
+                <option>网页搜索</option>
+                <option>生态搜索</option>
+                <option>AI 搜索</option>
+              </select></label
+            ><button type="button" id="matrixMode" aria-pressed="false">切换到评法摘要</button
+            ><span id="matrixCount" role="status"></span>
+          </div>
+          <div class="key">
+            <span><i class="mark official"></i>官方说明</span><span><i class="mark study"></i>团队研究</span
+            ><span><i class="mark audit"></i>外部实测</span><span><i class="mark none"></i>本页未见</span>
+          </div>
+          <div class="matrix-box">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th scope="col">搜索产品</th>
+                  <th scope="col" class="method-cell">代表性评法</th>
+                  <th scope="col">人工<span>评审</span></th>
+                  <th scope="col">离线<span>测试</span></th>
+                  <th scope="col">线上<span>实验</span></th>
+                  <th scope="col">生成<span>答案</span></th>
+                </tr>
+              </thead>
+              <tbody id="matrixRows"></tbody>
+            </table>
+            <p id="matrixEmpty" hidden>这个地区与类型的组合暂无收录。可以切换地区或选择全部类型。</p>
+          </div>
+          <p class="aside-note">
+            本图按产品运营方归属划分中美，选取通用网页搜索、平台内搜索及联网 AI
+            问答的代表产品。一个格子展示本页收录的直接证据。“未见”表示所引资料尚不足以确认该环节。矩阵只描述披露范围。
+          </p>
+        </section>
+        <section id="lab" class="chapter" aria-labelledby="selab-title">
+          <style>
+            #lab .selab-lead {
+              margin: 0.6rem 0 1rem;
+              color: var(--text-secondary);
+            }
+            #lab .selab-query {
+              margin: 0 0 1rem;
+              padding: 0.8rem 1rem;
+              border-inline-start: 3px solid var(--accent);
+              background: var(--surface);
+              font-weight: 650;
+            }
+            #lab .selab-grid {
+              display: grid;
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 1rem;
+              align-items: start;
+            }
+            #lab .selab-panel {
+              min-width: 0;
+              padding: clamp(0.8rem, 2vw, 1.3rem);
+              background: var(--surface);
+              border: 1px solid var(--border);
+              border-radius: 12px;
+            }
+            #lab .selab-panel h3 {
+              margin: 0;
+              font-size: 1.18rem;
+            }
+            #lab .selab-instruction,
+            #lab .selab-note {
+              margin: 0.4rem 0 0.9rem;
+              color: var(--text-secondary);
+              font-size: 0.9rem;
+              line-height: 1.55;
+            }
+            #lab .selab-note {
+              margin: 0.75rem 0 0;
+            }
+            #lab .selab-note a {
+              color: var(--accent);
+              text-decoration: underline;
+              text-underline-offset: 3px;
+            }
+            #lab .selab-list {
+              padding: 0;
+              margin: 0;
+              list-style: none;
+              border-top: 1px solid var(--border);
+            }
+            #lab .selab-row {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 0.5rem;
+              padding: 0.65rem 0;
+              border-bottom: 1px solid var(--border);
+            }
+            #lab .selab-result {
+              flex: 1;
+              min-width: 0;
+              display: flex;
+              align-items: baseline;
+              gap: 0.45rem;
+            }
+            #lab .selab-place {
+              min-width: 0.9rem;
+              font:
+                600 0.82rem/1.2 ui-monospace,
+                monospace;
+              color: var(--accent);
+            }
+            #lab .selab-result-name,
+            #lab .selab-claim {
+              font-size: 0.91rem;
+              font-weight: 600;
+              color: var(--text);
+            }
+            #lab .selab-grade {
+              display: block;
+              margin-top: 0.12rem;
+              font-size: 0.75rem;
+              line-height: 1.4;
+              color: var(--text-secondary);
+            }
+            #lab .selab-moves {
+              display: inline-flex;
+              flex: none;
+              gap: 0.2rem;
+            }
+            #lab .selab-moves button,
+            #lab .selab-select {
+              border: 1px solid var(--border);
+              border-radius: 6px;
+              background: var(--bg);
+              color: var(--text);
+              cursor: pointer;
+              font-family: inherit;
+            }
+            #lab .selab-moves button {
+              width: 2rem;
+              height: 2rem;
+              padding: 0;
+              display: grid;
+              place-items: center;
+              font-size: 1rem;
+            }
+            #lab .selab-moves button:disabled {
+              opacity: 0.4;
+              cursor: default;
+            }
+            #lab .selab-select {
+              flex: none;
+              padding: 0.35rem 0.2rem;
+              max-width: 100%;
+              font-size: 0.85rem;
+            }
+            #lab .selab-moves button:focus-visible,
+            #lab .selab-select:focus-visible,
+            #lab summary:focus-visible {
+              outline: 2px solid var(--accent);
+              outline-offset: 2px;
+            }
+            #lab .selab-scores {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 0.6rem 1.25rem;
+              padding-top: 0.85rem;
+            }
+            #lab .selab-score {
+              display: grid;
+              gap: 0.1rem;
+            }
+            #lab .selab-score b {
+              font:
+                650 clamp(1.3rem, 3vw, 1.8rem)/1.1 ui-monospace,
+                monospace;
+              letter-spacing: -0.04em;
+              color: var(--accent);
+            }
+            #lab .selab-score small {
+              font-size: 0.77rem;
+              color: var(--text-secondary);
+            }
+            #lab .selab-protocol {
+              padding: 0.85rem 1rem;
+              margin-top: 1rem;
+              background: var(--surface);
+              border: 1px solid var(--border);
+              border-radius: 10px;
+            }
+            #lab .selab-protocol summary {
+              cursor: pointer;
+              color: var(--text);
+              font-weight: 650;
+            }
+            #lab .selab-protocol ol {
+              margin: 0.85rem 0 0.2rem;
+              padding-inline-start: 1.3rem;
+            }
+            #lab .selab-protocol li {
+              margin: 0.4rem 0;
+              line-height: 1.6;
+            }
+            @media (max-width: 850px) {
+              #lab .selab-grid {
+                grid-template-columns: minmax(0, 1fr);
+              }
+            }
+            @media (max-width: 360px) {
+              #lab .selab-moves button {
+                width: 1.8rem;
+              }
+              #lab .selab-panel {
+                padding: 0.65rem;
+              }
+            }
+          </style>
+          <p class="eyeline"><i></i> 指标实验</p>
+          <h2 style="margin-top: 9px" id="selab-title">同题评测实验室</h2>
+          <p class="selab-lead">同一个问题，分别给结果列表和带引用的答案打分。馆名、页面和分数均为教学示例。</p>
+          <p class="selab-query">松屿市图书馆周日几点开门、几点闭馆？最晚几点能进？</p>
+          <div class="selab-grid">
+            <article class="selab-panel">
+              <h3>调整结果顺序</h3>
+              <p class="selab-instruction">三条结果已标注相关性。用箭头移动它们，观察把完整答案提前能多得几分。</p>
+              <ol class="selab-list" data-selab-rank></ol>
+              <div class="selab-scores" aria-live="polite" aria-atomic="true">
+                <div class="selab-score"><b data-selab-ndcg>—</b><small>nDCG@3 · 满分 1</small></div>
+                <div class="selab-score"><b data-selab-dcg>—</b><small>当前 DCG / 理想 DCG</small></div>
+              </div>
+              <p class="selab-note">
+                第 i 位的得分为 (2<sup>相关性</sup> − 1) / log₂(i +
+                1)。把前三位的得分相加，再除以理想排序的总分，就得到 nDCG@3。
+              </p>
+            </article>
+            <article class="selab-panel">
+              <h3>核对答案引文</h3>
+              <p class="selab-instruction">
+                馆方公告写明「周日 9:00–17:00，16:30 停止入馆」。逐句选择引文状态，模拟评审。
+              </p>
+              <ul class="selab-list" data-selab-claims></ul>
+              <div class="selab-scores" aria-live="polite" aria-atomic="true">
+                <div class="selab-score">
+                  <b data-selab-cover>—</b><small>有据覆盖率 <span data-selab-cover-frac></span></small>
+                </div>
+                <div class="selab-score">
+                  <b data-selab-precision>—</b><small>引用准确率 <span data-selab-precision-frac></span></small>
+                </div>
+              </div>
+              <p class="selab-note">
+                本例每句最多一条引文。覆盖率用有支持的句数除以全部句数，准确率用真支持的引文数除以全部引文数。<a
+                  href="https://aclanthology.org/2023.findings-emnlp.467/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >评审口径参考 · EMNLP 2023</a
+                >
+              </p>
+            </article>
+          </div>
+          <details class="selab-protocol">
+            <summary>展开中美产品同题评测协议</summary>
+            <ol>
+              <li>
+                <strong>对齐入口。</strong
+                >记录日期、时区、访问地区、登录状态、设备、产品版本和搜索模式。固定这些条件，在新会话里交错提交同题。
+              </li>
+              <li>
+                <strong>按任务抽题。</strong
+                >分开抽取导航、本地、时效、事实、多跳和长篇任务。双语共同题请母语者核实意图等价。本地服务题保留城市，按地区单独汇报。
+              </li>
+              <li>
+                <strong>隐去品牌盲评。</strong
+                >保存原始结果、引文网页和抓取时间。随机打乱候选，让两名评审独立打分，记录一致率，分歧交第三人裁定。
+              </li>
+              <li>
+                <strong>观测实际使用。</strong
+                >有真实流量时随机分组，对比任务完成、改写查询和延迟。没有站内数据时，招募用户做相同任务，记录完成时间和成功率，并注明样本来源。
+              </li>
+              <li>
+                <strong>复测并报告波动。</strong>每题多次独立运行，按题目配对汇总差值，按查询重采样给出 95%
+                置信区间。分层列出样本量、失败次数与复测日期。
+              </li>
+            </ol>
+          </details>
+          <details class="glossary">
+            <summary>展开指标速查 · 召回、排序、点击与答案质量</summary>
+            <dl>
+              <dt>Recall@K · 候选够不够全</dt>
+              <dd>
+                前 K 个结果中的已知相关项数 ÷ 题集标注的全部相关项数。开放网页很难穷尽，漏标的段落会影响分母。
+              </dd>
+              <dt>MRR@K · 第一个答案在哪</dt>
+              <dd>
+                每题取第一个相关结果名次的倒数，前 K 位未命中记
+                0，再对全部题求平均。适合找官网、入口或一个明确答案。
+              </dd>
+              <dt>nDCG@K · 好结果排多高</dt>
+              <dd>
+                综合多个结果的分级相关性和所在位置。复测要对齐截断位置
+                K、相关性档位、增益函数和折扣。本页实验采用指数增益。
+              </dd>
+              <dt>CTR 与任务完成 · 用户做了什么</dt>
+              <dd>
+                先确认点击率的分母是曝光、搜索次数还是用户。可结合改写、耗时和任务完成率解读。结果页直接给出正确营业时间时，用户也可能满意离开。
+              </dd>
+              <dt>事实错误率与引文支持 · 答案靠得住吗</dt>
+              <dd>
+                逐条核对事实，同时打开引文检查原文。主张错误率、含错回答率、引文覆盖率和引文准确率各有分母；引文支持一句话，仍需核对来源本身是否可靠。
+              </dd>
+              <dt>延迟与风险 · 体验付出什么代价</dt>
+              <dd>
+                同一模式下分别记录首个可读结果和完整答案的等待时间。P95 是 95%
+                请求不超过的时长；同时分组检查超时、过期答案、隐私与高风险问题的失误。
+              </dd>
+            </dl>
+          </details>
+        </section>
+        <script>
+          (() => {
+            const lab = document.getElementById("lab");
+            const find = (selector) => lab.querySelector(selector);
+            const resultList = find("[data-selab-rank]");
+            const claimList = find("[data-selab-claims]");
+            const results = [
+              { name: "市图书馆交通指南", grade: 1, note: "同一家馆，只有地址和路线" },
+              { name: "周日市集活动预告", grade: 0, note: "地点和主题均不相关" },
+              { name: "市图书馆开放公告", grade: 3, note: "给出三项开放时间" },
+            ];
+            const claims = ["周日 9:00 开门。", "周日 17:00 闭馆。", "16:30 停止入馆。"];
+            const citationOptions = [
+              ["support", "真支持"],
+              ["wrong", "引错"],
+              ["none", "无引用"],
+            ];
+            const initialStates = ["support", "wrong", "none"];
+            const dcg = (grades) => grades.reduce((sum, grade, i) => sum + (2 ** grade - 1) / Math.log2(i + 2), 0);
+            const ideal = dcg(results.map((item) => item.grade).sort((a, b) => b - a));
+            const make = (tag, className, label) => {
+              const el = document.createElement(tag);
+              if (className) el.className = className;
+              if (label !== undefined) el.textContent = label;
+              return el;
+            };
+            function renderRanking(focusItem, focusDirection) {
+              const rows = results.map((item, index) => {
+                const row = make("li", "selab-row");
+                const result = make("div", "selab-result");
+                const name = make("div", "", "");
+                name.append(
+                  make("span", "selab-result-name", item.name),
+                  make("small", "selab-grade", item.grade + " 分 · " + item.note),
+                );
+                result.append(make("span", "selab-place", String(index + 1)), name);
+                const moves = make("div", "selab-moves");
+                for (const step of [-1, 1]) {
+                  const move = make("button", "", step === -1 ? "↑" : "↓");
+                  move.type = "button";
+                  move.setAttribute("aria-label", (step === -1 ? "上移" : "下移") + item.name);
+                  move.disabled = index + step < 0 || index + step >= results.length;
+                  move.dataset.step = String(step);
+                  move.addEventListener("click", () => {
+                    [results[index], results[index + step]] = [results[index + step], results[index]];
+                    renderRanking(item, step);
+                  });
+                  moves.append(move);
+                }
+                row.append(result, moves);
+                return row;
+              });
+              resultList.replaceChildren(...rows);
+              const total = dcg(results.map((item) => item.grade));
+              find("[data-selab-ndcg]").textContent = (total / ideal).toFixed(3);
+              find("[data-selab-dcg]").textContent = total.toFixed(2) + " / " + ideal.toFixed(2);
+              if (focusItem) {
+                const row = rows[results.indexOf(focusItem)];
+                const direction = row.querySelector('button[data-step="' + focusDirection + '"]:enabled');
+                (direction || row.querySelector("button:enabled")).focus();
+              }
+            }
+            function updateCitations() {
+              const states = Array.from(claimList.querySelectorAll("select"), (input) => input.value);
+              const supported = states.filter((value) => value === "support").length;
+              const cited = states.filter((value) => value !== "none").length;
+              const percent = (n, d) => (d ? Math.round((n * 1000) / d) / 10 + "%" : "—");
+              find("[data-selab-cover]").textContent = percent(supported, states.length);
+              find("[data-selab-precision]").textContent = percent(supported, cited);
+              find("[data-selab-cover-frac]").textContent = "(" + supported + "/" + states.length + ")";
+              find("[data-selab-precision-frac]").textContent = "(" + supported + "/" + cited + ")";
+            }
+            for (const [index, claim] of claims.entries()) {
+              const row = make("li", "selab-row");
+              const select = make("select", "selab-select");
+              select.id = "selab-cite-" + index;
+              for (const [value, text] of citationOptions) select.add(new Option(text, value));
+              select.value = initialStates[index];
+              select.addEventListener("change", updateCitations);
+              const label = make("label", "selab-claim", claim);
+              label.htmlFor = select.id;
+              row.append(label, select);
+              claimList.append(row);
+            }
+            renderRanking();
+            updateCitations();
+          })();
+        </script>
+
+        <section id="bench" class="chapter">
+          <div class="sectionhead">
+            <div>
+              <p class="eyeline"><i></i> 公共测评</p>
+              <h2>换一道题，分数还说明什么？</h2>
+            </div>
+            <p>
+              开放基准适合在相同题集上复测，外部审计可以观察特定版本的真实输出。选一项，看谁出题、如何计分，以及可以推断什么。
+            </p>
+          </div>
+          <div class="bench-grid">
+            <div class="bench-list" aria-label="选择评测研究" id="benchNav"></div>
+            <article id="benchReader" class="bench-reader" aria-live="polite"></article>
+          </div>
+        </section>
+        <section id="sources" class="chapter">
+          <div class="sectionhead">
+            <div>
+              <p class="eyeline"><i></i> 资料与口径</p>
+              <h2>回到原始材料</h2>
+            </div>
+            <p>
+              产品名下收录官方说明、团队实验或点名该产品的独立研究。年份对应文献或版本；研究结果保留原有的样本与指标口径。
+            </p>
+          </div>
+          <div id="sourceList" class="source-list"></div>
+        </section>
+        <footer class="end">
+          <span>中美搜索产品评测全景图 · 资料核对 2026.12.10</span><a href="#top">回到开头 ↑</a>
+        </footer>
+      </div>
+    </main>
+
+    <script>
+      // === Menu ===
+      function toggleMenu() {
+        var dropdown = document.getElementById("vizMenuDropdown") || document.getElementById("vizMenu");
+        if (dropdown)
+          document
+            .querySelector(".viz-menu-toggle")
+            .setAttribute("aria-expanded", String(dropdown.classList.toggle("open")));
+      }
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".viz-menu")) {
+          var dropdown = document.getElementById("vizMenuDropdown") || document.getElementById("vizMenu");
+          if (dropdown) {
+            dropdown.classList.remove("open");
+            document.querySelector(".viz-menu-toggle").setAttribute("aria-expanded", "false");
+          }
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          var dropdown = document.getElementById("vizMenuDropdown") || document.getElementById("vizMenu");
+          if (dropdown) {
+            dropdown.classList.remove("open");
+            document.querySelector(".viz-menu-toggle").setAttribute("aria-expanded", "false");
+          }
+        }
+      });
+
+      // === Theme (class-based, OS detection on first visit) ===
+      var savedTheme = localStorage.getItem("search-quality-theme");
+      var currentTheme = savedTheme === "dark" ? "dark" : "light";
+      function applyTheme(t) {
+        document.documentElement.className = "theme-" + t;
+
+        document.getElementById("themeLabel").textContent = t === "dark" ? "切换至浅色" : "切换至深色";
+        localStorage.setItem("search-quality-theme", t);
+        currentTheme = t;
+        if (typeof onThemeChange === "function") onThemeChange();
+      }
+      function cycleTheme() {
+        applyTheme(currentTheme === "dark" ? "light" : "dark");
+      }
+      applyTheme(currentTheme);
+
+      // === Download PNG ===
+      async function downloadImage() {
+        var menu = document.querySelector(".viz-menu");
+        menu.style.display = "none";
+        try {
+          var target = document.querySelector(".instrument");
+          var url = await htmlToImage.toPng(target, { pixelRatio: 2, backgroundColor: "#102c29" });
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "搜索评测-位置折扣.png";
+          a.click();
+        } catch (e) {
+          console.error("Download failed:", e);
+        }
+        menu.style.display = "";
+      }
+    </script>
+    <script id="atlas-data" type="application/json">
+      {
+        "products": [
+          {
+            "id": "baidu",
+            "name": "百度搜索",
+            "region": "中国",
+            "type": "网页搜索",
+            "short": "同一项排序改动，分别请专业评员和真实点击来裁决。",
+            "subject": "百度搜索团队 2021 年发表的 Pyramid-ERNIE 网页排序实验。",
+            "method": "抽出 6,000 个查询，由人工标注前 4 条结果。另一项 GSB 盲评隐藏系统身份，请专业评员独立判断哪个版本更好，或两者相同。",
+            "metric": "看前 2、前 4 位的折损累计增益（DCG）和 GSB 净偏好率，并单独看低频查询。另一个开放基准 Baidu-ULTR 提供 7,008 个专家标注查询供验证。",
+            "online": "把新旧系统结果交错排在同一页，按实际点击归属比较两套排序。论文分别报告随机查询和每周出现少于 10 次的长尾查询。",
+            "limit": "Pyramid-ERNIE 数据属于一次网页排序实验，Baidu-ULTR 是另一个开放数据集。百度 AI 回答的发布门槛仍缺直接证据。",
+            "signals": ["研究", "研究", "研究", "未见"],
+            "sources": [
+              {
+                "title": "Pre-trained Language Model based Ranking in Baidu Search · §3.2、§3.6",
+                "url": "https://arxiv.org/pdf/2105.11108",
+                "date": "2021-06-25",
+                "kind": "团队论文"
+              },
+              {
+                "title": "Baidu-ULTR · 搜索日志与专家标注集",
+                "url": "https://searchscience.baidu.com/dataset_ultr.html",
+                "date": "2022",
+                "kind": "开放基准"
+              }
+            ]
+          },
+          {
+            "id": "wechat",
+            "name": "微信搜一搜",
+            "region": "中国",
+            "type": "生态搜索",
+            "short": "把公众号文章能否被召回、读者是否点击、服务成本放到同一次检索升级中检查。",
+            "subject": "微信搜一搜团队 2026 年的 WeSearch 内容召回系统，涉及图文和公众号文章。",
+            "method": "用相关性标注、长停留或有效点击记录构造不同测试组。另请评员在隐藏系统身份的条件下并排比较新旧结果列表。",
+            "metric": "按组看 Recall@100，即前 100 个候选覆盖了多少已知目标；线上看点击率、人均公众号文章点击和结果页停留，另外记录检索延迟、资源成本。",
+            "online": "在三种文档集合上分别跑一周 A/B，再在含新入库内容的扩展集合上跑一个月。相对生产基线，后者点击率提高 0.68%，人均公众号文章点击提高 2.27%（p<0.05）。",
+            "limit": "这些数值是一次内容召回系统的相对变化，适用范围限于论文的流量、内容和对照版本。",
+            "signals": ["研究", "研究", "研究", "未见"],
+            "sources": [
+              {
+                "title": "WeSearch: A Unified Model-Centric Retrieval Framework for WeChat Search · §6.4–6.5",
+                "url": "https://arxiv.org/html/2611.00530v1",
+                "date": "2026-10-31",
+                "kind": "团队论文"
+              }
+            ]
+          },
+          {
+            "id": "quark",
+            "name": "夸克搜索",
+            "region": "中国",
+            "type": "网页搜索",
+            "short": "先在历史展示中预测点击，再用真实流量验证哪些搜索至少产生一次点击。",
+            "subject": "阿里团队 QGS 在夸克搜索排序环节的点击率预测模块。",
+            "method": "用历史搜索交互训练并离线预测点击，分别计算全部样本的 AUC、按单次搜索请求分组的 GAUC，再同生产模型比较。",
+            "metric": "在线区分总体点击率、至少有一次点击的搜索占比、每次页面浏览的平均停留时间。三个指标的分母不同。",
+            "online": "连续 7 天、2% 流量，每天数百万次展示。三项指标相对生产基线分别提高 0.62%、0.38%、3.55%（p<0.05）。",
+            "limit": "QGS 的生成任务是预测用户与哪个条目交互。这份实验没有测试夸克 AI 回答的事实或引用质量。",
+            "signals": ["未见", "研究", "研究", "未见"],
+            "sources": [
+              {
+                "title": "From Item-Only to Query-Item: Query-Conditioned Generative Search with QGS in Quark · §4.1、§4.5",
+                "url": "https://arxiv.org/html/2605.25514v1",
+                "date": "2026-05-25",
+                "kind": "团队论文"
+              }
+            ]
+          },
+          {
+            "id": "so360",
+            "name": "360 搜索",
+            "region": "中国",
+            "type": "网页搜索",
+            "short": "官方列出网站收录条件；外部研究用成对变换的查询检查结果是否自洽。",
+            "subject": "360 搜索的公开收录标准，以及 2019 年对百度、Bing、360 三家网页搜索做的外部黑盒测试。",
+            "method": "官方白皮书面向站长，关注内容质量、原创性和用户需要。外部研究者改变搜索操作符，事先定义前后两次结果应该满足的关系，再检查系统输出。",
+            "metric": "外测用异常率衡量预期关系被违反的频率，用平均 Jaccard 系数衡量结果集合的重合程度。",
+            "online": "外部研究从用户侧提交查询。现有材料未说明 360 内部如何分实验流量、观察多久或以何阈值上线。",
+            "limit": "收录指南披露的是网站准入；外测针对特定年代、操作符和检索表现，无法据此推断全部查询的满意度。",
+            "signals": ["未见", "外测", "未见", "未见"],
+            "sources": [
+              {
+                "title": "360 搜索网页质量白皮书发布说明",
+                "url": "https://www.so.com/help/help_3_baipishu.html",
+                "date": "2017-10-26",
+                "kind": "官方说明"
+              },
+              {
+                "title": "网站收录标准 · 360 搜索帮助",
+                "url": "https://www.so.com/help/help_3_1.html",
+                "date": "未标日期",
+                "kind": "官方说明"
+              },
+              {
+                "title": "《计算机工程》· 基于蜕变测试的面向用户搜索引擎性能分析",
+                "url": "https://www.ecice06.com/CN/Y2019/V45/I10/52",
+                "date": "2019",
+                "kind": "外部实测"
+              }
+            ]
+          },
+          {
+            "id": "sogou",
+            "name": "搜狗搜索",
+            "region": "中国",
+            "type": "网页搜索",
+            "short": "同一页搜索结果可以同时留下四级相关性标签、页面截图和排版信息。",
+            "subject": "清华 THUIR 团队基于搜狗真实搜索日志构建的 Sogou-SRR 研究数据集。",
+            "method": "研究者从日志抽取 6,338 个查询，每个查询保留前 10 条结果，以及截图、标题、摘要、网页结构和四级人工相关性标签。",
+            "metric": "1–4 级标签提供离线对照，可检查重排后相关结果的位置。另一个 Sogou-QCL 数据集用五类点击模型产生弱标签，两种标签来源不同。",
+            "online": "日志记录用户过去看到的结果。本页来源未披露搜狗对当前排序改动的线上 A/B 决策。",
+            "limit": "研究样本集中在指定频次的查询和原系统已展示的前十条，不能据此评价漏召回的网页。",
+            "signals": ["外测", "外测", "未见", "未见"],
+            "sources": [
+              {
+                "title": "清华 THUIR · Sogou-SRR 与 Sogou-QCL 数据说明",
+                "url": "https://www.thuir.cn/opensource/",
+                "date": "未标日期",
+                "kind": "开放基准"
+              },
+              {
+                "title": "NTCIR-16 ULTRE 任务说明 · 数据集与四级人工标签",
+                "url": "https://research.nii.ac.jp/ntcir/ntcir-16/NTCIR-16-ULTRE-Kickoff.pdf",
+                "date": "2021-03-29",
+                "kind": "开放基准"
+              }
+            ]
+          },
+          {
+            "id": "shenma",
+            "name": "神马搜索",
+            "region": "中国",
+            "type": "网页搜索",
+            "short": "在 UC 的移动结果页上，单独验收“相关实体”推荐区。",
+            "subject": "阿里团队 2020 年发表的神马搜索相关实体推荐实验。用户搜一个问题后，这个版块会展示相关实体。",
+            "method": "研究者从此前未参与训练的真实点击日志里抽取数百万个查询与实体配对，作为离线参考，比较多个候选模型。",
+            "metric": "计算前 1、10、20、30 个候选中的 Precision@M，即被参考集合认定相关的比例。线上同时看点击率和浏览量。",
+            "online": "将用户分桶，选择历史行为相近的两组运行 7 天，比较有无新匹配模型时 UC 搜索结果中实体推荐的效果。",
+            "limit": "结论仅适用于当年的实体推荐版块。点击日志也会受到此前有哪些候选获得展示的影响。",
+            "signals": ["未见", "研究", "研究", "未见"],
+            "sources": [
+              {
+                "title": "Context-Aware Deep Model for Entity Recommendation System in Search Engine at Alibaba · §6",
+                "url": "https://www.dline.info/jmpt/fulltext/v11n1/jmptv11n1_3.pdf",
+                "date": "2020-03",
+                "kind": "团队论文"
+              }
+            ]
+          },
+          {
+            "id": "kimi",
+            "name": "Kimi 深度研究",
+            "region": "中国",
+            "type": "AI 搜索",
+            "short": "分别报告一次答对的概率和多次尝试的成绩，并公开裁判模型与实测日期。",
+            "subject": "月之暗面 Kimi-Researcher 的 2025 年 6 月实验；Kimi 帮助中心明确该模型驱动深度研究功能。",
+            "method": "让智能体使用搜索、浏览等工具完成 HLE、xbench-DeepSearch、FRAMES、SimpleQA 等任务，使用 o3-mini 评判。xbench、Seal-0 等少于 200 样本的基准重复运行 4 轮。",
+            "metric": "HLE 的 pass@1 为 26.9%，pass@4 为 40.17%。xbench 的 69% 是四轮单次正确率的平均值；这和“给四次机会、答对一次即过”口径不同。",
+            "online": "报告给出各题集实际测试日期（2025 年 6 月 17–18 日），也提醒实时搜索会波动；未披露用户流量 A/B 的发布门槛。",
+            "limit": "这些数据属于当时的研究智能体和工具环境。带标准答案的难题也不能替代整份长报告的逐条引用核验。",
+            "signals": ["未见", "研究", "未见", "研究"],
+            "sources": [
+              {
+                "title": "Moonshot AI · Kimi-Researcher: End-to-End RL Training for Emerging Agentic Capabilities",
+                "url": "https://moonshotai.github.io/Kimi-Researcher/",
+                "date": "2025-06-20",
+                "kind": "团队论文"
+              },
+              {
+                "title": "Kimi 帮助中心 · 深度研究是什么？",
+                "url": "https://www.kimi.com/help/deep-research/deep-research-overview",
+                "date": "未标日期",
+                "kind": "官方说明"
+              }
+            ]
+          },
+          {
+            "id": "doubao",
+            "name": "豆包深度研究",
+            "region": "中国",
+            "type": "AI 搜索",
+            "short": "外部机构用中文多步检索题测试成品，并同时记录完成时间。",
+            "subject": "xbench 2025 年 8 月测的 Doubao Deep Research 产品；另有字节 Seed2.0 模型的独立评测口径。",
+            "method": "xbench 使用带标准答案的工具检索任务，发布数据集、参考答案和评测卡，单列豆包深度研究的产品记录。Seed 团队则在 BrowseComp-zh 等题集上测模型的搜索推理能力。",
+            "metric": "xbench 的 2025 年 8 月记录列出答案正确度、单题耗时和成本，豆包深度研究单题耗时记作 5–8 分钟。",
+            "online": "外部基准调用产品回答给定任务。产品按真实用户流量试验的分桶、满意度指标及上线阈值，在所列来源中未披露。",
+            "limit": "xbench 的豆包产品快照和 Seed2.0 的模型成绩属于不同版本、不同对象。此处证据格以被外测的成品为准。",
+            "signals": ["未见", "外测", "未见", "外测"],
+            "sources": [
+              {
+                "title": "xbench-evals · xbench-DeepSearch 两期产品记录",
+                "url": "https://github.com/xbench-ai/xbench-evals",
+                "date": "2025",
+                "kind": "外部实测"
+              },
+              {
+                "title": "字节跳动 Seed · Seed2.0 正式发布",
+                "url": "https://seed.bytedance.com/en/blog/seed-2-0-official-launch",
+                "date": "2026-02",
+                "kind": "官方说明"
+              }
+            ]
+          },
+          {
+            "id": "metaso",
+            "name": "秘塔 AI 搜索",
+            "region": "中国",
+            "type": "AI 搜索",
+            "short": "外部研究者把答案逐项给分，再检查每处引用能否支撑对应内容。",
+            "subject": "2025 年 Xinyu AI Search 论文将秘塔作为对照产品，当时的产品访问日为 2 月 5 日。",
+            "method": "Xinyu 团队采集八个领域的中文查询及热点问题，请专家按九项标准评答案，并对部分实验使用模型评审。新闻背景的专家参与制定标准。",
+            "metric": "人工评分看事实、数字、时效、完整性等维度；另外检验引用能否支撑内容（引用精确率），并统计带引文的句子占比（引用密度）。",
+            "online": "论文直接获取各产品在测试问题上的回答；现有来源没有披露秘塔内部如何分流或验收新版本。",
+            "limit": "实测由对照产品的研发团队执行。引用密度衡量标注频率，无法直接说明每一条应举证的说法都得到支持。",
+            "signals": ["外测", "外测", "未见", "外测"],
+            "sources": [
+              {
+                "title": "Xinyu AI Search · §4.1 人工评审与引用评估",
+                "url": "https://arxiv.org/html/2505.21849v1",
+                "date": "2025-05-28",
+                "kind": "外部实测"
+              }
+            ]
+          },
+          {
+            "id": "yuanbao",
+            "name": "腾讯元宝",
+            "region": "中国",
+            "type": "AI 搜索",
+            "short": "同一问题在 App 和网页各问三遍，观察引用的来源能否复现。",
+            "subject": "2026 年 7 月开放研究对腾讯元宝等四个平台的 App 和网页端做的生成式搜索观察。",
+            "method": "研究者对四个平台、八个入口各提交同一组 614 个查询，每个查询在每个入口重复三次。再将引用来源和回答中的实体关联。",
+            "metric": "看两端引用源集合有多一致、引用网页的发布日期、品牌或联系信息是否进入答案。腾讯云另行提供搜索接口相关性分数等字段。",
+            "online": "公开研究采集真实产品输出，所列材料未提供元宝 App 内部用户 A/B 的分组或上线阈值。",
+            "limit": "研究目标是引用与曝光；接口字段描述的是返回结果。两者都不能替代对元宝回答正确率的测定。",
+            "signals": ["未见", "外测", "未见", "外测"],
+            "sources": [
+              {
+                "title": "What Do Chinese-Language Generative Search Engines Cite and Surface?",
+                "url": "https://arxiv.org/abs/2607.15771",
+                "date": "2026-07-17",
+                "kind": "外部实测"
+              },
+              {
+                "title": "腾讯云 · 元宝搜索产品概述",
+                "url": "https://cloud.tencent.com/document/product/1806/121794",
+                "date": "2026-11-06",
+                "kind": "官方说明"
+              }
+            ]
+          },
+          {
+            "id": "deepseek",
+            "name": "DeepSeek 联网搜索",
+            "region": "中国",
+            "type": "AI 搜索",
+            "short": "按思考强度报告同一模型的浏览题成绩，外部研究另测 App 与网页呈现的来源。",
+            "subject": "DeepSeek-V4-Pro 模型卡的浏览任务，以及 2026 年四个中文产品的独立引用观察。",
+            "method": "官方用 BrowseComp 测需要联网搜寻才能作答的问题，分开报告模型和思考档位。独立研究者还对 App 和网页重复发送同一组问题，检查来源是否重合。",
+            "metric": "模型卡用 pass@1 计分。V4-Pro 在 High 和 Max 档分别为 80.4 和 83.4；这两个分数来自同一版报告的两个推理设置。",
+            "online": "联网工具文档描述用户端搜索和带引用作答。所列资料未给出真实用户分流时的验收阈值。",
+            "limit": "模型卡只覆盖相应工具与推理预算。引用源重合度衡量来源稳定性，与搜索答案正确率衡量不同问题。",
+            "signals": ["未见", "研究", "未见", "研究"],
+            "sources": [
+              {
+                "title": "DeepSeek-V4-Pro · 官方模型卡的 BrowseComp 评测表",
+                "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+                "date": "2026-04",
+                "kind": "团队论文"
+              },
+              {
+                "title": "DeepSeek 开放平台 · 联网工具",
+                "url": "https://api-docs.deepseek.com/zh-cn/guides/web_tools/",
+                "date": "未标日期",
+                "kind": "官方说明"
+              },
+              {
+                "title": "What Do Chinese-Language Generative Search Engines Cite and Surface?",
+                "url": "https://arxiv.org/abs/2607.15771",
+                "date": "2026-07-17",
+                "kind": "外部实测"
+              }
+            ]
+          },
+          {
+            "id": "qwen",
+            "name": "通义深度研究",
+            "region": "中国",
+            "type": "AI 搜索",
+            "short": "同一研究智能体更换推理流程和测试时计算量，分开观察它能答对多少问题。",
+            "subject": "阿里通义团队 2025 年开源的 Tongyi DeepResearch 智能体；关联的千问用户端另有独立引用观察。",
+            "method": "官方仓库让智能体从题目出发搜索和阅读，生成答案后对照参考答案自动判分。团队区分基础 ReAct 循环和增加测试时计算的 Heavy 模式。",
+            "metric": "以 BrowseComp、BrowseComp-ZH、HLE 等检验复杂信息搜寻和推理，区分中英文题集。外部中文产品研究还比较了千问 App 与网页的来源一致性。",
+            "online": "开源仓库给出了运行方式和数据格式；现有材料未说明千问线上流量如何分组验收。",
+            "limit": "公开的开源智能体、推理模式与消费者使用的千问端存在配置差异，数字只能归到相应实验。",
+            "signals": ["未见", "研究", "未见", "研究"],
+            "sources": [
+              {
+                "title": "Tongyi DeepResearch · 团队方法与基准报告",
+                "url": "https://tongyi-agent.github.io/blog/introducing-tongyi-deep-research/",
+                "date": "2025-09-16",
+                "kind": "团队论文"
+              },
+              {
+                "title": "Alibaba-NLP/DeepResearch · 推理、数据格式与评测",
+                "url": "https://github.com/Alibaba-NLP/DeepResearch",
+                "date": "2025",
+                "kind": "开放基准"
+              },
+              {
+                "title": "What Do Chinese-Language Generative Search Engines Cite and Surface?",
+                "url": "https://arxiv.org/abs/2607.15771",
+                "date": "2026-07-17",
+                "kind": "外部实测"
+              }
+            ]
+          },
+          {
+            "id": "xiaohongshu",
+            "name": "小红书搜索",
+            "region": "中国",
+            "type": "生态搜索",
+            "short": "把低频查询单独出题，再请评审逐条检查线上前八条笔记。",
+            "subject": "站内笔记搜索的相关性排序，以及 Qilin 研究中的直接问答模块。",
+            "method": "排序团队建了两个各含 1.5 万个「查询—笔记」对的人工标注集。一组随机取查询，另一组专挑单日页面浏览量不足 5 次的长尾查询。两组都从不同排序位置抽取笔记。",
+            "metric": "比较五档和两档相关性分类的准确率、宏平均与加权 F1。另一个 Qilin 研究把获得用户互动的回答作为参考，用 ROUGE-L 和 BERTScore 比较生成答案。",
+            "online": "新旧排序模型各分配 5% 流量，至少观察 7 天。专业评审复核随机 2,000 个查询各自的前八条结果。新模型的综合互动指标 CES 相对提高 0.72%，不相关结果指标下降 0.36%。",
+            "limit": "线上数字只对应这次排序改动。Qilin 衡量答案与参考文本的接近程度，仍需逐条核验其中的生活建议。",
+            "signals": ["研究", "研究", "研究", "研究"],
+            "sources": [
+              {
+                "title": "Optimizing Generative Ranking Relevance via Reinforcement Learning in Xiaohongshu Search",
+                "url": "https://arxiv.org/html/2512.00968v2",
+                "date": "2025-12-29（修订版）",
+                "kind": "团队研究"
+              },
+              {
+                "title": "Qilin: A Multimodal Information Retrieval Dataset with APP-level User Sessions",
+                "url": "https://doi.org/10.1145/3726302.3730279",
+                "date": "2025-07-13",
+                "kind": "团队研究"
+              }
+            ]
+          },
+          {
+            "id": "douyin",
+            "name": "抖音搜索",
+            "region": "中国",
+            "type": "生态搜索",
+            "short": "从同一查询下预测哪条视频更可能被点开，到线上观察用户会不会改词再搜。",
+            "subject": "抖音站内视频搜索的个性化点击预测，以及短视频内容的语义相关性。",
+            "method": "HyFormer 研究使用连续 70 天的 30 亿条交互样本，结合用户长期搜索和点击、近期搜索及信息流行为。另一个短视频相关性研究让两人独立给查询与视频的匹配度打 0–3 分，分歧交专家裁决。",
+            "metric": "HyFormer 对同一查询下的点击预测算 AUC，再跨查询平均。线上同时观察人均观看时长、人均完播次数和查询改写率，后者按去重的「用户—查询」对计数。",
+            "online": "与原有 RankMixer 对照，HyFormer 实验组人均观看时长相对增加 0.293%，人均完播次数增加 1.111%，用户把查询手动改得更具体的比率下降 0.236%。",
+            "limit": "这些变化来自特定模型的站内搜索实验。完播与改写是行为信号，无法单独确认用户是否找到了需要的本地商家或服务。",
+            "signals": ["研究", "研究", "研究", "未见"],
+            "sources": [
+              {
+                "title": "HyFormer: Revisiting the Roles of Sequence Modeling and Feature Interaction in CTR Prediction",
+                "url": "https://arxiv.org/html/2601.12681v2",
+                "date": "2026-01-23（修订版）",
+                "kind": "团队研究"
+              },
+              {
+                "title": "Semi-Supervised Synthetic Data Generation with Fine-Grained Relevance Control for Short Video Search Relevance Modeling",
+                "url": "https://arxiv.org/html/2509.16717v1",
+                "date": "2025-09-20",
+                "kind": "团队研究"
+              }
+            ]
+          },
+          {
+            "id": "google",
+            "name": "Google 搜索",
+            "region": "美国",
+            "type": "网页搜索",
+            "short": "同一查询摆出新旧两页，让评审员选出更有用的一页，再用小流量验证。",
+            "subject": "通用搜索结果页。AI Overviews 另有发布前评测记录。",
+            "method": "外部评审员按公开指南分别判断网页质量（Page Quality）和结果满足意图的程度（Needs Met）。在并排实验中，他们选择更好的结果页并说明原因。AI Overviews 团队还用典型查询样本和红队测试找错。",
+            "metric": "人工评语看页面可信度与需求满足度。线上看点击了什么、查询次数、是否放弃、多久才点到结果。AI Overviews 另与精选摘要比较准确率。",
+            "online": "Google 披露，流量实验通常从 0.1% 起步并设对照组。2023 年记录了 16,871 次真实流量实验和 4,781 次上线。两项计数不能直接相除求上线率。",
+            "limit": "评审员给单页打分不会直接改变该页排名。实验次数属于 2023 年，AI Overviews 案例属于 2024 年。",
+            "signals": ["官方", "官方", "官方", "官方"],
+            "sources": [
+              {
+                "title": "Improving Search with rigorous testing",
+                "url": "https://www.google.com/search/howsearchworks/how-search-works/rigorous-testing/",
+                "date": "2023 年统计",
+                "kind": "官方说明"
+              },
+              {
+                "title": "Search Quality Rater Guidelines: An Overview",
+                "url": "https://services.google.com/fh/files/misc/hsw-sqrg.pdf",
+                "date": "未标日期",
+                "kind": "官方说明"
+              },
+              {
+                "title": "What happened with AI Overviews and next steps",
+                "url": "https://blog.google/products-and-platforms/products/search/ai-overviews-update-may-2024/",
+                "date": "2024-05-30",
+                "kind": "官方说明"
+              }
+            ]
+          },
+          {
+            "id": "bing",
+            "name": "Microsoft Bing",
+            "region": "美国",
+            "type": "网页搜索",
+            "short": "把两套排序混进同一页，观察用户点了哪一套排在前面的结果。",
+            "subject": "网页排序的离线判断与线上对照。Bing 另披露了生成式搜索的风险评测。",
+            "method": "受训专家按指南标注优质网页。Bing 搜索团队还公开过交错实验，将新旧排名的结果混排，隐藏来源，通过点击推断偏好，并控制靠前位置更易获得点击的偏差。",
+            "metric": "相关性案例观察点选速度、点击对象和重新查询。生成式搜索另外衡量显示潜在有害内容的风险，以专家红队发现的问题扩充测试集。",
+            "online": "搜索团队披露过按组比较新旧版本的 A/B 测试和同页交错比较。微软的产品说明还介绍了小流量试用、上线后持续看使用情况和反馈。",
+            "limit": "交错实验的具体设计发表于 2013 年。生成式功能的安全指标与网页相关性分别衡量，当前各指标权重未披露。",
+            "signals": ["官方", "官方", "官方", "官方"],
+            "sources": [
+              {
+                "title": "Experimentation and Continuous Improvement at Bing",
+                "url": "https://blogs.bing.com/search-quality-insights/2013/6/Experimentation-and-Continuous-Improvement-at-Bing/",
+                "date": "2013-06-12",
+                "kind": "官方说明"
+              },
+              {
+                "title": "How Bing delivers search results",
+                "url": "https://support.microsoft.com/en-us/bing/how-bing-delivers-search-results",
+                "date": "未标日期",
+                "kind": "官方说明"
+              }
+            ]
+          },
+          {
+            "id": "duckduckgo",
+            "name": "DuckDuckGo",
+            "region": "美国",
+            "type": "网页搜索",
+            "short": "匿名比较不同组看到纠错提示后的反应，也测量搜索链路耗时。",
+            "subject": "搜索页的组件表现、交互和服务性能。常规链接与图片主要取自 Bing，即时答案还来自其他来源。",
+            "method": "官方以拼写纠错为例，给不同实验组展示不同提示，统计提示出现与被点击的次数。还记录组件实际可见或被悬停，区分移动端和桌面端的展示机会。",
+            "metric": "比较组间使用情况、元素曝光与交互。每次搜索的随机参数可测数据库、缓存和上游结果返回、处理耗时。",
+            "online": "通过匿名 A/B 分组和按批汇总的事件做比较。组标识可暂存在设备上，性能标识按次生成，无法用来串联个人搜索史。",
+            "limit": "这些披露覆盖界面实验与服务性能。公开材料未给出自然结果人工标注规范、离线相关性指标或生成式答案评分流程。",
+            "signals": ["未见", "未见", "官方", "未见"],
+            "sources": [
+              {
+                "title": "How does DuckDuckGo improve its products while keeping search and browsing history anonymous?",
+                "url": "https://duckduckgo.com/duckduckgo-help-pages/privacy/atb",
+                "date": "未标日期",
+                "kind": "官方说明"
+              },
+              {
+                "title": "Where do DuckDuckGo search results come from?",
+                "url": "https://duckduckgo.com/duckduckgo-help-pages/results/sources",
+                "date": "未标日期",
+                "kind": "官方说明"
+              }
+            ]
+          },
+          {
+            "id": "brave",
+            "name": "Brave Search",
+            "region": "美国",
+            "type": "网页搜索",
+            "short": "固定回答模型，只替换搜索 API，用双向盲评辨别底层检索带来的差别。",
+            "subject": "Brave Search 索引的日常回归，以及 2026 年以 Ask Brave 为固定回答流程的 Search API 对比。",
+            "method": "团队称每天用公开和内部测试检查索引，内部评测有人工也有模型。其 API 对照取约一千条日常、一千条复杂查询，用同一流程作答，另一模型双向交换顺序盲评，可判平局。",
+            "metric": "索引关注排序、覆盖、新鲜度。API 对照用 Elo 表示成对偏好，校正裁判偏爱长文的偏差，并报告 95% 置信区间。公开题还单查答案泄漏。",
+            "online": "对照样本贴近日常查询类型，结果来自离线重放。该报告未给出用户线上 A/B 的分流或放量阈值。",
+            "limit": "真实查询集未公开，作者指出样本偏向自家用户，模型裁判仍可能有偏差。该实验评的是检索对答案的作用。",
+            "signals": ["官方", "官方", "未见", "官方"],
+            "sources": [
+              {
+                "title": "Every search API is the best… when the answers are known",
+                "url": "https://brave.com/blog/search-api-benchmarks/",
+                "date": "2026-12-02",
+                "kind": "官方说明"
+              },
+              {
+                "title": "Brave Benchmark Ranks · 数据浏览器",
+                "url": "https://brave.com/static-assets/files/search-api-benchmarks-data-companion/",
+                "date": "2026",
+                "kind": "开放基准"
+              }
+            ]
+          },
+          {
+            "id": "perplexity",
+            "name": "Perplexity",
+            "region": "美国",
+            "type": "AI 搜索",
+            "short": "默认搜索看在线满意度，搜索 API 看答题与延迟，深度研究按报告逐项评分。",
+            "subject": "2025 年默认搜索模式的 Sonar、开发者 Search API，以及 2026 年深度研究基准 DRACO。",
+            "method": "Search API 在统一框架中以 SimpleQA、FRAMES 测单步检索，以 BrowseComp、HLE 测深度工作流。DRACO 则从脱敏请求派生 100 项任务，覆盖 10 个领域，专家编审量表，模型逐项判分。",
+            "metric": "Sonar 分看搜索证据支撑的事实性、处理信息冲突的能力与可读性。API 报告答题得分与延迟分位数。DRACO 看事实准确、分析广度深度、呈现质量、引用质量。",
+            "online": "Sonar 团队披露用在线 A/B 比较不同模型的用户满意度。其报告未给出满意度计算公式、分流规模或统一放量阈值。",
+            "limit": "默认模式、API 和深度研究有不同的输出与测试对象。模型在基准的分数无法直接换算成网站用户满意度。",
+            "signals": ["研究", "官方", "官方", "官方"],
+            "sources": [
+              {
+                "title": "Meet New Sonar: A Blazing Fast Model Optimised for Perplexity Search",
+                "url": "https://www.perplexity.ai/en-GB/hub/blog/meet-new-sonar",
+                "date": "2025-02-11",
+                "kind": "官方说明"
+              },
+              {
+                "title": "Architecting and Evaluating an AI-First Search API",
+                "url": "https://www.perplexity.ai/en-GB/hub/blog/architecting-and-evaluating-an-ai-first-search-api",
+                "date": "2025-09-25",
+                "kind": "官方说明"
+              },
+              {
+                "title": "DRACO: a Cross-Domain Benchmark for Deep Research Accuracy, Completeness, and Objectivity",
+                "url": "https://r2cdn.perplexity.ai/pplx-draco.pdf",
+                "date": "2026-02-12",
+                "kind": "团队论文"
+              }
+            ]
+          },
+          {
+            "id": "chatgpt",
+            "name": "ChatGPT Search",
+            "region": "美国",
+            "type": "AI 搜索",
+            "short": "把联网回答拆成事实主张，分别统计单条错误与整段回答出现重大错误的比例。",
+            "subject": "SearchGPT 原型反馈，以及 GPT-5 和 GPT-5.3 Instant 在 ChatGPT 中启用联网时的事实性评测。",
+            "method": "GPT-5 系统卡用代表线上对话的提示生成答案，再由可联网的模型标记重大、轻微事实错误。人工独立复核裁判抽出的主张，事实性判定一致率为 75%。",
+            "metric": "分别算错误主张占比、含至少一项重大事实错误的回答占比。GPT-5.3 Instant 又分别测高风险领域问题和用户标为事实错误的脱敏对话，区分联网与关闭联网。",
+            "online": "2024 年 SearchGPT 原型面向小批用户和出版方收集反馈，并用于后来的 ChatGPT 搜索。这里引用的资料未公布搜索排序的线上 A/B 指标。",
+            "limit": "模型系统卡检验指定版本的联网回答。75% 是人和模型裁判的一致率，不能解读为回答准确率。",
+            "signals": ["官方", "官方", "未见", "官方"],
+            "sources": [
+              {
+                "title": "SearchGPT Prototype",
+                "url": "https://openai.com/index/searchgpt-prototype/",
+                "date": "2024-07-25",
+                "kind": "官方说明"
+              },
+              {
+                "title": "Introducing ChatGPT search",
+                "url": "https://openai.com/index/introducing-chatgpt-search/",
+                "date": "2024-10-31",
+                "kind": "官方说明"
+              },
+              {
+                "title": "GPT-5 System Card · §3.7 Hallucinations",
+                "url": "https://cdn.openai.com/gpt-5-system-card.pdf#page=12",
+                "date": "2025-08-13",
+                "kind": "官方说明"
+              },
+              {
+                "title": "GPT-5.3 Instant: Smoother, more useful everyday conversations",
+                "url": "https://openai.com/index/gpt-5-3-instant/",
+                "date": "2026-03-03",
+                "kind": "官方说明"
+              }
+            ]
+          },
+          {
+            "id": "yahoo",
+            "name": "Yahoo Search",
+            "region": "美国",
+            "type": "网页搜索",
+            "short": "从早期逐页标相关性，到今天把传统结果与 Scout 答案放在同一入口。",
+            "subject": "2010 年 Yahoo 排序挑战、当前自然结果的上游，以及 2026 年 Yahoo Scout 公测，三个对象分别有公开记录。",
+            "method": "历史排序挑战从 Yahoo 的查询日志随机抽样，专业编辑按统一说明，给每条查询与候选网页的匹配程度标 0 至 4 分。英国帮助页说明传统算法结果由 Bing 提供，Yahoo 另行展示独立内容模块。",
+            "metric": "历史挑战比较 ERR 和 NDCG，两者都让靠前的相关结果更有价值。Scout 团队披露测试和改善的方向包括答案准确性、响应速度与来源链接展示。",
+            "online": "Yahoo 在 2026 年 11 月宣布 Scout 结束公测并整合进搜索。公告披露测试期累计回答数，未披露随机分流、对照组或答案错误率。",
+            "limit": "历史相关性标注只能说明当年的研究。Bing 的流程无法代填 Yahoo 现有入口的上线标准，Scout 公告也没有公开判分细则。",
+            "signals": ["研究", "研究", "未见", "官方"],
+            "sources": [
+              {
+                "title": "Yahoo! Learning to Rank Challenge Overview",
+                "url": "https://proceedings.mlr.press/v14/chapelle11a.html",
+                "date": "2011",
+                "kind": "团队论文"
+              },
+              {
+                "title": "How your content is ranked",
+                "url": "https://uk.help.yahoo.com/kb/SLN35619.html",
+                "date": "未标日期",
+                "kind": "官方说明"
+              },
+              {
+                "title": "After Delivering More Than 3 Billion Answers, Yahoo Scout Exits Beta to Underpin All of Yahoo Search",
+                "url": "https://www.yahooinc.com/press/after-delivering-more-than-3-billion-answers-yahoo-scout-exits-beta-to-underpin-all-of-yahoo-search",
+                "date": "2026-11-10",
+                "kind": "官方说明"
+              }
+            ]
+          },
+          {
+            "id": "gemini",
+            "name": "Gemini Deep Research",
+            "region": "美国",
+            "type": "AI 搜索",
+            "short": "一项评测问评审员更愿意用哪份报告，另一项直接检查多步搜索是否找全答案。",
+            "subject": "Gemini 应用中基于 2.5 Pro Experimental 的 Deep Research，以及开发者 API 中基于 Gemini 3 Pro 的深度研究代理。",
+            "method": "应用团队让评审员比较不同供应商生成的研究报告。API 团队另开放 DeepSearchQA，以 17 个领域的 900 道人工设计题要求代理沿前一步所得线索继续检索，列出所有符合条件的对象。",
+            "metric": "应用报告公布人类偏好比例。DeepSearchQA 看列出的对象有多少正确，以及标准答案中有多少被找回，即精确率和召回率。Google 还考察允许更多次搜索和推理后的变化。",
+            "online": "应用团队披露体验者反馈，开发者版本公布离线测试。所引资料未说明面向日常用户做随机 A/B 的分组、线上指标和上线门槛。",
+            "limit": "人工报告偏好与答案集合的查准、查全衡量不同任务。开发者代理数据不能直接代表所有 Gemini 应用内的日常联网问答。",
+            "signals": ["官方", "官方", "未见", "官方"],
+            "sources": [
+              {
+                "title": "Deep Research is now available on Gemini 2.5 Pro Experimental",
+                "url": "https://blog.google/products-and-platforms/products/gemini/deep-research-gemini-2-5-pro-experimental/",
+                "date": "2025-04-08",
+                "kind": "官方说明"
+              },
+              {
+                "title": "Build with Gemini Deep Research",
+                "url": "https://blog.google/innovation-and-ai/technology/developers-tools/deep-research-agent-gemini-api/",
+                "date": "2025-12-11",
+                "kind": "官方说明"
+              }
+            ]
+          }
+        ],
+        "benchmarks": [
+          {
+            "id": "trec",
+            "name": "TREC DL 2019",
+            "year": "2020.02",
+            "task": "网页与段落排序",
+            "method": "美国国家标准与技术研究院（NIST）公布两套人工相关性标签。评审从 0 到 3 分，区分只谈到主题的段落与真正回答问题的段落。",
+            "metric": "把档位转为二元相关性时，文档从 1 分算相关，段落从 2 分算相关。",
+            "limit": "即使都叫召回率，换了评审对象或标签阈值，数值也不能直接横比。",
+            "url": "https://trec.nist.gov/data/deep2019.html",
+            "title": "2019 Deep Learning Track",
+            "kind": "开放基准"
+          },
+          {
+            "id": "dureader",
+            "name": "DuReader Retrieval",
+            "year": "2022.03",
+            "task": "中文段落检索",
+            "method": "百度从真实搜索问题出发，让多种检索系统各交候选段落，再由人工补标，减少漏判。",
+            "metric": "主指标 MRR@10 衡量第一个正确段落排得多靠前，同时报告 Recall@1 和 Recall@50。",
+            "limit": "题目聚焦在给定语料中找段落，未覆盖线上整页体验、广告或答复速度。",
+            "url": "https://github.com/baidu/DuReader/blob/master/DuReader-Retrieval/README.md",
+            "title": "DuReader-Retrieval",
+            "kind": "开放基准"
+          },
+          {
+            "id": "verify",
+            "name": "斯坦福引文审计",
+            "year": "2023.12",
+            "task": "生成答案的引文核验",
+            "method": "研究者逐句核对 Bing Chat、NeevaAI、Perplexity 与 YouChat 的回答，再逐条检查引用网页。",
+            "metric": "四款产品平均有 51.5% 的生成句子获引文完整支持，74.5% 的引文支持所关联的句子。",
+            "limit": "两个比例的分母分别是句子和引文。数据属于 2023 年受测版本，也没有判定所引网页本身是否真实。",
+            "url": "https://aclanthology.org/2023.findings-emnlp.467/",
+            "title": "Evaluating Verifiability in Generative Search Engines",
+            "kind": "外部实测"
+          },
+          {
+            "id": "freshqa",
+            "name": "FreshQA",
+            "year": "2024.08",
+            "task": "时效与错误前提",
+            "method": "研究者区分变化快慢不同的事实，并加入前提有误的问题。人工评审按答题时的事实核对回复。",
+            "metric": "宽松口径检查核心答案，严格口径还检查补充信息。答对人名却编错事件，可能只通过宽松口径。",
+            "limit": "复测前要更新标准答案。跨日期或混用两种评分口径会改变结果。",
+            "url": "https://aclanthology.org/2024.findings-acl.813/",
+            "title": "FreshLLMs: Refreshing Large Language Models with Search Engine Augmentation",
+            "kind": "开放基准"
+          },
+          {
+            "id": "browsezh",
+            "name": "BrowseComp-ZH",
+            "year": "2025.04",
+            "task": "中文多跳检索",
+            "method": "研究者从可核验的日期、人名等短答案反推问题，要求系统连接多条线索。共 289 题，覆盖 11 个领域。",
+            "metric": "检查最终答案正确率，配套代码还计算置信度校准误差，观察系统的把握是否与表现相符。",
+            "limit": "题库刻意选择难题。成绩描述复杂信息检索能力，无法代表用户日常查询的成功率。",
+            "url": "https://github.com/PALIN2018/BrowseComp-ZH",
+            "title": "BrowseComp-ZH: Benchmarking Web Browsing Ability of Large Language Models in Chinese",
+            "kind": "开放基准"
+          },
+          {
+            "id": "drbench",
+            "name": "DeepResearch Bench",
+            "year": "2025.06",
+            "task": "长篇调研报告",
+            "method": "中国科大与 Metastone 团队邀请领域专家设计 100 项调研任务，中英文各 50 项，覆盖 22 个领域。",
+            "metric": "RACE 按任务设定标准评价报告质量。FACT 衡量有效引用数量与引用准确性。",
+            "limit": "两种语言各有一组任务。语言间的平均分差还可能来自题目难度。",
+            "url": "https://deepresearch-bench.github.io/",
+            "title": "DeepResearch Bench: A Comprehensive Benchmark for Deep Research Agents",
+            "kind": "开放基准"
+          },
+          {
+            "id": "appweb",
+            "name": "中文跨端引文审计",
+            "year": "2026.07",
+            "task": "手机与网页的来源差异",
+            "method": "研究者向豆包、DeepSeek、腾讯元宝、千问的网页端与 App 提交同一套 614 题，在每个组合下重复 3 次。",
+            "metric": "计算引用域名的交集占并集的比例。各平台两端平均值为 DeepSeek 0.507、豆包 0.505、元宝 0.299、千问 0.190。",
+            "limit": "预印本中的千问 App 配对样本较少。该指标描述同一平台跨端选择来源的一致性，无法判定回答对错。",
+            "url": "https://arxiv.org/abs/2607.15771",
+            "title": "What Do Chinese-Language Generative Search Engines Cite and Surface? A Large-Scale Empirical Study",
+            "kind": "外部实测"
+          },
+          {
+            "id": "domainmix",
+            "name": "十平台引文分布",
+            "year": "2026.10",
+            "task": "中美平台的来源集中度",
+            "method": "研究者在 2026 年 3 月用新会话向十个平台提交受控问题，记录产品比较、技术文档、新闻和经验观点四类查询中的引文。",
+            "metric": "17,211 条引文涉及 6,356 个域名。每款产品引用最多的 20 个域名合计占其引文的 20.5% 至 70.8%。",
+            "limit": "作者预印本。每题在每个平台运行一次，查询类别等权，结果无法外推到真实流量或产品内部的质量标准。",
+            "url": "https://arxiv.org/abs/2610.11932",
+            "title": "From Public Posts to AI-Search Citations: Measuring the Fragility of AI Search",
+            "kind": "外部实测"
+          }
+        ]
+      }
+    </script>
+    <script>
+      (() => {
+        const { products, benchmarks } = JSON.parse(document.getElementById("atlas-data").textContent);
+        const byId = new Map(products.map((p) => [p.id, p]));
+        const get = (id) => document.getElementById(id);
+        const esc = (text) =>
+          String(text).replace(
+            /[&<>"']/g,
+            (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
+          );
+        const sourceLink = (source) =>
+          '<a class="src-link" target="_blank" rel="noopener noreferrer" href="' +
+          esc(source.url) +
+          '">' +
+          esc(source.title) +
+          " ↗ <small> · " +
+          esc(source.date || source.year) +
+          " · " +
+          esc(source.kind) +
+          "</small></a>";
+        const fields = [
+          ["评法速览", "short"],
+          ["评测对象与版本", "subject"],
+          ["谁来评，怎样评", "method"],
+          ["观察指标", "metric"],
+          ["真实流量与用户反馈", "online"],
+          ["结论的适用范围", "limit"],
+        ];
+        const left = get("leftProduct");
+        const right = get("rightProduct");
+        const firstOf = (region, type) => products.find((p) => p.region === region && p.type === type)?.id;
+        const presets = {
+          classic: [firstOf("中国", "网页搜索"), "google"],
+          traffic: [products.find((p) => p.name.includes("夸克"))?.id || firstOf("中国", "网页搜索"), "bing"],
+          answers: [products.find((p) => p.name.includes("Kimi"))?.id || firstOf("中国", "AI 搜索"), "chatgpt"],
+        };
+        for (const select of [left, right]) {
+          for (const region of ["中国", "美国"]) {
+            const group = document.createElement("optgroup");
+            group.label = region;
+            for (const p of products.filter((p) => p.region === region)) group.append(new Option(p.name, p.id));
+            select.append(group);
+          }
+        }
+        function renderPair(a, b, updateUrl = true) {
+          if (!byId.has(a) || !byId.has(b) || a === b) [a, b] = presets.classic;
+          left.value = a;
+          right.value = b;
+          const pair = [byId.get(a), byId.get(b)];
+          ["leftMeta", "rightMeta"].forEach(
+            (id, i) => (get(id).textContent = pair[i].region + " · " + pair[i].type),
+          );
+          const row = (title, cells, extra = "") =>
+            '<div class="row-label">' +
+            esc(title) +
+            "</div>" +
+            cells
+              .map((c, i) => '<div class="row-cell ' + (i ? "right " : "") + extra + '">' + c + "</div>")
+              .join("");
+          get("pairRows").innerHTML =
+            fields
+              .map(([label, key]) =>
+                row(
+                  label,
+                  pair.map((p) => esc(p[key])),
+                  key === "short" ? "summary" : "",
+                ),
+              )
+              .join("") +
+            row(
+              "可复核的原文",
+              pair.map((p) => p.sources.map(sourceLink).join("")),
+            );
+          document
+            .querySelectorAll("[data-preset]")
+            .forEach((button) =>
+              button.setAttribute(
+                "aria-pressed",
+                String(presets[button.dataset.preset].join() === pair.map((p) => p.id).join()),
+              ),
+            );
+          const notes = {
+            classic: "百度团队公开了单次排序改进的盲评设计。Google 说明了评审结果如何进入上线决策。",
+            traffic: "夸克的案例围绕一项排序改动分组比较。Bing 还将两套排序交错展示，让用户在同一页上表达偏好。",
+            answers: "从一次有标准答案的搜索题，到一段含多个事实主张的回答，先核对评测单位，再看正确率。",
+          };
+          const selected = Object.keys(presets).find((key) => presets[key][0] === a && presets[key][1] === b);
+          get("presetRead").textContent = selected ? notes[selected] : "";
+          get("presetRead").hidden = !selected;
+          const link = new URL(location.href);
+          link.searchParams.set("a", a);
+          link.searchParams.set("b", b);
+          link.hash = "compare";
+          get("pairLink").href = link.href;
+          if (updateUrl && location.protocol !== "file:") {
+            link.hash = location.hash;
+            history.replaceState(null, "", link.href);
+          }
+        }
+        let previous = [...presets.classic];
+        function choose(a, b, changedLeft = true) {
+          if (a === b) {
+            if (changedLeft) b = previous[0] === a ? previous[1] : previous[0];
+            else a = previous[1] === b ? previous[0] : previous[1];
+          }
+          renderPair(a, b);
+          previous = [left.value, right.value];
+        }
+        left.addEventListener("change", () => choose(left.value, right.value));
+        right.addEventListener("change", () => choose(left.value, right.value, false));
+        document
+          .querySelectorAll("[data-preset]")
+          .forEach((btn) => btn.addEventListener("click", () => choose(...presets[btn.dataset.preset])));
+        const initial = new URLSearchParams(location.search);
+        renderPair(initial.get("a") || presets.classic[0], initial.get("b") || presets.classic[1], false);
+        previous = [left.value, right.value];
+
+        const signalStyle = { 官方: "official", 研究: "study", 外测: "audit", 未见: "none" };
+        let region = "全部";
+        function renderMatrix() {
+          const type = get("typeFilter").value;
+          const visible = products.filter(
+            (p) => (region === "全部" || p.region === region) && (type === "全部类型" || p.type === type),
+          );
+          get("matrixRows").innerHTML = visible
+            .map(
+              (p) =>
+                '<tr><td><button class="mproduct" type="button" data-compare="' +
+                esc(p.id) +
+                '" aria-label="对照' +
+                esc(p.name) +
+                '">' +
+                esc(p.name) +
+                " ↗<small>" +
+                esc(p.region + " · " + p.type) +
+                '</small></button></td><td class="method-cell">' +
+                esc(p.short) +
+                "</td>" +
+                p.signals
+                  .map(
+                    (state) =>
+                      '<td><span class="signal"><i class="mark ' +
+                      signalStyle[state] +
+                      '" aria-hidden="true"></i>' +
+                      esc(state) +
+                      "</span></td>",
+                  )
+                  .join("") +
+                "</tr>",
+            )
+            .join("");
+          get("matrixCount").textContent = visible.length + " / " + products.length + " 款产品";
+          get("matrixEmpty").hidden = visible.length !== 0;
+        }
+        get("matrixRows").addEventListener("click", (event) => {
+          const button = event.target.closest("[data-compare]");
+          if (!button) return;
+          const p = byId.get(button.dataset.compare);
+          if (p.region === "中国") choose(p.id, right.value);
+          else choose(left.value, p.id, false);
+          location.hash = "compare";
+          (p.region === "中国" ? left : right).focus({ preventScroll: true });
+          get("compare").scrollIntoView();
+        });
+        document.querySelectorAll("[data-region]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            region = btn.dataset.region;
+            document
+              .querySelectorAll("[data-region]")
+              .forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+            renderMatrix();
+          }),
+        );
+        get("matrixMode").addEventListener("click", (event) => {
+          const showingMethods = document.querySelector(".matrix-box").classList.toggle("show-methods");
+          event.currentTarget.setAttribute("aria-pressed", String(showingMethods));
+          event.currentTarget.textContent = showingMethods ? "切换到证据类型" : "切换到评法摘要";
+        });
+        get("typeFilter").addEventListener("change", renderMatrix);
+        renderMatrix();
+
+        get("benchNav").innerHTML = benchmarks
+          .map(
+            (b) =>
+              '<button type="button" data-bench="' +
+              esc(b.id) +
+              '">' +
+              esc(b.name) +
+              "<span>" +
+              esc(b.task) +
+              "</span></button>",
+          )
+          .join("");
+        function readBench(id) {
+          const b = benchmarks.find((x) => x.id === id);
+          document
+            .querySelectorAll("[data-bench]")
+            .forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.bench === id)));
+          get("benchReader").innerHTML =
+            '<p class="stamp">' +
+            esc(b.kind) +
+            " ／ " +
+            esc(b.year) +
+            "</p><h3>" +
+            esc(b.task) +
+            "</h3><dl>" +
+            [
+              ["怎样出题", b.method],
+              ["如何读分", b.metric],
+              ["适用边界", b.limit],
+            ]
+              .map(([k, v]) => "<dt>" + k + "</dt><dd>" + esc(v) + "</dd>")
+              .join("") +
+            "</dl>" +
+            sourceLink(b);
+        }
+        get("benchNav").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-bench]");
+          if (btn) readBench(btn.dataset.bench);
+        });
+        readBench(benchmarks[0].id);
+
+        const groups = products.map((p) => [p.name, p.sources]);
+        groups.push(["公共基准与外部实测", benchmarks]);
+        get("sourceList").innerHTML = groups
+          .map(
+            ([name, items]) =>
+              "<details><summary>" +
+              esc(name) +
+              "<span>" +
+              items.length +
+              " 份资料 ＋</span></summary><div>" +
+              items.map(sourceLink).join("") +
+              "</div></details>",
+          )
+          .join("");
+        const count = document.querySelector("[data-coverage]");
+        if (count)
+          count.textContent =
+            products.filter((p) => p.region === "中国").length +
+            " 款中国产品 · " +
+            products.filter((p) => p.region === "美国").length +
+            " 款美国产品 · " +
+            benchmarks.length +
+            " 项公共测评";
+        const range = get("position");
+        const discounts = Array.from({ length: 5 }, (_, i) => 1 / Math.log2(i + 2));
+        let chart;
+        function setPosition() {
+          const pos = Number(range.value),
+            factor = discounts[pos - 1];
+          get("positionLabel").textContent = pos;
+          get("weight").textContent = factor.toFixed(2);
+          document.querySelector(".instrument figcaption").textContent =
+            "相同相关性得分，在第 " + pos + " 位计入约 " + Math.round(factor * 100) + "% 的增益。拖动滑杆试试。";
+          if (chart) {
+            chart.data.datasets[0].backgroundColor = discounts.map((_, i) =>
+              i === pos - 1 ? "#daefa4" : "#4d8276",
+            );
+            chart.update("none");
+          }
+        }
+        function drawChart() {
+          if (typeof Chart === "undefined") return;
+          chart = new Chart(get("discountChart"), {
+            type: "bar",
+            data: {
+              labels: ["第 1 位", "第 2 位", "第 3 位", "第 4 位", "第 5 位"],
+              datasets: [
+                {
+                  label: "位置折扣",
+                  data: discounts,
+                  backgroundColor: "#4d8276",
+                  barPercentage: 0.67,
+                  categoryPercentage: 0.85,
+                  borderRadius: 3,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: false,
+              layout: { padding: { top: 4 } },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  enabled: true,
+                  callbacks: { label: (context) => "位置折扣 " + context.parsed.y.toFixed(2) },
+                },
+              },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: "#c2d5c9", font: { size: 10 } } },
+                y: {
+                  min: 0,
+                  max: 1,
+                  ticks: { stepSize: 0.5, color: "#afc5b9", font: { size: 10 } },
+                  grid: { color: "#37534b" },
+                  border: { display: false },
+                },
+              },
+            },
+          });
+        }
+        range.addEventListener("input", setPosition);
+        drawChart();
+        setPosition();
+      })();
+    </script>
+  </body>
+</html>
