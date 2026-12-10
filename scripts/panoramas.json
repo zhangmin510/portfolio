@@ -20,10 +20,11 @@
       "slug": "search-quality-atlas",
       "title": "中美搜索产品评测全景图",
       "subtitle": "一次搜索，怎样才算好？",
-      "description": "对照中美搜索产品的评测数据集、方法、指标、裁判与实测结果。核对同题成绩，试算与强对手的差距，判断一款搜索产品是否达到了 SOTA。",
+      "description": "比较中美搜索产品的评测数据集、裁判、指标与成绩，试算是否达到 SOTA。逐项查看搜索 API 的特色、返回内容和接入条件。",
       "category": "Agent 与搜索",
       "tags": [
         "搜索质量",
+        "搜索 API",
         "评测数据集",
         "裁判模型",
         "SOTA",
@@ -35,7 +36,7 @@
       ],
       "source": "src/panoramas/search-quality-atlas.html",
       "updatedAt": "2026-12-10",
-      "sourceSha256": "e3f007813a4c87f31c54999b49d12ee4c9e27a5632320208d5e451036b5d4823"
+      "sourceSha256": "764dd192f025fbfe904fd30ff3d55e09549681cb5c1b8a9d35d0c75def7c3a0b"
     },
     {
       "slug": "us-congress-institutions",

@@ -6,7 +6,7 @@
     <title>中美搜索产品评测全景图 · 张敏</title>
     <meta
       name="description"
-      content="百度、Google、微信搜一搜、Bing 和联网 AI 如何判断搜索质量？核对数据集、裁判与实测结果，用公开案例和差值区间判断搜索产品是否达到了 SOTA。"
+      content="对照中美搜索产品怎样评测、怎样判定 SOTA，逐项比较搜索 API 的检索范围、特色、返回数据和开发者接入条件。"
     />
     <meta name="theme-color" content="#102c29" />
     <link rel="canonical" href="https://zhangmin.name/panoramas/search-quality-atlas/" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="中美搜索产品评测全景图" />
     <meta
       property="og:description"
-      content="对照中美搜索产品的题集、裁判与成绩，判断一次榜单领先能支持多大范围的 SOTA 声明。"
+      content="对照搜索产品的题集、裁判与成绩，也可以比较搜索 API 的特色、返回内容与接入条件。"
     />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script>
@@ -1798,6 +1798,100 @@
           grid-template-columns: minmax(0, 1fr);
         }
       }
+      .api-directory {
+        margin: 16px 0;
+        padding: 13px 16px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--surface);
+      }
+      .api-directory summary {
+        font-size: 15px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .api-directory summary::after {
+        content: "＋";
+        float: right;
+        color: var(--accent);
+      }
+      .api-directory[open] summary::after {
+        content: "−";
+      }
+      .api-directory label {
+        display: block;
+        margin: 14px 0 8px;
+        font-size: 13px;
+      }
+      .api-directory input {
+        width: min(100%, 32rem);
+        display: block;
+        padding: 7px 10px;
+        margin-top: 4px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+      }
+      .api-directory ul {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 18px;
+        padding: 0;
+        margin: 0;
+      }
+      .api-directory li {
+        border-top: 1px solid var(--border);
+        min-width: 0;
+      }
+      .api-directory li button {
+        border: 0;
+        width: 100%;
+        text-align: left;
+        padding: 8px 1px;
+        color: var(--text);
+        background: transparent;
+      }
+      .api-directory li strong {
+        color: var(--accent);
+        display: block;
+        font-size: 14px;
+      }
+      .api-directory li small {
+        color: var(--text-secondary);
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      .api-directory button:hover strong {
+        text-decoration: underline;
+      }
+      .api-directory #apiCount {
+        display: block;
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin: 6px 0 10px;
+      }
+      #api .presets {
+        margin: 12px 0;
+      }
+      #apiGrid {
+        scroll-margin-top: 64px;
+      }
+      #apiGrid .row-cell code {
+        font-size: 0.92em;
+      }
+      #apiGrid .api-signature {
+        display: block;
+        margin-top: 4px;
+        color: var(--text);
+        font-weight: 450;
+      }
+      @media (max-width: 600px) {
+        .api-directory ul {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
     </style>
   </head>
   <body>
@@ -1875,9 +1969,9 @@
       </section>
       <nav aria-label="本页目录" class="indexbar">
         <div class="shell">
-          <span class="index-name">图内导航</span><a href="#compare">产品对照</a><a href="#records">实验档案</a
-          ><a href="#sota">SOTA 判定</a><a href="#matrix">证据矩阵</a><a href="#lab">指标实验</a
-          ><a href="#bench">公共测评</a><a href="#sources">来源索引</a>
+          <span class="index-name">图内导航</span><a href="#compare">产品对照</a><a href="#api">搜索 API</a
+          ><a href="#records">实验档案</a><a href="#sota">SOTA 判定</a><a href="#matrix">证据矩阵</a
+          ><a href="#lab">指标实验</a><a href="#bench">公共测评</a><a href="#sources">来源索引</a>
         </div>
       </nav>
       <div class="shell article-flow">
@@ -1921,9 +2015,61 @@
             <div id="pairRows" class="pair-rows"></div>
           </div>
           <div class="pair-foot">
-            <a id="pairLink" class="plainlink" href="#compare">这组对照的固定链接 ↗</a
-            ><span>选择产品后，地址栏同步更新。</span>
+            <a id="pairLink" class="plainlink" href="#compare">这组对照的固定链接 ↗</a>
+            <a id="compareApis" class="plainlink" href="#api">查看这两款的搜索 API ↓</a>
           </div>
+        </section>
+        <section id="api" class="chapter" aria-labelledby="apiTitle">
+          <div class="sectionhead">
+            <div>
+              <p class="eyeline"><i></i> 开发者接口</p>
+              <h2 id="apiTitle">搜索 API 能拿到什么？</h2>
+            </div>
+            <p>
+              网页列表可以交给自己的模型，带引文的回答可以直接展示，平台内接口则受内容与授权范围限制。选两款服务，看它们从哪里搜、返回什么，以及谁能接入。
+            </p>
+          </div>
+          <details class="api-directory">
+            <summary>浏览全部搜索服务 <span id="apiTotal"></span></summary>
+            <label
+              >按产品、接口名或功能查找<input
+                type="search"
+                id="apiFilter"
+                placeholder="例如：秘塔、正文、引文"
+                autocomplete="off"
+            /></label>
+            <span id="apiCount" role="status"></span>
+            <ul id="apiList" aria-label="选择服务加入左栏"></ul>
+          </details>
+          <div class="presets" aria-label="常见 API 对照">
+            <button type="button" data-api-pair="baidu,brave">百度与 Brave</button>
+            <button type="button" data-api-pair="google,gemini">Google 与 Gemini</button>
+            <button type="button" data-api-pair="kimi,deepseek">Kimi 与 DeepSeek</button>
+            <button type="button" data-api-pair="perplexity,chatgpt">Perplexity 与 ChatGPT</button>
+            <button type="button" data-api-pair="exa,tavily">Exa 与 Tavily</button>
+          </div>
+          <p id="apiPairNote" class="preset-read" hidden></p>
+          <div class="pair-grid" id="apiGrid">
+            <div class="pair-title side-a">
+              <label for="apiLeft">服务 A</label
+              ><select id="apiLeft"></select
+              ><small id="apiLeftMeta"></small>
+            </div>
+            <div class="pair-title side-b">
+              <label for="apiRight">服务 B</label
+              ><select id="apiRight"></select
+              ><small id="apiRightMeta"></small>
+            </div>
+            <div class="pair-rows" id="apiRows"></div>
+          </div>
+          <div class="pair-foot">
+            <a class="plainlink" id="apiLink" href="#api">分享这组 API 对照 ↗</a
+            ><span>接口资料核对于 2026.12.10</span>
+          </div>
+          <p class="aside-note">
+            收录原图的 22 款产品，并补入博查、智谱、Exa、Tavily
+            四款面向开发者的服务。接口信息来自所列官方文档、公告或合作说明。涉及申请或存量账户的条目会注明条件，本页未使用密钥实调。
+          </p>
         </section>
         <section id="records" class="chapter" aria-labelledby="records-title">
           <div class="sectionhead">
@@ -4341,12 +4487,487 @@
             "source": "https://openai.com/index/gpt-5-3-instant/",
             "id": "chatgpt-3"
           }
+        ],
+        "apis": [
+          {
+            "id": "baidu",
+            "status": "独立搜索 API",
+            "service": "百度智能云千帆 · 百度搜索 web_search",
+            "scope": "在百度的全网索引发起查询。标准版可指定网页、图片或视频。",
+            "features": "可按站点和发布时间筛选，为不同资源分别设置返回条数。支持查询改写，亦可通过 MCP 工具调用。",
+            "output": "references 含标题、网址、来源网站、摘要和日期等字段，可交给自己的模型重排或作答。",
+            "access": "使用百度智能云账号创建千帆 API Key，向 /v2/ai_search/web_search 发送请求。",
+            "contrast": "与百炼的夸克搜索插件相比，百度标准版在同一接口暴露图片、视频等资源类型及各自的条数控制。",
+            "links": [
+              ["百度搜索 API 参数与响应", "https://cloud.baidu.com/doc/qianfan-api/s/Jmwbl4qxs"],
+              ["百度搜索 API 与 MCP 接入指南", "https://cloud.baidu.com/doc/qianfan/s/nmweljpt3"]
+            ],
+            "signature": "一条请求同时搜网页、图片或视频，分别指定条数。"
+          },
+          {
+            "id": "wechat",
+            "status": "平台内接口 · 提交小程序页面",
+            "service": "微信小程序 · 搜一搜数据推送",
+            "scope": "开发者把自己小程序的内容交给微信搜一搜收录，在微信内触达搜索用户。",
+            "features": "提交页面路径、参数及结构化数据，可随内容更新推送。小程序搜索优化指南另说明页面如何被发现。",
+            "output": "服务端返回推送状态 errcode、errmsg。用户在微信内发起查询后，相关页面才可能出现在搜索结果中。",
+            "access": "小程序服务端以 access_token 调用 wxaapi_submitpages，遵循搜一搜内容接入规则。",
+            "contrast": "百度 web_search 向调用方返回检索条目。微信这个接口的数据流向相反，面向内容提供者。公开文档未确认可用它查询全微信文章、视频号或聊天记录。",
+            "links": [
+              [
+                "微信搜一搜数据推送",
+                "https://developers.weixin.qq.com/miniprogram/dev/server/API/wxsearch/api_submitpages.html"
+              ],
+              ["小程序搜索优化指南", "https://developers.weixin.qq.com/miniprogram/dev/framework/search/seo.html"]
+            ],
+            "signature": "把自家小程序页面推入搜一搜索引，返回提交状态。"
+          },
+          {
+            "id": "quark",
+            "status": "百炼联网插件／智谱独立搜索接口",
+            "service": "阿里云百炼 quark_search／智谱 Web Search 的夸克引擎",
+            "scope": "用夸克搜索公开网页。阿里云提供模型插件及网关联网上下文，智谱另提供可选夸克引擎的独立检索接口。",
+            "features": "百炼可把夸克搜索挂到智能体上。云原生 API 网关可按意图触发检索、改写查询并展示引用，也可通过智谱指定 search_pro_quark。",
+            "output": "百炼插件提供网页标题、关键词和摘要，打开网页详情需另行处理。智谱检索接口则把标题、链接和摘要等作为结构化结果返回。",
+            "access": "百炼插件需申请开通并授权业务空间。经智谱接入时使用智谱 API Key，选用对应引擎。",
+            "contrast": "在智谱同一接口，搜狗和夸克均支持时间筛选。文档把指定域名和控制返回条数列为搜狗支持项，夸克未列入这两项。",
+            "links": [
+              [
+                "阿里云百炼 · 夸克搜索插件",
+                "https://docs.agent.bailian.aliyun.com/zh/flow-agent/plugins/official-plugins"
+              ],
+              [
+                "阿里云网关 · 夸克联网搜索",
+                "https://help.aliyun.com/zh/api-gateway/ai-gateway/user-guide/networked-search"
+              ],
+              [
+                "智谱 · 引擎与参数适用范围",
+                "https://docs.bigmodel.cn/api-reference/%E5%B7%A5%E5%85%B7-api/%E7%BD%91%E7%BB%9C%E6%90%9C%E7%B4%A2"
+              ]
+            ],
+            "signature": "百炼智能体可挂夸克插件，也能经智谱选夸克引擎。"
+          },
+          {
+            "id": "so360",
+            "status": "独立搜索 API",
+            "service": "360 智脑开放平台 · 360 智搜（360AISO）",
+            "scope": "可查询网页，也可切换到 360 自建精品知识库，或合并两类结果。",
+            "features": "aiso-sr 对网页结果做相关性重排并抽取长摘要，aiso-km-e2 从精品库按段落召回，aiso-pro 并行检索两路后混排。",
+            "output": "结构化 JSON。网页智搜可返回动态长摘要 summary_ai，按接口选项还可提供正文供模型引用。",
+            "access": "在 360 智脑开放平台创建 API Key，通过 /v2/mwebsearch 选择所需搜索类型。",
+            "contrast": "与百度标准版按网页、图片和视频选择资源相比，360 还把网页召回、精品库段落召回及两路混排列成可选检索方案。",
+            "links": [["360 智搜 · 接口列表与示例", "https://ai.360.com/docs/77655138f0"]],
+            "signature": "在网页、精品知识库段落和两者混排之间切换。"
+          },
+          {
+            "id": "sogou",
+            "status": "独立搜索 API · 经智谱接入",
+            "service": "智谱 Web Search · 搜狗引擎 search_pro_sogou",
+            "scope": "通过智谱的开发者接口指定搜狗作为网页搜索引擎。账号、鉴权和响应格式由智谱提供。",
+            "features": "可限制结果域名、时间范围，选择返回 10、20、30、40 或 50 条。文档说明域名与时间同时过滤时，条数设置不生效。",
+            "output": "search_result 中提供网页标题、链接、内容摘要等字段，可在自己的应用逐条展示。",
+            "access": "用智谱 API Key 调用 /api/paas/v4/web_search，并设置 search_engine 为 search_pro_sogou。",
+            "contrast": "与同入口的夸克引擎相比，搜狗在智谱文档中明确支持域名白名单和条数控制。腾讯云旧文档也提到搜狗来源，现行 SearchPro 名为元宝搜索，不宜据此把它当作搜狗网页榜单的复刻。",
+            "links": [
+              [
+                "智谱 · 搜狗引擎及筛选参数",
+                "https://docs.bigmodel.cn/api-reference/%E5%B7%A5%E5%85%B7-api/%E7%BD%91%E7%BB%9C%E6%90%9C%E7%B4%A2"
+              ],
+              [
+                "腾讯云旧版说明 · 搜狗来源，第 5 页",
+                "https://main.qcloudimg.com/raw/document/product/pdf/1806_121803_cn.pdf#page=5"
+              ],
+              ["腾讯云现行 SearchPro 文档", "https://cloud.tencent.com/document/product/1806/121811"]
+            ],
+            "signature": "通过智谱点选搜狗引擎，控制域名、时间窗和条数。"
+          },
+          {
+            "id": "shenma",
+            "status": "站长与内容提交 · 未确认通用查询 API",
+            "service": "神马开放平台与站长平台 · 结构化数据提交",
+            "scope": "已公开的接入面向站长和内容方，为移动搜索提交结构化内容或应用，希望在神马结果页获得展示。",
+            "features": "开放平台给出招聘职位和手机 Web 应用两种示例。验证网站后，可在站长平台查看该站点的抓取量、流量等信息。",
+            "output": "内容面向神马用户展示，站长端提供本站统计。本次查阅的官方材料没有列出供开发者输入任意关键词并取回全网结果的接口。",
+            "access": "按开放平台流程提交资源。使用站长工具需注册并通过文件或页面代码验证站点所有权。",
+            "contrast": "与 360 智搜向外返回网页结果相比，神马公开的渠道主要供网站向搜索引擎送入数据、查看本站表现。",
+            "links": [
+              ["神马数据开放与提交范围", "https://open.sm.cn/"],
+              ["神马站长平台 · 数据与站点验证", "https://zhanzhang.sm.cn/open/helpuser"]
+            ],
+            "signature": "站长提交移动内容，查看自己网站的抓取和流量。"
+          },
+          {
+            "id": "kimi",
+            "status": "独立搜索 API",
+            "service": "Kimi 开放平台 · Web Search Basic / Pro / URL Fetch",
+            "scope": "面向自建问答和研究应用的公开网页检索。Kimi 帮助中心将消费端一键深度研究列为单独的产品功能。",
+            "features": "Basic 找网页。Pro（POST /v1/tools/search_pro）读取命中页，按问题抽取并重排正文片段。已知网址可直接用 Fetch。",
+            "output": "Basic 给标题、链接、摘要及可选正文。Pro 给相关片段、出处和来源权威等级 authority。Fetch 给网页标题与 Markdown 正文。",
+            "access": "在 Kimi 开放平台创建 API Key，按相应区域的 API 地址调用。",
+            "contrast": "与通义 qwen-deep-research 相比，Kimi Pro 交付可送给任意模型的证据片段。通义的研究模型可直接完成规划并写出报告。",
+            "links": [
+              ["Kimi 三个搜索与抓取端点", "https://platform.kimi.ai/docs/guide/best-practices-for-web-search"],
+              ["官方中文示例与片段筛选", "https://www.kimi.com/academy/best-practices-for-web-search"],
+              ["Kimi 帮助中心 · 深度研究与 API 的区别", "https://www.kimi.com/help/kimi-api/api-troubleshooting"]
+            ],
+            "signature": "Basic 找链接，Pro 取与问题相关的正文片段，Fetch 读取已知网址。"
+          },
+          {
+            "id": "doubao",
+            "status": "独立搜索 API",
+            "service": "火山引擎 · 豆包搜索 Custom / Global 与豆包助手 API",
+            "scope": "独立接口返回网页或图片。火山方舟另提供与豆包 App 同源的助手 API，可把联网问答接入应用。",
+            "features": "Custom 可指定搜索时段、网页正文格式、行业及是否改写查询。用助手 Responses API 的 ai_search 可获取联网回答，reasoning_search 可在推理中多轮检索。",
+            "output": "网页命中位于 WebResults，图片位于 ImageResults。部分查询还有结构化卡片。助手模式另行生成整合后的回答。",
+            "access": "在火山引擎联网搜索控制台获取 API Key，也支持 TOP 网关签名。Custom 的旧 web_summary 自 2026-06-23 起停止新增开通。",
+            "contrast": "与同属字节体系的抖音视频垂搜相比，豆包搜索直接交付跨站网页或图片，助手可综合多个来源。抖音接口交付平台内可跳转的视频卡片。",
+            "links": [
+              [
+                "豆包搜索 Custom · 参数、返回与旧版状态",
+                "https://docs.volcengine.com/docs/networked-search/networked-search?lang=zh"
+              ],
+              [
+                "豆包搜索 Global · 接口说明",
+                "https://docs.volcengine.com/docs/networked-search/doubao-search-global-edition?lang=zh"
+              ],
+              [
+                "豆包助手 · 联网搜索与边想边搜",
+                "https://console.volcengine.com/ark/region:cn-beijing/docs/doubao-assistant"
+              ]
+            ],
+            "signature": "独立接口返回网页或图片，豆包助手能多轮检索再作答。"
+          },
+          {
+            "id": "metaso",
+            "status": "独立搜索 API",
+            "service": "秘塔 AI 搜索 · Search / Reader / Chat Completions",
+            "scope": "按网页、文库、学术、图片、视频、播客选择检索范围。也可以提供一个网址读取正文，或让秘塔直接解答问题。",
+            "features": "POST /api/v1/search 可按 q 和 scope 查询，可选精简匹配片段、摘要增强或抓取网页原文。/api/v1/reader 和 /api/v1/chat/completions 各有独立入口。",
+            "output": "搜索交付来源结果列表，网页读取可返回 Markdown 正文，问答支持流式输出。检索范围决定返回的资料类型。",
+            "access": "在秘塔搜索 API 控制台创建 API 密钥。官方 Playground 提供请求示例，并链接官方 MCP 服务。",
+            "contrast": "和 Kimi Pro 按查询选出相关网页片段相比，秘塔额外把学术、文库、播客等来源做成显式检索范围，适合先限定资料类型再取证。",
+            "links": [
+              ["官方 Playground · 搜索、读取与问答", "https://metaso.cn/search-api/playground"],
+              ["秘塔 API 密钥管理", "https://metaso.cn/search-api/api-keys"]
+            ],
+            "signature": "可直接选学术、文库、播客等来源，再切换读取或问答。"
+          },
+          {
+            "id": "yuanbao",
+            "status": "独立搜索 API",
+            "service": "腾讯云 · 元宝搜索 SearchPro",
+            "scope": "搜索公开网页，并可结合腾讯内容生态与权威垂直信源。接口以元宝 App 的搜索实践为基础，供开发者自己展示、排序或生成答案。",
+            "features": "可按域名和时段筛选。旗舰版 Mode 可选网页、垂直信源或混合，Industry 可筛政府、新闻、学术或财经，通用版不支持这项参数。",
+            "output": "Pages 是逐条 JSON 字符串，可解析出标题、链接、发布时间、摘要和站点等字段。NeedContent 控制正文。使用方需先解析每条记录。",
+            "access": "腾讯云账号实名后在元宝搜索控制台开通，使用云 API 签名或 SDK 调用 wsa.tencentcloudapi.com 的 SearchPro。",
+            "contrast": "与通义研究 API 输出长报告相比，SearchPro 把可筛选的网页和垂直信源交给调用方。需要逐条展示命中、复核出处时可直接解析 Pages。",
+            "links": [
+              ["元宝搜索 SearchPro · 版本差异与 JSON 字段", "https://cloud.tencent.com/document/api/1806/121811"],
+              ["腾讯云 · 开通与调用步骤", "https://cloud.tencent.com/document/api/1806/121812"]
+            ],
+            "signature": "旗舰版可搜腾讯生态和垂直信源，也可索取正文。"
+          },
+          {
+            "id": "deepseek",
+            "status": "独立搜索 API",
+            "service": "DeepSeek · Search / Fetch 与对话联网工具",
+            "scope": "自研网页搜索引擎可以作为独立 HTTP 服务使用。对话中也可声明服务端工具，让模型自行检索、阅读并引用网页。",
+            "features": "POST /v1/tools/search 支持限定或排除站点、精确短语与可选原始问题 ori_question。另有 /v1/tools/fetch。对话中用 deepseek_web_search，可在思考模式下多步求证。",
+            "output": "独立 Search 给排序结果及 rerank_score、authority、链接、摘要、可选正文。Fetch 给 Markdown。对话模式直接生成带引用的回答。",
+            "access": "独立接口用 DeepSeek API Key 作 Bearer 鉴权。对话联网工具按文档支持的模型及协议启用。",
+            "contrast": "相较于豆包 Custom 的独立文搜图接口，DeepSeek 的独立 Search 聚焦网页，图片搜索在对话工具中使用。需要把图片作为结构化检索结果时，应选对入口。",
+            "links": [
+              ["DeepSeek · 网页搜索与抓取", "https://api-docs.deepseek.com/zh-cn/guides/search/"],
+              ["DeepSeek · 模型内的联网工具", "https://api-docs.deepseek.com/zh-cn/guides/web_tools/"]
+            ],
+            "signature": "独立检索返回重排分和来源等级，对话工具能边查边答。"
+          },
+          {
+            "id": "qwen",
+            "status": "模型联网工具",
+            "service": "阿里云百炼 · Qwen-Deep-Research 研究模型",
+            "scope": "按研究主题进行澄清、规划、多轮网页检索并写成报告。常规千问模型另可开启联网搜索回答日常问题。",
+            "features": "qwen-deep-research 支持先反问以确认目标，也可跳过澄清。可选详细报告或摘要报告，阶段输出能展示研究目标和当前查询。",
+            "output": "返回研究进度、联网搜到的网站和最后的报告。回答阶段的 references 含引用编号、标题、描述与 URL，便于把报告结论连回来源。",
+            "access": "研究模型文档指定北京地域的百炼 API Key，使用 Python DashScope SDK。常规模型联网另有 Chat Completions、Responses 等协议可选。",
+            "contrast": "与元宝 SearchPro 提供逐条网页命中相比，通义把检索、归纳和撰写作为一次研究任务交付。只要出处列表时，独立搜索接口更直接。",
+            "links": [
+              [
+                "Qwen-Deep-Research · 调用及输出字段",
+                "https://help.aliyun.com/zh/model-studio/qwen-deep-research-api"
+              ],
+              ["研究过程与澄清选项", "https://help.aliyun.com/zh/model-studio/qwen-deep-research"],
+              ["常规千问模型 · 联网搜索", "https://help.aliyun.com/zh/model-studio/web-search/"]
+            ],
+            "signature": "从澄清问题到写出研究报告，同一任务返回进度和引文。"
+          },
+          {
+            "id": "xiaohongshu",
+            "status": "平台内接口 · 授权电商数据",
+            "service": "小红书电商开放平台 · 商品列表与品牌查询",
+            "scope": "官方开放平台面向商家、服务商和获准应用，公开可查的检索对象包括获授权业务中的商品和平台品牌。",
+            "features": "product.searchItemList 可查询商品列表。建商品时可用品牌查询取得品牌 ID，再结合类目、规格等接口完成商品管理。",
+            "output": "电商接口返回商品列表、商品标识或品牌资料。面向消费者的全站笔记排序及互动数据，未在这些官方接口中确认开放。",
+            "access": "按应用类目入驻小红书电商开放平台，依据应用和商家授权调用。小工具容器另有其能力清单。",
+            "contrast": "与微信小程序向索引推送页面不同，小红书电商接口可直接查业务商品。评测 App 的笔记相关性时，这一结果集与笔记搜索衡量的是不同任务。",
+            "links": [
+              ["小红书电商 · 商品查询接口变更说明", "https://open.xiaohongshu.com/platformSupport/notice/-1/364"],
+              [
+                "小红书开放平台 · 商品和品牌数据",
+                "https://school.xiaohongshu.com/en/open/product/product-structure.html"
+              ],
+              ["小红书开放平台 · 应用类目", "https://open.xiaohongshu.com/document/developer/file/33"],
+              ["小红书小工具 · 容器能力清单", "https://miniapp-sandbox.xiaohongshu.com/minitool/doc"]
+            ],
+            "signature": "商家授权后可查询商品和品牌，全站笔记另属消费端。"
+          },
+          {
+            "id": "douyin",
+            "status": "平台内接口 · 按权限接入",
+            "service": "抖音开放平台 · 视频垂搜 / 品牌关键词视频管理",
+            "scope": "在抖音内容库按词找视频。另有面向品牌的管理接口，只查最近一天、标题含已核准自有业务词的公开视频。",
+            "features": "视频垂搜 GET /dy_open_api/v1/search/video/ 按查询分页返回视频。品牌管理端通过 video.search 获取相关视频，可另申请评论管理权限。",
+            "output": "垂搜 video_list 包含视频 ID、标题、封面、作者昵称、点赞数与跳转链接。cursor 和 has_more 供翻页。",
+            "access": "垂搜产品页提供内测申请，接入指引标为实验能力、尚未普遍开放，需确认应用授权。品牌关键词管理须另申请特殊权限并审核关键词。",
+            "contrast": "与豆包搜索跨站查网页相比，抖音垂搜返回可直接拉起抖音的视频。品牌管理接口的一天时限和关键词审批仅适用于那条接入路径。",
+            "links": [
+              [
+                "视频垂搜 · 接口与返回字段",
+                "https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/douyin-search-capability/aweme-dy-video-search"
+              ],
+              [
+                "视频垂搜 · 实验能力说明",
+                "https://developer.open-douyin.com/docs/resource/zh-CN/dop/ability/search-management/item-search"
+              ],
+              ["视频垂搜 · 内测申请", "https://developer.open-douyin.com/product/search"],
+              [
+                "品牌关键词视频管理 · 数据边界",
+                "https://open.douyin.com/platform/resource/docs/ability/search-management/video/"
+              ]
+            ],
+            "signature": "获准应用可搜视频，品牌关键词管理另有授权和时间范围。"
+          },
+          {
+            "id": "google",
+            "status": "独立搜索 API · 仅存量客户",
+            "service": "Programmable Search Engine · Custom Search JSON API（仅存量客户）",
+            "scope": "由引擎 ID（cx）指定检索范围，支持网页与图片。新项目若需全网，Google 另设联系申请入口。",
+            "features": "用关键词和引擎配置检索，可在请求中选择图片，或按站点包含、排除结果。",
+            "output": "JSON 的 items 含标题、链接、摘要等字段，适合自己展示和评估结果列表。",
+            "access": "存量客户以 API key 和 cx 调用。旧 API 已停止接收新客户，官方列出的服务终止日为 2027-01-01。搜索不超过 50 个域名时，官方建议评估 Vertex AI Search。",
+            "contrast": "Google 此接口交付命中条目。Gemini 的 Google Search 工具把检索嵌入作答过程，交付带引文的文字。两类输出适用的评测指标不同。",
+            "links": [
+              ["Google 的接入和停用时间", "https://developers.google.com/custom-search/v1/overview"],
+              ["检索与站点过滤参数", "https://developers.google.com/custom-search/v1/reference/rest/v1/cse/list"],
+              ["JSON 结果字段", "https://developers.google.com/custom-search/v1/reference/rest/v1/Search"]
+            ],
+            "signature": "用引擎 ID 指定搜索范围，旧 JSON 接口仅对存量客户开放。"
+          },
+          {
+            "id": "bing",
+            "status": "独立搜索 API",
+            "service": "Microsoft Web IQ · Web Search REST API",
+            "scope": "微软面向应用和智能体的公共网页检索，可选网页、新闻等不同入口。微软另向 Foundry 智能体提供托管 Web Search。",
+            "features": "POST /v3/search/web 可按语言、地区、时效筛选，取与问题相关的网页段落。有全文权限的应用还可选择 Markdown、纯文本或 HTML。",
+            "output": "排序结果含 title、url 和 content，可带抓取或更新时间。应用可自行选取证据、重排，或将其交给自己的模型。",
+            "access": "通过付费 Azure 订阅建立 Web IQ 资源，连接门户后使用 API key 或 Entra 身份验证。旧 Bing Search APIs 已于 2025-08-11 退役。",
+            "contrast": "Web IQ 直接返回检索材料。Foundry Web Search 由智能体发起，生成带出处的答案。Web IQ 的排序也不承诺复现 Bing.com 针对用户的结果页。",
+            "links": [
+              ["Web IQ 参数与返回结构", "https://learn.microsoft.com/en-us/web-iq/reference/web-search"],
+              ["接入条件与 Bing.com 的差异", "https://learn.microsoft.com/en-us/web-iq/resources/faq"],
+              [
+                "Foundry 联网工具对照",
+                "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/web-overview"
+              ],
+              [
+                "旧 Bing Search APIs 退役公告",
+                "https://learn.microsoft.com/en-us/lifecycle/announcements/bing-search-api-retirement"
+              ]
+            ],
+            "signature": "Web IQ 返回匹配段落，有全文权限的应用还能取整页。"
+          },
+          {
+            "id": "duckduckgo",
+            "status": "即时答案 API · 限主题资料",
+            "service": "Instant Answer API（仅部分即时答案）",
+            "scope": "人物、地点、概念等有现成答案的主题，以及部分消歧、分类和 !bang 跳转。",
+            "features": "带关键词访问 api.duckduckgo.com 并指定 format=json，可直接获取主题卡片。即使普通搜索页有网页命中，主题答案也可能为空。",
+            "output": "AbstractText 是摘要，AbstractURL 指向摘要来源，RelatedTopics 是相关主题。Results 只含与该主题关联的部分链接。",
+            "access": "官方端点支持无密钥查询。本次用示例查询确认了 JSON 返回。官方接口说明要求标明来源，商用须另行获准。",
+            "contrast": "DuckDuckGo 适合查主题摘要。Brave Web Search 适合拿一组排序网页。评即时答案的覆盖率，无法替代对完整自然结果前十名的评测。",
+            "links": [
+              [
+                "官方 API 说明与返回字段",
+                "https://github.com/duckduckgo/duckduckgo-publisher/blob/master/share/site/duckduckgo/api.tx"
+              ],
+              ["官方结果来源说明", "https://duckduckgo.com/duckduckgo-help-pages/results/sources"],
+              ["官方接口示例 · JSON", "https://api.duckduckgo.com/?q=DuckDuckGo&format=json&no_html=1"]
+            ],
+            "signature": "直接取主题摘要、消歧和相关主题，可能没有即时答案。"
+          },
+          {
+            "id": "brave",
+            "status": "独立搜索 API",
+            "service": "Brave Search API · Web Search / LLM Context / Answers",
+            "scope": "来自 Brave 自有索引的公共网页，另有新闻、图片、视频和地点等专用接口。",
+            "features": "Goggles 可调整指定来源的排序。LLM Context 支持限制总 token、来源数和每个来源的内容量，方便控制给模型的证据预算。",
+            "output": "Web Search 返回排序标题、URL 和简介。LLM Context 返回已提取的页面片段与来源。Answers 直接交付带引文的答案。",
+            "access": "在 Brave Search API 控制台创建订阅密钥。Web Search 和 LLM Context 请求用 X-Subscription-Token 认证。",
+            "contrast": "与 DuckDuckGo 的主题卡片相比，Brave 可返回多条网页并自定义排序。与 ChatGPT 的托管作答相比，Brave LLM Context 允许开发者另选模型写答案。",
+            "links": [
+              ["Brave 接口与索引概览", "https://api-dashboard.search.brave.com/documentation"],
+              [
+                "LLM Context 的内容提取与 Goggles",
+                "https://api-dashboard.search.brave.com/documentation/services/llm-context"
+              ],
+              ["证据预算与认证参数", "https://api-dashboard.search.brave.com/api-reference/ai/llm_context/get"]
+            ],
+            "signature": "同一搜索平台可返回排序网页、模型上下文或带引文的答案。"
+          },
+          {
+            "id": "perplexity",
+            "status": "独立搜索 API",
+            "service": "Perplexity Search API / Agent API",
+            "scope": "Search API 检索公开网页，Agent API 可进一步搜索、读取来源并完成多步研究。",
+            "features": "支持多查询和域名过滤。Time Machine 可指定过去 365 天内的截止时点，仅搜索当时已由 Perplexity 保存的页面版本，适合用历史题做回测。",
+            "output": "POST /search 返回排序条目、标题、URL、相关正文片段及可用日期。Agent API 则返回综合答案和引文。",
+            "access": "用开发者 API key 调用。官方将旧 Sonar 端点的退役日定为 2026-09-27，原有问答集成应迁往 Agent API。",
+            "contrast": "Brave LLM Context 可控制每个来源的 token 预算。Perplexity 的历史快照可以约束当时到底看得到哪些内容。按文章发布日期过滤无法重建修改前的正文。",
+            "links": [
+              ["Search API 快速入门", "https://docs.perplexity.ai/docs/search/quickstart"],
+              ["Time Machine 的快照范围", "https://docs.perplexity.ai/docs/search/time-machine"],
+              ["Agent API 与 Sonar 迁移", "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/how-to"],
+              ["Sonar 退役公告", "https://community.perplexity.ai/t/sonar-is-moving-to-the-agent-api/5802"]
+            ],
+            "signature": "可取查询匹配的原文片段，也可按历史快照重做检索。"
+          },
+          {
+            "id": "chatgpt",
+            "status": "模型联网工具",
+            "service": "OpenAI Responses API · web_search",
+            "scope": "开发者给 OpenAI 模型启用托管网页搜索。ChatGPT Search 是面向用户的产品入口。",
+            "features": "推理模型可按问题多次检索、打开页面和页内查找。可设来源域名范围，控制是否使用实时网络。",
+            "output": "返回生成答案、url_citation 注释和搜索调用记录。还可请求 web_search_call.action.sources 查看模型查阅过的来源，数量可能多于最终引文。",
+            "access": "使用 OpenAI API key 和支持该工具的模型，API 单独计费。Responses 请求的 tools 中启用 web_search。",
+            "contrast": "Perplexity Search API 和 Brave Web Search 能直接交付查询命中列表。OpenAI 的 sources 用于审计某次作答，来源顺序不代表独立检索系统的排名。",
+            "links": [
+              [
+                "OpenAI Web search 工具、来源和过滤",
+                "https://developers.openai.com/api/docs/guides/tools-web-search"
+              ],
+              ["ChatGPT 搜索产品说明", "https://openai.com/index/introducing-chatgpt-search/"],
+              ["ChatGPT 与 API 计费范围", "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"]
+            ],
+            "signature": "模型自行搜索和阅读，应用能分别取最终引文与查阅来源。"
+          },
+          {
+            "id": "yahoo",
+            "status": "搜索结果分发 · 限商务合作",
+            "service": "Yahoo Search XML Feed（商业合作）",
+            "scope": "为拥有、运营自有站点并提供搜索结果页的合作方分发网页结果和赞助搜索广告。",
+            "features": "合作方能将 Yahoo 的自然结果和广告接入自己的页面，按合作方案呈现。亦可选 Yahoo 托管的搜索页。",
+            "output": "XML Feed 交付 XML 格式的算法搜索结果和赞助条目，由合作方解析、展示。Yahoo Scout 是另一项面向用户的 AI 答案产品。",
+            "access": "向 Yahoo Search Partnerships 申请接洽。本站收录的 XML Feed 有合作条件，历史 BOSS JSON Search API 已退役。",
+            "contrast": "Yahoo 围绕合作网站经营搜索结果页，输出同时覆盖自然结果与广告。Brave 和 Perplexity 则公开面向开发者的密钥接入流程。",
+            "links": [
+              ["Yahoo Search XML Feed 官方说明", "https://search.yahooinc.com/solutions/yahoo-search-xml-feed"],
+              ["Yahoo 合作搜索的托管和分发方式", "https://search.yahooinc.com/solutions/search-sets"],
+              [
+                "Yahoo Scout 成品说明",
+                "https://www.yahooinc.com/press/introducing-yahoo-scout-a-new-ai-answer-engine"
+              ]
+            ],
+            "signature": "合作方用 XML 接收自然结果和赞助条目，在自家站点展示。"
+          },
+          {
+            "id": "gemini",
+            "status": "模型联网工具",
+            "service": "Gemini Deep Research agent / Google Search grounding",
+            "scope": "Deep Research 是 Gemini API 的研究智能体，可自行规划并多轮搜索和阅读。普通 Gemini 调用也能单独启用 Google Search 工具。",
+            "features": "Deep Research 通过 Interactions API 后台执行，可轮询或流式查看进度，支持把文档随研究题目提交。",
+            "output": "研究智能体交付带来源的长报告。普通 Google Search 工具的 Interactions 响应可含查询步骤、搜索建议和指向答案文字位置的引文。",
+            "access": "Google AI Studio / Gemini API 项目使用 API key。官方将 Deep Research agent 标为预览，须通过 Interactions API 开启 background 执行。",
+            "contrast": "Google Custom Search 返回供程序处理的网页条目。Deep Research 自己规划检索和合成报告，比较时要另算完成时间、引文支持率和整项任务的成本。",
+            "links": [
+              ["Gemini Deep Research agent 与接入条件", "https://aistudio.google.com/docs/deep-research"],
+              ["Google Search grounding 的查询及引文", "https://aistudio.google.com/docs/google-search"],
+              ["Gemini API 密钥与调用", "https://aistudio.google.com/docs/get-started"]
+            ],
+            "signature": "后台研究任务可多轮检索写报告，普通问答也能启用搜索。"
+          },
+          {
+            "id": "bocha",
+            "name": "博查",
+            "status": "独立搜索 API",
+            "service": "博查 Web Search / AI Search",
+            "scope": "公开网页。可限定或排除域名，通过日期范围找特定时间发表的页面。",
+            "features": "Web Search 可按需多取一段网页摘要。AI Search 可返回图片和垂直领域卡片，也可选择生成总结与后续问题。",
+            "output": "Web Search 的 webPages.value 逐条包含 name、url、snippet。打开 summary 可取更长摘要。AI Search 按消息类型返回参考源和可选答案。",
+            "access": "在博查开放平台获取 API Key。Web Search 和 AI Search 分别使用 /v1/web-search 和 /v1/ai-search。",
+            "contrast": "与智谱相比，博查用不同端点区分搜索结果和带卡片的问答。智谱还允许在接口内选择搜索引擎。两者都能把网页来源交给调用方再处理。",
+            "links": [
+              ["博查 Web Search", "https://docs.bocha.cn/api-reference/web-search"],
+              ["博查 AI Search", "https://docs.bocha.cn/api-reference/ai-search"]
+            ],
+            "signature": "基础接口给网页摘要，AI Search 还可返回多模态卡片。"
+          },
+          {
+            "id": "zhipu",
+            "name": "智谱开放平台",
+            "status": "独立搜索 API",
+            "service": "智谱 Web Search API / Web Search in Chat",
+            "scope": "互联网网页。官方文档列出智谱自研、搜狗和夸克等引擎，按所选引擎及权限取数。",
+            "features": "可选引擎、限定域名与时间、控制摘要长度。独立接口供应用自己选结果，聊天工具可用检索证据生成回答。",
+            "output": "独立接口的 search_result 逐条返回 title、link、content 等，文档示例还含媒体名和发布时间。聊天接口按配置返回答案和搜索结果。",
+            "access": "用智谱开放平台 API Key 调用。接入前核对所用引擎的标识与开通条件。",
+            "contrast": "如果想让同一段应用代码切换不同检索来源，可以比较智谱的引擎选项。直接调用夸克云端服务时，账号、参数、返回结构由该服务定义。",
+            "links": [
+              ["智谱独立搜索与聊天联网指南", "https://docs.bigmodel.cn/cn/guide/tools/web-search"],
+              [
+                "引擎选项与检索参数",
+                "https://docs.bigmodel.cn/api-reference/%E5%B7%A5%E5%85%B7-api/%E7%BD%91%E7%BB%9C%E6%90%9C%E7%B4%A2"
+              ]
+            ],
+            "signature": "同一接口切换自研、搜狗或夸克引擎，也能在聊天中调用。"
+          },
+          {
+            "id": "exa",
+            "name": "Exa",
+            "status": "独立搜索 API",
+            "service": "Exa Search / Contents",
+            "scope": "开放网页，可聚焦公司、人物或学术出版物等类别。不同类别支持的过滤项有差异。",
+            "features": "用自然语言描述想找的页面。Search 可同时取相关原文片段、正文或摘要。已知 URL 时用 Contents，便于保留证据和后续分析。",
+            "output": "results 含 URL 与标题。按请求可取 text、highlights、summary 或子页面，出版物类别还可含学术元数据。",
+            "access": "使用 Exa API Key 调用 POST /search。要单独读取已知页面可调用 /contents。",
+            "contrast": "同样要把原文交给自己的模型，Exa 可按论文、人物或公司聚焦检索，并指定 highlights。Tavily 则可一次请求同时带回搜索结果、抽取正文及可选答案。",
+            "links": [
+              ["Exa Search 参数与内容类别", "https://exa.ai/docs/reference/search"],
+              ["Exa Contents", "https://exa.ai/docs/reference/get-contents"]
+            ],
+            "signature": "按论文、人物或公司聚焦检索，取相关原文段落。"
+          },
+          {
+            "id": "tavily",
+            "name": "Tavily",
+            "status": "独立搜索 API",
+            "service": "Tavily Search / Extract",
+            "scope": "公开网页搜索，也可向 Extract 提交已知 URL 单独抽取内容。",
+            "features": "按任务设置搜索深度、主题、时间和站点。include_answer 控制是否生成回答，include_raw_content 控制是否随结果返回页面正文。",
+            "output": "results 逐条提供 title、url、content 和相关性 score。按需另取 answer、raw_content，对同一批候选可保留链接与文本一起核验。",
+            "access": "使用 Tavily API Key，查找候选调 POST /search，读取已知页面调 POST /extract。",
+            "contrast": "与 Exa 相比，Tavily 在同一个搜索请求中就能加上综合答案，同时保留逐条结果。Exa 的 Search 允许单独指定要取的相关原文片段和类别。",
+            "links": [
+              ["Tavily Search 字段与示例", "https://docs.tavily.com/documentation/api-reference/endpoint/search"],
+              ["Tavily Extract", "https://docs.tavily.com/documentation/api-reference/endpoint/extract"]
+            ],
+            "signature": "一次请求可选生成答案和返回网页正文，已知链接可单独抽取。"
+          }
         ]
       }
     </script>
     <script>
       (() => {
-        const { products, benchmarks, experiments } = JSON.parse(
+        const { products, benchmarks, experiments, apis } = JSON.parse(
           document.getElementById("atlas-data").textContent,
         );
         const byId = new Map(products.map((p) => [p.id, p]));
@@ -4481,6 +5102,24 @@
           const r = recordById.get(startParams.get(key));
           if (r && byId.has(r.product)) chosenStudies.set(r.product, r.id);
         }
+        function compareRow(title, cells, extra = "") {
+          return (
+            '<div class="row-label">' +
+            esc(title) +
+            "</div>" +
+            cells
+              .map((cell, i) => '<div class="row-cell ' + (i ? "right " : "") + extra + '">' + cell + "</div>")
+              .join("")
+          );
+        }
+        function apiPairUrl(a, b) {
+          const url = new URL(location.href);
+          url.search = "";
+          url.searchParams.set("api", a);
+          url.searchParams.set("vs", b);
+          url.hash = "api";
+          return url.href;
+        }
         function renderPair(a, b, updateUrl = true) {
           if (!byId.has(a) || !byId.has(b) || a === b) [a, b] = presets.classic;
           left.value = a;
@@ -4489,13 +5128,7 @@
           ["leftMeta", "rightMeta"].forEach(
             (id, i) => (get(id).textContent = pair[i].region + " · " + pair[i].type),
           );
-          const row = (title, cells, extra = "") =>
-            '<div class="row-label">' +
-            esc(title) +
-            "</div>" +
-            cells
-              .map((c, i) => '<div class="row-cell ' + (i ? "right " : "") + extra + '">' + c + "</div>")
-              .join("");
+          get("compareApis").href = apiPairUrl(a, b);
           const studies = pair.map((p, i) => {
             const options = atProduct.get(p.id);
             const select = studySelects[i];
@@ -4509,20 +5142,20 @@
           get("showProfiles").setAttribute("aria-pressed", String(!detailed));
           if (detailed) {
             get("pairRows").innerHTML =
-              row(
+              compareRow(
                 "实验与版本",
                 studies.map((r) => esc(r.name) + "<br>" + esc(r.version)),
                 "summary",
               ) +
               recordFields
                 .map(([label, key]) =>
-                  row(
+                  compareRow(
                     label,
                     studies.map((r) => esc(r[key])),
                   ),
                 )
                 .join("") +
-              row(
+              compareRow(
                 "原文与数据入口",
                 studies.map((r) => evidenceLinks(r)),
               );
@@ -4530,14 +5163,14 @@
             get("pairRows").innerHTML =
               fields
                 .map(([label, key]) =>
-                  row(
+                  compareRow(
                     label,
                     pair.map((p) => esc(p[key])),
                     key === "short" ? "summary" : "",
                   ),
                 )
                 .join("") +
-              row(
+              compareRow(
                 "可复核的原文",
                 pair.map((p) => p.sources.map(sourceLink).join("")),
               );
@@ -4610,6 +5243,144 @@
         const initial = new URLSearchParams(location.search);
         renderPair(initial.get("a") || presets.classic[0], initial.get("b") || presets.classic[1], false);
         previous = [left.value, right.value];
+
+        const apiBook = apis.map((api) => ({ ...byId.get(api.id), ...api }));
+        const apiById = new Map(apiBook.map((api) => [api.id, api]));
+        const apiFields = [
+          ["接口名称与核心特色", "service"],
+          ["检索范围", "scope"],
+          ["特色功能", "features"],
+          ["返回数据", "output"],
+          ["与相近服务的区别", "contrast"],
+          ["接入条件与限制", "access"],
+        ];
+        const apiLeft = get("apiLeft"),
+          apiRight = get("apiRight");
+        for (const select of [apiLeft, apiRight]) {
+          for (const [label, entries] of [
+            ["中国产品", apiBook.filter((api) => byId.get(api.id)?.region === "中国")],
+            ["美国产品", apiBook.filter((api) => byId.get(api.id)?.region === "美国")],
+            ["开发者搜索服务", apiBook.filter((api) => !byId.has(api.id))],
+          ]) {
+            const group = document.createElement("optgroup");
+            group.label = label;
+            group.append(...entries.map((api) => new Option(api.name, api.id)));
+            select.append(group);
+          }
+        }
+        const apiPairNotes = new Map([
+          [
+            "baidu,brave",
+            "两家都能交付网页列表。需要同一请求里分别控制图、文、视频条数，可看百度标准版。需要限制每个来源占用多少模型上下文，可看 Brave LLM Context。",
+          ],
+          [
+            "google,gemini",
+            "Google 的旧 JSON 接口按配置的搜索引擎返回条目，已限存量客户。Gemini 接收研究任务，规划搜索，再返回带来源的报告。",
+          ],
+          [
+            "kimi,deepseek",
+            "两家都能搜网页、读取网址。Kimi 将基础检索和正文片段重排分成 Basic、Pro 两个入口。DeepSeek 的独立搜索结果带重排分，还可改用对话内的搜索工具。",
+          ],
+          [
+            "perplexity,chatgpt",
+            "Perplexity 可以直接交付排序结果及匹配的原文片段，也可以交由 Agent 作答。OpenAI 的 web_search 嵌入 Responses 作答流程，最终引文和完整查阅来源可分别读取。",
+          ],
+          [
+            "exa,tavily",
+            "两家都能给自选模型准备网页证据。要找特定类型的论文或公司页面、抽取相关原文段落，可看 Exa。要一次拿到逐条结果、正文和可选综合答案，可看 Tavily。",
+          ],
+        ]);
+        let displayedApiPair;
+        function renderApiPair(a, b, updateUrl = true) {
+          displayedApiPair = [a, b];
+          apiLeft.value = a;
+          apiRight.value = b;
+          const pair = [apiById.get(a), apiById.get(b)];
+          get("apiLeftMeta").textContent = pair[0].status;
+          get("apiRightMeta").textContent = pair[1].status;
+          const note = apiPairNotes.get([a, b].join(",")) || apiPairNotes.get([b, a].join(","));
+          get("apiPairNote").textContent = note || "";
+          get("apiPairNote").hidden = !note;
+          get("apiRows").innerHTML =
+            apiFields
+              .map(([title, key]) =>
+                compareRow(
+                  title,
+                  pair.map((api) =>
+                    key === "service"
+                      ? esc(api.service) + '<span class="api-signature">' + esc(api.signature) + "</span>"
+                      : esc(api[key]),
+                  ),
+                  key === "service" ? "summary" : "",
+                ),
+              )
+              .join("") +
+            compareRow(
+              "官方文档与公告",
+              pair.map((api) => api.links.map(([title, url]) => evidenceLink(url, title)).join("")),
+            );
+          document
+            .querySelectorAll("[data-api-pair]")
+            .forEach((button) =>
+              button.setAttribute("aria-pressed", String(button.dataset.apiPair === [a, b].join(","))),
+            );
+          const href = apiPairUrl(a, b);
+          get("apiLink").href = href;
+          if (updateUrl && location.protocol !== "file:") history.replaceState(null, "", href);
+        }
+        function chooseApi(side, nextId) {
+          const [a, b] = displayedApiPair;
+          if (side === "left") renderApiPair(nextId, nextId === b ? a : b);
+          else renderApiPair(nextId === a ? b : a, nextId);
+        }
+        apiLeft.addEventListener("change", () => chooseApi("left", apiLeft.value));
+        apiRight.addEventListener("change", () => chooseApi("right", apiRight.value));
+        document
+          .querySelectorAll("[data-api-pair]")
+          .forEach((button) =>
+            button.addEventListener("click", () => renderApiPair(...button.dataset.apiPair.split(","))),
+          );
+        function filterApis() {
+          const term = get("apiFilter").value.trim().toLowerCase();
+          const found = apiBook.filter((api) =>
+            [api.name, api.status, api.signature, ...apiFields.map(([, key]) => api[key])]
+              .join(" ")
+              .toLowerCase()
+              .includes(term),
+          );
+          get("apiCount").textContent = found.length
+            ? found.length + " 项 · 选择服务放到左栏"
+            : "未找到匹配的服务，试试产品名或功能名。";
+          get("apiList").innerHTML = found
+            .map(
+              (api) =>
+                '<li><button type="button" data-api-id="' +
+                esc(api.id) +
+                '"><strong>' +
+                esc(api.name) +
+                "</strong><small>" +
+                esc(api.status) +
+                " · " +
+                esc(api.signature) +
+                "</small></button></li>",
+            )
+            .join("");
+        }
+        get("apiList").addEventListener("click", (e) => {
+          const button = e.target.closest("[data-api-id]");
+          if (!button) return;
+          chooseApi("left", button.dataset.apiId);
+          get("apiGrid").scrollIntoView({ block: "start" });
+          apiLeft.focus({ preventScroll: true });
+        });
+        get("apiFilter").addEventListener("input", filterApis);
+        get("apiTotal").textContent = "（" + apiBook.length + " 项）";
+        const openingA = apiById.has(initial.get("api")) ? initial.get("api") : "baidu";
+        const proposedB = initial.get("vs");
+        const openingB =
+          apiById.has(proposedB) && proposedB !== openingA ? proposedB : openingA === "brave" ? "baidu" : "brave";
+        renderApiPair(openingA, openingB, false);
+        filterApis();
 
         const signalStyle = { 官方: "official", 研究: "study", 外测: "audit", 未见: "none" };
         let region = "全部";
