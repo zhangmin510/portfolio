@@ -6,10 +6,13 @@
     <meta name="theme-color" content="#f6f5ef" />
     <meta
       name="description"
-      content="交互探索美联储历轮加息与降息，对比黄金、美股和美债在同一窗口的走势、累计涨跌和最大回撤。"
+      content="交互探索美联储历轮加息与降息，对比黄金和美国、中国内地、香港股债市场的同期走势、累计涨跌与最大回撤。"
     />
     <meta property="og:title" content="美元利率周期全景图" />
-    <meta property="og:description" content="沿着美联储的利率阶梯，比较每轮加息与降息中的黄金、美股和美债。" />
+    <meta
+      property="og:description"
+      content="沿着美联储的利率阶梯，比较黄金与美国、中国内地、香港股债市场在每轮加息与降息中的表现。"
+    />
     <link rel="canonical" href="https://zhangmin.name/panoramas/fed-rate-cycles/" />
     <link rel="icon" href="/favicon-32.png" />
     <title>美元利率周期全景图 · ZhangMin.name</title>
@@ -957,6 +960,131 @@
         margin-top: 0;
         border-top: 0;
       }
+
+      .atlas .caption-links {
+        display: inline-flex;
+        gap: 16px;
+        white-space: nowrap;
+      }
+      .atlas .market-switch {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px 22px;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      .atlas .market-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .atlas .market-group > span {
+        font-size: 12px;
+        color: var(--muted);
+        margin-right: 5px;
+      }
+      .atlas .market-btn {
+        padding: 6px 13px;
+        background: transparent;
+        border: 1px solid #c8d2c8;
+        border-radius: 5px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .atlas .market-btn:hover {
+        background: #e9ede3;
+      }
+      .atlas .market-btn[aria-pressed='true'] {
+        background: var(--teal);
+        color: white;
+        border-color: var(--teal);
+      }
+      .atlas .market-context,
+      .atlas .archive-view {
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+      .atlas .market-context {
+        margin: 8px 0 15px;
+      }
+      .atlas .archive-view {
+        margin-top: 5px;
+      }
+      .atlas .quote-basis,
+      .atlas .coverage-note {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 3px;
+        line-height: 1.6;
+      }
+      .atlas .quote-basis {
+        color: #455e51;
+      }
+      .atlas .card-source {
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .atlas .asset-card .ret.missing {
+        font-size: 18px;
+        line-height: 1.8;
+      }
+      @media (max-width: 560px) {
+        .atlas .market-switch {
+          gap: 7px;
+          padding-top: 10px;
+        }
+        .atlas .market-group {
+          gap: 3px;
+        }
+        .atlas .market-group > span {
+          font-size: 10px;
+          margin-right: 2px;
+        }
+        .atlas .market-btn {
+          font-size: 11px;
+          padding: 5px 8px;
+        }
+        .atlas .market-context,
+        .atlas .archive-view {
+          font-size: 11px;
+        }
+        .atlas .quote-basis,
+        .atlas .coverage-note,
+        .atlas .card-source {
+          font-size: 10px;
+        }
+        .atlas .asset-card .ret.missing {
+          font-size: 15px;
+        }
+        .atlas .caption-links {
+          flex-direction: column;
+          gap: 1px;
+          text-align: right;
+        }
+      }
+      @supports (grid-template-rows: subgrid) {
+        .atlas .asset-card {
+          display: grid;
+          grid-row: span 7;
+          grid-template-rows: subgrid;
+          align-items: start;
+        }
+        .atlas .asset-card .ret {
+          grid-row: 4;
+        }
+        .atlas .asset-card .drawdown {
+          grid-row: 5;
+        }
+        .atlas .asset-card .coverage-note {
+          grid-row: 6;
+        }
+        .atlas .asset-card .card-source {
+          grid-row: 7;
+          justify-self: start;
+        }
+      }
     </style>
   <!-- portfolio-nav:start --><style>
 .portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
@@ -988,7 +1116,9 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
             ><b>宏观金融</b><span class="rule"></span><span>MONETARY POLICY</span>
           </p>
           <h1>美元利率周期全景图</h1>
-          <p class="deck">沿着美联储的利率阶梯，比较黄金、美股和美债在每一轮加息与降息中的表现。</p>
+          <p class="deck">
+            沿着美联储的利率阶梯，看黄金与美国、中国内地、香港的股票和债券，在同一轮加息或降息中如何涨跌。
+          </p>
         </div>
         <div class="terminal" id="terminal" hidden>
           <span class="terminal-label" id="terminal-label">样本末政策利率</span
@@ -1026,7 +1156,10 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
               <div id="policy-tip" class="tiptxt" hidden></div>
             </div>
             <figcaption class="chart-caption">
-              <span id="policy-caption"></span><a href="#archive">全部周期 ↓</a>
+              <span id="policy-caption"></span
+              ><span class="caption-links"
+                ><a href="#assets">三地资产对照 ↓</a><a href="#archive">全部周期 ↓</a></span
+              >
             </figcaption>
           </figure>
         </section>
@@ -1044,6 +1177,24 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
               ><button id="next" type="button" class="step-button" aria-label="下一个周期">›</button>
             </div>
           </div>
+          <div class="market-switch" id="market-switch" role="group" aria-label="资产市场与跨市场比较">
+            <div class="market-group">
+              <span>市场</span>
+              <button type="button" class="market-btn" data-market="us" aria-pressed="true">美国</button>
+              <button type="button" class="market-btn" data-market="cn" aria-pressed="false">中国内地</button>
+              <button type="button" class="market-btn" data-market="hk" aria-pressed="false">香港</button>
+            </div>
+            <div class="market-group">
+              <span>跨市场</span>
+              <button type="button" class="market-btn" data-market="stocks" aria-pressed="false">
+                股市对照
+              </button>
+              <button type="button" class="market-btn" data-market="bonds" aria-pressed="false">
+                债市对照
+              </button>
+            </div>
+          </div>
+          <p class="market-context" id="market-context"></p>
           <article class="cycle-reading" aria-live="off">
             <div class="cycle-head">
               <div class="cycle-head-main">
@@ -1082,6 +1233,9 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
             <div>
               <p class="section-kicker">CYCLE ARCHIVE</p>
               <h2 id="archive-title">历轮周期对照</h2>
+              <p class="archive-view">
+                <span id="archive-view"></span> · <a href="#market-switch">切换市场 ↑</a>
+              </p>
             </div>
             <div class="filters" aria-label="按加息或降息筛选">
               <button class="seg" data-filter="all" aria-pressed="true">全部</button
@@ -1096,9 +1250,9 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
                   <th scope="col">政策调整时段</th>
                   <th scope="col">方向</th>
                   <th scope="col">调整幅度</th>
-                  <th scope="col" id="t-gold">黄金</th>
-                  <th scope="col" id="t-stocks">美股</th>
-                  <th scope="col" id="t-bonds">美债</th>
+                  <th scope="col" id="asset-col-0">黄金</th>
+                  <th scope="col" id="asset-col-1">美股</th>
+                  <th scope="col" id="asset-col-2">美债</th>
                 </tr>
               </thead>
               <tbody id="archive-body"></tbody>
@@ -1107,7 +1261,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
           <p class="archive-note" id="archive-note">点选时段查看走势。各资产栏为观察窗口内的累计涨跌。</p>
         </section>
         <details class="method" id="transmission">
-          <summary>为什么同样是降息，三类资产会走出不同的行情？</summary>
+          <summary>同一轮美联储调整，为什么各市场的走势不同？</summary>
           <section>
             <p>
               <strong>黄金没有利息收入。</strong>
@@ -1136,14 +1290,36 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
                 >美国财政部定价说明 ↗</a
               >
             </p>
+            <p>
+              <strong>内地有自己的货币政策。</strong>
+              人民银行通过公开市场操作等工具调节流动性和人民币利率。内地股债价格也反映本地的增长、盈利和通胀预期。这里用美联储的调整日期对齐观察窗口，同期涨跌本身无法确定政策的影响大小。
+              <a
+                href="https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/5587716/2025022618190099812.pdf"
+                target="_blank"
+                rel="noopener"
+                >人民银行货币政策执行报告 ↗</a
+              >
+            </p>
+            <p>
+              <strong>香港的港元资金供求也会影响利率。</strong>
+              在联系汇率制度下，港元利率通常随美元利率变动。银行体系的港元资金供求会令两者短期出现差距，港股和港元债券也各有自己的定价因素。
+              <a
+                href="https://www.hkma.gov.hk/eng/smart-consumers/frequently-asked-questions/banking/p/12/"
+                target="_blank"
+                rel="noopener"
+                >香港金管局利率说明 ↗</a
+              >
+            </p>
           </section>
         </details>
         <details class="method" id="method">
           <summary>数据来源与计算口径</summary>
           <section>
             <ul id="method-list"></ul>
-            <h3>数据来源</h3>
+            <h3 id="view-sources">当前视图的指标来源</h3>
             <ul id="source-list"></ul>
+            <h3>政策与完整数据资料</h3>
+            <ul id="reference-list"></ul>
           </section>
         </details>
       </div>
@@ -1151,8 +1327,27 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     <script>
       'use strict'
       const $ = (id) => document.getElementById(id)
-      const keys = ['gold', 'stocks', 'bonds']
-      const colors = { gold: '#986b13', stocks: '#236b58', bonds: '#555e9b' }
+      const allKeys = ['gold', 'stocks', 'bonds', 'cnStocks', 'cnBonds', 'hkStocks', 'hkBonds']
+      const views = {
+        us: { name: '美国', keys: ['gold', 'stocks', 'bonds'] },
+        cn: { name: '中国内地', keys: ['gold', 'cnStocks', 'cnBonds'] },
+        hk: { name: '香港', keys: ['gold', 'hkStocks', 'hkBonds'] },
+        stocks: { name: '三地股市对照', keys: ['stocks', 'cnStocks', 'hkStocks'] },
+        bonds: { name: '三地债市对照', keys: ['bonds', 'cnBonds', 'hkBonds'] },
+      }
+      const colors = {
+        gold: '#986b13',
+        stocks: '#236b58',
+        bonds: '#555e9b',
+        cnStocks: '#a04734',
+        cnBonds: '#23776b',
+        hkStocks: '#485fa0',
+        hkBonds: '#95532e',
+      }
+      const currencyNames = { USD: '美元', CNY: '人民币', HKD: '港元' }
+      const quoteCurrency = (a) => currencyNames[a.currency] || a.currency || '币种待核'
+      let market = 'us',
+        keys = views.us.keys
       const day = 86400000
       const millis = (value) => Date.parse(value.slice(0, 10) + 'T00:00:00Z')
       const iso = (value) => new Date(value).toISOString().slice(0, 10)
@@ -1193,6 +1388,30 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         const first = millis(month(date) + '-01')
         return month(iso(first - day))
       }
+      function applyMarketView(nextMarket) {
+        market = Object.hasOwn(views, nextMarket) ? nextMarket : 'us'
+        const view = views[market]
+        keys = view.keys
+        assets = keys.map((key) => model.assets.find((a) => a.key === key))
+        if (assets.some((a) => !a)) throw Error('市场数据结构不完整')
+        setPressed('data-market', market)
+        assets.forEach((a, i) => {
+          const th = $('asset-col-' + i)
+          th.textContent = a.name
+          th.title = a.instrument + ' · ' + quoteCurrency(a)
+        })
+        const denominations = [...new Set(assets.map(quoteCurrency))].join('、')
+        $('market-context').textContent =
+          view.name +
+          ' · ' +
+          assets.map((a) => a.name).join('、') +
+          '。按原币（' +
+          denominations +
+          '）比较，涨跌未计汇兑影响。'
+        $('archive-view').textContent = view.name + ' · ' + assets.map((a) => a.name).join(' / ')
+        $('asset-plot').setAttribute('aria-label', view.name + '的月度涨跌曲线。左右方向键可逐月查看。')
+        sources()
+      }
       function resolveWindow(cycle) {
         const start = month(cycle.baseDate || priorMonth(cycle.start))
         const requestedEnd = month(cycle.endDate || cycle.end)
@@ -1208,7 +1427,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
           Number(start.slice(5, 7)) +
           1
         const metrics = {}
-        keys.forEach((key) => {
+        allKeys.forEach((key) => {
           const total = span.length >= 2 ? calcChange(first?.[key], last?.[key]) : null
           let peak = 0,
             drawdown = 0
@@ -1219,7 +1438,12 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
               peak = Math.max(peak, row[key])
               drawdown = Math.min(drawdown, (row[key] / peak - 1) * 100)
             })
-          metrics[key] = { total, drawdown: complete ? drawdown : null }
+          metrics[key] = {
+            total,
+            drawdown: complete ? drawdown : null,
+            firstValid: isPrice(first?.[key]),
+            lastValid: isPrice(last?.[key]),
+          }
         })
         return { start, end, first, last, span, metrics }
       }
@@ -1424,25 +1648,56 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         graphPolicy = { g, x, y, firstT, lastT }
         policyCursor = -1
       }
+      function coverageText(asset, metric, windowData) {
+        const from = asset.availableFrom && month(asset.availableFrom)
+        const through = asset.availableThrough && month(asset.availableThrough)
+        if (from && from > windowData.start) return '数据始于 ' + pretty(from)
+        if (through && through < windowData.end) return '数据截至 ' + pretty(through)
+        if (!metric.firstValid) return '缺少基准月观测'
+        if (!metric.lastValid) return '缺少末月观测'
+        return metric.drawdown == null ? '部分月份缺测' : ''
+      }
       function renderCards(windowData) {
         $('asset-cards').innerHTML = assets
           .map((asset) => {
-            const metric = windowData.metrics[asset.key]
-            const value = pct(metric.total)
+            const metric = windowData.metrics[asset.key],
+              value = pct(metric.total)
+            const covered = metric.total != null
+            const coverage = coverageText(asset, metric, windowData)
+            const href = validHref(asset.url)
+            const source = href
+              ? '<a class="card-source" href="' +
+                esc(href) +
+                '" target="_blank" rel="noopener noreferrer" aria-label="' +
+                esc(asset.name + '数据来源') +
+                '">来源 ↗</a>'
+              : ''
+            const quote = [quoteCurrency(asset), asset.returnBasis].filter(Boolean).join(' · ')
             return (
               '<div class="asset-card" data-key="' +
               asset.key +
-              '"><div class="asset-name">' +
-              esc(asset.name) +
-              '</div><p class="instrument">' +
-              esc(asset.instrument) +
-              '</p><strong class="ret' +
-              (metric.total == null ? ' missing' : '') +
+              '" style="--asset:' +
+              colors[asset.key] +
               '">' +
-              (metric.total == null ? '缺测' : esc(value.slice(0, -1)) + '<small>%</small>') +
-              '</strong><p class="drawdown">月度最大回撤 <b>' +
+              '<div class="asset-name">' +
+              esc(asset.name) +
+              '</div>' +
+              '<p class="instrument">' +
+              esc(asset.instrument) +
+              '</p><p class="quote-basis">' +
+              esc(quote) +
+              '</p>' +
+              '<strong class="ret' +
+              (covered ? '' : ' missing') +
+              '">' +
+              (covered ? esc(value.slice(0, -1)) + '<small>%</small>' : '无全期数据') +
+              '</strong>' +
+              '<p class="drawdown">月度最大回撤 <b>' +
               pct(metric.drawdown) +
-              '</b></p></div>'
+              '</b></p>' +
+              (coverage ? '<p class="coverage-note">' + esc(coverage) + '</p>' : '') +
+              source +
+              '</div>'
             )
           })
           .join('')
@@ -1542,6 +1797,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         for (let i = 1; i < maxLabels - 1; i++)
           indexes.add(Math.round((i * (series.length - 1)) / (maxLabels - 1)))
         const labelPoints = [...indexes].sort((a, b) => a - b)
+        content += '<g class="asset-time-axis">'
         labelPoints.forEach((idx, i) => {
           const row = series[idx]
           content += xTick(
@@ -1551,7 +1807,21 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
             i === 0 ? 'start' : i === labelPoints.length - 1 ? 'end' : 'middle',
           )
         })
-        svg.innerHTML = content
+        svg.innerHTML = content + '</g>'
+        const dateLabels = [...svg.querySelectorAll('.asset-time-axis text')]
+        const bounds = dateLabels.map((label) => label.getBBox())
+        const minGap = 10
+        const lastLeft = bounds.at(-1).x
+        let previousRight = bounds[0].x + bounds[0].width
+        for (let i = 1; i < bounds.length - 1; i++) {
+          const { x: labelLeft, width } = bounds[i]
+          const labelRight = labelLeft + width
+          if (labelLeft < previousRight + minGap || labelRight + minGap > lastLeft) {
+            dateLabels[i].remove()
+          } else {
+            previousRight = labelRight
+          }
+        }
         graphAsset = { g, x, y, series }
         assetCursor = -1
       }
@@ -1630,7 +1900,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         const lines = [pretty(month(row.date)) + ' · ' + (mode === 'total' ? '累计' : '单月')]
         assets.forEach((a) => {
           const value = row.values[a.key]
-          lines.push(a.name + ' ' + pct(value))
+          lines.push(a.name + '（' + quoteCurrency(a) + '） ' + pct(value))
           if (value != null) points.push([y(value), colors[a.key]])
         })
         showTip('asset', x(row.t), points[0]?.[0] || g.top, lines, points)
@@ -1741,7 +2011,9 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
           })
           .join('')
         $('archive-note').textContent =
-          '共 ' + visible.length + ' 轮。点选时段查看走势。各资产栏为观察窗口内的累计涨跌，缺测以横线表示。'
+          '共 ' +
+          visible.length +
+          ' 轮。点选时段查看走势。资产栏按各自原币计算全窗口涨跌，横线表示缺少基准月或末月观测。'
       }
       function choose(index, writeLink = false) {
         selected = Math.max(0, Math.min(index, cycles.length - 1))
@@ -1786,6 +2058,10 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         $('asset-foot').textContent =
           (mode === 'total' ? '以基准月为 0%，按月绘出累计涨跌。' : '逐月比较本月与上月的资产值。') +
           ' 上方数字为窗口累计涨跌，最大回撤按月度数据从先前高点计算。'
+        if (assets.some((a) => win.metrics[a.key].total == null)) {
+          $('asset-foot').textContent +=
+            ' 缺少基准月或末月时，全期涨跌留空。单月视图可查看连续两月均有观测的区段。'
+        }
         $('policy-caption').innerHTML =
           '图中底部色带标出 <strong>' + cycles.length + ' 轮政策调整</strong>，点选可切换下方资产走势。'
         renderCards(win)
@@ -1795,6 +2071,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         if (writeLink) {
           const url = new URL(location.href)
           url.searchParams.set('cycle', cycle.id)
+          url.searchParams.set('market', market)
           history.replaceState(null, '', url)
         }
       }
@@ -1809,6 +2086,8 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       function sources() {
         const list = $('method-list'),
           src = $('source-list')
+        list.replaceChildren()
+        src.replaceChildren()
         const notes = model.methodology?.length
           ? model.methodology
           : [
@@ -1824,19 +2103,25 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         assets.forEach((a) => {
           if (a.basis) {
             const li = document.createElement('li')
-            li.textContent = a.name + '使用' + a.instrument + '。' + a.basis
+            const coverage =
+              a.availableFrom && a.availableThrough
+                ? ' 收录区间 ' +
+                  pretty(month(a.availableFrom)) +
+                  ' 至 ' +
+                  pretty(month(a.availableThrough)) +
+                  '。'
+                : ''
+            li.textContent = a.name + '使用' + a.instrument + '。' + a.basis + coverage
             list.append(li)
           }
         })
-        const items = [...(model.sources || [])]
-        for (const asset of assets) {
-          if (asset.url && !items.some((s) => s.url === asset.url))
-            items.push({ name: asset.source || asset.instrument, url: asset.url, detail: asset.name })
-        }
-        items.forEach((s) => {
+        const references = $('reference-list')
+        references.replaceChildren()
+        $('view-sources').textContent = views[market].name + ' · 指标来源'
+        function appendSource(parent, item) {
           const li = document.createElement('li'),
-            href = validHref(s.url),
-            title = s.name || s.source
+            href = validHref(item.url),
+            title = item.name || item.source
           if (href) {
             const a = document.createElement('a')
             a.href = href
@@ -1845,9 +2130,26 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
             a.rel = 'noopener noreferrer'
             li.append(a)
           } else li.append(title)
-          if (s.detail) li.append(' · ' + s.detail)
-          src.append(li)
-        })
+          if (item.detail) li.append(' · ' + item.detail)
+          parent.append(li)
+        }
+        const selectedLinks = new Set()
+        for (const asset of assets) {
+          appendSource(src, {
+            url: asset.url,
+            name: asset.name + ' · ' + (asset.source || asset.instrument),
+            detail: asset.instrument + ' / ' + quoteCurrency(asset),
+          })
+          selectedLinks.add(asset.url)
+          for (const source of asset.additionalSources || []) {
+            if (selectedLinks.has(source.url)) continue
+            appendSource(src, { ...source, name: asset.name + ' · ' + source.name })
+            selectedLinks.add(source.url)
+          }
+        }
+        for (const item of model.sources || []) {
+          if (!selectedLinks.has(item.url)) appendSource(references, item)
+        }
       }
       function boot(data) {
         model = data
@@ -1856,9 +2158,8 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
           .map((c) => ({ ...c, s: millis(c.start), e: millis(c.end) }))
           .sort((a, b) => a.s - b.s)
         rows = [...data.monthly].sort((a, b) => a.date.localeCompare(b.date))
-        assets = keys.map((key) => data.assets.find((asset) => asset.key === key))
         policyEnd = data.policyAsOf || data.asOf
-        if (!policy.length || !cycles.length || assets.some((a) => !a)) throw Error('数据结构不完整')
+        if (!policy.length || !cycles.length || !data.assets.length) throw Error('数据结构不完整')
         cycles.forEach((c) => windows.set(c.id, resolveWindow(c)))
         const last = policy[getRateAt(millis(policyEnd))],
           hasBand = last.lower != null && last.lower !== last.rate
@@ -1870,12 +2171,13 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         $('loaded').hidden = false
         $('policy-period').textContent =
           'POLICY RATE  /  ' + policy[0].date.slice(0, 4) + '—' + policyEnd.slice(0, 4)
-        keys.forEach((k, i) => ($('t-' + k).textContent = assets[i].name))
+        const params = new URL(location.href).searchParams
+        applyMarketView(params.get('market'))
         $('cycles').innerHTML = [...cycles]
           .reverse()
           .map((c) => '<option value="' + esc(c.id) + '">' + esc(period(c) + ' · ' + dir(c)) + '</option>')
           .join('')
-        const requested = new URL(location.href).searchParams.get('cycle'),
+        const requested = params.get('cycle'),
           initial = cycles.findIndex((c) => c.id === requested)
         const chosen = initial >= 0 ? initial : cycles.length - 1
         $('cycles').onchange = (e) =>
@@ -1921,7 +2223,12 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
           $('assets').scrollIntoView({ block: 'start' })
           $('cycles').focus({ preventScroll: true })
         }
-        sources()
+        document.querySelectorAll('[data-market]').forEach((b) => {
+          b.onclick = () => {
+            applyMarketView(b.dataset.market)
+            choose(selected, true)
+          }
+        })
         bindCharts()
         choose(chosen)
         const sizes = new ResizeObserver((entries) => {
