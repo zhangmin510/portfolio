@@ -6,13 +6,16 @@
     <title>中美搜索产品评测全景图 · 张敏</title>
     <meta
       name="description"
-      content="百度、Google、微信搜一搜、Bing 和联网 AI 如何判断搜索质量？并排核对数据集、方法、指标、裁判模型和实测结果，查阅原论文、题集及评分代码。"
+      content="百度、Google、微信搜一搜、Bing 和联网 AI 如何判断搜索质量？核对数据集、裁判与实测结果，用公开案例和差值区间判断搜索产品是否达到了 SOTA。"
     />
     <meta name="theme-color" content="#102c29" />
     <link rel="canonical" href="https://zhangmin.name/panoramas/search-quality-atlas/" />
     <link rel="icon" href="/favicon-32.png" type="image/png" />
     <meta property="og:title" content="中美搜索产品评测全景图" />
-    <meta property="og:description" content="逐项对照中美搜索产品怎样出题、怎样判分，以及怎样用真实流量验证。" />
+    <meta
+      property="og:description"
+      content="对照中美搜索产品的题集、裁判与成绩，判断一次榜单领先能支持多大范围的 SOTA 声明。"
+    />
     <script src="/panoramas/vendor/chart.umd.min.js"></script>
     <script>
       if (window.Chart) Chart.defaults.animation = false;
@@ -1645,6 +1648,156 @@
         margin: 0;
         accent-color: var(--accent);
       }
+      .sota-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: clamp(18px, 3vw, 44px);
+        align-items: start;
+      }
+      .sota-lab {
+        padding: clamp(16px, 2.3vw, 28px);
+        border: 1px solid var(--border);
+        border-top: 4px solid var(--accent);
+        border-radius: 7px;
+        background: var(--surface);
+      }
+      .sota-lab label {
+        display: block;
+        font-weight: 650;
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+      .sota-lab select,
+      .sota-lab input {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 5px 0 12px;
+        padding: 9px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 15px;
+      }
+      .sota-meta,
+      .sota-guide p,
+      .sota-guide a,
+      .sota-foot,
+      .sota-lab p {
+        font-size: 14px;
+        line-height: 1.8;
+      }
+      .sota-meta,
+      .sota-foot {
+        color: var(--text-secondary);
+      }
+      .sota-chart {
+        margin: 14px 0 18px;
+      }
+      .sota-bars {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        padding: 0;
+      }
+      .sota-bars li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 2px 10px;
+        font-size: 14px;
+      }
+      .sota-bars strong {
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      .sota-bars meter {
+        width: 100%;
+        height: 10px;
+        grid-column: 1 / -1;
+      }
+      .sota-bars meter::-webkit-meter-bar {
+        background: var(--surface-hover);
+        border: 0;
+      }
+      .sota-bars meter::-webkit-meter-optimum-value {
+        background: var(--accent);
+      }
+      .sota-bars meter::-moz-meter-bar {
+        background: var(--accent);
+      }
+      .sota-lab h3 {
+        font:
+          650 clamp(20px, 2vw, 27px)/1.4 "Songti SC",
+          "STSong",
+          serif;
+      }
+      .sota-lab h3 + p {
+        margin: 8px 0 10px;
+      }
+      .sota-lab [hidden] {
+        display: none;
+      }
+      .sota-numbers {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 12px;
+      }
+      .sota-lab fieldset {
+        border: 0;
+        min-width: 0;
+        padding: 0;
+        margin: 14px 0;
+      }
+      .sota-lab fieldset legend {
+        font-weight: 650;
+        margin-bottom: 7px;
+      }
+      .sota-guide h3 {
+        font-size: 20px;
+        margin: 4px 0 14px;
+      }
+      .sota-guide details {
+        border-top: 1px solid var(--border);
+        padding: 11px 0;
+      }
+      .sota-guide summary {
+        cursor: pointer;
+        font-weight: 650;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .sota-guide summary::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        margin: 0 5px 4px 0;
+        border: solid var(--accent);
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+        flex-shrink: 0;
+      }
+      .sota-guide details[open] > summary::after {
+        transform: rotate(225deg);
+        margin-bottom: -4px;
+      }
+      .sota-guide p {
+        margin: 8px 0 4px;
+        color: var(--text-secondary);
+      }
+      .sota-foot {
+        border-left: 3px solid var(--accent);
+        padding: 5px 12px;
+        margin-top: 18px;
+      }
+      @media (max-width: 760px) {
+        .sota-layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
     </style>
   <!-- portfolio-nav:start --><style>
 .portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
@@ -1742,8 +1895,8 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       <nav aria-label="本页目录" class="indexbar">
         <div class="shell">
           <span class="index-name">图内导航</span><a href="#compare">产品对照</a><a href="#records">实验档案</a
-          ><a href="#matrix">证据矩阵</a><a href="#lab">指标实验</a><a href="#bench">公共测评</a
-          ><a href="#sources">来源索引</a>
+          ><a href="#sota">SOTA 判定</a><a href="#matrix">证据矩阵</a><a href="#lab">指标实验</a
+          ><a href="#bench">公共测评</a><a href="#sources">来源索引</a>
         </div>
       </nav>
       <div class="shell article-flow">
@@ -1831,6 +1984,144 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
           <article id="recordRead" class="record-reader" aria-label="评测记录详情"></article>
         </section>
 
+        <section id="sota" class="chapter" aria-labelledby="sota-title">
+          <div class="sectionhead">
+            <div>
+              <p class="eyeline"><i></i> SOTA 判定</p>
+              <h2 id="sota-title">如何判断搜索产品达到了 SOTA？</h2>
+            </div>
+            <p>
+              SOTA
+              指特定任务、条件和时间点上已知最好的水平。找出同期强对手后，先问这款产品能否追上它，再问领先幅度对用户有没有实际价值。
+            </p>
+          </div>
+          <div class="sota-layout">
+            <article class="sota-lab" aria-label="SOTA 判读实例">
+              <label for="sota-case">选择一项比较</label>
+              <select id="sota-case">
+                <option value="browse">中文多跳搜索 · 谁答对得更多？</option>
+                <option value="research">长篇调研 · 换个指标，谁领先？</option>
+                <option value="pilot">试算 · 我的产品追上强对手了吗？</option>
+              </select>
+              <p class="sota-meta" id="sota-context"></p>
+              <figure class="sota-chart" id="sota-chart">
+                <figcaption id="sota-caption"></figcaption>
+                <ul class="sota-bars" id="sota-bars"></ul>
+              </figure>
+              <fieldset id="sota-pilot" hidden>
+                <legend>输入配对差值的区间与事前门槛</legend>
+                <label for="sota-control">本次对手和条件</label>
+                <select id="sota-control">
+                  <option value="frontier">同题、同预算，对阵该任务同期已知最佳对手</option>
+                  <option value="previous">同一批题，只与自家旧版比较</option>
+                  <option value="mismatch">题集或运行条件不同</option>
+                </select>
+                <div class="sota-numbers">
+                  <label
+                    >差值区间下界<input type="number" step="any" min="-100" max="100" id="sota-low" value="-0.4"
+                  /></label>
+                  <label
+                    >差值区间上界<input type="number" step="any" min="-100" max="100" id="sota-high" value="1.8"
+                  /></label>
+                  <label
+                    >最多可接受落后<input type="number" step="any" min="0" max="100" id="sota-margin" value="1"
+                  /></label>
+                  <label
+                    >有实际意义的提升<input type="number" step="any" min="0" max="100" id="sota-gain" value="1"
+                  /></label>
+                </div>
+                <p class="sota-meta">
+                  单位均为百分点。默认数字用于教学。请填逐题配对估计的 <strong>差值</strong> 95%
+                  置信区间。两款产品各自的区间无法直接相减得到这个区间。
+                </p>
+              </fieldset>
+              <div aria-live="polite" aria-atomic="true">
+                <h3 id="sota-verdict"></h3>
+                <p id="sota-interpretation"></p>
+              </div>
+              <a id="sota-source" class="plainlink" href="?record=bench-browsezh#records"
+                >查看题集、裁判与完整结果 ↗</a
+              >
+            </article>
+            <div class="sota-guide">
+              <h3>评一款自己的搜索产品</h3>
+              <details open>
+                <summary>选哪款对手、比哪项任务？</summary>
+                <p>
+                  写清日期、语言、地区、产品模式和用户任务。选同类产品中当期有公开成绩的最强对手。若几款各有所长，就分别比较，列明遗漏。把自家旧版也放进实验，分别看追赶同行和自身进步。
+                </p>
+                <p>
+                  网页搜索可看前十条排序质量
+                  nDCG@10。站内搜索还要看目标内容能否召回。联网问答可用任务正确率作主指标，另查事实有没有引文支持。只比较固定候选集上的重排，结论就限于重排。
+                </p>
+                <a
+                  href="https://trec.nist.gov/pubs/trec28/papers/OVERVIEW.DL.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >TREC 全库检索与重排协议 ↗</a
+                >
+              </details>
+              <details>
+                <summary>题目、搜索预算和裁判怎么对齐？</summary>
+                <p>
+                  两边跑同一批未参与调优的题，尽量同步搜索，固定地区、账户状态、工具权限、最长耗时与费用。留出近期新题，分看常见、长尾、时效和无答案问题。超时、拒答也按预定规则计入分母。
+                </p>
+                <p>
+                  给裁判隐藏产品名，随机交换答案顺序。记录裁判版本、评分规则与平局口径，抽样请人工复核。AI
+                  搜索还要逐条打开引用，检查来源是否支持答案。
+                </p>
+                <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener noreferrer"
+                  >模型裁判的位置偏差实验 ↗</a
+                >
+              </details>
+              <details>
+                <summary>差多少才算追平？差多少才算领先？</summary>
+                <p>
+                  看成绩前定好可接受的落后幅度和有实际价值的提升幅度。保留每道题两个系统的得分。若题目可视为独立，可用配对
+                  bootstrap
+                  估计区间。按题有放回抽样，每次让两边用同一批抽中的题，重算平均分差。重复多轮后，用分差的第 2.5 和
+                  97.5 百分位估计 95%
+                  区间。同一会话的多轮问题应按会话一起抽。只有两组总分时，可以比较名次，估计配对差值仍需逐题信息。
+                </p>
+                <p>
+                  把差值方向统一成正数更好。区间下界高于负的容许落差，支持“达到预定水平”。高于零，支持“有优势”。再高于预定提升门槛，支持“有实质优势”。区间跨过零也可能已达到非劣标准。比较多个对手时预先确定主指标，并对多重比较作校正。
+                </p>
+                <a href="https://doi.org/10.1145/3726302.3730345" target="_blank" rel="noopener noreferrer"
+                  >SIGIR 非劣效与等效检验 ↗</a
+                >
+                ·
+                <a href="https://arxiv.org/abs/1905.11096" target="_blank" rel="noopener noreferrer"
+                  >同题配对检验 ↗</a
+                >
+                ·
+                <a href="https://arxiv.org/abs/2501.03930" target="_blank" rel="noopener noreferrer"
+                  >多系统比较 ↗</a
+                >
+              </details>
+              <details>
+                <summary>什么时候能把结论写到整个产品上？</summary>
+                <p>
+                  按真实用户的任务比例，在新题和另一时间窗复测，公开各类任务的结果。同步检查高风险错答、响应时间（如
+                  P95）和每次成功任务的成本。若准确率更高但等待更久，同时报告两项表现。
+                </p>
+                <p>
+                  若声称真实用户体验领先，安排用户用匿名产品完成同一任务，记录完成率、用时和偏好。能分流时再用随机
+                  A/B 验证上线影响。自家 A/B 可以证明改版收益。同行排名仍需同场对照。
+                </p>
+                <a
+                  href="https://blogs.bing.com/search-quality-insights/June-2013/Experimentation-and-Continuous-Improvement-at-Bing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Bing 的线上实验与用户指标 ↗</a
+                >
+              </details>
+            </div>
+          </div>
+          <p class="sota-foot">
+            <strong>写结论时可套用这句话</strong
+            >　截至［日期］，在［用户任务、题集、语言］及［时延、成本预算］下，［产品与版本］对比［同期对手］的［主指标］相差［数值与区间］，支持［当次最高／达到预定前沿水平／有实质优势／证据不足］。仍待验证的是［任务或人群］。
+          </p>
+        </section>
         <section id="matrix" class="chapter">
           <div class="sectionhead">
             <div>
@@ -4562,6 +4853,125 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         });
         const initialRecord = new URLSearchParams(location.search).get("record");
         filterRecords(initialRecord);
+
+        const sotaExamples = {
+          browse: {
+            bench: "browsezh",
+            context:
+              "BrowseComp-ZH · 2025 年 4 月 v1 · 289 道中文多跳检索题。对九个商业产品入口或模式，研究者由人工提取、核验最终答案。",
+            caption: "正确率 · 九个参评入口或模式中的前三名",
+            count: 3,
+            verdict: "OpenAI Deep Research 在这次中文难题测试中得分最高",
+            explanation:
+              "它比第二名豆包深度搜索高 16.9 个百分点。该表给出汇总成绩，未报告两者逐题配对的差值区间。这个名次适用于当时参评的入口与任务。本地生活、找官网等日常需求还需要各自的测试。",
+          },
+          research: {
+            bench: "drbench",
+            context:
+              "DeepResearch Bench · 2025 年 6 月 v1 · 100 项中英文长篇调研任务。原表将四款深度研究成品单列成组。",
+            caption: "报告综合分（RACE）· 四款成品中的前两名",
+            count: 2,
+            verdict: "Gemini 的报告综合分最高，Perplexity 的引文准确率最高",
+            explanation:
+              "Gemini 比 OpenAI 高 1.90 分，表中未给出这一差值的配对区间。换看引文准确率，Perplexity 为 90.24%，Gemini 为 81.44%。报告质量由 Gemini 2.5 Pro 判分，参考报告也来自 Gemini Deep Research。引文核验使用 Gemini 2.5 Flash。结论取决于用户最看重哪项任务，以及裁判是否可靠。",
+          },
+        };
+
+        function readSotaInterval() {
+          const control = get("sota-control").value;
+          if (control === "mismatch")
+            return [
+              "先补一次同条件对照",
+              "题集或资源条件不同，总分差里混有难度或预算的影响。对齐测试协议后重跑两款产品，再估计同题差值。",
+            ];
+          if (control === "previous")
+            return [
+              "这次比较可以衡量改版收益",
+              "对手是自家旧版。要判断是否达到同期前沿，还需让一线对手用相同预算作答同一批题。",
+            ];
+          const ids = ["sota-low", "sota-high", "sota-margin", "sota-gain"];
+          const [low, high, margin, gain] = ids.map((id) => get(id).valueAsNumber);
+          if (
+            ids.some((id) => !Number.isFinite(get(id).valueAsNumber) || !get(id).validity.valid) ||
+            low > high ||
+            margin <= 0 ||
+            gain <= 0
+          )
+            return [
+              "请核对区间和门槛",
+              "下界应小于或等于上界，范围为 −100 到 100 个百分点。两个事前门槛均须大于零且不超过 100 个百分点。",
+            ];
+          const interpret = [
+            "差值区间为 [" + low + ", " + high + "] 个百分点。",
+            "非劣界为 −" + margin + "，实质提升门槛为 +" + gain + "。",
+          ].join("");
+          if (low > gain)
+            return [
+              "在这项任务上有实质优势",
+              interpret + "连下界都超过了预定提升门槛。换任务、换对手或放宽成本预算，需要重新比较。",
+            ];
+          if (low > 0)
+            return ["在这项任务上领先，实质优势仍待确认", interpret + "下界超过零，尚未超过预定的实质提升门槛。"];
+          if (low > -margin)
+            return [
+              "在这项任务上达到预定前沿水平",
+              interpret +
+                (high < 0
+                  ? "区间显示候选略落后，但落后幅度在事前约定的范围内。"
+                  : "可排除超过容许幅度的落后。区间下界尚未高于零，领先仍待验证。"),
+            ];
+          if (high < -margin)
+            return [
+              "在这项任务上落后超过容许幅度",
+              interpret + "连上界都低于非劣界。可以分题型找出差距最大的任务。",
+            ];
+          return [
+            "证据不足以确认达到前沿",
+            interpret + "仍有落后达到或超过容许幅度的可能。应检查样本覆盖和不确定性。",
+          ];
+        }
+
+        function renderSota() {
+          const example = sotaExamples[get("sota-case").value];
+          get("sota-pilot").hidden = Boolean(example);
+          get("sota-chart").hidden = !example;
+          get("sota-source").hidden = !example;
+          if (example) {
+            const bench = recordById.get("bench-" + example.bench);
+            get("sota-context").textContent = example.context;
+            get("sota-caption").textContent = example.caption;
+            get("sota-bars").innerHTML = bench.table.rows
+              .slice(0, example.count)
+              .map(
+                ([name, score]) =>
+                  "<li><span>" +
+                  esc(name) +
+                  "</span><strong>" +
+                  esc(score) +
+                  "</strong>" +
+                  '<meter aria-hidden="true" min="0" max="100" value="' +
+                  parseFloat(score) +
+                  '"></meter></li>',
+              )
+              .join("");
+            get("sota-verdict").textContent = example.verdict;
+            get("sota-interpretation").textContent = example.explanation;
+            get("sota-source").href = recordUrl(bench.id);
+          } else {
+            get("sota-context").textContent =
+              "以任务成功率为例，差值等于候选产品减对手，正数表示候选更好。以下采用双侧 95% 差值区间，检验规则和门槛应在看结果前确定。";
+            const [verdict, explanation] = readSotaInterval();
+            get("sota-verdict").textContent = verdict;
+            get("sota-interpretation").textContent = explanation;
+          }
+        }
+        get("sota-case").addEventListener("change", renderSota);
+        get("sota-pilot").addEventListener("input", renderSota);
+        const requestedExample = new URLSearchParams(location.search).get("sota");
+        if (Array.from(get("sota-case").options).some((option) => option.value === requestedExample)) {
+          get("sota-case").value = requestedExample;
+        }
+        renderSota();
 
         const range = get("position");
         const discounts = Array.from({ length: 5 }, (_, i) => 1 / Math.log2(i + 2));
