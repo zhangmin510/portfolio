@@ -17,6 +17,24 @@
   ],
   "pages": [
     {
+      "slug": "child-health",
+      "title": "0–18 岁儿童常见病速查",
+      "subtitle": "孩子哪里不舒服，什么时候要去医院？",
+      "description": "分男孩、女孩，按六个成长阶段和常见程度查找病症。对照典型表现、家庭护理和就医信号，另可查看分年龄、性别的门诊人数排行。",
+      "category": "生活与成长",
+      "tags": [
+        "儿童健康",
+        "儿科",
+        "婴幼儿",
+        "青春期",
+        "急症",
+        "疾病频率"
+      ],
+      "source": "src/panoramas/child-health.html",
+      "updatedAt": "2026-12-10",
+      "sourceSha256": "22fb6893753407e8bac6e1197b12986f081d99a16fc64694af031cae2eacbe80"
+    },
+    {
       "slug": "pstack",
       "title": "PStack 与 AI 编程工作流全景图",
       "subtitle": "把任务交给 AI，怎样才算做完？",
