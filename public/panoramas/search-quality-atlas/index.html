@@ -6,7 +6,7 @@
     <title>中美搜索产品评测全景图 · 张敏</title>
     <meta
       name="description"
-      content="查中美搜索产品的发布时间、近期更新、检索来源与价格，比较 API 的功能和评测证据，判断是否达到 SOTA。"
+      content="查中美搜索产品的市场规模、发布时间、近期更新、检索来源与价格，比较 API 的功能和评测证据，判断是否达到 SOTA。"
     />
     <meta name="theme-color" content="#102c29" />
     <link rel="canonical" href="https://zhangmin.name/panoramas/search-quality-atlas/" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="中美搜索产品评测全景图" />
     <meta
       property="og:description"
-      content="比较搜索产品的时间线、检索上游、功能矩阵、价格和测评结果，逐项查看来源。"
+      content="比较搜索产品的市场规模、时间线、检索上游、功能矩阵、价格和测评结果，逐项查看来源。"
     />
     <script src="/panoramas/vendor/chart.umd.min.js"></script>
     <script>
@@ -2306,6 +2306,236 @@
           grid-template-columns: 1fr;
         }
       }
+      #scale [hidden] {
+        display: none;
+      }
+      .scale-totals,
+      #scalePanels {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(12px, 3vw, 36px);
+      }
+      .scale-totals {
+        margin: 4px 0 24px;
+        border-block: 1px solid var(--border);
+        padding: 18px 0;
+      }
+      .scale-totals article,
+      .scale-panel {
+        min-width: 0;
+      }
+      .scale-totals article + article,
+      .scale-panel + .scale-panel {
+        padding-left: clamp(12px, 3vw, 36px);
+        border-left: 1px solid var(--border);
+      }
+      .scale-totals h3,
+      .scale-panel h4 {
+        font-size: 15px;
+        font-weight: 650;
+      }
+      .scale-totals strong {
+        display: block;
+        color: var(--accent);
+        font-size: clamp(30px, 3.3vw, 44px);
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.26;
+        margin: 6px 0;
+      }
+      .scale-totals strong small {
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .scale-totals article + article strong {
+        color: var(--accent-secondary);
+      }
+      .scale-totals p,
+      #scaleMeaning {
+        color: var(--text-secondary);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      #scaleMeaning {
+        margin-top: 8px;
+      }
+      .scale-totals a,
+      .scale-panel a {
+        font-size: 12px;
+      }
+      .scale-totals a {
+        display: inline-block;
+        margin-top: 8px;
+      }
+      .scale-time {
+        display: grid;
+        grid-template-columns: auto auto minmax(75px, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        margin: 14px 0 0;
+        padding: 10px 14px;
+        background: var(--surface-hover);
+        border-radius: 5px;
+        font-size: 12px;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+      .scale-time output {
+        font-size: 14px;
+        font-weight: 650;
+        color: var(--accent);
+        margin-left: 6px;
+      }
+      #scaleMonth {
+        width: 100%;
+        min-width: 0;
+        accent-color: var(--accent);
+        cursor: pointer;
+        display: block;
+      }
+      #scalePanels {
+        margin: 18px 0;
+      }
+      .scale-panel:only-child {
+        grid-column: 1/-1;
+      }
+      .scale-panel header {
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 6px;
+      }
+      .scale-panel ul {
+        list-style: none;
+        margin: 10px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 6px;
+      }
+      .scale-panel li {
+        display: grid;
+        grid-template-columns: minmax(84px, 24%) minmax(20px, 1fr) 5.3em;
+        gap: 8px;
+        align-items: center;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .scale-panel li b {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      .scale-panel .scale-track {
+        background: var(--surface-hover);
+        display: block;
+        height: 9px;
+        overflow: hidden;
+        border-radius: 2px;
+      }
+      .scale-track i {
+        background: var(--accent);
+        display: block;
+        height: 100%;
+      }
+      .scale-panel + .scale-panel .scale-track i {
+        background: var(--accent-secondary);
+      }
+      .scale-panel p {
+        margin: 12px 0 0;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+      #scaleCaption {
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+        line-height: 1.8;
+      }
+      #scale-table {
+        scroll-margin-top: 65px;
+      }
+      #scaleFigureLink {
+        display: inline-block;
+        margin-top: 6px;
+        font-size: 13px;
+      }
+      .scale-panel p:empty {
+        display: none;
+      }
+      #scaleShare {
+        display: inline-block;
+        margin-top: 12px;
+      }
+      #scaleReset {
+        border: 0;
+        background: transparent;
+        font-size: 13px;
+        padding: 6px;
+        cursor: pointer;
+      }
+      #scaleTable td:nth-child(2) {
+        width: 30%;
+      }
+      #scaleTable strong {
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+      }
+      #scaleTable td small {
+        margin-top: 3px;
+      }
+      #scaleTable details {
+        margin-top: 7px;
+      }
+      #scaleTable summary {
+        font-size: 13px;
+        cursor: pointer;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      #scaleTable .scale-extra {
+        padding: 8px 0 2px;
+        margin-top: 7px;
+        border-top: 1px solid var(--border);
+      }
+      #scaleTable p {
+        font-size: 13px;
+        line-height: 1.65;
+      }
+      @media (max-width: 820px) {
+        .scale-totals,
+        #scalePanels {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 14px;
+        }
+        .scale-totals article + article,
+        .scale-panel + .scale-panel {
+          padding: 14px 0 0;
+          border-left: 0;
+          border-top: 1px solid var(--border);
+        }
+        .scale-panel li {
+          grid-template-columns: minmax(80px, 25%) minmax(20px, 1fr) 5em;
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 680px) {
+        .scale-time {
+          grid-template-columns: auto minmax(64px, 1fr) auto;
+          gap: 5px 10px;
+          padding: 8px;
+        }
+        .scale-time label {
+          grid-column: 1/-1;
+        }
+        .scale-views button {
+          font-size: 13px;
+          padding: 6px 9px;
+        }
+        #scaleTable td:nth-child(2) {
+          width: 100%;
+        }
+      }
     </style>
   <!-- portfolio-nav:start --><style>
 .portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
@@ -2403,9 +2633,9 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       <nav aria-label="本页目录" class="indexbar">
         <div class="shell">
           <span class="index-name">图内导航</span><a href="#compare">产品对照</a><a href="#api">搜索 API</a
-          ><a href="#history">发布时间线</a><a href="#landscape">产品与价格矩阵</a><a href="#records">实验档案</a
-          ><a href="#sota">SOTA 判定</a><a href="#matrix">证据矩阵</a><a href="#lab">指标实验</a
-          ><a href="#bench">公共测评</a><a href="#sources">来源索引</a>
+          ><a href="#scale">市场规模</a><a href="#history">发布时间线</a><a href="#landscape">产品与价格矩阵</a
+          ><a href="#records">实验档案</a><a href="#sota">SOTA 判定</a><a href="#matrix">证据矩阵</a
+          ><a href="#lab">指标实验</a><a href="#bench">公共测评</a><a href="#sources">来源索引</a>
         </div>
       </nav>
       <div class="shell article-flow">
@@ -2504,6 +2734,123 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
             收录原图的 22 款产品，并补入博查、智谱、Exa、Tavily
             四款面向开发者的服务。接口信息来自所列官方文档、公告或合作说明。涉及申请或存量账户的条目会注明条件，本页未使用密钥实调。
           </p>
+        </section>
+        <section id="scale" class="chapter" aria-labelledby="scaleTitle">
+          <div class="sectionhead">
+            <div>
+              <p class="eyeline"><i></i> 市场规模</p>
+              <h2 id="scaleTitle">各家搜索服务有多大？</h2>
+            </div>
+            <p>
+              广告收入衡量商业规模，外链份额反映谁把访问带到网站。要看产品有多少人在用、每天处理多少次请求，可以查
+              <a href="#scale-table">26 款产品明细</a>。
+            </p>
+          </div>
+          <div class="scale-totals">
+            <article>
+              <h3>中国 · 2025 年搜索广告</h3>
+              <strong>约 791 <small>亿元人民币</small></strong>
+              <p>
+                按广告形式估算，互联网广告市场约 7,257 亿元，搜索占 10.9%。按媒体平台划分，传统搜索引擎的广告收入为
+                479.49 亿元，平台内和 AI 搜索另列。
+              </p>
+              <a
+                href="https://sjc.bnu.edu.cn/xwdt/xwzx/0f5646e73a194b97ae9d5a2b7955a09c.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >《2025 中国互联网广告营销趋势报告》↗</a
+              >
+            </article>
+            <article>
+              <h3>美国 · 2025 年搜索广告</h3>
+              <strong>1,142 <small>亿美元</small></strong>
+              <p>
+                IAB 与普华永道统计的美国搜索广告收入包含 AI 搜索，同比增长
+                11%。两国报告的渠道分类不同，比较时还需考虑币种和统计范围。
+              </p>
+              <a
+                href="https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >IAB 与 PwC 年度报告 ↗</a
+              >
+            </article>
+          </div>
+          <div class="pair-switch scale-views" role="group" aria-label="市场规模图表">
+            <button type="button" data-scale="web">网页搜索引荐</button>
+            <button type="button" data-scale="bot">AI 助手引荐</button>
+            <button type="button" data-scale="inside">应用内 AI 搜索</button>
+            <button type="button" data-scale="apps">App 月活</button>
+            <button type="button" data-scale="sites">网站访问量</button>
+          </div>
+          <figure class="atlas-chart" id="scaleFigure" aria-labelledby="scaleChartTitle">
+            <div class="chart-heading">
+              <h3 id="scaleChartTitle"></h3>
+              <label id="scaleDeviceBox"
+                >设备<select id="scaleDevice">
+                  <option value="all">全部设备</option>
+                  <option value="desktop">桌面端</option>
+                  <option value="mobile">手机端</option>
+                </select></label
+              >
+            </div>
+            <p id="scaleMeaning"></p>
+            <div class="scale-time" id="scaleTime">
+              <label for="scaleMonth">统计月份 <output id="scaleDate" for="scaleMonth"></output></label>
+              <span>2025.11</span><input id="scaleMonth" type="range" min="0" max="12" value="12" step="1" /><span
+                >2026.11</span
+              >
+            </div>
+            <div id="scalePanels" aria-live="polite"></div>
+            <figcaption id="scaleCaption"></figcaption>
+            <a id="scaleFigureLink" class="plainlink" href="#scale">分享当前图表 ↗</a>
+          </figure>
+          <div class="atlas-table-title" id="scale-table">
+            <h3>逐家查看规模与出处</h3>
+            <span id="scaleCount" role="status"></span>
+          </div>
+          <p class="aside-note">
+            下表保留各家有公开依据的统计期。引荐份额采用 2026 年 11
+            月全部设备快照。产品归属与用户所在市场分别标注，收入按企业披露的业务范围列示。
+          </p>
+          <div class="atlas-controls">
+            <label
+              >搜索产品或统计对象<input type="search" id="scaleSearch" placeholder="如百度、千问、Exa"
+            /></label>
+            <label
+              >产品归属<select id="scaleRegion">
+                <option value="">中美全部</option>
+                <option>中国</option>
+                <option>美国</option>
+              </select></label
+            >
+            <label
+              >规模指标<select id="scaleMetric">
+                <option value="">全部指标</option>
+                <option value="引荐">网页搜索引荐份额</option>
+                <option value="助手">AI 助手引荐份额</option>
+                <option value="用户">搜索活跃与渗透率</option>
+                <option value="查询">搜索量与回答量</option>
+                <option value="应用">整款应用月活</option>
+                <option value="访问">网站访问量</option>
+                <option value="调用">API 与服务请求</option>
+                <option value="平台">平台用户与开发者</option>
+                <option value="收入">相关业务收入</option>
+              </select></label
+            >
+            <button type="button" class="plainlink" id="scaleReset">清除筛选</button>
+          </div>
+          <table class="atlas-table details-table" id="scaleTable">
+            <thead>
+              <tr>
+                <th scope="col">产品</th>
+                <th scope="col">规模与统计范围</th>
+                <th scope="col">口径、出处与其他指标</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <a class="plainlink" id="scaleShare" href="#scale">分享当前规模对照 ↗</a>
         </section>
         <section id="history" class="chapter" aria-labelledby="historyTitle">
           <div class="sectionhead">
@@ -2673,7 +3020,8 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
               <tbody></tbody>
             </table>
           </div>
-          <a id="marketShare" class="plainlink" href="#landscape">分享当前矩阵视图 ↗</a>
+          <a id="marketShare" class="plainlink" href="#landscape">分享当前矩阵视图 ↗</a> ·
+          <a class="plainlink" href="#scale-table">查各家市场规模 ↑</a>
         </section>
         <section id="records" class="chapter" aria-labelledby="records-title">
           <div class="sectionhead">
@@ -6085,12 +6433,840 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
             "consumerUrl": "https://docs.tavily.com/documentation/api-credits",
             "forms": ["网页结果", "生成答案", "深度研究", "正文读取"]
           }
-        ]
+        ],
+        "scaleData": {
+          "months": [
+            "2025-11",
+            "2025-12",
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "markets": {
+            "web-all": [
+              {
+                "region": "中国",
+                "url": "https://gs.statcounter.com/chart.php?device=Desktop%20%26%20Mobile%20%26%20Tablet%20%26%20Console&device_hidden=desktop%2Bmobile%2Btablet%2Bconsole&statType_hidden=search_engine&region_hidden=CN&granularity=monthly&statType=Search%20Engine&region=China&fromInt=202511&toInt=202611&fromMonthYear=2025-11&toMonthYear=2026-11&csv=1",
+                "series": {
+                  "百度": [
+                    63.97, 57.69, 58.06, 53.47, 50.89, 44.64, 47.15, 47.19, 51.15, 59.1, 46.85, 49.08, 48.89
+                  ],
+                  "Bing": [
+                    15.97, 15.59, 14.2, 16.93, 19.87, 22.38, 20.23, 23.31, 22.73, 19.0, 21.61, 21.66, 20.34
+                  ],
+                  "360 搜索": [9.18, 16.52, 17.84, 17.09, 15.51, 18.17, 15.2, 14.04, 8.84, 6.52, 12.22, 8.68, 8.8],
+                  "Yandex": [6.39, 5.85, 5.85, 8.56, 9.91, 10.66, 13.78, 10.36, 13.14, 11.42, 15.01, 11.58, 9.09],
+                  "Google": [2.08, 2.01, 1.9, 2.07, 1.98, 1.85, 1.76, 2.32, 1.84, 1.42, 1.45, 6.95, 8.64],
+                  "搜狗": [1.9, 1.77, 1.82, 1.62, 1.62, 2.05, 1.71, 2.63, 2.1, 2.28, 2.57, 1.71, 3.94],
+                  "神马": [0.47, 0.54, 0.31, 0.21, 0.2, 0.16, 0.15, 0.13, 0.15, 0.16, 0.21, 0.21, 0.24],
+                  "Yahoo": [0.02, 0.02, 0.02, 0.02, 0.03, 0.07, 0.01, 0.02, 0.01, 0.02, 0.02, 0.02, 0.01],
+                  "DuckDuckGo": [0.01, 0.0, 0.01, 0.01, 0.01, 0.0, 0.0, 0.01, 0.01, 0.06, 0.04, 0.07, 0.03],
+                  "其他": [0.01, 0.01, 0.01, 0.02, 0.01, 0.01, 0.01, 0.01, 0.03, 0.03, 0.02, 0.02, 0.03]
+                }
+              },
+              {
+                "region": "美国",
+                "url": "https://gs.statcounter.com/chart.php?device=Desktop%20%26%20Mobile%20%26%20Tablet%20%26%20Console&device_hidden=desktop%2Bmobile%2Btablet%2Bconsole&statType_hidden=search_engine&region_hidden=US&granularity=monthly&statType=Search%20Engine&region=United%20States%20Of%20America&fromInt=202511&toInt=202611&fromMonthYear=2025-11&toMonthYear=2026-11&csv=1",
+                "series": {
+                  "Google": [
+                    85.07, 84.48, 83.91, 84.17, 85.0, 85.16, 85.82, 86.68, 86.61, 86.01, 85.19, 85.45, 84.56
+                  ],
+                  "Bing": [8.78, 9.63, 9.91, 10.48, 9.85, 9.82, 9.43, 8.73, 8.63, 8.99, 9.91, 9.76, 10.33],
+                  "Yahoo": [3.13, 3.02, 3.54, 2.86, 2.73, 2.67, 2.57, 2.55, 2.66, 2.75, 2.63, 2.54, 2.68],
+                  "DuckDuckGo": [2.37, 2.21, 1.96, 1.84, 1.79, 1.74, 1.64, 1.52, 1.59, 1.7, 1.75, 1.75, 1.91],
+                  "Yandex": [0.34, 0.33, 0.35, 0.35, 0.34, 0.38, 0.34, 0.33, 0.33, 0.34, 0.33, 0.32, 0.32],
+                  "Ecosia": [0.12, 0.11, 0.12, 0.12, 0.12, 0.11, 0.11, 0.11, 0.12, 0.12, 0.12, 0.11, 0.11],
+                  "AOL": [0.11, 0.1, 0.11, 0.09, 0.08, 0.04, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+                  "StartPage": [0.02, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+                  "百度": [0.02, 0.02, 0.02, 0.01, 0.02, 0.01, 0.02, 0.01, 0.01, 0.02, 0.02, 0.01, 0.02],
+                  "Qwant": [0.02, 0.01, 0.02, 0.01, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+                  "其他": [0.03, 0.05, 0.04, 0.03, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02]
+                }
+              }
+            ],
+            "web-desktop": [
+              {
+                "region": "中国",
+                "url": "https://gs.statcounter.com/chart.php?device=Desktop&device_hidden=desktop&statType_hidden=search_engine&region_hidden=CN&granularity=monthly&statType=Search%20Engine&region=China&fromInt=202511&toInt=202611&fromMonthYear=2025-11&toMonthYear=2026-11&csv=1",
+                "series": {
+                  "Bing": [
+                    33.44, 29.72, 28.68, 31.46, 35.02, 36.17, 35.25, 39.15, 43.97, 39.4, 41.21, 46.06, 44.36
+                  ],
+                  "百度": [
+                    39.38, 34.99, 38.22, 32.48, 34.86, 28.97, 32.75, 29.17, 29.36, 36.9, 28.32, 29.64, 30.87
+                  ],
+                  "360 搜索": [
+                    18.1, 27.49, 24.76, 25.87, 20.48, 26.03, 21.78, 22.33, 16.09, 12.62, 21.68, 16.72, 16.61
+                  ],
+                  "Yandex": [3.96, 3.3, 3.66, 5.51, 5.34, 4.92, 6.43, 4.49, 6.29, 6.51, 5.33, 4.16, 3.5],
+                  "Google": [3.15, 2.73, 2.77, 2.9, 2.71, 2.21, 2.25, 2.58, 2.18, 2.04, 1.92, 2.18, 2.3],
+                  "搜狗": [1.92, 1.73, 1.88, 1.72, 1.56, 1.66, 1.51, 2.25, 2.05, 2.43, 1.49, 1.17, 2.31],
+                  "DuckDuckGo": [0.01, 0.01, 0.01, 0.01, 0.01, 0.0, 0.0, 0.01, 0.01, 0.06, 0.02, 0.03, 0.02],
+                  "Yahoo": [0.01, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.02, 0.01, 0.01, 0.01],
+                  "其他": [0.02, 0.02, 0.02, 0.03, 0.02, 0.01, 0.01, 0.01, 0.03, 0.02, 0.02, 0.02, 0.03]
+                }
+              },
+              {
+                "region": "美国",
+                "url": "https://gs.statcounter.com/chart.php?device=Desktop&device_hidden=desktop&statType_hidden=search_engine&region_hidden=US&granularity=monthly&statType=Search%20Engine&region=United%20States%20Of%20America&fromInt=202511&toInt=202611&fromMonthYear=2025-11&toMonthYear=2026-11&csv=1",
+                "series": {
+                  "Google": [
+                    76.36, 76.58, 76.23, 77.43, 80.63, 81.32, 82.7, 83.93, 83.08, 81.84, 74.7, 74.82, 73.54
+                  ],
+                  "Bing": [
+                    16.71, 16.83, 16.42, 16.66, 14.2, 13.73, 12.72, 11.65, 12.08, 12.94, 18.83, 18.81, 19.72
+                  ],
+                  "Yahoo": [3.95, 3.79, 4.84, 3.61, 3.18, 3.09, 2.91, 2.88, 3.17, 3.37, 4.09, 3.99, 4.2],
+                  "DuckDuckGo": [2.29, 2.14, 1.85, 1.7, 1.47, 1.4, 1.3, 1.19, 1.29, 1.43, 1.93, 1.97, 2.1],
+                  "Yandex": [0.29, 0.27, 0.28, 0.26, 0.24, 0.26, 0.23, 0.22, 0.24, 0.26, 0.25, 0.23, 0.25],
+                  "Ecosia": [0.11, 0.09, 0.09, 0.09, 0.08, 0.08, 0.08, 0.07, 0.08, 0.09, 0.11, 0.1, 0.1],
+                  "AOL": [0.21, 0.2, 0.19, 0.15, 0.12, 0.06, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+                  "StartPage": [0.01, 0.03, 0.03, 0.03, 0.03, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02],
+                  "百度": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.01, 0.03, 0.03, 0.03, 0.04],
+                  "其他": [0.04, 0.04, 0.04, 0.03, 0.03, 0.03, 0.03, 0.02, 0.02, 0.02, 0.03, 0.03, 0.03]
+                }
+              }
+            ],
+            "web-mobile": [
+              {
+                "region": "中国",
+                "url": "https://gs.statcounter.com/chart.php?device=Mobile&device_hidden=mobile&statType_hidden=search_engine&region_hidden=CN&granularity=monthly&statType=Search%20Engine&region=China&fromInt=202511&toInt=202611&fromMonthYear=2025-11&toMonthYear=2026-11&csv=1",
+                "series": {
+                  "百度": [
+                    77.86, 72.47, 69.5, 65.75, 63.77, 60.36, 59.49, 63.78, 66.68, 73.39, 60.35, 60.4, 58.84
+                  ],
+                  "Yandex": [
+                    7.79, 7.54, 7.14, 10.36, 13.64, 16.51, 20.38, 15.99, 18.24, 14.66, 21.97, 15.94, 12.31
+                  ],
+                  "360 搜索": [4.19, 9.47, 13.99, 12.1, 11.62, 10.34, 9.56, 6.4, 3.66, 2.62, 5.44, 4.01, 4.47],
+                  "Bing": [6.01, 6.24, 5.65, 8.26, 7.51, 8.37, 7.02, 8.39, 7.27, 5.69, 7.3, 7.24, 6.75],
+                  "Google": [1.48, 1.54, 1.4, 1.58, 1.39, 1.49, 1.33, 2.11, 1.62, 1.03, 1.12, 9.91, 12.36],
+                  "搜狗": [1.9, 1.81, 1.8, 1.58, 1.67, 2.47, 1.9, 3.04, 2.19, 2.23, 3.36, 2.01, 4.82],
+                  "神马": [0.73, 0.89, 0.48, 0.33, 0.35, 0.32, 0.28, 0.25, 0.27, 0.26, 0.36, 0.34, 0.38],
+                  "Yahoo": [0.03, 0.03, 0.02, 0.03, 0.04, 0.14, 0.02, 0.02, 0.02, 0.02, 0.03, 0.03, 0.01],
+                  "DuckDuckGo": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.01, 0.06, 0.05, 0.09, 0.03],
+                  "其他": [0.01, 0.01, 0.01, 0.02, 0.01, 0.01, 0.01, 0.02, 0.04, 0.05, 0.03, 0.02, 0.02]
+                }
+              },
+              {
+                "region": "美国",
+                "url": "https://gs.statcounter.com/chart.php?device=Mobile&device_hidden=mobile&statType_hidden=search_engine&region_hidden=US&granularity=monthly&statType=Search%20Engine&region=United%20States%20Of%20America&fromInt=202511&toInt=202611&fromMonthYear=2025-11&toMonthYear=2026-11&csv=1",
+                "series": {
+                  "Google": [
+                    92.98, 92.75, 93.2, 93.34, 92.53, 92.51, 92.38, 92.78, 93.34, 93.51, 94.14, 94.1, 93.62
+                  ],
+                  "Bing": [1.43, 1.93, 1.83, 1.93, 2.31, 2.31, 2.54, 2.3, 2.0, 1.81, 2.15, 2.27, 2.48],
+                  "DuckDuckGo": [2.44, 2.27, 2.07, 1.99, 2.25, 2.27, 2.21, 2.09, 2.02, 2.08, 1.56, 1.54, 1.73],
+                  "Yahoo": [2.53, 2.37, 2.2, 2.01, 2.11, 2.04, 2.05, 2.0, 1.89, 1.86, 1.55, 1.52, 1.6],
+                  "Yandex": [0.38, 0.39, 0.42, 0.46, 0.5, 0.58, 0.54, 0.54, 0.47, 0.46, 0.38, 0.38, 0.37],
+                  "Ecosia": [0.14, 0.13, 0.15, 0.16, 0.18, 0.17, 0.17, 0.19, 0.19, 0.19, 0.14, 0.12, 0.12],
+                  "StartPage": [0.02, 0.04, 0.03, 0.03, 0.05, 0.06, 0.05, 0.06, 0.05, 0.05, 0.04, 0.03, 0.04],
+                  "Qwant": [0.02, 0.02, 0.02, 0.02, 0.02, 0.03, 0.02, 0.02, 0.02, 0.02, 0.01, 0.01, 0.02],
+                  "Naver": [0.01, 0.02, 0.02, 0.02, 0.02, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+                  "其他": [0.05, 0.09, 0.06, 0.04, 0.04, 0.03, 0.02, 0.02, 0.02, 0.02, 0.01, 0.01, 0.02]
+                }
+              }
+            ],
+            "bot-all": [
+              {
+                "region": "中国",
+                "url": "https://gs.statcounter.com/chart.php?device=Desktop%20%26%20Mobile%20%26%20Tablet%20%26%20Console&device_hidden=desktop%2Bmobile%2Btablet%2Bconsole&statType_hidden=ai_chatbot&region_hidden=CN&granularity=monthly&statType=AI%20Chatbot&region=China&fromInt=202511&toInt=202611&fromMonthYear=2025-11&toMonthYear=2026-11&csv=1",
+                "series": {
+                  "ChatGPT": [
+                    79.29, 61.44, 63.25, 64.53, 64.41, 62.86, 72.77, 70.57, 70.23, 78.45, 81.2, 42.0, 21.14
+                  ],
+                  "Gemini": [
+                    7.71, 14.96, 24.71, 22.99, 26.14, 27.84, 17.26, 18.0, 16.09, 13.09, 11.63, 32.71, 40.69
+                  ],
+                  "DeepSeek": [6.77, 15.32, 2.8, 3.9, 3.73, 3.76, 3.81, 5.79, 8.27, 4.86, 4.9, 19.49, 27.44],
+                  "Perplexity": [3.49, 5.38, 5.29, 4.56, 3.05, 2.61, 2.63, 2.12, 1.39, 1.1, 1.46, 5.57, 9.78],
+                  "Copilot": [2.08, 2.13, 3.06, 2.06, 1.06, 0.82, 1.8, 1.98, 2.78, 1.72, 0.37, 0.0, 0.95],
+                  "Claude": [0.67, 0.77, 0.89, 1.95, 1.62, 2.12, 1.73, 1.55, 1.24, 0.78, 0.44, 0.23, 0.0]
+                }
+              },
+              {
+                "region": "美国",
+                "url": "https://gs.statcounter.com/chart.php?device=Desktop%20%26%20Mobile%20%26%20Tablet%20%26%20Console&device_hidden=desktop%2Bmobile%2Btablet%2Bconsole&statType_hidden=ai_chatbot&region_hidden=US&granularity=monthly&statType=AI%20Chatbot&region=United%20States%20Of%20America&fromInt=202511&toInt=202611&fromMonthYear=2025-11&toMonthYear=2026-11&csv=1",
+                "series": {
+                  "ChatGPT": [
+                    78.84, 75.81, 74.91, 73.62, 68.46, 61.7, 67.06, 66.19, 65.11, 72.26, 74.87, 36.75, 11.77
+                  ],
+                  "Gemini": [
+                    3.31, 6.05, 9.02, 9.85, 11.76, 13.49, 10.84, 10.49, 12.67, 11.71, 13.43, 35.76, 59.38
+                  ],
+                  "Copilot": [8.39, 9.36, 7.98, 7.48, 8.27, 12.65, 10.84, 11.34, 8.98, 7.89, 6.69, 11.16, 1.68],
+                  "Perplexity": [8.05, 7.36, 6.53, 6.51, 5.83, 5.79, 5.18, 4.85, 5.96, 3.69, 3.07, 10.4, 16.47],
+                  "Claude": [1.39, 1.38, 1.54, 2.5, 5.61, 6.32, 6.03, 6.95, 7.18, 4.37, 1.85, 5.71, 10.38],
+                  "DeepSeek": [0.02, 0.03, 0.02, 0.03, 0.07, 0.05, 0.05, 0.15, 0.08, 0.08, 0.09, 0.21, 0.32],
+                  "其他": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.02, 0.02, 0.0, 0.0, 0.0, 0.0]
+                }
+              }
+            ]
+          },
+          "records": [
+            {
+              "id": "baidu",
+              "kind": "用户",
+              "measure": "应用内 AI 搜索月活",
+              "amount": "2.9406 亿人",
+              "period": "2025-06",
+              "geo": "中国",
+              "scope": "百度 App 内的百度 AI",
+              "note": "QuestMobile 按应用内 AI 搜索功能统计。全站普通搜索和宿主 App 的总用户规模另计。",
+              "source": "QuestMobile，见中国银行《宏观观察》2025 年第 37 期图 15",
+              "url": "https://www.bankofchina.com/fimarkets/summarize/202510/P020251014409443698046.pdf#page=16",
+              "chart": "inside",
+              "value": 29406,
+              "unit": "万人"
+            },
+            {
+              "id": "douyin",
+              "kind": "用户",
+              "measure": "应用内 AI 搜索月活",
+              "amount": "2.0973 亿人",
+              "period": "2025-06",
+              "geo": "中国",
+              "scope": "抖音 App 内的 AI 搜",
+              "note": "QuestMobile 按应用内 AI 搜索功能统计。全站普通搜索和宿主 App 的总用户规模另计。",
+              "source": "QuestMobile，见中国银行《宏观观察》2025 年第 37 期图 15",
+              "url": "https://www.bankofchina.com/fimarkets/summarize/202510/P020251014409443698046.pdf#page=16",
+              "chart": "inside",
+              "value": 20973,
+              "unit": "万人"
+            },
+            {
+              "id": "wechat",
+              "kind": "用户",
+              "measure": "应用内 AI 搜索月活",
+              "amount": "1.6399 亿人",
+              "period": "2025-06",
+              "geo": "中国",
+              "scope": "微信 App 内的 AI 搜索",
+              "note": "QuestMobile 按应用内 AI 搜索功能统计。全站普通搜索和宿主 App 的总用户规模另计。",
+              "source": "QuestMobile，见中国银行《宏观观察》2025 年第 37 期图 15",
+              "url": "https://www.bankofchina.com/fimarkets/summarize/202510/P020251014409443698046.pdf#page=16",
+              "chart": "inside",
+              "value": 16399,
+              "unit": "万人"
+            },
+            {
+              "id": "quark",
+              "kind": "用户",
+              "measure": "应用内 AI 搜索月活",
+              "amount": "6,338 万人",
+              "period": "2025-06",
+              "geo": "中国",
+              "scope": "夸克 App 内的 AI 搜索",
+              "note": "QuestMobile 按应用内 AI 搜索功能统计。全站普通搜索和宿主 App 的总用户规模另计。",
+              "source": "QuestMobile，见中国银行《宏观观察》2025 年第 37 期图 15",
+              "url": "https://www.bankofchina.com/fimarkets/summarize/202510/P020251014409443698046.pdf#page=16",
+              "chart": "inside",
+              "value": 6338,
+              "unit": "万人"
+            },
+            {
+              "id": "xiaohongshu",
+              "kind": "查询",
+              "measure": "全年搜索量",
+              "amount": "2,500 亿次",
+              "period": "2025 年",
+              "geo": "平台全量，未分地区",
+              "scope": "小红书站内搜索",
+              "note": "《小红书 2025 年十大搜索趋势报告》披露的全年次数。同一用户可以多次搜索，包含普通搜索。",
+              "source": "小红书搜索趋势报告，界面新闻转述",
+              "url": "https://finance.sina.com.cn/jjxw/2026-02-25/doc-inhnyupw2373354.shtml"
+            },
+            {
+              "id": "bocha",
+              "kind": "调用",
+              "measure": "日均 API 调用量",
+              "amount": "3,000 万次",
+              "period": "2025-03",
+              "geo": "服务全量，未分地区",
+              "scope": "博查 Search API",
+              "note": "博查在受访时披露。公开数字合计所有调用，付费次数及各客户用量未拆分。",
+              "source": "每日经济新闻采访博查 CTO",
+              "url": "https://www.nbd.com.cn/articles/2025-03-07/3779901.html"
+            },
+            {
+              "id": "zhipu",
+              "kind": "平台",
+              "measure": "平台企业及开发者用户",
+              "amount": "超 740 万",
+              "period": "2026-08",
+              "geo": "平台全量，未分地区",
+              "scope": "智谱 MaaS 开放平台",
+              "note": "截至 8 月底超过 740 万，涵盖全部平台服务。Web Search API 的用户和调用量未单列。",
+              "source": "智谱 2026 年中期业绩，证券时报转述",
+              "url": "https://www.stcn.com/article/detail/4166072.html"
+            },
+            {
+              "id": "wechat",
+              "kind": "查询",
+              "measure": "日均搜索量",
+              "amount": "超 3 亿次",
+              "period": "2024 年披露",
+              "geo": "平台全量，未分地区",
+              "scope": "微信搜一搜",
+              "note": "腾讯广告给出的下限为每日超过 3 亿次，涵盖各种站内搜索场景。",
+              "source": "腾讯广告营销学堂，第 8 页",
+              "url": "https://training.tencentads.com/uploads/202406/t6QOWOuc_mIPSbT.pdf#page=8"
+            },
+            {
+              "id": "douyin",
+              "kind": "用户",
+              "measure": "月活用户搜索渗透率",
+              "amount": "超 80%",
+              "period": "2024-09",
+              "geo": "平台全量，未分地区",
+              "scope": "抖音站内搜索",
+              "note": "抖音月活用户中有超过 80% 发起过搜索。分母为抖音活跃用户，覆盖普通与 AI 搜索。",
+              "source": "巨量引擎《2025 搜索品牌广告营销行业价值手册》第 8 页",
+              "url": "https://pdf.dfcfw.com/pdf/H3_AP202411261641074637_1.pdf#page=8"
+            },
+            {
+              "id": "zhipu",
+              "kind": "收入",
+              "measure": "开放平台及 API 收入",
+              "amount": "8.25 亿元人民币",
+              "period": "2026 年上半年",
+              "geo": "公司全量，未分地区",
+              "scope": "智谱 MaaS 开放平台及 API 业务",
+              "note": "包含模型及其他服务收入。财报未单列联网搜索业务收入。",
+              "source": "智谱 2026 年中期业绩，证券时报转述",
+              "url": "https://www.stcn.com/article/detail/4166072.html"
+            },
+            {
+              "id": "brave",
+              "kind": "查询",
+              "measure": "月查询量",
+              "amount": "超 27.5 亿次",
+              "period": "2026-12-07 披露",
+              "geo": "全球",
+              "scope": "Brave Search",
+              "note": "官方披露的搜索月查询量超过 27.5 亿次。统计月份与各入口占比未列明。",
+              "source": "Brave Search 产品公告",
+              "url": "https://brave.com/blog/search-subdomains/"
+            },
+            {
+              "id": "perplexity",
+              "kind": "查询",
+              "measure": "月查询量",
+              "amount": "7.8 亿次",
+              "period": "2025-05",
+              "geo": "全球",
+              "scope": "Perplexity 搜索",
+              "note": "CEO 在 Bloomberg Tech 峰会披露当月查询量。一次提问可能触发多次底层检索。该数值仅代表当月。",
+              "source": "TechCrunch 现场报道",
+              "url": "https://techcrunch.com/2025/06/05/perplexity-received-780-million-queries-last-month-ceo-says/"
+            },
+            {
+              "id": "chatgpt",
+              "kind": "用户",
+              "measure": "搜索月均活跃接收者",
+              "amount": "约 1.856 亿名",
+              "period": "2026-04 至 09",
+              "geo": "欧盟",
+              "scope": "ChatGPT Search",
+              "note": "OpenAI 按欧盟《数字服务法》统计搜索功能在六个月内的平均月活跃接收者。地域限于欧盟。",
+              "source": "OpenAI 欧盟 DSA 披露",
+              "url": "https://help.openai.com/en/articles/8959649-eu-digital-services-act-dsa"
+            },
+            {
+              "id": "exa",
+              "kind": "调用",
+              "measure": "月请求量",
+              "amount": "20 亿次",
+              "period": "2026-10 披露",
+              "geo": "全球",
+              "scope": "Exa 服务",
+              "note": "Exa 披露月请求量为 20 亿次，来自超过 20 万个团队。一次智能体任务可发出多次请求。",
+              "source": "Exa 创始人公告",
+              "url": "https://exa.ai/blog/100m-run-rate"
+            },
+            {
+              "id": "tavily",
+              "kind": "调用",
+              "measure": "月请求量",
+              "amount": "≥ 3.5 亿次",
+              "period": "2026-12-10 查阅",
+              "geo": "全球",
+              "scope": "Tavily 平台",
+              "note": "官网列出每月处理 3.5 亿次以上请求，未列统计月份或各接口占比。平台还提供提取、抓取和研究等服务。",
+              "source": "Tavily 官网规模披露",
+              "url": "https://www.tavily.com/"
+            },
+            {
+              "id": "exa",
+              "kind": "收入",
+              "measure": "年化收入",
+              "amount": "超 1 亿美元",
+              "period": "2026-10 披露",
+              "geo": "全球",
+              "scope": "Exa 公司",
+              "note": "按当时收入水平折算的全年收入，包含全公司业务。完整财年实际收入和单个接口收入需另行核算。",
+              "source": "Exa 创始人公告",
+              "url": "https://exa.ai/blog/100m-run-rate"
+            },
+            {
+              "id": "tavily",
+              "kind": "平台",
+              "measure": "开发者",
+              "amount": "≥ 300 万人",
+              "period": "2026-12-10 查阅",
+              "geo": "全球",
+              "scope": "Tavily 平台",
+              "note": "官方列出 300 万以上开发者，未区分活跃、付费或免费账户。",
+              "source": "Tavily 官网规模披露",
+              "url": "https://www.tavily.com/"
+            },
+            {
+              "id": "deepseek",
+              "kind": "查询",
+              "measure": "日搜索请求量",
+              "amount": "数亿次",
+              "period": "2026-10-17 披露",
+              "geo": "全球",
+              "scope": "DeepSeek 自研搜索引擎",
+              "note": "来自网页端和 API 的合计请求，未分列各端用量或付费次数。",
+              "source": "DeepSeek 更新日志",
+              "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+            },
+            {
+              "id": "doubao",
+              "kind": "应用",
+              "measure": "月活用户",
+              "amount": "3.1212 亿人",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "豆包 App 整体",
+              "note": "深度研究、联网搜索及其他功能合计。",
+              "source": "AI产品榜 AICPB · 应用榜第 27 期（转载）",
+              "url": "https://www.python88.com/topic/202976",
+              "chart": "apps",
+              "value": 31212,
+              "unit": "万人"
+            },
+            {
+              "id": "doubao",
+              "kind": "访问",
+              "measure": "月访问量",
+              "amount": "1.3593 亿次",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "豆包网站整体",
+              "note": "深度研究、联网搜索及其他功能合计。",
+              "source": "AI产品榜 AICPB · 网站榜第 41 期（转载）",
+              "url": "https://www.python88.com/topic/203219",
+              "chart": "sites",
+              "value": 13593,
+              "unit": "万次"
+            },
+            {
+              "id": "qwen",
+              "kind": "应用",
+              "measure": "月活用户",
+              "amount": "2.7877 亿人",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "千问 App 整体",
+              "note": "对应原通义千问的消费端产品，包含深度研究等功能。",
+              "source": "AI产品榜 AICPB · 应用榜第 27 期（转载）",
+              "url": "https://www.python88.com/topic/202976",
+              "chart": "apps",
+              "value": 27877,
+              "unit": "万人"
+            },
+            {
+              "id": "qwen",
+              "kind": "访问",
+              "measure": "月访问量",
+              "amount": "3,099 万次",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "千问网站整体",
+              "note": "对应原通义千问的消费端产品，包含深度研究等功能。",
+              "source": "AI产品榜 AICPB · 网站榜第 41 期（转载）",
+              "url": "https://www.python88.com/topic/203219",
+              "chart": "sites",
+              "value": 3099,
+              "unit": "万次"
+            },
+            {
+              "id": "deepseek",
+              "kind": "应用",
+              "measure": "月活用户",
+              "amount": "1.4125 亿人",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "DeepSeek App 整体",
+              "note": "包含联网和普通对话，网站榜将 API 平台与 Harness 单列。",
+              "source": "AI产品榜 AICPB · 应用榜第 27 期（转载）",
+              "url": "https://www.python88.com/topic/202976",
+              "chart": "apps",
+              "value": 14125,
+              "unit": "万人"
+            },
+            {
+              "id": "deepseek",
+              "kind": "访问",
+              "measure": "月访问量",
+              "amount": "4.7861 亿次",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "DeepSeek网站整体",
+              "note": "包含联网和普通对话，网站榜将 API 平台与 Harness 单列。",
+              "source": "AI产品榜 AICPB · 网站榜第 41 期（转载）",
+              "url": "https://www.python88.com/topic/203219",
+              "chart": "sites",
+              "value": 47861,
+              "unit": "万次"
+            },
+            {
+              "id": "yuanbao",
+              "kind": "应用",
+              "measure": "月活用户",
+              "amount": "8,971 万人",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "腾讯元宝 App 整体",
+              "note": "包含搜索、写作等功能，未拆出微信内的其他入口。",
+              "source": "AI产品榜 AICPB · 应用榜第 27 期（转载）",
+              "url": "https://www.python88.com/topic/202976",
+              "chart": "apps",
+              "value": 8971,
+              "unit": "万人"
+            },
+            {
+              "id": "yuanbao",
+              "kind": "访问",
+              "measure": "月访问量",
+              "amount": "944 万次",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "腾讯元宝网站整体",
+              "note": "包含搜索、写作等功能，未拆出微信内的其他入口。",
+              "source": "AI产品榜 AICPB · 网站榜第 41 期（转载）",
+              "url": "https://www.python88.com/topic/203219",
+              "chart": "sites",
+              "value": 944,
+              "unit": "万次"
+            },
+            {
+              "id": "kimi",
+              "kind": "应用",
+              "measure": "月活用户",
+              "amount": "2,435 万人",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "Kimi App 整体",
+              "note": "涵盖整款 Kimi 智能助手，未单列深度研究。",
+              "source": "AI产品榜 AICPB · 应用榜第 27 期（转载）",
+              "url": "https://www.python88.com/topic/202976",
+              "chart": "apps",
+              "value": 2435,
+              "unit": "万人"
+            },
+            {
+              "id": "kimi",
+              "kind": "访问",
+              "measure": "月访问量",
+              "amount": "2,962 万次",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "Kimi网站整体",
+              "note": "涵盖整款 Kimi 智能助手，未单列深度研究。",
+              "source": "AI产品榜 AICPB · 网站榜第 41 期（转载）",
+              "url": "https://www.python88.com/topic/203219",
+              "chart": "sites",
+              "value": 2962,
+              "unit": "万次"
+            },
+            {
+              "id": "metaso",
+              "kind": "应用",
+              "measure": "月活用户",
+              "amount": "124 万人",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "秘塔 AI 搜索 App 整体",
+              "note": "涵盖秘塔 AI 搜索产品的全部功能。",
+              "source": "AI产品榜 AICPB · 应用榜第 27 期（转载）",
+              "url": "https://www.python88.com/topic/202976",
+              "chart": "apps",
+              "value": 124,
+              "unit": "万人"
+            },
+            {
+              "id": "metaso",
+              "kind": "访问",
+              "measure": "月访问量",
+              "amount": "517 万次",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "秘塔 AI 搜索网站整体",
+              "note": "涵盖秘塔 AI 搜索产品的全部功能。",
+              "source": "AI产品榜 AICPB · 网站榜第 41 期（转载）",
+              "url": "https://www.python88.com/topic/203219",
+              "chart": "sites",
+              "value": 517,
+              "unit": "万次"
+            },
+            {
+              "id": "quark",
+              "kind": "应用",
+              "measure": "月活用户",
+              "amount": "1.3757 亿人",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "夸克 App 整体",
+              "note": "浏览器、网盘及搜索等功能合计。",
+              "source": "AI产品榜 AICPB · 应用榜第 27 期（转载）",
+              "url": "https://www.python88.com/topic/202976",
+              "chart": "apps",
+              "value": 13757,
+              "unit": "万人"
+            },
+            {
+              "id": "chatgpt",
+              "kind": "应用",
+              "measure": "月活用户",
+              "amount": "11.6 亿人",
+              "period": "2026-10",
+              "geo": "全球总榜",
+              "scope": "ChatGPT App 整体",
+              "note": "通用对话、搜索等功能合计。",
+              "source": "AI产品榜 AICPB · 应用榜第 27 期（转载）",
+              "url": "https://www.python88.com/topic/202976",
+              "chart": "apps",
+              "value": 116000,
+              "unit": "万人"
+            },
+            {
+              "id": "chatgpt",
+              "kind": "访问",
+              "measure": "月访问量",
+              "amount": "63.4 亿次",
+              "period": "2026-10",
+              "geo": "全球总榜",
+              "scope": "ChatGPT网站整体",
+              "note": "通用对话、搜索等功能合计。",
+              "source": "AI产品榜 AICPB · 网站榜第 41 期（转载）",
+              "url": "https://www.python88.com/topic/203219",
+              "chart": "sites",
+              "value": 634000,
+              "unit": "万次"
+            },
+            {
+              "id": "gemini",
+              "kind": "应用",
+              "measure": "月活用户",
+              "amount": "2.6996 亿人",
+              "period": "2026-10",
+              "geo": "全球总榜",
+              "scope": "Gemini App 整体",
+              "note": "Gemini 整体，未单列深度研究。",
+              "source": "AI产品榜 AICPB · 应用榜第 27 期（转载）",
+              "url": "https://www.python88.com/topic/202976",
+              "chart": "apps",
+              "value": 26996,
+              "unit": "万人"
+            },
+            {
+              "id": "gemini",
+              "kind": "访问",
+              "measure": "月访问量",
+              "amount": "26.9 亿次",
+              "period": "2026-10",
+              "geo": "全球总榜",
+              "scope": "Gemini网站整体",
+              "note": "Gemini 整体，未单列深度研究。",
+              "source": "AI产品榜 AICPB · 网站榜第 41 期（转载）",
+              "url": "https://www.python88.com/topic/203219",
+              "chart": "sites",
+              "value": 269000,
+              "unit": "万次"
+            },
+            {
+              "id": "perplexity",
+              "kind": "应用",
+              "measure": "月活用户",
+              "amount": "2,098 万人",
+              "period": "2026-10",
+              "geo": "全球总榜",
+              "scope": "Perplexity App 整体",
+              "note": "面向消费者的应用，未披露独立 API 的调用次数。",
+              "source": "AI产品榜 AICPB · 应用榜第 27 期（转载）",
+              "url": "https://www.python88.com/topic/202976",
+              "chart": "apps",
+              "value": 2098,
+              "unit": "万人"
+            },
+            {
+              "id": "perplexity",
+              "kind": "访问",
+              "measure": "月访问量",
+              "amount": "9,074 万次",
+              "period": "2026-10",
+              "geo": "全球总榜",
+              "scope": "Perplexity网站整体",
+              "note": "面向消费者的应用，未披露独立 API 的调用次数。",
+              "source": "AI产品榜 AICPB · 网站榜第 41 期（转载）",
+              "url": "https://www.python88.com/topic/203219",
+              "chart": "sites",
+              "value": 9074,
+              "unit": "万次"
+            },
+            {
+              "id": "zhipu",
+              "kind": "访问",
+              "measure": "月访问量",
+              "amount": "137 万次",
+              "period": "2026-10",
+              "geo": "国内总榜",
+              "scope": "智谱 AI 开放平台网站整体",
+              "note": "仅为开放平台网站的访问次数，无法据此推算付费客户或搜索调用量。",
+              "source": "AI产品榜 AICPB · 网站榜第 41 期（转载）",
+              "url": "https://www.python88.com/topic/203219",
+              "chart": "sites",
+              "value": 137,
+              "unit": "万次"
+            },
+            {
+              "id": "google",
+              "kind": "查询",
+              "measure": "年搜索量",
+              "amount": "超 5 万亿次",
+              "period": "2025-01 内部数据",
+              "geo": "全球",
+              "scope": "Google 搜索",
+              "note": "Google 在 2026 年发布的营销指南沿用这一年度规模，脚注注明了数据时间。",
+              "source": "Google 营销研究",
+              "url": "https://business.google.com/en-all/think/search-and-video/uncap-growth-ai-search-predictable-roi/"
+            },
+            {
+              "id": "google",
+              "kind": "收入",
+              "measure": "季度广告收入",
+              "amount": "633.50 亿美元",
+              "period": "2026 年第三季度",
+              "geo": "全球",
+              "scope": "Google Search & other",
+              "note": "Alphabet 披露的搜索及其他自有服务广告收入，包含搜索之外的广告位。",
+              "source": "Alphabet 季报",
+              "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+            },
+            {
+              "id": "bing",
+              "kind": "收入",
+              "measure": "季度业务收入",
+              "amount": "65.54 亿美元",
+              "period": "2026 年第三季度",
+              "geo": "全球",
+              "scope": "微软 Search and advertising",
+              "note": "微软 2027 财年首季合并统计 Bing、Edge、LinkedIn 营销及高级订阅、第三方合作伙伴和 MSN 等业务。",
+              "source": "微软季报",
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+            },
+            {
+              "id": "duckduckgo",
+              "kind": "查询",
+              "measure": "月搜索量",
+              "amount": "30 亿次",
+              "period": "2026-12-10 查阅",
+              "geo": "全球",
+              "scope": "DuckDuckGo 搜索",
+              "note": "官网公布的月度数量级，未指定单一自然月。",
+              "source": "DuckDuckGo 官网",
+              "url": "https://duckduckgo.com/"
+            },
+            {
+              "id": "yahoo",
+              "kind": "查询",
+              "measure": "累计生成回答",
+              "amount": "超 30 亿条",
+              "period": "2026 年第一季度至 11 月公告",
+              "geo": "未分地区",
+              "scope": "Yahoo Scout",
+              "note": "从测试版上线开始累计。此处只计算 Scout 生成的回答，未覆盖所有网页搜索。",
+              "source": "Yahoo 产品公告",
+              "url": "https://www.yahooinc.com/press/after-delivering-more-than-3-billion-answers-yahoo-scout-exits-beta-to-underpin-all-of-yahoo-search"
+            },
+            {
+              "id": "so360",
+              "kind": "收入",
+              "measure": "半年度业务收入",
+              "amount": "约 20.75 亿元人民币",
+              "period": "2026 年上半年",
+              "geo": "合并报表",
+              "scope": "三六零互联网广告及服务",
+              "note": "涵盖 360 搜索、浏览器、安全卫士等渠道。原表金额为 2,075,296 千元。",
+              "source": "三六零半年报第 147 页",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483359.PDF#page=147"
+            },
+            {
+              "id": "baidu",
+              "kind": "应用",
+              "measure": "整款 App 月活",
+              "amount": "6.04 亿人",
+              "period": "2026-09",
+              "geo": "未分地区",
+              "scope": "百度 App",
+              "note": "包括搜索、信息流等所有功能。",
+              "source": "百度三季度业绩",
+              "url": "https://ir.baidu.com/news-releases/news-release-details/baidu-announces-third-quarter-2026-results"
+            },
+            {
+              "id": "baidu",
+              "kind": "收入",
+              "measure": "季度业务收入",
+              "amount": "24 亿元人民币",
+              "period": "2026 年第三季度",
+              "geo": "公司口径",
+              "scope": "百度 AI 原生营销服务",
+              "note": "财报单列的新型营销服务收入，范围与百度搜索广告整体收入不同。",
+              "source": "百度三季度业绩",
+              "url": "https://ir.baidu.com/news-releases/news-release-details/baidu-announces-third-quarter-2026-results"
+            },
+            {
+              "id": "gemini",
+              "kind": "应用",
+              "measure": "应用月活用户",
+              "amount": "超 10 亿人",
+              "period": "2026-08-11 披露",
+              "geo": "全球",
+              "scope": "Gemini 应用官方口径",
+              "note": "Google 的整体应用披露。与第三方移动 App 估算的渠道和统计方法不同，均未单列深度研究。",
+              "source": "Google 官方用户里程碑",
+              "url": "https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/"
+            },
+            {
+              "id": "wechat",
+              "kind": "用户",
+              "measure": "搜一搜月活",
+              "amount": "8 亿人",
+              "period": "2022 年，2023 年 1 月披露",
+              "geo": "微信全平台",
+              "scope": "微信搜一搜整体",
+              "note": "微信公开课披露的历史节点，含普通搜索。后续的 AI 搜索月活仅覆盖单项功能。",
+              "source": "2023 微信公开课 · 经济参考报",
+              "url": "https://www.jjckb.cn/2023-01/11/c_1310689869.htm"
+            }
+          ]
+        }
       }
     </script>
     <script>
       (() => {
-        const { products, benchmarks, experiments, apis, milestones } = JSON.parse(
+        const { products, benchmarks, experiments, apis, milestones, scaleData } = JSON.parse(
           document.getElementById("atlas-data").textContent,
         );
         const byId = new Map(products.map((p) => [p.id, p]));
@@ -6871,6 +8047,293 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
           get(id).addEventListener(id === "marketSearch" ? "input" : "change", () => showMarket(true)),
         );
         showMarket();
+        function initScale() {
+          const { months, markets, records } = scaleData;
+          const params = new URLSearchParams(location.search);
+          const views = {
+            web: [
+              "网页搜索带来的访问份额",
+              "在 Statcounter 样本站点收到的搜索引擎引荐中，各家占多少？地区按访问所在地划分。站内搜索、未点击外链的查询和未被识别的来源不在分母中。",
+            ],
+            bot: [
+              "AI 助手带来的访问份额",
+              "分母只包含 Statcounter 样本站点可识别的 AI 助手引荐。链接展示和跳转方式都会影响份额，尤其是未获单列的中国本地应用。请结合应用月活判断使用规模。",
+            ],
+            inside: [
+              "应用内 AI 搜索月活 · 2025 年 6 月",
+              "QuestMobile 在同一个月按应用内 AI 搜索功能统计。四个入口可能有重复用户，无法相加得到独立搜索人数。",
+            ],
+            apps: [
+              "整款 App 月活 · 2026 年 10 月",
+              "AI 产品榜估算的移动应用月活，涵盖聊天、创作、搜索等用途。国内总榜与全球总榜按原榜单归类，未按用户所在地拆分。",
+            ],
+            sites: [
+              "网站访问量 · 2026 年 10 月",
+              "AI 产品榜估算的整站访问次数，重复访问会多次计入。原榜按产品归类。智谱为开放平台网站，开发者调用 API 的次数另计。",
+            ],
+          };
+          let view = Object.hasOwn(views, params.get("scale")) ? params.get("scale") : "web";
+          const device = get("scaleDevice"),
+            month = get("scaleMonth"),
+            search = get("scaleSearch"),
+            region = get("scaleRegion"),
+            metric = get("scaleMetric");
+          month.max = months.length - 1;
+          const savedMonth = months.indexOf(params.get("month"));
+          month.value = savedMonth < 0 ? month.max : savedMonth;
+          for (const [select, param] of [
+            [device, "device"],
+            [region, "home"],
+            [metric, "metric"],
+          ]) {
+            const value = params.get(param);
+            if ([...select.options].some((o) => o.value === value)) select.value = value;
+          }
+          search.value = params.get("product") || "";
+          const brandLabels = {
+            baidu: "百度",
+            so360: "360 搜索",
+            sogou: "搜狗",
+            shenma: "神马",
+            google: "Google",
+            bing: "Bing",
+            duckduckgo: "DuckDuckGo",
+            yahoo: "Yahoo",
+          };
+          const observations = [...records];
+          for (const [id, label] of Object.entries(brandLabels)) {
+            const product = apiById.get(id);
+            const side = markets["web-all"].find((s) => s.region === product.region);
+            observations.unshift({
+              id,
+              kind: "引荐",
+              measure: "网页搜索引荐份额",
+              amount: side.series[label].at(-1).toFixed(2) + "%",
+              period: months.at(-1),
+              geo: side.region,
+              scope: label + " · 全部设备",
+              note:
+                (id === "so360" ? "Statcounter 将 360 搜索记作 Haosou。" : "") +
+                "在当地样本站点收到的网页搜索引荐中所占的份额。站内搜索及未产生外链访问的查询另计。",
+              source: "Statcounter Global Stats · CSV",
+              url: side.url,
+            });
+          }
+          const assistantLabels = {
+            chatgpt: "ChatGPT",
+            deepseek: "DeepSeek",
+            gemini: "Gemini",
+            perplexity: "Perplexity",
+          };
+          for (const [id, label] of Object.entries(assistantLabels)) {
+            const side = markets["bot-all"].find((s) => s.region === apiById.get(id).region);
+            observations.push({
+              id,
+              kind: "助手",
+              measure: "AI 助手引荐份额",
+              amount: side.series[label].at(-1).toFixed(2) + "%",
+              period: months.at(-1),
+              geo: side.region,
+              scope: label + " · 全部设备",
+              note: "分母为当地样本站点从可识别的 AI 助手收到的外链访问。点击和跳转方式都会影响统计结果。",
+              source: "Statcounter Global Stats · CSV",
+              url: side.url,
+            });
+          }
+          function updateShare() {
+            const url = new URL(location.href);
+            url.search = "";
+            url.hash = "scale";
+            url.searchParams.set("scale", view);
+            if (view === "web") url.searchParams.set("device", device.value);
+            if (view === "web" || view === "bot") url.searchParams.set("month", months[Number(month.value)]);
+            get("scaleFigureLink").href = url.href;
+            url.hash = "scale-table";
+            for (const [key, control] of [
+              ["product", search],
+              ["home", region],
+              ["metric", metric],
+            ]) {
+              if (control.value) url.searchParams.set(key, control.value);
+            }
+            get("scaleShare").href = url.href;
+          }
+          function panel(heading, rows, max, source, note) {
+            const bars = rows
+              .map(
+                (row) =>
+                  "<li><span>" +
+                  esc(row.name) +
+                  '</span><span class="scale-track" aria-hidden="true"><i style="width:' +
+                  (100 * row.value) / max +
+                  '%"></i></span><b>' +
+                  esc(row.label) +
+                  "</b></li>",
+              )
+              .join("");
+            return (
+              '<section class="scale-panel"><header><h4>' +
+              esc(heading) +
+              "</h4>" +
+              source +
+              "</header><ul>" +
+              bars +
+              "</ul><p>" +
+              esc(note) +
+              "</p></section>"
+            );
+          }
+          function referralPanel(side, index) {
+            const rows = Object.entries(side.series)
+              .filter(([name, values]) => name !== "其他" && values[index] > 0)
+              .map(([name, values]) => ({ name, value: values[index], label: values[index].toFixed(2) + "%" }))
+              .sort((a, b) => b.value - a.value)
+              .slice(0, 7);
+            const first = rows[0];
+            let note = "首月快照，条形全长为 100%。";
+            if (index > 0) {
+              const change = first.value - side.series[first.name][index - 1];
+              const delta =
+                Math.abs(change) < 0.005
+                  ? "与上月持平"
+                  : (change > 0 ? "比上月增加 " : "比上月减少 ") + Math.abs(change).toFixed(2) + " 个百分点";
+              note = first.name + (/[a-z]$/i.test(first.name) ? " " : "") + "的引荐份额" + delta + "。";
+            }
+            return panel(side.region, rows, 100, sourceAnchor(side.url, "月度 CSV"), note);
+          }
+          function audiencePanels() {
+            const items = records.filter((r) => r.chart === view);
+            const audienceGroups = [...new Set(items.map((r) => r.geo))];
+            const scaleMax = Math.max(...items.map((r) => r.value));
+            const unit = items[0].unit;
+            get("scalePanels").innerHTML = audienceGroups
+              .map((group) => {
+                const rows = items
+                  .filter((r) => r.geo === group)
+                  .sort((a, b) => b.value - a.value)
+                  .map((r) => ({
+                    name: r.scope
+                      .replace(/ App 整体$|网站整体$| App 内的.*$/, "")
+                      .replace("智谱 AI 开放平台", "智谱开放平台"),
+                    value: r.value,
+                    label: r.value.toLocaleString("zh-CN"),
+                  }));
+                const heading = view === "inside" ? "中国 · 应用内搜索" : group + " · 入选产品";
+                return panel(heading + "（" + unit + "）", rows, scaleMax, "", "");
+              })
+              .join("");
+            get("scaleCaption").innerHTML =
+              sourceAnchor(items[0].url, items[0].source) +
+              " · " +
+              (view === "inside"
+                ? "图中仅列百度 AI、抖音 AI 搜、微信 AI 搜索和夸克 AI 搜索。"
+                : "选取本图谱收录且在当月榜单中有记录的产品，两栏使用同一刻度。");
+          }
+          function drawScale() {
+            const isReferral = view === "web" || view === "bot";
+            const index = Number(month.value);
+            get("scaleTime").hidden = !isReferral;
+            get("scaleDeviceBox").hidden = view !== "web";
+            get("scaleDate").textContent = months[index].replace("-", ".");
+            month.setAttribute("aria-valuetext", months[index]);
+            get("scaleChartTitle").textContent = views[view][0];
+            get("scaleMeaning").textContent = views[view][1];
+            document
+              .querySelectorAll("[data-scale]")
+              .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scale === view)));
+            if (isReferral) {
+              const key = view === "web" ? "web-" + device.value : "bot-all";
+              get("scalePanels").innerHTML = markets[key].map((side) => referralPanel(side, index)).join("");
+              get("scaleCaption").innerHTML =
+                sourceAnchor("https://gs.statcounter.com/faq", "Statcounter Global Stats · 方法") +
+                " · " +
+                sourceAnchor("https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 3.0") +
+                "。按 2026 年 12 月 10 日下载的月度 CSV 重绘。各市场列出份额最高的至多七个具名来源，条形全长为 100%。发布后 45 天内可能修订，首页读数与导出数据可能有差异。";
+            } else audiencePanels();
+            updateShare();
+          }
+          function reading(r) {
+            return (
+              "<strong>" +
+              esc(r.amount) +
+              "</strong> · " +
+              esc(r.measure) +
+              "<small>" +
+              esc(r.scope) +
+              "</small><small>" +
+              esc(r.period) +
+              " ／ " +
+              esc(r.geo) +
+              "</small>"
+            );
+          }
+          function evidence(r) {
+            return "<p>" + esc(r.note) + "</p>" + sourceAnchor(r.url, r.source);
+          }
+          function drawScaleTable() {
+            const filter = search.value.trim().toLowerCase();
+            let pointCount = 0;
+            const rows = [];
+            for (const product of profiles) {
+              if (region.value && region.value !== product.region) continue;
+              const samples = observations.filter(
+                (r) => r.id === product.id && (!metric.value || r.kind === metric.value),
+              );
+              if (!samples.length) continue;
+              const matched = [product.id, product.name, ...samples.map((r) => r.scope)]
+                .join(" ")
+                .toLowerCase()
+                .includes(filter);
+              if (!matched) continue;
+              const [main, ...extra] = samples;
+              const more = extra.length
+                ? "<details><summary>另有 " +
+                  extra.length +
+                  " 项 · " +
+                  extra.map((r) => esc(r.measure)).join("、") +
+                  "</summary>" +
+                  extra.map((r) => '<div class="scale-extra">' + reading(r) + evidence(r) + "</div>").join("") +
+                  "</details>"
+                : "";
+              rows.push(
+                '<tr><th scope="row">' +
+                  esc(product.name) +
+                  "<small>" +
+                  esc(product.region) +
+                  '</small></th><td data-label="规模与统计范围">' +
+                  reading(main) +
+                  '</td><td data-label="口径与出处">' +
+                  evidence(main) +
+                  more +
+                  "</td></tr>",
+              );
+
+              pointCount += samples.length;
+            }
+            get("scaleTable").tBodies[0].innerHTML =
+              rows.join("") || '<tr><td colspan="3">没有符合筛选条件的数据。可清除筛选查看全部产品。</td></tr>';
+            get("scaleCount").textContent = rows.length + " 款产品 · " + pointCount + " 条记录";
+            updateShare();
+          }
+          document.querySelectorAll("[data-scale]").forEach((button) =>
+            button.addEventListener("click", () => {
+              view = button.dataset.scale;
+              drawScale();
+            }),
+          );
+          device.addEventListener("change", drawScale);
+          month.addEventListener("input", drawScale);
+          search.addEventListener("input", drawScaleTable);
+          region.addEventListener("change", drawScaleTable);
+          metric.addEventListener("change", drawScaleTable);
+          get("scaleReset").addEventListener("click", () => {
+            search.value = region.value = metric.value = "";
+            drawScaleTable();
+          });
+          drawScale();
+          drawScaleTable();
+        }
+        initScale();
 
         const signalStyle = { 官方: "official", 研究: "study", 外测: "audit", 未见: "none" };
         let region = "全部";

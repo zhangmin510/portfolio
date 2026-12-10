@@ -43,7 +43,7 @@
       "slug": "search-quality-atlas",
       "title": "中美搜索产品评测全景图",
       "subtitle": "一次搜索，怎样才算好？",
-      "description": "比较中美搜索产品的评测、SOTA、API 与价格，查看发布时间线、近期迭代、功能矩阵及自建索引和上游检索来源。",
+      "description": "比较中美搜索产品的市场规模、评测、SOTA、API 与价格。按月查看网页搜索和 AI 助手的引荐份额，核对各家月活、查询量、收入与检索来源。",
       "category": "Agent 与搜索",
       "tags": [
         "搜索质量",
@@ -59,11 +59,14 @@
         "发布时间线",
         "检索来源",
         "产品矩阵",
-        "价格"
+        "价格",
+        "市场规模",
+        "搜索份额",
+        "月活用户"
       ],
       "source": "src/panoramas/search-quality-atlas.html",
       "updatedAt": "2026-12-10",
-      "sourceSha256": "7f423b479039759eab023e6f0191ac02a3a909109c968d73ec3b9938bec4e3a7"
+      "sourceSha256": "79b9052a87e53bdbbc453d39259a92ad240fee24f87e87d64675e1ae830d44e6"
     },
     {
       "slug": "us-congress-institutions",
