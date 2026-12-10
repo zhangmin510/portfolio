@@ -6,7 +6,7 @@
     <title>中美搜索产品评测全景图 · 张敏</title>
     <meta
       name="description"
-      content="对照中美搜索产品怎样评测、怎样判定 SOTA，逐项比较搜索 API 的检索范围、特色、返回数据和开发者接入条件。"
+      content="查中美搜索产品的发布时间、近期更新、检索来源与价格，比较 API 的功能和评测证据，判断是否达到 SOTA。"
     />
     <meta name="theme-color" content="#102c29" />
     <link rel="canonical" href="https://zhangmin.name/panoramas/search-quality-atlas/" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="中美搜索产品评测全景图" />
     <meta
       property="og:description"
-      content="对照搜索产品的题集、裁判与成绩，也可以比较搜索 API 的特色、返回内容与接入条件。"
+      content="比较搜索产品的时间线、检索上游、功能矩阵、价格和测评结果，逐项查看来源。"
     />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script>
@@ -1892,6 +1892,420 @@
           grid-template-columns: minmax(0, 1fr);
         }
       }
+      .atlas-controls,
+      .chart-heading,
+      .atlas-table-title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 10px 18px;
+      }
+      .atlas-controls {
+        padding: 12px 15px;
+        background: var(--surface-hover);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        margin: 12px 0;
+      }
+      .atlas-controls label,
+      .chart-heading label {
+        display: block;
+        min-width: 0;
+        font-size: 12px;
+        font-weight: 650;
+        color: var(--text-secondary);
+      }
+      .atlas-controls select,
+      .atlas-controls input,
+      .chart-heading select {
+        display: block;
+        padding: 6px 8px;
+        margin-top: 3px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 14px;
+        max-width: 100%;
+      }
+      .atlas-controls input {
+        width: 220px;
+      }
+      .atlas-chart,
+      .atlas-method {
+        padding: clamp(12px, 2vw, 24px);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 7px;
+      }
+      .chart-heading,
+      .atlas-table-title {
+        justify-content: space-between;
+      }
+      .chart-heading h3,
+      .atlas-table-title h3,
+      .atlas-method h3 {
+        font-size: clamp(18px, 2vw, 26px);
+        line-height: 1.35;
+      }
+      .hist-key,
+      .atlas-chart figcaption,
+      .atlas-table-title span,
+      .history-axis {
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+      .hist-key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin: 6px 0;
+      }
+      .launch-mark,
+      .update-mark {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        background: var(--accent);
+        transform: rotate(45deg);
+      }
+      .update-mark {
+        background: var(--accent-secondary);
+        transform: none;
+        border-radius: 50%;
+      }
+      .hist-key .update-mark {
+        margin-left: 10px;
+      }
+      .history-axis,
+      .history-item summary {
+        display: grid;
+        grid-template-columns: minmax(100px, 19%) minmax(0, 1fr);
+        gap: 12px;
+        align-items: center;
+      }
+      .history-axis {
+        margin: 16px 0 2px;
+      }
+      #histTicks {
+        display: flex;
+        justify-content: space-between;
+        font-variant-numeric: tabular-nums;
+      }
+      .history-item {
+        border-top: 1px solid var(--border);
+      }
+      .history-item summary {
+        min-height: 28px;
+        padding-block: 3px;
+        cursor: pointer;
+        list-style: none;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .history-item summary::-webkit-details-marker {
+        display: none;
+      }
+      .history-item summary:hover,
+      .history-item[open] summary {
+        color: var(--accent);
+        background: var(--surface-hover);
+      }
+      .hist-track {
+        position: relative;
+        height: 16px;
+        margin: 0 4px;
+        background: repeating-linear-gradient(90deg, var(--border) 0 1px, transparent 1px 25%);
+      }
+      .hist-line,
+      .hist-mark {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .hist-line {
+        height: 2px;
+        background: var(--border);
+      }
+      .hist-mark {
+        height: 8px;
+        min-width: 8px;
+        border-radius: 5px;
+        background: var(--accent-secondary);
+        transform: translate(-50%, -50%);
+      }
+      .hist-mark.first {
+        background: var(--accent);
+        border-radius: 0;
+      }
+      .hist-mark.first.point {
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+      .hist-mark.band {
+        opacity: 0.82;
+      }
+      .hist-chart-detail {
+        margin: 3px 0 10px;
+        padding: 10px 12px;
+        background: var(--surface-hover);
+        font-size: 13px;
+      }
+      .atlas-chart figcaption {
+        margin-top: 12px;
+      }
+      .atlas-table-title {
+        margin: 20px 0 9px;
+        scroll-margin-top: 65px;
+      }
+      .atlas-table {
+        border-collapse: collapse;
+        width: 100%;
+        background: var(--surface);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .atlas-table th,
+      .atlas-table td {
+        padding: 9px 12px;
+        border: 1px solid var(--border);
+        vertical-align: top;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      .atlas-table thead th {
+        background: var(--surface-hover);
+        color: var(--text-secondary);
+        font-size: 12px;
+      }
+      .atlas-table tbody th {
+        width: 16%;
+        color: var(--text);
+        font-weight: 650;
+      }
+      .atlas-table .date-label {
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      .atlas-table small,
+      .hist-chart-detail small {
+        display: block;
+        color: var(--text-secondary);
+        font-size: 12px;
+      }
+      .atlas-table a,
+      .hist-chart-detail a,
+      .atlas-method a {
+        font-size: 12px;
+      }
+      .atlas-method p {
+        font-size: 14px;
+        max-width: 95ch;
+        margin-top: 8px;
+      }
+      .origin-paths {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .origin-paths div {
+        border-left: 3px solid var(--accent);
+        padding: 5px 10px;
+        background: var(--surface-hover);
+      }
+      .origin-paths span {
+        display: block;
+        font-size: 13px;
+      }
+      #marketShare {
+        display: inline-block;
+        margin-top: 12px;
+      }
+      .features-table .flag {
+        text-align: center;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .features-table .empty-flag {
+        color: var(--text-secondary);
+      }
+      .market-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      .atlas-empty {
+        padding: 14px;
+      }
+      @media (max-width: 680px) {
+        .atlas-controls {
+          gap: 8px;
+          padding: 9px;
+        }
+        .atlas-controls > label {
+          flex: 1 1 42%;
+        }
+        .atlas-controls input,
+        .atlas-controls select {
+          width: 100%;
+        }
+        .origin-paths {
+          grid-template-columns: 1fr;
+        }
+        .history-axis,
+        .history-item summary {
+          grid-template-columns: minmax(80px, 30%) minmax(0, 1fr);
+          gap: 6px;
+        }
+        .atlas-table th,
+        .atlas-table td {
+          padding: 5px;
+          font-size: 12px;
+        }
+        .atlas-table thead th {
+          font-size: 11px;
+        }
+        .details-table thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        .details-table,
+        .details-table tbody,
+        .details-table tr,
+        .details-table tbody th,
+        .details-table td {
+          display: block;
+          width: 100%;
+        }
+        .details-table tr {
+          margin-bottom: 8px;
+          border: 1px solid var(--border);
+        }
+        .details-table tbody th {
+          background: var(--surface-hover);
+          font-size: 14px;
+        }
+        .details-table tbody th,
+        .details-table td {
+          border: 0;
+          padding: 7px 9px;
+        }
+        .details-table td + td {
+          border-top: 1px solid var(--border);
+        }
+        .details-table td[data-label]::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          color: var(--text-secondary);
+        }
+        .features-table th,
+        .features-table td {
+          padding: 5px 2px;
+        }
+        .features-table tbody th {
+          width: 29%;
+        }
+      }
+
+      #priceBars {
+        list-style: none;
+        padding: 0;
+        margin: 14px 0 0;
+        display: grid;
+        gap: 7px;
+      }
+      #priceBars li {
+        display: grid;
+        grid-template-columns: minmax(110px, 31%) minmax(0, 1fr) 5em;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+      }
+      #priceBars meter {
+        width: 100%;
+        height: 12px;
+      }
+      #priceBars meter::-webkit-meter-bar {
+        background: var(--surface-hover);
+        border: 0;
+      }
+      #priceBars meter::-webkit-meter-optimum-value {
+        background: var(--accent);
+      }
+      #priceBars meter::-moz-meter-bar {
+        background: var(--accent);
+      }
+      #priceBars b {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      #priceChart[hidden],
+      #originGuide[hidden] {
+        display: none;
+      }
+      .indexbar > .shell {
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
+      .history-axis #histTicks {
+        position: relative;
+        height: 18px;
+      }
+      #histTicks span {
+        position: absolute;
+        transform: translateX(-50%);
+      }
+      #histTicks span:first-child {
+        transform: none;
+      }
+      #histTicks span:last-child {
+        transform: translateX(-100%);
+      }
+
+      @media (max-width: 680px) {
+        #histTicks span:nth-child(2),
+        #histTicks span:nth-child(4) {
+          display: none;
+        }
+      }
+
+      #originGroups {
+        margin: 12px 0 14px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 16px;
+      }
+      #originGroups > div {
+        padding: 7px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      #originGroups button {
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        background: transparent;
+        border: 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #originGroups dd {
+        font-size: 13px;
+        color: var(--text-secondary);
+        line-height: 1.5;
+        margin: 3px 0 0;
+      }
+      #marketTitle {
+        scroll-margin-top: 65px;
+      }
+      @media (max-width: 570px) {
+        #originGroups {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1970,8 +2384,9 @@
       <nav aria-label="本页目录" class="indexbar">
         <div class="shell">
           <span class="index-name">图内导航</span><a href="#compare">产品对照</a><a href="#api">搜索 API</a
-          ><a href="#records">实验档案</a><a href="#sota">SOTA 判定</a><a href="#matrix">证据矩阵</a
-          ><a href="#lab">指标实验</a><a href="#bench">公共测评</a><a href="#sources">来源索引</a>
+          ><a href="#history">发布时间线</a><a href="#landscape">产品与价格矩阵</a><a href="#records">实验档案</a
+          ><a href="#sota">SOTA 判定</a><a href="#matrix">证据矩阵</a><a href="#lab">指标实验</a
+          ><a href="#bench">公共测评</a><a href="#sources">来源索引</a>
         </div>
       </nav>
       <div class="shell article-flow">
@@ -2070,6 +2485,176 @@
             收录原图的 22 款产品，并补入博查、智谱、Exa、Tavily
             四款面向开发者的服务。接口信息来自所列官方文档、公告或合作说明。涉及申请或存量账户的条目会注明条件，本页未使用密钥实调。
           </p>
+        </section>
+        <section id="history" class="chapter" aria-labelledby="historyTitle">
+          <div class="sectionhead">
+            <div>
+              <p class="eyeline"><i></i> 产品历程</p>
+              <h2 id="historyTitle">什么时候上线，最近改了什么？</h2>
+            </div>
+            <p>
+              沿时间轴查看 26
+              款搜索产品与开发者服务。每行可展开看事件和原文。表格保留首发口径，并标明最近一次可核实的变化发生在产品、API
+              还是平台。
+            </p>
+          </div>
+          <div class="atlas-controls">
+            <label>查找产品或更新<input id="histSearch" type="search" placeholder="输入产品名或更新内容" /></label>
+            <label
+              >地区<select id="histRegion">
+                <option value="">全部地区</option>
+                <option>中国</option>
+                <option>美国</option>
+              </select></label
+            >
+            <label
+              >排列顺序<select id="histSort">
+                <option value="launch">最早发布在前</option>
+                <option value="update">最近更新在前</option>
+              </select></label
+            >
+            <a class="plainlink" href="#history-table">跳到明细表 ↓</a>
+          </div>
+          <figure class="atlas-chart" aria-labelledby="histChartTitle">
+            <div class="chart-heading">
+              <div>
+                <h3 id="histChartTitle">产品发布时间轴</h3>
+                <p class="hist-key">
+                  <i class="launch-mark"></i>发布或早期公开节点 <i class="update-mark"></i>最近有据可查的更新
+                </p>
+              </div>
+              <label
+                >时间范围<select id="histZoom">
+                  <option value="full">完整时间轴</option>
+                  <option value="recent">放大 2025–2026 年</option>
+                </select></label
+              >
+            </div>
+            <div class="history-axis">
+              <span>产品或服务</span>
+              <div id="histTicks"></div>
+            </div>
+            <div id="histPlot"></div>
+            <figcaption>
+              点的位置按日期换算。仅知道年份或月份时，短带表示可能的时间范围。连线连接两项已披露事件，不表示期间持续更新。
+            </figcaption>
+          </figure>
+          <div class="atlas-table-title" id="history-table">
+            <h3>发布时间与迭代明细</h3>
+            <span id="histCount" role="status"></span>
+          </div>
+          <table class="atlas-table details-table">
+            <thead>
+              <tr>
+                <th scope="col">产品</th>
+                <th scope="col">首次发布或可核实的早期节点</th>
+                <th scope="col">近期可核实的迭代</th>
+              </tr>
+            </thead>
+            <tbody id="histBody"></tbody>
+          </table>
+          <p class="aside-note">
+            资料截至 2026 年 12 月 10 日。灰度开放、正式上线、早期 SDK
+            或公开研究分别注明。只有出处发布日期时会说明。较早的末条记录代表公开证据止于该处。
+          </p>
+        </section>
+        <section id="landscape" class="chapter" aria-labelledby="landscapeTitle">
+          <div class="sectionhead">
+            <div>
+              <p class="eyeline"><i></i> 产品矩阵</p>
+              <h2 id="landscapeTitle">谁提供检索，谁把结果做成产品？</h2>
+            </div>
+            <p>
+              同一个品牌可能自己抓网页，也可能按场景调用另一家。切换视图，逐款核对可用功能、已披露的检索来源、个人端价格和开发者费用。
+            </p>
+          </div>
+          <div class="pair-switch landscape-views" aria-label="矩阵视图">
+            <button type="button" data-market="features">产品与功能</button
+            ><button type="button" data-market="origin">检索来源与独立性</button
+            ><button type="button" data-market="pricing">价格对照</button>
+          </div>
+          <div class="atlas-controls">
+            <label
+              >产品或上游供应商<input type="search" id="marketSearch" placeholder="例如 Bing、夸克或 Tavily"
+            /></label>
+            <label
+              >检索来源<select id="marketOrigin">
+                <option value="">全部来源</option>
+              </select></label
+            >
+            <label
+              >功能<select id="marketForm">
+                <option value="">全部功能</option>
+              </select></label
+            >
+            <label
+              >开发者计费<select id="marketBilling">
+                <option value="">全部方式</option>
+              </select></label
+            >
+          </div>
+          <div id="originGuide" class="atlas-method" hidden>
+            <h3>各家搜索结果主要从哪里来？</h3>
+            <dl id="originGroups" aria-label="按已披露的检索来源浏览产品"></dl>
+            <p>
+              先查抓取、索引与召回由谁提供，再查产品是否自己重排、挑选证据或生成答案。官方点名供方，可以确认该入口使用外部检索。要把产品称为“纯套壳”，还需证明它只是转发，且没有实质处理。输出相似、使用同款模型、拥有爬虫或独立
+              API，都不足以单独定性。
+            </p>
+            <div class="origin-paths">
+              <div><b>独立索引</b><span>Exa 自有抓取与索引 → Exa Search</span></div>
+              <div><b>混合召回</b><span>Tavily 自有索引优先 → 必要时向第三方补查</span></div>
+              <div><b>指定上游</b><span>开发者选搜狗或夸克 → 智谱统一接口交付</span></div>
+            </div>
+            <p>
+              <strong>已经能点名的上游。</strong>DuckDuckGo 明确说传统网页链接和图片主要来自
+              Bing，同时使用自己的索引和其他来源。Yahoo Scout 也披露用 Bing 联网，再结合 Yahoo 的内容。Gemini Deep
+              Research 使用同集团的 Google Search。做横评时，这些入口不能直接算成四套独立网页索引。
+            </p>
+            <p>
+              <strong>历史关系会变。</strong>Perplexity 最初使用 Bing，目前独立 Search API 已披露自有索引。DeepSeek
+              早期有博查供应的公开记录，2026
+              年又披露了自己的千亿级网页索引。判断某次查询实际经过谁，还要限定日期和产品模式。下表逐条链接证据。
+            </p>
+            <p>
+              复现比较时，可以用同一批查询比对域名、排名与更新时间，再和供方披露交叉核验。两款产品若共享召回，上线评测还应单独比较重排、引文和答案质量。
+            </p>
+            <p>
+              <a href="https://exa.ai/blog/exa-3">Exa 的索引说明 ↗</a> ·
+              <a href="https://help.tavily.com/articles/4262628172-data-sources-crawling-technical-behavior"
+                >Tavily 的回退策略 ↗</a
+              >
+              · <a href="https://docs.bigmodel.cn/cn/guide/tools/web-search">智谱可选引擎 ↗</a>
+            </p>
+          </div>
+          <figure id="priceChart" class="atlas-chart" hidden aria-labelledby="priceChartTitle">
+            <div class="chart-heading">
+              <div>
+                <h3 id="priceChartTitle">一千次付费网页检索要多少钱？</h3>
+                <p class="aside-note">
+                  下图展示固定的代表档位，可按币种切换。假定每次只查一个问题且未超出基础返回条数，按公开按量费率计算。免费额度、订阅折扣、税费与后续生成费用另计。
+                </p>
+              </div>
+              <label
+                >计价货币<select id="priceCurrency">
+                  <option value="CNY">人民币 CNY</option>
+                  <option value="USD">美元 USD</option>
+                </select></label
+              >
+            </div>
+            <ul id="priceBars" aria-label="每千次基础检索费用与出处"></ul>
+          </figure>
+          <p id="marketGuide" class="aside-note"></p>
+          <div class="atlas-table-title">
+            <h3 id="marketTitle"></h3>
+            <span id="marketCount" role="status"></span>
+          </div>
+          <div class="market-table-wrap">
+            <table id="marketTable" class="atlas-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <a id="marketShare" class="plainlink" href="#landscape">分享当前矩阵视图 ↗</a>
         </section>
         <section id="records" class="chapter" aria-labelledby="records-title">
           <div class="sectionhead">
@@ -4524,14 +5109,18 @@
           },
           {
             "id": "quark",
-            "status": "百炼联网插件／智谱独立搜索接口",
-            "service": "阿里云百炼 quark_search／智谱 Web Search 的夸克引擎",
-            "scope": "用夸克搜索公开网页。阿里云提供模型插件及网关联网上下文，智谱另提供可选夸克引擎的独立检索接口。",
+            "status": "自营商业搜索 API／云端工具与第三方接入",
+            "service": "夸克 AI 搜索开放平台／百炼联网搜索组件／智谱夸克引擎",
+            "scope": "夸克自营开放平台提供搜索服务。开发者也可经百炼或智谱使用相应检索能力。各渠道的授权、返回格式和计费分开。",
             "features": "百炼可把夸克搜索挂到智能体上。云原生 API 网关可按意图触发检索、改写查询并展示引用，也可通过智谱指定 search_pro_quark。",
             "output": "百炼插件提供网页标题、关键词和摘要，打开网页详情需另行处理。智谱检索接口则把标题、链接和摘要等作为结构化结果返回。",
-            "access": "百炼插件需申请开通并授权业务空间。经智谱接入时使用智谱 API Key，选用对应引擎。",
+            "access": "阿里云百炼于 2026-10-14 公告迁移至 MCP 工具，原组件计划在 2027-04-12 停服。经智谱接入是另一条路径，使用智谱 API Key。 夸克自营渠道按商务方式接入。",
             "contrast": "在智谱同一接口，搜狗和夸克均支持时间筛选。文档把指定域名和控制返回条数列为搜狗支持项，夸克未列入这两项。",
             "links": [
+              [
+                "夸克自营开放平台",
+                "https://vt.quark.cn/blm/qk-ai-business-page-915/index?x_render_type=stream_ssr"
+              ],
               [
                 "阿里云百炼 · 夸克搜索插件",
                 "https://docs.agent.bailian.aliyun.com/zh/flow-agent/plugins/official-plugins"
@@ -4543,9 +5132,10 @@
               [
                 "智谱 · 引擎与参数适用范围",
                 "https://docs.bigmodel.cn/api-reference/%E5%B7%A5%E5%85%B7-api/%E7%BD%91%E7%BB%9C%E6%90%9C%E7%B4%A2"
-              ]
+              ],
+              ["百炼旧组件迁移与停服计划", "https://www.aliyun.com/notice/118713"]
             ],
-            "signature": "百炼智能体可挂夸克插件，也能经智谱选夸克引擎。"
+            "signature": "可直接洽谈夸克自营搜索 API，也可以通过云平台或指定第三方引擎接入。"
           },
           {
             "id": "so360",
@@ -4962,12 +5552,526 @@
             ],
             "signature": "一次请求可选生成答案和返回网页正文，已知链接可单独抽取。"
           }
+        ],
+        "milestones": [
+          {
+            "id": "baidu",
+            "launchDate": "2001-08",
+            "launchEvent": "向公众推出 Baidu.com 独立搜索门户 Beta，较早为门户网站提供的后台搜索服务属于另一阶段。",
+            "launchUrl": "https://www.jiemian.com/article/1041721.html",
+            "updateDate": "2026-10-30",
+            "updateEvent": "百度 App 发布搜索升级，支持多步检索与整理，在用户确认后持续跟踪事项，并以可交互图表呈现部分权威数据。",
+            "updateUrl": "https://www.chinanews.com/cj/2026/10-30/10723499.shtml",
+            "updateKind": "产品",
+            "originType": "自建网页索引",
+            "origin": "百度搜索资源平台说明，Baiduspider 收集并更新网页，索引系统将通过筛选的页面建入索引库。百度智能云将这项搜索能力开放给开发者。",
+            "originUrl": "https://ziyuan.baidu.com/college/articleinfo?id=3541",
+            "price": "百度智能云国内网页搜索后付费每千次人民币 36 元（标准）、40 元（增强）或 72 元（旗舰）。国外内容增强版 72 元/千次。",
+            "priceUrl": "https://cloud.baidu.com/doc/qianfan/s/nmweljpt3",
+            "forms": ["网页结果", "生成答案", "垂直检索"],
+            "priceType": "按量",
+            "consumerPrice": "普通网页搜索提供公开入口，未见面向个人的按次检索价。",
+            "consumerUrl": "https://www.baidu.com/"
+          },
+          {
+            "id": "wechat",
+            "launchDate": "2017-05-17",
+            "launchEvent": "微信 iOS 6.5.8 在「微信实验室」首次开放名为「搜一搜」的可选入口，可检索文章、公众号和小程序。",
+            "launchUrl": "https://tech.sina.com.cn/it/2017-05-17/doc-ifyfkqiv6469457.shtml",
+            "updateDate": "2026-12-05",
+            "updateEvent": "鸿蒙版 8.0.24.45 的灰度观察记录显示，搜索页逐步开放「按住问小微」，可用语音找人或发消息。听一听的搜索页可用语音搜歌。",
+            "updateUrl": "https://www.ithome.com/1/037/389.htm",
+            "updateKind": "产品",
+            "originType": "自建垂直索引",
+            "origin": "微信搜一搜团队自研 ZeroSearch 检索引擎，部署在微信生态多个垂直搜索系统。公开材料能确认这一范围的倒排和向量检索。",
+            "originUrl": "https://developer.cloud.tencent.com/article/1877447",
+            "price": "官方开放文档列有搜一搜数据推送接口，用于提交可被检索的内容。未核实对外出售全微信搜索结果的统一查询价。",
+            "priceUrl": "https://developers.weixin.qq.com/miniprogram/dev/server/API/wxsearch/api_submitpages.html",
+            "forms": ["垂直检索", "生成答案", "内容提交"],
+            "priceType": "不适用",
+            "consumerPrice": "微信 App 可免费下载，搜一搜在微信内使用，未见单列按次收费。",
+            "consumerUrl": "https://apps.apple.com/cn/app/id414478124"
+          },
+          {
+            "id": "quark",
+            "launchDate": "2018",
+            "launchEvent": "夸克在这一年由极简浏览器转向智能搜索。官方回顾只明确到年份，搜索定位的转变晚于浏览器首发。",
+            "launchUrl": "https://www.quark.cn/article001",
+            "updateDate": "2026-10-14",
+            "updateEvent": "阿里云百炼公告将联网搜索整合进 MCP 工具体系，原夸克联网搜索组件安排于 2027-04-12 停服。这一变更针对开发者接入。",
+            "updateUrl": "https://www.aliyun.com/notice/118713",
+            "updateKind": "API",
+            "originType": "索引归属未明",
+            "origin": "夸克披露了公网网页特征提取和自有排序模型，搜索结果也对外提供。公告未说明夸克独立抓取的比例、与神马索引的边界或全部上游。",
+            "originUrl": "https://terms.alicdn.com/legal-agreement/terms/c_end_product_protocol/20240423150356152/20240423150356152.html",
+            "price": "夸克 AI 搜索开放平台自营接口人民币 25 元/千次起，另有按年计收的基础接入服务费，金额需咨询。",
+            "priceUrl": "https://vt.quark.cn/blm/qk-ai-business-page-915/index?x_render_type=stream_ssr",
+            "forms": ["网页结果", "生成答案", "深度研究", "垂直检索"],
+            "priceType": "按量",
+            "consumerPrice": "浏览器提供搜索和深度搜索入口，个人版帮助文档未列普通查询单价。",
+            "consumerUrl": "https://www.quark.cn/documents/help/get-started",
+            "priceExtraUrl": "https://image.quark.cn/s/uae/g/62/qk-ai-business-page-915/cooperation.png"
+          },
+          {
+            "id": "so360",
+            "launchDate": "2012-08-16",
+            "launchEvent": "360 综合搜索上线。其六周年回顾把 2012 年 8 月 16 日列作起点。",
+            "launchUrl": "https://m.so.com/mhtml/sixanniversary.html?from=singlemessage",
+            "updateDate": "2026",
+            "updateEvent": "公司半年报披露，旗下 AI 搜索分支纳米 AI 在上半年集成多款模型、多智能体协作与 MCP 工具，用于从搜索延伸到任务执行。所引报告未给出具体上线日。",
+            "updateUrl": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483359.PDF#page=14",
+            "updateKind": "产品",
+            "originType": "自建网页索引",
+            "origin": "360 智搜文档披露其网页发现、下载和建索引环节，API 可检索网页索引及精选内容库，也能按内容类别和来源过滤。",
+            "originUrl": "https://ai.360.com/docs/77655138f0",
+            "price": "360 智搜文档说明，搜索增强内部调用按检索接口类型和实际调用量单独计费。此文档未列各版本每千次目录价。",
+            "priceUrl": "https://ai.360.com/docs/77655138f0",
+            "forms": ["网页结果", "生成答案", "垂直检索", "正文读取"],
+            "priceType": "按量",
+            "consumerPrice": "360 搜索有公开网页入口，未见普通网页搜索按次收费。",
+            "consumerUrl": "https://www.so.com/",
+            "updateLabel": "2026 年上半年",
+            "updateWindow": ["2026-01-01", "2026-06-30"]
+          },
+          {
+            "id": "sogou",
+            "launchDate": "2004-08-03",
+            "launchEvent": "搜狐发布拥有独立域名 sogou.com 的中文搜索引擎「搜狗」。",
+            "launchUrl": "https://www.sogou.com/docs/about.htm?v=1",
+            "updateDate": "2026-11-11",
+            "updateEvent": "媒体记录到搜狗部分查询开始跳转到腾讯新上线的元宝搜索结果页。此处记录入口导流，两个搜索产品仍有各自定位。",
+            "updateUrl": "https://app-api.chaincatcher.com/article/2303783",
+            "updateKind": "产品",
+            "originType": "按入口分流",
+            "origin": "搜狗的站长指南公开说明 Sogou Spider 抓取与搜狗数据库建立网页索引的流程。智谱将搜狗列为可选上游引擎。部分网页查询可跳转至腾讯元宝。搜狗旧站长材料不能说明每次请求今天仍只经过搜狗索引。",
+            "originUrl": "https://help.sogou.com/guide.html",
+            "price": "可通过智谱 Web Search API 选择 search_pro_sogou，人民币 0.05 元/次，折合 50 元/千次。收款方为智谱。",
+            "priceUrl": "https://docs.bigmodel.cn/cn/guide/tools/web-search",
+            "forms": ["网页结果", "垂直检索"],
+            "priceType": "按量",
+            "consumerPrice": "网页搜索可供个人使用，搜狗用户协议未列普通查询单价，部分服务另行约定。",
+            "consumerUrl": "https://www.sogou.com/docs/user.htm?v=1",
+            "originExtraUrl": "https://app-api.chaincatcher.com/article/2303783"
+          },
+          {
+            "id": "shenma",
+            "launchDate": "2014-04-28",
+            "launchEvent": "UC 与阿里巴巴共同发布移动搜索品牌「神马」，面向用户开放 sm.cn。",
+            "launchUrl": "https://m.yicai.com/news/3755305.html",
+            "updateDate": "2020-03",
+            "updateEvent": "团队论文披露了 UC 搜索结果页相关实体推荐的线上实验，改用深度协同匹配模块。这里记录论文披露月份，未查到更晚的同名搜索产品版本日志。",
+            "updateUrl": "https://www.dline.info/jmpt/fulltext/v11n1/jmptv11n1_3.pdf",
+            "updateKind": "产品",
+            "originType": "自建网页索引",
+            "origin": "神马站长平台协议说明，神马研制搜索引擎，按规则抓取并收录站点，向站长提供流量分析。其检索对象包括移动网页。",
+            "originUrl": "https://zhanzhang.sm.cn/open/index",
+            "price": "官方开放平台曾向符合条件的招聘网站免费开放职位数据收录。未核实开发者检索全网结果的官方查询 API 或单价。",
+            "priceUrl": "https://open.sm.cn/index.php/open/notice",
+            "forms": ["网页结果", "垂直检索", "内容提交"],
+            "priceType": "不适用",
+            "consumerPrice": "提供移动网页搜索入口，未见公开的个人按查询计价。",
+            "consumerUrl": "https://m.sm.cn/"
+          },
+          {
+            "id": "kimi",
+            "launchDate": "2025-06-20",
+            "launchEvent": "月之暗面首次公布 Kimi-Researcher，多轮搜索和推理智能体开始小范围测试。",
+            "launchUrl": "https://moonshotai.github.io/Kimi-Researcher/",
+            "updateDate": "2026-09",
+            "updateEvent": "开放平台发布独立网页搜索接口。Basic 返回网页条目，Pro 返回与查询相关的正文片段，供开发者编排自己的研究流程。",
+            "updateUrl": "https://platform.kimi.com/docs/changelog",
+            "updateKind": "API",
+            "originType": "已披露外部检索",
+            "origin": "Kimi 的联网检索会调用搜索引擎与垂直数据库。开放平台称网页结果来自主流搜索引擎索引，未点名供应商或说明自建网页索引的覆盖面。",
+            "originUrl": "https://www.kimi.com/help/features/search",
+            "originExtraUrl": "https://www.kimi.com/help/kimi-api/api-troubleshooting",
+            "price": "中国区独立 API 每次成功且有内容的请求，Basic 网页搜索 ¥0.01、Pro 相关片段 ¥0.015、Fetch 正文抓取 ¥0.01。",
+            "priceUrl": "https://platform.kimi.com/docs/pricing/websearch",
+            "forms": ["网页结果", "生成答案", "深度研究", "垂直检索", "正文读取"],
+            "priceType": "按量",
+            "consumerPrice": "国内免费计划含按 token 消耗的深度研究体验额度。Go 连续包月 ¥49，深度研究与其他 Agent 功能共用额度。",
+            "consumerUrl": "https://www.kimi.com/help/membership/membership-overview",
+            "consumerExtraUrl": "https://www.kimi.com/features/deep-research"
+          },
+          {
+            "id": "doubao",
+            "launchDate": "2025-06-11",
+            "launchEvent": "豆包 DeepResearch 在 App 和电脑端开启小流量内测，可生成多来源调研报告。",
+            "launchUrl": "https://finance.sina.com.cn/jjxw/2025-07-18/doc-inffvwyz6738231.shtml",
+            "updateDate": "2026-11",
+            "updateEvent": "豆包搜索 Custom 增加世界时钟、证券指数和航班卡片。火山引擎披露，按天统计的 Global P90、P99 耗时分别降至 900、1,100 毫秒。",
+            "updateUrl": "https://docs.volcengine.com/docs/networked-search/new-feature-release-record?lang=zh",
+            "updateKind": "API",
+            "originType": "索引归属未明",
+            "origin": "火山引擎披露全网公开站点、权威机构资料与头条、抖音百科内容共同用于豆包搜索。公开文档未说明普通网页索引由谁建设。",
+            "originUrl": "https://www.volcengine.com/activity/Searchinfinity",
+            "price": "中国区 Custom、Global 的网页搜索后付费均为 ¥0.020/次，Fetch ¥0.003/次。Custom 轻量包 ¥5.9/月含 1,000 次，每日最多 50 次。",
+            "priceUrl": "https://docs.volcengine.com/docs/networked-search/online-search-product-billing?lang=zh",
+            "forms": ["网页结果", "生成答案", "深度研究", "垂直检索", "正文读取"],
+            "priceType": "按量",
+            "consumerPrice": "国内普通联网搜索免费，深入研究有每日免费额度。标准套餐连续包月 ¥68，提高高级功能共享额度。",
+            "consumerUrl": "https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/doubao_member_copywrite_for_ai.html"
+          },
+          {
+            "id": "metaso",
+            "launchDate": "2024-02",
+            "launchEvent": "上海秘塔上线通用 AI 搜索，以直接作答、标注信息来源为主要形式。",
+            "launchUrl": "https://www.thepaper.cn/newsDetail_forward_27851456",
+            "updateDate": "2026-08-05",
+            "updateEvent": "秘塔 AI 接入 MiniMax H3，在搜索平台增加视频生成能力，并开放兼容接口。这次扩展发生在内容生成环节。",
+            "updateUrl": "https://www.jiemian.com/article/14879456.html",
+            "updateKind": "平台",
+            "originType": "自建网页索引",
+            "origin": "秘塔在 2025 年 7 月署名公告中称，自建了数百亿规模的多语言索引库，供秘塔 AI 搜索和开放接口使用。该规模为当时的厂商披露。",
+            "originUrl": "https://m.aitntnews.com/newDetail.html?newId=16521",
+            "price": "厂商在 2025 年 7 月公布搜索 API 为 ¥0.03/次查询。当前公开控制台展示接口用法，未核实同一价格仍在生效。",
+            "priceUrl": "https://m.aitntnews.com/newDetail.html?newId=16521",
+            "priceExtraUrl": "https://metaso.cn/search-api/playground",
+            "forms": ["网页结果", "生成答案", "深度研究", "垂直检索", "正文读取"],
+            "priceType": "按量",
+            "consumerPrice": "国内普通用户每日获免费积分，搜索按模型和工具调用扣分。中国区 iOS 列明会员 ¥39/月、¥228/年。",
+            "consumerUrl": "https://apps.apple.com/cn/app/id6478196963",
+            "consumerExtraUrl": "https://metaso.cn/meta-user-policy"
+          },
+          {
+            "id": "yuanbao",
+            "launchDate": "2024-05-30",
+            "launchEvent": "腾讯元宝 App 正式上线，AI 搜索可利用微信搜一搜和搜狗，并引用公众号等来源。",
+            "launchUrl": "https://finance.sina.com.cn/tech/shenji/2024-05-30/doc-inawymyk1649365.shtml",
+            "updateDate": "2026-11-11",
+            "updateEvent": "同系独立网页产品「元宝搜索」上线，可查全网、公众号和视频号，支持折叠广告并保留学术文献出处。",
+            "updateUrl": "https://www.ithome.com/1/025/471.htm",
+            "updateKind": "产品",
+            "originType": "混合检索",
+            "origin": "元宝 App 首发使用微信搜一搜和搜狗。现行元宝搜索覆盖全网网页，并接入公众号、视频号和行业权威信源。腾讯披露其千亿级索引。",
+            "originUrl": "https://www.ithome.com/1/025/471.htm",
+            "originExtraUrl": "https://finance.sina.com.cn/tech/shenji/2024-05-30/doc-inawymyk1649365.shtml",
+            "price": "腾讯云中国站按量日结。通用版 ¥4/千次、旗舰版 ¥26/千次，服务调用失败不计费。",
+            "priceUrl": "https://cloud.tencent.com/document/product/1806/121798",
+            "forms": ["网页结果", "生成答案", "垂直检索", "正文读取"],
+            "priceType": "按量",
+            "consumerPrice": "中国区元宝 App 免费下载并提供 AI 搜索，公开上架页未列个人搜索的按次收费。",
+            "consumerUrl": "https://apps.apple.com/cn/app/id6480446430"
+          },
+          {
+            "id": "deepseek",
+            "launchDate": "2024-12-10",
+            "launchEvent": "DeepSeek-V2.5-1210 上线，官方网页端首次支持联网搜索。",
+            "launchUrl": "https://www.deepseek.com/news/v2-5-final/",
+            "updateDate": "2026-11-13",
+            "updateEvent": "开发者可在对话 API 中开启托管联网工具。普通模式支持网页、图片检索并附引文，思考模式可多轮搜索并阅读链接。",
+            "updateUrl": "https://api-docs.deepseek.com/zh-cn/updates/",
+            "updateKind": "API",
+            "originType": "自建网页索引",
+            "origin": "DeepSeek 于 2026 年 10 月披露网页端与 API 搜索由自研引擎支撑，已索引全球千亿级网页。同年 3 月媒体曾引述博查 CEO 确认早期供应关系。",
+            "originUrl": "https://api-docs.deepseek.com/zh-cn/updates/",
+            "originExtraUrl": "https://static.nfnews.com/content/202603/19/c12259261.html",
+            "price": "独立 Search（文字）与 Fetch 均为 ¥5/千次成功请求。模型触发的服务端搜索、抓取免收工具费，返回内容按模型 token 计费。",
+            "priceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+            "forms": ["网页结果", "生成答案", "正文读取"],
+            "priceType": "按量",
+            "consumerPrice": "中国区官方 App 免费，联网搜索通过对话入口使用。开发者 API 另按用量计费。",
+            "consumerUrl": "https://apps.apple.com/cn/app/id6737597349"
+          },
+          {
+            "id": "qwen",
+            "launchDate": "2025-05-13",
+            "launchEvent": "Qwen Chat 面向所有用户免费开放「深入研究」，可分步规划任务并综合多个网络来源。",
+            "launchUrl": "https://tech.ifeng.com/c/8jLSPkCDpZ9",
+            "updateDate": "2026-08-07",
+            "updateEvent": "同系国内千问 App 与 PC 开放「思考研究」入口，在原深度思考功能上升级推理和信息整合。百炼的深入研究模型另有独立版本。",
+            "updateUrl": "https://www.36kr.com/newsflashes/3928840132393091",
+            "updateKind": "产品",
+            "originType": "索引归属未明",
+            "origin": "深入研究 API 会多轮检索网页，文档未点名底层引擎。阿里云另有明确基于夸克搜索的常规模型 enable_search 联网功能。",
+            "originUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/plugins",
+            "originExtraUrl": "https://help.aliyun.com/zh/model-studio/qwen-deep-research",
+            "price": "中国内地北京地域，qwen-deep-research 每千 token 输入 ¥0.054、输出 ¥0.163，无免费额度。2025-12-15 快照为输入 ¥0.079、输出 ¥0.236。",
+            "priceUrl": "https://help.aliyun.com/zh/model-studio/qwen-deep-research",
+            "forms": ["生成答案", "深度研究"],
+            "priceType": "按量",
+            "consumerPrice": "国内千问 App、PC 的「思考研究」上线时对所有用户免费。专业会员可增加 AI 功能额度，价格由订阅页实时展示。",
+            "consumerUrl": "https://terms.alicdn.com/legal-agreement/terms/c_end_product_protocol/20260728154300619/20260728154300619.html",
+            "consumerExtraUrl": "https://www.36kr.com/newsflashes/3928840132393091"
+          },
+          {
+            "id": "xiaohongshu",
+            "launchDate": null,
+            "launchEvent": "站内笔记搜索首发日期未公开。可核实的较早节点是 2015 年 3 月，3.4 版已在原有搜索上增加商品检索。",
+            "launchUrl": "https://img3.gelonghui.com/pdf/7f11d-738b24c1-f316-4f1a-86d8-e3b41cefb79c.pdf#page=12",
+            "updateDate": "2026-12-02",
+            "updateEvent": "平台公布点点回答与榜单的治理规则，限制通过虚假笔记或伪造互动操纵推荐的品牌，并复核受影响的回答和榜单。",
+            "updateUrl": "https://finance.eastmoney.com/a/202612023945249150.html",
+            "updateKind": "平台",
+            "originType": "自建垂直索引",
+            "origin": "小红书团队披露，图文搜索 IntentFlow 在百亿量级站内条目索引上运行，面向用户发布的社区笔记提供图文组合检索。",
+            "originUrl": "https://arxiv.org/abs/2611.20448",
+            "price": "官方商家接口包含品牌搜索和商品列表。已核对的文档未公布按查询计价的全站笔记搜索 API。",
+            "priceUrl": "https://school.xiaohongshu.com/en/open/product/product-structure.html",
+            "forms": ["垂直检索", "生成答案"],
+            "priceType": "不适用",
+            "consumerPrice": "App 在中国区可免费下载并提供内购，未见笔记检索单列费用。",
+            "consumerUrl": "https://apps.apple.com/cn/app/id741292507"
+          },
+          {
+            "id": "douyin",
+            "launchDate": "2018-05",
+            "launchEvent": "抖音 App 上线首个站内搜索入口。独立搜索客户端是后续产品形态。",
+            "launchUrl": "https://www.jiemian.com/article/5721886.html",
+            "updateDate": "2026-12-09",
+            "updateEvent": "独立客户端「AI 抖音」iOS 41.5.0 发布。开发者说明优化了搜索体验和性能，未披露具体的排序改动。",
+            "updateUrl": "https://apps.apple.com/cn/app/ai%E6%8A%96%E9%9F%B3/id6505106580",
+            "updateKind": "产品",
+            "originType": "平台内检索",
+            "origin": "开发者视频垂搜从抖音内容库返回可跳转的视频卡片，抖音图文搜索覆盖站内经验内容。开放平台另接受小程序提交 sitemap 供搜索收录。",
+            "originUrl": "https://developer.open-douyin.com/docs/resource/zh-CN/dop/ability/search-management/item-search",
+            "originExtraUrl": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/tutorial/open-capabilities/traffic-entry/web-search",
+            "price": "视频垂搜与图文搜索的文档均列日均调用额度 1,000 次，可按应用场景申请提高。接入须申请，公开文档未列每次调用价格。",
+            "priceUrl": "https://developer.open-douyin.com/docs/resource/zh-CN/dop/ability/search-management/item-search",
+            "forms": ["生成答案", "垂直检索", "内容提交"],
+            "priceType": "商务或未公开",
+            "consumerPrice": "中国区独立客户端「AI 抖音」免费下载，列有内购，公开上架页未列按查询收费。",
+            "consumerUrl": "https://apps.apple.com/cn/app/id6505106580"
+          },
+          {
+            "id": "google",
+            "launchDate": "1998",
+            "launchEvent": "Google 官方将面向公众的搜索产品起点记为 1998 年。早期的斯坦福研究原型更早。",
+            "launchUrl": "https://blog.google/company-news/inside-google/company-announcements/google-fun-facts-25th-birthday/",
+            "updateDate": "2026-12-01",
+            "updateEvent": "推出 Favorites，将 Search 的首选来源与 Discover 的关注合并。站点也开始看到 AI Overviews、AI Mode 带来的点击和点击率。",
+            "updateUrl": "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/",
+            "updateKind": "产品",
+            "originType": "自建网页索引",
+            "origin": "Googlebot 发现并抓取网页，Google 将内容编入自己的索引，再按查询排序。自定义搜索的引擎 ID 还可限制检索站点。",
+            "originUrl": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+            "price": "仅适用于存量 Custom Search JSON API 客户。每天前 100 次免费，超过后每 1,000 次查询 5 美元，每日上限 10,000 次。官方列出的停用日为 2027-01-01。",
+            "priceUrl": "https://developers.google.com/custom-search/v1/overview",
+            "forms": ["网页结果", "生成答案", "垂直检索"],
+            "priceType": "按量",
+            "consumerPrice": "Google Search 的基础网页搜索免费，以广告支持。",
+            "consumerUrl": "https://www.google.com/search/howsearchworks/our-approach/ads-on-search/"
+          },
+          {
+            "id": "bing",
+            "launchDate": "2009-06-01",
+            "launchEvent": "Bing.com 对全球用户开放。微软当时预计到 6 月 3 日完成其他 Live Search 入口的切换。",
+            "launchUrl": "https://blogs.bing.com/search/June-2009/Bing-is-here",
+            "updateDate": "2026-12-09",
+            "updateEvent": "微软披露 Web IQ Commerce 私人预览，向获准 Azure 客户提供跨商家的结构化商品信息，供购物智能体检索和比价。",
+            "updateUrl": "https://blogs.bing.com/webiq/2026/12/web-iq-commerce-ground-your-ai-shopping-agents-in-richer-structured-product-data/",
+            "updateKind": "API",
+            "originType": "自建网页索引",
+            "origin": "Bing 有自己的网页发现、抓取、索引和排序系统，也向 Copilot 和微软的检索 API 提供网页证据。Web IQ 与 Bing.com 的具体排名可能不同。",
+            "originUrl": "https://www.bing.com/webmasters/help/bing-webmaster-guidelines-30fba23a",
+            "price": "微软 Web IQ 的 Web Search 每 1,000 次调用 7 美元，Browse 正文抽取每 1,000 次 1 美元。Auto 为 8 美元，Auto Advanced 为 9 美元，同按千次计。",
+            "priceUrl": "https://learn.microsoft.com/en-us/web-iq/resources/pricing",
+            "forms": ["网页结果", "生成答案", "垂直检索", "正文读取"],
+            "priceType": "按量",
+            "consumerPrice": "Bing 网页搜索免费，图像、视频、新闻和地图也有面向用户的搜索入口。",
+            "consumerUrl": "https://www.microsoft.com/en-us/bing/features/web-search/"
+          },
+          {
+            "id": "duckduckgo",
+            "launchDate": "2008-09-25",
+            "launchEvent": "DuckDuckGo 搜索引擎公开上线，之后才陆续推出浏览器等隐私产品。",
+            "launchUrl": "https://duckduckgo.com/about",
+            "updateDate": "2026",
+            "updateEvent": "官方按 2026 年第三季度披露。桌面地图新增街景预览，Search Assist 在法、意、德、荷、西语查询中提高回答展示频率。",
+            "updateUrl": "https://duckduckgo.com/updates",
+            "updateKind": "产品",
+            "originType": "混合检索",
+            "origin": "官方说明传统网页链接与图片主要来自 Bing，同时维护 DuckDuckBot 和多个自有索引。即时答案另接不同的专门来源。不同结果类型的供应链不一样。",
+            "originUrl": "https://duckduckgo.com/duckduckgo-help-pages/results/sources",
+            "price": "Instant Answer API 免费开放部分即时答案。条款要求标注来源，商业使用需获批准。该价格不覆盖完整自然搜索结果列表。",
+            "priceUrl": "https://github.com/duckduckgo/duckduckgo-publisher/blob/master/share/site/duckduckgo/api.tx",
+            "forms": ["网页结果", "垂直检索", "生成答案"],
+            "priceType": "免费或限额",
+            "consumerPrice": "DuckDuckGo Search 免费。可另订阅隐私服务，基础搜索不要求订阅。",
+            "consumerUrl": "https://duckduckgo.com/duckduckgo-help-pages/get-duckduckgo/how-much-does-duckduckgo-cost",
+            "updateLabel": "2026 年第三季度",
+            "updateWindow": ["2026-07-01", "2026-09-30"]
+          },
+          {
+            "id": "brave",
+            "launchDate": "2021-06-22",
+            "launchEvent": "Brave Search 开放全球公开测试，可在 Brave 浏览器和其他浏览器访问。",
+            "launchUrl": "https://brave.com/blog/brave-search-beta/",
+            "updateDate": "2026-12-07",
+            "updateEvent": "新增三个独立搜索入口，可分别默认关闭 AI、启用严格安全搜索，或在学校模式下同时启用这两项设置。",
+            "updateUrl": "https://brave.com/blog/search-subdomains/",
+            "updateKind": "产品",
+            "originType": "自建网页索引",
+            "origin": "Brave Search 和其 Search API 共用 Brave 自建网页索引。Web Search 交付排序结果，LLM Context 从命中网页抽取适合模型读取的材料。",
+            "originUrl": "https://api-dashboard.search.brave.com/documentation",
+            "price": "Search 计划每 1,000 次请求 5 美元，包含 Web Search 与 LLM Context。官方列有每月 5 美元免费额度。生成答案适用 Answers 的单独计费。",
+            "priceUrl": "https://api-dashboard.search.brave.com/app/plans",
+            "forms": ["网页结果", "垂直检索", "生成答案", "深度研究", "正文读取"],
+            "priceType": "按量",
+            "consumerPrice": "基础搜索免费，Search Premium 的美国月付价为 3 美元，提供无广告的搜索结果。",
+            "consumerUrl": "https://brave.com/premium/"
+          },
+          {
+            "id": "perplexity",
+            "launchDate": "2022-12-07",
+            "launchEvent": "Perplexity Ask 上线。创始人回顾，初版把 GPT-3.5 和 Bing 检索连接起来回答问题。",
+            "launchUrl": "https://stripe.com/sessions/2024/a-blueprint-for-ai-acceleration",
+            "updateDate": "2026-12-03",
+            "updateEvent": "Agent API 新增 Code Mode。模型可以写一段脚本并行查询、读取多个来源，减少逐个调用工具所需的模型往返。",
+            "updateUrl": "https://www.perplexity.ai/hub/blog/introducing-code-mode-in-the-agent-api",
+            "updateKind": "API",
+            "originType": "自建网页索引",
+            "origin": "当前官方说明明确写明，Search API 运行在 Perplexity 自有索引上，用户产品也使用这个索引。初版曾接 Bing。模型供应商和检索索引是两层，其他垂直来源的占比未披露。",
+            "originUrl": "https://www.perplexity.ai/api-platform/search-api",
+            "price": "独立 Search API 标准搜索每 1,000 次请求 5 美元，Fast Search 为 1 美元，均不另计 token。一请求最多 5 个 query，按一次请求收费。Agent API 另计模型与工具费用。",
+            "priceUrl": "https://www.perplexity.ai/api-platform/search-api",
+            "forms": ["网页结果", "生成答案", "深度研究", "正文读取"],
+            "priceType": "按量",
+            "consumerPrice": "个人版有免费入口和更高用量的 Pro、Max 订阅。免费版的模型与高级功能受额度限制，个人订阅与 API 单独使用。",
+            "consumerUrl": "https://www.perplexity.ai/hub/pricing"
+          },
+          {
+            "id": "chatgpt",
+            "launchDate": "2024-10-31",
+            "launchEvent": "ChatGPT Search 推出，首批向 Plus、Team 及 SearchGPT 候补用户开放，回答附网页来源链接。",
+            "launchUrl": "https://openai.com/index/introducing-chatgpt-search/",
+            "updateDate": "2026-12-09",
+            "updateEvent": "美国部分个人方案开始推出预约搜索。用户可查医生与化验机构的可预约时段，再跳转 Zocdoc 或相应机构网站预订。",
+            "updateUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "updateKind": "产品",
+            "originType": "按入口分流",
+            "origin": "一般用户的 Search 可能将改写后的查询发送给第三方，官方列举 Microsoft 和 Shopify。OpenAI 另披露部分受监管工作区使用自家索引。普通请求的实时路由及各来源比例未公开。",
+            "originUrl": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
+            "originExtraUrl": "https://help.openai.com/en/articles/20001069-hipaa-eligible-products-and-functionality",
+            "price": "Responses 的正式 web_search 工具每 1,000 次调用 10 美元。取回并输入模型的搜索内容 token 按模型费率收费，模型生成另计。一条用户问题可能触发多次工具调用。",
+            "priceUrl": "https://developers.openai.com/api/docs/pricing",
+            "forms": ["生成答案", "深度研究", "垂直检索"],
+            "priceType": "按量",
+            "consumerPrice": "ChatGPT Free 已含网页搜索，多种付费计划也可使用。个人订阅与开发者的工具调用分别计费。",
+            "consumerUrl": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt"
+          },
+          {
+            "id": "yahoo",
+            "launchDate": "1994",
+            "launchEvent": "以人工编目的网址导航起步。此处记 Yahoo 搜索服务的目录前身，其自主网页抓取和算法索引到 2004 年才上线。",
+            "launchUrl": "https://computerhistory.org/fairchildren/",
+            "updateDate": "2026-11-10",
+            "updateEvent": "Yahoo Scout 结束测试并整合进新版 Yahoo Search。Pivot Search 在传统网页结果和附来源的 AI 回答之间切换。",
+            "updateUrl": "https://www.yahooinc.com/press/after-delivering-more-than-3-billion-answers-yahoo-scout-exits-beta-to-underpin-all-of-yahoo-search",
+            "updateKind": "产品",
+            "originType": "已披露外部检索",
+            "origin": "Yahoo Scout 使用 Microsoft Bing 的联网检索，并融入 Yahoo 自有内容、数据与知识图谱。Claude 是发布时披露的主要生成模型。传统网页入口与 Scout 的检索和回答应分别核对。",
+            "originUrl": "https://www.yahooinc.com/press/introducing-yahoo-scout-a-new-ai-answer-engine",
+            "price": "Yahoo Search XML Feed 供运营自有结果页的获准合作伙伴接入，接口同时分发自然结果和赞助条目。官方合作页未公布按次价格或分成比例，需商务洽谈。",
+            "priceUrl": "https://search.yahooinc.com/solutions/yahoo-search-xml-feed",
+            "forms": ["网页结果", "生成答案", "垂直检索"],
+            "priceType": "商务或未公开",
+            "consumerPrice": "Yahoo Scout 对用户免费，结果中可含赞助商品推荐及上下文广告。",
+            "consumerUrl": "https://help.yahoo.com/kb/yahoo-scout/ads-yahoo-scout-sln37716.html"
+          },
+          {
+            "id": "gemini",
+            "launchDate": "2024-12-11",
+            "launchEvent": "Gemini Advanced 向英语桌面及移动网页用户推出 Deep Research，可规划多步检索并撰写带来源的报告。",
+            "launchUrl": "https://blog.google/products-and-platforms/products/gemini/google-gemini-deep-research/",
+            "updateDate": "2026-10-08",
+            "updateEvent": "Google 公告弃用 2025 年 12 月的研究智能体预览，安排 10 月 23 日停用。开发者可迁往侧重速度的新版，或侧重全面综合的 Deep Research Max。",
+            "updateUrl": "https://ai.google.dev/gemini-api/docs/changelog#10-08-2026",
+            "updateKind": "API",
+            "originType": "同集团检索",
+            "origin": "Gemini Deep Research 默认使用 Google Search 检索公共网页。用户还可选择文件或已连接的 Gmail、Drive 等来源。这里没有把研究智能体算作另一套独立全网索引。",
+            "originUrl": "https://support.google.com/gemini/answer/15719111?hl=en",
+            "price": "研究智能体按底层 Gemini 模型计算输入、输出与中间推理 token，另计工具。以 Gemini 3 及更新模型的 Google Search 为例，付费层共享每月 5,000 次免费搜索，超出每 1,000 次查询 14 美元。一份报告可触发多次查询。",
+            "priceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+            "forms": ["深度研究", "生成答案", "正文读取"],
+            "priceType": "按量",
+            "consumerPrice": "Gemini 个人应用有免费方案。美国 Google AI Pro 标价每月 19.99 美元，提供较高研究用量，订阅还包含其他服务。",
+            "consumerUrl": "https://gemini.google/us/subscriptions/"
+          },
+          {
+            "id": "bocha",
+            "launchDate": "2024-06",
+            "launchEvent": "6 月公开介绍联网搜索 API，当时可通过腾讯元器和扣子插件体验，开发者开放平台随后推出。",
+            "launchUrl": "https://finance.sina.com.cn/tech/roll/2024-06-07/doc-inaxxcrz5225256.shtml",
+            "updateDate": "2026-05-28",
+            "updateEvent": "搜索 MCP v0.1.0 新增通过 uvx 从 GitHub 一条命令启动的方式，并验证了从 LobeHub Desktop 安装和调用。",
+            "updateUrl": "https://github.com/Bocha-Labs/bocha-search-mcp/releases/tag/v0.1.0",
+            "updateKind": "平台",
+            "originType": "索引归属未明",
+            "origin": "博查披露了自己的混合搜索数据库、关键词与向量召回和语义重排，也披露引入生态内容。公开材料没有逐项说明全网网页由谁抓取、多少来自自建通用索引。能够确认有自己的检索处理。",
+            "originUrl": "https://open.bochaai.com/",
+            "priceType": "按量",
+            "price": "人民币目录价，Web Search ¥0.036/次，AI Search ¥0.060/次，即每千次 ¥36 和 ¥60。试用、体验包和有期限的资源包另列。",
+            "priceUrl": "https://docs.bocha.cn/pricing",
+            "consumerPrice": "此处比较博查开放平台。官网列有 API 试用包，个人搜索产品的会员价格另计。",
+            "consumerUrl": "https://docs.bocha.cn/pricing",
+            "forms": ["网页结果", "生成答案", "垂直检索"]
+          },
+          {
+            "id": "zhipu",
+            "launchDate": "2024-08",
+            "launchEvent": "智谱开放平台在服务升级说明中回顾，专业搜索工具 Web Search Pro 于 2024 年 8 月上线。",
+            "launchUrl": "https://www.10100.com/article/42928383",
+            "updateDate": "2026-10-16",
+            "updateEvent": "智谱将标准 API 和 GLM Coding Plan 的新密钥分开管理。独立搜索 API 与套餐内搜索 MCP 接入时需区分密钥体系。此次变化涉及开发者接入。",
+            "updateUrl": "https://docs.bigmodel.cn/cn/coding-plan/notice/api-key-management",
+            "updateKind": "平台",
+            "originType": "混合检索",
+            "origin": "同一接口可选智谱自研的基础或高级引擎，也能明确指定搜狗或夸克。指定外部引擎时上游可确认，自研模式的网页索引覆盖比例未披露。",
+            "originUrl": "https://docs.bigmodel.cn/cn/guide/tools/web-search",
+            "priceType": "按量",
+            "price": "人民币按次计价。自研基础 ¥0.01、高级 ¥0.03，指定搜狗或夸克 ¥0.05，分别合每千次 ¥10、¥30、¥50。聊天生成涉及的模型用量另计。",
+            "priceUrl": "https://docs.bigmodel.cn/cn/guide/tools/web-search",
+            "consumerPrice": "本条为智谱开放平台的联网搜索工具。所列价格适用于开发者。",
+            "consumerUrl": "https://docs.bigmodel.cn/cn/guide/tools/web-search",
+            "forms": ["网页结果", "生成答案"]
+          },
+          {
+            "id": "exa",
+            "launchDate": "2023-04-21",
+            "launchEvent": "前身 Metaphor 开放搜索 API Beta。搜索引擎网页在 2022 年 11 月已上线，此处按开发者接口开放日计。",
+            "launchUrl": "https://searchrights.org/systems/metaphor-systems.html",
+            "updateDate": "2026-12-02",
+            "updateEvent": "Exa Decisions 允许在搜索请求中附带结构化判断题，按结果返回选择或分值的概率，代码可以直接消费。",
+            "updateUrl": "https://exa.ai/docs/changelog",
+            "updateKind": "API",
+            "launchExtraUrl": "https://exa.ai/blog/announcing-series-b",
+            "originType": "自建网页索引",
+            "origin": "Exa 明确披露运营独立网页索引和自己的爬虫。搜索接口还会挑选与查询相关的原文段落，将证据交给调用方。",
+            "originUrl": "https://exa.ai/blog/exa-3",
+            "priceType": "按量",
+            "price": "美元按千次请求计价。Search Lite 为 $4，Auto 为 $7，基础价最多包含 10 条结果。超过条数、额外生成摘要等按相应项目计费。",
+            "priceUrl": "https://exa.ai/pricing",
+            "consumerPrice": "这里的产品是开发者 API。个人开发者也可从 Starter 额度开始，套餐与企业合同另列。",
+            "consumerUrl": "https://exa.ai/pricing",
+            "forms": ["网页结果", "生成答案", "深度研究", "垂直检索", "正文读取"]
+          },
+          {
+            "id": "tavily",
+            "launchDate": "2023-09-06",
+            "launchEvent": "最迟这一天已有可调用基础和高级搜索的公开 Python SDK 0.1.4。独立服务首次上线的确切日期未确认。",
+            "launchUrl": "https://pypi.org/project/tavily-python/0.1.4/",
+            "updateDate": "2026-12-07",
+            "updateEvent": "官方把 Claude 插件清单合并到工作流仓库，支持在 Claude Code 和 Cowork 安装工作流。此前 11 月已推出 CLI 1.0。",
+            "updateUrl": "https://github.com/tavily-ai/official-workflows/pull/4",
+            "updateKind": "平台",
+            "updateExtraUrl": "https://docs.tavily.com/changelog",
+            "originType": "混合检索",
+            "origin": "Tavily 明确说明默认查询自有索引，只有自有索引无法给出所需结果才向独立的第三方索引补查。官方没有列出回退供应商的完整名单。",
+            "originUrl": "https://help.tavily.com/articles/4262628172-data-sources-crawling-technical-behavior",
+            "priceType": "按量",
+            "price": "免费档每月 1,000 credits。按量 $0.008/credit，基础搜索每次用 1 credit，高级搜索用 2 个。按量千次分别为 $8、$16，月包的每点单价另计。",
+            "priceUrl": "https://docs.tavily.com/documentation/api-credits",
+            "consumerPrice": "个人开发者可用免费 Researcher 计划。这里是 API credits，不是单独的消费者搜索会员。",
+            "consumerUrl": "https://docs.tavily.com/documentation/api-credits",
+            "forms": ["网页结果", "生成答案", "深度研究", "正文读取"]
+          }
         ]
       }
     </script>
     <script>
       (() => {
-        const { products, benchmarks, experiments, apis } = JSON.parse(
+        const { products, benchmarks, experiments, apis, milestones } = JSON.parse(
           document.getElementById("atlas-data").textContent,
         );
         const byId = new Map(products.map((p) => [p.id, p]));
@@ -5381,6 +6485,373 @@
           apiById.has(proposedB) && proposedB !== openingA ? proposedB : openingA === "brave" ? "baidu" : "brave";
         renderApiPair(openingA, openingB, false);
         filterApis();
+        const marketForms = ["网页结果", "生成答案", "深度研究", "垂直检索", "内容提交", "正文读取"];
+        const profiles = milestones.map((record) => {
+          const api = apiById.get(record.id);
+          return {
+            ...record,
+            name: api.name,
+            region: api.region || (["bocha", "zhipu"].includes(api.id) ? "中国" : "美国"),
+            service: api.service,
+            api,
+          };
+        });
+        const sourceAnchor = (url, label) =>
+          url
+            ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + " ↗</a>"
+            : "";
+        const isoLabel = (value) =>
+          value
+            ? value.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$1.$2.$3").replace(/^(\d{4})-(\d{2})$/, "$1.$2")
+            : "日期未确认";
+        function eventMarkup(record, prefix) {
+          const date = record[prefix + "Date"],
+            label = record[prefix + "Label"] || isoLabel(date);
+          return (
+            '<strong class="date-label">' +
+            esc(label) +
+            "</strong>" +
+            (prefix === "update" ? " <small>" + esc(record.updateKind) + "</small>" : "") +
+            "<div>" +
+            esc(record[prefix + "Event"]) +
+            "</div>" +
+            sourceAnchor(record[prefix + "Url"], "事件出处") +
+            (record[prefix + "ExtraUrl"] ? " · " + sourceAnchor(record[prefix + "ExtraUrl"], "补充出处") : "")
+          );
+        }
+        function eventRange(record, prefix) {
+          const value = record[prefix + "Date"];
+          if (!value) return null;
+          const [y, m, d] = value.split("-").map(Number);
+          if (record[prefix + "Window"]) return record[prefix + "Window"].map((s) => Date.parse(s + "T00:00:00Z"));
+          const from = Date.UTC(y, (m || 1) - 1, d || 1);
+          return [from, d ? from : m ? Date.UTC(y, m, 0) : Date.UTC(y, 11, 31)];
+        }
+        const histEnd = Date.UTC(2026, 11, 10);
+        function drawHistory(rows) {
+          const recent = get("histZoom").value === "recent";
+          const start = Date.UTC(recent ? 2025 : 1994, 0, 1);
+          const pos = (t) => (100 * (t - start)) / (histEnd - start);
+          const tickDate = (t) => {
+            const dt = new Date(t);
+            return recent
+              ? dt.getUTCFullYear() + "." + String(dt.getUTCMonth() + 1).padStart(2, "0")
+              : String(dt.getUTCFullYear());
+          };
+          get("histTicks").innerHTML = [0, 0.25, 0.5, 0.75, 1]
+            .map(
+              (frac) =>
+                '<span style="left:' + 100 * frac + '%">' + tickDate(start + frac * (histEnd - start)) + "</span>",
+            )
+            .join("");
+          get("histPlot").innerHTML =
+            rows
+              .map((row) => {
+                const segments = ["launch", "update"].map((prefix) => {
+                  const range = eventRange(row, prefix);
+                  if (!range || range[1] < start || range[0] > histEnd) return null;
+                  return { prefix, lo: pos(Math.max(start, range[0])), hi: pos(Math.min(histEnd, range[1])) };
+                });
+                const points = segments.filter(Boolean);
+                let marks = "";
+                if (points.length === 2) {
+                  const from = (points[0].lo + points[0].hi) / 2,
+                    to = (points[1].lo + points[1].hi) / 2;
+                  marks =
+                    '<i class="hist-line" style="left:' + from + "%;width:" + Math.max(0, to - from) + '%"></i>';
+                }
+                for (const { prefix, lo, hi } of points) {
+                  marks +=
+                    '<i class="hist-mark ' +
+                    (prefix === "launch" ? "first " : "") +
+                    (lo === hi ? "point" : "band") +
+                    '" style="left:' +
+                    (lo + hi) / 2 +
+                    "%;width:" +
+                    (hi - lo) +
+                    '%"></i>';
+                }
+                const desc =
+                  row.name +
+                  "，发布 " +
+                  (row.launchLabel || isoLabel(row.launchDate)) +
+                  "，更新 " +
+                  (row.updateLabel || isoLabel(row.updateDate));
+                return (
+                  '<details class="history-item"><summary aria-label="' +
+                  esc(desc) +
+                  '" title="' +
+                  esc(desc) +
+                  '"><span>' +
+                  esc(row.name) +
+                  '</span><span class="hist-track" aria-hidden="true">' +
+                  marks +
+                  '</span></summary><div class="hist-chart-detail"><b>发布</b> ' +
+                  eventMarkup(row, "launch") +
+                  "<br><b>迭代</b> " +
+                  eventMarkup(row, "update") +
+                  "</div></details>"
+                );
+              })
+              .join("") || '<p class="atlas-empty">没有匹配的产品。</p>';
+          get("histChartTitle").textContent = recent ? "近两年的发布与迭代" : "产品发布时间轴";
+        }
+        function renderHistory() {
+          const term = get("histSearch").value.trim().toLowerCase(),
+            region = get("histRegion").value,
+            sort = get("histSort").value;
+          const rows = profiles.filter(
+            (r) =>
+              (!region || r.region === region) &&
+              [r.name, r.id, r.launchEvent, r.updateEvent].join(" ").toLowerCase().includes(term),
+          );
+          const chronological = (a, b, key, sign) => {
+            if (!a[key] || !b[key]) return Number(!a[key]) - Number(!b[key]);
+            return sign * a[key].localeCompare(b[key]) || a.name.localeCompare(b.name, "zh-CN");
+          };
+          rows.sort((a, b) =>
+            sort === "launch" ? chronological(a, b, "launchDate", 1) : chronological(a, b, "updateDate", -1),
+          );
+          drawHistory(rows);
+          get("histCount").textContent = rows.length + " / " + profiles.length + " 项";
+          get("histBody").innerHTML =
+            rows
+              .map(
+                (r) =>
+                  '<tr><th scope="row">' +
+                  esc(r.name) +
+                  "<small>" +
+                  esc(r.region) +
+                  '</small></th><td data-label="首次公开">' +
+                  eventMarkup(r, "launch") +
+                  '</td><td data-label="近期迭代">' +
+                  eventMarkup(r, "update") +
+                  "</td></tr>",
+              )
+              .join("") || '<tr><td colspan="3">没有匹配的产品。</td></tr>';
+        }
+        ["histSearch", "histRegion", "histSort", "histZoom"].forEach((id) =>
+          get(id).addEventListener(id === "histSearch" ? "input" : "change", renderHistory),
+        );
+        renderHistory();
+
+        const tabs = {
+          features: [
+            "产品与功能矩阵",
+            "● 表示至少一个公开入口提供该功能，空白表示本表尚无直接证据。垂直检索包括平台内容、学术、图片等专门范围。末列的接口说明可核对消费端和 API 的差异。",
+          ],
+          origin: [
+            "检索来源与证据",
+            "结论对应所标产品、入口或历史阶段。记录指向官方说明、技术论文或合作披露，同时保留未公开的部分。",
+          ],
+          pricing: [
+            "个人端与开发者价格",
+            "核对日为 2026-12-10。价格按原地区、币种、套餐与计量单位列示。一次提问可能发起多次检索，生成、阅读或推理 token 也可能单独收费。商务定价与未公开价格保留原样。",
+          ],
+        };
+        const marketQuery = new URLSearchParams(location.search);
+        let currentMarket = Object.hasOwn(tabs, marketQuery.get("matrix"))
+          ? marketQuery.get("matrix")
+          : "features";
+        function addOptions(id, values, param) {
+          const select = get(id);
+          for (const value of values) select.add(new Option(value, value));
+          if (values.includes(marketQuery.get(param))) select.value = marketQuery.get(param);
+        }
+        addOptions("marketOrigin", [...new Set(profiles.map((r) => r.originType))].sort(), "origin");
+        addOptions("marketBilling", [...new Set(profiles.map((r) => r.priceType))].sort(), "billing");
+        addOptions("marketForm", marketForms, "form");
+        get("marketSearch").value = marketQuery.get("find") || "";
+        const priceExamples = {
+          CNY: [
+            ["yuanbao", "元宝 · 通用", 4],
+            ["deepseek", "DeepSeek · Search", 5],
+            ["kimi", "Kimi · Basic", 10],
+            ["zhipu", "智谱 · 自研基础", 10],
+            ["kimi", "Kimi · Pro", 15],
+            ["doubao", "豆包 · 网页搜索", 20],
+            ["yuanbao", "元宝 · 旗舰", 26],
+            ["zhipu", "智谱 · 自研高级", 30],
+            ["bocha", "博查 · Web Search", 36],
+            ["baidu", "百度 · 标准", 36],
+            ["zhipu", "智谱 · 搜狗或夸克", 50],
+          ],
+          USD: [
+            ["perplexity", "Perplexity · Fast", 1],
+            ["exa", "Exa · Lite", 4],
+            ["brave", "Brave · Search", 5],
+            ["perplexity", "Perplexity · 标准", 5],
+            ["bing", "Web IQ · Web Search", 7],
+            ["exa", "Exa · Auto", 7],
+            ["tavily", "Tavily · Basic", 8],
+            ["tavily", "Tavily · Advanced", 16],
+          ],
+        };
+        const originProductGroups = new Map();
+        for (const product of profiles) {
+          if (!originProductGroups.has(product.originType)) originProductGroups.set(product.originType, []);
+          originProductGroups.get(product.originType).push(product.name);
+        }
+        get("originGroups").innerHTML = [...originProductGroups]
+          .map(
+            ([label, names]) =>
+              '<div><dt><button type="button" data-origin-group="' +
+              esc(label) +
+              '">' +
+              esc(label) +
+              " · " +
+              names.length +
+              "</button></dt><dd>" +
+              names.map(esc).join("、") +
+              "</dd></div>",
+          )
+          .join("");
+        get("originGroups").addEventListener("click", (e) => {
+          const button = e.target.closest("[data-origin-group]");
+          if (!button) return;
+          get("marketOrigin").value = button.dataset.originGroup;
+          showMarket(true);
+          get("marketTitle").scrollIntoView({ block: "start" });
+        });
+        function drawPrices() {
+          const currency = get("priceCurrency").value,
+            examples = priceExamples[currency],
+            max = Math.max(...examples.map((x) => x[2]));
+          get("priceBars").innerHTML = examples
+            .map(
+              ([id, label, amount]) =>
+                "<li>" +
+                sourceAnchor(profiles.find((r) => r.id === id).priceUrl, label) +
+                '<meter aria-hidden="true" value="' +
+                amount +
+                '" min="0" max="' +
+                max +
+                '"></meter><b>' +
+                (currency === "CNY" ? "¥" : "$") +
+                amount +
+                "</b></li>",
+            )
+            .join("");
+        }
+        get("priceCurrency").addEventListener("change", drawPrices);
+        drawPrices();
+        function showMarket(updateUrl = false) {
+          const filter = get("marketSearch").value.trim().toLowerCase(),
+            origin = get("marketOrigin").value,
+            form = get("marketForm").value,
+            billing = get("marketBilling").value;
+          const rows = profiles.filter(
+            (r) =>
+              (!origin || r.originType === origin) &&
+              (!form || r.forms.includes(form)) &&
+              (!billing || billing === r.priceType) &&
+              [r.id, r.name, r.service, r.origin, r.price, r.consumerPrice]
+                .join(" ")
+                .toLowerCase()
+                .includes(filter),
+          );
+          const table = get("marketTable");
+          const directory = currentMarket === "features",
+            supply = currentMarket === "origin";
+          table.className = "atlas-table " + (directory ? "features-table" : "details-table");
+          const headings = directory
+            ? ["产品", ...marketForms, "接口"]
+            : supply
+              ? ["产品", "检索层判定", "来源、加工与证据"]
+              : ["产品", "个人端或订阅", "开发者价格与计量单位"];
+          table.tHead.innerHTML =
+            "<tr>" + headings.map((h) => '<th scope="col">' + esc(h) + "</th>").join("") + "</tr>";
+          const td = (label, html) => '<td data-label="' + esc(label) + '">' + html + "</td>";
+          table.tBodies[0].innerHTML =
+            rows
+              .map((r) => {
+                let cells;
+                if (directory) {
+                  cells =
+                    marketForms
+                      .map((f) =>
+                        r.forms.includes(f)
+                          ? '<td class="flag" aria-label="有公开记录">●</td>'
+                          : '<td class="flag empty-flag" aria-label="本表未确认">·</td>',
+                      )
+                      .join("") +
+                    '<td><a href="' +
+                    esc(apiPairUrl(r.id, r.id === "brave" ? "baidu" : "brave")) +
+                    '">详情</a></td>';
+                } else if (supply) {
+                  cells =
+                    td(headings[1], "<b>" + esc(r.originType) + "</b>") +
+                    td(
+                      headings[2],
+                      esc(r.origin) +
+                        "<br>" +
+                        sourceAnchor(r.originUrl, "来源依据") +
+                        (r.originExtraUrl ? " · " + sourceAnchor(r.originExtraUrl, "补充披露") : ""),
+                    );
+                } else {
+                  cells =
+                    td(
+                      headings[1],
+                      esc(r.consumerPrice) +
+                        "<br>" +
+                        sourceAnchor(r.consumerUrl, "个人端或产品说明") +
+                        (r.consumerExtraUrl ? " · " + sourceAnchor(r.consumerExtraUrl, "补充权益") : ""),
+                    ) +
+                    td(
+                      headings[2],
+                      "<b>" +
+                        esc(r.priceType) +
+                        "</b><div>" +
+                        esc(r.price) +
+                        "</div>" +
+                        sourceAnchor(r.priceUrl, "计费或接入说明") +
+                        (r.priceExtraUrl ? " · " + sourceAnchor(r.priceExtraUrl, "补充价目") : ""),
+                    );
+                }
+                return (
+                  '<tr><th scope="row">' +
+                  esc(r.name) +
+                  (directory ? "<small>" + esc(r.service) + "</small>" : "") +
+                  "</th>" +
+                  cells +
+                  "</tr>"
+                );
+              })
+              .join("") || '<tr><td colspan="' + headings.length + '">没有符合这些筛选条件的服务。</td></tr>';
+          get("marketTitle").textContent = tabs[currentMarket][0];
+          get("marketGuide").textContent = tabs[currentMarket][1];
+          get("originGuide").hidden = !supply;
+          get("priceChart").hidden = currentMarket !== "pricing";
+          get("marketCount").textContent = rows.length + " / " + profiles.length + " 项";
+          document
+            .querySelectorAll("[data-market]")
+            .forEach((button) =>
+              button.setAttribute("aria-pressed", String(button.dataset.market === currentMarket)),
+            );
+          const url = new URL(location.href);
+          url.search = "";
+          url.hash = "landscape";
+          url.searchParams.set("matrix", currentMarket);
+          for (const [key, value] of [
+            ["origin", origin],
+            ["form", form],
+            ["billing", billing],
+            ["find", get("marketSearch").value.trim()],
+          ])
+            if (value) url.searchParams.set(key, value);
+          get("marketShare").href = url.href;
+          if (updateUrl && location.protocol !== "file:") history.replaceState(null, "", url.href);
+        }
+        document.querySelectorAll("[data-market]").forEach((b) =>
+          b.addEventListener("click", () => {
+            currentMarket = b.dataset.market;
+            showMarket(true);
+          }),
+        );
+        ["marketOrigin", "marketForm", "marketBilling", "marketSearch"].forEach((id) =>
+          get(id).addEventListener(id === "marketSearch" ? "input" : "change", () => showMarket(true)),
+        );
+        showMarket();
 
         const signalStyle = { 官方: "official", 研究: "study", 外测: "audit", 未见: "none" };
         let region = "全部";
