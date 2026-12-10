@@ -6,7 +6,7 @@
     <title>中美搜索产品评测全景图 · 张敏</title>
     <meta
       name="description"
-      content="百度、Google、微信搜一搜、Bing 和联网 AI 如何判断搜索质量？并排查看产品评测、人工标注、线上实验与原始资料，动手试算排名和引文指标。"
+      content="百度、Google、微信搜一搜、Bing 和联网 AI 如何判断搜索质量？并排核对数据集、方法、指标、裁判模型和实测结果，查阅原论文、题集及评分代码。"
     />
     <meta name="theme-color" content="#102c29" />
     <link rel="canonical" href="https://zhangmin.name/panoramas/search-quality-atlas/" />
@@ -1444,6 +1444,208 @@
         }
       }
     </style>
+    <style>
+      .record-search,
+      .record-reader {
+        padding: clamp(13px, 2.3vw, 26px);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+      .record-search {
+        background: var(--surface-hover);
+        border-radius: 8px 8px 0 0;
+      }
+      .record-reader {
+        border-top: 0;
+        border-radius: 0 0 8px 8px;
+        overflow-wrap: anywhere;
+      }
+      .record-filter-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+        gap: 14px;
+      }
+      .record-search label,
+      .pair-study label {
+        display: block;
+        font-size: 12px;
+        font-weight: 650;
+        color: var(--text-secondary);
+      }
+      .record-search input,
+      .record-search select,
+      .pair-study select {
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 8px;
+        margin-top: 3px;
+        text-overflow: ellipsis;
+      }
+      .record-select-row label span {
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 400;
+        margin-left: 7px;
+      }
+      .quick-search,
+      .pair-switch {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin: 10px 0 16px;
+      }
+      .quick-search button,
+      .pair-switch button {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 4px 8px;
+        color: var(--accent);
+        font-size: 12px;
+      }
+      .quick-search span {
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+      .pair-switch button {
+        padding: 7px 13px;
+        font-size: 14px;
+      }
+      .pair-switch button[aria-pressed="true"],
+      .quick-search button:hover {
+        background: var(--accent);
+        color: var(--bg);
+      }
+      .pair-study {
+        margin-top: 11px;
+      }
+      .pair-title .pair-study select {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: normal;
+      }
+      .pair-study[hidden] {
+        display: none;
+      }
+      .record-reader h3 {
+        font-size: clamp(21px, 2.2vw, 32px);
+        line-height: 1.3;
+        margin: 6px 0 15px;
+      }
+      .record-reader .record-meta {
+        font-size: 13px;
+        color: var(--accent);
+        font-weight: 650;
+      }
+      .record-list {
+        display: grid;
+        grid-template-columns: minmax(115px, 0.27fr) 1fr;
+        border-top: 1px solid var(--border);
+      }
+      .record-list dt,
+      .record-list dd {
+        padding: 11px 4px;
+        font-size: 14px;
+        line-height: 1.8;
+        border-bottom: 1px solid var(--border);
+      }
+      .record-list dt {
+        font-weight: 650;
+        color: var(--accent);
+      }
+      .record-links {
+        margin-top: 14px;
+      }
+      .record-fixed-link {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 650;
+        margin-top: 12px;
+      }
+      .result-table {
+        border-collapse: collapse;
+        margin: 15px 0;
+        width: 100%;
+        font-size: 13px;
+        table-layout: auto;
+      }
+      .result-table caption {
+        caption-side: top;
+        text-align: left;
+        color: var(--text-secondary);
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+      .result-table th,
+      .result-table td {
+        padding: 6px 8px;
+        border: 1px solid var(--border);
+        text-align: left;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+      .result-table th {
+        background: var(--surface-hover);
+        font-weight: 650;
+      }
+      @media (max-width: 650px) {
+        .record-filter-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 6px;
+        }
+        .record-list {
+          display: block;
+        }
+        .record-list dt {
+          padding: 8px 0 0;
+          border: 0;
+        }
+        .record-list dd {
+          padding: 2px 0 8px;
+        }
+        .result-table {
+          font-size: 12px;
+        }
+        .result-table th,
+        .result-table td {
+          padding: 5px 3px;
+        }
+        .pair-title .pair-study select {
+          font-size: 12px;
+          padding: 5px 2px;
+        }
+        .indexbar > div {
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          gap: 0 12px;
+          padding-block: 6px;
+        }
+      }
+
+      .record-search .judge-filter {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+        cursor: pointer;
+        padding-right: 9px;
+      }
+      .record-search .judge-filter input {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: var(--accent);
+      }
+    </style>
   </head>
   <body>
     <a class="skip-to-content" href="#main-content">跳到内容</a>
@@ -1490,10 +1692,10 @@
             排在首位的网页能解决问题吗？AI
             给出的引用撑得住结论吗？对照中美搜索团队的公开资料，看他们怎样出题、判分，再决定是否上线。
           </p>
-          <p class="coverage" data-coverage>14 款中国产品 · 8 款美国产品 · 8 项公共测评</p>
+          <p class="coverage" data-coverage>14 款中国产品 · 8 款美国产品 · 8 项公共测评 · 42 条产品实验记录</p>
           <div class="hero-actions">
             <a class="cta" href="#compare">对照两款产品 <span>↓</span></a
-            ><a class="plainlink" href="#lab">试算评测指标 ↗</a>
+            ><a class="plainlink" href="#records">查数据集与裁判 ↗</a>
           </div>
         </div>
         <figure class="instrument animate delay-1" aria-labelledby="fig-title">
@@ -1520,8 +1722,9 @@
       </section>
       <nav aria-label="本页目录" class="indexbar">
         <div class="shell">
-          <span class="index-name">图内导航</span><a href="#compare">产品对照</a><a href="#matrix">证据矩阵</a
-          ><a href="#lab">指标实验</a><a href="#bench">公共测评</a><a href="#sources">来源索引</a>
+          <span class="index-name">图内导航</span><a href="#compare">产品对照</a><a href="#records">实验档案</a
+          ><a href="#matrix">证据矩阵</a><a href="#lab">指标实验</a><a href="#bench">公共测评</a
+          ><a href="#sources">来源索引</a>
         </div>
       </nav>
       <div class="shell article-flow">
@@ -1539,16 +1742,28 @@
             ><button type="button" data-preset="answers">AI 答案怎么评？</button>
           </div>
           <p id="presetRead" class="preset-read"></p>
+          <div class="pair-switch" aria-label="对照内容">
+            <button id="showStudies" type="button" aria-pressed="true">评测明细</button
+            ><button id="showProfiles" type="button" aria-pressed="false">产品概览</button>
+          </div>
           <div id="pair" class="pair-grid">
             <div class="pair-title side-a">
               <label for="leftProduct">产品 A</label
               ><select id="leftProduct"></select
               ><small id="leftMeta"></small>
+              <div class="pair-study">
+                <label for="leftStudy">选择产品 A 的实验</label
+                ><select id="leftStudy"></select>
+              </div>
             </div>
             <div class="pair-title side-b">
               <label for="rightProduct">产品 B</label
               ><select id="rightProduct"></select
               ><small id="rightMeta"></small>
+              <div class="pair-study">
+                <label for="rightStudy">选择产品 B 的实验</label
+                ><select id="rightStudy"></select>
+              </div>
             </div>
             <div id="pairRows" class="pair-rows"></div>
           </div>
@@ -1557,6 +1772,46 @@
             ><span>选择产品后，地址栏同步更新。</span>
           </div>
         </section>
+        <section id="records" class="chapter" aria-labelledby="records-title">
+          <div class="sectionhead">
+            <div>
+              <p class="eyeline"><i></i> 实验档案</p>
+              <h2 id="records-title">每个分数，是怎么测出来的？</h2>
+            </div>
+            <p>
+              按产品、题集、指标或裁判名称查找。每条记录保留当时的作答版本、判分方式、结果与原始出处。已公开的题集、标注或评分脚本可从记录末尾打开。
+            </p>
+          </div>
+          <div class="record-search">
+            <div class="record-filter-grid">
+              <label
+                >产品或基准<select id="recordProduct">
+                  <option value="">全部产品与公共测评</option>
+                </select></label
+              >
+              <label
+                >搜索评测记录<input
+                  type="search"
+                  id="recordSearch"
+                  placeholder="输入数据集、指标或裁判模型"
+                  autocomplete="off"
+              /></label>
+            </div>
+            <div class="quick-search">
+              <label class="judge-filter"><input type="checkbox" id="judgeOnly" />只搜裁判说明</label
+              ><span>试着查找</span><button type="button" data-term="BrowseComp-ZH">BrowseComp-ZH</button
+              ><button type="button" data-term="o3-mini">o3-mini</button
+              ><button type="button" data-term="nDCG">nDCG</button
+              ><button type="button" id="recordReset">重置筛选</button>
+            </div>
+            <div class="record-select-row">
+              <label for="recordPick">选择一项实验 <span id="numMatches" role="status"></span></label
+              ><select id="recordPick"></select>
+            </div>
+          </div>
+          <article id="recordRead" class="record-reader" aria-label="评测记录详情"></article>
+        </section>
+
         <section id="matrix" class="chapter">
           <div class="sectionhead">
             <div>
@@ -2697,103 +2952,1112 @@
             "name": "TREC DL 2019",
             "year": "2020.02",
             "task": "网页与段落排序",
-            "method": "美国国家标准与技术研究院（NIST）公布两套人工相关性标签。评审从 0 到 3 分，区分只谈到主题的段落与真正回答问题的段落。",
+            "method": "研究者分别提交从全库找文档的结果和给定候选的重排结果。NIST 汇集各系统的候选，再对抽中的查询组织人工相关性判定。",
             "metric": "把档位转为二元相关性时，文档从 1 分算相关，段落从 2 分算相关。",
             "limit": "即使都叫召回率，换了评审对象或标签阈值，数值也不能直接横比。",
             "url": "https://trec.nist.gov/data/deep2019.html",
             "title": "2019 Deep Learning Track",
-            "kind": "开放基准"
+            "kind": "开放基准",
+            "dataset": "2019 年 TREC Deep Learning Track。文档库 3,213,835 篇，段落库 8,841,823 段。两个任务各有 43 个经判定的测试查询，题目部分重合。",
+            "judge": "NIST 人工评审给出四档相关性（qrels），程序根据标签和名次计分。",
+            "result": "原报告比较最佳全库检索和最佳候选重排，两者的差距随评测对象变化。",
+            "metrics": "官方主指标是前十位的 nDCG。文档与段落的二元相关阈值另有不同。",
+            "table": {
+              "headers": ["评测对象", "最佳全库检索相对最佳重排的 nDCG@10 增幅"],
+              "rows": [
+                ["文档", "0.9%"],
+                ["段落", "3.6%"]
+              ],
+              "caption": "TREC 2019 组织方报告 §4 · 增幅是相对值"
+            },
+            "primary": "https://trec.nist.gov/pubs/trec28/papers/OVERVIEW.DL.pdf",
+            "datalink": "https://trec.nist.gov/data/deep2019.html"
           },
           {
             "id": "dureader",
             "name": "DuReader Retrieval",
             "year": "2022.03",
             "task": "中文段落检索",
-            "method": "百度从真实搜索问题出发，让多种检索系统各交候选段落，再由人工补标，减少漏判。",
+            "method": "先用 BM25 或双编码器从全库取候选，再用交叉编码器给前 50 段排序。测试答案经过多路召回合并和人工补标。",
             "metric": "主指标 MRR@10 衡量第一个正确段落排得多靠前，同时报告 Recall@1 和 Recall@50。",
             "limit": "题目聚焦在给定语料中找段落，未覆盖线上整页体验、广告或答复速度。",
             "url": "https://github.com/baidu/DuReader/blob/master/DuReader-Retrieval/README.md",
             "title": "DuReader-Retrieval",
-            "kind": "开放基准"
+            "kind": "开放基准",
+            "dataset": "中文段落库 8,096,668 段。中文训练、开发和测试查询分别为 86,395、2,000 和 4,000 条。",
+            "judge": "人工补标多路召回的候选段落，程序对照标注计算测试分数。双编码器和交叉编码器是被测检索模型。",
+            "result": "加入交叉编码器后，前 50 个候选保持一致，首位命中率和 MRR@10 均有提高。",
+            "metrics": "MRR@10 衡量前十位中首个相关段落的倒数排名。论文用 Recall@50 评价首轮召回，用 Recall@1 和 MRR@10 检查重排后的前列结果。",
+            "table": {
+              "headers": ["测试配置", "MRR@10", "Recall@1", "Recall@50"],
+              "rows": [
+                ["BM25", "21.03", "12.08", "70.00"],
+                ["双编码器（BM25 负样本）", "53.96", "41.53", "91.33"],
+                ["双编码器召回前 50，再以交叉编码器重排", "74.21", "66.03", "91.33"]
+              ],
+              "caption": "EMNLP 2022 · 中文测试集 · 原论文表 4、5（百分制）"
+            },
+            "primary": "https://aclanthology.org/2022.emnlp-main.357/",
+            "datalink": "https://github.com/baidu/DuReader/blob/master/DuReader-Retrieval/README.md"
           },
           {
             "id": "verify",
             "name": "斯坦福引文审计",
             "year": "2023.12",
             "task": "生成答案的引文核验",
-            "method": "研究者逐句核对 Bing Chat、NeevaAI、Perplexity 与 YouChat 的回答，再逐条检查引用网页。",
+            "method": "标注员先找出需要证据的陈述，检查所有相关引文合起来能否支持整句，再核对每条引文与所关联陈述的关系。",
             "metric": "四款产品平均有 51.5% 的生成句子获引文完整支持，74.5% 的引文支持所关联的句子。",
             "limit": "两个比例的分母分别是句子和引文。数据属于 2023 年受测版本，也没有判定所引网页本身是否真实。",
             "url": "https://aclanthology.org/2023.findings-emnlp.467/",
             "title": "Evaluating Verifiability in Generative Search Engines",
-            "kind": "外部实测"
+            "kind": "外部实测",
+            "dataset": "每个系统接受 1,450 条查询，覆盖 NaturalQuestions 的七个子集，以及 Reddit ELI5、辩题和操作类查询等来源。",
+            "judge": "34 名通过资格测试的人工评审参与标注，逐项打开引文核对。用于改写部分题目的 text-davinci-003 不负责判分。",
+            "result": "四款产品平均得到 51.5% 引文召回率与 74.5% 引文精确率。同一个产品可以在两个维度上表现不同。",
+            "metrics": "引文召回按需核验的陈述是否获完整支持计，引文精确按每条引用是否支持对应陈述计。",
+            "table": {
+              "headers": ["2023 年受测入口", "引文召回率", "引文精确率"],
+              "rows": [
+                ["Bing Chat", "58.7%", "89.5%"],
+                ["Perplexity", "68.7%", "72.7%"],
+                ["NeevaAI", "67.6%", "72.0%"],
+                ["YouChat", "11.1%", "63.6%"]
+              ],
+              "caption": "EMNLP 2023 · 原论文 §4.2 · 历史产品快照"
+            },
+            "primary": "https://aclanthology.org/2023.findings-emnlp.467/",
+            "datalink": "https://github.com/nelson-liu/evaluating-verifiability-in-generative-search-engines"
           },
           {
             "id": "freshqa",
             "name": "FreshQA",
             "year": "2024.08",
             "task": "时效与错误前提",
-            "method": "研究者区分变化快慢不同的事实，并加入前提有误的问题。人工评审按答题时的事实核对回复。",
+            "method": "用相同问题分别测试基础模型、搜索产品与加入检索证据的模型。评审依照作答时的事实，另行检查问题前提是否成立。",
             "metric": "宽松口径检查核心答案，严格口径还检查补充信息。答对人名却编错事件，可能只通过宽松口径。",
             "limit": "复测前要更新标准答案。跨日期或混用两种评分口径会改变结果。",
             "url": "https://aclanthology.org/2024.findings-acl.813/",
             "title": "FreshLLMs: Refreshing Large Language Models with Search Engine Augmentation",
-            "kind": "开放基准"
+            "kind": "开放基准",
+            "dataset": "FreshQA 测试集共 500 题。不变、慢变、快变和前提有误四类各占 125 题。",
+            "judge": "下表取表 1，由两位论文作者按严格口径评审。另一个 2024 年实验（表 2）使用 FreshEval，以 gpt-4-1106-preview 为自动裁判。",
+            "result": "在同一严格评审下，原版 GPT-4 的 28.6% 和加入 15 条检索证据后的 77.6% 衡量两种作答配置。",
+            "metrics": "严格口径要求主要答案正确，并核对附加事实。计分单位为整道题。",
+            "table": {
+              "headers": ["受测方案", "严格口径正确率"],
+              "rows": [
+                ["GPT-4", "28.6%"],
+                ["PPLX.AI", "52.2%"],
+                ["GPT-4 + FreshPrompt（15 条证据）", "77.6%"]
+              ],
+              "caption": "FreshLLMs · 表 1 的人工评审 · ACL 2024 发表"
+            },
+            "primary": "https://aclanthology.org/2024.findings-acl.813/",
+            "datalink": "https://github.com/freshllms/freshqa"
           },
           {
             "id": "browsezh",
             "name": "BrowseComp-ZH",
             "year": "2025.04",
             "task": "中文多跳检索",
-            "method": "研究者从可核验的日期、人名等短答案反推问题，要求系统连接多条线索。共 289 题，覆盖 11 个领域。",
+            "method": "向消费产品的真实界面提交同一批中文多跳题，采集最终答案与系统自报置信度，和预先核验的简短参考答案比较。",
             "metric": "检查最终答案正确率，配套代码还计算置信度校准误差，观察系统的把握是否与表现相符。",
             "limit": "题库刻意选择难题。成绩描述复杂信息检索能力，无法代表用户日常查询的成功率。",
             "url": "https://github.com/PALIN2018/BrowseComp-ZH",
             "title": "BrowseComp-ZH: Benchmarking Web Browsing Ability of Large Language Models in Chinese",
-            "kind": "开放基准"
+            "kind": "开放基准",
+            "dataset": "289 道中文多步查找题，覆盖 11 个领域，答案通常是可核验的人名、日期或数值。",
+            "judge": "论文 §4.2 将两种流程分开。模型 API 的答案由正则抽取，再由 GPT-4o 对照答案评分。下表的成品搜索入口由人工提取答案并核验。",
+            "result": "同一款产品开启不同搜索模式也会改变成绩，例如豆包深度搜索和标准模式分别为 26.0% 和 18.7%。",
+            "metrics": "正确率是答对题数占比。另报告按五个置信度区间计算的期望校准误差 ECE，数值越低表示置信度更贴近实际正确率。",
+            "table": {
+              "headers": ["2025 年产品及模式", "正确率", "校准误差"],
+              "rows": [
+                ["OpenAI Deep Research", "42.9%", "9%"],
+                ["豆包深度搜索", "26.0%", "61%"],
+                ["Perplexity Research", "22.6%", "53%"],
+                ["豆包标准模式", "18.7%", "37%"],
+                ["Grok 3 Research", "12.9%", "39%"],
+                ["腾讯元宝（混元）", "12.2%", "56%"],
+                ["Kimi Deep Think", "8.0%", "58%"],
+                ["DeepSeek Deep Think", "7.6%", "65%"],
+                ["DeepSeek 标准模式", "4.8%", "66%"]
+              ],
+              "caption": "2025 年 4 月预印本 v1 · 表 1 中的商业搜索入口"
+            },
+            "primary": "https://arxiv.org/pdf/2504.19314v1",
+            "datalink": "https://github.com/PALIN2018/BrowseComp-ZH"
           },
           {
             "id": "drbench",
             "name": "DeepResearch Bench",
             "year": "2025.06",
             "task": "长篇调研报告",
-            "method": "中国科大与 Metastone 团队邀请领域专家设计 100 项调研任务，中英文各 50 项，覆盖 22 个领域。",
+            "method": "RACE 为每题设定分项标准和权重，将待评报告与参考报告对照。FACT 从报告提取陈述和引文链接，读取来源，判断原文是否支持该陈述。",
             "metric": "RACE 按任务设定标准评价报告质量。FACT 衡量有效引用数量与引用准确性。",
             "limit": "两种语言各有一组任务。语言间的平均分差还可能来自题目难度。",
             "url": "https://deepresearch-bench.github.io/",
             "title": "DeepResearch Bench: A Comprehensive Benchmark for Deep Research Agents",
-            "kind": "开放基准"
+            "kind": "开放基准",
+            "dataset": "100 项专家设计的长报告任务，中英文各 50 项，覆盖 22 个领域。RACE 使用参考报告，FACT 打开被引页面核验。",
+            "judge": "2025 年原论文用 Gemini 2.5 Pro 评报告质量（RACE），Gemini 2.5 Flash 提取陈述与网址并核验支持关系（FACT）。参考报告取自当时的 Gemini Deep Research。",
+            "result": "四款研究产品里，Gemini 在 RACE 上得分最高，Perplexity 的引文准确率最高。两种指标各有分母。",
+            "metrics": "RACE 汇总覆盖度、深度、指令遵循与可读性。FACT 给出引文准确率和平均有效引用数。",
+            "table": {
+              "headers": ["研究产品", "RACE 综合分", "引文准确率", "平均有效引用数"],
+              "rows": [
+                ["Gemini 2.5 Pro Deep Research", "48.88", "81.44%", "111.21"],
+                ["OpenAI Deep Research", "46.98", "77.96%", "40.79"],
+                ["Perplexity Deep Research", "42.25", "90.24%", "31.26"],
+                ["Grok Deeper Search", "40.24", "83.59%", "8.15"]
+              ],
+              "caption": "2025 年 6 月 v1 · 表 1 · 固定历史裁判配置"
+            },
+            "primary": "https://arxiv.org/pdf/2506.11763v1",
+            "datalink": "https://github.com/Ayanami0730/deep_research_bench"
           },
           {
             "id": "appweb",
             "name": "中文跨端引文审计",
             "year": "2026.07",
             "task": "手机与网页的来源差异",
-            "method": "研究者向豆包、DeepSeek、腾讯元宝、千问的网页端与 App 提交同一套 614 题，在每个组合下重复 3 次。",
+            "method": "按相同平台、相同查询配对两端的引用域名。先算每组的交并比，再汇总均值，并检查两端引用数不同时结果是否稳定。",
             "metric": "计算引用域名的交集占并集的比例。各平台两端平均值为 DeepSeek 0.507、豆包 0.505、元宝 0.299、千问 0.190。",
-            "limit": "预印本中的千问 App 配对样本较少。该指标描述同一平台跨端选择来源的一致性，无法判定回答对错。",
+            "limit": "论文分析的 160,860 行是清洗集。公开仓库记录 214,119 行原始数据；其分片与论文分析集的入口和查询口径不同。交并比只说明来源相似程度。",
             "url": "https://arxiv.org/abs/2607.15771",
             "title": "What Do Chinese-Language Generative Search Engines Cite and Surface? A Large-Scale Empirical Study",
-            "kind": "外部实测"
+            "kind": "外部实测",
+            "dataset": "同一组 614 个查询提交给四个平台的网页端和 App，每个组合重复三次，清洗后共 160,860 条引文。",
+            "judge": "下表由程序计算域名集合的交并比。另用 Doubao-Seed-2.1-Pro（high）评语义相似度、引文吸收程度和语义角色，不参与该交并比的计算。",
+            "result": "相同问题换一个终端，所引域名可能明显不同。千问可配对样本较少，论文另做等长集合检验。",
+            "metrics": "域名 Jaccard = 交集大小 ÷ 并集大小，范围 0–1。两端完全引用同一组域名时取 1。",
+            "table": {
+              "headers": ["产品", "网页与 App 的平均 Jaccard"],
+              "rows": [
+                ["豆包", "0.505"],
+                ["DeepSeek", "0.507"],
+                ["腾讯元宝", "0.299"],
+                ["千问", "0.190"]
+              ],
+              "caption": "2026 年 7 月预印本 · 表 4-1、4-4"
+            },
+            "primary": "https://arxiv.org/abs/2607.15771",
+            "datalink": "https://github.com/WENDAOstudy/cn-geo-citation-dataset"
           },
           {
             "id": "domainmix",
             "name": "十平台引文分布",
             "year": "2026.10",
             "task": "中美平台的来源集中度",
-            "method": "研究者在 2026 年 3 月用新会话向十个平台提交受控问题，记录产品比较、技术文档、新闻和经验观点四类查询中的引文。",
+            "method": "在各平台目标地区用新会话提交查询，打乱题序，每题每平台各运行一次。提取引用链接，汇总平台内部域名频率。",
             "metric": "17,211 条引文涉及 6,356 个域名。每款产品引用最多的 20 个域名合计占其引文的 20.5% 至 70.8%。",
             "limit": "作者预印本。每题在每个平台运行一次，查询类别等权，结果无法外推到真实流量或产品内部的质量标准。",
             "url": "https://arxiv.org/abs/2610.11932",
             "title": "From Public Posts to AI-Search Citations: Measuring the Fragility of AI Search",
-            "kind": "外部实测"
+            "kind": "外部实测",
+            "dataset": "2026 年 3 月，在十个平台各测试 120 题，产品比较、技术文档、新闻、经验观点各 30 题，合计采集 17,211 条引文。",
+            "judge": "程序对链接和域名计数。ChatGPT 辅助拟题，人工作筛选；此处的统计不需要模型为答案判分。",
+            "result": "每个平台前 20 个域名的引文占比介于 20.5%（DeepSeek）和 70.8%（文心）。同批样本的每题平均引文数见下表。",
+            "metrics": "每题平均引文数按平台总引文数除以 120 题；触发率是出现引文的回答占比。",
+            "table": {
+              "headers": ["网页产品", "每题平均引文数", "引文触发率"],
+              "rows": [
+                ["Grok", "52.20", "100.0%"],
+                ["豆包", "14.54", "90.0%"],
+                ["ChatGPT", "12.60", "98.3%"],
+                ["文心", "12.09", "95.0%"],
+                ["Google AI", "10.40", "80.8%"],
+                ["腾讯元宝", "10.11", "93.3%"],
+                ["Perplexity", "9.98", "100.0%"],
+                ["DeepSeek", "8.08", "86.7%"],
+                ["Kimi", "6.91", "95.8%"],
+                ["千问", "6.52", "98.3%"]
+              ],
+              "caption": "2026 年 10 月预印本 · 表 I、图 2 · 各入口在其目标地区测试"
+            },
+            "primary": "https://arxiv.org/abs/2610.11932",
+            "datalink": "https://github.com/qiqiqi-roxie/query-list"
+          }
+        ],
+        "experiments": [
+          {
+            "product": "baidu",
+            "name": "Pyramid-ERNIE 的盲评与交错点击",
+            "version": "2021-06-25 · 论文 v3，表 3",
+            "dataset": "计算 DCG 时抽取 6,000 个查询，每条人工标前 4 位。另比较随机查询与每周搜索少于 10 次的长尾查询。",
+            "method": "将完整的 CAP+REP+HINT 与当时的 12 层 ERNIE 排序基线比较。专业评员盲比两套结果，交错实验还把两套结果混排在同一页观察点击。",
+            "metric": "DCG@2、DCG@4 衡量头部结果的相关性；ΔGSB 是（胜−负）/全部评比；交错偏好分把平局算半票，再减 0.5。",
+            "judge": "相关性标签与 GSB 来自人工；交错实验按真实用户点击给对应系统记分。ERNIE 是被测试的排序器。",
+            "result": "相对基线，DCG@2 提高 2.85%，DCG@4 提高 1.58%。GSB 净偏好率在随机、长尾查询上分别为 6.00%、7.50%；交错偏好分分别为 0.14%、0.45%。",
+            "limit": "6,000 是 DCG 取样数。论文未说明所有 GSB 及交错比较也恰好使用这 6,000 条，实验结果只对应这次改版。",
+            "source": "https://arxiv.org/pdf/2105.11108",
+            "id": "baidu-1"
+          },
+          {
+            "product": "wechat",
+            "name": "前 100 条候选的教师模型复核",
+            "version": "2026-10-31 · WeSearch v1，§6.1.2、表 3",
+            "dataset": "对每个测试查询取前 100 篇候选文档，论文没有公开此项测试的查询总数。",
+            "method": "分别对原线上召回、WeSearch、WeSearch 加一条词法语法树召回支路算分。两位教师分别检查每条候选是否达到高质量等级。",
+            "metric": "满意度密度和相关性密度，分别是前 100 条中被对应教师判为高质量的比例。",
+            "judge": "一套满意度教师模型，一套相关性教师模型。论文没有披露两者的型号；另设的人工盲评不是表 3 的裁判。",
+            "result": "原系统两项密度为 0.1732、0.4575；WeSearch 单独为 0.1871、0.4662；加入词法支路后为 0.2088、0.4854。",
+            "limit": "这些数值是教师模型判出的候选质量密度。不能把 0.2088 读成用户满意率。",
+            "source": "https://arxiv.org/html/2611.00530v1",
+            "id": "wechat-1"
+          },
+          {
+            "product": "wechat",
+            "name": "扩展语料与新文章的一个月 A/B",
+            "version": "2026-10-31 · WeSearch v1，表 4、5",
+            "dataset": "扩展文档库规模为数十亿，另含数千万条新入库文档；这是语料规模。论文没有给出参与实验的确切用户数。",
+            "method": "团队先在三种语料配置上分别做一周 A/B，再对包含新文档的配置做一个月全流量 A/B，对照为对应旧生产召回。另以并排盲评比较结果列表。",
+            "metric": "看曝光点击率、用户在搜索结果页的平均停留时间、从搜索进入公众号文章的人均点击数。",
+            "judge": "上述三项由真实用户行为记录产生；单独的人评由不知道版本身份的评员实施，实验没有把模型预测当作点击。",
+            "result": "一个月相对生产基线，CTR +0.68%，结果页人均停留 +0.71%，公众号文章人均点击 +2.27%（p<0.05）。",
+            "limit": "停留指标的观察位置是结果页，点击指标只计来自搜索的公众号文章点击；这些口径不能互换。",
+            "source": "https://arxiv.org/html/2611.00530v1",
+            "id": "wechat-2"
+          },
+          {
+            "product": "quark",
+            "name": "QGS 点击预测与七天线上实验",
+            "version": "2026-05-25 · QGS v1，表 1、2、5",
+            "dataset": "离线测试含 210 万用户、860 万次搜索、2,714 万次展示和 459 万次点击。线上连续 7 天占 2% 流量，每天数百万次展示。",
+            "method": "同一离线数据上比较 QGS 和 BERT+DNN 生产基线，再把 QGS 放入线上点击率预测模块对照旧模型。",
+            "metric": "AUC 检查点击预测区分能力，GAUC 按搜索请求计算再汇总。线上比较 CTR、产生过至少一次点击的搜索占比、每次页面浏览的平均停留时间。",
+            "judge": "离线以日志中是否点击为标签，线上以用户实际点击和停留计分。两者都没有另请大模型给相关性打分。",
+            "result": "GAUC 由 0.7140 升至 0.7573，AUC 由 0.8040 升至 0.8541。三项线上指标相对生产基线分别提高 0.62%、0.38%、3.55%（p<0.05）。",
+            "limit": "这是搜索排序中的点击预测测试。离线 AUC 的绝对差和线上相对提升不能相加。",
+            "source": "https://arxiv.org/html/2605.25514v1",
+            "id": "quark-1"
+          },
+          {
+            "product": "so360",
+            "name": "搜索操作符的一致性黑盒测试",
+            "version": "2019-10-15 · 《计算机工程》第 45 卷第 10 期，表 1、图 5–7",
+            "dataset": "研究者组合 15 个国家名与经济、政治、文化领域词，每个领域 20 个词。按中英文分层，每个领域各有 300 个中文原始用例和对应的 300 个英文用例，取每次查询前 20 条或全部不足 20 条的结果。",
+            "method": "对当时的 360、百度、Bing 做三类变换：增加 site: 范围、补入原结果标题、对换查询词顺序。查看预期页面是否仍可找到，或两个结果集合有多重合。",
+            "metric": "MR1、MR2 统计衍生查询违反预期的异常率；MR3 计算两个集合交集大小除以并集大小，即 Jaccard 系数。",
+            "judge": "裁判是研究者预先规定的关系与集合公式，没有让人工判断每个结果的语义相关性，也没有用模型评分。",
+            "result": "在 MR1 中，360 当时不支持研究采用的宽泛 site:com 形式，作者按规则将其异常率全部记为 1；Bing 的 MR1 各组均低于 0.3。",
+            "limit": "100% 来自该操作符的支持差异。它不表示 360 的一般查询全部失败；结论限于 2019 年原报告所测的网页版本。",
+            "source": "https://www.ecice06.com/CN/Y2019/V45/I10/52",
+            "extraSources": ["https://www.ecice06.com/CN/article/downloadArticleFile.do?attachType=PDF&id=29614"],
+            "id": "so360-1",
+            "datasets": [
+              [
+                "表 1：双语测试设计（PDF 第 4 页）",
+                "https://www.ecice06.com/CN/article/downloadArticleFile.do?attachType=PDF&id=29614#page=4"
+              ],
+              [
+                "图 5–7：三组实验结果（PDF 第 5 页）",
+                "https://www.ecice06.com/CN/article/downloadArticleFile.do?attachType=PDF&id=29614#page=5"
+              ]
+            ]
+          },
+          {
+            "product": "sogou",
+            "name": "基于 Sogou-SRR 的 NTCIR-16 离线重排赛",
+            "version": "2022-06 · ULTRE 官方结果，§2、§3.3、表 4",
+            "dataset": "任务组从 Sogou-SRR 挑选 1,200 个不同查询，840 个训练、60 个验证、300 个测试，每个查询取原结果前 10 位。",
+            "method": "用真实点击日志校准点击模拟器，在 PBM、DCM、UBM、MCM、FUSION 五种环境分别训练；任务组在同一测试集上评价参赛结果。",
+            "metric": "nDCG@5 越高，人工标注为相关的文档越靠近前五位。表 4 同时列每一模拟设定及五种设定的平均。",
+            "judge": "人工相关性标签为最终评分依据，任务组以确定性公式计算 nDCG。点击模型是训练数据模拟器，LambdaMART 是比赛基线。",
+            "result": "UTIRL 的 PRS 在五种模拟设定上的平均 nDCG@5 为 0.7939，任务组用训练集中 1% 随机抽取的相关性标签训练的 LambdaMART 基线为 0.7770。",
+            "limit": "这是围绕搜狗结果数据的外部研究任务。比赛里的在线模拟也不是搜狗网站真实用户的 A/B。",
+            "source": "https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings16/pdf/ntcir/01-NTCIR16-OV-ULTRE-ZhaoY.pdf",
+            "extraSources": ["https://www.thuir.cn/opensource/"],
+            "id": "sogou-1",
+            "datasets": [
+              [
+                "官方分模型成绩表 4–5（数据汇总）",
+                "https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings16/pdf/ntcir/01-NTCIR16-OV-ULTRE-ZhaoY.pdf#page=4"
+              ]
+            ]
+          },
+          {
+            "product": "shenma",
+            "name": "UC 结果页的相关实体推荐",
+            "version": "2020-03 · 实体推荐论文 §6.2–6.4",
+            "dataset": "离线从未参与训练的搜索点击日志取数百万个查询与实体配对；线上选择两个历史活动水平接近的用户桶，分别记录 7 天，未披露人数。",
+            "method": "离线比较普通 DNN、加入 ngram 的模型和注意力 BiLSTM。线上比较使用与不使用新深度协同匹配模块时用户对实体推荐区的反应。",
+            "metric": "Precision@M 衡量前 M 个候选中与点击日志参考集合相符的比例。线上看实体推荐的点击率（CTR）与浏览量（PV）。",
+            "judge": "离线参考集合来自实际点击，线上由用户行为计数；表 1 没有使用人工相关性裁判。",
+            "result": "表 1 的 P@10 由 DNN 的 28.29 升至注意力 BiLSTM 的 30.95（表内刻度）。线上相对于未启用该模块的桶，CTR +5.1%，PV +5.5%。",
+            "limit": "评测单位是相关实体推荐版块，不能外推至神马所有普通网页。未被曝光过的实体也不一定在点击日志参考集中。",
+            "source": "https://www.dline.info/jmpt/fulltext/v11n1/jmptv11n1_3.pdf",
+            "id": "shenma-1"
+          },
+          {
+            "product": "xiaohongshu",
+            "name": "随机查询与长尾查询的五级相关性盲点",
+            "version": "2025-12-29 · ProcessRL-Reasoning v2，表 1、2",
+            "dataset": "RANDOM、LONGTAIL 各含 15,000 个手工标注的查询–笔记对。前者随机抽搜索查询并跨排名位置取候选，后者从单日浏览量不足 5 的查询中取样。",
+            "method": "以相同的五级标注检验模型，比较直接用标签监督的 SFT-Label、仅按最终结果强化学习和按步骤反馈的 ProcessRL-Reasoning。",
+            "metric": "5-ACC 是五级分类与人工标签完全一致的比例；Macro F1 让每一类同等重要，能揭示低频等级上的误差。",
+            "judge": "受训标注员给查询–笔记对分级并经过多轮质量检查。RedOne 由 Qwen2.5-32B-Instruct 继续训练，是被评模型底座；训练阶段按规则校验步骤。",
+            "result": "RANDOM 上 SFT-Label → ProcessRL 的 5-ACC 为 78.64% → 81.23%，Macro F1 为 65.66 → 73.55。LONGTAIL 的 5-ACC 为 77.66% → 77.72%，两组收益明显不同。",
+            "limit": "这里衡量对单篇笔记相关性的分类一致性；论文线上服务使用另一个蒸馏后的小模型。",
+            "source": "https://arxiv.org/pdf/2512.00968v2",
+            "id": "xiaohongshu-1"
+          },
+          {
+            "product": "xiaohongshu",
+            "name": "蒸馏学生模型上线后的人工复核",
+            "version": "2025-12-29 · ProcessRL-Reasoning v2，§5.3、表 4",
+            "dataset": "随机取 5% 线上流量作实验组，另取 5% 作对照，最短观察 7 天；从 A/B 中另随机抽 2,000 个查询并逐条审前 8 位。",
+            "method": "把教师评分蒸馏进约 0.1B 的 BERT 五分类器，在线与原 BERT 模型对比，一边记互动，一边人工复核。",
+            "metric": "CES 汇总点赞、收藏、评论、分享和关注等行为。论文所称 DCG 0/1 统计前列不相关结果，越低越好。",
+            "judge": "专业标注员审前八位，为每条判相关或不相关。CES 来自用户行为；教师大模型用于训练学生。",
+            "result": "相对旧 BERT 基线，CES +0.72%，DCG 0/1 −0.36%，表 4 标注 p<0.05。",
+            "limit": "这里的 DCG 0/1 是论文自定义的负向指标，与常见的越高越好的 DCG 得分不可直接比较。",
+            "source": "https://arxiv.org/pdf/2512.00968v2",
+            "id": "xiaohongshu-2"
+          },
+          {
+            "product": "douyin",
+            "name": "HyFormer 的线上观看与改搜率",
+            "version": "2026-01-23 · HyFormer v2，表 1、4",
+            "dataset": "离线使用抖音搜索连续 70 天日志的一个子集，共 30 亿样本。作者没有给表 4 线上实验的分流比例、持续天数与样本量。",
+            "method": "离线评估搜索点击预测，线上将 HyFormer 与原 RankMixer 基线分流比较，追踪搜索后的观看、完播与主动改写查询。",
+            "metric": "改搜率以发生改写的去重用户–查询对除以全部去重用户–查询对；另看人均观看时长和人均视频完播数。",
+            "judge": "离线依据日志中的点击标签，线上取用户行为。模型架构 HyFormer、RankMixer 均为被比较的系统。",
+            "result": "表 4 相对于线上 RankMixer，人均观看时长 +0.293%，人均视频完播数 +1.111%，改搜率 −0.236%。",
+            "limit": "改搜是行为代理指标：换词可能源于不满意，也可能是用户需求进一步变具体。70 天是离线语料采样窗口。",
+            "source": "https://arxiv.org/pdf/2601.12681v2",
+            "id": "douyin-1"
+          },
+          {
+            "product": "douyin",
+            "name": "短视频检索的四级人工标签",
+            "version": "2025-12-04 · SSRA v2，表 1–3",
+            "dataset": "训练集 207,439 对；检索测试集含 372 个查询、10,866 对查询–视频；单对分类测试集有 3,390 对。检索题从真实查询召回，分类题从点击日志抽取。",
+            "method": "两人独立按 0–3 级判断，分歧交专家仲裁。对比 Qwen3-Embedding 4B 的常规微调与加入 SSRA 合成数据后的排序表现。",
+            "metric": "nDCG@10 看前十位相关结果的顺序；按三种相关性阈值分别算 AP，并报告三项 AP 的平均值。",
+            "judge": "最终标准是双人标注加专家仲裁。Doubao-1.5-Pro-32K 用于把视频 OCR、ASR 等材料改写成可读描述。Qwen3-Embedding 4B 是被测检索模型。",
+            "result": "4B 模型在表 3 的 nDCG@10 由常规微调的 74.32 升到 74.47，三项 AP 的平均由 70.87 升到 71.52（均为论文百分制刻度）。",
+            "limit": "论文另做了双列推荐中利用历史搜索意图的线上实验。那一场景的 CTR 没有计入本条主动检索离线成绩。",
+            "source": "https://arxiv.org/pdf/2509.16717v2",
+            "id": "douyin-2",
+            "datasets": [
+              [
+                "检索测试查询、候选与四级标签",
+                "https://huggingface.co/datasets/Whyynnot/SSRA_short_video_relevance/tree/main/retrieval_testset"
+              ],
+              [
+                "单对分类测试集",
+                "https://huggingface.co/datasets/Whyynnot/SSRA_short_video_relevance/tree/main/pair-classification_testset"
+              ],
+              ["作者的检索与分类评测代码", "https://github.com/Whyynnot/SSRA/tree/main/eval"]
+            ]
+          },
+          {
+            "product": "kimi",
+            "name": "HLE 文本题：一次答对还是四次至少答对一次",
+            "version": "Kimi-Researcher · 2025-06-17 实测",
+            "dataset": "Humanity’s Last Exam 中的纯文本题。原图注明受测模型不支持多模态，未单列此次实际题数。",
+            "method": "同一研究智能体可调用搜索、文本浏览与代码工具。比较训练起点、训练后的单次作答，以及同题多次作答。",
+            "metric": "Pass@1 是一次作答的正确率。Pass@4 统计四次回答中至少有一次答对的题目。",
+            "judge": "月之暗面说明，Kimi-Researcher 的所有结果均由 o3-mini 判分。其他系统分数引自各自论文或榜单。",
+            "result": "HLE 单次正确率由训练起点的 8.6% 增至 26.9%。训练后 Pass@4 为 40.17%。图 1 引用的 OpenAI Deep Research 为 26.6%。",
+            "limit": "四次机会的得分不能与单次分数混排。不同系统的输入模态、工具和实测日期也可能不同。",
+            "source": "https://moonshotai.github.io/Kimi-Researcher/",
+            "extraSources": ["https://moonshotai.github.io/Kimi-Researcher/assets/figure/1.png"],
+            "id": "kimi-1",
+            "datasets": [
+              ["HLE 公共题集（含图文，须接受访问条件）", "https://huggingface.co/datasets/cais/hle"],
+              [
+                "HLE 官方判分脚本（基准实现）",
+                "https://github.com/centerforaisafety/hle/blob/main/hle_eval/run_judge_results.py"
+              ]
+            ]
+          },
+          {
+            "product": "kimi",
+            "name": "xbench 与 Seal-0：四轮取平均",
+            "version": "Kimi-Researcher · 2025-06-18 实测",
+            "dataset": "xbench-DeepSearch 首期 100 道中文多步检索题。Seal-0 原版为 111 道难以通过普通网络搜索解出的事实题。",
+            "method": "两套题各独立测四轮。搜索智能体自行选工具、浏览并提交答案。",
+            "metric": "分别计算四轮单次答题正确率，再取平均值（avg@4）。",
+            "judge": "o3-mini 评判 Kimi 的答案。对手的数值沿用原榜或原论文，各自的裁判设置可能不同。",
+            "result": "xbench 为 69%，图 1 对照的 o3＋搜索为「65+」档。Seal-0 为 36%，图中 o3＋搜索为 17.1%。",
+            "limit": "xbench 对照值按档公布，无法从中推出精确领先幅度。两组题的四轮均值也不能视作 Pass@4。",
+            "source": "https://moonshotai.github.io/Kimi-Researcher/",
+            "extraSources": [
+              "https://moonshotai.github.io/Kimi-Researcher/assets/figure/1.png",
+              "https://github.com/xbench-ai/xbench-evals",
+              "https://arxiv.org/html/2506.01062v1"
+            ],
+            "id": "kimi-2",
+            "datasets": [
+              [
+                "xbench-2505 中文加密题库（CSV）",
+                "https://github.com/xbench-ai/xbench-evals/blob/main/data/DeepSearch-2505.csv"
+              ],
+              [
+                "Seal-0 官方数据（111 题，Parquet）",
+                "https://huggingface.co/datasets/vtllms/sealqa/resolve/main/seal-0.parquet"
+              ],
+              [
+                "xbench 加密题库读取与运行代码",
+                "https://github.com/xbench-ai/xbench-evals/blob/main/xbench_evals.py"
+              ]
+            ]
+          },
+          {
+            "product": "kimi",
+            "name": "FRAMES 多文档推理与 SimpleQA 短事实",
+            "version": "Kimi-Researcher · 2025-06-18 实测",
+            "dataset": "FRAMES 原集 824 道多跳题，通常需要连接多篇维基条目。SimpleQA 原集 4,326 道短事实题。",
+            "method": "FRAMES 在不给参考文章的条件下让智能体自行搜证。SimpleQA 对照短事实的参考答案。",
+            "metric": "分别看答案正确率。FRAMES 原图将不给参考文章与提供检索资料两种设置分栏。",
+            "judge": "o3-mini 评判 Kimi 的结果。图 1 的竞品数字来自公开文献。",
+            "result": "FRAMES 为 78.8%，同栏 DeepSeek R1＋ODR 工作流为 75.3%。SimpleQA 为 93.6%，相同命名的对照工作流为 88.3%。",
+            "limit": "对照是带 ODR 工作流的模型。FRAMES 的 83% 来自另一项有参考资料的设置。",
+            "source": "https://moonshotai.github.io/Kimi-Researcher/",
+            "extraSources": [
+              "https://moonshotai.github.io/Kimi-Researcher/assets/figure/1.png",
+              "https://huggingface.co/datasets/google/frames-benchmark",
+              "https://openai.com/index/introducing-simpleqa/"
+            ],
+            "id": "kimi-3",
+            "datasets": [
+              [
+                "FRAMES 官方数据（824 题，TSV）",
+                "https://huggingface.co/datasets/google/frames-benchmark/resolve/main/test.tsv"
+              ],
+              [
+                "SimpleQA 官方数据（4,326 题，CSV）",
+                "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv"
+              ],
+              [
+                "SimpleQA 基准评分代码（非 Kimi 实测配置）",
+                "https://github.com/openai/simple-evals/blob/main/simpleqa_eval.py"
+              ]
+            ]
+          },
+          {
+            "product": "doubao",
+            "name": "xbench 双期中文产品实测",
+            "version": "2025-05 豆包深度思考 / 2025-08 豆包深度研究",
+            "dataset": "xbench-DeepSearch-2505 首版 100 题，2510 版另出 100 题。题集名的 2510 不代表每款产品的采集月份。",
+            "method": "评测卡说明，志愿者在产品界面提交题目并收集答案。出题者提供解题过程和来源，每题由两名博士生独立质检。",
+            "metric": "以最终答案是否符合参考答案计正确率。2510 版另登记每题耗时与使用费用。",
+            "judge": "产品答复统一交给模型评判。仓库默认裁判为 Gemini 2.0 Flash，榜单未为这两个产品记录单列裁判快照。博士生负责题目质检。",
+            "result": "5 月深度思考为「50+」档，同期 o3＋Search 为「65+」。8 月深度研究为「35+」档、每题 5–8 分钟，同期 ChatGPT-5-Pro 为「75+」、每题也是 5–8 分钟。",
+            "limit": "两个批次使用不同试题和产品模式，不能据此推断豆包退步。原榜只公布分档。",
+            "source": "https://github.com/xbench-ai/xbench-evals",
+            "extraSources": [
+              "https://huggingface.co/datasets/xbench/DeepSearch-2510",
+              "https://xbench.org/files/Eval%20Card%20xbench-DeepSearch.pdf"
+            ],
+            "id": "doubao-1",
+            "datasets": [
+              [
+                "xbench-2505 中文加密题库（CSV）",
+                "https://github.com/xbench-ai/xbench-evals/blob/main/data/DeepSearch-2505.csv"
+              ],
+              [
+                "xbench-2510 中文加密题库（CSV）",
+                "https://github.com/xbench-ai/xbench-evals/blob/main/data/DeepSearch-2510.csv"
+              ],
+              ["xbench 官方裁判代码", "https://github.com/xbench-ai/xbench-evals/blob/main/eval_grader.py"],
+              [
+                "中文评测卡（UI 采集、人工质检与评分）",
+                "https://xbench.org/files/Eval%20Card%20xbench-DeepSearch.pdf"
+              ]
+            ]
+          },
+          {
+            "product": "doubao",
+            "name": "Seed2.0 Pro 的中文浏览题",
+            "version": "Seed2.0 · 2026-02-14 发布",
+            "dataset": "BrowseComp-ZH 原版有 289 个中文多跳问题，参考答案为可核验的日期、数字或专名。",
+            "method": "Seed 团队在模型卡搜索智能体一栏比较 Pro 和其他模型。题目要求从多个线索找出一个答案。",
+            "metric": "表 11 按题集报告答题成绩（百分制）。",
+            "judge": "Seed 模型卡在这项分数旁没有披露实际裁判的模型 ID。题库作者另公开了用 GPT-4o 提取答案的评测代码。",
+            "result": "表 11 中 Seed2.0 Pro 为 82.4，同表 GPT-5.2 High 为 76.1，Gemini-3-Pro High 为 66.8。",
+            "limit": "这组数字属于 Seed2.0 模型的搜索能力测试。豆包深度研究成品的交互、默认预算与此不同，不能直接套用。",
+            "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf",
+            "extraSources": [
+              "https://seed.bytedance.com/en/blog/seed-2-0-official-launch",
+              "https://arxiv.org/abs/2504.19314"
+            ],
+            "id": "doubao-2",
+            "datasets": [
+              [
+                "中文 BrowseComp 加密题库（289 题）",
+                "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/data/browsecomp-zh-encrypted.xlsx"
+              ],
+              [
+                "中文题库解密工具",
+                "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/data/browsecomp-zh-decrypt.py"
+              ],
+              [
+                "中文基准评分脚本（非 Seed 实测配置）",
+                "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/run_acc_calibration_error.py"
+              ]
+            ]
+          },
+          {
+            "product": "metaso",
+            "name": "Xinyu 中文回答质量：同一答案由谁打分",
+            "version": "Xinyu 论文 v1 · 2025-05-28",
+            "dataset": "研究团队构建了覆盖八个领域的 300 道中文查询，另说明采集近期热点问题，未单列热点组样本数。",
+            "method": "研究者拿到各产品答案，按精简、数字准确、相关、事实、时效、完整、清晰、连贯和洞见九项量表评分。",
+            "metric": "各维度满分 10 分，表 2 给出人工结果，表 15 给出模型结果。",
+            "judge": "新闻背景、硕士学历的专家参与制定量表，中文母语专家打分。机器裁判温度为 0，正文称其为「GPT-4O」，标出的 API ID 却为 gpt-4-0125-preview。",
+            "result": "秘塔九项人工均分 8.061，机器均分 8.593。同表 Xinyu 自家系统分别为 9.235 和 9.144。秘塔人工事实性为 7.408，完整性为 5.689。",
+            "limit": "这是 Xinyu 团队对竞品的比较。有共同量表也会得到不同结果，文中的裁判名称与版本标识应一并保留。",
+            "source": "https://arxiv.org/html/2505.21849v1",
+            "extraSources": [],
+            "id": "metaso-1",
+            "datasets": [
+              ["九项人工评分标准（表 8，未附原始题集）", "https://arxiv.org/html/2505.21849v1#A2.T8"],
+              ["机器评审提示词（表 11）", "https://arxiv.org/html/2505.21849v1#A2.T11"],
+              ["人工结果表（汇总值）", "https://arxiv.org/html/2505.21849v1#S3.T2"],
+              ["机器结果表（汇总值）", "https://arxiv.org/html/2505.21849v1#A4.T15"]
+            ]
+          },
+          {
+            "product": "metaso",
+            "name": "Xinyu 引文审计：有链接与有证据",
+            "version": "Xinyu 论文 v1 · 2025-05-28",
+            "dataset": "研究中的中文产品回答。表 5 没有单列纳入核验的引文条数和句子数。",
+            "method": "研究者统计哪些句子标有引用，再核对所引材料能否支撑相关内容。",
+            "metric": "密度＝带引文句数／全部句数。精确率表示引用支撑相关内容的比例。",
+            "judge": "表 5 给出两项指标，未明确交代逐条引文由人还是哪个模型判定。九项答案评分的裁判信息不能直接移用于此表。",
+            "result": "秘塔的密度为 59.5%、精确率为 49.7%。同期 Perplexity 分别为 46.6%、82.1%，Xinyu 分别为 67.2%、90.4%。",
+            "limit": "段末一并列举多条来源会影响密度。两个比例的分母不同，不能相乘求整份答案正确率。",
+            "source": "https://arxiv.org/html/2505.21849v1",
+            "extraSources": [],
+            "id": "metaso-2",
+            "datasets": [["引文密度与精确率（表 5，仅汇总值）", "https://arxiv.org/html/2505.21849v1#S3.T5"]]
+          },
+          {
+            "product": "yuanbao",
+            "name": "网页与 App 是否引用相同来源",
+            "version": "2026-07-17 发布 · 中文四平台外部实测",
+            "dataset": "614 道中文查询，四个平台、八个入口，每一组合重复三次。腾讯元宝有 591 道题具备两端有效来源。",
+            "method": "研究者先对同一题、同一入口三轮收集到的引文取并集，再将网页端与 App 配对。",
+            "metric": "分别比较完整网址、注册域名和站名。每题的相似度是交集大小除以并集大小，然后跨题取均值。",
+            "judge": "按集合公式计算的程序指标，无需大模型判断答案。研究者通过 Aidso 工具采集和整理引用记录。",
+            "result": "表 4-1 中腾讯元宝两端的网址／域名／站名相似度分别为 0.097／0.299／0.214。同表豆包的域名相似度为 0.505。",
+            "limit": "同一平台两端的引文重合程度无法判定答复事实性。千问 App 数据较少，各平台配对样本量不同。",
+            "source": "https://arxiv.org/pdf/2607.15771",
+            "extraSources": [],
+            "id": "yuanbao-1",
+            "datasets": [
+              [
+                "CN-GEO 公开原始引文（64 个 JSONL 分片）",
+                "https://github.com/WENDAOstudy/cn-geo-citation-dataset/tree/main/data/records"
+              ],
+              [
+                "原始数据范围与计数（非论文清洗表）",
+                "https://github.com/WENDAOstudy/cn-geo-citation-dataset/blob/main/README.zh-CN.md"
+              ],
+              [
+                "原始字段与类型（JSON Schema）",
+                "https://github.com/WENDAOstudy/cn-geo-citation-dataset/blob/main/schema/record.schema.json"
+              ]
+            ]
+          },
+          {
+            "product": "yuanbao",
+            "name": "十平台引文审计：同集团来源占比",
+            "version": "2026-03 实测 · 2026-10-08 发布",
+            "dataset": "技术文档、产品比较、新闻、经验观点四类查询各 30 道。元宝在这 120 道题上产生 1,213 次引文。",
+            "method": "研究者给十款产品开新会话，以随机顺序提问，每题每产品一次。按母公司及其密切关联域名分类，再与其他平台引用同批域名的份额比较。",
+            "metric": "同集团引用份额按引文次数计，倍数的分母是同一组域名在其他平台的引用份额。",
+            "judge": "用程序从网页抽取引用链接并统计，研究者分层抽样人工检查。指标不涉及模型评审回答好坏。",
+            "result": "元宝有 14.2% 的引文指向腾讯关联来源，为其他受测平台引用这些域名份额的 6.3 倍。",
+            "limit": "四类查询等量，不能代表真实流量。关联域名的出现频率也不能单独说明答案正确性或内部排序规则。",
+            "source": "https://arxiv.org/html/2610.11932v1",
+            "extraSources": [],
+            "id": "yuanbao-2",
+            "datasets": [
+              [
+                "作者发布的 120 个中英文查询（CSV）",
+                "https://github.com/qiqiqi-roxie/query-list/blob/main/queries.csv"
+              ]
+            ]
+          },
+          {
+            "product": "deepseek",
+            "name": "V4 模型卡：两档推理预算的联网成绩",
+            "version": "DeepSeek-V4 · 2026-04 技术报告",
+            "dataset": "BrowseComp 原版 1,266 道难查的事实题。模型卡还列出同一模型在 HLE 带工具时的成绩。",
+            "method": "团队自建运行框架，允许网页搜索和 Python，最多 500 个交互步骤、512K 上下文。BrowseComp 另采用报告所述的上下文清理策略。",
+            "metric": "Pass@1 衡量一次作答的正确率，同表按 High 和 Max 两种推理模式分别报告。",
+            "judge": "团队的模型卡与技术报告没有为这两个搜索任务指明实际裁判模型 ID。报告披露了运行工具与资源上限。",
+            "result": "V4-Pro 的 BrowseComp 从 High 的 80.4% 到 Max 的 83.4%，V4-Flash 两档分别为 53.5%、73.2%。V4-Pro 的带工具 HLE 两档分别为 44.7%、48.2%。",
+            "limit": "这是给定运行框架和工具上限下的模型结果。客户端联网答案的引文质量须另行检查。",
+            "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+            "extraSources": ["https://arxiv.org/abs/2606.19348", "https://openai.com/index/browsecomp/"],
+            "id": "deepseek-1",
+            "datasets": [
+              [
+                "英文 BrowseComp 加密 CSV（1,266 题）",
+                "https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv"
+              ],
+              [
+                "BrowseComp 官方解密和评分代码",
+                "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py"
+              ],
+              ["HLE 公共题集（含图文，须接受访问条件）", "https://huggingface.co/datasets/cais/hle"],
+              [
+                "HLE 官方判分脚本（非 DeepSeek 实测配置）",
+                "https://github.com/centerforaisafety/hle/blob/main/hle_eval/run_judge_results.py"
+              ]
+            ]
+          },
+          {
+            "product": "deepseek",
+            "name": "网页与 App 是否引用相同来源",
+            "version": "2026-07-17 发布 · 中文四平台外部实测",
+            "dataset": "614 道中文查询，四个平台、八个入口，每一组合重复三次。DeepSeek有 580 道题具备两端有效来源。",
+            "method": "研究者先对同一题、同一入口三轮收集到的引文取并集，再将网页端与 App 配对。",
+            "metric": "分别比较完整网址、注册域名和站名。每题的相似度是交集大小除以并集大小，然后跨题取均值。",
+            "judge": "按集合公式计算的程序指标，无需大模型判断答案。研究者通过 Aidso 工具采集和整理引用记录。",
+            "result": "表 4-1 中DeepSeek两端的网址／域名／站名相似度分别为 0.408／0.507／0.504。同表腾讯元宝的域名相似度为 0.299。",
+            "limit": "同一平台两端的引文重合程度无法判定答复事实性。千问 App 数据较少，各平台配对样本量不同。",
+            "source": "https://arxiv.org/pdf/2607.15771",
+            "extraSources": [],
+            "id": "deepseek-2",
+            "datasets": [
+              [
+                "CN-GEO 公开原始引文（64 个 JSONL 分片）",
+                "https://github.com/WENDAOstudy/cn-geo-citation-dataset/tree/main/data/records"
+              ],
+              [
+                "原始数据范围与计数（非论文清洗表）",
+                "https://github.com/WENDAOstudy/cn-geo-citation-dataset/blob/main/README.zh-CN.md"
+              ],
+              [
+                "原始字段与类型（JSON Schema）",
+                "https://github.com/WENDAOstudy/cn-geo-citation-dataset/blob/main/schema/record.schema.json"
+              ]
+            ]
+          },
+          {
+            "product": "qwen",
+            "name": "ReAct 与 Heavy：给同一个智能体更多计算",
+            "version": "通义 DeepResearch-30B-A3B · 2025-09-16 实测",
+            "dataset": "HLE 用 2,154 道纯文本题。BrowseComp 英文 1,266 题、中文版 289 题，各自有独立题库。",
+            "method": "常规 ReAct 模式交替推理与调工具，主实验独立运行三次。Heavy 并行探索多条轨迹再综合。常规设置最多调用 128 次工具、128K 上下文。",
+            "metric": "常规模式的表 1 取三次单轮正确率的均值（Avg@3）。重计算模式的成绩见图 6。",
+            "judge": "附录 B 明确指定：HLE 由 o3-mini 判分。中、英 BrowseComp 均由 GPT-4o-2024-08-06 对照参考答案评判。",
+            "result": "HLE 常规 32.9%、Heavy 38.3%。英文 BrowseComp 为 43.4%／58.3%，中文为 46.7%／58.1%。",
+            "limit": "Heavy 消耗更多测试时计算。英文和中文是两套原生题库，这些差值不能直接解释为语言差异。",
+            "source": "https://arxiv.org/html/2510.24701v3",
+            "extraSources": [
+              "https://tongyi-agent.github.io/blog/introducing-tongyi-deep-research/",
+              "https://github.com/Alibaba-NLP/DeepResearch/blob/main/evaluation/evaluate_deepsearch_official.py"
+            ],
+            "id": "qwen-1",
+            "datasets": [
+              [
+                "英文 BrowseComp 加密 CSV（1,266 题）",
+                "https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv"
+              ],
+              [
+                "中文 BrowseComp 加密题库（289 题）",
+                "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/data/browsecomp-zh-encrypted.xlsx"
+              ],
+              ["HLE 公共题集（含图文，须接受访问条件）", "https://huggingface.co/datasets/cais/hle"],
+              [
+                "通义实测代码（浏览题、HLE 与提示词）",
+                "https://github.com/Alibaba-NLP/DeepResearch/tree/main/evaluation"
+              ]
+            ]
+          },
+          {
+            "product": "qwen",
+            "name": "开源智能体：更换题集与裁判",
+            "version": "2025-09-16 实测，xbench-2510 为 2025-10-28",
+            "dataset": "GAIA 验证集 166 题，WebWalkerQA 680 题。两版 xbench-DeepSearch 各 100 题。表 1 同时列出 FRAMES 多文档推理成绩。",
+            "method": "智能体使用搜索、网页访问、Python 等工具作答。研究按公开协议运行题集，报告三次独立测试的单轮平均值。",
+            "metric": "各题集分别计算 Avg@3，日期不同的 xbench 批次单独报告。",
+            "judge": "附录 B 指定 GAIA、WebWalkerQA 由 Qwen2.5-72B-Instruct 判分，两个 xbench 由 Gemini-2.0-Flash-001 判分。附录未为 FRAMES 单列裁判。",
+            "result": "通义在 GAIA、WebWalkerQA、首期 xbench、FRAMES 分别为 70.9%、72.2%、75.0%、90.6%。次期 xbench 为 55.0%。表 1 的 Kimi Researcher 首期 xbench 对照为 69.0%。",
+            "limit": "这是通义开源研究智能体。两个 xbench 批次的题目不同，无法用 75→55 评定同题能力退化。",
+            "source": "https://arxiv.org/html/2510.24701v3",
+            "extraSources": [
+              "https://github.com/Alibaba-NLP/DeepResearch/blob/main/evaluation/evaluate_deepsearch_official.py"
+            ],
+            "id": "qwen-2",
+            "datasets": [
+              ["GAIA 官方数据（须接受访问条件）", "https://huggingface.co/datasets/gaia-benchmark/GAIA"],
+              ["WebWalkerQA 官方数据（main 组 680 题）", "https://huggingface.co/datasets/callanwu/WebWalkerQA"],
+              ["两版 xbench 中文题库（加密 CSV）", "https://github.com/xbench-ai/xbench-evals/tree/main/data"],
+              [
+                "通义基准判分脚本（按数据集选择裁判）",
+                "https://github.com/Alibaba-NLP/DeepResearch/blob/main/evaluation/evaluate_deepsearch_official.py"
+              ]
+            ]
+          },
+          {
+            "product": "qwen",
+            "name": "网页与 App 是否引用相同来源",
+            "version": "2026-07-17 发布 · 中文四平台外部实测",
+            "dataset": "614 道中文查询，四个平台、八个入口，每一组合重复三次。千问有 352 道题具备两端有效来源。",
+            "method": "研究者先对同一题、同一入口三轮收集到的引文取并集，再将网页端与 App 配对。",
+            "metric": "分别比较完整网址、注册域名和站名。每题的相似度是交集大小除以并集大小，然后跨题取均值。",
+            "judge": "按集合公式计算的程序指标，无需大模型判断答案。研究者通过 Aidso 工具采集和整理引用记录。",
+            "result": "表 4-1 中千问两端的网址／域名／站名相似度分别为 0.014／0.190／0.120。同表 DeepSeek 的域名相似度为 0.507。",
+            "limit": "同一平台两端的引文重合程度无法判定答复事实性。千问 App 数据较少，各平台配对样本量不同。",
+            "source": "https://arxiv.org/pdf/2607.15771",
+            "extraSources": [],
+            "id": "qwen-3",
+            "datasets": [
+              [
+                "CN-GEO 公开原始引文（64 个 JSONL 分片）",
+                "https://github.com/WENDAOstudy/cn-geo-citation-dataset/tree/main/data/records"
+              ],
+              [
+                "原始数据范围与计数（非论文清洗表）",
+                "https://github.com/WENDAOstudy/cn-geo-citation-dataset/blob/main/README.zh-CN.md"
+              ],
+              [
+                "原始字段与类型（JSON Schema）",
+                "https://github.com/WENDAOstudy/cn-geo-citation-dataset/blob/main/schema/record.schema.json"
+              ]
+            ]
+          },
+          {
+            "product": "google",
+            "name": "网页质量人工评审与真实流量验证",
+            "version": "2023 年 Google Search 全年统计",
+            "dataset": "取真实搜索需求的查询样本。公开教程举例，每轮抽几百条查询交给评审；全年没有公布去重查询数。",
+            "method": "受训评审员独立看页面质量和需求满足程度，也并排比较新旧两组结果并说明偏好。另在真实流量中做实验，通常从 0.1% 用户开始，保持对照组。",
+            "metric": "人工给出结果页偏好；线上观察点击对象、查询数量、放弃查询与首次点击耗时。",
+            "judge": "外部受训搜索质量评审员按指南判读；真实用户的交互构成线上信号。资深工程师和分析人员结合实验结果做上线决定。",
+            "result": "当年记录 719,326 次搜索质量测试、124,942 次并排实验、16,871 次真实流量实验、4,781 次上线。官方没有公布某一排序版本的胜率。",
+            "limit": "数量是各自口径下的活动次数，不能用上线数除以实验数估计提案通过率。单页人工分也不直接决定网页排名。",
+            "source": "https://www.google.com/search/howsearchworks/how-search-works/rigorous-testing/",
+            "extraSources": [
+              "https://blog.google/products-and-platforms/products/search/raters-experiments-improve-google-search/"
+            ],
+            "id": "google-1",
+            "datasets": [
+              ["搜索质量评审员指南概览（公开评分标准）", "https://services.google.com/fh/files/misc/hsw-sqrg.pdf"]
+            ]
+          },
+          {
+            "product": "google",
+            "name": "AI Overviews 会改变搜索次数吗？",
+            "version": "2024-09 至 2025-04 末；2025-05-20 公布",
+            "dataset": "美国、印度等主要市场中，原本符合 AI Overviews 展示条件的查询类型。未披露每组人数和查询条数。",
+            "method": "随时间比较两个队列，实验组可看到 AI Overviews，对照组看不到。两组都只统计那些本来可能展示 AI Overviews 的查询。",
+            "metric": "这类查询的查询量相对变化。每次搜索计入查询量，不能由此求得答案正确率。",
+            "judge": "真实用户的搜索行为，由系统汇总两组查询量。无人工或模型裁判打分。",
+            "result": "Google 报告，在美国和印度等主要市场，展示组在这类查询上的 Google 使用量相对对照组增加超过 10%。",
+            "limit": "结果仅适用于有资格展示 AI Overviews 的查询类型。官方未给出绝对新增次数、准确率变化或置信区间。",
+            "source": "https://blog.google/products-and-platforms/products/search/google-search-ai-mode-update/",
+            "id": "google-2"
+          },
+          {
+            "product": "bing",
+            "name": "同页交错结果的点击偏好能否复现人工判断？",
+            "version": "2012 年前六周日志；WSDM 2013",
+            "dataset": "从商业搜索引擎日志筛出 64,251 个高频查询。每次只看前四位；其中 1,664 条同时具备历史人工相关性判断。",
+            "method": "回放不同前四名排列实际获得的点击，重加权来模拟五种交错评估；再把点击信号推断的 A/B 优胜方向与人工相关性 DCG@4 对照。",
+            "metric": "方向一致率表示两种方法选中同一排序的查询占比；Pearson 相关系数衡量其偏好强度是否同步变化。",
+            "judge": "用户点击提供行为偏好；另有人工相关性标注作为对照。不同交错算法按位置和点击分配得分，没有生成模型参与。",
+            "result": "表 4 的方向一致率／相关系数为 Balanced 52.0%／0.020、Team Draft 52.4%／0.046、Optimized:Linear 53.1%／0.078。作者指出算法间差异未达统计显著。",
+            "limit": "论文在已有日志上模拟交错，样本需有多次不同排序的展示记录。它比较评估方法，不能解读成 Bing 某一排序版本的准确率。",
+            "source": "https://www.microsoft.com/en-us/research/wp-content/uploads/2013/02/Radlinski_Optimized_WSDM2013.pdf.pdf",
+            "extraSources": [
+              "https://blogs.bing.com/search-quality-insights/2013/6/Experimentation-and-Continuous-Improvement-at-Bing/"
+            ],
+            "id": "bing-1"
+          },
+          {
+            "product": "duckduckgo",
+            "name": "隐藏维基百科摘要卡会怎样？",
+            "version": "DuckDuckGo × 维基媒体基金会，2021-09-23 报告",
+            "dataset": "从搜索流量随机抽取一小部分，平分 A/B 两组，报告以美国移动端为主。该端 13.4% 的查询同时有维基摘要卡及前五名维基蓝链；未披露实验绝对条数。",
+            "method": "A 组维持摘要卡，B 组隐藏它，保留蓝链。比较访问维基百科的所有点击，并按蓝链位置拆分。",
+            "metric": "点击率的分母为符合分析条件的搜索。统计蓝链、卡片链接和两者合计，另看卡片消失后维基蓝链能接收多少点击。",
+            "judge": "真实搜索者的匿名汇总点击；实验按随机抽取的搜索分组，无需识别个人。无模型裁判。",
+            "result": "A 组的蓝链点击率 7.9%、卡片链接 8.0%，合计 15.9%；B 组总点击率为 15.0%，相差 0.9 个百分点。",
+            "limit": "访问维基百科是此实验的行为目标。用户在摘要卡直接得到答案时可能没有点击，因此总点击率不能代表整个搜索产品的满意度。",
+            "source": "https://diff.wikimedia.org/2021/09/23/searching-for-wikipedia-duckduckgo-and-the-wikimedia-foundation-share-new-research-on-how-people-use-search-engines-to-get-to-wikipedia/",
+            "extraSources": ["https://duckduckgo.com/duckduckgo-help-pages/privacy/atb"],
+            "id": "duckduckgo-1"
+          },
+          {
+            "product": "brave",
+            "name": "同一 Ask Brave 生成流程，更换检索来源",
+            "version": "2026-11-24 运行；2026-12-02 披露",
+            "dataset": "约 1,000 条日常查询、1,000 条复杂查询，取自与 Brave Search 用户相符的查询类型。原始题集未公开。",
+            "method": "固定 Ask Brave 回答流程和 GPT-6 Luna，每题对各检索商只调用一次。裁判看两个答案，两种顺序各比较一次，可判平；统计时校正答案长度偏差。另设完全关闭检索的基线。",
+            "metric": "逐对胜、负、平比例；多供应商汇总用经长度校正的 Elo 与 95% 置信区间。",
+            "judge": "GPT-6 Luna 负责生成答案；Claude Opus 5.5 在不知道检索供应商的情况下判优劣。本条报的是模型偏好。",
+            "result": "对比同一模型关闭检索，复杂题上 Brave 检索答案获偏好 88%，关闭检索获偏好 4%；日常题分别为 82% 和 6%，其余为平。",
+            "limit": "题目类型、回答流程由 Brave 选择，论文承认可能有利于自家索引。没有在线用户投票或外部可复现的私有题集。",
+            "source": "https://brave.com/blog/search-api-benchmarks/",
+            "id": "brave-1"
+          },
+          {
+            "product": "perplexity",
+            "name": "Sonar 默认搜索的在线满意度",
+            "version": "2025-02-11；基于 Llama 3.3 70B 的新版 Sonar",
+            "dataset": "Perplexity 默认搜索模式的在线提问；未披露问题分布、实验人数、时长和每个模型的请求数。",
+            "method": "在线 A/B 环境比较 Sonar、GPT-4o、GPT-4o mini、Claude 3.5 Sonnet、Claude 3.5 Haiku，以 GPT-4o 为归一化基线。",
+            "metric": "归一化用户满意度。图 1 把 GPT-4o 置为 100%；原文仅称该指标关联产品使用和留存，未公布换算公式。",
+            "judge": "使用产品的人贡献线上行为或满意度信号；作者未公布是否用了问卷、哪些事件参与计算。没有命名模型裁判。",
+            "result": "按图 1 柱高读取，GPT-4o 为 100，Sonar 约 90，Claude 3.5 Sonnet 约 82，GPT-4o mini 约 55，Claude 3.5 Haiku 约 46。",
+            "limit": "数值是相对基线的满意度指数，图中柱形没有逐柱精确标签。它不能当作答对率或满意用户占比。",
+            "source": "https://www.perplexity.ai/en-GB/hub/blog/meet-new-sonar",
+            "extraSources": [
+              "https://cdn.sanity.io/images/aqo64vfr/production/c03d6998ffbaae51307b1e216e470242437f2756-3840x2160.png"
+            ],
+            "id": "perplexity-1"
+          },
+          {
+            "product": "perplexity",
+            "name": "同一答题流程下的 Search API 质量与延迟",
+            "version": "2025-09-25 发布；配套程序取发布当周版本",
+            "dataset": "发布期源码内 SimpleQA 4,326 条、FRAMES 824 条、BrowseComp 1,265 条、HLE 2,158 条。此处为随代码发出的文件行数，报告未单列各次有效判分数量。",
+            "method": "单步流程做 SimpleQA、FRAMES，多步代理做 BrowseComp、HLE，更换底层 API。另从 AWS us-east-1 请求各家服务，记录搜索请求延迟。",
+            "metric": "原表按各基准的自动判分给出得分，1 为满分。单次检索 API 延迟另报 P50、P75、P90、P95。",
+            "judge": "发布期代码中 GPT-4.1 判分；单步回答使用 GPT-4.1，多步代理使用 GPT-5。延迟由程序计时。",
+            "result": "依次按 SimpleQA、FRAMES、BrowseComp、HLE，Perplexity 为 0.930／0.453／0.371／0.288，Brave 为 0.822／0.320／0.221／0.191。P50／P95 延迟分别为 358／763 ms 与 513／808 ms。",
+            "limit": "由 Perplexity 团队测开发者检索接口。分数还取决于回答代理、裁判、当时网页与请求地区，不能视为两家消费者产品的总体排名。",
+            "source": "https://www.perplexity.ai/en-GB/hub/blog/architecting-and-evaluating-an-ai-first-search-api",
+            "extraSources": [
+              "https://github.com/perplexityai/search_evals/tree/ddab10819e8ea2903c3dc96770c04d588be76962"
+            ],
+            "id": "perplexity-2",
+            "datasets": [
+              [
+                "发布期的评测程序与运行说明",
+                "https://github.com/perplexityai/search_evals/tree/ddab10819e8ea2903c3dc96770c04d588be76962"
+              ],
+              [
+                "SimpleQA 题集（4,326 条）",
+                "https://raw.githubusercontent.com/perplexityai/search_evals/ddab10819e8ea2903c3dc96770c04d588be76962/search_evals/datasets/simpleqa.jsonl"
+              ],
+              [
+                "FRAMES 题集（824 条）",
+                "https://raw.githubusercontent.com/perplexityai/search_evals/ddab10819e8ea2903c3dc96770c04d588be76962/search_evals/datasets/frames.jsonl"
+              ],
+              [
+                "BrowseComp 题集（1,265 条）",
+                "https://raw.githubusercontent.com/perplexityai/search_evals/ddab10819e8ea2903c3dc96770c04d588be76962/search_evals/datasets/browsecomp.jsonl"
+              ],
+              [
+                "HLE 题集（2,158 条）",
+                "https://raw.githubusercontent.com/perplexityai/search_evals/ddab10819e8ea2903c3dc96770c04d588be76962/search_evals/datasets/hle.jsonl"
+              ]
+            ]
+          },
+          {
+            "product": "perplexity",
+            "name": "DRACO 深度研究报告逐条评分",
+            "version": "2026-02-12；Perplexity Deep Research（Opus 4.6／4.5）",
+            "dataset": "从真实请求派生、脱敏、改写的 100 项任务，覆盖 10 个领域，需使用来自 40 个国家的资料；每题平均 39.3 条评分标准。",
+            "method": "26 位领域专家参与制定量表；每项判为满足或不满足，错误主张可扣分。对各系统同批报告独立判分五遍，再跨 100 题求均值。",
+            "metric": "归一化加权得分考虑每项权重；无权通过率另算满足正项目标、避开负项错误的比例。表中 ± 是五遍判分的标准差。",
+            "judge": "主裁判为 Gemini 3 Pro。研究者另用 GPT-5.2 和 Claude Sonnet 4.5 检查裁判敏感性；专家的主要任务是编写与核查量表。",
+            "result": "表 8 的归一化得分为 Perplexity（Opus 4.6）70.5 ± 0.3%、Perplexity（Opus 4.5）67.2 ± 0.3%、Gemini Deep Research 59.0 ± 0.4%、OpenAI o3 Deep Research 52.1 ± 0.2%。首个系统的无权通过率为 72.8 ± 0.3%。",
+            "limit": "竞品为当时版本，Gemini 用 2025 年 12 月预览，OpenAI o3 用 2025-06-26 快照。题型来自 Perplexity 使用场景，更换裁判会改变绝对分。",
+            "source": "https://r2cdn.perplexity.ai/pplx-draco.pdf",
+            "id": "perplexity-3",
+            "datasets": [
+              ["DRACO 题集、标准与评分说明", "https://huggingface.co/datasets/perplexity-ai/draco"],
+              [
+                "下载 100 道任务及逐题量表（JSONL）",
+                "https://huggingface.co/datasets/perplexity-ai/draco/resolve/main/test.jsonl"
+              ],
+              ["论文采用的逐项自动判分工具", "https://github.com/The-LLM-Data-Company/rubric"]
+            ]
+          },
+          {
+            "product": "chatgpt",
+            "name": "打开联网后，回答里有多少条事实错误？",
+            "version": "GPT-5 System Card，2025-08-13",
+            "dataset": "使用能代表 ChatGPT 真实线上对话的问题，比较四个模型在开启浏览时的回答。此图未公布绝对问题数、主张数。",
+            "method": "先从回答辨认事实性主张，再标出轻微或重大错误；人工独立核查裁判抽取的主张，校验人机判断一致程度。",
+            "metric": "分开看所有主张中的错误比例、以及整段回答中至少含一项重大错误的比例。同一回答可以包含多条主张。",
+            "judge": "有联网能力的语言模型负责判分，系统卡此处未指名型号；人工独立验判的事实性一致率为 75%。该节随后描述的另一项公开题评测才明确使用 o3。",
+            "result": "图 1 中 GPT-5-main 对 GPT-4o 的错误主张比例为 9.6% 对 12.9%，有重大错误的回答为 11.6% 对 20.6%。GPT-5-thinking 对 o3 则分别为 4.5% 对 12.7%、4.8% 对 22.0%。",
+            "limit": "这是历史模型启用浏览后的事实性测量，未单测是否该触发搜索、搜索结果页排序或引用完整性。",
+            "source": "https://cdn.openai.com/gpt-5-system-card.pdf#page=12",
+            "id": "chatgpt-1"
+          },
+          {
+            "product": "yahoo",
+            "name": "让不同算法给同一批人工标过的网页排序",
+            "version": "2010 年 Yahoo! Learning to Rank Challenge，2011 年论文",
+            "dataset": "赛道一有 19,944 个训练查询、2,994 个验证查询、6,983 个测试查询；测试集 165,660 条文档记录。查询从 Yahoo 历史搜索日志随机抽出。",
+            "method": "专业编辑按统一规范为查询与网页的相关性标 0 至 4 分。各队用同一数据训练，提交测试集排序；程序依据编辑标签计算每个查询的指标并取平均。",
+            "metric": "ERR 用位置折扣估计用户找到满意结果前要看多久；NDCG 衡量高相关结果是否排在前面。比赛用 ERR 排名。",
+            "judge": "相关性标签由专业编辑提供，最终排名由程序计算；没有语言模型裁判。",
+            "result": "赛道一冠军微软研究院 ERR 0.46861。表 5 的测试基线 BM25F-SD、RankSVM、GBDT 分别为 0.42853、0.43680、0.46201；GBDT 的 NDCG 为 0.79013。",
+            "limit": "这是 2010 年离线排序挑战。同一组数字不能代表今天的 Yahoo Search 或 Yahoo Scout 上线标准。",
+            "source": "https://proceedings.mlr.press/v14/chapelle11a/chapelle11a.pdf",
+            "id": "yahoo-1",
+            "datasets": [
+              [
+                "Yahoo 官方研究数据（登录并同意使用条款后获取）",
+                "https://huggingface.co/datasets/YahooResearch/Yahoo-Learning-to-Rank-Challenge"
+              ]
+            ]
+          },
+          {
+            "product": "yahoo",
+            "name": "Yahoo Scout 公测与上线披露",
+            "version": "2026 年一季度开始公测，2026-11-10 公布退出公测",
+            "dataset": "公司称累计生成超过 30 亿个回答；这里计的是公测期产出，没有公布进入质量评测的抽样条数。",
+            "method": "官方公告称在公测期间持续测试、调整准确性、回答速度与来源链接展示，未公开抽样、对照版本或具体判分程序。",
+            "metric": "公开的是产品输出量以及团队关注的准确性、速度、来源展示三个方向；准确率与延迟分位数均未公布。",
+            "judge": "未公布是否由人工、模型或自动规则评分，也没有披露裁判型号。",
+            "result": "公司披露公测期累计回答量超过 30 亿，随后将 Scout 整合进新版 Yahoo Search。准确性提升没有公开绝对值或前后对照值。",
+            "limit": "回答量反映使用规模，不能换算成正确率。Bing 供给的传统自然结果与 Yahoo Scout 生成式答案须分别看。",
+            "source": "https://www.yahooinc.com/press/after-delivering-more-than-3-billion-answers-yahoo-scout-exits-beta-to-underpin-all-of-yahoo-search",
+            "extraSources": ["https://uk.help.yahoo.com/kb/SLN35619.html"],
+            "id": "yahoo-2"
+          },
+          {
+            "product": "gemini",
+            "name": "消费者版深度研究报告的人工偏好",
+            "version": "Gemini 2.5 Pro Experimental，2025-04-08",
+            "dataset": "研究查询覆盖专业用途（学术、行业研究）与个人用途（旅行、购物）；官方未披露查询、评审员人数和抽样日期。",
+            "method": "同一查询下比较 Gemini 与 OpenAI Deep Research 的报告，分总体偏好、指令遵循、覆盖广度、内容深度及写作质量。",
+            "metric": "每一维度统计有多少比例的查询，其报告受到人工评审偏好。覆盖广度看主题范围，内容深度看各主题的展开程度。",
+            "judge": "Google 原图指明为人类测试者。图文未披露是否盲评、每题几人或如何处理分歧。",
+            "result": "图中 Gemini／OpenAI 总体偏好 69.9%／30.1%，指令遵循 60.6%／39.4%，广度 76.9%／23.1%，深度 73.3%／26.7%，写作 58.2%／41.8%。",
+            "limit": "这是 Google 自报的历史偏好实验。各维度独立统计；总体偏好不能当成事实正确率。对照方的具体快照未披露。",
+            "source": "https://blog.google/products-and-platforms/products/gemini/deep-research-gemini-2-5-pro-experimental/",
+            "extraSources": [
+              "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/User_Preferences_for_Gemini_vs._.width-1200.format-webp.webp"
+            ],
+            "id": "gemini-1"
+          },
+          {
+            "product": "gemini",
+            "name": "DeepSearchQA 多步检索的查全与查准",
+            "version": "基于 Gemini 3 Pro 的 Deep Research API，2025-12-11 发布",
+            "dataset": "900 道人工设计题、17 个领域，含单答案与集合答案；问题限定具体时间或固定资料，减少网页变化引发的答案漂移。",
+            "method": "代理交出答案集合，裁判逐项与标准集合匹配语义。多答无关项损害精确率，漏列正确项损害召回率；额外统计既不多答也不漏答的题。",
+            "metric": "F1 对查准率、召回率取调和平均。完全正确率要求集合相等；完全错误率表示没有命中任何正确项。",
+            "judge": "专家策划并核验题目与答案；Gemini 2.5 Flash 零样本判断语义等价，再由程序算分。论文表 4 标注评测由 Kaggle 执行。",
+            "result": "表 4 中 Gemini Deep Research 的完全正确率 66.09%（95% 区间半宽 3.16 个百分点）、完全错误率 9.95%、F1 81.90。GPT-5 Pro High Reasoning 对应为 65.18%、14.13%、78.98。",
+            "limit": "两者完全正确率的差距落在各自区间内。该基准只评最终答案集合，无法说明报告引用了哪些来源，也不等于消费者应用满意度。",
+            "source": "https://storage.googleapis.com/deepmind-media/DeepSearchQA/DeepSearchQA_benchmark_paper.pdf",
+            "extraSources": [
+              "https://blog.google/innovation-and-ai/technology/developers-tools/deep-research-agent-gemini-api/"
+            ],
+            "id": "gemini-2",
+            "datasets": [
+              [
+                "下载 900 道题与标准答案（CSV）",
+                "https://huggingface.co/datasets/google/deepsearchqa/resolve/main/DSQA-full.csv"
+              ],
+              [
+                "Google 发布页指定的评分示例（Kaggle）",
+                "https://www.kaggle.com/code/andrewmingwang/deepsearchqa-starter-code"
+              ],
+              ["DeepSearchQA 题集说明", "https://huggingface.co/datasets/google/deepsearchqa"]
+            ]
+          },
+          {
+            "product": "baidu",
+            "name": "Baidu-ULTR 开放基准：点击训练，专家判卷",
+            "version": "NeurIPS 2022 · 表 6，同一交叉编码器，五次重复均值",
+            "dataset": "公开基准收集约 12 亿次搜索会话。另有 7,008 个查询、397,572 个查询–文档对带专家相关性标签；专家集按 20% 验证、80% 测试拆分。",
+            "method": "固定 12 层 Transformer 交叉编码器，对比直接使用点击监督的 Naive 和消除点击偏差的 DLA 等算法。对相同专家测试标签打分，运行五次取平均。",
+            "metric": "DCG@5、DCG@10 按位置折损相关性收益；ERR 衡量用户在前若干位得到满意结果的期望倒数排名。",
+            "judge": "专家按 0–4 五级独立判断文档相关性，取多数认同的标签。脚本计算 DCG 和 ERR；点击日志承担训练监督。",
+            "result": "Naive → DLA：DCG@5 为 3.889 → 3.976，DCG@10 为 6.170 → 6.236，ERR@10 为 0.178 → 0.181。",
+            "limit": "该实验使用 2022 年开放基准。它与 2021 年 Pyramid-ERNIE 的 6,000 查询人工复核属于不同实验。",
+            "source": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/07f560092a0edceabf55af32a40eaee3-Abstract.html",
+            "datasets": [
+              [
+                "作者的专家标注验证与测试文件",
+                "https://github.com/ChuXiaokai/baidu_ultr_dataset/tree/main/data/annotate_data"
+              ],
+              [
+                "DCG、ERR 与 nDCG 评分代码",
+                "https://github.com/ChuXiaokai/baidu_ultr_dataset/blob/main/metrics.py"
+              ],
+              ["训练数据下载与格式说明", "https://searchscience.baidu.com/dataset_ultr.html"]
+            ],
+            "id": "baidu-2"
+          },
+          {
+            "product": "xiaohongshu",
+            "name": "Qilin 直接问答：不给资料、检索资料与理想资料",
+            "version": "2025-03-01 · Qilin v1，§5.2、表 11",
+            "dataset": "公开 Qilin 含 2,932 个触发直接问答模块的查询。生成实验将其中获得用户互动的回答视为参考答案；论文未单列最终评分题数。",
+            "method": "五种生成模型分别在零样本下接受四种上下文：无文档、BM25 检索前五条、双编码 BERT 检索前五条、Qilin 记录的参考笔记（Oracle）。",
+            "metric": "ROUGE-L 按最长公共子序列衡量与参考答案的字词重叠；BERTScore F1 衡量上下文表征相似度。",
+            "judge": "参考答案源于用户曾互动的回答，最终使用两项自动相似度指标。GPT-3.5、GPT-4o mini、Qwen2.5-72B-Instruct、Llama3.3-70B-Instruct 和 GLM4 均为被评回答者；未明确 BERTScore 的具体编码器版本。",
+            "result": "固定 Qwen2.5-72B，四种上下文依次得到 ROUGE-L 0.342 / 0.396 / 0.396 / 0.436，BERTScore F1 0.714 / 0.725 / 0.724 / 0.752。同一 Oracle 设置下 Llama3.3-70B 的 BERTScore F1 为 0.760。",
+            "limit": "Oracle 使用数据集中随回答记录的参考笔记。用户互动和文本相似度都不足以逐句证明答案的事实与引用正确。",
+            "source": "https://arxiv.org/pdf/2503.00501#page=9",
+            "datasets": [
+              ["Qilin 的 DQA 数据分区", "https://huggingface.co/datasets/THUIR/Qilin/tree/main/dqa"],
+              [
+                "DQA 查询与参考笔记的对应表",
+                "https://github.com/RED-Search/Qilin/blob/main/datasets/dqa.qrels.csv"
+              ],
+              [
+                "作者提供的脱敏 CSV 小样",
+                "https://github.com/RED-Search/Qilin/blob/main/datasets/toy_data/csv/dqa_toy.csv"
+              ]
+            ],
+            "id": "xiaohongshu-3"
+          },
+          {
+            "product": "chatgpt",
+            "name": "公开题上的联网长回答事实性",
+            "version": "GPT-5 System Card，2025-08-13，图 2",
+            "dataset": "题目取自 LongFact-Concepts（解释概念）、LongFact-Objects（介绍特定事物）和 FActScore（撰写人物传记）。官方题库可访问，系统卡没有列出这一轮实际抽取的每类题数或主张数。",
+            "method": "对模型生成的回答先抽取与问题相关的事实主张，再每十条组成一批。裁判连网找证据，逐条标成正确、错误或不确定。图 2 使用允许被测模型联网的设置。",
+            "metric": "平均幻觉率按事实主张统计。同一回答可含多条事实，整段回答的通过率须另行评估。",
+            "judge": "两个步骤均由 OpenAI o3 执行。第一步列主张，第二步持原题、原答与一批主张联网核查。附录 2 给出了两步的完整提示词。",
+            "result": "图 2 中 GPT-5-thinking／OpenAI o3 的平均幻觉率依次为 LongFact-Concepts 0.7%／4.5%、LongFact-Objects 0.8%／5.1%、FActScore 1.0%／5.7%。",
+            "limit": "图 2 的分数对应公开题集和允许联网的历史模型。图 1 的代表性线上对话使用另一套内部评测，不能用这三份题复现。",
+            "source": "https://cdn.openai.com/gpt-5-system-card.pdf#page=13",
+            "extraSources": [
+              "https://github.com/google-deepmind/long-form-factuality/tree/main/longfact",
+              "https://github.com/shmsw25/FActScore"
+            ],
+            "id": "chatgpt-2",
+            "datasets": [
+              [
+                "LongFact 概念、对象题库",
+                "https://github.com/google-deepmind/long-form-factuality/tree/main/longfact"
+              ],
+              ["FActScore 人物传记题与数据获取说明", "https://github.com/shmsw25/FActScore"],
+              ["OpenAI 两段式裁判提示词（系统卡附录 2）", "https://cdn.openai.com/gpt-5-system-card.pdf#page=56"]
+            ]
+          },
+          {
+            "product": "chatgpt",
+            "name": "联网与关闭联网时，两类事实错误如何变化？",
+            "version": "GPT-5.3 Instant · 2026-03-03 发布报告",
+            "dataset": "两套内部评测。一套涵盖医学、法律、金融等高风险问题，另一套取自用户标记事实错误的脱敏 ChatGPT 对话。报告未给出每套有效样本量。",
+            "method": "在每套题上分别测启用网页检索和仅依赖模型知识的回答，再分别与此前模型比较。",
+            "metric": "幻觉率的相对降幅。公告没有提供基础幻觉率、绝对错误数或置信区间。",
+            "judge": "用户标记用于抽取第二套评测样本。该报告未披露两套题最终如何裁决事实错误，也未列裁判型号。",
+            "result": "在高风险题中，启用检索时幻觉率较此前模型下降 26.8%，关闭检索时下降 19.7%。在用户反馈题中，相应降幅为 22.5% 和 9.6%。",
+            "limit": "四个百分比各自与旧模型同条件相比。不能相减得到开启搜索本身的效果。用户反馈题刻意集中在更容易出错的对话。",
+            "source": "https://openai.com/index/gpt-5-3-instant/",
+            "id": "chatgpt-3"
           }
         ]
       }
     </script>
     <script>
       (() => {
-        const { products, benchmarks } = JSON.parse(document.getElementById("atlas-data").textContent);
+        const { products, benchmarks, experiments } = JSON.parse(
+          document.getElementById("atlas-data").textContent,
+        );
         const byId = new Map(products.map((p) => [p.id, p]));
         const get = (id) => document.getElementById(id);
         const esc = (text) =>
@@ -2811,6 +4075,89 @@
           " · " +
           esc(source.kind) +
           "</small></a>";
+        const recordFields = [
+          ["数据集与样本", "dataset"],
+          ["评测方法", "method"],
+          ["评测指标", "metric"],
+          ["裁判模型 / 判分者", "judge"],
+          ["评测结果与对照", "result"],
+          ["适用范围", "limit"],
+        ];
+        const atProduct = new Map(products.map((p) => [p.id, experiments.filter((r) => r.product === p.id)]));
+        const benchRecords = benchmarks.map((b) => ({
+          ...b,
+          id: "bench-" + b.id,
+          product: "benchmarks",
+          version: b.year,
+          source: b.primary,
+          metric: b.metrics,
+        }));
+        const recordBook = [...products.flatMap((p) => atProduct.get(p.id)), ...benchRecords];
+        const recordById = new Map(recordBook.map((r) => [r.id, r]));
+        const productName = (r) => byId.get(r.product)?.name || "公共测评";
+        function evidenceLink(url, title) {
+          return (
+            '<a class="src-link" target="_blank" rel="noopener noreferrer" href="' +
+            esc(url) +
+            '">' +
+            esc(title) +
+            " ↗</a>"
+          );
+        }
+        function evidenceLinks(r) {
+          const links = new Map([[r.source, "实验原文 · " + new URL(r.source).hostname]]);
+          for (const item of r.extraSources || []) {
+            const url = typeof item === "string" ? item : item.url;
+            links.set(url, typeof item === "string" ? "补充材料 · " + new URL(url).hostname : item.title);
+          }
+          for (const [label, url] of r.datasets || []) {
+            links.set(url, links.has(url) && url === r.source ? label + " · 实验原文" : label);
+          }
+          if (r.datalink) links.set(r.datalink, "数据集与配套材料 · " + new URL(r.datalink).hostname);
+          return [...links].map(([url, title]) => evidenceLink(url, title)).join("");
+        }
+        function resultTable(t) {
+          if (!t) return "";
+          return (
+            '<table class="result-table"><caption>' +
+            esc(t.caption) +
+            "</caption><thead><tr>" +
+            t.headers.map((h) => '<th scope="col">' + esc(h) + "</th>").join("") +
+            "</tr></thead><tbody>" +
+            t.rows
+              .map(
+                (row) =>
+                  "<tr>" +
+                  row
+                    .map((cell, i) =>
+                      i === 0 ? '<th scope="row">' + esc(cell) + "</th>" : "<td>" + esc(cell) + "</td>",
+                    )
+                    .join("") +
+                  "</tr>",
+              )
+              .join("") +
+            "</tbody></table>"
+          );
+        }
+        function recordUrl(id) {
+          const u = new URL(location.href);
+          u.search = "";
+          u.searchParams.set("record", id);
+          u.hash = "records";
+          return u.href;
+        }
+        function recordBody(r) {
+          return (
+            '<dl class="record-list">' +
+            recordFields.map(([name, key]) => "<dt>" + esc(name) + "</dt><dd>" + esc(r[key]) + "</dd>").join("") +
+            "</dl>" +
+            resultTable(r.table) +
+            '<div class="record-links">' +
+            evidenceLinks(r) +
+            "</div>"
+          );
+        }
+
         const fields = [
           ["评法速览", "short"],
           ["评测对象与版本", "subject"],
@@ -2835,6 +4182,14 @@
             select.append(group);
           }
         }
+        const studySelects = [get("leftStudy"), get("rightStudy")];
+        const startParams = new URLSearchParams(location.search);
+        let detailed = startParams.get("view") !== "overview";
+        const chosenStudies = new Map();
+        for (const key of ["ra", "rb"]) {
+          const r = recordById.get(startParams.get(key));
+          if (r && byId.has(r.product)) chosenStudies.set(r.product, r.id);
+        }
         function renderPair(a, b, updateUrl = true) {
           if (!byId.has(a) || !byId.has(b) || a === b) [a, b] = presets.classic;
           left.value = a;
@@ -2850,20 +4205,52 @@
             cells
               .map((c, i) => '<div class="row-cell ' + (i ? "right " : "") + extra + '">' + c + "</div>")
               .join("");
-          get("pairRows").innerHTML =
-            fields
-              .map(([label, key]) =>
-                row(
-                  label,
-                  pair.map((p) => esc(p[key])),
-                  key === "short" ? "summary" : "",
-                ),
-              )
-              .join("") +
-            row(
-              "可复核的原文",
-              pair.map((p) => p.sources.map(sourceLink).join("")),
-            );
+          const studies = pair.map((p, i) => {
+            const options = atProduct.get(p.id);
+            const select = studySelects[i];
+            select.parentElement.hidden = !detailed;
+            select.replaceChildren(...options.map((r) => new Option(r.name, r.id)));
+            const r = options.find((x) => x.id === chosenStudies.get(p.id)) || options[0];
+            select.value = r.id;
+            return r;
+          });
+          get("showStudies").setAttribute("aria-pressed", String(detailed));
+          get("showProfiles").setAttribute("aria-pressed", String(!detailed));
+          if (detailed) {
+            get("pairRows").innerHTML =
+              row(
+                "实验与版本",
+                studies.map((r) => esc(r.name) + "<br>" + esc(r.version)),
+                "summary",
+              ) +
+              recordFields
+                .map(([label, key]) =>
+                  row(
+                    label,
+                    studies.map((r) => esc(r[key])),
+                  ),
+                )
+                .join("") +
+              row(
+                "原文与数据入口",
+                studies.map((r) => evidenceLinks(r)),
+              );
+          } else {
+            get("pairRows").innerHTML =
+              fields
+                .map(([label, key]) =>
+                  row(
+                    label,
+                    pair.map((p) => esc(p[key])),
+                    key === "short" ? "summary" : "",
+                  ),
+                )
+                .join("") +
+              row(
+                "可复核的原文",
+                pair.map((p) => p.sources.map(sourceLink).join("")),
+              );
+          }
           document
             .querySelectorAll("[data-preset]")
             .forEach((button) =>
@@ -2883,12 +4270,37 @@
           const link = new URL(location.href);
           link.searchParams.set("a", a);
           link.searchParams.set("b", b);
+          link.searchParams.delete("record");
+          if (detailed) {
+            link.searchParams.delete("view");
+            link.searchParams.set("ra", studies[0].id);
+            link.searchParams.set("rb", studies[1].id);
+          } else {
+            link.searchParams.set("view", "overview");
+            link.searchParams.delete("ra");
+            link.searchParams.delete("rb");
+          }
           link.hash = "compare";
           get("pairLink").href = link.href;
           if (updateUrl && location.protocol !== "file:") {
             link.hash = location.hash;
             history.replaceState(null, "", link.href);
           }
+        }
+        for (const select of studySelects)
+          select.addEventListener("change", () => {
+            const r = recordById.get(select.value);
+            chosenStudies.set(r.product, r.id);
+            renderPair(left.value, right.value);
+          });
+        for (const [button, state] of [
+          [get("showStudies"), true],
+          [get("showProfiles"), false],
+        ]) {
+          button.addEventListener("click", () => {
+            detailed = state;
+            renderPair(left.value, right.value);
+          });
         }
         let previous = [...presets.classic];
         function choose(a, b, changedLeft = true) {
@@ -2989,6 +4401,7 @@
           document
             .querySelectorAll("[data-bench]")
             .forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.bench === id)));
+          const r = recordById.get("bench-" + b.id);
           get("benchReader").innerHTML =
             '<p class="stamp">' +
             esc(b.kind) +
@@ -2996,16 +4409,11 @@
             esc(b.year) +
             "</p><h3>" +
             esc(b.task) +
-            "</h3><dl>" +
-            [
-              ["怎样出题", b.method],
-              ["如何读分", b.metric],
-              ["适用边界", b.limit],
-            ]
-              .map(([k, v]) => "<dt>" + k + "</dt><dd>" + esc(v) + "</dd>")
-              .join("") +
-            "</dl>" +
-            sourceLink(b);
+            "</h3>" +
+            recordBody(r) +
+            '<a class="record-fixed-link" href="' +
+            esc(recordUrl(r.id)) +
+            '">这项研究的固定链接 ↗</a>';
         }
         get("benchNav").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-bench]");
@@ -3013,8 +4421,32 @@
         });
         readBench(benchmarks[0].id);
 
-        const groups = products.map((p) => [p.name, p.sources]);
-        groups.push(["公共基准与外部实测", benchmarks]);
+        const groups = products.map((p) => {
+          const refs = new Map(p.sources.map((s) => [s.url, s]));
+          for (const r of atProduct.get(p.id)) {
+            const add = (url, title, kind) => {
+              if (!refs.has(url)) refs.set(url, { url, title, date: r.version, kind });
+            };
+            add(r.source, r.name, "实验原文");
+            for (const s of r.extraSources || []) {
+              const url = typeof s === "string" ? s : s.url;
+              add(url, typeof s === "string" ? r.name + " · 补充材料" : s.title, "实验材料");
+            }
+            for (const [name, url] of r.datasets || []) add(url, name, "数据与代码");
+          }
+          return [p.name, [...refs.values()]];
+        });
+        const benchRefs = new Map();
+        for (const b of benchmarks) {
+          for (const [url, title] of [
+            [b.url, b.title],
+            [b.primary, b.name + " · 原论文"],
+            [b.datalink, b.name + " · 数据与配套材料"],
+          ]) {
+            if (url && !benchRefs.has(url)) benchRefs.set(url, { ...b, url, title });
+          }
+        }
+        groups.push(["公共基准与外部实测", [...benchRefs.values()]]);
         get("sourceList").innerHTML = groups
           .map(
             ([name, items]) =>
@@ -3035,7 +4467,83 @@
             products.filter((p) => p.region === "美国").length +
             " 款美国产品 · " +
             benchmarks.length +
-            " 项公共测评";
+            " 项公共测评 · " +
+            experiments.length +
+            " 条产品实验记录";
+        const prodFilter = get("recordProduct"),
+          termInput = get("recordSearch"),
+          recordPick = get("recordPick");
+        for (const p of products) prodFilter.append(new Option(p.region + " · " + p.name, p.id));
+        prodFilter.append(new Option("公共测评与跨产品实测", "benchmarks"));
+        function readRecord(record) {
+          const article = get("recordRead");
+          if (!record) {
+            article.innerHTML = "<p>没有匹配的实验。试试缩短关键词或重置筛选。</p>";
+            return;
+          }
+          article.innerHTML =
+            '<p class="record-meta">' +
+            esc(productName(record)) +
+            " · " +
+            esc(record.version) +
+            "</p><h3>" +
+            esc(record.name) +
+            "</h3>" +
+            recordBody(record) +
+            '<a class="record-fixed-link" href="' +
+            esc(recordUrl(record.id)) +
+            '">这条实验的固定链接 ↗</a>';
+        }
+        function filterRecords(preferred) {
+          const norm = (value) =>
+            value
+              .normalize("NFKC")
+              .toLocaleLowerCase()
+              .replace(/[‐‑–—]/g, "-");
+          const terms = norm(termInput.value.trim()).split(/\s+/).filter(Boolean);
+          const visible = recordBook.filter((r) => {
+            if (prodFilter.value && r.product !== prodFilter.value) return false;
+            const data = norm(
+              get("judgeOnly").checked
+                ? r.judge
+                : [
+                    productName(r),
+                    r.name,
+                    r.version,
+                    ...recordFields.map(([, key]) => r[key]),
+                    JSON.stringify(r.table?.rows || []),
+                  ].join(" "),
+            );
+            return terms.every((term) => data.includes(term));
+          });
+          const chosen = visible.find((r) => r.id === preferred) || visible[0];
+          recordPick.replaceChildren(...visible.map((r) => new Option(productName(r) + " · " + r.name, r.id)));
+          recordPick.disabled = !chosen;
+          get("numMatches").textContent = "匹配 " + visible.length + " / " + recordBook.length + " 条";
+          if (chosen) recordPick.value = chosen.id;
+          readRecord(chosen);
+        }
+        get("judgeOnly").addEventListener("change", () => filterRecords(recordPick.value));
+        prodFilter.addEventListener("change", () => filterRecords(recordPick.value));
+        termInput.addEventListener("input", () => filterRecords(recordPick.value));
+        recordPick.addEventListener("change", () => readRecord(recordById.get(recordPick.value)));
+        document.querySelectorAll("[data-term]").forEach((button) =>
+          button.addEventListener("click", () => {
+            prodFilter.value = "";
+            get("judgeOnly").checked = button.dataset.term === "o3-mini";
+            termInput.value = button.dataset.term;
+            filterRecords();
+          }),
+        );
+        get("recordReset").addEventListener("click", () => {
+          prodFilter.value = "";
+          get("judgeOnly").checked = false;
+          termInput.value = "";
+          filterRecords();
+        });
+        const initialRecord = new URLSearchParams(location.search).get("record");
+        filterRecords(initialRecord);
+
         const range = get("position");
         const discounts = Array.from({ length: 5 }, (_, i) => 1 / Math.log2(i + 2));
         let chart;

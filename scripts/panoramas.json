@@ -20,10 +20,12 @@
       "slug": "search-quality-atlas",
       "title": "中美搜索产品评测全景图",
       "subtitle": "一次搜索，怎样才算好？",
-      "description": "对照中美网页搜索、生态搜索与联网 AI 的人工评审、离线指标和线上实验，切换产品查原文，动手试算排序与引文质量。",
+      "description": "对照中美搜索产品的评测数据集、实验方法、指标、裁判模型与实测结果。按题集或裁判查原文，比较同题成绩，动手试算排序与引文质量。",
       "category": "Agent 与搜索",
       "tags": [
         "搜索质量",
+        "评测数据集",
+        "裁判模型",
         "人工评审",
         "A/B 测试",
         "AI 搜索",
@@ -32,7 +34,7 @@
       ],
       "source": "src/panoramas/search-quality-atlas.html",
       "updatedAt": "2026-12-10",
-      "sourceSha256": "d2bb1050e6111a5fa2367b98e5ce0375e6970789ec4cccb199e34b03c6f7001f"
+      "sourceSha256": "4d618f3d9cf4f810b66e156579afc400fc792f7d486f2cc8557743c8db704296"
     },
     {
       "slug": "us-congress-institutions",
