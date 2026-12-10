@@ -324,13 +324,13 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
               <p data-label="状态与工具">会话可保留任务进度，支持 SSE 和 Webhook。执行环境可选 OpenAI 托管沙箱、自带环境或无沙箱。</p>
             </li>
             <li class="platform" data-mode="loop">
-              <div><h3>Claude Managed Agents</h3><div class="sources"><a href="https://platform.claude.com/docs/en/managed-agents/overview">产品概览</a><a href="https://platform.claude.com/docs/en/managed-agents/memory">记忆</a></div></div>
+              <div><h3>Claude Managed Agents</h3><div class="sources"><a href="https://platform.claude.com/docs/en/managed-agents/overview">产品概览</a><a href="https://platform.claude.com/docs/en/managed-agents/memory">记忆</a><a href="https://platform.claude.com/docs/en/managed-agents/permission-policies#custom-tools">自定义工具权限</a><a href="https://platform.claude.com/docs/en/managed-agents/async-tools">异步工具</a></div></div>
               <p data-label="托管范围">Anthropic 编排 Agent、Environment、Session 和 Events，支持托管容器或自带沙箱。</p>
-              <p data-label="状态与工具">内置工具、应用工具与 MCP。需显式挂载 Memory Store 才能跨会话保留资料。Deployments 可按定时规则触发会话。</p>
+              <p data-label="状态与工具">内置工具、应用工具与 MCP。需显式挂载 Memory Store 才能跨会话保留资料。Deployments 可定时启动会话。12 月 9 日推出的异步工具测试版可让会话在等待工具时继续工作。自定义工具默认直接放行，涉及写入时可改为 always_ask，逐次确认。</p>
             </li>
             <li class="platform" data-mode="loop runtime">
               <div><h3>Amazon Bedrock AgentCore</h3><div class="sources"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">版本记录</a><a href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-harness-generally-available/">正式发布</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html">Harness</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html">运行会话</a></div></div>
-              <p data-label="托管范围">AgentCore Harness 已正式可用，提供配置驱动的编排。Runtime 也可运行自带代码。12 月发布说明已列出 Rust SDK 对 Runtime 和 Identity 的支持。</p>
+              <p data-label="托管范围">AgentCore Harness 已正式可用，提供配置驱动的编排。Runtime 也可运行自带代码。12 月起新建运行时默认用 V2，从快照启动。存量运行时保留原版本，GovCloud（美国西部）新建仍用 V1。Rust SDK 支持 Runtime 与 Identity。</p>
               <p data-label="状态与工具">隔离运行会话，可选 AgentCore Memory。工具可通过 Gateway、MCP 或内置浏览器和代码执行器接入。</p>
             </li>
             <li class="platform" data-mode="loop">
@@ -339,9 +339,9 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
               <p data-label="状态与工具">会话记录 Agent 配置、事件和产物。通过 AWS IAM 授权访问模型和执行环境。</p>
             </li>
             <li class="platform" data-mode="loop runtime">
-              <div><h3>Gemini Enterprise Agent Platform</h3><div class="sources"><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/managed-agents">Managed Agents API</a><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents">Agent Platform</a></div></div>
+              <div><h3>Gemini Enterprise Agent Platform</h3><div class="sources"><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/managed-agents">Managed Agents API</a><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents">Agent Platform</a><a href="https://aistudio.google.com/docs/aistudio-agents#managed-agents-dashboard">AI Studio 控制台</a></div></div>
               <p data-label="托管范围">Antigravity harness 为 Managed Agents API 提供托管沙箱与编排。该 API 处于 Pre-GA 阶段，产品说明限定测试和评估用途。自带 ADK 等代码可部署到 Agent Runtime。</p>
-              <p data-label="状态与工具">Managed Agents 可用交互 ID 延续对话，环境 ID 用于继续使用沙箱文件。按需配置工具、网络与 Cloud Storage。</p>
+              <p data-label="状态与工具">Managed Agents 可用交互 ID 延续对话，环境 ID 用于继续使用沙箱文件。另在 Gemini API 部署的智能体可从 AI Studio 的 Observe → Agents 查看工具调用和用量，管理 Cron 或 Webhook 触发器。该控制台于 12 月 8 日推出。</p>
             </li>
             <li class="platform" data-mode="loop runtime">
               <div><h3>Microsoft Foundry Agent Service</h3><div class="sources"><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview">产品概览</a><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents">Hosted agents</a></div></div>
@@ -456,9 +456,11 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       <div class="wrap">
         <header class="section-header">
           <h2>来源与口径</h2>
-          <p>平台信息于 <time datetime="2026-12-06">2026 年 12 月 6 日</time> 按官方文档核对。地区、预览资格、数据保留、配额和计费应按目标部署核实。</p>
+          <p>本次于 <time datetime="2026-12-10">2026 年 12 月 10 日</time> 复核 Claude、Google 和 AWS 的托管能力。地区、预览资格、数据保留、配额和计费应按目标部署核实。</p>
         </header>
         <ul class="source-notes">
+          <li><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude · 12 月 9 日工具更新</a></li>
+          <li><a href="https://ai.google.dev/gemini-api/docs/changelog">Google · 12 月 8 日控制台更新</a></li>
           <li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic · 工作流与 Agent 架构</a></li>
           <li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-security-best-practices.html">AWS · 执行环境安全</a></li>
           <li><a href="https://developers.openai.com/api/docs/guides/agent-evals">OpenAI · Agent 评测</a></li>

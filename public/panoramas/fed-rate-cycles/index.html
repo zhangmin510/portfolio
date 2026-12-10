@@ -1315,6 +1315,9 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         <details class="method" id="method">
           <summary>数据来源与计算口径</summary>
           <section>
+            <h3>12 月 9 日宣布，为什么图上标在 10 日？</h3>
+            <p>美联储在美国东部时间 2026 年 12 月 9 日公布决定，委员会以 12 票赞成、0 票反对通过声明。新目标区间 4.00% 至 4.25% 从 12 月 10 日生效。同期准备金余额利率调至 4.15%，它是另一项政策工具。图中的阶梯线取目标区间上限 4.25%。</p>
+            <p><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">会后声明</a> · <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm">执行说明与生效日</a></p>
             <ul id="method-list"></ul>
             <h3 id="view-sources">当前视图的指标来源</h3>
             <ul id="source-list"></ul>
@@ -2058,6 +2061,9 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         $('asset-foot').textContent =
           (mode === 'total' ? '以基准月为 0%，按月绘出累计涨跌。' : '逐月比较本月与上月的资产值。') +
           ' 上方数字为窗口累计涨跌，最大回撤按月度数据从先前高点计算。'
+        if (partial) {
+          $('asset-foot').textContent += ' 政策已更新到 ' + pretty(cycle.end) + '，资产数据只到 ' + pretty(win.end) + '，尚不包含末次调息后的市场表现。'
+        }
         if (assets.some((a) => win.metrics[a.key].total == null)) {
           $('asset-foot').textContent +=
             ' 缺少基准月或末月时，全期涨跌留空。单月视图可查看连续两月均有观测的区段。'

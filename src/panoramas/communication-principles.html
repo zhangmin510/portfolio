@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>沟通的原则 · 熊浩作品交互全景图</title>
-<meta name="description" content="跟随熊浩的作者解读与电子书，探索清晰、友善、应变、重启四项原则，在冲突坐标与四段原创对话中练习下一句话。">
+<meta name="description" content="跟随熊浩的作者解读与电子书，探索清晰、友善、应变、重启四项原则，在冲突坐标与五段原创对话中练习下一句话。">
 <link rel="canonical" href="https://zhangmin.name/panoramas/communication-principles/">
 <link rel="icon" href="/favicon-32.png">
 <meta property="og:title" content="沟通的原则 · 交互全景图">
@@ -237,6 +237,7 @@ main [id]{scroll-margin-top:68px}.skip-atlas{position:fixed;z-index:999999;left:
     <button type="button" class="pr-tab" id="case-dinner" data-pr="dinner" aria-pressed="false" aria-controls="pr-card">朋友改约</button>
     <button type="button" class="pr-tab" id="case-space" data-pr="space" aria-pressed="false" aria-controls="pr-card">会议室撞期</button>
     <button type="button" class="pr-tab" id="case-apology" data-pr="apology" aria-pressed="false" aria-controls="pr-card">家务争执</button>
+    <button type="button" class="pr-tab" id="case-family" data-pr="family" aria-pressed="false" aria-controls="pr-card">接送变动</button>
   </div>
   <div class="pr-card" id="pr-card">
     <h3 id="pr-title">“周五之前，给我一版能看的。”</h3>
@@ -293,6 +294,15 @@ main [id]{scroll-margin-top:68px}.skip-atlas{position:fixed;z-index:999999;left:
   });
 
   const scenes = {
+    family: {
+      principle: ['clear','清晰'], title: '“今天你早点过去吧，我走不开。”',
+      context: '下午四点十分，家人发来这条消息。幼儿园五点关门，你四点半才能结束会议，路上至少要二十五分钟。',
+      options: [
+        ['“知道了，我尽快。”','先接下请求','对方可能以为接孩子已经有人负责。你只留了五分钟余量，会议拖堂时谁来接还没说好。','“我四点半才能走，最早四点五十五到。我现在问问外婆能否备用。”'],
+        ['“你说的早点是几点？我怕路上赶不及。”','把时间说准','对方补充说，老师今天四点四十就要带孩子离园。原来的安排来不及了，你们还有时间另作打算。','“我联络老师确认交接地点，你联系登记过的接送人。四点二十我们再对一下。”'],
+        ['“上周不是说好了周四归你吗？”','先追问原来的约定','这件事值得谈。眼下对方可能忙着解释临时变动，接送安排仍然悬着。','“先确认谁能到场。今晚孩子睡后，我们再定一个临时换班的办法。”']
+      ]
+    },
     handover: {
       principle: ['clear','清晰'], title: '“周五之前，给我一版能看的。”',
       context: '同事请你代做客户演示。你周四只有两小时，手里还有一份旧模板。你会怎么接？',

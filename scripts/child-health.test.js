@@ -38,6 +38,16 @@ describe('child health handbook', () => {
       expect(items.find(item => item.id === id)?.level).toBe('emergency')
     }
   })
+  it('matches the same age, sex and diagnosis codes in both years', () => {
+    const prior = embedded('outpatient-2023')
+    expect(prior.total).toEqual([389643,363814,521346,485269,507394,469537,515099,477806])
+    expect(prior.groups.map(row => row.slice(0, 2))).toEqual(stats.groups.map(row => row.slice(0, 2)))
+    expect(prior.groups.find(([code]) => code === 'A09')[2]).toEqual([94836,79268,83355,69597,43444,33206,32524,30683])
+    for (const [, , counts] of prior.groups) {
+      expect(counts).toHaveLength(8)
+      expect(counts.every((n,i) => Number.isInteger(n) && n >= 0 && n <= prior.total[i])).toBe(true)
+    }
+  })
   it('keeps 2024 outpatient denominators and male/female column order intact', () => {
     expect(stats.total).toEqual([369021,343735,503017,467378,515973,479017,501945,467062])
     expect(new Set(stats.groups.map(([code]) => code)).size).toBe(24)

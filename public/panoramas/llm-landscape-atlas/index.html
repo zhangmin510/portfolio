@@ -226,13 +226,13 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     <button data-view="org"><span class="ico">⑂</span><span>组织关系</span><span class="num">05</span></button>
     <button data-view="notes"><span class="ico">ⓘ</span><span>数据与口径</span><span class="num">06</span></button>
   </nav>
-  <div class="side-note"><strong>一张模型地图。</strong><p>2025.10.03 — 2026.12.06<br>聚焦通用语言、多模态理解与编程模型。</p><div style="margin-top:16px"><span class="live-dot" style="display:inline-block;margin-right:7px"></span><small style="font-size:10px">官方来源 · 手动核验快照</small></div></div>
+  <div class="side-note"><strong>一张模型地图。</strong><p>2025.10.03 — 2026.12.10<br>聚焦通用语言、多模态理解与编程模型。</p><div style="margin-top:16px"><span class="live-dot" style="display:inline-block;margin-right:7px"></span><small style="font-size:10px">官方来源 · 手动核验快照</small></div></div>
 </aside>
 <div class="main-shell">
-  <header class="topline"><span class="eyebrow">THE INTELLIGENCE LANDSCAPE / VOL. 01</span><span class="top-status"><i class="live-dot"></i>更新于 2026.12.06</span></header>
+  <header class="topline"><span class="eyebrow">THE INTELLIGENCE LANDSCAPE / VOL. 01</span><span class="top-status"><i class="live-dot"></i>更新于 2026.12.10</span></header>
   <section class="hero animate" aria-label="大模型全景图概览">
     <div><div class="kicker">大模型发布全景图</div><h1>模型万千，<br><em>一图看清。</em></h1><p>从厂商到模型，从能力到成本。<br>沿着模型的发布轨迹，找到适合你的那一款。</p></div>
-    <div class="hero-right"><div class="stats"><div class="stat"><strong id="orgCount">14</strong><span>主要厂商与组织</span></div><div class="stat"><strong id="modelCount">66</strong><span>代表模型版本</span></div><div class="stat"><strong id="priceCount">48</strong><span>有官方报价依据</span></div></div><div class="sparkline" id="sparkline" aria-label="按月份统计本页收录的发布数量"></div><div class="sparklegend"><span>2025.10</span><span>收录发布节点 / 月</span><span>2026.12</span></div></div>
+    <div class="hero-right"><div class="stats"><div class="stat"><strong id="orgCount">14</strong><span>主要厂商与组织</span></div><div class="stat"><strong id="modelCount">69</strong><span>代表模型版本</span></div><div class="stat"><strong id="priceCount">51</strong><span>有官方报价依据</span></div></div><div class="sparkline" id="sparkline" aria-label="按月份统计本页收录的发布数量"></div><div class="sparklegend"><span>2025.10</span><span>收录发布节点 / 月</span><span>2026.12</span></div></div>
   </section>
   <section class="toolbar" id="toolbar" aria-label="筛选模型">
     <div class="search-row"><label class="search"><span class="sr-only">搜索厂商、模型或特点</span><input type="search" id="search" placeholder="搜索模型、厂商或特点…" autocomplete="off"></label>
@@ -249,11 +249,11 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     <div class="lab-grid"><div class="controls-card"><h3>设定你的工作量</h3><p>按每次请求的计费 Token 估算；推理 Token 计入输出。</p><div class="presets"><button class="chip" data-preset="chat">日常问答</button><button class="chip" data-preset="code">编程助手</button><button class="chip" data-preset="docs">文档分析</button></div><div class="fields-grid"><label class="field"><span>每月请求数</span><input id="calls" type="number" min="0" max="1000000000" step="100" value="10000"></label><label class="field"><span>每次输入 Token</span><input id="inputTokens" type="number" min="0" max="32000" step="500" value="2000"></label><label class="field"><span>每次输出 Token</span><input id="outputTokens" type="number" min="0" max="32000" step="100" value="500"></label><label class="field"><span>显示币种</span><select id="currency" style="width:100%"><option value="USD">美元 USD</option><option value="CNY">人民币 CNY</option></select></label></div><label class="field"><span>换算假设：1 USD = CNY</span><input id="fx" type="number" min="0.01" max="1000" step="0.1" value="7.2"><small>手动假设，非实时汇率。原始报价保持原币。</small></label><label class="cost-extra"><input type="checkbox" id="offpeak">使用 DeepSeek 非高峰价</label><p class="footnote">默认无缓存、非批量、标准速度。仅估算文本 Token 费用；不含工具、搜索、税费、存储和自部署硬件。输入上限 32K，避免套用长上下文费率。</p></div>
     <div><div class="cost-summary" id="costSummary"></div><div class="chart-legend"><span><i class="legend-swatch"></i>输入费用</span><span><i class="legend-swatch out"></i>输出费用</span></div><div class="cost-list" id="costList"></div><p class="footnote" id="costNote"></p><div class="plot-card" id="plotCard"><h3>输入与输出单价分布</h3><p class="footnote" style="margin:6px 0">对数坐标；悬停查看模型，点击打开详情。下方坐标使用当前换算币种。</p><div class="plot-container"><canvas id="priceScatter" role="img" aria-label="当前筛选模型的每百万输入与输出 Token 价格散点图"></canvas></div><p class="sr-only" id="chartAlternative"></p></div></div></div>
   </section>
-  <section class="view" id="view-timeline" hidden aria-labelledby="timeline-title"><div class="result-head"><div><h2 id="timeline-title">模型如何迭代</h2><p>2025.10.03 — 2026.12.06 · 每一个圆点都是一次收录的发布。</p></div></div><div class="callout">“发布周期”在这里表示<strong>本页收录的同系列版本之间的历史间隔</strong>。样本未穷尽所有小版本，系列大小档位也可能不同；不代表厂商固定周期，更不预测下一次发布。点击节点查看具体日期口径。</div><div class="timeline-scroll"><div class="timeline-inner" id="timelineGrid"></div></div><div class="section-space"><div class="result-head"><div><h2 style="font-size:20px">已观察到的版本间隔</h2><p>按完整收录窗口计算；显示当前筛选涉及的系列，至少需两个不同发布日期。</p></div></div><div class="cadence-grid" id="cadenceGrid"></div></div></section>
+  <section class="view" id="view-timeline" hidden aria-labelledby="timeline-title"><div class="result-head"><div><h2 id="timeline-title">模型如何迭代</h2><p>2025.10.03 — 2026.12.10 · 每一个圆点都是一次收录的发布。</p></div></div><div class="callout">“发布周期”在这里表示<strong>本页收录的同系列版本之间的历史间隔</strong>。样本未穷尽所有小版本，系列大小档位也可能不同；不代表厂商固定周期，更不预测下一次发布。点击节点查看具体日期口径。</div><div class="timeline-scroll"><div class="timeline-inner" id="timelineGrid"></div></div><div class="section-space"><div class="result-head"><div><h2 style="font-size:20px">已观察到的版本间隔</h2><p>按完整收录窗口计算；显示当前筛选涉及的系列，至少需两个不同发布日期。</p></div></div><div class="cadence-grid" id="cadenceGrid"></div></div></section>
   <section class="view" id="view-org" hidden aria-labelledby="org-title"><div class="result-head"><div><h2 id="org-title">组织 → 研发 → 模型 → 接入</h2><p>按公开品牌与产品体系整理，帮助分清谁研发、从哪里使用。</p></div></div><div class="callout">这是产品与研发归属关系图，并非法律股权穿透图。云平台接入和第三方分发，不等同于模型研发归属。</div><div class="org-grid" id="orgGrid"></div></section>
   <section class="view" id="view-notes" hidden aria-labelledby="notes-title"><div class="result-head"><div><h2 id="notes-title">数据与口径</h2><p>能追溯，比看起来完整更重要。</p></div><button class="btn" id="exportJson">下载数据 JSON ↓</button></div><div class="notes-grid">
-    <article class="note-card"><h3>01 / 收录边界</h3><p>收录窗口为 2025-10-03 至 2026-12-06（含首尾）。收录 14 家主要厂商的 66 个代表发布版本，侧重通用语言、编程和多模态理解；不穷尽所有厂商、参数尺寸、微调与快照，也未纳入专门的视频、生图、语音及向量模型。</p></article>
-    <article class="note-card"><h3>02 / 价格可比性</h3><p>优先使用厂商现行价目与模型文档，单位统一为每百万 Token，分输入与输出，保留原始币种。48 个版本有报价依据。既有条目的报价核验日期为 2026-10-03；本次新增或更新的条目按各自来源注明价格与核验日。页面不会自动更新。</p></article>
+    <article class="note-card"><h3>01 / 收录边界</h3><p>收录窗口为 2025-10-03 至 2026-12-10（含首尾）。收录 14 家主要厂商的 69 个代表发布版本，侧重通用语言、编程和多模态理解；不穷尽所有厂商、参数尺寸、微调与快照，也未纳入专门的视频、生图、语音及向量模型。</p></article>
+    <article class="note-card"><h3>02 / 价格可比性</h3><p>优先使用厂商现行价目与模型文档，单位统一为每百万 Token，分输入与输出，保留原始币种。51 个版本有报价依据。新增 MiniMax M4、M3.1 Flash 和 Claude Haiku 5.5。报价核验日随版本分别记录。页面不会自动更新。</p></article>
     <article class="note-card"><h3>03 / 成本如何计算</h3><p>月成本 = 月请求数 ×（每次输入 Token × 输入单价 + 每次计费输出 Token × 输出单价）÷ 1,000,000。不同 Tokenizer、思考长度、质量、重试次数会影响实际花费；本页比较相同计费数量，不代表同等质量下的成本。</p></article>
     <article class="note-card"><h3>04 / 特殊费率</h3><p>试算默认短上下文、非缓存、非 Batch、标准速度。DeepSeek 默认高峰，可切换非高峰；Gemini Flash 的限时价附有到期日；MiniMax M3 使用当前折后价；腾讯 HY4 的发布报价仅供查看，不进入现价试算。</p></article>
     <article class="note-card"><h3>05 / 时间与状态</h3><p>优先采用官方首次发布日；GA 更新、产品与 API 分批发布、版本后缀日期均在详情说明。“官方发布”只证明历史发布事件，不保证旧版今天仍可调用。窗口之外的经典版本不参与统计。间隔按 UTC 日期计算，不外推下一次发布日期。</p></article>
@@ -381,8 +381,8 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     var DATA = {
   "title": "大模型全景图",
   "start": "2025-10-03",
-  "end": "2026-12-06",
-  "verified": "2026-12-06",
+  "end": "2026-12-10",
+  "verified": "2026-12-10",
   "providers": [
     {
       "id": "openai",
@@ -586,14 +586,14 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 10,
         "currency": "USD",
         "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
-        "verified": "2026-12-06",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": "1.05M",
       "openness": "closed",
       "status": "api",
       "note": "可用文本、图像输入，输出文本。",
-      "priceNote": "标准短上下文；单次输入超过 272K 后输入费率乘 2、输出乘 1.5。",
+      "priceNote": "标准短上下文；单次输入超过 272K 后输入费率乘 2、输出乘 1.5。 单次短上下文使用 Fast 费率为标准价的 2 倍。Ultrafast 在 2027 年 2 月 28 日前按 3 倍计，3 月 1 日起按 6 倍计（太平洋时间）。",
       "dateNote": "厂商首次发布日；价格另按资料核验日",
       "weightSource": null
     },
@@ -615,14 +615,14 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 40,
         "currency": "USD",
         "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
-        "verified": "2026-12-06",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": "1.05M",
       "openness": "closed",
       "status": "api",
       "note": "可用文本、图像输入，输出文本。",
-      "priceNote": "标准短上下文；单次输入超过 272K 后输入费率乘 2、输出乘 1.5。",
+      "priceNote": "标准短上下文；单次输入超过 272K 后输入费率乘 2、输出乘 1.5。 单次短上下文使用 Fast 费率为标准价的 2 倍。Ultrafast 在 2027 年 2 月 28 日前按 3 倍计，3 月 1 日起按 6 倍计（太平洋时间）。",
       "dateNote": "厂商首次发布日；价格另按资料核验日",
       "weightSource": null
     },
@@ -644,14 +644,14 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 15,
         "currency": "USD",
         "source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-neon",
-        "verified": "2026-12-06",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": "1M",
       "openness": "closed",
       "status": "api",
       "note": "通过 Gemini API 提供。",
-      "priceNote": "Gemini Developer API 付费 Standard；输出包括思考 Token。",
+      "priceNote": "Gemini Developer API 付费 Standard；输出包括思考 Token。 仅支持隐式缓存，命中每百万 Token 为 $0.15。",
       "dateNote": "厂商首次发布日；价格另按资料核验日",
       "weightSource": null
     },
@@ -673,14 +673,14 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 7.5,
         "currency": "USD",
         "source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen",
-        "verified": "2026-12-06",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": "1M",
       "openness": "closed",
       "status": "api",
       "note": "通过 Gemini API 提供。",
-      "priceNote": "Gemini Developer API 付费 Standard；输出包括思考 Token。",
+      "priceNote": "Gemini Developer API 付费 Standard；输出包括思考 Token。 仅支持隐式缓存，命中每百万 Token 为 $0.075。",
       "dateNote": "厂商首次发布日；价格另按资料核验日",
       "weightSource": null
     },
@@ -760,14 +760,14 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 20,
         "currency": "USD",
         "source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-carbon",
-        "verified": "2026-12-06",
+        "verified": "2026-12-10",
         "note": ""
       },
-      "context": null,
+      "context": "1M",
       "openness": "closed",
       "status": "api",
-      "note": "公开 API 面向付费开发者和企业；网络防御版本另走 Fairwind。",
-      "priceNote": "2026-12-01 起标准费率为每百万输入 $4、输出 $20，11 月的导入价已结束。",
+      "note": "公开 API 面向付费开发者和企业；网络防御版本另走 Fairwind。 输入与输出共享 1,048,576 Token，同步默认最多输出 65,536 Token。",
+      "priceNote": "2026-12-01 起标准费率为每百万输入 $4、输出 $20，11 月的导入价已结束。 仅支持隐式缓存，命中每百万 Token 为 $0.20。",
       "dateNote": "2026-11-10 公开开放日；此前已向部分网络安全防御者测试。",
       "weightSource": null
     },
@@ -789,7 +789,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 40,
         "currency": "USD",
         "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "verified": "2026-11-12",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": "1M",
@@ -1028,7 +1028,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 10,
         "currency": "USD",
         "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "verified": "2026-10-03",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": null,
@@ -1057,7 +1057,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 20,
         "currency": "USD",
         "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "verified": "2026-10-03",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": "1M",
@@ -1173,13 +1173,13 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 20,
         "currency": "USD",
         "source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
-        "verified": "2026-12-06",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": null,
       "openness": "closed",
       "status": "api",
-      "note": "2026-10-13 全球发布，面向开发者和企业的 API 已开放。Fairwind 面向获准的安全研究者另有访问路径。 12 月 6 日仍可调用；Google 计划自 12 月 15 日起自动路由至 Carbon。",
+      "note": "2026-10-13 全球发布，面向开发者和企业的 API 已开放。Fairwind 面向获准的安全研究者另有访问路径。Google 已将该版标记为弃用，计划从 12 月 15 日起停止 AI Studio 选择，并将 API 请求自动转至 Carbon，按 Carbon 费率计费。",
       "priceNote": "2026-12-01 起标准费率为每百万输入 $4、输出 $20，11 月的导入价已结束。",
       "dateNote": "保留 2026-09-30 首次公布日；链接为 2026-10-13 公开开放公告。",
       "weightSource": null
@@ -1202,7 +1202,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 3.75,
         "currency": "USD",
         "source": "https://ai.google.dev/gemini-api/docs/pricing",
-        "verified": "2026-12-06",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": null,
@@ -1329,7 +1329,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 1.2,
         "currency": "USD",
         "source": "https://api-docs.deepseek.com/quick_start/pricing/",
-        "verified": "2026-10-03",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": "1M",
@@ -1358,7 +1358,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 3.96,
         "currency": "USD",
         "source": "https://api-docs.deepseek.com/quick_start/pricing/",
-        "verified": "2026-10-03",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": "1M",
@@ -1595,7 +1595,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "output": 1.2,
         "currency": "USD",
         "source": "https://platform.minimax.io/docs/pricing/overview",
-        "verified": "2026-10-03",
+        "verified": "2026-12-10",
         "note": ""
       },
       "context": "1M",
@@ -2340,6 +2340,95 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "note": "这是开放权重版本；不要把同名家族的 Plus 托管报价直接移植到这个模型。",
       "priceNote": "",
       "dateNote": "按 Qwen 官方英文博客显示日期 2 月 15 日；跨时区报道可能为 2 月 16 日。",
+      "weightSource": null
+    },
+    {
+      "id": "m4",
+      "org": "minimax",
+      "name": "MiniMax M4",
+      "date": "2026-12-04",
+      "family": "MiniMax M",
+      "tags": [
+        "编程",
+        "Agent",
+        "多模态"
+      ],
+      "summary": "原生多模态模型，总参数 2.74 万亿，每个 Token 激活 660 亿参数。适合长流程编程和专业任务。",
+      "release": "https://www.minimax.io/blog/m4",
+      "price": {
+        "input": 0.8,
+        "output": 3.1,
+        "currency": "USD",
+        "source": "https://platform.minimax.io/docs/pricing/overview",
+        "verified": "2026-12-10",
+        "note": ""
+      },
+      "context": "1M",
+      "openness": "unknown",
+      "status": "api",
+      "note": "可通过 API、M Plan 和 MiniMax Code 使用。12 月 7 日已开放 MFlashKV 缓存读写引擎，模型权重仍待官方另行发布。",
+      "priceNote": "国际站标准 API，缓存读取每百万 Token 为 $0.05。",
+      "dateNote": "按官方发布文章日期。",
+      "weightSource": null
+    },
+    {
+      "id": "m31-flash",
+      "org": "minimax",
+      "name": "MiniMax M3.1 Flash",
+      "date": "2026-10-19",
+      "family": "MiniMax M",
+      "tags": [
+        "编程",
+        "Agent",
+        "多模态",
+        "低成本",
+        "自部署"
+      ],
+      "summary": "支持调节思考深度，面向编程、跨应用操作与多步骤任务。",
+      "release": "https://www.minimax.io/blog/minimax-m31f",
+      "price": {
+        "input": 0.15,
+        "output": 0.6,
+        "currency": "USD",
+        "source": "https://platform.minimax.io/docs/pricing/overview",
+        "verified": "2026-12-10",
+        "note": ""
+      },
+      "context": "1M",
+      "openness": "open",
+      "status": "api",
+      "note": "权重可下载。托管 API 按 Token 收费，自行部署需另算硬件成本。",
+      "priceNote": "国际站标准 API，缓存读取每百万 Token 为 $0.015。",
+      "dateNote": "按官方发布文章日期。",
+      "weightSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+    },
+    {
+      "id": "ha55",
+      "org": "anthropic",
+      "name": "Claude Haiku 5.5",
+      "date": "2026-10-07",
+      "family": "Claude Haiku",
+      "tags": [
+        "低成本",
+        "Agent",
+        "编程"
+      ],
+      "summary": "适合频繁的分类、抽取、路由和子任务。支持自适应思考。",
+      "release": "https://www.anthropic.com/claude-haiku-5-5",
+      "price": {
+        "input": 0.1,
+        "output": 0.5,
+        "currency": "USD",
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified": "2026-12-10",
+        "note": ""
+      },
+      "context": "1M",
+      "openness": "closed",
+      "status": "api",
+      "note": "模型标识 claude-haiku-5-5，最多输出 128K Token。",
+      "priceNote": "输入不超过 100,000 Token 的标准费率。超过时输入和输出每百万分别为 $0.50 和 $2.50。",
+      "dateNote": "按官方发布文章日期。",
       "weightSource": null
     }
   ]

@@ -354,14 +354,14 @@ def fund_memberships(active):
         (
             "botz",
             "Global X BOTZ",
-            "2026-12-04",
-            "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261204.csv",
+            "2026-12-09",
+            "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261209.csv",
         ),
         (
             "humn",
             "Roundhill HUMN",
-            "2026-12-04",
-            "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12032026.csv",
+            "2026-12-10",
+            "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12092026.csv",
         ),
     ]
     by_code = {}

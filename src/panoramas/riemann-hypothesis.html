@@ -1893,7 +1893,7 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
   </script>
 </section>
 <section id="proof" class="chapter" aria-labelledby="proof-title">
-  <p class="chap-label">2026.11.20 — 12.06 · 形式化证明与解读</p>
+  <p class="chap-label">2026.11.20 — 12.10 · 形式化证明与解读</p>
   <h2 id="proof-title">最近的证明</h2>
   <p class="proof-intro">11 月 20 日，Levent Alpöge 公布了他与 Claude 完成的 Lean 形式化证明，结论涵盖经典黎曼猜想和狄利克雷 <i>L</i> 函数的广义黎曼猜想。次日，Lean FRO 与 Mathlib Initiative 联合确认，形式化的 RH 命题与证明均正确。<a class="proof-ref" href="https://alpo.ge/remark.pdf">作者公告</a><a class="proof-ref" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">联合核验声明</a></p>
   <div class="proof-route">
@@ -1915,6 +1915,13 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
     <details open><summary>12 月 5 日 · 从机器证明到可读讲义</summary>
       <p>一份独立整理的短版讲义在第 40 版中，把紧凑版证明拆成 24 个单元、47 篇笔记，方便读者沿依赖关系逐段查阅。作者把它标为经程序检查、尚未经过人工同行评审的工作稿。<a class="proof-ref" href="https://nasqret.github.io/riemann-rev/writeup/index.html">讲义与版本记录</a></p>
     </details>
+    <details open><summary>12 月 8 日 · 怎样读懂一份形式化证明？</summary>
+      <p>Zhou Ziheng、Demetri Terzopoulos 与 Ying Nian Wu 在预印本中给出两种读法。先沿七个步骤看全局，再从每一步进入对应的定理，一共 113 条。团队逐条用 Lean 重建证明，报告发现的 32 处问题涉及命名和说明，未发现影响结论的逻辑错误。</p>
+      <p>可以先在路线图上找到从素数幂估计到零点的那一步，再对照下方的单侧判据。作者用模型模拟读者来测试摘要是否足以还原推导，数学读者能否顺利读懂仍需另行评估。<a class="proof-ref" href="https://josephzz.github.io/Understanding-the-Riemann-Hypothesis-Proof/">七步路线与定理索引</a><a class="proof-ref" href="https://arxiv.org/abs/2612.13303v1">解释方法与局限</a></p>
+    </details>
+    <details><summary>为什么 θ 提升链取到 √x 附近？</summary>
+      <p>William D. Banks 在 12 月 5 日提交的讲解中，挑出了决定链长的两项估计。设提升次数为 <i>m</i>。主误差中有一个 1/<i>m</i> 因子，链越长，这一项越小。可每次提升都有局部损失，允许分给这一步的误差又随 <i>m</i> 增大而收紧。把两者放在一起，就要用 <i>x</i> 乘上一个缓慢增长的因子来控制 <i>m</i>²。这个约束解释了证明为何选 √<i>x</i> 到 2√<i>x</i> 之间的链长。<a class="proof-ref" href="https://arxiv.org/html/2612.09198v1#S9">Banks，第 9 节与图 9</a></p>
+    </details>
     <details><summary>为什么一个上界就能排除零点？</summary>
       <p>取辅助模数 q₀ 为 18480 的正倍数，d 是模 q₀ 余 q₀/2 − 1 的素数。用 Λ(n) 表示素数幂权重，用 (n/d) 表示勒让德符号。对 n ≤ x 且 n ≡ 1 (mod q₀) 求和，每项取 Λ(n)(1 − (n/d))(1/n − 1/x)。减去 log(x)/φ(q₀) 与使余项趋于零的常数，便得到 R<sub>d,q₀</sub>(x)。</p>
       <p>对任意 ε &gt; 0，充分大的 x 满足 <b>R<sub>d,q₀</sub>(x) ≤ x<sup>−½+ε</sup></b>。假设有零点 ρ 的实部大于 ½，就选 ½ &lt; β &lt; Re(ρ)，取 ε = β − ½。判据选取适当的 d，使相关扭曲函数在指定区域内无零点。此时余项变换在 ρ 处的留数由各特征的零点重数之和决定。Landau 型引理把这个留数压到零，各重数都是非负整数，于是 ρ 不可能是零点。</p>
@@ -1930,7 +1937,7 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
       <p>Alessandro Maria Masullo 在《The Music of the Primes》中尝试用迹公式处理数域上的 Hecke <i>L</i> 函数。发布者 Ravi Vakil 后来收到多处问题报告。作者保留了 11 月 20 日的原稿供查阅，表示仍需修订。这一路线有待验证。<a class="proof-ref" href="https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf">原始手稿</a><a class="proof-ref" href="https://sites.google.com/view/tmotp/home">作者更新</a><a class="proof-ref" href="https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/">Vakil 的说明</a></p>
     </details>
     <details><summary>克雷研究所现在如何标记这道题？</summary>
-      <p>截至 2026 年 12 月 6 日，克雷数学研究所把黎曼猜想列为 <span lang="en">Active</span>，尚未宣布颁奖。其规则要求成果在符合条件的渠道发表，此后至少经过两年，并获得国际数学界广泛接受。<a class="proof-ref" href="https://www.claymath.org/millennium/riemann-hypothesis/">题目状态</a><a class="proof-ref" href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">奖金规则</a></p>
+      <p>截至 2026 年 12 月 10 日，克雷数学研究所把黎曼猜想列为 <span lang="en">Active</span>，尚未宣布颁奖。其规则要求成果在符合条件的渠道发表，此后至少经过两年，并获得国际数学界广泛接受。<a class="proof-ref" href="https://www.claymath.org/millennium/riemann-hypothesis/">题目状态</a><a class="proof-ref" href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">奖金规则</a></p>
     </details>
   </div>
 </section>
@@ -2085,7 +2092,7 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
   </script>
 </section>
 </main>
-<footer class="wrap address"><span>数学图志 · 资料核对至 <time datetime="2026-12-06">2026 年 12 月 6 日</time></span><a href="#top">回到开头 ↑</a></footer>
+<footer class="wrap address"><span>数学图志 · 资料核对至 <time datetime="2026-12-10">2026 年 12 月 10 日</time></span><a href="#top">回到开头 ↑</a></footer>
 <script>
 (() => {
   const zeroLabels = ['ρ₁ ≈ ½ + 14.134725i','ρ₂ ≈ ½ + 21.022040i','ρ₃ ≈ ½ + 25.010858i'];

@@ -5461,5 +5461,81 @@
         "result": "报告第 2 至 4 页与起始延迟及 S2S YAAL 并列。相对于上一代，报告描述翻译质量改善、起始等待接近减半。"
       }
     ]
+  },
+  {
+    "id": "nb3-text-rendering",
+    "name": "Text Rendering · 文字渲染",
+    "category": "视觉与多模态",
+    "about": "检查文生图时，图中指定文字能否准确显示。",
+    "example": "生成一张书店海报，逐字写出“周三晚七点，二楼见”，检查字形和标点。",
+    "metric": "单张结果的自动评分，按报告原始小数展示。",
+    "method": "Google 内部文生图任务。自动评分器逐件评价输出，模型卡未公开完整题集及打分提示。",
+    "origin": "https://deepmind.google/models/model-cards/nano-banana-3/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Nano Banana 3（Thinking）",
+        "date": "2026-12-08",
+        "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+        "result": "0.716。同表 Nano Banana 2.1（Thinking）为 0.592。"
+      }
+    ]
+  },
+  {
+    "id": "nb3-transparency",
+    "name": "Transparency · 透明背景",
+    "category": "视觉与多模态",
+    "about": "检查输出图像的透明区域能否满足要求。",
+    "example": "生成透明背景的玻璃杯贴纸，叠到黑色和白色底图上分别检查边缘。",
+    "metric": "单张结果的自动评分，按报告原始小数展示。",
+    "method": "Google 内部文生图任务。自动评分器逐件评价输出，模型卡未公开完整题集及打分提示。",
+    "origin": "https://deepmind.google/models/model-cards/nano-banana-3/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Nano Banana 3（Thinking）",
+        "date": "2026-12-08",
+        "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+        "result": "0.930。同表 Nano Banana 2.1（Thinking）为 0.429。"
+      }
+    ]
+  },
+  {
+    "id": "nb3-layered-svg",
+    "name": "Layered SVG · 分层矢量图",
+    "category": "视觉与多模态",
+    "about": "检查模型生成的分层 SVG 是否符合创作要求。",
+    "example": "绘制一枚可编辑的徽章，把文字、山峰和背景分组，单独隐藏山峰。",
+    "metric": "人工两两偏好比较的 Elo 分。仅在同一评测内比较。",
+    "method": "Google 内部样本。评审并排比较两份输出，再将偏好汇总为 Elo。模型卡未注明 ± 对应的区间定义。",
+    "origin": "https://deepmind.google/models/model-cards/nano-banana-3/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Nano Banana 3（Thinking）",
+        "date": "2026-12-08",
+        "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+        "result": "1093 ± 14。同表未列 Nano Banana 2.1 的该项成绩。"
+      }
+    ]
+  },
+  {
+    "id": "nb3-layer-decomposition",
+    "name": "Layer Decomposition · 图层拆分",
+    "category": "视觉与多模态",
+    "about": "检查模型能否把一张扁平图像分解为可分别编辑的图层。",
+    "example": "把商品海报的背景、商品和文字拆开。单独平移商品后，检查原位置是否仍有残影。",
+    "metric": "人工两两偏好比较的 Elo 分。仅在同一评测内比较。",
+    "method": "Google 内部样本。评审并排比较两份输出，再将偏好汇总为 Elo。模型卡未注明 ± 对应的区间定义。",
+    "origin": "https://deepmind.google/models/model-cards/nano-banana-3/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Nano Banana 3（Thinking）",
+        "date": "2026-12-08",
+        "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+        "result": "1109 ± 24。同表未列 Nano Banana 2.1 的该项成绩。"
+      }
+    ]
   }
 ]

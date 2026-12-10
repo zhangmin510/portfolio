@@ -547,7 +547,7 @@ const hosts = {
     name:'Claude Code',prefix:'/pstack:',origin:'官方适配',url:source+'docs/harness/claude-code.md',
     install:['/plugin marketplace add cursor/plugins','/plugin install pstack@cursor-plugins'],place:'逐条发送插件命令',hint:'在 Claude Code 对话里先添加 Cursor 插件市场，再安装其中的 pstack。每次只发送一条。',
     config:'~/.claude/rules/pstack-models.md',check:'选好实现、判断与评审所用的模型。新开会话，使用带 pstack: 前缀的命令。Cursor 专属的 Bugbot 和自动化步骤可能会跳过。',
-    issue:'在 /plugin 检查 cursor-plugins 市场和已启用的 pstack。第三方市场默认可能未开启自动更新，更新后重新打开对话。'
+    issue:'在 /plugin 检查 cursor-plugins 市场和已启用的 pstack。Claude Code 默认关闭第三方市场的自动更新。只更新一次，可在终端运行 claude plugin update pstack@cursor-plugins。希望持续更新，可在 /plugin → Marketplaces → cursor-plugins 中选 Enable auto-update。更新后重新打开对话。'
   },
   codex:{
     name:'Codex',prefix:'$',origin:'社区镜像 · backnotprop/pstack',url:mirror,
@@ -646,9 +646,9 @@ const cases = [
       ['明确范围','约定导出当前账号有权访问的全部筛选结果，保留排序和时区。先交付小数据量导出，另列超量处理策略。'],
       ['定义数据','列一行样例，约定订单号按文本处理、金额单位、时间格式和列顺序。使用含逗号、换行、引号的字段做边界样本。'],
       ['实现切片','先让一条记录走通查询、序列化和下载，再覆盖跨页查询、空结果与读权限。复用列表现有的鉴权和筛选逻辑。'],
-      ['打开文件','在界面筛选后下载 CSV，重新解析并和查询结果逐行对照。切换到另一测试账号验证数据隔离。']
+      ['打开文件','用 21 条符合条件的订单测试每页 20 条的列表。下载后按 CSV 规则解析，核对 21 个唯一订单号，再用零权限账号复测。带换行的字段仍应计作一条记录。']
     ],
-    prompt:'给订单列表加 CSV 导出。导出当前用户有权看到的全部筛选结果，跨页保留当前排序。先确认列名、时区、金额单位与大数据量边界，再实现。用带逗号和换行的样本实测下载、解析、行数和账号隔离，并附脱敏样例。',
+    prompt:'给订单列表加 CSV 导出。导出当前用户有权看到的全部筛选结果，跨页保留当前排序。先确认列名、时区、金额单位与大数据量边界，再实现。准备每页 20 条、匹配 21 条的样本，含逗号和换行。实测下载，按 CSV 解析后核对 21 个唯一订单号，再测空结果和无权账号，附脱敏样例。',
     checks:['下载结果覆盖筛选后的所有页','特殊字符可以正确往返解析','跨账号数据隔离通过真实权限检查'],
     next:'openspec',why:'如果多个团队都消费这个文件，把字段约定留在版本化规格里。'
   },

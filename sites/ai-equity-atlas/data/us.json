@@ -1,110 +1,110 @@
 {
   "market": "US",
-  "asOf": "2026-12-06",
-  "methodology": "覆盖 17 只 AI、机器人、推理芯片及配套电力基础设施主题基金披露的美国挂牌股票，另据公司官方资料及 SEC 年报补录。年报补录检索 2025-11-21 至 2026-11-20 提交的 10-K / 20-F，按发行人 CIK 匹配挂牌记录，阅读涉及自有 AI 产品、模型、智能体、云和解决方案的上下文后收录。以 Nasdaq Trader 的两个上市目录核对挂牌代码，包括美国挂牌的外国公司存托股。基金成分只匹配美国挂牌证券；公司资料可补充美国挂牌的同一发行人。剔除现金、基金、衍生品及场外证券。电力、核能与机器人主题可能通过上游供应或自动化业务产生间接关联。产业标签为编辑归类。 同一发行人的合资格普通股股类按上市代码分列，并按 SEC CIK 关联。 2026-12-06 截止：12 只基金使用 12 月 4 日持仓，THNQ 使用 12 月 3 日；AIPO、AINF、COOL、CGPT 保留 11 月 20 日持仓。新增 CHPX、DTCR 的持仓关系，量子计算、通信塔与数字基础设施按基金文件纳入。股票和 42 只 ETF 的在市资格按 Nasdaq Trader 12 月 4 日目录核对。11 月的年报筛选窗口保持历史口径。",
+  "asOf": "2026-12-10",
+  "methodology": "覆盖 17 只 AI、机器人、推理芯片及配套电力基础设施主题基金披露的美国挂牌股票，另据公司官方资料及 SEC 年报补录。年报补录检索 2025-11-21 至 2026-11-20 提交的 10-K / 20-F，按发行人 CIK 匹配挂牌记录，阅读涉及自有 AI 产品、模型、智能体、云和解决方案的上下文后收录。以 Nasdaq Trader 的两个上市目录核对挂牌代码，包括美国挂牌的外国公司存托股。基金成分只匹配美国挂牌证券；公司资料可补充美国挂牌的同一发行人。剔除现金、基金、衍生品及场外证券。电力、核能与机器人主题可能通过上游供应或自动化业务产生间接关联。产业标签为编辑归类。 同一发行人的合资格普通股股类按上市代码分列，并按 SEC CIK 关联。 12 月 10 日核对了 17 只基金 12 月 8 至 10 日的持仓。股票和 42 只 ETF 的挂牌资格按 Nasdaq Trader 12 月 9 日目录核对。年报筛选窗口和 SEC 发行人映射保留各自历史日期。",
   "sources": [
     {
       "id": "aiq",
       "title": "Global X AIQ · 人工智能与科技",
-      "url": "https://assets.globalxetfs.com/funds/holdings/aiq_full-holdings_20261204.csv",
-      "asOf": "2026-12-04",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 67 条；境外原股与同发行人 ADR 分别核算。",
+      "url": "https://assets.globalxetfs.com/funds/holdings/aiq_full-holdings_20261209.csv",
+      "asOf": "2026-12-09",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 67 条。境外原股与同发行人 ADR 分别核算。",
       "kind": "fund"
     },
     {
       "id": "botz",
       "title": "Global X BOTZ · 机器人与人工智能",
-      "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261204.csv",
-      "asOf": "2026-12-04",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 26 条；境外原股与同发行人 ADR 分别核算。",
+      "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261209.csv",
+      "asOf": "2026-12-09",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 26 条。境外原股与同发行人 ADR 分别核算。",
       "kind": "fund"
     },
     {
       "id": "arty",
       "title": "iShares ARTY · 未来 AI 与科技",
-      "url": "https://www.ishares.com/us/products/297905/ishares-future-ai-tech-etf/latest-holdings.csv?asOfDate=20261204",
-      "asOf": "2026-12-04",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 29 条；境外原股与同发行人 ADR 分别核算。",
+      "url": "https://www.ishares.com/us/products/297905/ishares-future-ai-tech-etf/latest-holdings.csv?asOfDate=20261208",
+      "asOf": "2026-12-08",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 29 条。境外原股与同发行人 ADR 分别核算。",
       "kind": "fund"
     },
     {
       "id": "bai",
       "title": "iShares BAI · AI 创新与科技",
-      "url": "https://www.ishares.com/us/products/339081/ishares-a-i-innovation-and-tech-active-etf/latest-holdings.csv?asOfDate=20261204",
-      "asOf": "2026-12-04",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 40 条；境外原股与同发行人 ADR 分别核算。",
+      "url": "https://www.ishares.com/us/products/339081/ishares-a-i-innovation-and-tech-active-etf/latest-holdings.csv?asOfDate=20261208",
+      "asOf": "2026-12-08",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 40 条。境外原股与同发行人 ADR 分别核算。",
       "kind": "fund"
     },
     {
       "id": "aipo",
       "title": "Defiance AIPO · AI 与电力基础设施",
       "url": "https://www.defianceetfs.com/aipo-full-holdings/",
-      "asOf": "2026-11-20",
-      "scope": "逐行核对发行商完整持仓，匹配美国交易所挂牌证券 85 条。 本次截止 12 月 6 日，发行方最新持仓栏标为 12 月 7 日，本条仍采用 11 月 20 日历史清单。",
+      "asOf": "2026-12-10",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 85 条。境外原股与同发行人 ADR 分别核算。",
       "kind": "fund"
     },
     {
       "id": "ainf",
       "title": "Defiance AINF · AI 推理芯片",
       "url": "https://www.defianceetfs.com/ainf-full-holdings/",
-      "asOf": "2026-11-20",
-      "scope": "逐行核对发行商完整持仓，匹配美国交易所挂牌证券 14 条。 本次截止 12 月 6 日，发行方最新持仓栏标为 12 月 7 日，本条仍采用 11 月 20 日历史清单。",
+      "asOf": "2026-12-10",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 14 条。境外原股与同发行人 ADR 分别核算。",
       "kind": "fund"
     },
     {
       "id": "robt",
       "title": "First Trust ROBT · 人工智能与机器人",
       "url": "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=ROBT",
-      "asOf": "2026-12-04",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 72 条；境外原股与同发行人 ADR 分别核算。",
+      "asOf": "2026-12-08",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 72 条。境外原股与同发行人 ADR 分别核算。",
       "kind": "fund"
     },
     {
       "id": "fai",
       "title": "First Trust FAI · 彭博人工智能",
       "url": "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAI",
-      "asOf": "2026-12-04",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 40 条；境外原股与同发行人 ADR 分别核算。",
+      "asOf": "2026-12-08",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 40 条。境外原股与同发行人 ADR 分别核算。",
       "kind": "fund"
     },
     {
       "id": "chat",
       "title": "Roundhill CHAT · 生成式 AI",
-      "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12032026.csv",
-      "asOf": "2026-12-04",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 30 条；境外原股与同发行人 ADR 分别核算。按文件内 12/04/2026 与 Account 区分各基金。",
+      "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12092026.csv",
+      "asOf": "2026-12-10",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 29 条。境外原股与同发行人 ADR 分别核算。文件内日期为 12/10/2026，按 Account 区分不同基金。",
       "kind": "fund"
     },
     {
       "id": "humn",
       "title": "Roundhill HUMN · 人形机器人",
-      "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12032026.csv",
-      "asOf": "2026-12-04",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 6 条；境外原股与同发行人 ADR 分别核算。按文件内 12/04/2026 与 Account 区分各基金。",
+      "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12092026.csv",
+      "asOf": "2026-12-10",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 6 条。境外原股与同发行人 ADR 分别核算。文件内日期为 12/10/2026，按 Account 区分不同基金。",
       "kind": "fund"
     },
     {
       "id": "thnq",
       "title": "ROBO Global THNQ · 人工智能",
       "url": "https://www.roboglobaletfs.com/thnq",
-      "asOf": "2026-12-03",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 49 条；境外原股与同发行人 ADR 分别核算。",
+      "asOf": "2026-12-08",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 49 条。境外原股与同发行人 ADR 分别核算。",
       "kind": "fund"
     },
     {
       "id": "nasdaq-listed",
       "title": "Nasdaq Trader · 纳斯达克挂牌名录",
       "url": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
-      "asOf": "2026-12-04",
-      "scope": "按代码核对证券名称、交易市场与证券类型。 目录印记 File Creation Time: 1204202621:32，排除 Test Issue，并按 ETF 标识区分证券。",
+      "asOf": "2026-12-09",
+      "scope": "按代码核对证券名称、交易市场与证券类型。 目录印记 File Creation Time: 1209202621:31，排除 Test Issue，并按 ETF 标识区分证券。",
       "kind": "exchange"
     },
     {
       "id": "other-listed",
       "title": "Nasdaq Trader · 其他美国交易所挂牌名录",
       "url": "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
-      "asOf": "2026-12-04",
-      "scope": "按代码核对纽约证交所等美国交易所的证券名称、市场与证券类型。 目录印记 File Creation Time: 1204202621:32，排除 Test Issue，并按 ETF 标识区分证券。",
+      "asOf": "2026-12-09",
+      "scope": "按代码核对纽约证交所等美国交易所的证券名称、市场与证券类型。 目录印记 File Creation Time: 1209202621:31，排除 Test Issue，并按 ETF 标识区分证券。",
       "kind": "exchange"
     },
     {
@@ -1103,49 +1103,49 @@
       "id": "rbtx",
       "kind": "fund",
       "title": "iShares RBTX · 机器人及相关技术",
-      "url": "https://www.ishares.com/us/products/354128/ishares-future-robotics-and-related-technologies-active-etf/latest-holdings.csv?asOfDate=20261204",
-      "asOf": "2026-12-04",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 27 条；境外原股与同发行人 ADR 分别核算。"
+      "url": "https://www.ishares.com/us/products/354128/ishares-future-robotics-and-related-technologies-active-etf/latest-holdings.csv?asOfDate=20261208",
+      "asOf": "2026-12-08",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 27 条。境外原股与同发行人 ADR 分别核算。"
     },
     {
       "id": "cool",
       "kind": "fund",
       "title": "VegaShares COOL · 热管理、冷却与供电",
       "url": "https://vegasharesetfs.com/download/holdings/COOL",
-      "asOf": "2026-11-20",
-      "scope": "从基金完整持仓逐行核对，匹配美国挂牌普通股或存托股 8 条；剔除境外股票、现金、基金与掉期合约。 本次截止 12 月 6 日，发行方最新持仓栏标为 12 月 7 日，本条仍采用 11 月 20 日历史清单。"
+      "asOf": "2026-12-10",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 8 条。境外原股与同发行人 ADR 分别核算。日期据管理人基金页的前十大持仓，并比对同日下载的完整持仓文件，剔除现金、基金和掉期合约。"
     },
     {
       "id": "cgpt",
       "kind": "fund",
       "title": "VegaShares CGPT · 推理基础设施",
       "url": "https://vegasharesetfs.com/download/holdings/CGPT",
-      "asOf": "2026-11-20",
-      "scope": "从基金完整持仓逐行核对，匹配美国挂牌普通股或存托股 10 条；剔除境外股票、现金、基金与掉期合约。 本次截止 12 月 6 日，发行方最新持仓栏标为 12 月 7 日，本条仍采用 11 月 20 日历史清单。"
+      "asOf": "2026-12-10",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 10 条。境外原股与同发行人 ADR 分别核算。日期据管理人基金页的前十大持仓，并比对同日下载的完整持仓文件，剔除现金、基金和掉期合约。"
     },
     {
       "id": "tcai",
       "kind": "fund",
       "title": "Tortoise TCAI · AI 基础设施",
       "url": "https://tortoisecapital.com/etf/tortoise-ai-infrastructure-etf/#holdings",
-      "asOf": "2026-12-04",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 39 条；境外原股与同发行人 ADR 分别核算。"
+      "asOf": "2026-12-09",
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 37 条。境外原股与同发行人 ADR 分别核算。"
     },
     {
       "id": "chpx",
       "title": "Global X CHPX · AI 芯片与量子计算",
-      "url": "https://assets.globalxetfs.com/funds/holdings/chpx_full-holdings_20261204.csv",
-      "asOf": "2026-12-04",
+      "url": "https://assets.globalxetfs.com/funds/holdings/chpx_full-holdings_20261209.csv",
+      "asOf": "2026-12-09",
       "kind": "fund",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 35 条；境外原股与同发行人 ADR 分别核算。"
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 35 条。境外原股与同发行人 ADR 分别核算。"
     },
     {
       "id": "dtcr",
       "title": "Global X DTCR · 数据中心与数字基建",
-      "url": "https://assets.globalxetfs.com/funds/holdings/dtcr_full-holdings_20261204.csv",
-      "asOf": "2026-12-04",
+      "url": "https://assets.globalxetfs.com/funds/holdings/dtcr_full-holdings_20261209.csv",
+      "asOf": "2026-12-09",
       "kind": "fund",
-      "scope": "逐行核对发行机构该期持仓，以 12 月 4 日交易所目录匹配美国挂牌股票 19 条；境外原股与同发行人 ADR 分别核算。"
+      "scope": "逐行核对基金披露，以 12 月 9 日交易所目录匹配美国挂牌股票 19 条。境外原股与同发行人 ADR 分别核算。"
     },
     {
       "id": "ipo-ant",
@@ -1162,6 +1162,14 @@
       "url": "https://www.sec.gov/Archives/edgar/data/874761/000114036126046491/ef20086799_8k.htm",
       "asOf": "2026-12-02",
       "scope": "12 月 2 日公告 NYSE 已提交 Form 25；12 月 4 日挂牌目录不含 AES 普通股，本期在市样本不再计入。"
+    },
+    {
+      "id": "apld-delta",
+      "kind": "company",
+      "title": "Applied Digital · Delta Forge 1 建设融资",
+      "url": "https://ir.applieddigital.com/news-events/press-releases/detail/168/applied-digital-announces-pricing-of-1-49-billion-of",
+      "asOf": "2026-12-08",
+      "scope": "子公司公布 14.9 亿美元优先担保票据的定价，募集款拟部分用于路易斯安那州单栋 150 MW 关键 IT 负载设施的开发和建设。"
     }
   ],
   "companies": [
@@ -1614,7 +1622,7 @@
       "segments": [
         "数字基础设施"
       ],
-      "detail": "Global X DTCR 的 12 月 4 日持仓列入该挂牌证券，归入数字基础设施主题。",
+      "detail": "Global X DTCR 的 12 月 9 日持仓列入该挂牌证券，归入数字基础设施主题。",
       "sources": [
         "other-listed",
         "sec-issuers",
@@ -1689,7 +1697,8 @@
         "chat",
         "nasdaq-listed",
         "rbtx",
-        "aiq"
+        "aiq",
+        "aipo"
       ],
       "segments": [
         "大语言模型",
@@ -1722,8 +1731,9 @@
       "ticker": "APLD",
       "venue": "Nasdaq",
       "sector": "infra",
-      "detail": "通过数据中心与托管环节纳入 Defiance AIPO 的 AI 与电力基础设施主题组合；关联依据为基金持仓。",
+      "detail": "开发和运营 AI 数据中心。12 月 8 日披露 Delta Forge 1 的建设融资安排，其中一个单体的规划关键 IT 负载为 150 MW。",
       "sources": [
+        "apld-delta",
         "aipo",
         "nasdaq-listed",
         "tcai",
@@ -2261,7 +2271,7 @@
       "segments": [
         "数字基础设施"
       ],
-      "detail": "Global X DTCR 的 12 月 4 日持仓列入该挂牌证券，归入数字基础设施主题。",
+      "detail": "Global X DTCR 的 12 月 9 日持仓列入该挂牌证券，归入数字基础设施主题。",
       "sources": [
         "other-listed",
         "sec-issuers",
@@ -3174,8 +3184,7 @@
       "detail": "通过电力基础设施环节纳入 Defiance AIPO 的 AI 与电力基础设施主题组合；关联依据为基金持仓。",
       "sources": [
         "aipo",
-        "nasdaq-listed",
-        "tcai"
+        "nasdaq-listed"
       ],
       "segments": [
         "电力基础设施"
@@ -3552,7 +3561,8 @@
       "detail": "业务归于企业软件环节。First Trust FAI 将其列入主题基金持仓。",
       "sources": [
         "fai",
-        "nasdaq-listed"
+        "nasdaq-listed",
+        "bai"
       ],
       "segments": [
         "企业软件"
@@ -3882,7 +3892,7 @@
       "segments": [
         "量子计算"
       ],
-      "detail": "Global X CHPX 的 12 月 4 日持仓列入该挂牌证券，归入量子计算主题。",
+      "detail": "Global X CHPX 的 12 月 9 日持仓列入该挂牌证券，归入量子计算主题。",
       "sources": [
         "nasdaq-listed",
         "sec-issuers",
@@ -4168,7 +4178,7 @@
       "segments": [
         "AI 半导体与量子计算主题样本"
       ],
-      "detail": "Global X CHPX 的 12 月 4 日持仓列入该挂牌证券，归入AI 半导体与量子计算主题样本主题。",
+      "detail": "Global X CHPX 的 12 月 9 日持仓列入该挂牌证券，归入AI 半导体与量子计算主题。",
       "sources": [
         "nasdaq-listed",
         "sec-issuers",
@@ -4324,8 +4334,7 @@
       "detail": "旗下 Airedale 为数据中心提供冷却设备及工程解决方案。",
       "sources": [
         "product-mod",
-        "other-listed",
-        "tcai"
+        "other-listed"
       ],
       "segments": [
         "液冷",
@@ -4422,7 +4431,6 @@
         "aiq",
         "arty",
         "bai",
-        "chat",
         "fai",
         "robt",
         "thnq",
@@ -5259,7 +5267,8 @@
         "fai",
         "robt",
         "filing-pltr",
-        "nasdaq-listed"
+        "nasdaq-listed",
+        "chat"
       ],
       "segments": [
         "企业 AI",
@@ -5311,7 +5320,7 @@
       "segments": [
         "芯片与互联"
       ],
-      "detail": "Global X CHPX 的 12 月 4 日持仓列入该挂牌证券，归入芯片与互联主题。",
+      "detail": "Global X CHPX 的 12 月 9 日持仓列入该挂牌证券，归入芯片与互联主题。",
       "sources": [
         "nasdaq-listed",
         "sec-issuers",
@@ -5462,7 +5471,7 @@
       "segments": [
         "量子计算"
       ],
-      "detail": "Global X CHPX 的 12 月 4 日持仓列入该挂牌证券，归入量子计算主题。",
+      "detail": "Global X CHPX 的 12 月 9 日持仓列入该挂牌证券，归入量子计算主题。",
       "sources": [
         "nasdaq-listed",
         "sec-issuers",
@@ -5518,7 +5527,7 @@
       "segments": [
         "量子计算"
       ],
-      "detail": "Global X CHPX 的 12 月 4 日持仓列入该挂牌证券，归入量子计算主题。",
+      "detail": "Global X CHPX 的 12 月 9 日持仓列入该挂牌证券，归入量子计算主题。",
       "sources": [
         "nasdaq-listed",
         "sec-issuers",
@@ -5602,7 +5611,7 @@
       "segments": [
         "量子计算"
       ],
-      "detail": "Global X CHPX 的 12 月 4 日持仓列入该挂牌证券，归入量子计算主题。",
+      "detail": "Global X CHPX 的 12 月 9 日持仓列入该挂牌证券，归入量子计算主题。",
       "sources": [
         "nasdaq-listed",
         "sec-issuers",
@@ -5775,7 +5784,7 @@
       "segments": [
         "数字基础设施"
       ],
-      "detail": "Global X DTCR 的 12 月 4 日持仓列入该挂牌证券，归入数字基础设施主题。",
+      "detail": "Global X DTCR 的 12 月 9 日持仓列入该挂牌证券，归入数字基础设施主题。",
       "sources": [
         "nasdaq-listed",
         "sec-issuers",
@@ -5895,7 +5904,6 @@
         "aiq",
         "arty",
         "bai",
-        "chat",
         "fai",
         "thnq",
         "nasdaq-listed",
@@ -6531,7 +6539,6 @@
       "detail": "业务归于互联网应用环节。Global X AIQ 将其列入主题基金持仓。",
       "sources": [
         "aiq",
-        "bai",
         "other-listed"
       ],
       "segments": [
@@ -6630,7 +6637,7 @@
       "segments": [
         "数字基础设施"
       ],
-      "detail": "Global X DTCR 的 12 月 4 日持仓列入该挂牌证券，归入数字基础设施主题。",
+      "detail": "Global X DTCR 的 12 月 9 日持仓列入该挂牌证券，归入数字基础设施主题。",
       "sources": [
         "nasdaq-listed",
         "sec-issuers",

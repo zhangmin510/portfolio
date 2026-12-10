@@ -174,7 +174,7 @@ h1,h2,h3,h4,p,figure,ol,ul,dl,dd{margin:0}button,a,input,summary{touch-action:ma
 <div class="ai-work"><div><ol class="actions"><li><strong>加一条临时音轨</strong>在剪映草稿加入试读台词，每句分一段，选文本朗读和可用的预设音色，标注“试读”。将第二句放到末镜。</li><li><strong>和空镜一起听</strong>把台词摆到秀姨推回照片之后，尾音落下再留两秒。听起来太赶就先调停顿。</li><li><strong>用实录验收</strong>粗剪定节奏后换回演员实录，检查口型、呼吸和尾音。进入正片的合成声音另登记音色许可和标识。</li></ol></div>
 <div class="ai-script"><div class="ai-script-head"><strong>《底片未取》操作示例</strong><button type="button" data-copy="prompt-sound">复制试读台词</button></div><p id="prompt-sound" class="ai-prompt">二十七号，还能取吗？
 你只看了第一格。</p><span class="copy-status" aria-live="polite"></span><p class="ai-accept"><strong>怎样算做对了</strong>同一条试读做两个剪辑版本：说完就切黑，或静候两秒再切。让同伴选更想点开第二集的那一版。</p></div></div>
-<p><strong>按画面配音。</strong>11 月 30 日发布的 Seed Audio 1.5 可以参考视频，生成贴合画面节奏的对白和音效。拿镜 04 的递票动作试一次，分别导出人声和纸张声，检查拟音是否盖住下一句台词。<a href="https://seed.bytedance.com/zh/seedaudio1_5" target="_blank" rel="noopener noreferrer">Seed Audio 1.5 项目页</a></p>
+<p><strong>按画面配音。</strong>11 月 30 日发布的 Seed Audio 1.5 可以参考视频，生成贴合画面节奏的对白和音效。拿镜 01 的递票动作试一次，分别导出人声和纸张声，检查拟音是否盖住下一句台词。<a href="https://seed.bytedance.com/zh/seedaudio1_5" target="_blank" rel="noopener noreferrer">Seed Audio 1.5 项目页</a></p>
 <footer><p><strong>交付前</strong>　交付带临时音轨的内部粗剪和替换记录。试读用预设音色；如需模仿特定真人声音，先取得针对声音使用方式的授权。</p><p class="ai-source"><a href="https://www.capcut.cn/" target="_blank" rel="noopener noreferrer">打开剪映 ↗</a>　<a href="https://docs.volcengine.com/docs/doubao-voice/model-list?lang=zh" target="_blank" rel="noopener noreferrer">豆包语音产品与模型 ↗</a></p></footer>
 </article><article class="ai-panel" data-ai-panel="edit" id="ai-edit" hidden>
 <header><p class="kicker">后期　/　剪映</p><h3>让剪映先听写，再逐句对回演员原声</h3><p class="ai-model">软件内置字幕识别</p><p>已经拍到真人对白，就在剪映中处理。现场只有环境声的镜头保留安静，字幕根据实际发音和交付要求调整。</p></header>
@@ -191,7 +191,7 @@ h1,h2,h3,h4,p,figure,ol,ul,dl,dd{margin:0}button,a,input,summary{touch-action:ma
 记录：实际模型ID｜参考文件版本｜生成次数与费用｜成品位置｜导演通过或退回原因</p><span class="copy-status" aria-live="polite"></span><p class="ai-accept"><strong>怎样算做对了</strong>EP01_S04 先交给图片模型。导演通过后才把图片作为镜头参考转到下一环节。模型版本、费用、生成时间和权利证明随该镜号归档。</p></div></div>
 <div class="ai-compare"><h4>同一镜头怎样比选型号？</h4>
 <ul><li><strong>文本。</strong>把同一场戏交给 Seed 2.1 Lite 和 Pro，各查一次道具连续性。用已知的三处问题对照漏报、误报和费用，再决定批量用哪款。</li>
-<li><strong>视频。</strong>首轮可用 Seedance 2.5 Flash 试跑低分辨率预演。需要更高画质时，再用同一张首帧和同一提示词试 Seedance 2.5，重点看递票方向与手指是否稳定。</li>
+<li><strong>视频。</strong>按<a href="https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=zh" target="_blank" rel="noopener noreferrer">火山引擎视频生成服务的规格</a>，Seedance 2.5 Flash 可选 480p 或 720p，Seedance 2.5 最高支持 4K。先用 720p 核对递票方向与手指动作，再固定首帧和提示词，试一段更高分辨率的画面。实际可选档位看所用入口。</li>
 <li><strong>记账。</strong>用这批实际费用除以人工通过的镜头数。例如 6 镜各试 2 版就是 12 次生成；若全部退回，先改提示词或改实拍，再追加预算。</li></ul></div>
 <footer><p><strong>交付前</strong>　先确认火山方舟账号的开通状态、权限与计费。应用会员和云端调用分别核对。把 API 密钥保存在团队服务端。</p><p class="ai-source"><a href="https://docs.volcengine.com/docs/ark/model-list?lang=zh" target="_blank" rel="noopener noreferrer">火山方舟模型列表 ↗</a>　<a href="https://console.volcengine.com/ark/region%3Acn-beijing/docs/create-video-generation-task-api" target="_blank" rel="noopener noreferrer">视频生成任务 API ↗</a>　<a href="https://seed.bytedance.com/zh/models" target="_blank" rel="noopener noreferrer">字节 Seed 模型目录 ↗</a></p></footer>
 </article>
@@ -200,9 +200,11 @@ h1,h2,h3,h4,p,figure,ol,ul,dl,dd{margin:0}button,a,input,summary{touch-action:ma
 <article><h3>内部预演</h3><p>把参考图、动镜和试读单独存放。交给剪辑时写清是否入片，用演员实录替换临时轨。保留使用的工具、模型、提示词和版本。</p></article>
 <article><h3>成片含生成素材</h3><p>逐集记录生成片段的时间码和来源，核对肖像、音色、参考图、音乐及输出的使用许可。向发行方说明制作方式，确认申报类别、每集标识位置和平台声明方式。</p></article>
 <article><h3>AI 剧或特定征稿</h3><p>全剧主要由 AI 生成时，按 AI 剧的投资分类向合作方核对。征稿另有人工创作要求的，先读当期规则，再决定能把 AI 用在哪一步。</p></article></div>
+<p><strong>先核算整部剧的总投资。</strong>按南京市文旅局刊载的分类说明，一般题材 AI 微短剧低于 30 万元按三类，由符合条件的播出单位审核并标节目编号。满 30 万元、不足 80 万元按二类，需取得批准文件。满 80 万元或以特殊题材为主要剧情，按一类办理备案公示和发行许可。真人剧的金额分界另见<a href="#rules">开机前分类表</a>。</p>
+<p><strong>试算一笔预算。</strong>一般题材 AI 剧原预算 28 万元，追加 3 万元配音后总额 31 万元，跨到二类。制片人应在追加时联系发行方复核报审路径，并调整排期。真人实拍混合生成镜头的项目，先向主管部门确认类别。</p>
 <p>《微短剧发展管理办法》第三十四条要求使用 AI 生成、制作的微短剧在每集明显位置添加提示标识。公开发布生成合成内容时，主动声明并使用平台标识功能，保留已有标识。</p>
 <p><a href="https://www.nrta.gov.cn/art/2026/7/31/art_113_73785.html" target="_blank" rel="noopener noreferrer">广电总局第16号令 ↗</a>　<a href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm" target="_blank" rel="noopener noreferrer">网信办等四部门标识办法 ↗</a>　<a href="https://wlj.nanjing.gov.cn/whyw/202609/t20260902_5904082.html" target="_blank" rel="noopener noreferrer">真人与 AI 剧分类金额 ↗</a>　<a href="https://video.caixin.com/shortdramas/" target="_blank" rel="noopener noreferrer">定向征稿的人工创作要求示例 ↗</a></p></div></details>
-<p class="ai-stamp">工具与模型资料核对至 2026 年 12 月 6 日。卡片按公开产品能力编写，账号内可选版本和用量以相应入口为准。<a href="/panoramas/hongguo-short-drama/production-kit.md" download="红果短剧制作练习资料包.md">下载含 AI 练习的工作表 ↓</a></p>
+<p class="ai-stamp">生成模型与预演规格核对至 2026 年 12 月 10 日。卡片按公开产品能力编写，账号内可选版本和用量以相应入口为准。<a href="/panoramas/hongguo-short-drama/production-kit.md" download="红果短剧制作练习资料包.md">下载含 AI 练习的工作表 ↓</a></p>
 </div></section>
 <section id="case" class="sec"><div class="frame">
 <div class="case-intro"><div><p class="eyebrow">CASE STUDY　/　原创教学案例</p><h2>《底片未取》</h2><p class="sub">照相馆的最后一个客人，来取一张等了多年的照片。</p></div><div class="case-meta"><span><b>03</b> 集练习</span><span><b>02</b> 位演员</span><span><b>01</b> 处场景</span></div></div>
@@ -344,7 +346,7 @@ h1,h2,h3,h4,p,figure,ol,ul,dl,dd{margin:0}button,a,input,summary{touch-action:ma
 
 <div class="kit" id="kit"><div><h3>把手册带到片场</h3><p class="sub">保存八步流程长图，或下载可填写的项目卡、分镜、预算、AI 提示词及上线验收表。<a href="/panoramas/hongguo-short-drama/field-map.html">A4 单页打印版 ↗</a></p></div><div class="kit-links"><a class="btn" href="/panoramas/hongguo-short-drama/field-map.png" download="红果短剧制作全景图.png"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> 流程长图</a><a class="btn primary" href="/panoramas/hongguo-short-drama/production-kit.md" download="红果短剧制作练习资料包.md"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> 制片工作表</a></div></div>
 </div></section></main>
-<footer class="foot"><div class="frame"><span>真人微短剧独立制作指南 · 监管与制作工具资料核对至 2026 年 12 月 6 日</span><a href="#main-content">回到开头 ↑</a></div></footer>
+<footer class="foot"><div class="frame"><span>真人微短剧独立制作指南 · 审核分类与交付示例更新于 2026 年 12 月 10 日</span><a href="#main-content">回到开头 ↑</a></div></footer>
 <script>
 (() => {
   function install() {

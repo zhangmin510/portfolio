@@ -1448,7 +1448,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       </p>
       <h3>多几条长请求，要多留多少显存？</h3>
       <p class="lab-instruction">
-        固定 32 个查询头，比较共享 KV 头与逐头保存两种配置，再改变并发数和已缓存长度。
+        先保留默认的 8 条请求，把共同前缀调到 50%。再将并发数降为 1，看看共享还能省多少显存。
       </p>
       <label class="lab-row"
         ><span class="lab-marker">注意力配置</span
@@ -1483,6 +1483,13 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
           max="32"
           value="8"
       /></label>
+      <label class="lab-row">
+        <span class="lab-marker">共同前缀占比
+          <output id="lab-kv-prefix-out" for="lab-kv-prefix">0%</output>
+        </span>
+        <input id="lab-kv-prefix" class="lab-range" aria-label="共同前缀占比"
+          type="range" min="0" max="100" step="5" value="0" />
+      </label>
       <details class="lab-details">
         <summary>展开参数与推导</summary>
         <p>
@@ -1494,8 +1501,13 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
           字节</span
         >
         <p>
-          估算对象为所有层的 KV 张量，未计模型权重、临时工作区、分页碎片或跨请求前缀复用。改变 KV
-          头数代表选择另一种模型架构。
+          假设请求都在同一个缓存池里，使用相同模型，只有开头一段 token 完全相同。
+          公共部分按 16 个 token 一块向下取整，完整块只存一次，其余位置各自保存。
+        </p>
+        <span class="lab-equation">实际存储位置数 = 共同前缀长度 + 并发数 ×（序列长度 − 共同前缀长度）</span>
+        <p>
+          默认 8 条请求各有 4,096 个 token。共享一半时只需保存 18,432 个位置，KV 张量从 4 GiB 降至 2.25 GiB。
+          这里固定 32 个查询头，未计模型权重、工作区和缓存管理开销。共享能减少重复存储，生成新 token 时仍要读取前缀。
         </p>
       </details>
     </div>
@@ -1706,9 +1718,15 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     function kv() {
       const heads = read('kv-heads'),
         length = read('kv-length') * 1024,
-        batch = read('kv-batch');
+        batch = read('kv-batch'),
+        share = read('kv-prefix');
+      const prefix = Math.floor((length * share) / 1600) * 16;
       const perToken = 2 * 32 * heads * 128 * 2;
-      const used = (perToken * length * batch) / 2 ** 30;
+      const perSequence = (perToken * length) / 2 ** 30;
+      const used = (perToken * (prefix + (length - prefix) * batch)) / 2 ** 30;
+      const saved = perSequence * batch - used;
+      show('kv-prefix-out', share + '%');
+      find('kv-prefix').setAttribute('aria-valuetext', share + '%，按整块复用 ' + num(prefix) + ' token');
       const capacityAt32Heads = (used * 32) / heads;
       show('kv-length-out', num(length) + ' token');
       find('kv-length').setAttribute('aria-valuetext', num(length) + ' token');
@@ -1718,13 +1736,14 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         'kv-note',
         '所有层每个 token 占 ' +
           num(perToken / 1024) +
-          ' KiB，单条序列占 ' +
-          num(used / batch, 3) +
-          ' GiB。',
+          ' KiB。单条独占 ' + num(perSequence, 3) + ' GiB。' +
+          (batch === 1
+            ? '目前只有一条请求，没有其他请求可共享。'
+            : '按整块共享前 ' + num(prefix) + ' 个 token，较各自保存节省 ' + num(saved, 4) + ' GiB。'),
       );
       show(
         'kv-cap',
-        '相同序列长度和并发数下，32 头 MHA 占 ' +
+        '按相同前缀比例、长度和并发数，32 个 KV 头的 MHA 占 ' +
           num(capacityAt32Heads, 2) +
           ' GiB，当前配置占其 ' +
           num((heads / 32) * 100, 3) +
@@ -1846,7 +1865,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
   })();
 </script>
 </section>
-<section id="about" class="block about"><div><p class="section-kicker">COLOPHON</p><h2 class="section-title">关于本书</h2></div><div><h3>《深入理解 AI Infra：量化分析与系统设计》</h3><p>李博杰著。原书从模型的计算量、数据量和依赖关系出发，估算硬件能达到的上限，再用这些约束解释推理与训练系统的设计。</p><p>本页收录简体中文前言与十二章，以作者 2026 年 12 月 4 日发布的简体中文 EPUB 为底本。网页重排了正文与插图，并增写了各章导读、自测及三个教学实验。本版第 8 章订正了前缀复用的重算区间，第 10 章分开计算超节点内与跨副本的通信量。</p><div class="citations"><a href="https://github.com/bojieli/ai-infra-book/tree/3567eb3750b4f0d37f95e7b24540d4a775d89c54">原书仓库</a><a href="https://bojieli.github.io/ai-infra-book/">作者在线版</a><a href="https://github.com/bojieli/ai-infra-book/releases/tag/build-20261204-213112">PDF 与 EPUB</a></div><button type="button" class="download" id="download">下载离线 HTML</button> <span id="download-status" role="status"></span><details class="license"><summary>版权与 Apache 2.0 许可</summary><p>原书原创正文、配图及配套代码版权归 Copyright © 2026 Bojie Li（李博杰）所有，适用 Apache License 2.0。第三方材料依各自的署名与许可。各章保留原书引文和脚注。</p><pre>                                 Apache License
+<section id="about" class="block about"><div><p class="section-kicker">COLOPHON</p><h2 class="section-title">关于本书</h2></div><div><h3>《深入理解 AI Infra：量化分析与系统设计》</h3><p>李博杰著。原书从模型的计算量、数据量和依赖关系出发，估算硬件能达到的上限，再用这些约束解释推理与训练系统的设计。</p><p>本页收录简体中文前言与十二章，以作者 2026 年 12 月 4 日发布的简体中文 EPUB 为底本。网页重排了正文与插图，并增写了各章导读、自测及三个教学实验。本版第 8 章订正了前缀复用的重算区间，第 10 章分开计算超节点内与跨副本的通信量。</p><p>2026 年 12 月 10 日，网页版为第 8 章增补共同前缀实验。可以改变请求之间复用的 token 比例，和每条请求独占缓存时的显存用量做对照。原书正文及版本保持不变。</p><div class="citations"><a href="https://github.com/bojieli/ai-infra-book/tree/3567eb3750b4f0d37f95e7b24540d4a775d89c54">原书仓库</a><a href="https://bojieli.github.io/ai-infra-book/">作者在线版</a><a href="https://github.com/bojieli/ai-infra-book/releases/tag/build-20261204-213112">PDF 与 EPUB</a></div><button type="button" class="download" id="download">下载离线 HTML</button> <span id="download-status" role="status"></span><details class="license"><summary>版权与 Apache 2.0 许可</summary><p>原书原创正文、配图及配套代码版权归 Copyright © 2026 Bojie Li（李博杰）所有，适用 Apache License 2.0。第三方材料依各自的署名与许可。各章保留原书引文和脚注。</p><pre>                                 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
 

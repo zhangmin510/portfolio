@@ -1241,6 +1241,7 @@
           <h3>交互式法案成法 8 步引擎（切换不同议事通道）</h3>
           <div class="timeline-tabs" style="margin-bottom:0;" role="group" aria-label="立法场景切换">
             <button type="button" class="tab-btn active" onclick="setBillScenario('standard', this)">标准立法路径</button>
+            <button type="button" class="tab-btn" onclick="setBillScenario('suspension', this)">众院暂停规则 · 12 月 9 日实票</button>
             <button type="button" class="tab-btn" onclick="setBillScenario('filibuster', this)">参院冗长辩论 (60票门槛)</button>
             <button type="button" class="tab-btn" onclick="setBillScenario('reconciliation', this)">预算和解快车道 (51票)</button>
             <button type="button" class="tab-btn" onclick="setBillScenario('veto', this)">总统否决与 2/3 推翻</button>
@@ -1261,12 +1262,12 @@
           <div class="pipe-step active-step" data-step="3">
             <div class="pipe-num">3</div>
             <h4>院会排期与辩论</h4>
-            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">众院由规则委员会定辩论规则；参院须先通过程序性动议并协调辩论限制。</p>
+            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">众院可由规则委员会提出特别规则，也可表决暂停规则动议。参院可通过一致同意协议安排辩论。</p>
           </div>
           <div class="pipe-step active-step" data-step="4">
             <div class="pipe-num">4</div>
             <h4>首次全院表决</h4>
-            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">众院简单多数 (218 票满员过半) 通过后，送交另一院重复审议流程。</p>
+            <p class="text-secondary" style="font-size:0.86rem; margin-top:4px;">普通法案通常按投票者简单多数决定。众院采用暂停规则程序时，门槛提高至三分之二。</p>
           </div>
           <div class="pipe-step active-step" data-step="5">
             <div class="pipe-num">5</div>
@@ -1290,7 +1291,7 @@
           </div>
         </div>
         <div class="scenario-note" id="scenarioNote">
-          <strong>当前视角 · 标准立法路径：</strong> 任何联邦法律必须由众议院和参议院以<strong>一字不差</strong>的文本分别表决通过，并送交总统签署或经两院 2/3 推翻否决后才能正式生效。
+          <strong>当前视角 · 标准立法路径：</strong> 两院通过<strong>完全一致</strong>的法案文本后送交总统。总统可以签署或否决。在国会仍能接收退回法案的情况下，总统十天内（不含星期日）未签署也未退回，法案也会成为法律。
         </div>
       </div>
 
@@ -1542,7 +1543,12 @@
       standard: {
         active: [1,2,3,4,5,6,7,8],
         special: [],
-        note: '<strong>当前视角 · 标准立法路径：</strong> 任何联邦法律必须由众议院和参议院以<strong>一字不差</strong>的文本分别表决通过，并送交总统签署或经两院 2/3 推翻否决后才能正式生效。'
+        note: '<strong>当前视角 · 标准立法路径：</strong> 两院通过<strong>完全一致</strong>的法案文本后送交总统。总统可以签署或否决。在国会仍能接收退回法案的情况下，总统十天内（不含星期日）未签署也未退回，法案也会成为法律。'
+      },
+      suspension: {
+        active: [1,2],
+        special: [3,4],
+        note: '<strong>为什么 242 票赞成仍没过？</strong> 依<a href="https://democrats-rules.house.gov/sites/evo-subsites/democrats-rules.house.gov/files/documents/119-House-Rules-01072025.pdf#page=31">众院规则第十五条</a>，暂停规则动议的辩论限时 40 分钟。达到法定人数后，赞成票须占赞成与反对票合计的至少三分之二。2026 年 12 月 9 日，<a href="https://clerk.house.gov/evs/2026/roll345">H.R. 11236</a> 有 242 人赞成、177 人反对，另 1 人仅报到。419 张有效票至少需要 280 票，未通过。随后<a href="https://clerk.house.gov/evs/2026/roll346">H.R. 11235</a> 获 296 票赞成、126 票反对，超过 422 张有效票所需的 282 票，完成众院表决。'
       },
       filibuster: {
         active: [1,2,3,4,6,7,8],

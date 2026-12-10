@@ -7,14 +7,14 @@
     "provider": "未来资产环球投资（香港）",
     "venue": "HKEX",
     "theme": "机器人",
-    "detail": "覆盖中国机器人、自动化与人工智能产业。港交所 12 月 4 日主板交易日报已列示该 ETF 代码。管理人 12 月 3 日的逐日持仓表列出 38 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
+    "detail": "覆盖中国机器人、自动化与人工智能产业。港交所 12 月 9 日主板交易日报已列示该 ETF 代码。管理人 12 月 9 日的逐日持仓表列出 38 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
     "url": "https://www.globalxetfs.com.hk/funds/global-x-china-robotics-ai-etf/",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-09",
     "benchmark": "FactSet China Robotics and Artificial Intelligence Index",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
     "holdingsUrl": "https://www.globalxetfs.com.hk/funds/global-x-china-robotics-ai-etf/#Holdings",
-    "holdingsAsOf": "2026-12-03",
+    "holdingsAsOf": "2026-12-09",
     "membershipBasis": "holdings",
     "memberTickers": [
       "00020",
@@ -34,12 +34,10 @@
       "CN-300567",
       "CN-603486",
       "CN-688017",
-      "CN-688025",
       "CN-688111",
       "CN-688169",
       "CN-688188",
       "CN-688195",
-      "CN-688333",
       "CN-688777",
       "CN-688836",
       "HK-00020",
@@ -64,14 +62,14 @@
     "provider": "未来资产环球投资（香港）",
     "venue": "HKEX",
     "theme": "云计算",
-    "detail": "覆盖中国云计算服务、软件及硬件供应商。港交所 12 月 4 日主板交易日报已列示该 ETF 代码。管理人 12 月 3 日的逐日持仓表列出 49 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
+    "detail": "覆盖中国云计算服务、软件及硬件供应商。港交所 12 月 9 日主板交易日报已列示该 ETF 代码。管理人 12 月 9 日的逐日持仓表列出 49 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
     "url": "https://www.globalxetfs.com.hk/funds/china-cloud-computing-etf/",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-09",
     "benchmark": "Solactive China Cloud Computing Index NTR",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
     "holdingsUrl": "https://www.globalxetfs.com.hk/funds/china-cloud-computing-etf/#Holdings",
-    "holdingsAsOf": "2026-12-03",
+    "holdingsAsOf": "2026-12-09",
     "membershipBasis": "holdings",
     "memberTickers": [
       "00020",
@@ -99,7 +97,6 @@
       "CN-600845",
       "CN-688041",
       "CN-688111",
-      "CN-688411",
       "CN-688568",
       "CN-688702",
       "HK-00020",
@@ -110,8 +107,7 @@
       "HK-09660",
       "US-BABA",
       "US-BIDU",
-      "US-GDS",
-      "US-NTES"
+      "US-GDS"
     ],
     "sourceMemberCount": 49,
     "memberSources": [
@@ -126,9 +122,9 @@
     "provider": "未来资产环球投资（香港）",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪香港大型科技股。港交所 12 月 4 日主板交易日报已列示该 ETF 代码。管理人 12 月 3 日的逐日持仓表列出 30 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
+    "detail": "跟踪香港大型科技股。港交所 12 月 9 日主板交易日报已列示该 ETF 代码。管理人 12 月 9 日的逐日持仓表列出 50 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=2837",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-09",
     "benchmark": "恒生科技指数",
     "related": [
       "HSTECH"
@@ -138,65 +134,101 @@
     "memberTickers": [
       "00020",
       "00100",
+      "00148",
       "00241",
       "00285",
       "00300",
+      "00522",
       "00700",
       "00981",
       "00992",
       "01024",
       "01211",
       "01347",
-      "01698",
+      "01729",
       "01810",
+      "01888",
       "02015",
+      "02018",
       "02382",
+      "02475",
+      "02476",
       "02513",
+      "02525",
+      "02577",
+      "02706",
+      "03308",
+      "03317",
       "03690",
+      "03896",
+      "06082",
       "06618",
       "06690",
+      "06809",
+      "06869",
       "09618",
       "09626",
       "09660",
+      "09678",
+      "09698",
       "09863",
       "09866",
       "09868",
+      "09880",
       "09888",
       "09903",
       "09961",
       "09988",
       "09999"
     ],
-    "sourceMemberCount": 30,
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
-    "holdingsAsOf": "2026-12-03",
+    "sourceMemberCount": 50,
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
+    "holdingsAsOf": "2026-12-09",
     "memberListings": [
       "HK-00020",
       "HK-00100",
+      "HK-00148",
       "HK-00241",
       "HK-00285",
       "HK-00300",
+      "HK-00522",
       "HK-00700",
       "HK-00981",
       "HK-00992",
       "HK-01024",
       "HK-01211",
       "HK-01347",
-      "HK-01698",
+      "HK-01729",
       "HK-01810",
+      "HK-01888",
       "HK-02015",
+      "HK-02018",
       "HK-02382",
+      "HK-02475",
+      "HK-02476",
       "HK-02513",
+      "HK-02525",
+      "HK-02577",
+      "HK-02706",
+      "HK-03308",
+      "HK-03317",
       "HK-03690",
+      "HK-03896",
+      "HK-06082",
       "HK-06618",
       "HK-06690",
+      "HK-06809",
+      "HK-06869",
       "HK-09618",
       "HK-09626",
       "HK-09660",
+      "HK-09678",
+      "HK-09698",
       "HK-09863",
       "HK-09866",
       "HK-09868",
+      "HK-09880",
       "HK-09888",
       "HK-09903",
       "HK-09961",
@@ -215,47 +247,39 @@
     "provider": "未来资产环球投资（香港）",
     "venue": "HKEX",
     "theme": "人工智能",
-    "detail": "主动投资全球人工智能与创新科技公司。港交所 12 月 4 日主板交易日报已列示该 ETF 代码。管理人 12 月 3 日的逐日持仓表列出 30 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
+    "detail": "主动投资全球人工智能与创新科技公司。港交所 12 月 9 日主板交易日报已列示该 ETF 代码。管理人 12 月 9 日的逐日持仓表列出 28 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
     "url": "https://investments.miraeasset.com.hk/docs/flyer/3006_Flyer_EN.pdf",
-    "asOf": "2026-12-03",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "asOf": "2026-12-09",
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
     "holdingsUrl": "https://www.globalxetfs.com.hk/funds/ai-and-innovative-technology-active-etf/#Holdings",
-    "holdingsAsOf": "2026-12-03",
+    "holdingsAsOf": "2026-12-09",
     "membershipBasis": "holdings",
     "memberTickers": [
-      "00700",
-      "03451",
-      "09999"
+      "00700"
     ],
     "memberListings": [
-      "CN-002475",
       "HK-00700",
-      "HK-03451",
-      "HK-09999",
       "US-AAPL",
       "US-ADSK",
       "US-AMAT",
       "US-AMD",
       "US-AMZN",
+      "US-ANT",
       "US-ASML",
       "US-AVGO",
       "US-CRM",
       "US-CRWD",
-      "US-DIS",
       "US-GOOGL",
       "US-META",
       "US-MRVL",
       "US-MSFT",
-      "US-NTES",
       "US-NVDA",
       "US-QCOM",
       "US-SAP",
-      "US-TSLA",
-      "US-TXN",
-      "US-U"
+      "US-TSLA"
     ],
-    "sourceMemberCount": 30,
+    "sourceMemberCount": 28,
     "memberSources": [
       "hk-gxhk-03006"
     ]
@@ -268,7 +292,7 @@
     "provider": "恒生投资管理",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪香港大型科技股。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪香港大型科技股。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3032",
     "asOf": "2026-11-20",
     "benchmark": "恒生科技指数",
@@ -310,8 +334,8 @@
       "09999"
     ],
     "sourceMemberCount": 30,
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -321,7 +345,7 @@
     "provider": "南方东英资产管理",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪香港大型科技股。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪香港大型科技股。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3033",
     "asOf": "2026-11-20",
     "benchmark": "恒生科技指数",
@@ -363,8 +387,8 @@
       "09999"
     ],
     "sourceMemberCount": 30,
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -374,7 +398,7 @@
     "provider": "贝莱德资产管理北亚",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪香港大型科技股。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪香港大型科技股。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3067",
     "asOf": "2026-11-20",
     "benchmark": "恒生科技指数",
@@ -416,8 +440,8 @@
       "09999"
     ],
     "sourceMemberCount": 30,
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -427,12 +451,12 @@
     "provider": "富邦基金管理（香港）",
     "venue": "HKEX",
     "theme": "半导体",
-    "detail": "跟踪台湾半导体产业。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪台湾半导体产业。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000523.pdf",
     "asOf": "2026-11-20",
     "benchmark": "NYSE FactSet Taiwan Core Semiconductor Index",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -442,7 +466,7 @@
     "provider": "华夏基金（香港）",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪香港大型科技股。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪香港大型科技股。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3088",
     "asOf": "2026-11-20",
     "benchmark": "恒生科技指数",
@@ -484,8 +508,8 @@
       "09999"
     ],
     "sourceMemberCount": 30,
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -495,7 +519,7 @@
     "provider": "富国资产管理（香港）",
     "venue": "HKEX",
     "theme": "机器人",
-    "detail": "跟踪在香港和美国上市的机器人产业公司。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪在香港和美国上市的机器人产业公司。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.fullgoal.com.hk/hk/fuguoproducts/index.html?tab=1",
     "asOf": "2026-11-20",
     "benchmark": "恒生港美机器人主题指数",
@@ -572,8 +596,8 @@
       "US-TSLA",
       "US-TXN"
     ],
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -583,14 +607,14 @@
     "provider": "未来资产环球投资（香港）",
     "venue": "HKEX",
     "theme": "半导体",
-    "detail": "跟踪亚洲半导体相关企业。港交所 12 月 4 日主板交易日报已列示该 ETF 代码。管理人 12 月 3 日的逐日持仓表列出 42 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
+    "detail": "跟踪亚洲半导体相关企业。港交所 12 月 9 日主板交易日报已列示该 ETF 代码。管理人 12 月 9 日的逐日持仓表列出 42 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
     "url": "https://www.globalxetfs.com.hk/funds/asia-semiconductor-etf/",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-09",
     "benchmark": "FactSet Asia Semiconductor Index",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
     "holdingsUrl": "https://www.globalxetfs.com.hk/funds/asia-semiconductor-etf/#Holdings",
-    "holdingsAsOf": "2026-12-03",
+    "holdingsAsOf": "2026-12-09",
     "membershipBasis": "holdings",
     "memberTickers": [
       "00981",
@@ -601,7 +625,6 @@
       "CN-000725",
       "CN-002371",
       "CN-002384",
-      "CN-300604",
       "CN-600584",
       "CN-688012",
       "CN-688072",
@@ -625,12 +648,12 @@
     "provider": "三星资产运用（香港）",
     "venue": "HKEX",
     "theme": "半导体",
-    "detail": "跟踪全球主要半导体企业。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪全球主要半导体企业。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.samsungetfhk.com/en/product/3132",
     "asOf": "2026-11-20",
     "benchmark": "Bloomberg Global Semiconductor Top 20 Index",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -640,39 +663,31 @@
     "provider": "未来资产环球投资（香港）",
     "venue": "HKEX",
     "theme": "机器人",
-    "detail": "主动配置电动车及人形机器人相关企业。港交所 12 月 4 日主板交易日报已列示该 ETF 代码。管理人 12 月 3 日的逐日持仓表列出 28 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
+    "detail": "主动配置电动车及人形机器人相关企业。港交所 12 月 9 日主板交易日报已列示该 ETF 代码。管理人 12 月 9 日的逐日持仓表列出 28 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
     "url": "https://investments.miraeasset.com.hk/docs/ETF/eKFS-Global-X-EV-and-Humanoid-Robot-Active-ETF_listed.pdf?v=9",
-    "asOf": "2026-12-03",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "asOf": "2026-12-09",
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
     "holdingsUrl": "https://www.globalxetfs.com.hk/funds/ev-and-humanoid-robot-active-etf/#Holdings",
-    "holdingsAsOf": "2026-12-03",
+    "holdingsAsOf": "2026-12-09",
     "membershipBasis": "holdings",
     "memberTickers": [
       "00175",
       "01211",
-      "01772",
       "01810",
       "02050",
       "03606",
-      "03898",
-      "09696",
       "09888"
     ],
     "memberListings": [
       "CN-300124",
-      "CN-300750",
       "CN-601100",
       "HK-00175",
       "HK-01211",
-      "HK-01772",
       "HK-01810",
       "HK-02050",
       "HK-03606",
-      "HK-03898",
-      "HK-09696",
       "HK-09888",
-      "US-ALB",
       "US-GOOGL",
       "US-MSFT",
       "US-NVDA",
@@ -680,8 +695,7 @@
       "US-PONY",
       "US-QCOM",
       "US-TSLA",
-      "US-TSM",
-      "US-TXN"
+      "US-TSM"
     ],
     "sourceMemberCount": 28,
     "memberSources": [
@@ -696,12 +710,12 @@
     "provider": "华夏基金（香港）",
     "venue": "HKEX",
     "theme": "人工智能",
-    "detail": "涵盖港美市场 AI 软件、硬件及行业应用。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "涵盖港美市场 AI 软件、硬件及行业应用。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0312/2026031200011.pdf",
     "asOf": "2026-11-20",
     "benchmark": "Solactive G2 AI 50 Select Index NTR",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -711,7 +725,7 @@
     "provider": "南方东英资产管理",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪香港先锋科技主题公司。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪香港先锋科技主题公司。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3149",
     "asOf": "2026-11-20",
     "benchmark": "恒生先锋科技指数",
@@ -753,8 +767,8 @@
       "09903"
     ],
     "sourceMemberCount": 30,
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -764,12 +778,12 @@
     "provider": "嘉实国际资产管理",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪中美市场科技股。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪中美市场科技股。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0223/2026022300536_c.pdf",
     "asOf": "2026-11-20",
     "benchmark": "Solactive Harvest Tiger G2 Tech 50 Select Index",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -779,21 +793,20 @@
     "provider": "未来资产环球投资（香港）",
     "venue": "HKEX",
     "theme": "半导体",
-    "detail": "跟踪中国半导体产业。港交所 12 月 4 日主板交易日报已列示该 ETF 代码。管理人 12 月 3 日的逐日持仓表列出 35 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
+    "detail": "跟踪中国半导体产业。港交所 12 月 9 日主板交易日报已列示该 ETF 代码。管理人 12 月 9 日的逐日持仓表列出 35 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
     "url": "https://www.globalxetfs.com.hk/funds/global-x-china-semiconductor-etf/",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-09",
     "benchmark": "FactSet China Semiconductor Index",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
     "holdingsUrl": "https://www.globalxetfs.com.hk/funds/global-x-china-semiconductor-etf/#Holdings",
-    "holdingsAsOf": "2026-12-03",
+    "holdingsAsOf": "2026-12-09",
     "membershipBasis": "holdings",
     "memberTickers": [],
     "memberListings": [
       "CN-002156",
       "CN-002371",
       "CN-300316",
-      "CN-300604",
       "CN-300757",
       "CN-600460",
       "CN-600584",
@@ -821,12 +834,12 @@
     "provider": "南方东英资产管理",
     "venue": "HKEX",
     "theme": "通信基础设施",
-    "detail": "通过内地上市的主基金投资 5G 通信设备及相关产业。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "通过内地上市的主基金投资 5G 通信设备及相关产业。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042903025.pdf",
     "asOf": "2026-11-20",
     "benchmark": "中证5G通信主题指数",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -836,14 +849,14 @@
     "provider": "未来资产环球投资（香港）",
     "venue": "HKEX",
     "theme": "算力与基础设施",
-    "detail": "跟踪全球支持 AI 计算及部署的基础设施公司。港交所 12 月 4 日主板交易日报已列示该 ETF 代码。管理人 12 月 3 日的逐日持仓表列出 30 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
+    "detail": "跟踪全球支持 AI 计算及部署的基础设施公司。港交所 12 月 9 日主板交易日报已列示该 ETF 代码。管理人 12 月 9 日的逐日持仓表列出 30 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
     "url": "https://www.globalxetfs.com.hk/funds/global-x-ai-infrastructure-etf/",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-09",
     "benchmark": "Mirae Asset AI Infrastructure V2 Index",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
     "holdingsUrl": "https://www.globalxetfs.com.hk/funds/global-x-ai-infrastructure-etf/#Holdings",
-    "holdingsAsOf": "2026-12-03",
+    "holdingsAsOf": "2026-12-09",
     "membershipBasis": "holdings",
     "memberTickers": [],
     "memberListings": [
@@ -854,15 +867,10 @@
       "US-CEG",
       "US-D",
       "US-ETN",
-      "US-FCX",
       "US-GEV",
-      "US-JCI",
       "US-LITE",
       "US-PCG",
       "US-PWR",
-      "US-SCCO",
-      "US-TECK",
-      "US-TT",
       "US-UEC",
       "US-UUUU",
       "US-VRT"
@@ -877,14 +885,14 @@
     "provider": "未来资产环球投资（香港）",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪中美市场科技公司。港交所 12 月 4 日主板交易日报已列示该 ETF 代码。管理人 12 月 3 日的逐日持仓表列出 30 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
+    "detail": "跟踪中美市场科技公司。港交所 12 月 9 日主板交易日报已列示该 ETF 代码。管理人 12 月 9 日的逐日持仓表列出 30 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
     "url": "https://www.globalxetfs.com.hk/funds/g2-tech-etf/",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-09",
     "benchmark": "Mirae Asset G2 Tech Index",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
     "holdingsUrl": "https://www.globalxetfs.com.hk/funds/g2-tech-etf/#Holdings",
-    "holdingsAsOf": "2026-12-03",
+    "holdingsAsOf": "2026-12-09",
     "membershipBasis": "holdings",
     "memberTickers": [
       "00300",
@@ -900,7 +908,6 @@
       "02513",
       "03308",
       "03690",
-      "03750",
       "03986",
       "06690",
       "06809",
@@ -922,7 +929,6 @@
       "HK-02513",
       "HK-03308",
       "HK-03690",
-      "HK-03750",
       "HK-03986",
       "HK-06690",
       "HK-06809",
@@ -953,12 +959,12 @@
     "provider": "中国平安资产管理（香港）",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "配置科技主题公司的跨行业股票组合。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "配置科技主题公司的跨行业股票组合。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://asset.pingan.com.hk/zh-hk/PACT-PATECHS/KFS-Ping-An-Technology-Select-ETF-TC.pdf",
     "asOf": "2026-11-20",
     "benchmark": "万得科技精选港元净收益指数",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -968,11 +974,11 @@
     "provider": "滙升证券国际金融集团",
     "venue": "HKEX",
     "theme": "人工智能与自动化",
-    "detail": "主动选择人工智能与自动化主题股票。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "主动选择人工智能与自动化主题股票。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1104/2026110401296_c.pdf",
     "asOf": "2026-11-20",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -982,7 +988,7 @@
     "provider": "招商证券资产管理（香港）",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪香港大型科技股。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪香港大型科技股。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3423",
     "asOf": "2026-11-20",
     "benchmark": "恒生科技指数",
@@ -1024,8 +1030,8 @@
       "09999"
     ],
     "sourceMemberCount": 30,
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1035,12 +1041,12 @@
     "provider": "南方东英资产管理",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "配置香港及韩国科技股。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "配置香港及韩国科技股。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042903058_c.pdf",
     "asOf": "2026-11-20",
     "benchmark": "FTSE ETF Connect HK-Korea Tech+ Index",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1050,12 +1056,12 @@
     "provider": "易方达资产管理（香港）",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪数字科技主题企业。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪数字科技主题企业。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0127/2026012701077_c.pdf",
     "asOf": "2026-11-20",
     "benchmark": "万得数字科技净总回报指数（港币）",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1065,7 +1071,7 @@
     "provider": "恒生投资管理",
     "venue": "HKEX",
     "theme": "人工智能",
-    "detail": "跟踪香港人工智能主题公司。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪香港人工智能主题公司。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://cms.hangsenginvestment.com/cms/hsvm/feature_product/HSAIETF/chi.html",
     "asOf": "2026-11-20",
     "benchmark": "恒生人工智能主题指数",
@@ -1120,8 +1126,8 @@
     "memberSources": [
       "hk-hsait"
     ],
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1131,7 +1137,7 @@
     "provider": "南方东英资产管理",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪在香港及美国上市的科技公司。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪在香港及美国上市的科技公司。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042903198_c.pdf",
     "asOf": "2026-11-20",
     "benchmark": "恒生港美科技指数",
@@ -1203,8 +1209,8 @@
       "US-SPCX",
       "US-TSLA"
     ],
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1214,14 +1220,14 @@
     "provider": "未来资产环球投资（香港）",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪中国核心科技主题公司。港交所 12 月 4 日主板交易日报已列示该 ETF 代码。管理人 12 月 3 日的逐日持仓表列出 31 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
+    "detail": "跟踪中国核心科技主题公司。港交所 12 月 9 日主板交易日报已列示该 ETF 代码。管理人 12 月 9 日的逐日持仓表列出 31 行。按交易市场和代码合并同一证券的重复行，关联图谱已收录的证券。",
     "url": "https://www.globalxetfs.com.hk/funds/china-core-tech-etf/",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-09",
     "benchmark": "Mirae Asset China Tech Top 30 Index",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
     "holdingsUrl": "https://www.globalxetfs.com.hk/funds/china-core-tech-etf/#Holdings",
-    "holdingsAsOf": "2026-12-03",
+    "holdingsAsOf": "2026-12-09",
     "membershipBasis": "holdings",
     "memberTickers": [
       "00981",
@@ -1230,14 +1236,11 @@
       "01276",
       "01347",
       "01810",
-      "02359",
       "02475",
       "02476",
       "02513",
       "03308",
-      "03750",
       "03986",
-      "06160",
       "06809",
       "06869",
       "06951"
@@ -1263,14 +1266,11 @@
       "HK-01276",
       "HK-01347",
       "HK-01810",
-      "HK-02359",
       "HK-02475",
       "HK-02476",
       "HK-02513",
       "HK-03308",
-      "HK-03750",
       "HK-03986",
-      "HK-06160",
       "HK-06809",
       "HK-06869",
       "HK-06951"
@@ -1288,7 +1288,7 @@
     "provider": "易方达资产管理（香港）",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪香港交易所科技100指数。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。 成分以 10 月 30 日完整名单为基础，按 11 月 27 日已生效的临时公告剔除 00853 微创医疗及 02252 微创机器人。",
+    "detail": "跟踪香港交易所科技100指数。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。 成分以 10 月 30 日完整名单为基础，按 11 月 27 日已生效的临时公告剔除 00853 微创医疗及 02252 微创机器人。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3456",
     "asOf": "2026-11-27",
     "benchmark": "香港交易所科技100指数",
@@ -1504,8 +1504,8 @@
     ],
     "membershipBasis": "index",
     "sourceMemberCount": 101,
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
     "holdingsAsOf": "2026-11-27"
   },
   {
@@ -1516,12 +1516,12 @@
     "provider": "南方东英资产管理",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "覆盖亚洲科技及股息相关股票。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "覆盖亚洲科技及股息相关股票。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3473",
     "asOf": "2026-11-20",
     "benchmark": "FTSE ETF Connect Asia Tech & Succession Index NTR",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1531,12 +1531,12 @@
     "provider": "易方达资产管理（香港）",
     "venue": "HKEX",
     "theme": "半导体",
-    "detail": "跟踪亚洲半导体主题公司。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪亚洲半导体主题公司。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031301211.pdf",
     "asOf": "2026-11-20",
     "benchmark": "Solactive Asia Semiconductor Select Index NTR",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1546,12 +1546,12 @@
     "provider": "易方达资产管理（香港）",
     "venue": "HKEX",
     "theme": "人工智能",
-    "detail": "跟踪全球人工智能主题公司。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪全球人工智能主题公司。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0206/2026020600267.pdf",
     "asOf": "2026-11-20",
     "benchmark": "FTSE Custom Global AI Select Index NTR",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1561,12 +1561,12 @@
     "provider": "南方东英资产管理",
     "venue": "HKEX",
     "theme": "算力与基础设施",
-    "detail": "关注亚洲 AI 产业扩张所需的关键技术及资源。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "关注亚洲 AI 产业扩张所需的关键技术及资源。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091601250_c.pdf",
     "asOf": "2026-11-20",
     "benchmark": "Solactive Asia AI Bottleneck Index NTR",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1576,12 +1576,12 @@
     "provider": "中国平安资产管理（香港）",
     "venue": "HKEX",
     "theme": "人工智能",
-    "detail": "跟踪符合指数规则的中美人工智能主题公司。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪符合指数规则的中美人工智能主题公司。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://asset.pingan.com.hk/en/PACT-PACCHKD/Prospectus-EN.pdf",
     "asOf": "2026-11-20",
     "benchmark": "Solactive G2 Artificial Intelligence Select Index NTR",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1591,7 +1591,7 @@
     "provider": "博时基金（国际）",
     "venue": "HKEX",
     "theme": "半导体",
-    "detail": "投资港韩两地半导体产业。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "投资港韩两地半导体产业。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3516",
     "asOf": "2026-11-20",
     "benchmark": "香港交易所韩国交易所半导体指数",
@@ -1638,8 +1638,8 @@
     "memberSources": [
       "hk-hkexkrxs"
     ],
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1649,12 +1649,12 @@
     "provider": "汇添富资产管理（香港）",
     "venue": "HKEX",
     "theme": "半导体",
-    "detail": "覆盖中国及全球半导体企业。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "覆盖中国及全球半导体企业。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://ifp.hkex.com.hk/fund-repository/fund/BYL918",
     "asOf": "2026-11-20",
     "benchmark": "Solactive ACE ETF Connect China & Global Semiconductor Top 30 Index NTR",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1664,12 +1664,12 @@
     "provider": "嘉实国际资产管理",
     "venue": "HKEX",
     "theme": "半导体",
-    "detail": "通过内地上市的主基金参与上交所科创板芯片企业。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "通过内地上市的主基金参与上交所科创板芯片企业。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3559",
     "asOf": "2026-11-20",
     "benchmark": "上证科创板芯片指数",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1679,7 +1679,7 @@
     "provider": "华泰盈科资产管理",
     "venue": "HKEX",
     "theme": "半导体",
-    "detail": "投资港韩两地半导体产业。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "投资港韩两地半导体产业。关联公司取自 2026-10-30 的跟踪指数成分。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3569",
     "asOf": "2026-11-20",
     "benchmark": "香港交易所韩国交易所半导体指数",
@@ -1726,8 +1726,8 @@
     "memberSources": [
       "hk-hkexkrxs"
     ],
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1737,12 +1737,12 @@
     "provider": "国泰海通资产管理（亚洲）",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跟踪全球未来科技主题股。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "跟踪全球未来科技主题股。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3585",
     "asOf": "2026-11-20",
     "benchmark": "CCX Global Future Tech Index（港元净总回报）",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1752,12 +1752,12 @@
     "provider": "工银瑞信资产管理（国际）",
     "venue": "HKEX",
     "theme": "人工智能",
-    "detail": "涵盖香港及全球人工智能经济主题投资。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。",
+    "detail": "涵盖香港及全球人工智能经济主题投资。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。",
     "url": "https://www.icbcubs.com.hk/Product/ETFProduct.html?pathQuery=21024dd1810d42b08e71260be76d21a4",
     "asOf": "2026-11-20",
     "benchmark": "Solactive G2 AI Economy Select Index NTR",
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm"
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm"
   },
   {
     "type": "etf",
@@ -1767,7 +1767,7 @@
     "provider": "广发国际资产管理",
     "venue": "HKEX",
     "theme": "综合科技",
-    "detail": "跨香港与美国市场配置科技股。 港交所 12 月 4 日主板交易日报已列示该 ETF 代码。 成分以 10 月 30 日完整名单为基础，按 11 月 27 日已生效的临时公告剔除 00853 微创医疗及 02252 微创机器人。",
+    "detail": "跨香港与美国市场配置科技股。 港交所 12 月 9 日主板交易日报已列示该 ETF 代码。 成分以 10 月 30 日完整名单为基础，按 11 月 27 日已生效的临时公告剔除 00853 微创医疗及 02252 微创机器人。",
     "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=zh-HK&sym=3599",
     "asOf": "2026-11-27",
     "benchmark": "香港交易所科技及美国科技100指数",
@@ -2086,8 +2086,8 @@
     ],
     "membershipBasis": "index",
     "sourceMemberCount": 204,
-    "listingAsOf": "2026-12-04",
-    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "listingAsOf": "2026-12-09",
+    "listingUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
     "holdingsAsOf": "2026-11-27"
   },
   {
@@ -2100,7 +2100,7 @@
     "theme": "人工智能",
     "detail": "从港股通中选取为 AI 提供基础资源、技术及应用的公司。",
     "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932493",
-    "asOf": "2026-12-04",
+    "asOf": "2026-12-09",
     "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932493cons.xls",
     "memberTickers": [
       "00020",
@@ -2149,7 +2149,7 @@
     "memberSources": [
       "hk-932493"
     ],
-    "holdingsAsOf": "2026-12-04"
+    "holdingsAsOf": "2026-12-09"
   },
   {
     "type": "index",
@@ -2161,7 +2161,7 @@
     "theme": "人工智能",
     "detail": "聚焦在香港上市、提供人工智能基础资源、技术或应用的公司。",
     "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932587",
-    "asOf": "2026-12-04",
+    "asOf": "2026-12-09",
     "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932587cons.xls",
     "memberTickers": [
       "00020",
@@ -2210,7 +2210,7 @@
     "memberSources": [
       "hk-932587"
     ],
-    "holdingsAsOf": "2026-12-04"
+    "holdingsAsOf": "2026-12-09"
   },
   {
     "type": "index",
@@ -2222,7 +2222,7 @@
     "theme": "机器人",
     "detail": "选取港股通范围内从事机器人本体、感知决策、运动执行及相关算力业务的公司。",
     "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932599",
-    "asOf": "2026-12-04",
+    "asOf": "2026-12-09",
     "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932599cons.xls",
     "memberTickers": [
       "00285",
@@ -2261,7 +2261,7 @@
     "memberSources": [
       "hk-932599"
     ],
-    "holdingsAsOf": "2026-12-04"
+    "holdingsAsOf": "2026-12-09"
   },
   {
     "type": "index",
@@ -2273,7 +2273,7 @@
     "theme": "AI 应用",
     "detail": "选取可经港股通交易的人工智能技术平台、模型及应用公司。",
     "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932775",
-    "asOf": "2026-12-04",
+    "asOf": "2026-12-09",
     "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932775cons.xls",
     "memberTickers": [
       "00020",
@@ -2313,7 +2313,7 @@
     "memberSources": [
       "hk-932775"
     ],
-    "holdingsAsOf": "2026-12-04"
+    "holdingsAsOf": "2026-12-09"
   },
   {
     "type": "index",

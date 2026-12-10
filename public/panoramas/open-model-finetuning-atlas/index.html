@@ -258,7 +258,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <div class="page-shell" id="top">
 <section class="hero animate">
   <div><div class="eyebrow"><span class="status-dot"></span> FROM OPEN WEIGHTS TO YOUR MODEL</div><h1>开源模型<span class="title-line">微调<span class="serif">全景</span><span class="title-mark">↗</span></span></h1><p class="hero-copy">从一个已有模型出发，把领域数据、任务目标和算力预算，<br class="desktop-only">变成可验证、可部署的专属能力。</p></div>
-  <div class="hero-side"><div class="edition"><span>FIELD NOTES / 01</span><span>2026.12.06</span></div><p class="big-thought">先定义能力缺口，<br>再决定怎么训练。</p><div class="hero-equation"><span>已有权重</span><b>＋</b><span>高质量反馈</span><b>→</b><strong>任务适配</strong></div><p class="scope-note">以 LLM 为主线 · 延伸至视觉、语音与检索<br>“开源”含开放权重示例；许可需逐模型确认。</p></div>
+  <div class="hero-side"><div class="edition"><span>FIELD NOTES / 01</span><span>2026.12.10</span></div><p class="big-thought">先定义能力缺口，<br>再决定怎么训练。</p><div class="hero-equation"><span>已有权重</span><b>＋</b><span>高质量反馈</span><b>→</b><strong>任务适配</strong></div><p class="scope-note">以 LLM 为主线 · 延伸至视觉、语音与检索<br>“开源”含开放权重示例；许可需逐模型确认。</p></div>
 </section>
 <section id="panorama" class="panorama-section animate delay-1">
   <div class="section-top"><div><span class="section-kicker">01 / THE BIG PICTURE</span><h2>一张图，看清完整路径</h2></div><span class="interaction-hint">点击节点，展开实施要点 <span aria-hidden="true">↙</span></span></div>
@@ -316,7 +316,7 @@ var stages = [
  {id:'data',n:'03',title:'数据工程',en:'DATA PIPELINE',short:'清洗、切分、模板',lane:0,optional:false,intro:'把真实任务转换为与训练目标一致的数据。数据质量和分布覆盖通常比盲目增加样本更重要。',input:'领域文本、任务示范、偏好标注或可验证的题目。',action:'授权与脱敏；去重；按文档、用户、时间等关系切分；检查截断、EOS 与目标 token 标签。',output:'训练 / 验证 / 测试集，数据卡与处理脚本。',risk:'近重复和同源样本跨集合会污染评估；不要把助手答案全屏蔽。',links:[['去重研究','https://arxiv.org/abs/2107.06499'],['分组切分','https://scikit-learn.org/stable/modules/cross_validation.html']]},
  {id:'cpt',n:'04',title:'继续预训练',en:'CPT / DAPT',short:'适应领域文本分布',lane:1,optional:true,intro:'在已有权重上延续语言建模。DAPT 侧重领域语料，TAPT 侧重任务相关的未标注文本。',input:'足够高质量的领域文本，通常不要求逐条标注答案。',action:'使用语言建模目标；选择全参或参数高效更新；评估领域收益及通用能力遗忘。',output:'更贴近领域分布的 checkpoint 或 adapter。',risk:'不是每个业务都需要 CPT。领域词汇适应不等于学会指令遵循。',links:[['DAPT / TAPT 论文','https://arxiv.org/abs/2004.10964'],['语言建模','https://huggingface.co/docs/transformers/tasks/language_modeling']]},
  {id:'sft',n:'05',title:'监督微调',en:'SUPERVISED FINE-TUNING',short:'从好答案学习行为',lane:1,optional:false,intro:'用示范答案教模型如何完成任务，是格式、风格、流程与工具调用定制的常见起点。',input:'指令—回答、对话或工具调用轨迹；独立的验证数据。',action:'匹配 chat template；明确 loss mask；先小样本试跑，再用验证集选择学习率、训练轮数和检查点。以 Clef-omni 为例，Cloudflare 冻结基座并用 LoRA 训练决策输出，同时把概率校准纳入损失。',output:'SFT checkpoint / adapter，加上同条件的前后对比报告。',risk:'loss 降低不代表业务提升；过拟合和能力遗忘必须用独立评估发现。',links:[['TRL SFT','https://huggingface.co/docs/trl/main/en/sft_trainer'],['PEFT LoRA','https://huggingface.co/docs/peft/main/package_reference/lora'],['Clef-omni：LoRA 与概率校准','https://blog.cloudflare.com/clef-faster-cheaper-multimodal/']]},
- {id:'align',n:'06',title:'偏好与奖励优化',en:'DPO / GRPO / PPO',short:'按反馈改善选择',lane:1,optional:true,intro:'已有合格模型后，按反馈类型选择分支。离线偏好对与在线奖励训练的资源需求不同。',input:'DPO：同一 prompt 的优劣回答对。GRPO / PPO：prompt、奖励机制与采样预算。',action:'标准 DPO 不需显式奖励模型；GRPO 在线生成多个回答并按组比较。用独立评估监测奖励投机。',output:'偏好或可验证任务上的增益，以及额外训练成本。',risk:'DPO 与 GRPO 不是必经的先后步骤。奖励提升也可能来自利用评分漏洞。',links:[['TRL DPO','https://huggingface.co/docs/trl/main/en/dpo_trainer'],['TRL GRPO','https://huggingface.co/docs/trl/main/en/grpo_trainer']]},
+ {id:'align',n:'06',title:'偏好与奖励优化',en:'DPO / GRPO / PPO',short:'按反馈改善选择',lane:1,optional:true,intro:'已有合格模型后，按反馈类型选择分支。离线偏好对与在线奖励训练的资源需求不同。',input:'DPO：同一 prompt 的优劣回答对。GRPO / PPO：prompt、奖励机制与采样预算。',action:'标准 DPO 直接使用偏好对。GRPO 在线生成多个回答并按组比较。例如用 Qwen4 处理同一条告警时，可以复用各回答共有的提示词计算，再分别核对每条路径的注意力范围和奖励。',output:'偏好或可验证任务上的增益，以及额外训练成本。',risk:'DPO 与 GRPO 不是必经的先后步骤。奖励提升也可能来自利用评分漏洞。',links:[['TRL DPO','https://huggingface.co/docs/trl/main/en/dpo_trainer'],['TRL GRPO','https://huggingface.co/docs/trl/main/en/grpo_trainer'],['TRL 1.20.0 · 树形打包','https://github.com/huggingface/trl/releases/tag/v1.20.0']]},
  {id:'eval',n:'07',title:'评估与诊断',en:'EVALUATION GATE',short:'效果、保留、成本',lane:2,optional:false,intro:'在相同条件下比较原模型与微调模型，区分任务增益、能力退化和部署成本变化。',input:'冻结的测试集、基线、域外回归与边界案例。',action:'结合自动指标、人工盲评和失败分析；按场景分组报告；估计差异的稳定性。',output:'验收结论、失败清单与继续训练 / 停止 / 回退决策。',risk:'先用验证集选方案，最后才使用测试集；不要只看平均分或训练 loss。',links:[['LM Eval Harness','https://github.com/EleutherAI/lm-evaluation-harness'],['评估切分','https://scikit-learn.org/stable/modules/cross_validation.html']]},
  {id:'deploy',n:'08',title:'压缩与部署',en:'PACKAGE & SERVE',short:'版本完整、部署复测',lane:2,optional:false,intro:'将训练产物整理成可复现的模型包，让实际部署版本通过同一套评估。',input:'完整权重，或匹配基座的 adapter；tokenizer、模板、生成配置与许可说明。',action:'选择加载 adapter 或兼容条件下合并；必要时量化；测试延迟、吞吐、显存和业务表现后灰度发布。',output:'推理服务、版本清单、监控与回滚路径。',risk:'adapter 通常不包含完整基座；量化与合并后都应复测，不能复用旧版验收结论。',links:[['PEFT checkpoint','https://huggingface.co/docs/peft/main/en/developer_guides/checkpoint'],['vLLM LoRA','https://docs.vllm.ai/en/latest/features/lora/']]},
  {id:'iterate',n:'09',title:'反馈与迭代',en:'CONTINUOUS IMPROVEMENT',short:'失败样本回流',lane:2,optional:false,intro:'把线上失败转为下一轮训练的候选样本，以业务指标而非训练次数决定是否继续。',input:'匿名化的失败案例、用户反馈、漂移与成本监控。',action:'人工复核和授权后补充训练集；保持原测试集隔离，另建新场景评估集，版本化每次发布。',output:'可追溯的数据增量、迭代报告与稳定回滚能力。',risk:'不要直接用未经审核的线上内容训练；“勾完清单”不代表完成真实验收。',links:[['模型卡','https://huggingface.co/docs/hub/model-cards'],['vLLM 指标','https://docs.vllm.ai/en/latest/usage/metrics/']]}
@@ -330,7 +330,7 @@ var routes = [
 ];
 var strategies = [
  {id:'full',name:'全参数微调',title:'更新全部权重',desc:'优化器直接更新整个模型。适合需要更大调整空间且能够承担训练状态与完整版本管理的场景。',facts:[['可训练部分','全部模型参数'],['资源构成','权重、梯度、优化器状态、激活'],['交付方式','完整模型权重'],['要验证什么','增益是否值得成本，是否出现遗忘']]},
- {id:'lora',name:'LoRA',title:'冻结基座，学习低秩增量',desc:'把选定权重的更新写成两个较小矩阵的乘积。rank 和目标模块共同决定适配容量；训练目标仍可选择 SFT、DPO 等。',facts:[['可训练部分','指定层的 LoRA 参数，可选额外模块'],['基座表示','通常为 BF16 / FP16 的冻结权重'],['交付方式','Adapter＋基座，或兼容时合并'],['要验证什么','目标模块、rank、正则与数据规模']]},
+ {id:'lora',name:'LoRA',title:'冻结基座，学习低秩增量',desc:'把选定权重的更新写成两个较小矩阵的乘积。rank 和目标模块共同决定适配容量；训练目标仍可选择 SFT、DPO 等。',facts:[['可训练部分','指定层的 LoRA 参数，可选额外模块'],['基座表示','通常为 BF16 / FP16 的冻结权重'],['交付方式','Adapter＋基座，或兼容时合并'],['要验证什么','目标模块、rank、正则及多卡副本一致性']]},
  {id:'qlora',name:'QLoRA',title:'低精度基座，高效适配',desc:'原始 QLoRA 使用冻结的 4-bit 量化基座，梯度穿过基座后只更新 LoRA 参数。它是量化与 LoRA 的组合。',facts:[['可训练部分','LoRA 参数；不是所有 4-bit 权重'],['基座表示','4-bit 存储，计算时按配置解量化'],['交付方式','Adapter＋兼容基座 / 量化配置'],['要验证什么','量化后质量、内核支持、峰值显存']]}
 ];
 var samples = [
@@ -347,17 +347,19 @@ var modelExamples = [
  ['R1 Distill · 7B','DeepSeek / 基于 Qwen 蒸馏','MIT；另核对上游模型许可','https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B']
 ];
 var toolsData = [
- ['01 / 适配器','PEFT','LoRA、DoRA 与其他参数高效方法；管理适配器保存、加载与合并。','官方文档','https://huggingface.co/docs/peft/en/index'],
- ['02 / 后训练','TRL','2026-12-04 的 Qwen4 告警分流示例用异步 GRPO 更新 LoRA：对同一告警采样一组回答，按组内相对奖励调整适配器；可分别检查分流正确率和工具调用格式。','官方文档','https://huggingface.co/docs/trl/en/index'],
+ ['01 / 适配器','PEFT','用 LoRA 或 DoRA 管理适配器。12 月 9 日合入主分支的改动会同步 FSDP2 分片后添加的 LoRA 副本，先广播初始权重，再平均各副本的梯度。使用时要核对安装版本。','官方文档','https://huggingface.co/docs/peft/en/index'],
+ ['02 / 后训练','TRL','12 月 9 日发布的 1.20.0 支持在 AsyncGRPO 中将 Qwen4 的多条采样路径打包成树。官方报告在 H100 上处理 64K token，单个索引注意力层的前向与反向合计由 6.22 秒降至 0.98 秒。整轮训练还需计入采样和权重同步。','官方文档','https://huggingface.co/docs/trl/en/index'],
  ['03 / 集成入口','LLaMA-Factory','CLI / Web UI 组织数据、训练与导出，适合搭建完整微调流程。','官方仓库','https://github.com/hiyouga/LlamaFactory'],
  ['04 / 效率优化','Unsloth','针对支持的模型优化微调显存与速度；以实际硬件和支持矩阵为准。','官方仓库','https://github.com/unslothai/unsloth'],
  ['05 / 配置化训练','Axolotl','用配置组织模型、数据、训练和评估；适合维护可复现实验。','官方文档','https://docs.axolotl.ai/'],
- ['06 / 多卡分片','FSDP / ZeRO','按策略分摊参数、梯度与优化器状态；需要考虑通信和分片开销。','FSDP2 文档','https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html'],
+ ['06 / 多卡分片','FSDP / ZeRO','多卡试跑时，保存同一适配器各副本的初始值和首步更新值，逐项比较。若分片之后才添加适配器，要确认框架是否为它同步梯度。','FSDP2 文档','https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html'],
  ['07 / 推理服务','vLLM','面向服务吞吐、批处理与 adapter 部署；训练和推理支持需分别核对。','官方文档','https://docs.vllm.ai/en/latest/features/lora/'],
  ['08 / 本地推理','llama.cpp','C/C++ 与量化模型推理生态；导出格式和量化版本都需回归测试。','官方仓库','https://github.com/ggml-org/llama.cpp']
 ];
 var checks = ['任务指标和原模型基线已固定','数据授权、脱敏、去重与切分已检查','模型 / 数据 / 框架版本已记录','样本模板、EOS、截断与 loss mask 已核对','小样本试跑通过，峰值显存已测量','验证集选方案，独立测试集做验收','任务效果、通用能力和部署成本已回归','实际部署权重已复测，灰度与回滚已准备'];
 var sources = [
+ ['2026-12-09 · TRL 1.20.0 的 Qwen4 稀疏注意力测量','https://github.com/huggingface/trl/releases/tag/v1.20.0'],
+ ['2026-12-09 · PEFT #4237 与 FSDP2 适配器同步','https://github.com/huggingface/peft/pull/4237'],
  ['Qwen4 团队模型卡 · 参考 tokenizer / processor', 'https://huggingface.co/Qwen/Qwen4-35B-A3B'], ['2026-12-04 · Hugging Face 的 Qwen4 LoRA / GRPO 示例', 'https://huggingface.co/blog/qwen4'],
  ['LoRA 原始论文','https://arxiv.org/abs/2106.09685'],['QLoRA 原始论文','https://arxiv.org/abs/2305.14314'],['DAPT / TAPT：Don’t Stop Pretraining','https://arxiv.org/abs/2004.10964'],
  ['TRL：SFT Trainer','https://huggingface.co/docs/trl/main/en/sft_trainer'],['TRL：DPO Trainer','https://huggingface.co/docs/trl/main/en/dpo_trainer'],['TRL：GRPO Trainer','https://huggingface.co/docs/trl/main/en/grpo_trainer'],

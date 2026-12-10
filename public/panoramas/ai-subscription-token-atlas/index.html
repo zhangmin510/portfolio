@@ -206,7 +206,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
   <a href="#main-content" class="skip-to-content">Skip to content</a>
 
   <main id="main-content" role="main">
-    <header class="topbar"><a class="brand" href="#"><b>A<span>/</span>I</b><div>COST ATLAS<small>订阅与 Token 全景图</small></div></a><nav aria-label="主导航"><a href="#lab">用量实验室</a><a href="#atlas">套餐地图</a><a href="#curve">成本曲线</a><a href="#efficiency">效率账本</a><a href="#sources">来源</a></nav><span class="edition">2026.12.06 · 编程版</span></header>
+    <header class="topbar"><a class="brand" href="#"><b>A<span>/</span>I</b><div>COST ATLAS<small>订阅与 Token 全景图</small></div></a><nav aria-label="主导航"><a href="#lab">用量实验室</a><a href="#atlas">套餐地图</a><a href="#curve">成本曲线</a><a href="#efficiency">效率账本</a><a href="#sources">来源</a></nav><span class="edition">2026.12.10 · 编程版</span></header>
 <section class="hero animate"><div><div class="eyebrow"><i class="dot"></i> FOR BUILDERS / 重度编程与 AGENT</div><h1>把 AI 预算，<br>花在完成任务上。</h1><p>从一次代码修改，到整晚运行的 Agent。<br>看清订阅额度、Token 消耗，以及真正节省的时间。</p><div class="actions"><a class="button primary" href="#lab">模拟我的用量 <span>↗</span></a><a href="#atlas" class="text-link">浏览套餐地图 →</a></div><div class="hero-foot">官方公开信息快照 · 人民币 / 美元 · 本地计算 · 核心功能可离线</div></div><div class="flow-panel"><div class="flow-heading"><span>ONE TASK, MANY CALLS</span><span class="tag">Agent 消耗链路</span></div><div class="flow-node"><i>01</i><div><b>一个开发任务</b><small>修复、实现、审查、重构</small></div><span>任务</span></div><div class="connector">规划 → 调工具 → 校验 → 返工</div><div class="flow-node blue"><i>02</i><div><b id="heroCalls">12 次模型请求</b><small>每一轮都需要计费上下文</small></div><span>调用</span></div><div class="connector">输入 + 缓存 + 输出 / 推理</div><div class="token-flow"><div><b id="heroInput">300K</b><small>计费输入</small></div><span>+</span><div><b id="heroOutput">24K</b><small>计费输出</small></div><span>=</span><div><b id="heroCost">—</b><small>每任务 API 费用</small></div></div><div class="flow-foot">任务数 ≠ 请求数 ≠ Token 额度</div></div></section>
 <section class="routes animate delay-1" aria-label="三种计费模式"><article><div class="eyebrow">01 / 原生工具</div><h3>订阅与 IDE</h3><p>Codex · Claude Code · Cursor · Copilot</p><small>固定月费 + 动态额度 / 产品内 Credits</small></article><article><div class="eyebrow">02 / 编程套餐</div><h3>Coding / Agent Plan</h3><p>百炼 · 方舟 · Z.ai · MiniMax · Kimi</p><small>保留 request、AFP、Credits 原生单位</small></article><article><div class="eyebrow">03 / 自由调用</div><h3>Token 按量计费</h3><p>选模型 · 控上下文 · 调缓存 · 分层路由</p><small>计费输入、缓存读写与输出分别核算</small></article></section>
 <section id="lab"><div class="section-head"><div><div class="eyebrow">01 / WORKLOAD LAB</div><h2>你的 Agent，每月吃掉多少？</h2></div><div class="segmented" aria-label="显示货币"><button class="active" data-currency="CNY" aria-pressed="true">¥ CNY</button><button data-currency="USD" aria-pressed="false">$ USD</button></div></div><div class="presets"><span>使用场景</span><button data-preset="assist">轻量协作</button><button data-preset="daily" class="active">全天编程</button><button data-preset="agent">多 Agent 重构</button><button data-preset="batch">批处理</button><button class="reset" id="reset">重置参数 ↺</button></div><div class="lab-grid"><div class="panel"><div class="panel-title"><h3>调节使用强度</h3><span id="scenarioLabel">全天编程 · 示例参数</span></div><div class="control-grid"><div class="control"><label for="tasks">每天尝试任务<output id="tasksValue">12</output></label><input id="tasks" type="range" min="0" max="100" step="1" value="12"><div class="range-label"><span>0</span><span>100 个 / 日</span></div></div><div class="control"><label for="calls">基础模型请求 / 任务<output id="callsValue">10</output></label><input id="calls" type="range" min="1" max="100" step="1" value="10"><div class="range-label"><span>1</span><span>100 轮</span></div></div><div class="control"><label for="input">完整输入 / 请求<output id="inputValue">25000</output></label><input id="input" type="range" min="1000" max="600000" step="1000" value="25000"><div class="range-label"><span>1K</span><span>600K tokens</span></div></div><div class="control"><label for="output">输出 / 请求（含推理）<output id="outputValue">2000</output></label><input id="output" type="range" min="100" max="30000" step="100" value="2000"><div class="range-label"><span>100</span><span>30K tokens</span></div></div><div class="control"><label for="cache">输入 Token 缓存命中<output id="cacheValue">70</output></label><input id="cache" type="range" min="0" max="100" step="1" value="70"><div class="range-label"><span>无缓存</span><span>全部命中</span></div></div><div class="control"><label for="retry">额外请求（重试 / 返工）<output id="retryValue">20</output></label><input id="retry" type="range" min="0" max="200" step="5" value="20"><div class="range-label"><span>0%</span><span>额外 2 倍请求</span></div></div></div><div class="compact-grid"><label>月活跃天数<input id="days" type="number" min="1" max="31" value="22"></label><label>每周活跃天数<input id="weekDays" type="number" min="1" max="7" value="5"></label><label>每天活跃小时<input id="hours" type="number" min="1" max="24" value="8"></label></div><details class="advanced"><summary>高级计费参数 <span>＋</span></summary><div class="control-grid"><label>未命中输入中缓存写入的比例 (%)<input id="writePct" type="number" min="0" max="100" value="30"></label><label>工具 / 环境附加费 ($ / 月)<input id="extras" type="number" min="0" max="100000" value="0"></label><label>Google 缓存存储 (M token·h / 月)<input id="storage" type="number" min="0" max="1000000" value="0"></label><label>汇率假设：1 USD = CNY<input id="fx" type="number" min="0.1" max="100" value="7" step="0.01"></label></div><label class="check"><input type="checkbox" id="offpeak">DeepSeek 全部在非峰时调用（半价）</label><p>缓存写入：OpenAI 用 30m 档，Claude 用 5m 档。汇率 7.00 是计算假设，可自行修改。</p></details><p class="help">完整输入包含代码、历史与工具返回；输出包含计费推理。额外调用已含返工，不再按成功率重复放大。</p></div><div class="panel bill-panel"><div class="panel-title"><h3>API 月账单预估</h3><span class="tag">实时计算</span></div><label class="sr-only" for="model">API 模型</label><select id="model"></select><div class="bill" id="apiTotal">—</div><div class="bill-caption" id="billCaption">—</div><div class="stack" id="costStack"></div><div class="legend" id="costLegend"></div><div class="monthly-stats"><div><small>尝试任务 / 月</small><b id="monthTasks">—</b></div><div><small>模型请求 / 月</small><b id="monthRequests">—</b></div><div><small>计费输入 Token</small><b id="monthInput">—</b></div><div><small>输出 / 推理 Token</small><b id="monthOutput">—</b></div></div><p class="model-note" id="modelNote"></p><a id="modelSource" class="source-link" target="_blank" rel="noopener">官方费率 ↗</a></div></div>
@@ -214,8 +214,8 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <section id="atlas"><div class="section-head"><div><div class="eyebrow">02 / PLAN LANDSCAPE</div><h2>套餐地图，先看规则再比价格。</h2></div><span id="catalogCount" class="muted">—</span></div><div class="toolbar"><div class="segmented" aria-label="套餐类别"><button data-kind="all">全部</button><button data-kind="sub">订阅 / IDE</button><button data-kind="coding" class="active">Coding / Agent</button><button data-kind="api">API 模型</button></div><div class="search-tools"><label class="sr-only" for="search">搜索方案</label><input id="search" type="search" placeholder="搜索产品、模型或额度…"><label class="sr-only" for="sort">排序</label><select id="sort"><option value="brand">按产品分组</option><option value="cost">按当前月费用</option></select></div></div><div class="atlas-meta"><p>勾选最多 4 个方案并排对比。API 显示当前场景账单，包月显示固定月费。</p><label class="check"><input id="showLegacy" type="checkbox">显示旧订阅档位</label></div><div id="planGrid" class="plan-grid"></div><div id="empty" class="empty" hidden>没有匹配项，请换个关键词或分类。</div><div id="compareBox" class="compare-box" hidden><div class="panel-title"><h3>并排看清差异</h3><button id="clearCompare" class="text-link">清空选择 ×</button></div><div id="compareTable" class="compare-grid"></div></div><div class="callout"><b>≠</b><p>专用套餐 Key、应用内 Credits、通用 API 余额和附赠 API 抵扣各有范围。<strong>例如 Claude Max 新增可领取 API Credits，但它不抵 Claude Code 或应用超额。</strong></p></div></section>
 <section id="curve"><div class="section-head"><div><div class="eyebrow">03 / COST FRONTIER</div><h2>包月与按量，在哪个用量相遇？</h2></div><span class="muted">账单金额比较 · 不等同能力排名</span></div><div class="curve-grid"><div class="panel"><div class="chart-heading"><h3>月任务数 → 费用</h3><select id="curvePlan" aria-label="曲线对照套餐"></select></div><div id="curveChart" class="chart-container" style="height:360px"></div><div class="legend"><span><i class="api-line"></i>当前 API 模型</span><span><i class="plan-line"></i>包月固定月费</span></div></div><div class="panel intersection"><div class="eyebrow">BILLING INTERSECTION</div><div id="intersection" class="big-number">—</div><p>个尝试任务 / 月<br>两种账单金额相同</p><p id="intersectionNote"></p><div class="small-note">交点仅比较支出。包月线是月费基线，未保证能覆盖该任务量。附赠 API 抵扣不自动从独立 API 成本中扣除；应核对提供商、产品与领取资格。</div><div class="tips"><b>三个省钱杠杆</b><span>① 缩短每轮重复上下文</span><span>② 稳定前缀，提升缓存复用</span><span>③ 简单与复杂任务分层路由</span></div></div></div><div class="panel rate-panel"><div class="panel-title"><h3>API 单价速查</h3><span>USD / 1M tokens · 标准短上下文</span></div><div class="table-wrap"><table><thead><tr><th>模型</th><th>普通输入</th><th>缓存读取</th><th>缓存写入*</th><th>输出 / 推理</th><th>当前场景 / 月</th></tr></thead><tbody id="rateTable"></tbody></table></div><p>*写入价替代对应部分普通输入费；未单列写入价时按普通输入处理。模型 Tokenizer 不同，同 Token 量只是归一化假设。</p></div></section>
 <section id="efficiency"><div class="section-head"><div><div class="eyebrow">04 / PRODUCTIVITY LEDGER</div><h2>把节省的时间，也记进账本。</h2></div><span class="tag">用户情景 · 非性能实测</span></div><div class="eff-grid"><div class="panel"><h3>定义你的效率</h3><label for="effPlan">评估方案</label><select id="effPlan"></select><label for="saving">每尝试任务净节省分钟（已含返工）</label><input id="saving" type="number" min="-120" max="1000" value="8"><label for="timeValue">时间价值（<span id="timeCurrency">CNY</span> / 小时）</label><input id="timeValue" type="number" min="0" max="100000" value="150"><label for="accepted">最终可接受任务比例（自评）<output id="acceptedValue">80%</output></label><input id="accepted" type="range" min="0" max="100" value="80"><p class="help">切换方案不会自动生成模型能力分数；请依据自己的测试填写。订阅估算以实际能覆盖该工作量为前提。</p></div><div class="eff-results"><div class="panel eff-hero"><small>每月净节省时间</small><div><b id="savedHours">—</b><span>小时</span></div><p id="effNote"></p></div><div class="eff-kpis"><div class="panel"><small>每个可接受任务的费用</small><b id="acceptedCost">—</b><p>月费用 ÷ 可接受任务数</p></div><div class="panel"><small>回本需净节省</small><b id="payback">—</b><p>月费用 ÷ 你的小时价值</p></div><div class="panel"><small>每节省一小时的费用</small><b id="costPerHour">—</b><p>月费用 ÷ 净节省小时</p></div><div class="panel"><small>按时间价值估算净收益</small><b id="netValue">—</b><p>节省时间价值 − 月费用</p></div></div></div></div><div class="decisions"><article><span>全天开发</span><h3>看窗口</h3><p>月额度有余量，5h 或周窗口也可能先耗尽。用后台记录校准每任务用量。</p></article><article><span>复杂长任务</span><h3>看返工</h3><p>上下文重送、推理输出、额外轮数共同决定成本。单价低不等于完成任务更便宜。</p></article><article><span>无人值守</span><h3>看持续供给</h3><p>核对套餐是否允许你的工具与场景，以及耗尽后等待、停止还是继续扣费。</p></article></div></section>
-<section id="sources"><div class="section-head"><div><div class="eyebrow">05 / DATA & METHODOLOGY</div><h2>每一笔价格，都能回到来源。</h2></div><button id="export" class="button secondary">导出我的场景 JSON ↓</button></div><details class="method" open><summary>价格口径与日期 <span>−</span></summary><p>2026-12-06（新加坡）核对 GPT-6.2 Sol / Astra、ChatGPT Pro、Claude Max / Ultra 与 Grok Build 新购档位。未单列本次核验日期的订阅和 API 价格保留 10 月 23 日或 11 月 12 日快照。本文件是静态快照，不会自动更新。主价格采用可确认的标准月付 / 续费价，年付、旧订阅与优惠单列。无法从官方可读正文确认的新价保留“未核实”，不沿用旧价。税费、汇兑、加购与第三方加价未自动计入。</p></details><details class="method"><summary>计算公式与边界 <span>＋</span></summary><p>月任务 N = 日任务 × 活跃天数。请求 Q = N × 请求/任务 × (1+额外请求比例)。总输入 I = Q × 每请求完整输入，缓存命中 H = I × 命中率，未命中 U = I−H，写入 W = U × 写入比例。API 费用 = [(U−W)×输入单价 + W×写入单价 + H×缓存读取单价 + 输出×输出单价] / 1M + 存储 + 附加费用。输出含计费推理。</p><p>每请求输入触发长上下文阶梯。窗口需求：5h = 日任务 × 每任务原生额度 × min(5/每日小时,1)，周 / 月各自乘活跃天数。不同原生单位不直接换算。未知窗口不视作无限。</p></details><details class="method"><summary>效率如何计算 <span>＋</span></summary><p>可接受任务 = 尝试任务 × 自评可接受率；净节省小时 = 尝试任务 × 每任务净节省分钟 / 60。净收益 = 净节省小时 × 时间价值 − 月成本。已填写返工后，不再按成功率扩大请求；零任务、零成功率、非正节省时间的单位指标显示“—”。本页没有伪造模型性能 / 延迟得分。</p></details><div id="sourceGrid" class="source-grid"></div><div class="source-tail">覆盖主要个人编程方案，企业定制、其他地区 SKU 与全部历史套餐不在同一价格口径内。MiniMax 与 Kimi 的新档位未核实价格已明确标出，不能当作免费。</div></section>
-<footer><a class="brand" href="#"><b>A<span>/</span>I</b><div>COST ATLAS</div></a><p>把价格看明白，把额度用明白，把时间算明白。</p><span>Snapshot 2026.12.06</span></footer><dialog id="detailDialog"><div class="dialog-head"><span class="eyebrow">PLAN DETAILS</span><button id="closeDialog" aria-label="关闭详情">×</button></div><div id="dialogBody"></div></dialog><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<section id="sources"><div class="section-head"><div><div class="eyebrow">05 / DATA & METHODOLOGY</div><h2>每一笔价格，都能回到来源。</h2></div><button id="export" class="button secondary">导出我的场景 JSON ↓</button></div><details class="method" open><summary>价格口径与日期 <span>−</span></summary><p>2026-12-10（新加坡）核对 ChatGPT Pro、Google AI Ultra 试点、MiniMax M Plan，以及 GPT-6.2、Gemini 4、Claude、MiniMax 和 DeepSeek 的代表性 API 价格。Claude Max / Ultra 与 Grok Build 新购档位沿用 12 月 6 日记录。未单列本次核验日期的订阅和 API 价格保留 10 月 23 日或 11 月 12 日快照。本文件是静态快照，不会自动更新。主价格采用可确认的标准月付 / 续费价，年付、旧订阅与优惠单列。无法从官方可读正文确认的新价保留“未核实”，不沿用旧价。税费、汇兑、加购与第三方加价未自动计入。</p></details><details class="method"><summary>计算公式与边界 <span>＋</span></summary><p>月任务 N = 日任务 × 活跃天数。请求 Q = N × 请求/任务 × (1+额外请求比例)。总输入 I = Q × 每请求完整输入，缓存命中 H = I × 命中率，未命中 U = I−H，写入 W = U × 写入比例。API 费用 = [(U−W)×输入单价 + W×写入单价 + H×缓存读取单价 + 输出×输出单价] / 1M + 存储 + 附加费用。输出含计费推理。</p><p>每请求输入触发长上下文阶梯。窗口需求：5h = 日任务 × 每任务原生额度 × min(5/每日小时,1)，周 / 月各自乘活跃天数。不同原生单位不直接换算。未知窗口不视作无限。</p></details><details class="method"><summary>效率如何计算 <span>＋</span></summary><p>可接受任务 = 尝试任务 × 自评可接受率；净节省小时 = 尝试任务 × 每任务净节省分钟 / 60。净收益 = 净节省小时 × 时间价值 − 月成本。已填写返工后，不再按成功率扩大请求；零任务、零成功率、非正节省时间的单位指标显示“—”。本页没有伪造模型性能 / 延迟得分。</p></details><div id="sourceGrid" class="source-grid"></div><div class="source-tail">覆盖主要个人编程方案，企业定制、其他地区 SKU 与全部历史套餐不在同一价格口径内。MiniMax 与 Kimi 的新档位未核实价格已明确标出，不能当作免费。</div></section>
+<footer><a class="brand" href="#"><b>A<span>/</span>I</b><div>COST ATLAS</div></a><p>把价格看明白，把额度用明白，把时间算明白。</p><span>Snapshot 2026.12.10</span></footer><dialog id="detailDialog"><div class="dialog-head"><span class="eyebrow">PLAN DETAILS</span><button id="closeDialog" aria-label="关闭详情">×</button></div><div id="dialogBody"></div></dialog><div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   </main>
 
@@ -330,7 +330,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     // === YOUR SCRIPTS BELOW (use var for top-level variables, define onThemeChange for chart re-renders) ===
   </script>
 <script type="application/json" id="planData">{
-  "date": "2026-12-06",
+  "date": "2026-12-10",
   "sources": {
     "openai": {
       "title": "ChatGPT / Codex 定价",
@@ -443,6 +443,26 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     "xprice": {
       "title": "The X Subscription · 个人档位",
       "url": "https://grok.com/pricing"
+    },
+    "g-ultra": {
+      "title": "Google AI Ultra 编程工具试点",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+    },
+    "g-plans": {
+      "title": "Google AI 个人方案与适用地区",
+      "url": "https://one.google.com/about/google-ai-plans/"
+    },
+    "gemini-4-hydrogen": {
+      "title": "Google · Gemini 4 Hydrogen API",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen"
+    },
+    "gemini-4-neon": {
+      "title": "Google · Gemini 4 Neon API",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-neon"
+    },
+    "gemini-4-carbon": {
+      "title": "Google · Gemini 4 Carbon API",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-carbon"
     }
   },
   "plans": [
@@ -483,7 +503,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "codex-pro"
       ],
       "notes": [
-        "2026-12-06 核对。套餐额度按实际消耗计算，未公布该档固定可完成任务数。"
+        "2026-12-10 核对。套餐额度按实际消耗计算，未公布该档固定可完成任务数。"
       ],
       "unit": "原生额度",
       "q5": null,
@@ -497,7 +517,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "kind": "sub",
       "price": 200,
       "currency": "USD",
-      "quota": "包含更多 Work / Codex 用量；可使用 GPT-6.2 Sol Ultrafast",
+      "quota": "Codex 中仅 GPT-6.2 Sol 可使用 Ultrafast。新老 Pro 200 享有相同的 Work / Codex 额度。",
       "scope": "Codex 应用、CLI、IDE 与云端；通用 API Key 另计",
       "reset": "周用量与充值余额分开；剩余额度及重置时间见账户面板",
       "sources": [
@@ -505,7 +525,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "codex-pro"
       ],
       "notes": [
-        "2026-12-06 核对。套餐额度按实际消耗计算，未公布该档固定可完成任务数。"
+        "2026-12-10 核对。套餐额度按实际消耗计算，未公布该档固定可完成任务数。"
       ],
       "unit": "原生额度",
       "q5": null,
@@ -519,7 +539,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "kind": "sub",
       "price": 500,
       "currency": "USD",
-      "quota": "三档 Pro 中用量最高；可使用 GPT-6.2 Sol / Astra Ultrafast",
+      "quota": "三档 Pro 中用量最高，包含 Ultrafast。实际可选模型以账户为准。",
       "scope": "Codex 应用、CLI、IDE 与云端；通用 API Key 另计",
       "reset": "周用量与充值余额分开；剩余额度及重置时间见账户面板",
       "sources": [
@@ -527,7 +547,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
         "codex-pro"
       ],
       "notes": [
-        "2026-12-06 核对。套餐额度按实际消耗计算，未公布该档固定可完成任务数。"
+        "2026-12-10 核对。套餐额度按实际消耗计算，未公布该档固定可完成任务数。"
       ],
       "unit": "原生额度",
       "q5": null,
@@ -1032,21 +1052,20 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     {
       "id": "minimax-mplan",
       "brand": "MiniMax",
-      "name": "M Plan · Go / Explore / Build",
+      "name": "M Plan · Go / Explore / Build / Scale",
       "kind": "coding",
       "price": null,
       "currency": "CNY",
-      "quota": "中国站 Explore 约 Go 的 3×，Build 12×；固定 Token 容量未披露",
-      "scope": "MiniMax Code 与专用 M Plan Key 接入的 AI 工具；当前模型 M3.1 Flash",
-      "reset": "精确额度与恢复规则以当前账号后台为准",
+      "quota": "中国站以 Go 为 1 倍，Explore、Build 和 Scale 分别为 3 倍、12 倍和 33 倍。",
+      "scope": "MiniMax Code 或 M Plan 专用 Key。四档均可使用 M4、M3.1 Flash，Go 不含 H3 视频。",
+      "reset": "Scale 只设周额度。其余三档的 M4、图像和视频仅扣周额度，其他模型同时扣 5 小时和周额度。",
       "sources": [
         "mini",
         "mini-intl"
       ],
       "notes": [
-        "当前文档已从 Token Plan 改为 M Plan；不继续沿用旧档 ¥49 / ¥119 / ¥469。",
-        "国际站 Build 相对 Go 为 7.5×，与中国站 12× 不同，不能当同一 SKU。",
-        "新档具体月费未从可读官方正文确认，价格保持未知。"
+        "2026-12-10 核对。国际站 Explore、Build、Scale 相对 Go 分别为 3 倍、7.5 倍、11.5 倍。不同地区分开比较。",
+        "档位倍数描述相对用量。视频消耗通常高于文本，固定 Token 数与月费未在两地概览中列明。"
       ],
       "unit": "原生额度",
       "q5": null,
@@ -1074,6 +1093,30 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "q5": null,
       "qw": null,
       "qm": null
+    },
+    {
+      "id": "google-ultra",
+      "brand": "Google",
+      "name": "Google AI Ultra · 第三方编程试点",
+      "kind": "coding",
+      "price": null,
+      "currency": "USD",
+      "quota": "独立月额度，不扣减 Antigravity、Gemini 应用或 AI Studio 现有额度。",
+      "scope": "Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi。支持 Gemini 4 Neon、Carbon、Hydrogen 和 3.5 Flash-Lite。",
+      "reset": "2026-12-09 公告，试点至 2027-01-09。用完后可另接 API Key，按 API 规则计费。",
+      "sources": [
+        "g-ultra",
+        "g-plans"
+      ],
+      "notes": [
+        "符合地区要求的个人 Ultra 订户或家庭组管理员可连接。共享成员及 Workspace 账户不在范围内。",
+        "Google 未在公告中公布统一月额度数值。试点不另收接入费，基础月费按所在地显示，第三方服务可能另收费。",
+        "工作或商业代码按官方说明使用付费 Gemini API Key。"
+      ],
+      "unit": "原生额度",
+      "q5": null,
+      "qw": null,
+      "qm": null
     }
   ],
   "models": [
@@ -1092,7 +1135,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "om": 1.5,
       "offpeak": false,
       "storage": 0,
-      "note": "2026-12-06 核对 Standard。缓存写入按 30 分钟；12 小时写入为 $5/M。单次输入超过 272K 后整条请求按长上下文费率计。 Sol 与 Astra 在 2026-11-17 同日开放 API。",
+      "note": "2026-12-10 核对 Standard。缓存写入按 30 分钟；12 小时写入为 $5/M。单次输入超过 272K 后整条请求按长上下文费率计。 Sol 与 Astra 在 2026-11-17 同日开放 API。 同一上下文下 Fast 为 2 倍，Ultrafast 至 2027-02-28 为 3 倍，3 月 1 日起为 6 倍（太平洋时间）。",
       "ttl": "30m"
     },
     {
@@ -1110,7 +1153,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "om": 1.5,
       "offpeak": false,
       "storage": 0,
-      "note": "2026-12-06 核对 Standard。缓存写入按 30 分钟；12 小时写入为 $20/M。单次输入超过 272K 后整条请求按长上下文费率计。",
+      "note": "2026-12-10 核对 Standard。缓存写入按 30 分钟；12 小时写入为 $20/M。单次输入超过 272K 后整条请求按长上下文费率计。 同一上下文下 Fast 为 2 倍，Ultrafast 至 2027-02-28 为 3 倍，3 月 1 日起为 6 倍（太平洋时间）。",
       "ttl": "30m"
     },
     {
@@ -1182,7 +1225,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "om": 1,
       "offpeak": false,
       "storage": 0,
-      "note": "标准模式；缓存写入为 5m 档；1h 写入单价另查。",
+      "note": "2026-12-10 核对。标准模式；缓存写入为 5m 档；1h 写入单价另查。",
       "ttl": "5m"
     },
     {
@@ -1200,7 +1243,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "om": 1,
       "offpeak": false,
       "storage": 0,
-      "note": "标准模式；5m 写入 $5/M，1h 写入 $8/M。",
+      "note": "2026-12-10 核对。标准模式；5m 写入 $5/M，1h 写入 $8/M。",
       "ttl": "5m"
     },
     {
@@ -1218,7 +1261,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "om": 1,
       "offpeak": false,
       "storage": 0.5,
-      "note": "介绍价至 2026-12-31；此后输入 $1.50/M、输出 $7.50/M。缓存存储当前 $0.50/M token·h。",
+      "note": "2026-12-10 核对。介绍价至 2026-12-31；此后输入 $1.50/M、输出 $7.50/M。缓存存储当前 $0.50/M token·h。",
       "ttl": "未单列"
     },
     {
@@ -1236,7 +1279,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "om": 1,
       "offpeak": true,
       "storage": 0,
-      "note": "Flash-1017；默认采用峰时价格，非峰时半价。工作日 UTC 01–04/06–10 为峰时，中国节假日除外。",
+      "note": "2026-12-10 核对峰时标准。周一至周五 UTC 01–04、06–10 为峰时，中国法定节假日除外。其他时段半价。独立 Search、Fetch API 各为每千次成功请求 $0.75。11 月 18 日起，模型内置搜索与抓取不另收调用费，返回内容按 Token 计费。",
       "ttl": "未单列"
     },
     {
@@ -1254,7 +1297,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "om": 1,
       "offpeak": true,
       "storage": 0,
-      "note": "Pro-0813；默认采用峰时价格。Search / Fetch 自 2026-11-01 起另收费，请填入附加费用。",
+      "note": "2026-12-10 核对峰时标准。周一至周五 UTC 01–04、06–10 为峰时，中国法定节假日除外。其他时段半价。独立 Search、Fetch API 各为每千次成功请求 $0.75。11 月 18 日起，模型内置搜索与抓取不另收调用费，返回内容按 Token 计费。",
       "ttl": "未单列"
     },
     {
@@ -1272,7 +1315,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "om": 1,
       "offpeak": false,
       "storage": 0,
-      "note": "当前标准 API 费率；未独立列出缓存写入单价。",
+      "note": "2026-12-10 核对。当前标准 API 费率；未独立列出缓存写入单价。",
       "ttl": "未单列"
     },
     {
@@ -1290,7 +1333,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "om": 2,
       "offpeak": false,
       "storage": 0,
-      "note": "Standard，官方标注永久 50% 价；输入 >512K 的费率翻倍。",
+      "note": "2026-12-10 核对。Standard，官方标注永久 50% 价；输入 >512K 的费率翻倍。",
       "ttl": "未单列"
     },
     {
@@ -1326,8 +1369,98 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       "om": 1,
       "offpeak": false,
       "storage": 0,
-      "note": "2026-11-09 开放；标准速率。5 分钟缓存写入 $10/M，1 小时写入 $16/M；缓存读取 $0.20/M。Fast 模式输入 $16/M、输出 $80/M。",
+      "note": "2026-12-10 核对。2026-11-09 开放；标准速率。5 分钟缓存写入 $10/M，1 小时写入 $16/M；缓存读取 $0.20/M。Fast 模式输入 $16/M、输出 $80/M。",
       "ttl": "5m"
+    },
+    {
+      "id": "m4",
+      "brand": "MiniMax",
+      "name": "MiniMax M4",
+      "input": 0.8,
+      "cached": 0.05,
+      "write": 0.8,
+      "output": 3.1,
+      "source": "mini-api",
+      "context": 1000000,
+      "threshold": null,
+      "im": 1,
+      "om": 1,
+      "offpeak": false,
+      "storage": 0,
+      "note": "2026-12-10 核对。国际站的标准费率。缓存命中每百万 $0.05，未单列写入价格。未命中部分按普通输入计。",
+      "ttl": "未单列"
+    },
+    {
+      "id": "haiku55",
+      "brand": "Anthropic",
+      "name": "Claude Haiku 5.5",
+      "input": 0.1,
+      "cached": 0.01,
+      "write": 0.125,
+      "output": 0.5,
+      "source": "fable-api",
+      "context": 1000000,
+      "threshold": 100000,
+      "im": 5,
+      "om": 5,
+      "offpeak": false,
+      "storage": 0,
+      "note": "2026-12-10 核对。输入超过 100,000 Token 时，整条请求的输入、输出与缓存各项单价均为 5 倍。缓存写入选用 5 分钟档。",
+      "ttl": "5m"
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "brand": "Google",
+      "name": "Gemini 4 Hydrogen",
+      "input": 1.5,
+      "cached": 0.075,
+      "write": 1.5,
+      "output": 7.5,
+      "source": "gemini-4-hydrogen",
+      "context": 1048576,
+      "threshold": null,
+      "im": 1,
+      "om": 1,
+      "offpeak": false,
+      "storage": 0,
+      "note": "2026-12-10 核对。Gemini API 付费 Standard，思考 Token 计入输出。仅支持隐式缓存，命中率按实际用量估计。未命中按普通输入计，不另收写入费。",
+      "ttl": "仅隐式"
+    },
+    {
+      "id": "gemini-4-neon",
+      "brand": "Google",
+      "name": "Gemini 4 Neon",
+      "input": 3,
+      "cached": 0.15,
+      "write": 3,
+      "output": 15,
+      "source": "gemini-4-neon",
+      "context": 1048576,
+      "threshold": null,
+      "im": 1,
+      "om": 1,
+      "offpeak": false,
+      "storage": 0,
+      "note": "2026-12-10 核对。Gemini API 付费 Standard，思考 Token 计入输出。仅支持隐式缓存，命中率按实际用量估计。未命中按普通输入计，不另收写入费。",
+      "ttl": "仅隐式"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "brand": "Google",
+      "name": "Gemini 4 Carbon",
+      "input": 4,
+      "cached": 0.2,
+      "write": 4,
+      "output": 20,
+      "source": "gemini-4-carbon",
+      "context": 1048576,
+      "threshold": null,
+      "im": 1,
+      "om": 1,
+      "offpeak": false,
+      "storage": 0,
+      "note": "2026-12-10 核对。Gemini API 付费 Standard，思考 Token 计入输出。仅支持隐式缓存，命中率按实际用量估计。未命中按普通输入计，不另收写入费。",
+      "ttl": "仅隐式"
     }
   ]
 }</script>
@@ -1343,7 +1476,7 @@ function read(){return {tasks:value('tasks'),calls:value('calls'),input:value('i
 function totals(w){var tasks=w.tasks*w.days,requests=tasks*w.calls*(1+w.retry);return {tasks:tasks,requests:requests,input:requests*w.input,output:requests*w.output};}
 function money(usd,w,d){if(usd==null||!Number.isFinite(usd))return '—';var amount=state.currency==='CNY'?usd*w.fx:usd;return (state.currency==='CNY'?'¥':'$')+n(amount,d==null?(Math.abs(amount)<10?2:1):d);}
 function priceUsd(p,w){return p.price==null?null:p.currency==='CNY'?p.price/w.fx:p.price;}
-function apiCost(m,w,taskCount){var task=taskCount==null?w.tasks*w.days:taskCount,requests=task*w.calls*(1+w.retry),input=requests*w.input,output=requests*w.output,hit=input*w.cache,miss=input-hit,write=miss*w.writePct;var long=Boolean(m.threshold&&w.input>m.threshold),im=long?m.im:1,om=long?m.om:1,off=m.offpeak&&w.offpeak?.5:1;var parts=[(miss-write)*m.input*im*off/1e6,hit*m.cached*im*off/1e6,write*m.write*im*off/1e6,output*m.output*om*off/1e6],storage=m.storage*w.storage;return {total:parts.reduce(function(a,b){return a+b;},0)+storage+w.extras,parts:parts,input:input,output:output,requests:requests,long:long,storage:storage,valid:w.input+w.output<=m.context};}
+function apiCost(m,w,taskCount){var task=taskCount==null?w.tasks*w.days:taskCount,requests=task*w.calls*(1+w.retry),input=requests*w.input,output=requests*w.output,hit=input*w.cache,miss=input-hit,write=(m.ttl==='仅隐式'||m.ttl==='未单列')?0:miss*w.writePct;var long=Boolean(m.threshold&&w.input>m.threshold),im=long?m.im:1,om=long?m.om:1,off=m.offpeak&&w.offpeak?.5:1;var parts=[(miss-write)*m.input*im*off/1e6,hit*m.cached*im*off/1e6,write*m.write*im*off/1e6,output*m.output*om*off/1e6],storage=m.storage*w.storage;return {total:parts.reduce(function(a,b){return a+b;},0)+storage+w.extras,parts:parts,input:input,output:output,requests:requests,long:long,storage:storage,valid:w.input+w.output<=m.context};}
 function cost(p,w){if(p.kind!=='api')return priceUsd(p,w);var r=apiCost(p,w);return r.valid?r.total:null;}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(function(){$('toast').classList.remove('show');},3200);}
 function selectOptions(id,ps,defaultId){$(id).innerHTML=ps.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.brand+' · '+p.name)+'</option>';}).join('');if(defaultId)$(id).value=defaultId;}
@@ -1359,7 +1492,7 @@ function renderCatalog(w){var query=$('search').value.trim().toLowerCase(),ps=ca
 function renderCompare(w){$('compareBox').hidden=!state.selected.length;$('compareTable').style.gridTemplateColumns='repeat('+Math.max(1,state.selected.length)+',minmax(0,1fr))';$('compareTable').innerHTML=state.selected.map(function(id){var p=plan(id);return '<article class="compare-item"><div class="provider">'+esc(p.brand)+'</div><h4>'+esc(p.name)+'</h4><div class="price">'+costLabel(p,w)+'</div><dl><dt>用量 / 额度</dt><dd>'+esc(p.quota)+'</dd><dt>使用范围</dt><dd>'+esc(p.scope)+'</dd><dt>重置方式</dt><dd>'+esc(p.reset)+'</dd></dl><button class="rule-btn" data-detail="'+p.id+'">完整说明 ↗</button></article>';}).join('');}
 function openDetail(id){var p=plan(id),w=read();$('dialogBody').innerHTML='<div class="provider">'+esc(p.brand)+'</div><h2>'+esc(p.name)+'</h2><div class="price">'+costLabel(p,w)+'</div><h4>公开额度</h4><p>'+esc(p.quota)+'</p><h4>使用范围</h4><p>'+esc(p.scope)+'</p><h4>额度恢复</h4><p>'+esc(p.reset)+'</p><h4>需要一起看的说明</h4><ul>'+p.notes.map(function(note){return '<li>'+esc(note)+'</li>';}).join('')+'</ul><h4>官方来源 · '+DATA.date+'</h4>'+p.sources.map(function(id){var s=DATA.sources[id];return '<p><a target="_blank" rel="noopener" href="'+esc(s.url)+'">'+esc(s.title)+' ↗</a></p>';}).join('');$('detailDialog').showModal();}
 function renderCurve(w){var m=plan($('model').value),p=plan($('curvePlan').value),fixed=priceUsd(p,w),r=apiCost(m,w),variable=apiCost(m,Object.assign({},w,{extras:0,storage:0}),1).total,overhead=w.extras+r.storage,intersection=variable>0?(fixed-overhead)/variable:null;$('intersection').textContent=!r.valid?'不可用':intersection==null?'—':n(Math.max(0,intersection),0);$('intersectionNote').textContent=!r.valid?'请先调低输入 / 输出至模型上下文范围。':intersection==null?'当前每任务 Token 成本不可计算。':intersection<0?'附加固定费用已超过所选月费，零任务时按量侧账单也更高。':p.name+' 固定月费 '+money(fixed,w)+'；API 模型 '+m.name+'。';var maxX=Math.max(100,Math.min(20000,Math.max(w.tasks*w.days*1.5,(intersection||0)*1.35))),maxY=Math.max(fixed*1.3,variable*maxX+overhead,1),x=function(v){return 74+v/maxX*580;},y=function(v){return 286-v/maxY*258;};var s='<svg viewBox="0 0 710 340" role="img" aria-label="API 月成本随任务数增长，包月显示固定月费基线"><title>包月和按量的账单金额交点</title>';for(var i=0;i<=4;i++){var v=maxY*i/4;s+='<line class="grid" x1="74" x2="654" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="64" y="'+(y(v)+4)+'" text-anchor="end">'+money(v,w,0)+'</text><text x="'+x(maxX*i/4)+'" y="315" text-anchor="middle">'+n(maxX*i/4,0)+'</text>';}s+='<text x="364" y="338" text-anchor="middle">月尝试任务数</text><path class="chart-data" d="M74 '+y(fixed)+' L654 '+y(fixed)+'" stroke="var(--accent)" fill="none" stroke-width="2" stroke-dasharray="7 5"><title>'+esc(p.name)+' 月费 '+money(fixed,w)+'</title></path>';if(r.valid){s+='<path class="chart-data" d="M74 '+y(overhead)+' L654 '+y(variable*maxX+overhead)+'" fill="none" stroke="var(--accent-secondary)" stroke-width="3"><title>'+esc(m.name)+' 每任务 '+money(variable,w,3)+'</title></path>';if(w.tasks*w.days<=maxX)s+='<circle cx="'+x(w.tasks*w.days)+'" cy="'+y(r.total)+'" r="6" fill="var(--accent-secondary)"><title>当前 '+n(w.tasks*w.days,0)+' 任务，'+money(r.total,w)+'</title></circle>';if(intersection>=0&&intersection<=maxX)s+='<circle cx="'+x(intersection)+'" cy="'+y(fixed)+'" r="5" fill="var(--surface)" stroke="var(--text)" stroke-width="2"><title>交点 '+n(intersection,0)+' 任务/月</title></circle>';}s+='</svg>';$('curveChart').innerHTML=s;}
-function renderRates(w){$('rateTable').innerHTML=DATA.models.map(function(m){return '<tr><td><a target="_blank" rel="noopener" href="'+esc(DATA.sources[m.source].url)+'">'+esc(m.name)+'</a></td><td>$'+n(m.input,3)+'</td><td>$'+n(m.cached,3)+'</td><td>$'+n(m.write,3)+' <small>'+esc(m.ttl)+'</small></td><td>$'+n(m.output,3)+'</td><td>'+costLabel(plan(m.id),w)+'</td></tr>';}).join('');}
+function renderRates(w){$('rateTable').innerHTML=DATA.models.map(function(m){return '<tr><td><a target="_blank" rel="noopener" href="'+esc(DATA.sources[m.source].url)+'">'+esc(m.name)+'</a></td><td>$'+n(m.input,3)+'</td><td>$'+n(m.cached,3)+'</td><td>'+(m.ttl==='仅隐式'||m.ttl==='未单列'?'—':'$'+n(m.write,3))+' <small>'+esc(m.ttl)+'</small></td><td>$'+n(m.output,3)+'</td><td>'+costLabel(plan(m.id),w)+'</td></tr>';}).join('');}
 function renderEfficiency(w){var p=plan($('effPlan').value),amount=cost(p,w),tasks=totals(w).tasks,accepted=value('accepted')/100,hours=tasks*value('saving')/60,v=state.currency==='CNY'?value('timeValue')/w.fx:value('timeValue');$('timeCurrency').textContent=state.currency;$('acceptedValue').textContent=n(accepted*100,0)+'%';$('savedHours').textContent=n(hours,1);$('effNote').textContent=n(tasks,0)+' 次尝试 × '+n(value('saving'),0)+' 分钟；约 '+n(tasks*accepted,0)+' 个最终可接受任务。'+(p.kind==='api'?'':'需确认实际套餐容量能覆盖。');$('acceptedCost').textContent=amount!=null&&tasks*accepted>0?money(amount/(tasks*accepted),w,2):'—';$('payback').textContent=amount!=null&&v>0&&hours>0?n(amount/v,2)+' 小时':'—';$('costPerHour').textContent=amount!=null&&hours>0?money(amount/hours,w,2):'—';$('netValue').textContent=amount==null?'—':money(hours*v-amount,w);$('netValue').style.color=hours*v-amount>=0?'var(--positive)':'var(--negative)';}
 function renderSources(){$('sourceGrid').innerHTML=Object.values(DATA.sources).map(function(s){return '<article class="source-item"><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title)+' ↗</a><p>'+esc(new URL(s.url).hostname)+' · '+DATA.date+'</p></article>';}).join('');}
 function snapshot(){var fields={};workIds.concat(['model','quotaPlan','units','glmModel','cap5','capWeek','capMonth','curvePlan','effPlan','saving','timeValue','accepted']).forEach(function(id){fields[id]=$(id).value;});return {date:DATA.date,fields:fields,currency:state.currency,offpeak:$('offpeak').checked,glmOffpeak:$('glmOffpeak').checked,autoQuota:state.autoQuota,comparison:state.selected,preset:state.preset};}

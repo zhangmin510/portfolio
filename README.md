@@ -11,7 +11,7 @@
 - 首页直接提供十二个网站入口，`sites` / `websites` 命令可查看介绍，`cd sites` 可按目录浏览
 - `panoramas` 命令与全景图入口，连接 37 张独立目录发布的交互图谱
 - 评测探索局：12 关游戏式知识地图、24 道情境挑战、4 个实验与全书阅读，进度本地保存
-- 全景图目录支持主题筛选、关键词搜索与手机浏览
+- 全景图目录支持主题筛选、关键词搜索与手机浏览，可切换[更新摘要](https://zhangmin.name/panoramas/?view=updates)查看每张图最近补充的内容。详见[本轮资料与统计期](docs/panoramas-2026-12-10.md)
 - 真实表单驱动的命令行交互，兼容键盘、触屏与屏幕阅读器
 - 命令历史 (↑/↓ 键)
 - Tab 自动补全
@@ -221,7 +221,7 @@ AI Infra 交互读本的[完整 HTML](src/panoramas/ai-infra-book.html) 可直�
 RSI 的“逐轮案例”包含 Self-Refine、STaR、DGM、STOP 四组教学轨迹，支持阶段回放、自动播放、冻结改进器对照与轮次深链接；DGM 工具样例在浏览器内执行验证。
 
 需要更新内容时，可编辑清单映射的原始页面：它们默认位于仓库旁的
-`../html/` 和 `../girl-growth-1-7/`。标题、介绍、分类与目录维护在
+`../html/` 和 `../girl-growth-1-7/`。标题、介绍、分类、更新日和更新摘要（`updateSummary`）维护在
 `scripts/panoramas.json`。然后运行：
 
 ```bash

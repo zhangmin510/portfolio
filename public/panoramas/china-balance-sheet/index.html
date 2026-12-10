@@ -240,7 +240,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
     <div class="wrap">
 <header class="cover">
   <div class="cover-copy animate">
-    <p class="eyeline"><span class="ledger-symbol" aria-hidden="true">▥</span> 经济图谱 <i></i> 2026.12.06</p>
+    <p class="eyeline"><span class="ledger-symbol" aria-hidden="true">▥</span> 经济图谱 <i></i> 2026.12.10</p>
     <h1>中国资产负债表<br><em>全景图</em></h1>
     <p class="deck">一笔房贷，连接着一个家庭的月供和一家银行的资产。顺着这笔钱往下追，还能读到房企的回款、地方财政的收入，以及整个经济的借款意愿。</p>
     <div class="cover-links"><a class="cta" href="#national">看中国公开数据 <b aria-hidden="true">↘</b></a><a class="textlink" href="#lessons">读上下篇总结 ↓</a></div>
@@ -359,6 +359,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <section id="national" class="chapter">
   <div class="chapter-intro"><div><p class="kicker">国家账本</p><h2>中国的家底与杠杆</h2></div><p>合并一国的资产负债表，要抵销境内各部门相互持有的金融资产与对应负债（含股权）。全国净财富、对外净头寸和部门债务，各自回答不同的问题。</p></div>
   <div id="national-body"></div>
+  <p class="quarter"><b>2026 年 11 月末 · 外汇储备</b><br>国家外汇管理局 12 月 7 日公布，外汇储备为 33,841 亿美元，较 10 月末减少 210 亿美元（0.62%）。汇率折算和资产价格变化都会影响余额。外汇储备只是对外资产的一部分，不能把这笔变动直接从二季度末的对外净头寸中扣除。 <a href="https://www.safe.gov.cn/safe/2026/1207/28214.html">查看外汇局月度数据 ↗</a></p>
 </section>
 <section id="signals" class="chapter">
   <div class="chapter-intro"><div><p class="kicker">宏观指标</p><h2>把文章的判断放进数据里</h2></div><p>在相同指标内比较三个完整年度。年末余额反映存量，全年收入和 GDP 反映流量，贷款同比反映增速。</p></div>
@@ -379,7 +380,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
   <aside class="closing"><h3>给这个解释一次反向检验</h3><p>如果企业净值稳健、融资渠道畅通，却因缺少订单而推迟投资，应进一步查终端需求；如果旧产线闲置而新产线仍在扩张，应查技术替代和产业转型。要确认资产负债表修复主导了行为，还需要把净值损失、实际偿债和支出变化对应到同一批家庭或企业。</p></aside>
   <details class="fold"><summary>原始理论与数据阅读说明</summary><div class="fold-content"><p>课程提供解释框架，部门统计检验方向，企业年报提供个案。余额净变动包含新增、偿还及其他调整，单凭余额无法识别提前还贷规模。单家年报和三个年度的同期变化也无法识别宏观因果。各指标下方可打开原始统计或报告。</p><p>理论原文可继续阅读：费雪讨论债务与通缩的反馈，伯南克回顾外部融资成本如何放大经济波动，辜朝明论述私人部门集体偿债时的财政政策。</p><p class="refs"><a href="https://fraser.stlouisfed.org/title/debt-deflation-theory-great-depressions-3596/fulltext">费雪（1933）↗</a><a href="https://www.federalreserve.gov/newsevents/speech/bernanke20070615a.htm">伯南克（2007）↗</a><a href="https://www.cigionline.org/sites/default/files/inet2012koo_balancesheetrecessions.pdf">辜朝明（2012）↗</a></p></div></details>
 </section>
-<footer class="end"><span>中国资产负债表全景图 · 资料核对至 2026 年 12 月 6 日</span><a href="#main-content">返回开头 ↑</a></footer>
+<footer class="end"><span>中国资产负债表全景图 · 资料核对至 2026 年 12 月 10 日</span><a href="#main-content">返回开头 ↑</a></footer>
 </div>
 
   </main>
@@ -799,6 +800,9 @@ function renderMacro(s){
   if(s.id==='mortgage'||s.id==='tech'){
     var q=window.MACRO_DATA.quarter;
     table+='<p class="quarter"><b>更新至 2026 年三季度　</b>'+esc(q.description)+' '+link(q.source,'人民银行季度报告')+'</p>';
+  }
+  if(s.id==='localDebt'){
+    table+='<p class="quarter"><b>2026 年 10 月末 · 地方政府债务余额</b><br>财政部公布的余额为 610,183 亿元，其中一般债务 180,659 亿元，专项债务 429,524 亿元。10 月发行的 6,638 亿元债券中，3,154 亿元用于再融资。发行额和余额增量需分开看。 '+link('https://zwgls.mof.gov.cn/tjsj/202611/t20261127_4005532.htm','财政部月度报告')+'</p>';
   }
   el('macro-table').innerHTML=table;drawTrend(s);
 }

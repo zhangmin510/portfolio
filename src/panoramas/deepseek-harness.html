@@ -238,7 +238,7 @@ footer {padding:28px 0;display:flex;justify-content:space-between;font-size:13px
 @media(max-width:470px){.eco-grid{grid-template-columns:1fr}}
 body:has(>.portfolio-navigation[data-placement="page"]) .mast .viz-menu {top:auto}
 </style></head><body><a class="skip-to-content" href="#architecture">跳至系统架构</a><main id="main-content">
-<header class="mast"><div class="brand"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span>智能体系统图谱 <span class="folio" lang="en">/ FIELD ATLAS</span></div><div class="issue mono"><span>资料核对 · </span><time datetime="2026-12-06">2026.12.06</time></div>
+<header class="mast"><div class="brand"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span>智能体系统图谱 <span class="folio" lang="en">/ FIELD ATLAS</span></div><div class="issue mono"><span>资料核对 · </span><time datetime="2026-12-10">2026.12.10</time></div>
   <div class="viz-menu">
     <button class="viz-menu-toggle" onclick="toggleMenu()" aria-label="显示与导出" aria-expanded="false" aria-controls="vizMenuDropdown">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -512,7 +512,8 @@ body:has(>.portfolio-navigation[data-placement="page"]) .mast .viz-menu {top:aut
   </div>
   <details class="eco-install">
     <summary>如何把社区索引接入自己的 Harness？</summary>
-    <p>12 月 5 日的 alpha.4 开始拆分会话存储接口，部分自定义插件需要迁移。升级前可对照<a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4">该版兼容性说明</a>检查插件。</p>
+    <p>12 月 5 日的 alpha.4 新增实验性会话续跑插件。重启后可以先确认哪些任务需要继续，再恢复执行。若任务涉及提交订单或发送消息，先核对上次执行结果，避免重复操作。</p>
+    <p>本版还拆分了会话存储接口，部分自定义插件需要迁移。升级前可对照<a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4">该版兼容性说明</a>检查插件。</p>
     <ol>
       <li>在目标配置档（profile）的「插件 → 实验性插件」中打开「自定义插件索引」。</li>
       <li>进入「发现 → 添加索引源」，填入社区清单提供的地址，例如 <code>https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json</code>。</li>
@@ -525,42 +526,42 @@ body:has(>.portfolio-navigation[data-placement="page"]) .mast .viz-menu {top:aut
 <section id="plugins" aria-labelledby="plugin-title">
   <div class="section-head">
     <div><span class="kicker">PLUGIN DIRECTORY</span><h2 id="plugin-title">热门插件</h2></div>
-    <p>从不同用途选出六个受到关注的社区插件。★ 为 2026 年 12 月 6 日查询的 GitHub 仓库星标数，反映社区对仓库的关注程度。</p>
+    <p>从不同用途选出六个受到关注的社区插件。★ 为 2026 年 12 月 10 日查询的 GitHub 仓库星标数，反映社区对仓库的关注程度。与 12 月 6 日相比，dsh-market 增加 192 颗星，dsh-TUI 增加 124 颗星。</p>
   </div>
   <div class="plugin-list">
     <article>
-      <span class="kicker">发现与管理</span><h3>dsh-market</h3><span class="star" style="--fraction:100.0%" aria-label="14254 个 GitHub 星标">★ 14,254</span>
+      <span class="kicker">发现与管理</span><h3>dsh-market</h3><span class="star" style="--fraction:100.0%" aria-label="14446 个 GitHub 星标">★ 14,446</span>
       <p>想给 Web 界面增加能力时，在可视化市场里搜索、安装或升级社区插件。其 npm 包名为 <code>dshmarket</code>。</p>
       <a class="source" href="https://github.com/dsh-market/dsh-market">作者仓库 ↗</a>
     </article>
     <article>
-      <span class="kicker">终端交互</span><h3>dsh-TUI</h3><span class="star" style="--fraction:61.4%" aria-label="8747 个 GitHub 星标">★ 8,747</span>
+      <span class="kicker">终端交互</span><h3>dsh-TUI</h3><span class="star" style="--fraction:61.4%" aria-label="8871 个 GitHub 星标">★ 8,871</span>
       <p>在终端中续接会话、查看工具审批、切换侧栏。适合希望把代码变更和模型对话放在同一个命令行工作环境的开发者。</p>
       <a class="source" href="https://github.com/ccch1mneyyy/dsh-TUI">作者仓库 ↗</a>
     </article>
     <article>
-      <span class="kicker">界面与创作</span><h3>dsh-pet</h3><span class="star" style="--fraction:49.6%" aria-label="7067 个 GitHub 星标">★ 7,067</span>
+      <span class="kicker">界面与创作</span><h3>dsh-pet</h3><span class="star" style="--fraction:49.4%" aria-label="7133 个 GitHub 星标">★ 7,133</span>
       <p>在 Harness 界面加入透明动画宠物。可调整大小与位置，也能用自己的视频制作动作素材并替换角色。</p>
       <a class="source" href="https://github.com/PC2005-cloud/dsh-pet">作者仓库 ↗</a>
     </article>
     <article>
-      <span class="kicker">上下文诊断</span><h3>dsh-context</h3><span class="star" style="--fraction:39.8%" aria-label="5672 个 GitHub 星标">★ 5,672</span>
+      <span class="kicker">上下文诊断</span><h3>dsh-context</h3><span class="star" style="--fraction:39.7%" aria-label="5737 个 GitHub 星标">★ 5,737</span>
       <p>长会话逐渐占满上下文时，可查看每轮输入的构成和变化。运行多智能体任务时，还能检查参与者之间的消息。</p>
       <a class="source" href="https://github.com/bowenliang123/dsh-context">作者仓库 ↗</a>
     </article>
     <article>
-      <span class="kicker">消息渠道</span><h3>dsh-im</h3><span class="star" style="--fraction:28.0%" aria-label="3997 个 GitHub 星标">★ 3,997</span>
+      <span class="kicker">消息渠道</span><h3>dsh-im</h3><span class="star" style="--fraction:28.0%" aria-label="4041 个 GitHub 星标">★ 4,041</span>
       <p>连接飞书、钉钉、Slack 等平台的机器人，把收到的消息送入绑定的工作区和会话，再通过对应渠道返回回复。</p>
       <a class="source" href="https://github.com/xmanrui/dsh-im">作者仓库 ↗</a>
     </article>
     <article>
-      <span class="kicker">三维制作</span><h3>DSH × Blender</h3><span class="star" style="--fraction:17.1%" aria-label="2441 个 GitHub 星标">★ 2,441</span>
+      <span class="kicker">三维制作</span><h3>DSH × Blender</h3><span class="star" style="--fraction:17.1%" aria-label="2469 个 GitHub 星标">★ 2,469</span>
       <p>接入正在运行的 Blender，让智能体查看选中的物体、修改场景并检查渲染帧。交互模式需要在 Blender 中安装配套桥接扩展。</p>
       <a class="source" href="https://github.com/sixtysevenlf/dsh-blender-plugin">作者仓库 ↗</a>
     </article>
   </div>
 </section>
-<footer><span class="mono">DSH / FIELD ATLAS · 2026.12.06</span><a href="#page-title">返回顶部 ↑</a></footer></main><script>
+<footer><span class="mono">DSH / FIELD ATLAS · 2026.12.10</span><a href="#page-title">返回顶部 ↑</a></footer></main><script>
 var nodeButtons = Array.from(document.querySelectorAll('[data-node]'));
 var selected = 0;
 function showStep(index) {

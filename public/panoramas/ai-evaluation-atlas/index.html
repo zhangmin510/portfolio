@@ -174,7 +174,7 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft
 @media(max-width:480px){.lane-grid{grid-template-columns:1fr;padding:15px;gap:25px}.lane-head{min-height:110px;padding:16px}.lane-head strong{font-size:21px}.lane-top{margin-bottom:8px}.lane-head small{font-size:11px}.map-group{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;min-height:0;padding:12px}.group-title{grid-column:1 / -1;font-size:14px;margin-bottom:6px}.project-chip .chip-name{font-size:11px}.project-chip{min-height:36px;padding:7px}.map-bottom span{max-width:65%}.detail-title{font-size:32px}.hero h1{font-size:40px}}
 
   </style>
-<meta name="description" content="AI 大模型与智能体评测行业交互全景图，支持赛道、方向、项目三层下钻，收录 37 个代表基准、框架与平台。">
+<meta name="description" content="AI 大模型与智能体评测行业交互全景图，支持赛道、方向、项目三层下钻，收录 40 个代表基准、框架与平台。">
 <script src="/panoramas/vendor/chart.umd.min.js"></script>
 <script>if(typeof Chart!=='undefined') Chart.defaults.animation = false;</script>
 <!-- portfolio-nav:start --><style>
@@ -209,13 +209,13 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
  <header class="topbar"><button class="mobile-toggle" onclick="toggleSidebar()" aria-label="打开导航"><span data-icon="menu"></span></button><div class="topbar-label"><span data-icon="compass"></span>AI 研究 / 行业图谱</div><div class="top-actions"><label class="searchbox"><span data-icon="search"></span><span class="sr-only">搜索项目、赛道或关键词</span><input id="globalSearch" type="search" placeholder="搜索项目、赛道或关键词…" autocomplete="off"><kbd>/</kbd></label><button class="quiet-button" onclick="showMethod()"><span data-icon="info"></span>阅读指南</button></div></header>
  <div class="viz-menu"><button class="viz-menu-toggle" onclick="toggleMenu()" aria-label="页面工具" aria-expanded="false" aria-controls="vizMenuDropdown"><span data-icon="more"></span></button><div class="viz-menu-dropdown" id="vizMenuDropdown"><button onclick="cycleTheme()"><span id="themeIcon" data-icon="sun"></span><span id="themeLabel">切换深色模式</span></button><button onclick="downloadHTML()"><span data-icon="download"></span>下载 HTML</button><button onclick="downloadImage()"><span data-icon="image"></span>导出当前页 PNG</button><button onclick="window.print()"><span data-icon="print"></span>打印 / 另存 PDF</button></div></div>
  <main class="content" id="main-content" tabindex="-1">
-  <section class="hero animate" aria-labelledby="pageTitle"><div><div class="eyebrow">THE AI EVALUATION LANDSCAPE</div><h1 id="pageTitle">AI 评测行业全景</h1><p>从模型能力到真实任务，探索大模型与智能体的评测生态。<br>点击赛道，逐层深入，找到每一种能力的衡量方式。</p></div><div class="hero-stats" aria-label="图谱收录规模"><div class="hero-stat"><strong class="mono" id="domainCount">06</strong><span>核心赛道</span></div><div class="hero-stat"><strong class="mono" id="groupCount">18</strong><span>细分方向</span></div><div class="hero-stat"><strong class="mono" id="itemCount">37</strong><span>代表项目</span></div></div></section>
+  <section class="hero animate" aria-labelledby="pageTitle"><div><div class="eyebrow">THE AI EVALUATION LANDSCAPE</div><h1 id="pageTitle">AI 评测行业全景</h1><p>从模型能力到真实任务，探索大模型与智能体的评测生态。<br>点击赛道，逐层深入，找到每一种能力的衡量方式。</p></div><div class="hero-stats" aria-label="图谱收录规模"><div class="hero-stat"><strong class="mono" id="domainCount">06</strong><span>核心赛道</span></div><div class="hero-stat"><strong class="mono" id="groupCount">18</strong><span>细分方向</span></div><div class="hero-stat"><strong class="mono" id="itemCount">40</strong><span>代表项目</span></div></div></section>
   <div class="route-line"><nav class="breadcrumb" id="breadcrumb" aria-label="当前位置"></nav><div class="depth-steps" id="depthSteps" aria-label="下钻层级"></div></div>
   <section id="view" aria-label="评测行业图谱"></section>
-  <footer class="footer"><span>EVAL ATLAS / 2026.12　·　研究分类与项目选编，非市场份额排名</span><button onclick="showMethod()">37 个项目 · 官方页面 / 原始论文来源 <span aria-hidden="true">↗</span></button></footer>
+  <footer class="footer"><span>EVAL ATLAS / 2026.12　·　研究分类与项目选编，非市场份额排名</span><button onclick="showMethod()">40 个项目 · 官方页面 / 原始论文来源 <span aria-hidden="true">↗</span></button></footer>
  </main>
 </div>
-<dialog class="dialog" id="methodDialog" aria-labelledby="methodTitle"><div class="row between"><span class="eyebrow">A GUIDE TO EXPLORING</span><button class="icon-button" onclick="document.getElementById('methodDialog').close()" aria-label="关闭阅读指南"><span data-icon="close"></span></button></div><h2 id="methodTitle">一张地图，三层深入。</h2><p>图谱按“评什么”和“如何评”组织 AI 评测生态。由全景进入赛道、细分方向，再到具体项目，保留完整探索路径。</p><div class="dialog-route"><div><b>00</b>行业全景</div><div><b>01</b>核心赛道</div><div><b>02</b>细分方向</div><div><b>03</b>项目详情</div></div><p><strong>如何阅读</strong></p><ul><li>点击赛道标题逐层下钻，点击项目名称可直接打开详情。</li><li>点击上方路径可返回任意层级；浏览器前进、后退同样有效。</li><li>按 / 搜索名称、机构、关键词；收藏仅保存在当前浏览器。</li><li>图谱与目录视图可切换，目录支持项目类型和赛道筛选。</li></ul><p><strong>内容与口径</strong></p><p>本页精选 6 条赛道、18 个方向和 37 个代表项目，并非穷尽式名录。分类、适用场景和阅读提醒为编辑归纳；项目介绍附官方站点、官方文档或原始论文。数量仅表示本图收录规模，不表示市场规模、份额或排名。</p><p>本页不提供实时模型分数。比较结果前，应固定基准版本、提示词、工具环境、采样与运行预算；具体方法以所链接的来源为准。</p><p class="subtle">资料核对 2026-12-06 · 核心浏览与下钻支持离线；外部来源及 PNG 导出所用组件需要联网。</p></dialog>
+<dialog class="dialog" id="methodDialog" aria-labelledby="methodTitle"><div class="row between"><span class="eyebrow">A GUIDE TO EXPLORING</span><button class="icon-button" onclick="document.getElementById('methodDialog').close()" aria-label="关闭阅读指南"><span data-icon="close"></span></button></div><h2 id="methodTitle">一张地图，三层深入。</h2><p>图谱按“评什么”和“如何评”组织 AI 评测生态。由全景进入赛道、细分方向，再到具体项目，保留完整探索路径。</p><div class="dialog-route"><div><b>00</b>行业全景</div><div><b>01</b>核心赛道</div><div><b>02</b>细分方向</div><div><b>03</b>项目详情</div></div><p><strong>如何阅读</strong></p><ul><li>点击赛道标题逐层下钻，点击项目名称可直接打开详情。</li><li>点击上方路径可返回任意层级；浏览器前进、后退同样有效。</li><li>按 / 搜索名称、机构、关键词；收藏仅保存在当前浏览器。</li><li>图谱与目录视图可切换，目录支持项目类型和赛道筛选。</li></ul><p><strong>内容与口径</strong></p><p>本页精选 6 条赛道、18 个方向和 40 个代表项目，并非穷尽式名录。分类、适用场景和阅读提醒为编辑归纳；项目介绍附官方站点、官方文档或原始论文。数量仅表示本图收录规模，不表示市场规模、份额或排名。</p><p>本页不提供实时模型分数。比较结果前，应固定基准版本、提示词、工具环境、采样与运行预算；具体方法以所链接的来源为准。</p><p class="subtle">资料核对 2026-12-10 · 核心浏览与下钻支持离线；外部来源及 PNG 导出所用组件需要联网。</p></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sr-only" id="announcement" aria-live="polite"></div>
 <noscript><p style="padding:24px">请启用 JavaScript，以浏览可交互的评测图谱。</p></noscript>
@@ -473,6 +473,27 @@ var DATA = [
               "代码智能体",
               "隐藏测试集"
             ]
+          },
+          {
+            "id": "auto-research-arena",
+            "name": "AutoResearch Arena",
+            "type": "基准",
+            "owner": "Jianbiao He 等",
+            "description": "从研究任务到可运行成果，逐项核对实验计划、执行轨迹与最终报告。",
+            "metrics": [
+              "最终产物得分",
+              "有效评分覆盖率",
+              "六维过程评价"
+            ],
+            "method": "共享任务规格 → 原生框架执行 → 根据工件和日志复核",
+            "use": "比较科研智能体，检查报告中的结论能否回到具体实验。",
+            "note": "2026-12-07 预印本。140 种实验条件中有 125 种取得有效任务分。比较前先确认共同有效的任务和模型配置。",
+            "url": "https://arxiv.org/abs/2612.10395v1",
+            "tags": [
+              "科研智能体",
+              "过程评测",
+              "复核"
+            ]
           }
         ]
       },
@@ -577,6 +598,27 @@ var DATA = [
               "电脑使用",
               "GUI",
               "跨应用"
+            ]
+          },
+          {
+            "id": "deepwork",
+            "name": "DeepWork",
+            "type": "基准",
+            "owner": "Bhavani Kalisetty、Arjun Chintapalli",
+            "description": "在十个相互连接的企业应用中，用浏览器和文件界面处理跨应用办公任务。306 项任务按难度分为四级。",
+            "metrics": [
+              "严格 Pass@1",
+              "每次成功成本",
+              "分级成功率"
+            ],
+            "method": "复制起始状态 → 浏览器操作 → 以执行结果验收",
+            "use": "检查多步骤表格修复、跨应用约束与对其他数据的影响。",
+            "note": "2026-12-05 预印本。论文对 13 个模型做了 156 次分层运行，第四级为 0/39。该数字只描述这一组运行。",
+            "url": "https://arxiv.org/abs/2612.08483v1",
+            "tags": [
+              "企业办公",
+              "浏览器",
+              "副作用"
             ]
           }
         ]
@@ -983,6 +1025,26 @@ var DATA = [
               "忠实度",
               "知识库"
             ]
+          },
+          {
+            "id": "cite-verification",
+            "name": "Beyond Hallucinated References",
+            "type": "基准",
+            "owner": "Manuela Bergau、Moritz Lange、Rafet Sifa",
+            "description": "检查真实存在的引用是否支持被引用的主张。在三个数据集上对照常规 RAG 与智能体迭代检索。",
+            "metrics": [
+              "Macro-F1",
+              "不同检索深度下的表现"
+            ],
+            "method": "逐条主张 → 检索原文 → 判断支持关系 → 对照标注",
+            "use": "评估科研写作助手和带引用回答的事实核查流程。",
+            "note": "2026-12-09 预印本。不同模型从多轮检索中得到的收益不一致。把取回段落和最终判断分别保存，便于定位误差。",
+            "url": "https://arxiv.org/abs/2612.14537v1",
+            "tags": [
+              "引用",
+              "事实核查",
+              "检索深度"
+            ]
           }
         ]
       },
@@ -1316,7 +1378,7 @@ function navigate(path,options){options=options||{};var next='#/'+path;if(locati
 function setBreadcrumb(parts){document.getElementById('breadcrumb').innerHTML=[{name:'行业全景',path:''}].concat(parts).map(function(p,i,a){return (i?icon('chevron',11):icon('grid',14))+'<button data-route="'+p.path+'" '+(i===a.length-1?'class="current" aria-current="page"':'')+'>'+esc(p.name)+'</button>'}).join('');var depth=parts.length;document.getElementById('depthSteps').innerHTML=['全景','赛道','方向','项目'].map(function(label,i){return (i?'<i></i>':'')+'<span class="'+(i===depth?'current':'')+'"><b>'+i+'</b><em style="font-style:normal">'+label+'</em></span>'}).join('')}
 function navUpdate(domain,path){document.querySelectorAll('.nav-item[data-route]').forEach(function(n){var active=n.dataset.route===(domain?domain.id:path==='saved'?'saved':'');n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});document.getElementById('savedCount').textContent=favorites.length}
 function toolbar(title,count,view){return '<div class="map-toolbar"><div class="toolbar-title">'+esc(title)+' <span class="pill">'+count+'</span></div><div class="map-tools"><span class="subtle">点击节点 · 逐层探索</span><div class="view-switch" role="group" aria-label="展示方式"><button data-route="" class="'+(view==='map'?'active':'')+'" aria-pressed="'+(view==='map')+'">'+icon('grid',13)+'全景图</button><button data-route="list" class="'+(view==='list'?'active':'')+'" aria-pressed="'+(view==='list')+'">'+icon('list',13)+'项目目录</button></div></div></div>'}
-function overview(){return toolbar('评测生态地图','LANDSCAPE','map')+'<div class="atlas animate"><div class="atlas-caption"><span class="subtle">六条赛道，连接模型能力、真实任务与评测基础设施</span><div class="legend"><span><i class="dot benchmark"></i>基准</span><span><i class="dot framework"></i>框架</span><span><i class="dot platform"></i>平台</span></div></div><div class="lane-grid">'+DATA.map(function(d,i){return '<article class="lane '+d.tone+'"><button class="lane-head" data-route="'+d.id+'" aria-label="进入'+d.name+'赛道"><div class="lane-top">'+icon(d.icon,22)+'<span>0'+(i+1)+'</span></div><strong>'+d.name+'</strong><small>3 个方向 · 6 个项目 '+icon('arrow',13)+'</small></button><div class="lane-stem"></div>'+d.groups.map(function(g){return '<div class="map-group"><button class="group-title" data-route="'+g.route+'" aria-label="探索'+g.name+'">'+g.name+icon('chevron',11)+'</button>'+g.items.map(chip).join('')+'</div>'}).join('')+'</article>'}).join('')+'</div><div class="map-bottom"><span>'+icon('compass',13)+'　从“评什么”到“如何评”，建立完整的评测视角。</span><button onclick="showMethod()">图谱阅读指南 '+icon('arrow',13)+'</button></div></div><div class="insight-strip"><div class="insight"><div class="label">01 / CAPABILITY</div><strong>先识别能力，再选择基准</strong><p>知识、推理与任务执行，需要不同的衡量方式。</p></div><div class="insight"><div class="label">02 / CONTEXT</div><strong>同一分数，需要相同条件</strong><p>版本、提示词、工具与预算，共同决定结果。</p></div><div class="insight"><div class="label">03 / IMPACT</div><strong>让离线评测，连接真实价值</strong><p>把质量、成本与用户反馈纳入持续改进。</p></div></div>'}
+function overview(){return toolbar('评测生态地图','LANDSCAPE','map')+'<div class="atlas animate"><div class="atlas-caption"><span class="subtle">六条赛道，连接模型能力、真实任务与评测基础设施</span><div class="legend"><span><i class="dot benchmark"></i>基准</span><span><i class="dot framework"></i>框架</span><span><i class="dot platform"></i>平台</span></div></div><div class="lane-grid">'+DATA.map(function(d,i){return '<article class="lane '+d.tone+'"><button class="lane-head" data-route="'+d.id+'" aria-label="进入'+d.name+'赛道"><div class="lane-top">'+icon(d.icon,22)+'<span>0'+(i+1)+'</span></div><strong>'+d.name+'</strong><small>'+d.groups.length+' 个方向 · '+Number(domainItemCount(d))+' 个项目 '+icon('arrow',13)+'</small></button><div class="lane-stem"></div>'+d.groups.map(function(g){return '<div class="map-group"><button class="group-title" data-route="'+g.route+'" aria-label="探索'+g.name+'">'+g.name+icon('chevron',11)+'</button>'+g.items.map(chip).join('')+'</div>'}).join('')+'</article>'}).join('')+'</div><div class="map-bottom"><span>'+icon('compass',13)+'　从“评什么”到“如何评”，建立完整的评测视角。</span><button onclick="showMethod()">图谱阅读指南 '+icon('arrow',13)+'</button></div></div><div class="insight-strip"><div class="insight"><div class="label">01 / CAPABILITY</div><strong>先识别能力，再选择基准</strong><p>知识、推理与任务执行，需要不同的衡量方式。</p></div><div class="insight"><div class="label">02 / CONTEXT</div><strong>同一分数，需要相同条件</strong><p>版本、提示词、工具与预算，共同决定结果。</p></div><div class="insight"><div class="label">03 / IMPACT</div><strong>让离线评测，连接真实价值</strong><p>把质量、成本与用户反馈纳入持续改进。</p></div></div>'}
 function drillHead(label,title,desc,parent){return '<div class="drill-head"><div><div class="eyebrow">'+label+'</div><h2 class="detail-title" tabindex="-1">'+esc(title)+'</h2><p>'+esc(desc)+'</p></div><button class="back-button" data-route="'+parent+'">'+icon('back',14)+'返回上层</button></div>'}
 function domainItemCount(domain){return String(domain.groups.reduce(function(n,g){return n+g.items.length},0)).padStart(2,'0')}
 function domainView(d){return '<div class="animate">'+drillHead('LEVEL 01 / '+d.en,d.name,d.description,'')+'<div class="domain-banner"><div class="big-icon">'+icon(d.icon,27)+'</div><div><strong>'+d.summary+'</strong><p>选择一个细分方向，查看评测逻辑与代表项目。</p></div><span class="end">'+String(d.groups.length).padStart(2,'0')+' 个方向 / '+domainItemCount(d)+' 个项目</span></div><div class="subfield-grid">'+d.groups.map(function(g,i){return '<article class="subfield-card"><button class="subfield-link" data-route="'+g.route+'"><div class="eyebrow">DIRECTION 0'+(i+1)+'</div><div class="row between"><h3>'+g.name+'</h3>'+icon('arrow',20)+'</div></button><p>'+g.question+'</p>'+tags(g.metrics)+'<div class="project-list">'+g.items.map(chip).join('')+'</div></article>'}).join('')+'</div><div class="inline-note">'+icon('info',18)+'<div>本赛道按评测目标组织。进入细分方向后，可继续下钻到项目详情，查看方法、关键指标与原始来源。</div></div></div>'}
