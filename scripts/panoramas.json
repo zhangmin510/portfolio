@@ -17,6 +17,26 @@
   ],
   "pages": [
     {
+      "slug": "pstack",
+      "title": "PStack 与 AI 编程工作流全景图",
+      "subtitle": "把任务交给 AI，怎样才算做完？",
+      "description": "用 8 个任务练习从复现到验收，切换三种编程工具的提示词，比较 PStack、gstack、Superpowers、OpenSpec、Spec Kit 和 BMad Method。",
+      "category": "Agent 与搜索",
+      "tags": [
+        "AI 编程",
+        "PStack",
+        "Cursor",
+        "Claude Code",
+        "Codex",
+        "工程技能",
+        "任务手册",
+        "poteto-mode"
+      ],
+      "source": "src/panoramas/pstack.html",
+      "updatedAt": "2026-12-10",
+      "sourceSha256": "c60ddd2415649eca10bd546cb77bf58056cc1684283fc88fb0bd4da889b92584"
+    },
+    {
       "slug": "fed-rate-cycles",
       "title": "美元加息降息周期全景图",
       "subtitle": "美联储调息时，美国、内地和香港的股债如何变化？",

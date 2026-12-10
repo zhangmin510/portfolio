@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9faf7">
+<title>PStack 与 AI 编程工作流全景图 · ZhangMin.name</title>
+<meta name="description" content="从重复下单、性能优化等 8 个场景学用 PStack，切换 Cursor、Claude Code 和 Codex，比较 gstack、Superpowers、OpenSpec、Spec Kit 和 BMad Method。">
+<meta property="og:title" content="PStack 与 AI 编程工作流全景图">
+<meta property="og:description" content="跟着 8 个例子做一次工程验收，比较 6 套工作流，查阅 22 份任务手册、36 个技能与 24 条工程原则。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zhangmin.name/panoramas/pstack/">
+<link rel="canonical" href="https://zhangmin.name/panoramas/pstack/">
+<link rel="icon" href="/favicon-32.png">
+<style>
+:root {
+  color-scheme: light;
+  --bg:#f9faf7; --ink:#1d1d29; --text:#40414e; --muted:#626573; --line:#dedee4;
+  --purple:#6042cd; --soft:#f0edff; --purple-ink:#5031bd; --mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  --sans:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  --width:1160px; --gutter:clamp(24px,5vw,72px); --offset:0px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--offset) + 68px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+html:has(body>.portfolio-navigation){--offset:44px}
+body>.portfolio-navigation[data-placement=page]{padding:0 max(var(--gutter),calc((100% - var(--width)) / 2));background:#f9faf7;color:#555560;border-color:#e5e5e7;font-size:13px;gap:20px}
+body>.portfolio-navigation .portfolio-title{display:flex;align-items:center;color:var(--ink);letter-spacing:.01em}
+body>.portfolio-navigation .portfolio-title:before{content:"";width:12px;height:9px;background:#8267ee;box-shadow:3px 3px #f9faf7,4px 4px #493297,6px 6px #d6f578,7px 7px #423965;transform:rotate(-32deg) skewX(24deg);margin:0 22px 5px 3px}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;padding:0;background:none;cursor:pointer;line-height:1.45}
+button,a,summary{touch-action:manipulation}
+button,a{transition:color .16s,background .16s,border-color .16s}
+:focus-visible{outline:3px solid #8563eb;outline-offset:4px}
+h1,h2,h3,h4,p,ul,figure{margin:0}
+h1,h2,h3,h4{line-height:1.35;text-wrap:pretty}
+h2{font-size:clamp(25px,2.3vw,32px);letter-spacing:-.045em;font-weight:700}
+h3{font-size:23px;letter-spacing:-.025em;font-weight:680}
+p{color:var(--text)}
+small,.annotation{color:var(--muted);font-size:13px}
+code,pre,.mini,.num,.version,.count{font-family:var(--mono)}
+code,pre{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.wrap{width:min(var(--width),100% - 2 * var(--gutter));margin-inline:auto}
+.icon,[data-icon]{display:inline-flex;width:1.2em;height:1.2em;flex:none;vertical-align:-.18em}
+[data-icon] .icon{width:100%;height:100%}
+.hero{overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.09fr;align-items:center;gap:14px;padding:27px 0 30px}
+.hero-copy{padding:13px 0}
+h1{letter-spacing:-.05em}
+.wordmark{font:750 clamp(78px,7.8vw,110px)/.99 Arial,Helvetica,sans-serif;letter-spacing:-.061em;margin-left:-.055em}
+.period{color:#7554e6}
+.version{display:inline-block;font-size:12px;letter-spacing:0;color:var(--purple-ink);background:#efeafd;padding:4px 9px;border-radius:5px;vertical-align:8px;font-weight:600;margin-left:10px}
+.headline{display:block;font-size:clamp(30px,3vw,42px);margin:10px 0 19px;line-height:1.25}
+.hero-copy p code{color:var(--purple-ink);font-size:.92em;font-weight:600}
+.hero-copy p{font-size:17px;max-width:484px;line-height:1.8;color:#545461;letter-spacing:.008em}
+.hero-actions{display:flex;align-items:center;gap:12px;margin-top:26px}
+.action,.subtle,.text-link{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:560;gap:8px;white-space:nowrap}
+.action{height:44px;padding:0 19px;border:1px solid transparent;border-radius:9px}
+.solid{background:var(--purple);color:white}
+.solid:hover{background:#4f30b9}
+.light{background:#fff;border-color:#d8d7df;color:#302f3e}
+.light:hover{border-color:#9884dd;color:var(--purple-ink)}
+.subtle{color:var(--muted);font-weight:480;min-height:38px}
+.subtle:hover,.text-link:hover{color:var(--purple-ink);text-decoration:underline;text-underline-offset:4px}
+.text-link{color:var(--purple-ink);font-size:13px;gap:5px}
+.machine{display:block;width:100%;overflow:visible}
+.machine text{fill:var(--ink);font:620 18px var(--sans);letter-spacing:.05em}
+.machine .eng{fill:#666373;font:500 13px var(--mono);letter-spacing:.04em}
+.machine a{cursor:pointer}
+.machine a:hover text,.machine a:focus-visible text{fill:var(--purple-ink)}
+.machine .deck{transition:translate .25s}
+.machine a:hover .deck,.machine a:focus-visible .deck{translate:0 -6px}
+.menu-wrap{background:white;position:sticky;top:var(--offset);z-index:30;border-block:1px solid var(--line)}
+.menu,.section-title,.catalog-keys,.case-top,.prompt-bar,.entries-head,.bottom-line,.groups,.demo-row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.menu{min-height:66px}
+#jump{display:flex;gap:clamp(12px,3.4vw,47px);align-items:stretch}
+#jump a{min-height:66px;font-size:15px;color:var(--muted);position:relative;font-weight:530;display:flex;gap:9px;align-items:center;white-space:nowrap}
+#jump a[aria-current],#jump a:hover{color:var(--purple-ink)}
+#jump a[aria-current]:after{content:"";height:3px;position:absolute;left:0;right:0;bottom:-1px;background:var(--purple);border-radius:3px 3px 0 0}
+.choices{display:inline-flex;align-items:stretch;gap:3px;padding:4px;background:#f0f0f3;border-radius:10px;flex:none}
+.choices button{padding:7px 14px;border-radius:7px;font-weight:550;font-size:13px;letter-spacing:-.01em;color:#60616f}
+.choices button:hover{color:var(--purple-ink)}
+.choices button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #211e3a1f,0 0 0 1px #211e3a08}
+.choices .icon{width:16px;height:16px}
+main>section{padding:48px 0 56px}
+main>section+section,footer{border-top:1px solid var(--line)}
+#scenes{padding-top:38px}
+.section-title{margin:0 0 25px}
+.section-title:has(+.lead){margin-bottom:13px}
+.lead{color:var(--muted);font-size:15px;margin-bottom:24px}
+.sheet,.setup-step{background:white;border:1px solid var(--line);border-radius:16px;min-width:0}
+.workbench{display:grid;grid-template-columns:218px 1fr;gap:26px;align-items:start}
+#scenarios{display:grid;gap:5px;align-content:start}
+#scenarios button{min-height:53px;border-radius:10px;text-align:left;justify-content:start;padding:0 16px;gap:13px;color:#4c4d5b;font-size:15px;font-weight:540}
+#scenarios button .icon{width:19px;height:19px}
+#scenarios button .icon:last-child{margin-left:auto;opacity:0;width:16px}
+#scenarios button:hover{background:#ecebf0}
+#scenarios button[aria-pressed=true]{background:#eae5fc;color:var(--purple-ink);font-weight:620}
+#scenarios [aria-pressed=true] .icon:last-child{opacity:1}
+.case-sheet{padding:27px 31px 24px}
+.mini{display:flex;align-items:center;gap:8px;color:var(--purple-ink);font-size:12px;font-weight:600;letter-spacing:.06em}
+.case-top{margin-bottom:12px}
+.case-top .mini:before{content:"";background:#7552e4;width:7px;height:7px;border-radius:2px}
+.case-top .text-link{font-family:var(--mono);font-weight:500}
+.case-sheet h3{font-size:clamp(21px,2vw,27px);margin-bottom:7px}
+.case-desc{font-size:15px;color:var(--muted)}
+.steps{margin:23px 0 20px}
+.step-rail{display:grid;grid-template-columns:repeat(4,1fr);isolation:isolate;gap:9px}
+.step-rail button{position:relative;gap:8px;padding:9px 2px;font-size:14px;font-weight:550;color:#525261}
+.step-rail button:after{position:absolute;content:"";width:20%;right:-10%;top:50%;border-top:1px dashed #b9b8ca;z-index:-1}
+.step-rail button:last-child:after{display:none}
+.step-rail button:hover,.step-rail [aria-pressed=true]{color:var(--purple-ink)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:#f0f0f4;font-size:12px;font-weight:600}
+.step-rail [aria-pressed=true] .num{background:var(--purple);color:#fff}
+.step-explain{min-height:76px;position:relative;background:#f5f3fd;border-radius:9px;margin-top:10px;padding:13px 18px;font-size:14px;line-height:1.8;color:#46415c}
+.step-explain:before{content:"";position:absolute;top:-6px;left:calc(var(--n) * 25% + 12.5% - 6px);width:12px;height:12px;transform:rotate(45deg);background:inherit}
+.step-explain code{color:var(--purple-ink)}
+.prompt{background:#232331;border-radius:12px;padding:13px 19px 17px}
+.prompt-bar,.prompt-bar button{color:#d5d5de;font-size:13px}
+.prompt-bar>span{display:flex;align-items:center;gap:8px}
+.prompt-bar button{min-height:32px;padding:4px 10px;border:1px solid #565563;border-radius:6px}
+.prompt-bar button:hover{background:#403f55}
+.prompt p{color:#f6f5fd;line-height:1.85;font-size:14px;margin-top:10px}
+.prompt p code{color:#d6f781;margin-right:.4em;font-size:14px}
+.prompt p .limit{color:#c1c0d1}
+.checklist{margin-top:16px;border-bottom:1px solid #ebebee;padding:0 0 9px}
+.checklist summary,.trouble summary{font-size:14px;font-weight:600;cursor:pointer;padding:5px 0}
+.checklist summary span{margin-left:7px;font-family:var(--mono);font-size:12px;color:var(--purple-ink)}
+.checklist label{display:flex;align-items:baseline;gap:8px;font-size:14px;color:var(--text);margin:8px 0}
+.checklist input{accent-color:var(--purple);flex:none}
+.bottom-line{font-size:13px;color:var(--muted);padding-top:16px}
+.demo{scroll-margin-top:18px;margin-top:27px;display:grid;grid-template-columns:1fr 1.3fr;gap:17px 5%;padding:29px 32px 21px;align-items:center}
+.demo h3{margin:9px 0}
+.demo-intro p{font-size:15px;color:var(--muted);margin-bottom:18px}
+.demo small{grid-column:1/-1;border-top:1px solid #ededf0;padding-top:13px}
+.demo-row{gap:12px;font-size:14px;padding:8px 0}
+.demo-row span:first-child{flex:1;min-width:85px}
+.demo-row code{font-size:13px;color:var(--muted)}
+.demo-row b{font-size:13px;font-weight:570;background:#f9e8e0;color:#98451e;padding:2px 8px;border-radius:5px}
+.demo-row .ok{background:#e5f3d9;color:#325d20}
+#demo-log p{font-size:14px;color:#463e66;margin-top:7px}
+.setup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.setup-step{padding:23px;display:flex;flex-direction:column;gap:12px}
+.setup-step h3{font-size:19px;display:flex;gap:10px;align-items:center}
+.setup-step h3 .num{color:var(--purple-ink);background:var(--soft)}
+.setup-step p,.trouble p{font-size:14px;color:var(--muted)}
+.setup-step .snippet{margin-top:auto}
+.snippet{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:12px 14px;border-radius:8px;background:#f2f2f6;color:#222339}
+.snippet code{font-size:13px;white-space:pre-wrap;line-height:1.6}
+.snippet button{align-self:start;color:#5c5872;padding:4px}
+.snippet button:hover{color:var(--purple)}
+.trouble{margin-top:18px;padding:12px 20px;background:#eeefed;border-radius:10px}
+.trouble p{margin:9px 0;overflow-wrap:anywhere}
+.trouble strong{color:var(--text)}
+.compare-box{display:grid;grid-template-columns:.96fr 1.04fr;overflow:hidden}
+#tools{padding:14px;display:grid;gap:3px;border-right:1px solid var(--line)}
+#tools button{display:grid;grid-template-columns:1.05fr 1.5fr auto;text-align:left;padding:13px 15px;border-radius:10px;gap:10px;font-size:14px;color:var(--muted);line-height:1.65}
+#tools button strong{font-size:15px;color:var(--ink);font-weight:630}
+#tools button:hover{background:#f4f4f5}
+#tools [aria-pressed=true]{background:var(--soft);color:var(--purple-ink)}
+#tools [aria-pressed=true] strong{color:inherit}
+#tools button .icon{width:15px}
+#tool-info{padding:28px 30px;min-width:0;overflow-wrap:anywhere}
+#tool-info h3{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:12px}
+#tool-info p{font-size:14px;margin:11px 0}
+#tool-info h4{font-size:13px;margin:17px 0 7px;color:var(--muted);font-weight:550}
+#tool-info .snippet{background:#f6f5fa}
+#tool-info .trail{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:12px}
+.trail code{color:var(--purple-ink);background:var(--soft);border-radius:4px;font-size:12px;padding:3px 6px}
+.trail .icon{color:#747083;width:15px}
+#tool-info p:last-child{margin-bottom:0}
+.annotation{margin:15px 0 0;max-width:90ch}
+.search{background:white;border:1px solid #d5d5dc;display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:9px;color:var(--muted);font-size:14px;max-width:100%}
+.search:focus-within{outline:2px solid #937be6}
+.search input{width:225px;border:0;outline:none;min-width:0;background:none;flex:auto}
+#groups{display:flex;gap:6px}
+#groups button{font-size:14px;border:1px solid var(--line);border-radius:7px;padding:7px 13px;font-weight:550;color:var(--muted)}
+#groups button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#groups button:hover{border-color:var(--ink)}
+.count{font-size:13px;color:var(--muted)}
+#catalog-note{font-size:14px;margin:18px 0;color:var(--muted)}
+#entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.entry{padding:19px 20px;border-radius:11px;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.entry h3{font-size:16px;letter-spacing:0}
+.entry p{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.entry code{font-size:12px;padding:2px 0;color:var(--purple-ink)}
+.entry .entries-head .text-link{font-size:12px;color:var(--muted);font-weight:normal}
+.entry .entries-head:last-child{margin-top:auto}
+.entry .entries-head button{color:var(--muted);flex:none;width:30px;height:30px;font-size:14px}
+.entry .entries-head button:hover{background:var(--soft);color:var(--purple-ink);border-radius:4px}
+.empty{grid-column:1/-1;padding:25px 0;color:var(--muted)}
+#more{display:flex;margin:22px auto 0}
+footer{position:relative;padding:34px 0 48px}
+footer h2{font-size:18px;margin-bottom:9px;letter-spacing:0}
+footer p{max-width:970px;font-size:14px;color:var(--muted);margin-top:7px}
+#sources{display:flex;gap:9px 20px;flex-wrap:wrap;margin-top:18px}
+.return{position:absolute;right:0;top:34px;font-size:14px;color:var(--muted)}
+.toast{pointer-events:none;position:fixed;z-index:10001;bottom:25px;left:50%;transform:translateX(-50%);padding:10px 22px;background:var(--ink);border-radius:8px;color:white;font-size:14px;white-space:nowrap;box-shadow:0 8px 24px #29223620}
+dialog{max-width:min(90vw,490px);border:1px solid var(--line);border-radius:14px;padding:25px}
+dialog::backdrop{background:#16122555}
+textarea{width:100%;resize:vertical;padding:10px;margin:12px 0}
+@media(min-width:1500px){.hero-grid{padding-block:38px}}
+@media(max-width:1040px){
+  :root{--gutter:4vw}
+  .workbench{grid-template-columns:185px 1fr;gap:19px}
+  .hero-grid{grid-template-columns:1fr 1.06fr;gap:0}
+  .hero-copy p{font-size:15px}
+  .case-sheet{padding:23px}
+  #jump{gap:23px}
+  #jump a{font-size:14px}
+  .choices button{padding:7px 10px}
+  #tools button{grid-template-columns:1fr auto;gap:1px 7px;padding:9px 13px}
+  #tools button span{grid-column:1;grid-row:2;text-wrap:pretty}
+  #tools button .icon{grid-column:2;grid-row:1/3}
+  .compare-box{grid-template-columns:.7fr 1fr}
+  .setup-step{padding:18px}
+  .step-rail button:after{width:11%;right:-9%}
+}
+@media(max-width:850px){
+  .workbench{grid-template-columns:1fr}
+  #scenarios{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #scenarios button{padding:8px;min-height:43px;justify-content:center;font-size:14px;gap:7px;background:#eeeeef;border-radius:8px}
+  #scenarios button .icon:last-child{display:none}
+  #jump{gap:20px}
+  #jump [data-icon]{display:none}
+  .headline{font-size:29px}
+  .wordmark{font-size:72px}
+  .hero-copy p{font-size:14px}
+  .hero-actions{gap:8px;margin-top:19px}
+  .action{padding:0 13px;font-size:13px}
+  .demo{padding:21px;gap:15px;grid-template-columns:1fr 1.15fr}
+  .demo-row{gap:6px}
+  .demo-row code{font-size:11px}
+  .demo-row b{padding:2px 4px}
+  .setup{grid-template-columns:1fr}
+  .setup-step{padding:20px;gap:10px}
+  #entries{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  :root{--gutter:5vw}
+  html{scroll-padding-top:calc(var(--offset) + 102px)}
+  body>.portfolio-navigation[data-placement=page]{font-size:12px;gap:8px}
+  body>.portfolio-navigation .portfolio-title{display:none}
+  .hero-grid{grid-template-columns:1fr;padding:28px 0 16px}
+  .hero-copy{padding:0}
+  .wordmark{font-size:clamp(65px,17vw,82px)}
+  .version{font-size:11px;margin-left:7px;vertical-align:5px}
+  .headline{font-size:clamp(26px,7vw,34px);margin:6px 0 13px}
+  .hero-copy p{font-size:15px;line-height:1.7;max-width:38em}
+  .action{height:41px;font-size:14px;padding:0 16px}
+  .hero-actions{gap:9px}
+  .hero-art{margin:17px auto 0;width:min(100%,420px)}
+  .machine text{font-size:21px}
+  .machine .eng{font-size:14px;letter-spacing:.01em}
+  .menu{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding-bottom:9px}
+  #jump{justify-content:space-between}
+  #jump a{min-height:45px}
+  .host{width:100%;display:flex;padding:3px}
+  .host button{flex:auto;font-size:12px;padding:6px 7px;white-space:nowrap}
+  main>section,#scenes{padding:31px 0 35px}
+  .section-title{gap:10px;flex-wrap:wrap;margin-bottom:19px}
+  h2{font-size:24px}
+  .subtle{font-size:12px;gap:5px}
+  #scenarios{gap:6px}
+  #scenarios button{padding:9px 0 8px;gap:6px;font-size:12px;flex-direction:column}
+  #scenarios button .icon{width:17px;height:17px}
+  .case-sheet{padding:18px 16px}
+  .case-desc,.lead{font-size:14px}
+  .case-top{gap:9px;margin-bottom:10px}
+  .case-top .mini,.case-top .text-link{font-size:11px}
+  .steps{margin:15px 0}
+  .step-rail{gap:3px}
+  .step-rail button{font-size:12px;flex-direction:column;gap:8px;padding:4px 0}
+  .step-rail button:after{width:50%;right:-27%;top:16px}
+  .step-explain{padding:13px;line-height:1.75}
+  .prompt{padding:9px 13px 13px}
+  .prompt p{font-size:14px;margin-top:7px;line-height:1.75}
+  .prompt-bar,.prompt-bar button{font-size:12px}
+  .bottom-line{align-items:start;flex-direction:column;gap:8px}
+  .demo{grid-template-columns:1fr;margin-top:18px;padding:19px 16px}
+  .demo h3{font-size:21px}
+  .demo .choices{width:100%}
+  .demo .choices button{flex:auto;font-size:13px;padding:8px 4px}
+  .demo-row{font-size:13px}
+  .demo-row code{font-size:12px}
+  .compare-box{display:block}
+  #tools{border-bottom:1px solid var(--line);border-right:0;grid-template-columns:repeat(2,minmax(0,1fr));padding:9px;gap:4px}
+  #tools button{padding:10px;grid-template-columns:1fr;align-content:start;gap:3px;line-height:1.5;font-size:12px}
+  #tools button strong{font-size:14px}
+  #tools button .icon{display:none}
+  #tool-info{padding:18px}
+  .search{width:100%}
+  #entries{grid-template-columns:1fr;gap:10px}
+  .catalog-keys{align-items:start;gap:10px;flex-direction:column}
+  #groups{width:100%;gap:5px}
+  #groups button{flex:auto;font-size:12px;padding:8px 5px;white-space:nowrap}
+  .count{font-size:12px}
+  #catalog-note{margin:5px 0 15px}
+  .entry{padding:17px}
+}
+@media(max-width:370px){
+  .action{padding:0 10px;font-size:13px}
+  .host button{font-size:11px;padding:6px 4px}
+  h2{font-size:22px}
+  #scenarios button{font-size:11px}
+  .mini{letter-spacing:0}
+  .demo-row code{font-size:10px}
+  .demo-row b{font-size:11px}
+  .case-top .mini:before{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{--offset:0;background:white}
+  .menu-wrap,.hero-actions,.subtle,.toast,.return,#more,.copy-btn,#scenarios{display:none}
+  .workbench{display:block}
+  .hero-art{max-width:360px}
+  .sheet,.setup-step{break-inside:avoid}
+  .prompt,.prompt p,.prompt p code,.prompt p .limit,.prompt-bar{color:black;background:white}
+  main>section{padding:25px 0}
+}
+.lines{display:grid;gap:6px;margin-top:auto}
+.lab{grid-column:1/-1;scroll-margin-top:18px}
+.lab summary{color:var(--purple-ink);font-size:15px;font-weight:600;cursor:pointer}
+.lab p{font-size:14px;max-width:90ch;margin:13px 0}
+.lab .action{margin-bottom:14px}
+.lab .snippet{line-height:1.8}
+</style>
+</head>
+<body id="top">
+<header class="hero">
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+    <h1><span class="wordmark">PStack<span class="period">.</span></span> <span class="version">v0.15.51</span><span class="headline">AI 编程工作流全景图</span></h1>
+    <p>PStack 是一套给 AI 编程助手用的工程技能。<br>用 <code id="entry-cmd">/poteto-mode</code> 说清任务和验收标准，让助手按需选择工作流程，最后拿出运行证据。</p>
+    <div class="hero-actions">
+      <a class="action solid" href="#install"><span data-icon="terminal"></span>安装上手</a>
+      <a class="action light" href="#compare">比较 6 套工作流<span data-icon="arrow"></span></a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 592 388" aria-label="PStack 分层图，点按各层查阅对应的任务手册、功能技能和工程原则" class="machine" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="fineGrid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".92" fill="#b6b4c2"/></pattern>
+        <pattern id="isoGrid" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 0L36 18M0 18L36 0" fill="none" stroke="#b3afc3" stroke-width=".7"/></pattern>
+        <pattern id="teeth" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 0V5" stroke="#302452" stroke-width="1.4"/></pattern>
+        <linearGradient id="cap" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#af9bff"/><stop offset="1" stop-color="#7654ee"/></linearGradient>
+        <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".2" stop-color="white"/><stop offset=".87" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+        <mask id="edges"><rect width="592" height="388" fill="url(#fade)"/></mask>
+        <g id="cross" stroke="#938da6" fill="none" stroke-width="1.2"><path d="M-5 0H5M0-5V5"/></g>
+        <path id="lid" d="M64 101Q56 97 64 93L217 16Q224 12 232 16L385 93Q393 97 385 101L232 178Q224 182 217 178Z"/>
+        <path id="edge" d="M60 97V111Q60 114 65 117L217 193Q224 197 232 193L384 117Q389 114 389 111V97L225 179Z"/>
+        <g id="screw" stroke="#27243e" stroke-width="1.5" fill="#fff"><ellipse rx="4" ry="2.1"/></g>
+        <g id="rail" stroke="#9390a2" stroke-dasharray="3 5" fill="none"><path d="M61 96V274M389 96V274M225 14V191M225 180V356"/></g>
+      </defs>
+      <rect mask="url(#edges)" x="0" y="3" width="590" height="378" fill="url(#fineGrid)" opacity=".5"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+       <g stroke="#bbb9c5" stroke-width="1" stroke-dasharray="3 5">
+        <path d="M18 276L224 173L430 276L224 379ZM18 276V96L224 -7L430 96V276M18 96L224 199L430 96M224 199V379"/>
+        <path d="M31 86L31 286M417 86V286M6 211L224 320L442 211"/>
+       </g>
+       <use href="#cross" x="18" y="96"/><use href="#cross" x="430" y="96"/><use href="#cross" x="18" y="276"/><use href="#cross" x="430" y="276"/><use href="#cross" x="224" y="379"/>
+       <path d="M53 282L224 197L395 282L224 368Z" fill="#d9d6e3" opacity=".74"/>
+       <use href="#rail"/>
+       <a href="#catalog" data-group="rule" aria-label="查阅 24 条工程原则">
+        <g class="deck" transform="translate(0 152)" stroke="#27243e" stroke-width="1.8">
+         <use href="#edge" fill="#81a532"/>
+         <path d="M225 181V195L385 116Q389 114 389 111V97Z" fill="#435133"/>
+         <use href="#lid" fill="#d5f777"/><use href="#lid" fill="url(#isoGrid)" opacity=".4"/>
+         <path d="M89 98L224 30L360 98L224 166Z" stroke-width="1.4"/>
+         <path d="M114 99l110-55 110 55-110 54Z" stroke-dasharray="3 5" stroke-width="1.3"/>
+         <path d="M81 113L166 156V163L81 120Z" fill="url(#teeth)" stroke="none"/>
+         <path d="M196 174l12 6m-36-18 13 6" stroke-width="3"/>
+         <use href="#screw" x="77" y="97"/><use href="#screw" x="372" y="97"/><use href="#screw" x="224" y="172"/>
+         <g stroke="#dafa7b" stroke-width="3"><path d="M250 175l7-3m6-3 7-3m6-3 7-3"/></g>
+        </g>
+        <g class="callout" transform="translate(0 263)">
+         <path d="M356 3H405L430 28H453" stroke="#444054" stroke-width="1.5"/><circle cx="356" cy="3" r="4.3" fill="#27243e"/>
+         <rect x="446" y="1" width="139" height="56" rx="5" fill="#fafaf7" stroke="none" opacity=".88"/>
+         <text x="460" y="25">工程原则</text><text class="eng" x="460" y="45">24 PRINCIPLES</text>
+        </g>
+       </a>
+       <a href="#catalog" data-group="skill" aria-label="查阅 36 个功能技能">
+        <g class="deck" transform="translate(0 76)" stroke="#27243e" stroke-width="1.8">
+         <use href="#edge" fill="#dedbe8"/>
+         <path d="M225 181V195L385 116Q389 114 389 111V97Z" fill="#9f99b7"/>
+         <use href="#lid" fill="#fff"/>
+         <path d="M84 97L224 26L365 97L224 168Z" stroke="#6e6687" stroke-width="1.2"/>
+         <g stroke-width="1.6">
+          <path d="M112 104L183 140L211 126M157 107L225 141L293 107M238 147L260 136H282L336 109M157 109L200 87" stroke="#6753b3"/>
+          <path d="M110 98l12 6-12 6-12-6Z M156 100l12 6-12 6-12-6Z M338 101l12 6-12 6-12-6Z M225 134l13 7-13 7-13-7Z" fill="#a58cfe"/>
+          <path d="M166 140l17-9 17 9-17 9Z M238 147l-13 7M273 136l10-5 10 5-10 5Z" fill="#d6f676"/>
+         </g>
+         <path d="M246 177L362 119V126L246 184Z" fill="url(#teeth)" stroke="none"/>
+         <path d="M88 119L110 130M118 134L140 145" stroke-width="3"/>
+         <use href="#screw" x="77" y="97"/><use href="#screw" x="372" y="97"/><use href="#screw" x="224" y="172"/>
+        </g>
+        <g class="callout" transform="translate(0 183)">
+         <path d="M356 7H452" stroke="#444054" stroke-width="1.5"/><circle cx="356" cy="7" r="4.3" fill="#27243e"/>
+         <rect x="446" y="-19" width="139" height="56" rx="5" fill="#fafaf7" stroke="none" opacity=".88"/>
+         <text x="460" y="4">功能技能</text><text class="eng" x="460" y="24">36 SKILLS</text>
+        </g>
+       </a>
+       <a href="#catalog" data-group="book" aria-label="查阅 22 份任务手册">
+        <g class="deck" stroke="#25203b" stroke-width="1.8">
+         <use href="#edge" fill="#7151dc"/>
+         <path d="M225 181V195L385 116Q389 114 389 111V97Z" fill="#3f2997"/>
+         <use href="#lid" fill="url(#cap)"/>
+         <path d="M85 97L224 27L364 97L224 167Z" stroke="#e0dafe" stroke-width="1.35"/>
+         <path d="M101 97L224 36L347 97L224 158Z" stroke="#3e2a91" stroke-dasharray="2.5 4" stroke-width="1.1"/>
+         <g transform="matrix(1 .5 -1 .5 225 49)">
+          <rect x="0" y="0" width="95" height="95" rx="16" fill="#392393" stroke="#291d56"/>
+          <rect x="-4" y="-4" width="95" height="95" rx="16" fill="#f9f8ff" stroke="#292340"/>
+          <path d="M18 23L37 43L18 63M48 62H70" fill="none" stroke="#5c39dd" stroke-width="8"/>
+         </g>
+         <path d="M91 118l35 17m7 4 15 7" stroke-width="3" stroke="#e7ddff"/>
+         <path d="M260 171l73-36v6l-73 36Z" fill="url(#teeth)" stroke="none"/>
+         <path d="M353 127l16-8" stroke="#d5f777" stroke-width="4"/>
+         <use href="#screw" x="77" y="97"/><use href="#screw" x="372" y="97"/><use href="#screw" x="224" y="172"/><use href="#screw" x="224" y="22"/>
+         <path d="M170 155l7 3.5m5 2.5 7 3.5m5 2.5 7 3.5" stroke-width="2.8"/>
+        </g>
+        <g class="callout">
+         <path d="M337 101H383L418 66H453" stroke="#444054" stroke-width="1.5"/><circle cx="337" cy="101" r="4.3" fill="#27243e"/>
+         <rect x="446" y="39" width="139" height="56" rx="5" fill="#fafaf7" stroke="none" opacity=".88"/>
+         <text x="460" y="62">任务手册</text><text class="eng" x="460" y="82">22 PLAYBOOKS</text>
+        </g>
+       </a>
+      </g>
+    </svg>
+  </div>
+ </div>
+</header>
+<div class="menu-wrap">
+ <div class="wrap menu">
+  <nav id="jump" aria-label="全景图章节">
+    <a href="#scenes" aria-current="location"><span data-icon="layers"></span>场景实战</a>
+    <a href="#install"><span data-icon="terminal"></span>安装上手</a>
+    <a href="#compare"><span data-icon="columns"></span>工具对比</a>
+    <a href="#catalog"><span data-icon="book"></span>技能索引</a>
+  </nav>
+  <div class="choices host" data-hosts role="group" aria-label="选择 PStack 编程工具"></div>
+ </div>
+</div>
+<main class="wrap">
+ <section id="scenes">
+  <div class="section-title">
+    <h2>从一个任务开始</h2>
+    <button class="subtle" id="share"><span data-icon="link"></span>分享当前场景</button>
+  </div>
+  <div class="workbench">
+   <nav id="scenarios" aria-label="典型使用场景"></nav>
+   <article class="sheet case-sheet" id="case"></article>
+  </div>
+  <div id="demo" class="sheet demo">
+    <div class="demo-intro">
+      <div class="mini"><span data-icon="flask"></span>浏览器实验</div>
+      <h3>禁用提交按钮，够了吗？</h3>
+      <p>同一笔购买可能发出两次请求。切换触发方式，看三种实现分别写入几笔订单。</p>
+      <div class="choices" id="experiment" role="group" aria-label="实验触发方式">
+        <button data-trigger="click" aria-pressed="true">快速双击</button>
+        <button data-trigger="retry" aria-pressed="false">超时重试</button>
+        <button data-trigger="new" aria-pressed="false">两次购买</button>
+      </div>
+    </div>
+    <div id="demo-log" aria-live="polite"></div>
+    <small>本地教学模拟，只演示请求与订单的对应关系。不会连接任何交易系统，也不代表 PStack 实测结果。</small>
+    <details class="lab" id="lab"><summary>动手练习 · 用 PStack 修复这个 Bug</summary>
+      <p>把练习文件单独放进空文件夹，双击打开，在浏览器里点「运行三个测试」。起始版本应有两项失败、一项通过。用编程助手打开这个文件夹，装好 PStack 后发送下方提示词。</p>
+      <button class="action solid" id="download"><span data-icon="down"></span>下载 order-lab.html</button>
+      <div id="lab-task"></div>
+      <p>修复后刷新页面，再跑一次。三项测试都应通过，且连续两次购买仍有两个不同的订单号。这个练习只用浏览器内存，真实服务还要处理并发写入、权限和持久化。</p>
+    </details>
+  </div>
+ </section>
+ <section id="install">
+  <div class="section-title"><h2>第一次用 PStack</h2></div>
+  <p class="lead" id="install-origin"></p>
+  <div id="setup" class="setup"></div>
+  <details class="trouble"><summary>命令没出现、费用偏高，或者无法验证？</summary><div id="help"></div></details>
+ </section>
+ <section id="compare">
+  <div class="section-title"><h2>六套工作流，怎么选？</h2></div>
+  <p class="lead">同样要给订单列表加 CSV 导出，六套工具各有不同的第一步。选择一行，看看先要准备什么、最后拿什么验收。</p>
+  <div class="sheet compare-box">
+   <div id="tools"></div>
+   <article id="tool-info"></article>
+  </div>
+  <p class="annotation">选型建议基于各项目公开文档。为便于对照，本区统一用 Claude Code 示范。上方工具切换只影响 PStack 实战、安装和索引。先选一套主流程，避免几套工具重复生成计划或同时改动同一批文件。</p>
+ </section>
+ <section id="catalog">
+  <div class="section-title"><h2>PStack 随手查</h2><label class="search"><span data-icon="search"></span><input id="find" type="search" aria-label="搜索全部技能、手册和原则" placeholder="搜索名称或用途，如性能、TDD"></label></div>
+  <div class="catalog-keys"><div id="groups" role="group" aria-label="索引类别"></div><span class="count" id="count" role="status"></span></div>
+  <p id="catalog-note"></p>
+  <div id="entries"></div>
+  <button class="action light" id="more"></button>
+ </section>
+ <footer>
+  <h2>资料与版本</h2>
+  <p>2026 年 12 月 10 日核对。这里的 PStack 是 Lauren Tan（@poteto）发布在 Cursor 插件仓库的工程技能集。分类按 v0.15.51 快照计算，60 个技能目录中有 24 个用于工程原则，另有 22 份任务手册。图中分层用于解释它们的关系。</p>
+  <p>安装与调用方式按项目文档整理。场景、提示词和模拟实验为教学示例，具体执行能力取决于已安装版本、模型、工具与项目权限。使用涉及历史对话或外部服务的技能前，先检查资料范围并移除敏感数据。</p>
+  <div id="sources"></div><a href="#top" class="return">回到顶部 ↑</a>
+ </footer>
+</main>
+<div class="toast" role="status" id="toast" hidden></div>
+<dialog id="manual"><form method="dialog"><label for="manual-text">请手动复制以下内容</label><textarea id="manual-text" readonly rows="6"></textarea><button class="action solid">关闭</button></form></dialog>
+<noscript>请启用 JavaScript 查看交互示例。也可直接阅读 <a href="https://github.com/cursor/plugins/tree/main/pstack">PStack 原始文档</a>。</noscript>
+<script>
+'use strict'
+const glyphs={
+  down:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+  terminal:'<rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m6.5 9 3 3-3 3m6 0h5"/>',
+  arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
+  external:'<path d="M6 18 18 6M6 6h12v12"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+  columns:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16M7 9h1m8 0h1M7 13h1m8 0h1"/>',
+  book:'<path d="M12 6C8 4 5 4 2 5v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"/>',
+  link:'<path d="m9 15 6-6m-8 2-3 3a4.25 4.25 0 0 0 6 6l3-3m-2-10 3-3a4.25 4.25 0 0 1 6 6l-3 3"/>',
+  flask:'<path d="M9 3h6m-5 0v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8"/>',
+  search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+  bug:'<rect x="6" y="7" width="12" height="14" rx="6"/><path d="M9 7V5a3 3 0 0 1 6 0v2M3 6l4 4m10 0 4-4M2 14h4m12 0h4M3 21l4-3m10 0 4 3m-9-7v7"/>',
+  plus:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/>',
+  speed:'<path d="M3.5 18a10 10 0 1 1 17 0ZM12 14l4-6M5 11l2 1M9 6l1 2M19 12l-1 1"/><circle cx="12" cy="14" r="1.3"/>',
+  split:'<circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="5" r="2.4"/><path d="M6 8v8m0 0c0-7 12-1 12-8"/>',
+  frame:'<path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><rect x="7" y="7" width="10" height="10" rx="1.5"/>',
+  git:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 9v6m12 0V9q0-4-4-4h-2m3-3-3 3 3 3"/>',
+  history:'<path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l4 2"/>',
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-9a2 2 0 0 0-2 2v9A1.5 1.5 0 0 0 4 15h1"/>',
+  right:'<path d="m9 6 6 6-6 6"/>',
+  cursor:'<path fill="currentColor" stroke="none" d="M12 1 2.5 6.5 12 12l9.5-5.5ZM2 7.4v10L11.5 23V12.7ZM22 7.4 12.5 23l9.5-5.6Z"/>',
+  claude:'<path stroke="#c36542" stroke-width="3" d="M12 2v20M2 12h20M7 3.4l10 17.2M3.4 7l17.2 10M17 3.4 7 20.6M20.6 7 3.4 17"/>',
+  codex:'<path d="M7 19a5.6 5.6 0 0 1-2-10.8 7.5 7.5 0 0 1 14 1.2A5 5 0 0 1 17 19Zm1-9 3 3-3 3m5 0h3"/>'
+}
+function icon(key){return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+glyphs[key]+'</svg>'}
+const revision = 'aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb'
+const repo = 'https://github.com/cursor/plugins/'
+const source = repo+'blob/'+revision+'/pstack/'
+const mirror = 'https://github.com/backnotprop/pstack'
+const hosts = {
+  cursor:{
+    name:'Cursor',prefix:'/',origin:'官方插件',url:source+'docs/guide/01-setup.md',
+    install:['/add-plugin pstack'],place:'在 Cursor 聊天框安装',hint:'打开一个熟悉的测试项目，在聊天框发送下方命令。看到安装确认后，输入 / 查找 setup-pstack。',
+    config:'~/.cursor/rules/pstack-models.mdc',check:'选择角色和推理预算，保存后另开会话。在 / 菜单里先选中技能，再输入任务，让 Cursor 把技能附到消息上。',
+    issue:'从 / 菜单选择技能。普通回车只附到当前消息。在支持自定义模式的 Agents 窗口或 CLI 中，Mac 用 Option + Enter，Windows 用 Alt + Enter 可以持续启用。'
+  },
+  claude:{
+    name:'Claude Code',prefix:'/pstack:',origin:'官方适配',url:source+'docs/harness/claude-code.md',
+    install:['/plugin marketplace add cursor/plugins','/plugin install pstack@cursor-plugins'],place:'逐条发送插件命令',hint:'在 Claude Code 对话里先添加 Cursor 插件市场，再安装其中的 pstack。每次只发送一条。',
+    config:'~/.claude/rules/pstack-models.md',check:'选好实现、判断与评审所用的模型。新开会话，使用带 pstack: 前缀的命令。Cursor 专属的 Bugbot 和自动化步骤可能会跳过。',
+    issue:'在 /plugin 检查 cursor-plugins 市场和已启用的 pstack。第三方市场默认可能未开启自动更新，更新后重新打开对话。'
+  },
+  codex:{
+    name:'Codex',prefix:'$',origin:'社区镜像 · backnotprop/pstack',url:mirror,
+    install:['npx skills add backnotprop/pstack'],place:'在项目终端安装',hint:'先检查镜像和安装脚本，再在有 Node.js 与 npx 的终端运行。选择 Codex 和所需技能。要使用完整模式，建议勾选全套依赖。',
+    config:'~/.agents/pstack-models.md',check:'重开 Codex，在对话里用 $ 选择技能。配置可用模型和预算，镜像在分配角色时读取设置。若只装了 how，可直接试用第三步。',
+    issue:'检查项目或用户目录下的 .agents/skills/，确认有对应的 SKILL.md。单装 poteto-mode 会缺少它引用的其他技能与原则。社区版本可能与本页快照不同。'
+  }
+}
+const products = [
+  {
+    id:'pstack',name:'PStack',use:'改完后要能复现和验证',url:source+'README.md',doc:'官方指南',
+    focus:'已有代码可以运行，想让代理从实际入口追到改动点，并亲手验证结果。适合重现缺陷、核实性能和验收交互。',
+    setup:'在对话里依次添加市场、安装插件并选模型。',install:'/plugin marketplace add cursor/plugins\n/plugin install pstack@cursor-plugins\n/pstack:setup-pstack',
+    first:'/pstack:poteto-mode 为订单列表加 CSV 导出。按当前条件筛选后实际下载，逐行核对权限、排序和行数。只在本地验证，不推送，不开 PR。',
+    flow:['识别任务','选择手册','调用技能','复跑验收'],
+    result:'脱敏的样例文件、可重跑的验证步骤，以及实际下载和查询结果的对照。',
+    cost:'需要可运行环境。多代理或多模型复核会增加用量，小改动可以单独调用技能。'
+  },
+  {
+    id:'gstack',name:'gstack',use:'做产品评审和网页验收',url:'https://github.com/garrytan/gstack/blob/main/docs/install.md',doc:'安装说明',
+    focus:'产品方向还没定，想先推敲用户需求，再由不同角色检查实现与体验。适合独立开发者迭代一个真实产品。',
+    setup:'原生技能安装方式。在对话中发送下方请求，审阅安装脚本和 Git、Bun 依赖。',install:'Install gstack from https://github.com/garrytan/gstack',
+    first:'/office-hours 客服想要导出订单，用来每周核对退款。先帮我判断应该做 CSV 导出，还是提供一张固定对账表。',
+    flow:['/office-hours','实现','/review','/qa'],
+    result:'经过质疑的需求、代码评审意见和浏览器操作记录。开发服务器启动后，把测试网址交给 /qa。',
+    cost:'浏览器检查需要可访问的测试站点。/qa 可能修复问题并改代码，先在隔离分支和测试账号上运行。'
+  },
+  {
+    id:'superpowers',name:'Superpowers',use:'先定设计，再写测试',url:'https://github.com/obra/superpowers#installation',doc:'官方安装',
+    focus:'逻辑复杂，容易修好一处又破坏另一处。希望代理先确认设计，拆成小任务，再用失败测试推动实现。',
+    setup:'在 Claude Code 对话中安装插件，按提示重新加载。之后用自然语言描述需求，相关技能会按条件触发。',install:'/plugin install superpowers@claude-plugins-official',
+    first:'我要增加订单 CSV 导出。先和我确认跨页、权限和空结果，再写设计与小步计划。先用一个含英文逗号的字段写失败测试，通过后再处理下一种边界。',
+    flow:['讨论设计','编写计划','测试驱动','审查'],
+    result:'确认过的设计、可独立执行的小任务，以及覆盖转义和权限的回归用例。',
+    cost:'要给设计讨论和测试准备时间。如果只是改一个明确的错别字，完整流程收益有限。'
+  },
+  {
+    id:'openspec',name:'OpenSpec',use:'追踪旧系统的规则变化',url:'https://openspec.dev/docs/quickstart',doc:'2.x 快速开始',
+    focus:'现有系统已经有稳定规则，这次只想修改其中几条。把每次提案、规格差异和任务放在同一份变更目录里。',
+    setup:'OpenSpec 2.x 需要 Node.js 22.20 或更高版本。以下两条在终端逐条运行，在仓库中初始化并选择 Claude Code。',install:'npm install -g @fission-ai/openspec@latest\nopenspec init',
+    first:'/openspec-propose 为现有订单列表增加 CSV 导出，沿用列表读取权限和排序，明确定义跨页与空结果。先给我审查变更提案。',
+    flow:['/openspec-propose','/openspec-apply-change','/openspec-archive-change'],
+    result:'变更提案、规格差异、设计与任务清单。审阅后实施，验证通过再归档，把新规则合入长期规格。',
+    cost:'团队需要持续维护规格。1.x 的 /opsx: 命令与这里的 2.x 示例不同。'
+  },
+  {
+    id:'speckit',name:'GitHub Spec Kit',use:'从规格拆到任务',url:'https://github.github.io/spec-kit/quickstart.html',doc:'官方快速开始',
+    focus:'从零建设项目，或有多项业务要求需要逐条追踪。先约定原则，再把需求、技术方案、任务和实现连起来。',
+    setup:'以下是新项目示例。准备 Python 3.11+ 和 uv，在终端逐行运行，进入新目录后启动 Claude Code。',install:'uv tool install specify-cli\nspecify init shop-demo --integration claude\ncd shop-demo',
+    first:'/speckit-constitution 项目中订单数据必须按账号隔离，所有导出行为必须有自动验收测试。',
+    flow:['/speckit-specify','/speckit-plan','/speckit-tasks','/speckit-implement','/speckit-converge'],
+    result:'项目原则、功能规格、技术计划和任务清单。原则只需建立一次，接着用 /speckit-specify 描述客服的跨页导出需求，最后检查实现缺口。',
+    cost:'每步都有文档需要审核。已有仓库应参考官方接入说明，避免把新项目初始化命令当成迁移步骤。'
+  },
+  {
+    id:'bmad',name:'BMad Method',use:'组织跨团队开发',url:'https://github.com/bmad-code-org/BMAD-METHOD#start-building',doc:'v7 入门',
+    focus:'需求牵涉产品、体验、架构和开发多个角色。小任务可直接构建，较大的工作可以拆成共享规格和层级工单。',
+    setup:'BMad 7 原生技能方式。准备 Node.js 22+、uv 和 Git，在项目终端运行以下命令，选择 Method 模块和 Claude Code。',install:'npx bmad-method',
+    first:'/bmad setup',
+    flow:['/bmad setup','/bmad-build','检查交付'],
+    result:'完成首次设置后，另发「/bmad-build 为订单列表增加按当前筛选条件导出 CSV 的功能」。小改动看可用功能与验证记录，跨团队版本再拆分角色和工单。',
+    cost:'项目会生成配置和协作资料。先明确谁来维护，插件方式的命令前缀也可能不同。'
+  }
+]
+const cases = [
+  {
+    id:'bug', icon:'bug', name:'修复 Bug', title:'点了两次「提交」，却生成了两笔订单',
+    intro:'先在测试环境复现双击和超时重试，再看重复写入发生在哪一层。', doc:'bug-fix',
+    steps:[
+      ['复现问题','用同一购物车连续点两次提交。再模拟第一次已写入、响应却丢失的情况，让客户端重试。记录请求标识和订单号。'],
+      ['定位原因','把一次购买意图、两次请求和数据库写入串起来。按钮锁能挡住双击，却拦不住网络重试。先证明哪条路径会多写一笔。'],
+      ['最小修复','先写会失败的回归测试。若服务端缺少幂等保护，就让同一次购买复用请求键，并在写入时原子地检查唯一性。'],
+      ['复跑验收','从原入口重放双击、超时重试和两次独立购买。前两组要返回同一订单，第三组应有两笔，避免把正常下单也拦掉。']
+    ],
+    prompt:'结算页快速双击偶尔会生成两笔订单。请在隔离测试环境复现双击和超时重试，沿请求追到写入点。先补失败测试，再做最小修复。用相同入口复跑，列出修复前后的请求数、订单数和订单号，另测两次独立购买。禁止真实扣款。',
+    checks:['修复前有重复写入的证据，或明确写出未复现','同一购买重试只写一次，两次独立购买仍能成功','保留可重复执行的回归测试和运行结果'],
+    next:'superpowers',why:'往下试试双击和超时重试，也可以下载练习文件，亲手修复这个 Bug。'
+  },
+  {
+    id:'read', icon:'search', name:'读懂代码', title:'登录过期后，谁把用户送回了首页？',
+    intro:'把当前代码的执行路径和当年的设计理由分开查，避免把推断当成作者原意。', doc:'investigation',skill:'how',
+    steps:[
+      ['确定入口','从一个会返回 401 的只读请求开始，记下原始路径、登录状态和跳转目标。'],
+      ['追踪调用','依次查请求拦截器、会话刷新、路由守卫和登录回调。找到第一次丢失返回地址的位置，写出文件和函数名。'],
+      ['查设计史','如果要知道为何这样写，另用 {why} 查提交记录和合并请求讨论。找不到依据的部分标成推断。'],
+      ['核对路径','用一条带查询参数的深层链接走完整个流程。把实际跳转与调用图逐段对照，无法访问的环境单独注明。']
+    ],
+    prompt:'只读解释登录过期后的跳转。以打开带查询参数的订单详情页为例，从第一个 401 追到登录成功后的路由，标明文件、函数、分支条件和首次丢失原地址的位置。区分代码能证明的行为、历史记录和推测，不改文件。',
+    checks:['每个跳转都有文件和函数可查','解释刷新成功与失败两条分支','明确哪些结论缺少历史依据'],
+    next:'pstack',why:'只问行为就用 how，追查设计原因再用 why。'
+  },
+  {
+    id:'feature', icon:'plus', name:'开发新功能', title:'给订单列表增加 CSV 导出',
+    intro:'“导出全部”可能指当前页、筛选结果或全库。先把这三种范围说清楚。', doc:'feature',
+    steps:[
+      ['明确范围','约定导出当前账号有权访问的全部筛选结果，保留排序和时区。先交付小数据量导出，另列超量处理策略。'],
+      ['定义数据','列一行样例，约定订单号按文本处理、金额单位、时间格式和列顺序。使用含逗号、换行、引号的字段做边界样本。'],
+      ['实现切片','先让一条记录走通查询、序列化和下载，再覆盖跨页查询、空结果与读权限。复用列表现有的鉴权和筛选逻辑。'],
+      ['打开文件','在界面筛选后下载 CSV，重新解析并和查询结果逐行对照。切换到另一测试账号验证数据隔离。']
+    ],
+    prompt:'给订单列表加 CSV 导出。导出当前用户有权看到的全部筛选结果，跨页保留当前排序。先确认列名、时区、金额单位与大数据量边界，再实现。用带逗号和换行的样本实测下载、解析、行数和账号隔离，并附脱敏样例。',
+    checks:['下载结果覆盖筛选后的所有页','特殊字符可以正确往返解析','跨账号数据隔离通过真实权限检查'],
+    next:'openspec',why:'如果多个团队都消费这个文件，把字段约定留在版本化规格里。'
+  },
+  {
+    id:'perf', icon:'speed', name:'性能优化', title:'搜索框输入很快，结果却慢半拍',
+    intro:'把“感觉卡”换成一次可重复的测量，从按键开始，直到正确结果出现在屏幕上。', doc:'perf-issue',
+    steps:[
+      ['固定基线','锁定浏览器、构建模式、数据集和缓存状态。录制同一串输入，分别记下按键、发出请求、响应和绘制时刻。'],
+      ['拆分耗时','查看性能轨迹，区分等待防抖、接口耗时、主线程长任务和渲染开销。先确定最慢的一段。'],
+      ['验证假设','一次只改一个变量，例如只减少重复排序。保留原版，交替运行两版，记录原始样本和异常值。'],
+      ['复核收益','比较相同环境下的中位数和慢样本，检查旧请求乱序返回时结果仍正确。用 {benchmark-checklist} 复查测量方法。']
+    ],
+    prompt:'定位搜索输入到正确结果绘制的延迟。先固定浏览器、生产构建、数据规模和缓存状态，记录基线与性能轨迹。找到瓶颈后只做一项改动，交替重复跑前后两版，给出每次耗时、中位数、异常解释和结果正确性检查。没有实测就不要报提升比例。',
+    checks:['写明测量起点、终点、数据规模与缓存状态','给出原始样本及可解释的耗时变化','乱序响应和结果内容均已验证'],
+    next:'pstack',why:'已有测量结果时，用 benchmark-checklist 检查数字能否支撑结论。'
+  },
+  {
+    id:'refactor', icon:'split', name:'重构旧模块', title:'合并三处价格计算，账单要分毫不差',
+    intro:'先证明旧系统在边界情况下怎么计算，再决定哪几段逻辑真的可以共用。', doc:'refactoring',
+    steps:[
+      ['列出调用方','找到购物车、结算页和账单三条入口，标注货币、精度、折扣顺序和取整时机。'],
+      ['锁定行为','用脱敏样本把三条旧路径各跑一遍，记录半分取整、满减边界和退款时的逐项金额。'],
+      ['逐处迁移','抽出共享规则，一次替换一个调用方。已知业务差异保留为显式参数，不借重构顺手改价。'],
+      ['对照输出','同一批输入双跑新旧逻辑，核对每项金额、错误与总价。任何未解释差异都要停下定位。']
+    ],
+    prompt:'只重构购物车、结算和账单的重复计价逻辑，保持外部行为不变。先列调用方和业务差异，用脱敏样本锁定现状，包含满减边界、半分取整与退款。逐个迁移，每步对照新旧明细和总价。有差异先说明，不要擅自统一业务规则。',
+    checks:['三处调用者都有旧行为基线','取整、折扣与退款用例齐全','逐项差异均有解释并获确认'],
+    next:'superpowers',why:'改动可以拆成独立小步时，逐步测试能控制影响范围。'
+  },
+  {
+    id:'visual', icon:'frame', name:'还原设计稿', title:'手机上的卡片，总比设计稿多出一行',
+    intro:'让参考图与当前页面在同一视口、字体、数据和缩放比例下比较。', doc:'visual-parity',
+    steps:[
+      ['准备参照','提供目标截图、页面地址、视口和像素倍率。固定日期和内容，等待字体加载与过渡结束。'],
+      ['标出差异','将两张图按同一基准叠放，先看容器宽度，再比内边距、字重、行高与换行点。'],
+      ['修正约束','检查共享组件样式和字体回退，先改控制布局的规则。不要为了对齐一张图而截断真实内容。'],
+      ['多端复核','重新截图，附修正前后与差异图。检查窄屏、桌面和超长标题，记录仍存在的渲染差异。']
+    ],
+    prompt:'以我提供的目标截图为准，对齐商品卡片的间距和标题换行。先确认参考图对应的视口与像素倍率，固定相同数据和字体。附修改前、修改后和差异图，再测 375px、768px 与 1440px 宽度和长标题。缺参考图时先索取，不能凭空还原。',
+    checks:['参考图和实测图的环境一致','差异图能定位到具体布局规则','三种宽度都没有溢出或遮挡'],
+    next:'gstack',why:'视觉对齐后，可以继续用浏览器走一遍购买流程。'
+  },
+  {
+    id:'review', icon:'git', name:'审查代码', title:'合并前，这次缓存改动会串账号吗？',
+    intro:'请审查者主动寻找反例。让每条结论都附带复现条件，单独列出无法验证的风险。', doc:'interrogate',skill:'interrogate',
+    steps:[
+      ['框定差异','提供基准分支和当前差异，明确只检查缓存键、权限与失效逻辑。使用两个权限不同的隔离测试账号。'],
+      ['构造反例','先用 A 预热同一资源，再切到 B 访问。还要覆盖权限撤销、退出重登和缓存过期。'],
+      ['实际复现','在测试环境跑最短路径，记录脱敏后的响应差异。遇到只有理论可能性的分支，标为待查。'],
+      ['形成结论','按影响排序，写明位置、条件、预期、实测与最小回归用例。审查阶段仅报告，不直接改代码或合并。']
+    ],
+    prompt:'只读审查当前分支相对主分支的缓存改动。用两个隔离测试账号检查切换用户和撤销权限后是否返回旧数据。逐项给出代码位置、触发步骤、脱敏的预期与实测。将已复现问题和待证风险分列，不修改代码，不发外部评论。',
+    checks:['注明审查的基准和提交范围','每项确认的问题都有最短复现路径','未测分支与已复现缺陷分开记录'],
+    next:'gstack',why:'若还想从产品和浏览器视角验收，按角色再检查一次。'
+  },
+  {
+    id:'handoff', icon:'history', name:'跨会话接手', title:'上一轮迁移做了一半，今天从哪里继续？',
+    intro:'先比较交接记录和仓库现状。上次通过的测试，可能已经对应另一份代码。', doc:'session-pickup',
+    steps:[
+      ['读取交接','取得上次的目标、分支、提交号、未完成项和验证命令。没有会话权限时，由操作者提供脱敏记录。'],
+      ['核对现状','只读查看当前分支、工作区差异、最近提交与远端变化，识别他人的未提交改动。'],
+      ['复跑检查','对当前代码重新执行最小的本地检查，标明哪些旧结论仍成立、哪些已经失效。'],
+      ['交出下一步','列出已完成项、阻塞点和下一项可独立验收的改动。计划暂停时可请主入口按 pause-safely 留下检查点。']
+    ],
+    prompt:'接手上次未完成的接口迁移。先核对交接记录、分支、提交、工作区与当前测试结果，只做只读调查和无副作用的本地验证。指出记录与现状的差异、他人改动以及下一项能独立验收的任务。先给交接摘要，暂不实施。',
+    checks:['记录当前分支、提交和未提交改动','当前检查结果注明对应的代码版本','下一项任务有明确的完成条件'],
+    next:'speckit',why:'跨越多个周期的需求，可以用持久化任务文件追踪进展。'
+  }
+]
+const catalog={
+  skill: [
+    ["poteto-mode","按任务选择流程","说清目标、限制和验收条件，让它选工作手册、列步骤，再按需调用技能。"],
+    ["poteto-help","找合适的技能","描述手头的问题，拿到建议和一段可发送的提示词。它不会直接开工。"],
+    ["setup-pstack","选择模型与预算","检查当前可用模型，分配实现、判断和评审角色，按预算设置推理强度。"],
+    ["in-your-own-words","先复述需求","需求散落在长对话里时，让代理用自己的话讲一遍目标和问题，先核对理解。"],
+    ["sharpen","改好提示词","补上原始材料、可做的实验和独立验收办法。只返回改写后的请求。"],
+    ["reframe","重新界定问题","说不清要做什么时，对照项目文件和相似案例，找出能区分几种需求的线索。"],
+    ["how","读懂运行路径","从一个实际操作出发，跟着调用链看请求经过哪些模块、数据在哪里变化。"],
+    ["why","追溯设计缘由","查提交记录和评审讨论，把作者写下的理由、推测和仍然未知的部分分开。"],
+    ["teach","图解一个模块","把现有代码和演变历史串起来，逐张图讲清运行过程与设计取舍。"],
+    ["recall","找回上次进度","指定一个主题，从可访问的聊天和项目记录里提取当前结论、未决问题和下一步。"],
+    ["ketchup","补看本轮进展","离开一段时间后，快速看懂上条消息以来的变化，以及还需要你决定的事。"],
+    ["ketchup-video","用短片回顾进展","把本轮进度做成带字幕的幻灯短片，另列需要你拍板的事项。"],
+    ["architect","先设计接口","改动跨越函数或模块时，先写出调用示例，确定输入、返回类型和职责边界。"],
+    ["blast-radius","检查影响范围","沿着调用关系找潜在回归，再运行代码，检验这次改动赖以成立的关键假设。"],
+    ["arena","同题比较方案","让多个代理独立解决同一个问题，按相同标准比较结果，再组合各自的长处。"],
+    ["swarm","拆分并行任务","把多个包或功能分给不同代理检查，最后汇总通过项、问题和受阻项。"],
+    ["interrogate","找出可复现的缺陷","让评审者主动找出能破坏当前改动的输入，实际运行后只保留有证据的问题。"],
+    ["tdd","先写失败测试","有快速本地测试时，先让测试暴露缺陷，做最小修复后原样重跑。"],
+    ["typescript-best-practices","检查 TypeScript 类型","检查外部输入、状态分支和类型断言，让编译器尽早发现漏掉的情况。"],
+    ["benchmark-checklist","核验性能数字","核对计时范围、构建参数、输出和瓶颈，交替重复测量并报告中位数与波动。"],
+    ["create-verification-skill","建立项目验收流程","给项目生成可复用的验证技能，写清启动、操作、取证与清理步骤，并跑通一次。"],
+    ["maintain-verification-skill","更新项目验收流程","对照源码和运行中的应用检查功能清单，区分过期步骤与真实的产品回归。"],
+    ["create-formal-verification-skill","验证关键性质","为并发、重试等难测路径选定一条约束，在明确范围内检查反例，生成可重跑的技能。"],
+    ["maintain-formal-verification-skill","更新形式化验证","代码改动后同步模型和检查脚本，重新验证，分清失败来自模型过期还是代码缺陷。"],
+    ["statechart","画出状态与反例","检查 TLA+ 模型或 Lean 4 证明，生成 Mermaid 图，标出违规路径和未证明的环节。"],
+    ["figure-it-out","自拟工作手册","现有流程都不合适时，为这项任务设计步骤、检查点和可供复核的证据。"],
+    ["show-me-your-work","记录关键决策","长任务中把每次选择、依据和结果写进 TSV 表，方便回来后逐条核查。"],
+    ["no-comments","清理多余注释","评审前找出复述代码的注释，检查能否把重要约束写进类型、测试或实现。"],
+    ["unslop","删掉写作套话","精简空泛的判断与重复铺垫，保留事实、动作和必要条件。"],
+    ["bro","换成大白话","上一条回复术语太多时，让代理用日常语言把原意再讲一遍。"],
+    ["technical-writing","写清技术文档","按读者要完成的事组织说明，适合使用指南、设计提案、PR 描述和提交信息。"],
+    ["reflect","复盘一次任务","任务结束后找出最费时的环节，把下次可以复用的做法写进技能。"],
+    ["correct","修正反复出现的错误","回看多次纠正记录，优先从架构、类型和自动检查入手，逐项说明如何防止再犯。"],
+    ["no-prose","精简代理说明","盘点规则和技能文档，将能自动检查的要求写成代码，用盲测判断剩余说明是否有用。"],
+    ["automate-me","提炼个人工作流","从允许读取的近期对话提取你的做事习惯，起草一套调用 PStack 的个人模式。"],
+    ["make-bot-ui","用网页触发机器人","需要按钮唤起 Grok Bot 时，搭建操作页并配置 Webhook、发送方密钥和网络连接。"]
+  ],
+  book: [
+    ["investigation","只读调查","先说清要查的现象，沿代码和历史记录找证据，列出已确认与未解决的问题。"],
+    ["bug-fix","修复缺陷","从用户遇到问题的入口复现，找到根因，做最小修复，再用原步骤展示前后差异。"],
+    ["feature","开发新功能","先定义输入、状态和期望行为，再实现功能，实际走通正常路径与边界情况。"],
+    ["refactoring","保持行为的重构","先记录对外行为，拆分内部改动，逐步重跑同一组检查，确认结果保持一致。"],
+    ["perf-issue","定位性能瓶颈","先测基线并采集性能记录，定位耗时来源，修改后在相同条件下重测。"],
+    ["hillclimb","持续优化单项指标","定下目标值，每轮只检验一个假设，对比前后数据，单独提交每次有效改进。"],
+    ["runtime-forensics","诊断运行中异常","遇到内存增长、空闲时 CPU 占用过高或界面闪动时，在运行现场采样并追查触发条件。"],
+    ["trace-forensics","分析已有采样文件","拿到 CPU 性能记录、堆快照等文件后，从已有样本追查热点和异常调用。"],
+    ["prototype","试做可运行原型","用低成本实验回答一个设计问题，对比真实行为后再决定采用哪种方案。"],
+    ["visual-parity","核对界面差异","固定参考截图、窗口大小和界面状态，逐像素比较两种实现，复查剩余差异。"],
+    ["authoring-a-skill","编写或修改技能","给 SKILL.md 写清触发条件、步骤和验收方式，用实际任务检查代理能否照做。"],
+    ["eval","盲测提示词与技能","用同一批任务比较修改前后的表现，隐藏版本身份，减少评分时的偏见。"],
+    ["opening-a-pr","发起代码评审","把改动排成便于验证的小提交，写清动机、范围、风险与证据，获准后创建 PR。"],
+    ["babysit","跟进待合并的 PR","处理冲突、评审意见和持续集成失败，跟进到满足合并条件。"],
+    ["shipping","按依赖顺序合并","在获准合并后独立复核各个版本，从底层开始合并连续通过验证的 PR。"],
+    ["autonomous-run","持续推进长任务","先写出可检查的完成条件，再按事件或间隔复查，每轮记录进展与被放弃的尝试。"],
+    ["autopilot-full","并行推进到合并","明确授权合并后，为独立 PR 分配负责人，逐个验证最新改动，补丁有变化就重查。"],
+    ["autopilot-stack","并行完成后交审","只把有依赖的 PR 串起来，逐个实现并验证，交给人审核和合并。"],
+    ["multi-phase-plan","规划分阶段交付","把跨阶段任务按依赖关系排序，标明每阶段交付物和进入下一阶段的条件。"],
+    ["pause-safely","暂停并留好现场","记录当前分支、已完成的检查、待办和恢复步骤，让下一轮能安全接手。"],
+    ["session-pickup","接手续做","对照交接记录检查当前代码与任务状态，确认哪些结果仍有效，再继续未完工作。"],
+    ["worktree-cleanup","清理闲置工作区","核对合并状态和未保存改动，确认可删除后再清理闲置工作树与过期 iOS 模拟器。"]
+  ],
+  rule: [
+    ["principle-laziness-protocol","用最小改动解决问题","先试试删掉多余逻辑能否解决问题，控制这次改动涉及的文件和职责。"],
+    ["principle-foundational-thinking","先定数据结构","动手写逻辑前，画清核心数据、谁能修改它，以及并发任务会共享什么。"],
+    ["principle-redesign-from-first-principles","从新需求重新推导设计","假设项目第一天就有这项需求，重新设计接口，再看当前结构哪些地方需要变。"],
+    ["principle-attack-the-premise","检验共同假设","两个修法在同一处失败时，写出它们共同依赖的前提，先做实验验证这个前提。"],
+    ["principle-subtract-before-you-add","先清理再新增","添加新规则前，先删掉过期分支、重复校验和已经不用的占位逻辑。"],
+    ["principle-minimize-reader-load","让代码容易追踪","合并只有一个调用者的多余包装，缩小可变状态的范围，让读者少跳几层。"],
+    ["principle-outcome-oriented-execution","对准迁移终点","分阶段改造时明确最终结构，避免为短暂过渡状态留下长期维护的兼容代码。"],
+    ["principle-experience-first","优先照顾使用体验","时间有限时，先把用户最常走的路径做完整，再考虑增加入口。"],
+    ["principle-exhaust-the-design-space","比较可运行的备选方案","没有成熟先例时，做两三个小原型，用相同的真实任务并排试用。"],
+    ["principle-build-the-lever","把做法变成可重跑的工具","把批量修改或验收过程写成脚本，让评审者可以用同一条命令复核。"],
+    ["principle-model-the-domain","把业务规则放进数据模型","同一条业务规则散落在多个判断里时，用一个结构统一表达状态和转换。"],
+    ["principle-boundary-discipline","在系统入口校验","在网络、命令行和配置入口检查数据，让内部逻辑直接使用校验后的类型。"],
+    ["principle-type-system-discipline","让类型挡住非法状态","用不同类型区分互斥状态，让编译器发现不可能的组合和漏处理的分支。"],
+    ["principle-make-operations-idempotent","让重复执行得到相同结果","模拟中断后重试，确认已经写入的数据不会重复创建，最终状态与一次成功相同。"],
+    ["principle-migrate-callers-then-delete-legacy-apis","迁完调用方就删旧接口","列清所有调用方，在同一轮迁移中切换并验证，确认没有引用后移除旧接口。"],
+    ["principle-separate-before-serializing-shared-state","先隔离再考虑加锁","让并行任务各用独立工作区，确实需要共用一个写入点时再安排串行操作。"],
+    ["principle-prove-it-works","用实际结果证明完成","运行真实命令、操作界面或读回写入值。构建通过只能说明代码能编译。"],
+    ["principle-fix-root-causes","修复最早出错的环节","从症状往回追，找到状态第一次偏离预期的位置，在那里修复并重跑原用例。"],
+    ["principle-sequence-verifiable-units","每一步都能单独验证","把迁移和提交拆成小步，每步都有独立检查，通过后再继续。"],
+    ["principle-test-behavior-not-implementation","测试可观察的行为","围绕输入、输出和用户能看到的变化写断言，让内部重构后依然能用同一组测试。"],
+    ["principle-explain-the-number","解释测量结果","报告提速前先确认计时覆盖了实际工作，说明瓶颈，排除缓存和错误输出的干扰。"],
+    ["principle-guard-the-context-window","给主对话留出空间","把大批日志和文件交给子代理筛查，主对话保留结论、证据位置与待定事项。"],
+    ["principle-never-block-on-the-human","主动推进可逆步骤","在授权范围内先做可撤回的工作，遇到不可逆操作或需要人取舍的决定再确认。"],
+    ["principle-encode-lessons-in-structure","把教训变成自动检查","同一错误反复发生时，把纠正办法写进类型、静态检查、测试或脚本。"]
+  ]
+}
+// Keep the exercise independent from the guide so readers can edit it locally.
+const exercise = `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>重复下单 · PStack 本地练习</title>
+<style>
+*{box-sizing:border-box} body{max-width:780px;margin:0 auto;padding:8vh 5vw;background:#f9faf7;color:#232331;font:16px/1.65 system-ui,sans-serif}
+small,code{color:#543ab8} h1{line-height:1.3;letter-spacing:-.04em}
+button{cursor:pointer;background:#6042cd;color:white;border:0;border-radius:8px;font:inherit;font-weight:600;padding:10px 16px}
+article{margin-top:12px;padding:16px 20px;border:1px solid #dfdee5;background:white;border-radius:12px}
+article p{font-size:14px;margin:4px 0;color:#515362} .ok{color:#297229}.err{color:#b4361c}
+</style>
+</head>
+<body>
+<small>PStack　/　离线练习</small>
+<h1>一次购买只能创建一笔订单</h1>
+<p>两次请求带着相同的购买标识时，应该返回同一个订单号。另一次独立购买使用新的标识，应该生成新的订单。仅修改本文件中的 <code>createOrder</code> 函数，保留三个测试。</p>
+<button id="run">运行三个测试</button>
+<section id="report" aria-live="polite"></section>
+<p><small>所有订单都在浏览器内存中模拟，每个用例从空列表开始。没有真实交易或网络请求。</small></p>
+<script>
+const orders = []
+
+// 练习从这里开始。当前版本对每次请求都创建一笔新订单。
+function createOrder(intent) {
+  const id = 'ORDER-' + (orders.length + 1)
+  orders.push({ intent, id })
+  return id
+}
+
+// 保留下方回归测试。第二个场景中，客户端没收到第一次响应，服务端已完成写入。
+const examples = [
+  ['快速双击', ['A', 'A'], 1],
+  ['超时重试', ['B', 'B', 'B'], 1],
+  ['两次独立购买', ['C', 'D'], 2]
+]
+document.querySelector('#run').onclick = () => {
+  const report = document.querySelector('#report')
+  report.replaceChildren()
+  let passed = 0
+  for (const [label, requests, expected] of examples) {
+    orders.length = 0
+    const ids = requests.map(intent => createOrder(intent))
+    const ok = orders.length === expected && new Set(ids).size === expected &&
+      ids.every((id, i) => orders.some(o => o.id === id && o.intent === requests[i]))
+    if (ok) passed++
+    const row = document.createElement('article')
+    const heading = document.createElement('strong')
+    heading.className = ok ? 'ok' : 'err'
+    heading.textContent = label + (ok ? ' · 通过' : ' · 失败')
+    const details = document.createElement('p')
+    details.textContent = '请求 ' + requests.join(' → ') + '，期望 ' + expected +
+      ' 笔，实际 ' + orders.length + ' 笔。服务端订单号 ' + ids.join(' → ')
+    row.append(heading, details)
+    report.append(row)
+  }
+  const result = document.createElement('h2')
+  result.textContent = passed + ' / ' + examples.length + ' 项通过'
+  report.prepend(result)
+}
+<\/script>
+</body>
+</html>`
+function downloadLab(){
+  const url=URL.createObjectURL(new Blob([exercise],{type:'text/html;charset=utf-8'}))
+  const a=document.createElement('a')
+  a.href=url
+  a.download='order-lab.html'
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+const $ = sel=>document.querySelector(sel)
+const $$ = sel=>Array.from(document.querySelectorAll(sel))
+const esc = value=>String(value).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
+const external = (title,url)=>`<a class="text-link" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(title)}${icon('external')}</a>`
+const selected = (key,chosen)=>`aria-pressed="${key===chosen}"`
+const pad = x=>String(x).padStart(2,'0')
+const fileFor = (type,id)=>source+'skills/'+(type==='book'?'poteto-mode/playbooks/'+id+'.md':id+'/SKILL.md')
+const params = new URLSearchParams(location.search)
+const getById = (list,key)=>list.find(item=>item.id===params.get(key))||list[0]
+const groups = {skill:'功能技能',book:'任务手册',rule:'工程原则'}
+let host = Object.hasOwn(hosts,params.get('host'))?params.get('host'):'cursor'
+let task = getById(cases,'case'), tool = getById(products,'tool')
+let group = Object.hasOwn(groups,params.get('group'))?params.get('group'):'skill'
+let step = 0, limit = 9, trigger='click'
+const checked = new Set()
+const cmd = id=>hosts[host].prefix+id
+
+function urlFor(anchor=location.hash){
+  const url = new URL(location.href)
+  url.search = ''
+  for (const [key,value,base] of [['host',host,'cursor'],['case',task.id,'bug'],['tool',tool.id,'pstack'],['group',group,'skill']]){
+    if (value!==base) url.searchParams.set(key,value)
+  }
+  url.hash=anchor
+  return url
+}
+function remember(){
+  if(location.protocol!=='file:')history.replaceState(null,'',urlFor())
+}
+let toastTimer
+function notify(message){
+  $('#toast').textContent=message
+  $('#toast').hidden=false
+  clearTimeout(toastTimer)
+  toastTimer=setTimeout(()=>{$('#toast').hidden=true},1900)
+}
+async function copy(value,success='已复制'){
+  try{await navigator.clipboard.writeText(value);notify(success)}
+  catch{
+    $('#manual-text').value=value
+    $('#manual').showModal()
+    $('#manual-text').select()
+  }
+}
+function copyBtn(label='复制命令',visible=false){
+  return `<button class="copy-btn" title="${label}" aria-label="${label}" data-copy>${icon('copy')}${visible?label:''}</button>`
+}
+function snippet(value){
+  return `<div class="snippet"><code>${esc(value)}</code>${copyBtn()}</div>`
+}
+function mark(selector,key,value){
+  $$(selector).forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset[key]===value))
+}
+function stepView(){
+  mark('[data-step]','step',String(step))
+  const box=$('#explain')
+  box.style.setProperty('--n',step)
+  box.innerHTML=task.steps[step][1].replace(/\{([a-z-]+)\}/g,(_,id)=>`<code>${cmd(id)}</code>`)
+}
+function scenarioView(){
+  mark('[data-task]','task',task.id)
+  const index=cases.indexOf(task)
+  const command=cmd(task.skill||'poteto-mode')
+  const alternative=products.find(item=>item.id===task.next)
+  const review=task.id==='review'
+  const open=$('.checklist')?.open||false
+  $('#case').innerHTML=`
+    <div class="case-top"><span class="mini">CASE ${pad(index+1)} / ${pad(cases.length)}</span>${external((review?'Skill':'Playbook')+' · '+task.doc,fileFor(review?'skill':'book',task.doc))}</div>
+    <h3>${task.title}</h3><p class="case-desc">${task.intro}</p>
+    <div class="steps">
+      <div class="step-rail" role="group" aria-label="选择步骤查看操作方法">
+        ${task.steps.map(([name],i)=>`<button data-step="${i}" aria-controls="explain"><span class="num">${i+1}</span>${name}</button>`).join('')}
+      </div>
+      <p class="step-explain" id="explain" aria-live="polite"></p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-bar"><span>${icon('terminal')}${hosts[host].name} 对话</span>${copyBtn('复制提示词',true)}</div>
+      <p><code>${command}</code> ${task.prompt} <span class="limit">仅限本地，不推送、不开 PR、不合并。无法验证的部分请标明原因。</span></p>
+    </div>
+    <details class="checklist" ${open?'open':''}>
+      <summary>验收清单 <span id="progress"></span></summary>
+      ${task.checks.map((check,i)=>`<label><input type="checkbox" data-check="${task.id}-${i}" ${checked.has(task.id+'-'+i)?'checked':''}>${check}</label>`).join('')}
+    </details>
+    <div class="bottom-line"><span>${task.why}</span><a href="#compare" class="text-link" data-tool-link="${task.next}">看 ${alternative.name} 用法 ${icon('arrow')}</a></div>`
+  stepView()
+  progress()
+  $('#demo').hidden=task.id!=='bug'
+}
+function progress(){
+  $('#progress').textContent=$$('[data-check]:checked').length+' / '+task.checks.length
+}
+function simulate(mode){
+  const keys = trigger==='new'?['A','B']:['A','A']
+  const orders=new Map()
+  const responses=[]
+  for(const key of keys){
+    if(mode==='lock' && trigger==='click' && responses.length)continue
+    const storeKey=mode==='dedupe'?key:responses.length
+    if(!orders.has(storeKey))orders.set(storeKey,'#'+(101+orders.size))
+    responses.push(orders.get(storeKey))
+  }
+  return {responses,count:orders.size}
+}
+function demoView(){
+  mark('[data-trigger]','trigger',trigger)
+  const explanations={
+    click:'按钮锁拦下了第二次点击。切到「超时重试」，看看同一笔购买绕过按钮后会怎样。',
+    retry:'第一次写入成功，响应却丢了。客户端自动重试，只有服务端认出同一个请求键时才会复用原订单。',
+    new:'两次独立购买使用不同的请求键。即使商品完全相同，也应生成两笔订单。'
+  }
+  $('#demo-log').innerHTML=[['none','每次都写入'],['lock','仅禁用按钮'],['dedupe','服务端幂等']].map(([mode,label])=>{
+    const {responses,count}=simulate(mode),ok=count===(trigger==='new'?2:1)
+    return `<div class="demo-row"><span>${label}</span><code>${responses.join('  →  ')}${responses.length===1?'  →  拦截':''}</code><b class="${ok?'ok':''}">${count} 笔 · ${ok?'符合预期':'重复'}</b></div>`
+  }).join('')+'<p>'+explanations[trigger]+'</p>'
+}
+function setupView(){
+  const h=hosts[host]
+  $('#install-origin').innerHTML=`${h.name} 使用${external(h.origin,h.url)}。先在测试仓库练习，检查插件权限。下面的命令请按步骤分别运行。`
+  const steps=[
+    [h.place,h.hint,h.install],
+    ['配置模型与预算',h.check,[cmd('setup-pstack')]],
+    ['用只读任务试一次','从项目里选一个看得见的入口。检查回答给出的文件和函数是否真的存在，确认能对应到运行中的应用。',[cmd('how')+' 只读追踪这个项目从启动命令到第一个可见界面的调用链。列出关键文件和函数，不改代码。']]
+  ]
+  $('#setup').innerHTML=steps.map(([title,note,commands],i)=>`<article class="setup-step"><h3><span class="num">${i+1}</span>${title}</h3><p>${note}</p><div class="lines">${commands.map(snippet).join('')}</div></article>`).join('')
+  $('#help').innerHTML=`
+   <p><strong>找不到技能。</strong>${h.issue} 不确定该用哪个技能时，试试 <code>${cmd('poteto-help')}</code>，它会给出建议和示例提示词。</p>
+   <p><strong>推理用量增加。</strong>重跑 <code>${cmd('setup-pstack')}</code>，缩小推理预算或减少并行评审模型。当前路径为 <code>${h.config}</code>。小问题优先直接问，复杂任务再用 <code>${cmd('poteto-mode')}</code>。</p>
+   <p><strong>项目没有验收脚本。</strong>先给出启动方式和测试数据，再用 <code>${cmd('create-verification-skill')}</code> 生成项目专用的验证技能。没有浏览器或账号时，列出无法覆盖的路径。Cursor 的 control-ui、control-cli 等工具另属 cursor-team-kit。</p>
+   <p><strong>先限定授权。</strong>有些任务手册会走到发起 PR 的步骤。练习时使用隔离仓库与最小权限，在请求中写明只做本地验证。历史追踪、并行评审和外部服务都可能涉及额外数据访问。</p>`
+}
+function productView(){
+  mark('[data-product]','product',tool.id)
+  $('#tool-info').innerHTML=`<h3>${tool.name} ${external(tool.doc,tool.url)}</h3>
+    <p>${tool.focus}</p><div class="trail">${tool.flow.map(s=>`<code>${s}</code>`).join(icon('right'))}</div>
+    <h4>如何安装</h4><p>${tool.setup}</p><div class="lines">${tool.install.split('\n').map(snippet).join('')}</div>
+    <h4>安装后，在 Claude Code 里发</h4>${snippet(tool.first)}
+    <p><strong>交付物　</strong>${tool.result}</p><p><strong>注意　</strong>${tool.cost}</p>`
+}
+function indexView(){
+  const keyword=$('#find').value.trim().toLowerCase()
+  const tokens=keyword.split(/\s+/).map(s=>s.replace(/^(\/pstack:|\/|\$)/,''))
+  const pool=keyword?Object.keys(groups):[group]
+  const matches=pool.flatMap(k=>catalog[k].filter(entry=>tokens.every(t=>entry.join(' ').toLowerCase().includes(t))).map(entry=>[k,...entry]))
+  mark('#groups button','group',keyword?'':group)
+  $('#count').textContent=(keyword?'跨类别搜索 · ':'')+matches.length+' 项'
+  $('#catalog-note').textContent=keyword?'搜索覆盖三类条目，选择上方类别可退出搜索。':
+    {skill:'技能可以按需调用。这里展示 '+hosts[host].name+' 的写法，复制后接上你的任务。'+(host==='codex'?'下列名称按官方快照整理，请在社区镜像的已安装列表中核实。':''),
+     book:'任务手册由 '+cmd('poteto-mode')+' 按任务选择。下方英文是手册文件名，在对话中直接描述目标和验收标准即可。',
+     rule:'这些原则指导代理如何取舍。遇到反复失败的任务，可以对照它们检查假设、数据结构和验收方法。'}[group]
+  $('#entries').innerHTML=matches.slice(0,limit).map(([type,id,name,note])=>`
+    <article class="entry sheet">
+      <div class="entries-head"><h3>${name}</h3>${external(keyword?groups[type]:'原文',fileFor(type,id))}</div>
+      <p>${note}</p>
+      <div class="entries-head"><code>${type==='skill'?cmd(id):id}</code>${type==='skill'?copyBtn('复制 '+cmd(id)):''}</div>
+    </article>`).join('')||'<div class="empty">没找到匹配项。试试「验证」或「review」，也可以 <button class="text-link" data-clear>清空搜索</button>。</div>'
+  $('#more').hidden=matches.length<=9
+  $('#more').textContent=limit>=matches.length?'收起列表':'展开其余 '+(matches.length-limit)+' 项'
+}
+function selectGroup(key){
+  group=key
+  $('#find').value=''
+  limit=9
+  indexView()
+  remember()
+}
+function hostView(){
+  $('#entry-cmd').textContent=cmd('poteto-mode')
+  $('#lab-task').innerHTML=snippet(cmd('poteto-mode')+' 只在本地修改 order-lab.html。请先运行三个测试，记录失败现象。找出重复写入的原因，只修改 createOrder 函数，让同一个购买标识重复提交时复用原订单，不同标识分别创建。保留测试和预期值，改完用同一入口复跑，列出前后订单号与结果。无法运行时说明原因。不要推送或开 PR。')
+  mark('[data-host]','host',host)
+  scenarioView()
+  setupView()
+  indexView()
+}
+function init(){
+  $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
+  $$('[data-hosts]').forEach(el=>el.innerHTML=Object.entries(hosts).map(([id,h])=>`<button data-host="${id}">${icon(id)}${h.name}</button>`).join(''))
+  $('#scenarios').innerHTML=cases.map(item=>`<button data-task="${item.id}" aria-controls="case">${icon(item.icon)}${item.name}${icon('right')}</button>`).join('')
+  $('#groups').innerHTML=Object.entries(groups).map(([id,name])=>`<button data-group="${id}" aria-controls="entries">${name} ${catalog[id].length}</button>`).join('')
+  $('#tools').innerHTML=products.map(item=>`<button data-product="${item.id}" aria-controls="tool-info"><strong>${item.name}</strong><span>${item.use}</span>${icon('right')}</button>`).join('')
+  $('#sources').innerHTML=[
+    ['PStack 源码快照',repo+'tree/'+revision+'/pstack'],['工作流指南',source+'docs/guide/02-poteto-mode.md'],
+    ['验收与交付',source+'docs/guide/06-verify-and-ship.md'],['Claude Code 适配',hosts.claude.url],['Codex 社区镜像',mirror],
+    ...products.slice(1).map(item=>[item.name,item.url])
+  ].map(([label,url])=>external(label,url)).join('')
+  hostView()
+  productView()
+  demoView()
+}
+init()
+function showLab(){
+  if(location.hash!=='#lab')return
+  if(task.id!=='bug'){task=cases[0];step=0;scenarioView();remember()}
+  $('#lab').open=true
+  $('#lab').scrollIntoView()
+}
+addEventListener('hashchange',showLab)
+showLab()
+$('#download').addEventListener('click',downloadLab)
+document.addEventListener('click',event=>{
+  const node=event.target.closest('button,a')
+  if(!node)return
+  const data=node.dataset
+  if('copy' in data){
+    const block=node.closest('.prompt')
+    copy(block?block.querySelector('p').textContent:node.parentElement.querySelector('code').textContent)
+  }
+  if(node.id==='share')copy(urlFor('#scenes').href,'已复制当前场景链接')
+  if(data.host){host=data.host;hostView();remember()}
+  if(data.task){task=cases.find(c=>c.id===data.task);step=0;scenarioView();remember()}
+  if(data.step!==undefined){step=Number(data.step);stepView()}
+  if(data.trigger){trigger=data.trigger;demoView()}
+  if(data.product||data.toolLink){
+    tool=products.find(p=>p.id===(data.product||data.toolLink))
+    productView()
+    remember()
+  }
+  if(data.group)selectGroup(data.group)
+  if('clear' in data){selectGroup(group);$('#find').focus()}
+  if(node.id==='more'){
+    const collapse=limit>9
+    limit=collapse?9:Infinity
+    indexView()
+    if(collapse)$('#catalog').scrollIntoView()
+    else $('#entries .entry:nth-child(10) a')?.focus({preventScroll:true})
+  }
+})
+$('#find').addEventListener('input',()=>{limit=9;indexView()})
+$('#case').addEventListener('change',event=>{
+  const input=event.target
+  if(input.checked)checked.add(input.dataset.check)
+  else checked.delete(input.dataset.check)
+  progress()
+})
+const chapters=$$('main>section')
+function tracker(){
+  const cut=$('.menu-wrap').getBoundingClientRect().bottom+38
+  const current=chapters.filter(s=>s.getBoundingClientRect().top<=cut).at(-1)||chapters[0]
+  $$('#jump a').forEach(a=>{
+    if(a.hash==='#'+current.id)a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  })
+}
+let pending=false
+function track(){
+  if(!pending)requestAnimationFrame(()=>{tracker();pending=false})
+  pending=true
+}
+addEventListener('scroll',track,{passive:true})
+addEventListener('resize',track)
+tracker()
+</script>
+</body>
+</html>
