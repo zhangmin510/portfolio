@@ -1,0 +1,1932 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5ef" />
+    <meta
+      name="description"
+      content="交互探索美联储历轮加息与降息，对比黄金、美股和美债在同一窗口的走势、累计涨跌和最大回撤。"
+    />
+    <meta property="og:title" content="美元利率周期全景图" />
+    <meta property="og:description" content="沿着美联储的利率阶梯，比较每轮加息与降息中的黄金、美股和美债。" />
+    <link rel="canonical" href="https://zhangmin.name/panoramas/fed-rate-cycles/" />
+    <link rel="icon" href="/favicon-32.png" />
+    <title>美元利率周期全景图 · ZhangMin.name</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f6f5ef;
+        --panel: #fffef9;
+        --ink: #192f2c;
+        --muted: #586661;
+        --line: #d5dacf;
+        --faint: #eceee6;
+        --teal: #235f50;
+        --cut: #327d78;
+        --hike: #ad593a;
+        --gold: #986b13;
+        --stocks: #236b58;
+        --bonds: #555e9b;
+        --sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+        --serif: 'STIX Two Text', 'Songti SC', 'Noto Serif CJK SC', 'SimSun', Georgia, serif;
+        --mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 62px;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      main.atlas {
+        width: min(1216px, calc(100% - clamp(54px, 9vw, 150px)));
+        margin: 0 auto;
+        padding: 0 0 72px;
+      }
+      .atlas h1,
+      .atlas h2,
+      .atlas h3,
+      .atlas p,
+      .atlas figure {
+        margin: 0;
+      }
+      .atlas button,
+      .atlas select {
+        font: inherit;
+        color: inherit;
+      }
+      .atlas button {
+        cursor: pointer;
+      }
+      .atlas a {
+        color: var(--teal);
+        text-underline-offset: 4px;
+      }
+      .atlas :focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 4px;
+      }
+      .atlas [hidden] {
+        display: none !important;
+      }
+      .atlas .mast {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 32px;
+        padding: clamp(35px, 5vw, 76px) 0 clamp(25px, 3vw, 47px);
+      }
+      .atlas .eyebrow,
+      .atlas .section-kicker {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--teal);
+        font: 600 11px/1.3 var(--mono);
+        letter-spacing: 0.1em;
+      }
+      .atlas .eyebrow {
+        margin-bottom: 18px;
+      }
+      .atlas .eyebrow svg {
+        width: 27px;
+        height: 19px;
+      }
+      .atlas .eyebrow b {
+        font: 600 12px/1.3 var(--sans);
+        letter-spacing: 0.07em;
+      }
+      .atlas .eyebrow .rule {
+        width: 25px;
+        height: 1px;
+        background: #aebbb0;
+      }
+      .atlas h1 {
+        font: 700 clamp(40px, 5.5vw, 78px)/1.12 var(--serif);
+        letter-spacing: -0.065em;
+        color: #172e29;
+      }
+      .atlas .deck {
+        max-width: 715px;
+        font-size: clamp(14px, 1.2vw, 17px);
+        line-height: 1.8;
+        color: var(--muted);
+        margin-top: 16px;
+      }
+      .atlas .terminal {
+        min-width: 218px;
+        border-left: 2px solid #b2c7af;
+        padding: 2px 0 1px 23px;
+        margin-bottom: 4px;
+      }
+      .atlas .terminal-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #50625a;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .atlas .terminal-label::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #448165;
+      }
+      .atlas .terminal strong {
+        display: block;
+        margin: 5px 0 0;
+        font:
+          500 clamp(30px, 3vw, 44px)/1.15 Georgia,
+          'STIX Two Text',
+          serif;
+        letter-spacing: -0.045em;
+        color: var(--teal);
+        font-variant-numeric: lining-nums tabular-nums;
+        white-space: nowrap;
+      }
+      .atlas .terminal strong small {
+        font: 0.54em var(--sans);
+        margin-left: 2px;
+      }
+      .atlas .asof {
+        color: var(--muted);
+        font: 11px/1.5 var(--mono);
+        margin-top: 6px;
+        display: block;
+      }
+      .atlas .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: clamp(18px, 2.5vw, 33px) clamp(16px, 2.8vw, 39px) 20px;
+        box-shadow: 0 4px 12px #243d2d04;
+      }
+      .atlas .panel-top,
+      .atlas .section-heading,
+      .atlas .archive-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+      .atlas .section-kicker {
+        font-size: 10px;
+        letter-spacing: 0.115em;
+        margin-bottom: 7px;
+        color: #65756b;
+      }
+      .atlas h2 {
+        font: 700 clamp(24px, 2.4vw, 34px)/1.3 var(--serif);
+        letter-spacing: -0.045em;
+      }
+      .atlas .periods,
+      .atlas .modes,
+      .atlas .filters {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        justify-content: center;
+        padding: 3px;
+        background: #efefe7;
+        border-radius: 7px;
+        align-self: center;
+        width: max-content;
+        max-width: 100%;
+      }
+      .atlas .seg {
+        color: #55615b;
+        background: transparent;
+        border: 0;
+        padding: 6px 13px;
+        border-radius: 5px;
+        font-size: 12px;
+        white-space: nowrap;
+        line-height: 1.55;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .atlas .seg[aria-pressed='true'] {
+        background: #264a3d;
+        color: #fff;
+      }
+      .atlas .seg:hover:not([aria-pressed='true']) {
+        color: #173c2e;
+        background: #e2e7dc;
+      }
+      .atlas .chart-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        margin: 18px 0 1px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .atlas .line-key,
+      .atlas .bar-key {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .atlas .line-key::before {
+        content: '';
+        width: 18px;
+        border-top: 2.5px solid var(--teal);
+      }
+      .atlas .bar-key::before {
+        content: '';
+        width: 10px;
+        height: 7px;
+        border-radius: 2px;
+        background: var(--tone);
+      }
+      .atlas .hike {
+        --tone: var(--hike);
+        --tint: #f8e9df;
+      }
+      .atlas .cut {
+        --tone: var(--cut);
+        --tint: #e3f0e9;
+      }
+      .atlas .chart-shell {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+      }
+      .atlas .plot {
+        display: block;
+        width: 100%;
+        overflow: visible;
+        touch-action: pan-y;
+        user-select: none;
+      }
+      .atlas #policy-plot {
+        height: clamp(211px, 18.8vw, 274px);
+      }
+      .atlas #asset-plot {
+        height: clamp(220px, 19vw, 290px);
+      }
+      .atlas .axis-label {
+        fill: #647168;
+        font: 10.5px var(--mono);
+      }
+      .atlas .grid-line {
+        stroke: #e0e3d8;
+        stroke-width: 1;
+        stroke-dasharray: 3 4;
+      }
+      .atlas .focus-line {
+        pointer-events: none;
+        stroke: #55695b;
+        stroke-dasharray: 3 4;
+      }
+      .atlas .tiptxt {
+        position: absolute;
+        z-index: 3;
+        min-width: 115px;
+        max-width: calc(100% - 10px);
+        padding: 9px 12px;
+        border-radius: 6px;
+        background: #1b392fee;
+        color: white;
+        box-shadow: 0 4px 13px #253c2920;
+        pointer-events: none;
+        font-size: 11px;
+        line-height: 1.7;
+      }
+      .atlas .tiptxt strong,
+      .atlas .tiptxt span {
+        display: block;
+      }
+      .atlas .tiptxt strong {
+        font: 600 11px/1.7 var(--mono);
+        color: #e9f7e7;
+      }
+      .atlas .chart-caption {
+        border-top: 1px solid var(--faint);
+        margin-top: 5px;
+        padding-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .atlas .chart-caption strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .atlas .chart-caption a {
+        white-space: nowrap;
+        font-weight: 600;
+        font-size: 12px;
+        text-decoration: none;
+      }
+      .atlas .section-heading {
+        align-items: end;
+        margin: clamp(38px, 4.5vw, 65px) 0 19px;
+      }
+      .atlas .section-heading .section-kicker,
+      .atlas .archive-top .section-kicker {
+        margin-bottom: 8px;
+      }
+      .atlas .cycle-picker {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        max-width: 100%;
+      }
+      .atlas .cycle-picker select {
+        min-width: 190px;
+        max-width: 100%;
+        border: 1px solid #b9c4b9;
+        background: var(--panel);
+        padding: 9px 32px 9px 11px;
+        border-radius: 5px;
+        appearance: none;
+        font-size: 13px;
+        line-height: 1.45;
+        font-weight: 600;
+      }
+      .atlas .select-wrap {
+        display: inline-flex;
+        align-items: center;
+        position: relative;
+        min-width: 0;
+      }
+      .atlas .select-wrap::after {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-right: 1.5px solid;
+        border-bottom: 1.5px solid;
+        transform: rotate(45deg);
+        position: absolute;
+        right: 13px;
+        top: 41%;
+        pointer-events: none;
+      }
+      .atlas .step-button {
+        background: transparent;
+        border: 1px solid #b9c4b9;
+        border-radius: 5px;
+        width: 35px;
+        height: 38px;
+        font-size: 18px;
+        line-height: 1;
+      }
+      .atlas .step-button:disabled {
+        opacity: 0.36;
+        cursor: default;
+      }
+      .atlas .step-button:hover:enabled {
+        background: #e5e9df;
+      }
+      .atlas .cycle-reading {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        overflow: hidden;
+      }
+      .atlas .cycle-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        padding: 18px 27px;
+        border-bottom: 1px solid var(--line);
+      }
+      .atlas .cycle-head-main {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .atlas .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        background: var(--tint);
+        color: var(--tone);
+        border-radius: 4px;
+        white-space: nowrap;
+        font-size: 12px;
+        line-height: 1.45;
+        font-weight: 700;
+      }
+      .atlas .cycle-name {
+        font-weight: 650;
+        font-size: 15px;
+      }
+      .atlas .cycle-dates {
+        color: var(--muted);
+        font: 11px/1.7 var(--mono);
+      }
+      .atlas .cycle-shift {
+        font: 600 13px/1.5 var(--mono);
+        color: var(--tone);
+        white-space: nowrap;
+      }
+      .atlas .note {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.8;
+        margin: 0 27px;
+        padding-top: 16px;
+      }
+      .atlas .note:empty {
+        display: none;
+      }
+      .atlas .note a {
+        white-space: nowrap;
+        margin-left: 7px;
+      }
+      .atlas .in-progress {
+        color: #675a3e;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .atlas .table-sub {
+        display: block;
+        font: 10px/1.6 var(--sans);
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .atlas .plot-callout {
+        fill: #455e4d;
+        font: 10px var(--sans);
+        paint-order: stroke;
+        stroke: #fafaf4;
+        stroke-width: 3px;
+        stroke-linejoin: round;
+      }
+      .atlas .asset-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 20px 0 0;
+      }
+      .atlas .asset-card {
+        padding: 0 27px;
+        border-left: 1px solid var(--line);
+        min-width: 0;
+      }
+      .atlas .asset-card:first-child {
+        border: 0;
+      }
+      .atlas .asset-name {
+        font-size: 15px;
+        font-weight: 700;
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .atlas .asset-name::before {
+        content: '';
+        width: 9px;
+        height: 9px;
+        background: var(--asset);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .atlas .asset-card[data-key='gold'],
+      .atlas .asset-key[data-key='gold'] {
+        --asset: var(--gold);
+      }
+      .atlas .asset-card[data-key='stocks'],
+      .atlas .asset-key[data-key='stocks'] {
+        --asset: var(--stocks);
+      }
+      .atlas .asset-card[data-key='bonds'],
+      .atlas .asset-key[data-key='bonds'] {
+        --asset: var(--bonds);
+      }
+      .atlas .instrument {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        margin-top: 4px;
+      }
+      .atlas .ret {
+        display: block;
+        font:
+          400 clamp(31px, 3.5vw, 51px)/1.12 Georgia,
+          'STIX Two Text',
+          serif;
+        font-variant-numeric: lining-nums tabular-nums;
+        letter-spacing: -0.045em;
+        margin: 9px 0 4px;
+        color: var(--asset);
+      }
+      .atlas .ret small {
+        font-size: 0.53em;
+        padding-left: 2px;
+      }
+      .atlas .ret.missing {
+        font: 500 22px/1.6 var(--sans);
+        letter-spacing: 0;
+      }
+      .atlas .drawdown {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .atlas .drawdown b {
+        color: var(--ink);
+        font: 600 12px var(--mono);
+        margin-left: 3px;
+      }
+      .atlas .asset-chart {
+        margin: 23px 26px 0;
+        border-top: 1px solid var(--faint);
+        padding-top: 15px;
+      }
+      .atlas .asset-chart-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .atlas .observation {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .atlas .asset-foot {
+        margin: 0;
+        padding: 11px 0 17px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      .atlas .blank-print {
+        display: none;
+      }
+      .atlas .archive {
+        margin-top: clamp(40px, 5vw, 72px);
+      }
+      .atlas .archive-top {
+        align-items: end;
+        margin-bottom: 17px;
+      }
+      .atlas .tablebox {
+        overflow-x: auto;
+        border-top: 2px solid var(--ink);
+        border-bottom: 1px solid var(--line);
+      }
+      .atlas table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .atlas .archive th {
+        padding: 12px 12px;
+        font-size: 12px;
+        color: #535f56;
+        border-bottom: 1px solid var(--line);
+        background: #edefe6;
+        font-weight: 600;
+      }
+      .atlas .archive td {
+        border-bottom: 1px solid var(--line);
+        padding: 11px 12px;
+        font: 13px var(--mono);
+      }
+      .atlas .archive tr:last-child td {
+        border-bottom: 0;
+      }
+      .atlas .archive th:first-child,
+      .atlas .archive td:first-child,
+      .atlas .archive td:nth-child(2),
+      .atlas .archive th:nth-child(2) {
+        text-align: left;
+      }
+      .atlas .archive tbody tr[data-selected='true'] {
+        background: #e8ede3;
+      }
+      .atlas .archive tbody tr:hover {
+        background: #edf0e8;
+      }
+      .atlas .cycle-link {
+        color: var(--teal);
+        border: 0;
+        background: transparent;
+        border-bottom: 1px dotted #8b9d8c;
+        padding: 2px 0;
+        font: 600 13px var(--mono);
+        text-align: left;
+      }
+      .atlas .cycle-link:hover {
+        border-bottom-style: solid;
+      }
+      .atlas .archive .pos {
+        color: #245d49;
+      }
+      .atlas .archive .neg {
+        color: #965038;
+      }
+      .atlas .archive-note {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 10px;
+      }
+      .atlas .method {
+        margin-top: 42px;
+        border-block: 1px solid var(--line);
+      }
+      .atlas .method summary {
+        padding: 19px 1px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 650;
+        color: var(--ink);
+      }
+      .atlas .method section {
+        padding: 0 0 23px;
+      }
+      .atlas .method ul {
+        margin: 0;
+        padding-left: 21px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.85;
+      }
+      .atlas .method li + li {
+        margin-top: 6px;
+      }
+      .atlas .method h3 {
+        font-size: 14px;
+        margin: 19px 0 7px;
+      }
+      .atlas .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        padding: 0;
+        margin: -1px;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .atlas .loading {
+        padding: 18px 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      @media (max-width: 780px) {
+        main.atlas {
+          width: calc(100% - 40px);
+        }
+        .atlas .mast {
+          padding-top: 32px;
+          gap: 16px;
+        }
+        .atlas .terminal {
+          min-width: 148px;
+          padding-left: 13px;
+        }
+        .atlas h1 {
+          font-size: clamp(34px, 6.35vw, 49px);
+        }
+        .atlas .deck {
+          font-size: 14px;
+        }
+        .atlas .eyebrow,
+        .atlas .section-kicker {
+          font-size: 9px;
+        }
+        .atlas .terminal strong {
+          font-size: 30px;
+        }
+        .atlas .asset-card {
+          padding: 0 16px;
+        }
+        .atlas .cycle-head {
+          padding: 15px 17px;
+        }
+        .atlas .asset-chart {
+          margin-inline: 16px;
+        }
+        .atlas .note {
+          margin-inline: 17px;
+        }
+        .atlas .archive th,
+        .atlas .archive td {
+          padding-inline: 9px;
+        }
+      }
+      @media (max-width: 560px) {
+        main.atlas {
+          width: calc(100% - 28px);
+          padding-bottom: 48px;
+        }
+        .atlas .mast {
+          display: block;
+          padding: 27px 2px 20px;
+        }
+        .atlas .eyebrow {
+          margin-bottom: 13px;
+        }
+        .atlas h1 {
+          font-size: clamp(32px, 8.7vw, 47px);
+          letter-spacing: -0.055em;
+        }
+        .atlas .deck {
+          font-size: 13px;
+          line-height: 1.7;
+          margin-top: 10px;
+        }
+        .atlas .terminal {
+          display: flex;
+          align-items: baseline;
+          flex-wrap: wrap;
+          gap: 3px 9px;
+          min-width: 0;
+          margin: 16px 0 0;
+          border: 0;
+          padding: 0;
+        }
+        .atlas .terminal-label {
+          font-size: 11px;
+          gap: 5px;
+        }
+        .atlas .terminal-label::before {
+          width: 5px;
+          height: 5px;
+        }
+        .atlas .terminal strong {
+          font-size: 22px;
+          line-height: 1;
+          margin: 0;
+        }
+        .atlas .asof {
+          margin: 0;
+          font-size: 10px;
+        }
+        .atlas .panel {
+          border-radius: 9px;
+          padding: 15px 11px 12px;
+        }
+        .atlas .panel-top {
+          gap: 5px;
+        }
+        .atlas h2 {
+          font-size: 24px;
+        }
+        .atlas .periods,
+        .atlas .modes,
+        .atlas .filters {
+          padding: 2px;
+          gap: 0;
+        }
+        .atlas .seg {
+          font-size: 11px;
+          padding: 5px 8px;
+        }
+        .atlas .section-kicker {
+          margin-bottom: 5px;
+          letter-spacing: 0.06em;
+        }
+        .atlas .chart-meta {
+          font-size: 10px;
+          gap: 6px 11px;
+          margin-top: 13px;
+        }
+        .atlas .line-key::before {
+          width: 13px;
+        }
+        .atlas #policy-plot {
+          height: 195px;
+        }
+        .atlas .chart-caption {
+          font-size: 11px;
+          padding-top: 8px;
+          gap: 5px;
+          align-items: center;
+        }
+        .atlas .chart-caption a {
+          font-size: 10px;
+        }
+        .atlas .section-heading,
+        .atlas .archive-top {
+          align-items: start;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        .atlas .section-heading {
+          margin-top: 29px;
+          margin-bottom: 12px;
+        }
+        .atlas .cycle-picker {
+          width: 100%;
+        }
+        .atlas .select-wrap {
+          flex: 1;
+        }
+        .atlas .cycle-picker select {
+          width: 100%;
+        }
+        .atlas .cycle-head {
+          padding: 12px;
+          align-items: start;
+          flex-wrap: wrap;
+          gap: 5px 10px;
+        }
+        .atlas .cycle-head-main {
+          gap: 6px;
+        }
+        .atlas .cycle-name {
+          font-size: 13px;
+        }
+        .atlas .cycle-dates,
+        .atlas .cycle-shift {
+          font-size: 10px;
+        }
+        .atlas .tag {
+          font-size: 10px;
+          padding: 3px 6px;
+        }
+        .atlas .note {
+          font-size: 12px;
+          margin-inline: 12px;
+          padding-top: 11px;
+        }
+        .atlas .asset-cards {
+          margin-top: 15px;
+        }
+        .atlas .asset-card {
+          padding: 0 8px;
+        }
+        .atlas .asset-name {
+          font-size: 12px;
+          gap: 5px;
+        }
+        .atlas .asset-name::before {
+          width: 7px;
+          height: 7px;
+        }
+        .atlas .instrument {
+          font-size: 10px;
+        }
+        .atlas .ret {
+          font-size: clamp(25px, 6.7vw, 35px);
+          margin: 8px 0 3px;
+        }
+        .atlas .drawdown {
+          font-size: 9px;
+        }
+        .atlas .drawdown b {
+          display: block;
+          font-size: 11px;
+          margin: 3px 0 0;
+        }
+        .atlas .asset-chart {
+          margin: 16px 10px 0;
+          padding-top: 10px;
+        }
+        .atlas .asset-chart-head {
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .atlas .observation {
+          font-size: 10px;
+        }
+        .atlas #asset-plot {
+          height: 198px;
+        }
+        .atlas .asset-foot {
+          font-size: 10px;
+          padding: 6px 0 12px;
+        }
+        .atlas .archive {
+          margin-top: 30px;
+        }
+        .atlas .archive-top {
+          gap: 8px;
+          align-items: end;
+        }
+        .atlas .archive th {
+          font-size: 10px;
+        }
+        .atlas .archive td,
+        .atlas .cycle-link {
+          font-size: 11px;
+        }
+        .atlas .archive th,
+        .atlas .archive td {
+          padding: 9px 7px;
+        }
+        .atlas .method {
+          margin-top: 26px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .atlas * {
+          transition: none !important;
+        }
+      }
+      #transmission section p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.85;
+        margin: 0 0 10px;
+        max-width: 84ch;
+      }
+      #transmission section strong {
+        color: var(--ink);
+      }
+      #transmission + .method {
+        margin-top: 0;
+        border-top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="atlas" id="atlas">
+      <header class="mast">
+        <div>
+          <p class="eyebrow">
+            <svg viewBox="0 0 28 20" aria-hidden="true">
+              <path d="M1 18h7v-5h6V8h6V2h7" fill="none" stroke="currentColor" stroke-width="2.5" /></svg
+            ><b>宏观金融</b><span class="rule"></span><span>MONETARY POLICY</span>
+          </p>
+          <h1>美元利率周期全景图</h1>
+          <p class="deck">沿着美联储的利率阶梯，比较黄金、美股和美债在每一轮加息与降息中的表现。</p>
+        </div>
+        <div class="terminal" id="terminal" hidden>
+          <span class="terminal-label" id="terminal-label">样本末政策利率</span
+          ><strong id="latest-rate"></strong><span class="asof" id="asof"></span>
+        </div>
+      </header>
+      <p id="load-status" class="loading" role="status">正在载入历史数据…</p>
+      <noscript><p>请开启 JavaScript 以浏览交互图表和周期数据。</p></noscript>
+      <div id="loaded" hidden>
+        <section class="panel" aria-labelledby="policy-title">
+          <div class="panel-top">
+            <div>
+              <p class="section-kicker" id="policy-period">POLICY RATE</p>
+              <h2 id="policy-title">美联储利率轨迹</h2>
+            </div>
+            <div class="periods" aria-label="利率图时间范围">
+              <button class="seg" data-window="0" aria-pressed="true">全部</button
+              ><button class="seg" data-window="20" aria-pressed="false">近20年</button
+              ><button class="seg" data-window="10" aria-pressed="false">近10年</button>
+            </div>
+          </div>
+          <div class="chart-meta">
+            <span class="line-key">目标利率（区间取上限）</span><span class="bar-key hike">加息周期</span
+            ><span class="bar-key cut">降息周期</span>
+          </div>
+          <figure>
+            <div class="chart-shell">
+              <svg
+                class="plot"
+                id="policy-plot"
+                role="img"
+                tabindex="0"
+                aria-label="利率阶梯与加降息周期。左右方向键可逐次查看利率。"
+              ></svg>
+              <div id="policy-tip" class="tiptxt" hidden></div>
+            </div>
+            <figcaption class="chart-caption">
+              <span id="policy-caption"></span><a href="#archive">全部周期 ↓</a>
+            </figcaption>
+          </figure>
+        </section>
+        <section id="assets" aria-labelledby="assets-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">ASSET PERFORMANCE</p>
+              <h2 id="assets-title">周期内的资产表现</h2>
+            </div>
+            <div class="cycle-picker">
+              <button type="button" id="previous" class="step-button" aria-label="上一个周期">‹</button
+              ><label class="select-wrap"
+                ><span class="sr">选择加息或降息周期</span
+                ><select id="cycles"></select></label
+              ><button id="next" type="button" class="step-button" aria-label="下一个周期">›</button>
+            </div>
+          </div>
+          <article class="cycle-reading" aria-live="off">
+            <div class="cycle-head">
+              <div class="cycle-head-main">
+                <span id="cycle-tag" class="tag"></span><strong class="cycle-name" id="cycle-name"></strong
+                ><small class="in-progress" id="open-cycle" hidden>进行中</small
+                ><span id="cycle-dates" class="cycle-dates"></span>
+              </div>
+              <span class="cycle-shift" id="cycle-shift"></span>
+            </div>
+            <p class="note" id="cycle-note"></p>
+            <div class="asset-cards" id="asset-cards"></div>
+            <figure class="asset-chart">
+              <div class="asset-chart-head">
+                <span class="observation" id="observation"></span>
+                <div class="modes" aria-label="资产图指标">
+                  <button class="seg" data-mode="total" aria-pressed="true">累计涨跌</button
+                  ><button class="seg" data-mode="monthly" aria-pressed="false">单月涨跌</button>
+                </div>
+              </div>
+              <div class="chart-shell">
+                <svg
+                  id="asset-plot"
+                  class="plot"
+                  role="img"
+                  tabindex="0"
+                  aria-label="三种资产的月度涨跌曲线。左右方向键可逐月查看。"
+                ></svg>
+                <div id="asset-tip" class="tiptxt" hidden></div>
+              </div>
+              <figcaption class="asset-foot" id="asset-foot"></figcaption>
+            </figure>
+          </article>
+        </section>
+        <section class="archive" id="archive" aria-labelledby="archive-title">
+          <div class="archive-top">
+            <div>
+              <p class="section-kicker">CYCLE ARCHIVE</p>
+              <h2 id="archive-title">历轮周期对照</h2>
+            </div>
+            <div class="filters" aria-label="按加息或降息筛选">
+              <button class="seg" data-filter="all" aria-pressed="true">全部</button
+              ><button class="seg" data-filter="hike" aria-pressed="false">加息</button
+              ><button class="seg" data-filter="cut" aria-pressed="false">降息</button>
+            </div>
+          </div>
+          <div class="tablebox">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">政策调整时段</th>
+                  <th scope="col">方向</th>
+                  <th scope="col">调整幅度</th>
+                  <th scope="col" id="t-gold">黄金</th>
+                  <th scope="col" id="t-stocks">美股</th>
+                  <th scope="col" id="t-bonds">美债</th>
+                </tr>
+              </thead>
+              <tbody id="archive-body"></tbody>
+            </table>
+          </div>
+          <p class="archive-note" id="archive-note">点选时段查看走势。各资产栏为观察窗口内的累计涨跌。</p>
+        </section>
+        <details class="method" id="transmission">
+          <summary>为什么同样是降息，三类资产会走出不同的行情？</summary>
+          <section>
+            <p>
+              <strong>黄金没有利息收入。</strong>
+              当扣除预期通胀后的长期利率走高，持有黄金的机会成本就会上升。通胀预期和避险需求也会变化，因此可以同时看到政策利率和金价上涨。<a
+                href="https://www.chicagofed.org/publications/chicago-fed-letter/2021/464"
+                target="_blank"
+                rel="noopener"
+                >芝加哥联储研究 ↗</a
+              >
+            </p>
+            <p>
+              <strong>美股同时反映利率和盈利预期。</strong>
+              较低的贴现率会提高未来利润的现值。如果降息发生在经济转弱时，下调的盈利预期可能盖过贴现率下降的影响。市场还会在议息会议前交易预期。<a
+                href="https://www.federalreserve.gov/boarddocs/speeches/2003/20031002/default.htm"
+                target="_blank"
+                rel="noopener"
+                >美联储对股价传导的解释 ↗</a
+              >
+            </p>
+            <p>
+              <strong>长期美债跟随长期市场收益率定价。</strong>
+              对一张固定利息的国债，市场要求的收益率越高，价格越低。长期收益率还反映未来短期利率与持有长期债券所需的补偿，因此一次降息并不能决定长债的涨跌。<a
+                href="https://treasurydirect.gov/marketable-securities/understanding-pricing/"
+                target="_blank"
+                rel="noopener"
+                >美国财政部定价说明 ↗</a
+              >
+            </p>
+          </section>
+        </details>
+        <details class="method" id="method">
+          <summary>数据来源与计算口径</summary>
+          <section>
+            <ul id="method-list"></ul>
+            <h3>数据来源</h3>
+            <ul id="source-list"></ul>
+          </section>
+        </details>
+      </div>
+    </main>
+    <script>
+      'use strict'
+      const $ = (id) => document.getElementById(id)
+      const keys = ['gold', 'stocks', 'bonds']
+      const colors = { gold: '#986b13', stocks: '#236b58', bonds: '#555e9b' }
+      const day = 86400000
+      const millis = (value) => Date.parse(value.slice(0, 10) + 'T00:00:00Z')
+      const iso = (value) => new Date(value).toISOString().slice(0, 10)
+      const pretty = (value) => value.replaceAll('-', '.')
+      const month = (value) => value.slice(0, 7)
+      const isPrice = (v) => typeof v === 'number' && Number.isFinite(v) && v > 0
+      const esc = (text) =>
+        String(text ?? '').replace(
+          /[&<>"']/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+        )
+      const number = (value) => Number(value.toFixed(2)).toString()
+      const pct = (value) =>
+        value == null ? '—' : (value > 0 ? '+' : value < 0 ? '−' : '') + Math.abs(value).toFixed(1) + '%'
+      const dir = (cycle) => (cycle.direction === 'hike' ? '加息' : '降息')
+      const bp = (cycle) => Math.round((cycle.to - cycle.from) * 100)
+      const bpText = (cycle) => (bp(cycle) > 0 ? '+' : '−') + Math.abs(bp(cycle)) + ' bp'
+      function rateLabel(upper, lower) {
+        if (lower != null && lower !== upper) return lower.toFixed(2) + '–' + upper.toFixed(2) + '%'
+        return number(upper) + '%'
+      }
+      const tag = (cycle) => (cycle.direction === 'hike' ? '↗ ' : '↘ ') + dir(cycle)
+      const period = (cycle) =>
+        month(cycle.start) === month(cycle.end)
+          ? pretty(month(cycle.start))
+          : pretty(month(cycle.start)) + ' – ' + pretty(month(cycle.end))
+      const calcChange = (a, b) => (isPrice(a) && isPrice(b) ? (b / a - 1) * 100 : null)
+      let model, cycles, policy, assets, rows, selected, policyEnd
+      let years = 0,
+        mode = 'total',
+        filter = 'all',
+        windows = new Map(),
+        graphPolicy,
+        graphAsset
+      let policyCursor = -1,
+        assetCursor = -1
+      function priorMonth(date) {
+        const first = millis(month(date) + '-01')
+        return month(iso(first - day))
+      }
+      function resolveWindow(cycle) {
+        const start = month(cycle.baseDate || priorMonth(cycle.start))
+        const requestedEnd = month(cycle.endDate || cycle.end)
+        const end = cycle.endDate
+          ? requestedEnd
+          : [requestedEnd, month(rows.at(-1)?.date || requestedEnd)].sort()[0]
+        const span = rows.filter((row) => month(row.date) >= start && month(row.date) <= end)
+        const first = month(span[0]?.date || '') === start ? span[0] : null
+        const last = month(span.at(-1)?.date || '') === end ? span.at(-1) : null
+        const expectedMonths =
+          (Number(end.slice(0, 4)) - Number(start.slice(0, 4))) * 12 +
+          Number(end.slice(5, 7)) -
+          Number(start.slice(5, 7)) +
+          1
+        const metrics = {}
+        keys.forEach((key) => {
+          const total = span.length >= 2 ? calcChange(first?.[key], last?.[key]) : null
+          let peak = 0,
+            drawdown = 0
+          const complete =
+            total != null && span.length === expectedMonths && span.every((row) => isPrice(row[key]))
+          if (complete)
+            span.forEach((row) => {
+              peak = Math.max(peak, row[key])
+              drawdown = Math.min(drawdown, (row[key] / peak - 1) * 100)
+            })
+          metrics[key] = { total, drawdown: complete ? drawdown : null }
+        })
+        return { start, end, first, last, span, metrics }
+      }
+      function setPressed(attr, value) {
+        document
+          .querySelectorAll('.atlas [' + attr + ']')
+          .forEach((el) => el.setAttribute('aria-pressed', String(el.getAttribute(attr) === String(value))))
+      }
+      function dimensions(svg, policyChart) {
+        const w = Math.round(svg.clientWidth),
+          h = Math.round(svg.clientHeight)
+        const left = w < 500 ? (policyChart ? 28 : 38) : policyChart ? 35 : 48
+        const top = 15,
+          right = w < 500 ? 8 : 12,
+          bottom = policyChart ? 31 : 27
+        svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h)
+        return {
+          w,
+          h,
+          left,
+          right,
+          top,
+          bottom,
+          inner: w - left - right,
+          floor: h - bottom,
+          chartHeight: h - top - bottom,
+        }
+      }
+      function grid(g, values, y, format) {
+        return values
+          .map(
+            (value) =>
+              '<line class="grid-line" x1="' +
+              g.left +
+              '" x2="' +
+              (g.w - g.right) +
+              '" y1="' +
+              y(value) +
+              '" y2="' +
+              y(value) +
+              '"/><text class="axis-label" text-anchor="end" x="' +
+              (g.left - 7) +
+              '" y="' +
+              (y(value) + 3.5) +
+              '">' +
+              esc(format(value)) +
+              '</text>',
+          )
+          .join('')
+      }
+      function xTick(x, y, label, anchor = 'middle') {
+        return (
+          '<text class="axis-label" text-anchor="' +
+          anchor +
+          '" x="' +
+          x +
+          '" y="' +
+          y +
+          '">' +
+          esc(label) +
+          '</text>'
+        )
+      }
+      function getRateAt(time) {
+        let lo = 0,
+          hi = policy.length
+        while (lo < hi) {
+          const mid = Math.floor((lo + hi) / 2)
+          if (policy[mid].t <= time) lo = mid + 1
+          else hi = mid
+        }
+        return Math.max(0, lo - 1)
+      }
+      function getCycleNear(time, tolerance = 0) {
+        return (
+          cycles.find((c) => time >= c.s && time <= c.e) ||
+          cycles.find((c) => Math.abs(c.s - time) <= tolerance || Math.abs(c.e - time) <= tolerance)
+        )
+      }
+      function renderPolicy() {
+        hideTip('policy')
+        const svg = $('policy-plot'),
+          g = dimensions(svg, true)
+        const lastT = millis(policyEnd),
+          earliest = policy[0].t
+        const startOfRange = new Date(lastT)
+        startOfRange.setUTCFullYear(startOfRange.getUTCFullYear() - years)
+        const firstT = years ? Math.max(earliest, startOfRange.getTime()) : earliest
+        const x = (t) => g.left + ((t - firstT) / (lastT - firstT || day)) * g.inner
+        const visible = policy.filter((p) => p.t > firstT && p.t <= lastT)
+        const firstValue = policy[getRateAt(firstT)].rate
+        const maxRate = Math.max(firstValue, ...visible.map((p) => p.rate))
+        const step = maxRate <= 3 ? 0.5 : maxRate <= 7 ? 1 : 2
+        const topVal = Math.max(step, Math.ceil(maxRate / step) * step)
+        const y = (r) => g.floor - (r / topVal) * g.chartHeight
+        const ticks = Array.from({ length: Math.round(topVal / step) + 1 }, (_, i) => i * step)
+        let path = 'M ' + x(firstT) + ' ' + y(firstValue)
+        visible.forEach((p) => {
+          path += ' H ' + x(p.t) + ' V ' + y(p.rate)
+        })
+        path += ' H ' + x(lastT)
+        const fillPath = path + ' V ' + g.floor + ' H ' + g.left + ' Z'
+        const active = cycles[selected]
+        let band = ''
+        if (active.e >= firstT && active.s <= lastT) {
+          const left = x(Math.max(active.s, firstT)),
+            width = Math.max(2, x(Math.min(active.e, lastT)) - left)
+          band =
+            '<rect x="' +
+            left +
+            '" y="' +
+            (g.top - 3) +
+            '" width="' +
+            width +
+            '" height="' +
+            (g.chartHeight + 4) +
+            '" fill="' +
+            (active.direction === 'hike' ? '#faeee3' : '#e5efe7') +
+            '"/>'
+        }
+        let content =
+          '<defs><linearGradient id="under-rate" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#83a58e" stop-opacity=".48"/><stop offset="100%" stop-color="#aec5a1" stop-opacity=".09"/></linearGradient></defs>' +
+          band
+        content +=
+          grid(g, ticks, y, (n) => number(n) + '%') +
+          '<path d="' +
+          fillPath +
+          '" fill="url(#under-rate)"/><path d="' +
+          path +
+          '" fill="none" stroke="#285d4b" stroke-width="2.6" stroke-linejoin="round"/>'
+        const lastValue = policy[getRateAt(lastT)].rate
+        content +=
+          '<circle cx="' +
+          x(lastT) +
+          '" cy="' +
+          y(lastValue) +
+          '" r="3.1" fill="#285d4b" stroke="#fffef9" stroke-width="1.1"/>'
+        const callouts = g.w >= 620 ? ['2000-05', '2008-12', '2020-03', '2023-07'] : ['2008-12', '2023-07']
+        let lastCalloutRight = 0
+        callouts.forEach((m) => {
+          const point = visible.filter((p) => month(p.date) === m).at(-1)
+          if (!point || x(point.t) < lastCalloutRight + 15) return
+          const px = x(point.t),
+            py = y(point.rate),
+            rightAligned = px > g.w - 103
+          const labelX = px + (rightAligned ? -5 : 6),
+            labelY = py < g.top + 17 ? py + 17 : py - 13
+          const label = pretty(m) + ' · ' + number(point.rate) + '%'
+          const approx = label.length * 5.2
+          if (rightAligned && labelX - approx < lastCalloutRight + 5) return
+          content +=
+            '<circle cx="' +
+            px +
+            '" cy="' +
+            py +
+            '" r="2.8" fill="#285d4b"/><text class="plot-callout" x="' +
+            labelX +
+            '" y="' +
+            labelY +
+            '" text-anchor="' +
+            (rightAligned ? 'end' : 'start') +
+            '">' +
+            esc(label) +
+            '</text>'
+          lastCalloutRight = rightAligned ? px : labelX + approx
+        })
+        const firstYear = new Date(firstT).getUTCFullYear(),
+          lastYear = new Date(lastT).getUTCFullYear()
+        const nx = Math.max(2, Math.floor(g.inner / (g.w < 550 ? 60 : 92)))
+        const yearStep = [1, 2, 5, 10, 20, 50].find((n) => (lastYear - firstYear) / n <= nx) || 50
+        const axisY = g.h - 3
+        let lastLabel = -200
+        for (let yr = Math.ceil(firstYear / yearStep) * yearStep; yr <= lastYear; yr += yearStep) {
+          const t = Date.UTC(yr, 0, 1),
+            px = x(t)
+          if (t < firstT || px > g.w - g.right - 30) continue
+          content += xTick(px, axisY, yr)
+          lastLabel = px
+        }
+        if (x(lastT) - lastLabel > 32) content += xTick(g.w - g.right, axisY, lastYear, 'end')
+        cycles.forEach((c, i) => {
+          if (c.e < firstT || c.s > lastT) return
+          const left = x(Math.max(c.s, firstT)),
+            width = Math.max(3, x(Math.min(c.e, lastT)) - left)
+          const color = c.direction === 'hike' ? '#ad6443' : '#518b7e'
+          content +=
+            '<rect x="' +
+            left +
+            '" y="' +
+            (g.floor + 6) +
+            '" width="' +
+            width +
+            '" height="' +
+            (i === selected ? 6 : 4) +
+            '" rx="1.4" fill="' +
+            color +
+            '"><title>' +
+            esc(period(c) + ' ' + dir(c)) +
+            '</title></rect>'
+        })
+        svg.innerHTML = content
+        graphPolicy = { g, x, y, firstT, lastT }
+        policyCursor = -1
+      }
+      function renderCards(windowData) {
+        $('asset-cards').innerHTML = assets
+          .map((asset) => {
+            const metric = windowData.metrics[asset.key]
+            const value = pct(metric.total)
+            return (
+              '<div class="asset-card" data-key="' +
+              asset.key +
+              '"><div class="asset-name">' +
+              esc(asset.name) +
+              '</div><p class="instrument">' +
+              esc(asset.instrument) +
+              '</p><strong class="ret' +
+              (metric.total == null ? ' missing' : '') +
+              '">' +
+              (metric.total == null ? '缺测' : esc(value.slice(0, -1)) + '<small>%</small>') +
+              '</strong><p class="drawdown">月度最大回撤 <b>' +
+              pct(metric.drawdown) +
+              '</b></p></div>'
+            )
+          })
+          .join('')
+      }
+      function niceInterval(range) {
+        const rough = Math.max(range, 0.5) / 4,
+          power = 10 ** Math.floor(Math.log10(rough)),
+          n = rough / power
+        return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * power
+      }
+      function renderAssetChart() {
+        hideTip('asset')
+        const svg = $('asset-plot'),
+          g = dimensions(svg, false)
+        const win = windows.get(cycles[selected].id)
+        const series = win.span.map((row, i) => ({
+          date: row.date,
+          t: millis(month(row.date) + '-01'),
+          values: Object.fromEntries(
+            keys.map((key) => {
+              const base =
+                mode === 'total'
+                  ? win.first
+                  : i > 0 && priorMonth(row.date) === month(win.span[i - 1].date)
+                    ? win.span[i - 1]
+                    : null
+              return [key, calcChange(base?.[key], row[key])]
+            }),
+          ),
+        }))
+        const values = series.flatMap((r) => Object.values(r.values)).filter((v) => v != null)
+        const startT = millis(win.start + '-01'),
+          endT = millis(win.end + '-01')
+        if (!values.length || series.length < 2 || endT <= startT) {
+          svg.innerHTML =
+            '<text x="50%" y="52%" text-anchor="middle" fill="#596960" font-size="13">此窗口的月度数据不足</text>'
+          graphAsset = null
+          return
+        }
+        let low = Math.min(0, ...values),
+          high = Math.max(0, ...values)
+        if (high - low < 0.25) {
+          low -= 0.25
+          high += 0.25
+        }
+        const increment = niceInterval(high - low)
+        low = Math.floor(low / increment) * increment
+        high = Math.ceil(high / increment) * increment
+        const ticks = Array.from(
+          { length: Math.round((high - low) / increment) + 1 },
+          (_, i) => low + i * increment,
+        )
+        const x = (t) => g.left + ((t - startT) / (endT - startT)) * g.inner
+        const y = (v) => g.floor - ((v - low) / (high - low)) * g.chartHeight
+        let content =
+          grid(g, ticks, y, (n) => (n > 0 ? '+' : '') + number(n) + '%') +
+          '<line x1="' +
+          g.left +
+          '" x2="' +
+          (g.w - g.right) +
+          '" y1="' +
+          y(0) +
+          '" y2="' +
+          y(0) +
+          '" stroke="#9eab9b"/>'
+        keys.forEach((key) => {
+          let path = '',
+            previousDate = null,
+            validPoints = 0,
+            save = []
+          series.forEach((row) => {
+            const value = row.values[key]
+            if (value == null) {
+              previousDate = null
+              return
+            }
+            const connected = previousDate && priorMonth(row.date) === previousDate
+            path += (connected ? ' L ' : ' M ') + x(row.t) + ' ' + y(value)
+            previousDate = month(row.date)
+            validPoints++
+            save.push([x(row.t), y(value)])
+          })
+          content +=
+            '<path d="' +
+            path +
+            '" fill="none" stroke="' +
+            colors[key] +
+            '" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>'
+          if (validPoints === 1 || series.length <= 3)
+            save.forEach((point) => {
+              content +=
+                '<circle cx="' + point[0] + '" cy="' + point[1] + '" r="2.7" fill="' + colors[key] + '"/>'
+            })
+        })
+        const maxLabels = Math.max(2, Math.floor(g.inner / 75))
+        const indexes = new Set([0, series.length - 1])
+        for (let i = 1; i < maxLabels - 1; i++)
+          indexes.add(Math.round((i * (series.length - 1)) / (maxLabels - 1)))
+        const labelPoints = [...indexes].sort((a, b) => a - b)
+        labelPoints.forEach((idx, i) => {
+          const row = series[idx]
+          content += xTick(
+            x(row.t),
+            g.h - 4,
+            pretty(month(row.date)),
+            i === 0 ? 'start' : i === labelPoints.length - 1 ? 'end' : 'middle',
+          )
+        })
+        svg.innerHTML = content
+        graphAsset = { g, x, y, series }
+        assetCursor = -1
+      }
+      function hideTip(which) {
+        $(which + '-tip').hidden = true
+        $(which + '-plot')
+          .querySelector('.cursor')
+          ?.remove()
+      }
+      function showTip(which, px, py, lines, points) {
+        hideTip(which)
+        const svg = $(which + '-plot'),
+          tip = $(which + '-tip'),
+          graf = which === 'policy' ? graphPolicy : graphAsset
+        svg.insertAdjacentHTML(
+          'beforeend',
+          '<g class="cursor"><line class="focus-line" x1="' +
+            px +
+            '" x2="' +
+            px +
+            '" y1="' +
+            graf.g.top +
+            '" y2="' +
+            graf.g.floor +
+            '"/>' +
+            points
+              .map(
+                (p) =>
+                  '<circle cx="' +
+                  px +
+                  '" cy="' +
+                  p[0] +
+                  '" r="3.5" stroke="white" stroke-width="1.2" fill="' +
+                  p[1] +
+                  '"/>',
+              )
+              .join('') +
+            '</g>',
+        )
+        tip.innerHTML =
+          '<strong>' +
+          esc(lines[0]) +
+          '</strong>' +
+          lines
+            .slice(1)
+            .map((t) => '<span>' + esc(t) + '</span>')
+            .join('')
+        tip.hidden = false
+        tip.style.left =
+          Math.max(
+            3,
+            Math.min(
+              graf.g.w - tip.offsetWidth - 3,
+              px + 12 + tip.offsetWidth > graf.g.w ? px - tip.offsetWidth - 10 : px + 12,
+            ),
+          ) + 'px'
+        tip.style.top = Math.max(2, Math.min(graf.g.h - tip.offsetHeight - 2, py - tip.offsetHeight / 2)) + 'px'
+      }
+      function showPolicyAt(t) {
+        const c = getCycleNear(t),
+          p = policy[getRateAt(t)],
+          { x, y } = graphPolicy
+        const range = rateLabel(p.rate, p.lower)
+        showTip(
+          'policy',
+          x(t),
+          y(p.rate),
+          [pretty(iso(t)), '政策目标 ' + range, c ? dir(c) + '周期' : '政策观察日'],
+          [[y(p.rate), '#285d4b']],
+        )
+      }
+      function showAssetAt(i) {
+        const { series, x, y, g } = graphAsset,
+          row = series[i],
+          points = []
+        const lines = [pretty(month(row.date)) + ' · ' + (mode === 'total' ? '累计' : '单月')]
+        assets.forEach((a) => {
+          const value = row.values[a.key]
+          lines.push(a.name + ' ' + pct(value))
+          if (value != null) points.push([y(value), colors[a.key]])
+        })
+        showTip('asset', x(row.t), points[0]?.[0] || g.top, lines, points)
+      }
+      function timeAtPolicyPointer(e) {
+        const { g, firstT, lastT } = graphPolicy
+        const px = Math.max(
+          0,
+          Math.min(g.inner, e.clientX - $('policy-plot').getBoundingClientRect().left - g.left),
+        )
+        return Math.min(
+          lastT,
+          Math.max(firstT, Math.round((firstT + (px / g.inner) * (lastT - firstT)) / day) * day),
+        )
+      }
+      function bindCharts() {
+        const p = $('policy-plot'),
+          a = $('asset-plot')
+        p.addEventListener('pointermove', (e) => {
+          if (graphPolicy) showPolicyAt(timeAtPolicyPointer(e))
+        })
+        p.addEventListener('click', (e) => {
+          if (!graphPolicy) return
+          const t = timeAtPolicyPointer(e)
+          const c = getCycleNear(t, ((graphPolicy.lastT - graphPolicy.firstT) / graphPolicy.g.inner) * 4)
+          if (c) choose(cycles.indexOf(c), true)
+          showPolicyAt(t)
+        })
+        p.addEventListener('keydown', (e) => {
+          if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || !graphPolicy) return
+          e.preventDefault()
+          const startIdx = policy.findIndex((row) => row.t >= graphPolicy.firstT)
+          const step = e.key === 'ArrowRight' ? 1 : -1
+          policyCursor =
+            policyCursor < 0
+              ? step === 1
+                ? Math.max(0, startIdx)
+                : policy.length - 1
+              : Math.min(policy.length - 1, Math.max(startIdx, policyCursor + step))
+          showPolicyAt(policy[policyCursor].t)
+        })
+        a.addEventListener('pointermove', (e) => {
+          if (!graphAsset) return
+          const px = e.clientX - a.getBoundingClientRect().left
+          const { series, x } = graphAsset
+          let best = 0
+          series.forEach((row, i) => {
+            if (Math.abs(x(row.t) - px) < Math.abs(x(series[best].t) - px)) best = i
+          })
+          showAssetAt(best)
+        })
+        a.addEventListener('keydown', (e) => {
+          if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || !graphAsset) return
+          e.preventDefault()
+          const max = graphAsset.series.length - 1,
+            step = e.key === 'ArrowRight' ? 1 : -1
+          assetCursor =
+            assetCursor < 0 ? (step === 1 ? 0 : max) : Math.min(max, Math.max(0, assetCursor + step))
+          showAssetAt(assetCursor)
+        })
+        ;[
+          [p, 'policy'],
+          [a, 'asset'],
+        ].forEach(([svg, name]) => {
+          ;['pointerleave', 'blur'].forEach((event) => svg.addEventListener(event, () => hideTip(name)))
+        })
+      }
+      function renderArchive() {
+        const visible = cycles
+          .map((cycle, index) => ({ cycle, index }))
+          .reverse()
+          .filter(({ cycle }) => filter === 'all' || cycle.direction === filter)
+        $('archive-body').innerHTML = visible
+          .map(({ cycle, index }) => {
+            const win = windows.get(cycle.id)
+            const partial = win.end < month(cycle.end)
+            const status = [cycle.open ? '进行中' : '', partial ? '资产至 ' + pretty(win.end) : '']
+              .filter(Boolean)
+              .join(' · ')
+            const sub = status ? '<small class="table-sub">' + esc(status) + '</small>' : ''
+            const changes = keys
+              .map((key) => {
+                const v = win.metrics[key].total
+                return '<td class="' + (v > 0 ? 'pos' : v < 0 ? 'neg' : '') + '">' + pct(v) + '</td>'
+              })
+              .join('')
+            return (
+              '<tr data-selected="' +
+              (index === selected) +
+              '"><td><button class="cycle-link" data-cycle="' +
+              index +
+              '" aria-label="' +
+              esc('查看 ' + period(cycle) + ' ' + dir(cycle) + '周期') +
+              '">' +
+              esc(period(cycle)) +
+              '</button>' +
+              sub +
+              '</td><td><span class="tag ' +
+              cycle.direction +
+              '">' +
+              tag(cycle) +
+              '</span></td><td>' +
+              bpText(cycle) +
+              '</td>' +
+              changes +
+              '</tr>'
+            )
+          })
+          .join('')
+        $('archive-note').textContent =
+          '共 ' + visible.length + ' 轮。点选时段查看走势。各资产栏为观察窗口内的累计涨跌，缺测以横线表示。'
+      }
+      function choose(index, writeLink = false) {
+        selected = Math.max(0, Math.min(index, cycles.length - 1))
+        const cycle = cycles[selected],
+          win = windows.get(cycle.id),
+          kind = cycle.direction
+        if (writeLink && years && graphPolicy && graphPolicy.firstT > cycle.s) {
+          years = 0
+          setPressed('data-window', years)
+        }
+        $('cycles').value = cycle.id
+        $('previous').disabled = selected === 0
+        $('next').disabled = selected === cycles.length - 1
+        $('cycle-tag').className = 'tag ' + kind
+        $('cycle-tag').textContent = tag(cycle)
+        $('cycle-name').textContent =
+          cycle.title || (cycle.open ? '最近一轮' + dir(cycle) : dir(cycle) + '周期')
+        $('open-cycle').hidden = !cycle.open
+        $('cycle-dates').textContent =
+          pretty(cycle.start) + (cycle.start === cycle.end ? '' : ' — ' + pretty(cycle.end))
+        $('cycle-shift').className = 'cycle-shift ' + kind
+        $('cycle-shift').textContent =
+          rateLabel(cycle.from, cycle.fromLower) +
+          ' → ' +
+          rateLabel(cycle.to, cycle.toLower) +
+          '  ·  ' +
+          bpText(cycle) +
+          (cycle.count ? ' / ' + cycle.count + ' 次' : '')
+        $('cycle-note').textContent = cycle.note || ''
+        const link = validHref(cycle.source)
+        if (link) {
+          const source = document.createElement('a')
+          source.href = link
+          source.textContent = '美联储原文 ↗'
+          source.target = '_blank'
+          source.rel = 'noopener noreferrer'
+          $('cycle-note').append(source)
+        }
+        const partial = win.end < month(cycle.end)
+        $('observation').textContent =
+          '基准月 ' + pretty(win.start) + ' · 资产至 ' + pretty(win.end) + (partial ? '（最新完整月份）' : '')
+        $('asset-foot').textContent =
+          (mode === 'total' ? '以基准月为 0%，按月绘出累计涨跌。' : '逐月比较本月与上月的资产值。') +
+          ' 上方数字为窗口累计涨跌，最大回撤按月度数据从先前高点计算。'
+        $('policy-caption').innerHTML =
+          '图中底部色带标出 <strong>' + cycles.length + ' 轮政策调整</strong>，点选可切换下方资产走势。'
+        renderCards(win)
+        renderPolicy()
+        renderAssetChart()
+        renderArchive()
+        if (writeLink) {
+          const url = new URL(location.href)
+          url.searchParams.set('cycle', cycle.id)
+          history.replaceState(null, '', url)
+        }
+      }
+      function validHref(value) {
+        try {
+          const parsed = new URL(value)
+          return ['https:', 'http:'].includes(parsed.protocol) ? parsed.href : null
+        } catch {
+          return null
+        }
+      }
+      function sources() {
+        const list = $('method-list'),
+          src = $('source-list')
+        const notes = model.methodology?.length
+          ? model.methodology
+          : [
+              '每轮政策调整从首次同向操作开始，到末次同向操作结束。',
+              '资产以首个政策动作的前一个月为基准，在末月比较累计涨跌。',
+              '月度最大回撤取观察窗口内从先前高点到后续低点的最大跌幅。',
+            ]
+        notes.forEach((note) => {
+          const li = document.createElement('li')
+          li.textContent = note
+          list.append(li)
+        })
+        assets.forEach((a) => {
+          if (a.basis) {
+            const li = document.createElement('li')
+            li.textContent = a.name + '使用' + a.instrument + '。' + a.basis
+            list.append(li)
+          }
+        })
+        const items = [...(model.sources || [])]
+        for (const asset of assets) {
+          if (asset.url && !items.some((s) => s.url === asset.url))
+            items.push({ name: asset.source || asset.instrument, url: asset.url, detail: asset.name })
+        }
+        items.forEach((s) => {
+          const li = document.createElement('li'),
+            href = validHref(s.url),
+            title = s.name || s.source
+          if (href) {
+            const a = document.createElement('a')
+            a.href = href
+            a.textContent = title
+            a.target = '_blank'
+            a.rel = 'noopener noreferrer'
+            li.append(a)
+          } else li.append(title)
+          if (s.detail) li.append(' · ' + s.detail)
+          src.append(li)
+        })
+      }
+      function boot(data) {
+        model = data
+        policy = data.policy.map((p) => ({ ...p, t: millis(p.date) })).sort((a, b) => a.t - b.t)
+        cycles = data.cycles
+          .map((c) => ({ ...c, s: millis(c.start), e: millis(c.end) }))
+          .sort((a, b) => a.s - b.s)
+        rows = [...data.monthly].sort((a, b) => a.date.localeCompare(b.date))
+        assets = keys.map((key) => data.assets.find((asset) => asset.key === key))
+        policyEnd = data.policyAsOf || data.asOf
+        if (!policy.length || !cycles.length || assets.some((a) => !a)) throw Error('数据结构不完整')
+        cycles.forEach((c) => windows.set(c.id, resolveWindow(c)))
+        const last = policy[getRateAt(millis(policyEnd))],
+          hasBand = last.lower != null && last.lower !== last.rate
+        $('terminal-label').textContent = hasBand ? '样本末目标区间' : '样本末目标利率'
+        $('latest-rate').innerHTML = esc(rateLabel(last.rate, last.lower).slice(0, -1)) + '<small>%</small>'
+        $('asof').textContent = '截至 ' + pretty(policyEnd)
+        $('terminal').hidden = false
+        $('load-status').hidden = true
+        $('loaded').hidden = false
+        $('policy-period').textContent =
+          'POLICY RATE  /  ' + policy[0].date.slice(0, 4) + '—' + policyEnd.slice(0, 4)
+        keys.forEach((k, i) => ($('t-' + k).textContent = assets[i].name))
+        $('cycles').innerHTML = [...cycles]
+          .reverse()
+          .map((c) => '<option value="' + esc(c.id) + '">' + esc(period(c) + ' · ' + dir(c)) + '</option>')
+          .join('')
+        const requested = new URL(location.href).searchParams.get('cycle'),
+          initial = cycles.findIndex((c) => c.id === requested)
+        const chosen = initial >= 0 ? initial : cycles.length - 1
+        $('cycles').onchange = (e) =>
+          choose(
+            cycles.findIndex((c) => c.id === e.target.value),
+            true,
+          )
+        $('previous').onclick = () => choose(selected - 1, true)
+        $('next').onclick = () => choose(selected + 1, true)
+        document.querySelectorAll('[data-window]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              years = Number(b.dataset.window)
+              setPressed('data-window', years)
+              renderPolicy()
+            }),
+        )
+        document.querySelectorAll('[data-mode]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              mode = b.dataset.mode
+              setPressed('data-mode', mode)
+              choose(selected)
+            }),
+        )
+        document.querySelectorAll('[data-filter]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              filter = b.dataset.filter
+              setPressed('data-filter', filter)
+              renderArchive()
+            }),
+        )
+        $('archive-body').onclick = (e) => {
+          const b = e.target.closest('[data-cycle]')
+          if (!b) return
+          const c = cycles[Number(b.dataset.cycle)]
+          if (years && graphPolicy.firstT > c.e) {
+            years = 0
+            setPressed('data-window', years)
+          }
+          choose(Number(b.dataset.cycle), true)
+          $('assets').scrollIntoView({ block: 'start' })
+          $('cycles').focus({ preventScroll: true })
+        }
+        sources()
+        bindCharts()
+        choose(chosen)
+        const sizes = new ResizeObserver((entries) => {
+          if (entries.length) {
+            renderPolicy()
+            renderAssetChart()
+          }
+        })
+        sizes.observe($('policy-plot').parentElement)
+        sizes.observe($('asset-plot').parentElement)
+      }
+      async function load() {
+        try {
+          const response = await fetch('./data/atlas.json')
+          if (!response.ok) throw Error('HTTP ' + response.status)
+          boot(await response.json())
+        } catch (error) {
+          $('loaded').hidden = true
+          $('load-status').hidden = false
+          $('load-status').textContent = '历史数据暂时无法载入，请刷新页面重试。'
+          console.error(error)
+        }
+      }
+      load()
+    </script>
+  </body>
+</html>

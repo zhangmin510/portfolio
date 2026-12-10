@@ -17,6 +17,25 @@
   ],
   "pages": [
     {
+      "slug": "fed-rate-cycles",
+      "title": "美元加息降息周期全景图",
+      "subtitle": "利率转向时，黄金、美股和美债怎么走？",
+      "description": "从 1994 年起逐轮查看美联储调息，比较黄金、美股与美国国债的累计涨跌、月度走势和最大回撤。",
+      "category": "市场与产业链",
+      "tags": [
+        "美联储",
+        "联邦基金利率",
+        "加息",
+        "降息",
+        "黄金",
+        "美股",
+        "美国国债"
+      ],
+      "source": "src/panoramas/fed-rate-cycles.html",
+      "updatedAt": "2026-12-10",
+      "sourceSha256": "5149ef6119bd2e398a1d7c34fca4fb0b6662efcfa9b9a81d61b93c11db6e6e80"
+    },
+    {
       "slug": "search-quality-atlas",
       "title": "中美搜索产品评测全景图",
       "subtitle": "一次搜索，怎样才算好？",

@@ -1,0 +1,1017 @@
+{
+  "asOf": "2026-12-10",
+  "baseline": {
+    "date": "1994-01-31",
+    "lower": 3.0,
+    "upper": 3.0
+  },
+  "latest": {
+    "date": "2026-12-10",
+    "lower": 4.0,
+    "upper": 4.25,
+    "deltaBp": 25,
+    "priorLower": 3.75,
+    "priorUpper": 4.0
+  },
+  "sources": [
+    {
+      "name": "美联储公开市场操作历史档案",
+      "url": "https://www.federalreserve.gov/monetarypolicy/openmarket_archive.htm"
+    },
+    {
+      "name": "美联储公开市场操作变动表",
+      "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    },
+    {
+      "name": "美联储政策周期回顾",
+      "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20240222a.htm"
+    },
+    {
+      "name": "FOMC政策公告沿革",
+      "url": "https://www.federalreserve.gov/faqs/federal-open-market-committee-fomc-not-public.htm"
+    }
+  ],
+  "method": "从1994年2月会后公开宣布调整开始，按美联储变动表的生效日期记录。2008年12月16日前采用单一目标，此后用目标区间上限作跨期比较。每轮从首次同向调整至最后一次同向调整，中间暂停仍在轮内，末次动作后至反向动作前的等待期单列。单次调整亦成一轮。最后一轮的终点随新动作更新。",
+  "cycles": [
+    {
+      "id": "1994-02-04",
+      "direction": "hike",
+      "start": "1994-02-04",
+      "end": "1995-02-01",
+      "count": 7,
+      "fromLower": 3.0,
+      "fromUpper": 3.0,
+      "toLower": 6.0,
+      "toUpper": 6.0,
+      "deltaBp": 300,
+      "assetBaseMonth": "1994-01",
+      "assetEndMonth": "1995-02",
+      "title": "扩张中的紧缩",
+      "context": "美联储在经济扩张期间收紧政策。1994年2月，联邦公开市场委员会开始在会后立即向公众说明这类调整。",
+      "source": "https://www.federalreserve.gov/fomc/19940204default.htm",
+      "ongoing": false
+    },
+    {
+      "id": "1995-07-06",
+      "direction": "cut",
+      "start": "1995-07-06",
+      "end": "1996-01-31",
+      "count": 3,
+      "fromLower": 6.0,
+      "fromUpper": 6.0,
+      "toLower": 5.25,
+      "toUpper": 5.25,
+      "deltaBp": -75,
+      "assetBaseMonth": "1995-06",
+      "assetEndMonth": "1996-01",
+      "title": "通胀压力缓解",
+      "context": "经过前一轮加息，美联储判断通胀压力已经减轻，先小幅降息，随后观察经济数据，再继续调低利率。",
+      "source": "https://www.federalreserve.gov/newsevents/speech/jefferson20240222a.htm",
+      "ongoing": false
+    },
+    {
+      "id": "1997-03-25",
+      "direction": "hike",
+      "start": "1997-03-25",
+      "end": "1997-03-25",
+      "count": 1,
+      "fromLower": 5.25,
+      "fromUpper": 5.25,
+      "toLower": 5.5,
+      "toUpper": 5.5,
+      "deltaBp": 25,
+      "assetBaseMonth": "1997-02",
+      "assetEndMonth": "1997-03",
+      "title": "一次预防性加息",
+      "context": "美国国内需求持续强劲，委员会担心通胀失衡威胁经济扩张，决定加息25个基点。这是本轮唯一一次调整。",
+      "source": "https://www.federalreserve.gov/boarddocs/press/general/1997/19970325/",
+      "ongoing": false
+    },
+    {
+      "id": "1998-09-29",
+      "direction": "cut",
+      "start": "1998-09-29",
+      "end": "1998-11-17",
+      "count": 3,
+      "fromLower": 5.5,
+      "fromUpper": 5.5,
+      "toLower": 4.75,
+      "toUpper": 4.75,
+      "deltaBp": -75,
+      "assetBaseMonth": "1998-08",
+      "assetEndMonth": "1998-11",
+      "title": "海外经济走弱",
+      "context": "海外经济走弱，美国国内融资环境也在收紧。美联储担心这些变化拖累美国经济增长，于是开始降息。",
+      "source": "https://www.federalreserve.gov/boarddocs/press/general/1998/19980929/",
+      "ongoing": false
+    },
+    {
+      "id": "1999-06-30",
+      "direction": "hike",
+      "start": "1999-06-30",
+      "end": "2000-05-16",
+      "count": 6,
+      "fromLower": 4.75,
+      "fromUpper": 4.75,
+      "toLower": 6.5,
+      "toUpper": 6.5,
+      "deltaBp": 175,
+      "assetBaseMonth": "1999-05",
+      "assetEndMonth": "2000-05",
+      "title": "金融市场企稳",
+      "context": "海外经济企稳，美国经济活动增长较快。上年促使美联储降息的市场压力已有所缓解，委员会开始加息。",
+      "source": "https://www.federalreserve.gov/boarddocs/press/general/1999/19990630/",
+      "ongoing": false
+    },
+    {
+      "id": "2001-01-03",
+      "direction": "cut",
+      "start": "2001-01-03",
+      "end": "2003-06-25",
+      "count": 13,
+      "fromLower": 6.5,
+      "fromUpper": 6.5,
+      "toLower": 1.0,
+      "toUpper": 1.0,
+      "deltaBp": -550,
+      "assetBaseMonth": "2000-12",
+      "assetEndMonth": "2003-06",
+      "title": "销售与生产走弱",
+      "context": "销售和生产转弱、消费者信心下降。2001年1月，委员会先降息50个基点，至2003年6月目标利率降至1%。",
+      "source": "https://www.federalreserve.gov/boarddocs/press/general/2001/20010103/",
+      "ongoing": false
+    },
+    {
+      "id": "2004-06-30",
+      "direction": "hike",
+      "start": "2004-06-30",
+      "end": "2006-06-29",
+      "count": 17,
+      "fromLower": 1.0,
+      "fromUpper": 1.0,
+      "toLower": 5.25,
+      "toUpper": 5.25,
+      "deltaBp": 425,
+      "assetBaseMonth": "2004-05",
+      "assetEndMonth": "2006-06",
+      "title": "逐步退出宽松",
+      "context": "产出和就业改善，美联储从1%的低位开始逐步收紧政策。此后两年，连续17次各上调25个基点。",
+      "source": "https://www.federalreserve.gov/boarddocs/press/monetary/2004/20040630/",
+      "ongoing": false
+    },
+    {
+      "id": "2007-09-18",
+      "direction": "cut",
+      "start": "2007-09-18",
+      "end": "2008-12-16",
+      "count": 10,
+      "fromLower": 5.25,
+      "fromUpper": 5.25,
+      "toLower": 0.0,
+      "toUpper": 0.25,
+      "deltaBp": -500,
+      "assetBaseMonth": "2007-08",
+      "assetEndMonth": "2008-12",
+      "title": "住房下行与金融危机",
+      "context": "降息初期，短期融资市场已承压。随后住房市场下行向其他行业蔓延，至2008年12月，联储把目标改为0%至0.25%的区间。",
+      "source": "https://www.federalreserve.gov/newsevents/speech/jefferson20240222a.htm",
+      "ongoing": false
+    },
+    {
+      "id": "2015-12-17",
+      "direction": "hike",
+      "start": "2015-12-17",
+      "end": "2018-12-20",
+      "count": 9,
+      "fromLower": 0.0,
+      "fromUpper": 0.25,
+      "toLower": 2.25,
+      "toUpper": 2.5,
+      "deltaBp": 225,
+      "assetBaseMonth": "2015-11",
+      "assetEndMonth": "2018-12",
+      "title": "走出近零利率",
+      "context": "就业市场改善，委员会预期通胀将逐步回到2%，由此启动金融危机后的首次加息。第二次加息相隔近一年。",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20151216a.htm",
+      "ongoing": false
+    },
+    {
+      "id": "2019-08-01",
+      "direction": "cut",
+      "start": "2019-08-01",
+      "end": "2020-03-16",
+      "count": 5,
+      "fromLower": 2.25,
+      "fromUpper": 2.5,
+      "toLower": 0.0,
+      "toUpper": 0.25,
+      "deltaBp": -225,
+      "assetBaseMonth": "2019-07",
+      "assetEndMonth": "2020-03",
+      "title": "贸易不确定性与疫情",
+      "context": "2019年前三次降息应对全球增长放缓和贸易不确定性。2020年3月，疫情冲击又促使联储两次紧急降息。",
+      "source": "https://www.federalreserve.gov/newsevents/speech/jefferson20240222a.htm",
+      "ongoing": false
+    },
+    {
+      "id": "2022-03-17",
+      "direction": "hike",
+      "start": "2022-03-17",
+      "end": "2023-07-27",
+      "count": 11,
+      "fromLower": 0.0,
+      "fromUpper": 0.25,
+      "toLower": 5.25,
+      "toUpper": 5.5,
+      "deltaBp": 525,
+      "assetBaseMonth": "2022-02",
+      "assetEndMonth": "2023-07",
+      "title": "高通胀下的快速加息",
+      "context": "疫情造成的供需失衡、能源涨价及更广泛的价格压力推高通胀。美联储启动加息，2022年6月至11月连续四次各上调75个基点。",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm",
+      "ongoing": false
+    },
+    {
+      "id": "2024-09-19",
+      "direction": "cut",
+      "start": "2024-09-19",
+      "end": "2025-12-11",
+      "count": 6,
+      "fromLower": 5.25,
+      "fromUpper": 5.5,
+      "toLower": 3.5,
+      "toUpper": 3.75,
+      "deltaBp": -175,
+      "assetBaseMonth": "2024-08",
+      "assetEndMonth": "2025-12",
+      "title": "通胀回落后转向",
+      "context": "通胀向2%目标回落，就业增长放缓。美联储认为两项目标所面临的风险趋于平衡，首次降息50个基点。",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+      "ongoing": false
+    },
+    {
+      "id": "2026-09-17",
+      "direction": "hike",
+      "start": "2026-09-17",
+      "end": "2026-12-10",
+      "count": 2,
+      "fromLower": 3.5,
+      "fromUpper": 3.75,
+      "toLower": 4.0,
+      "toUpper": 4.25,
+      "deltaBp": 50,
+      "assetBaseMonth": "2026-08",
+      "assetEndMonth": "2026-12",
+      "title": "通胀偏高，再度收紧",
+      "context": "9月启动加息。12月9日的声明指出美国国内支出稳健、通胀仍高，委员会再次加息25个基点，次日生效。",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "ongoing": true
+    }
+  ],
+  "events": [
+    {
+      "date": "1994-02-04",
+      "lower": 3.25,
+      "upper": 3.25,
+      "deltaBp": 25,
+      "priorLower": 3.0,
+      "priorUpper": 3.0
+    },
+    {
+      "date": "1994-03-22",
+      "lower": 3.5,
+      "upper": 3.5,
+      "deltaBp": 25,
+      "priorLower": 3.25,
+      "priorUpper": 3.25
+    },
+    {
+      "date": "1994-04-18",
+      "lower": 3.75,
+      "upper": 3.75,
+      "deltaBp": 25,
+      "priorLower": 3.5,
+      "priorUpper": 3.5
+    },
+    {
+      "date": "1994-05-17",
+      "lower": 4.25,
+      "upper": 4.25,
+      "deltaBp": 50,
+      "priorLower": 3.75,
+      "priorUpper": 3.75
+    },
+    {
+      "date": "1994-08-16",
+      "lower": 4.75,
+      "upper": 4.75,
+      "deltaBp": 50,
+      "priorLower": 4.25,
+      "priorUpper": 4.25
+    },
+    {
+      "date": "1994-11-15",
+      "lower": 5.5,
+      "upper": 5.5,
+      "deltaBp": 75,
+      "priorLower": 4.75,
+      "priorUpper": 4.75
+    },
+    {
+      "date": "1995-02-01",
+      "lower": 6.0,
+      "upper": 6.0,
+      "deltaBp": 50,
+      "priorLower": 5.5,
+      "priorUpper": 5.5
+    },
+    {
+      "date": "1995-07-06",
+      "lower": 5.75,
+      "upper": 5.75,
+      "deltaBp": -25,
+      "priorLower": 6.0,
+      "priorUpper": 6.0
+    },
+    {
+      "date": "1995-12-19",
+      "lower": 5.5,
+      "upper": 5.5,
+      "deltaBp": -25,
+      "priorLower": 5.75,
+      "priorUpper": 5.75
+    },
+    {
+      "date": "1996-01-31",
+      "lower": 5.25,
+      "upper": 5.25,
+      "deltaBp": -25,
+      "priorLower": 5.5,
+      "priorUpper": 5.5
+    },
+    {
+      "date": "1997-03-25",
+      "lower": 5.5,
+      "upper": 5.5,
+      "deltaBp": 25,
+      "priorLower": 5.25,
+      "priorUpper": 5.25
+    },
+    {
+      "date": "1998-09-29",
+      "lower": 5.25,
+      "upper": 5.25,
+      "deltaBp": -25,
+      "priorLower": 5.5,
+      "priorUpper": 5.5
+    },
+    {
+      "date": "1998-10-15",
+      "lower": 5.0,
+      "upper": 5.0,
+      "deltaBp": -25,
+      "priorLower": 5.25,
+      "priorUpper": 5.25
+    },
+    {
+      "date": "1998-11-17",
+      "lower": 4.75,
+      "upper": 4.75,
+      "deltaBp": -25,
+      "priorLower": 5.0,
+      "priorUpper": 5.0
+    },
+    {
+      "date": "1999-06-30",
+      "lower": 5.0,
+      "upper": 5.0,
+      "deltaBp": 25,
+      "priorLower": 4.75,
+      "priorUpper": 4.75
+    },
+    {
+      "date": "1999-08-24",
+      "lower": 5.25,
+      "upper": 5.25,
+      "deltaBp": 25,
+      "priorLower": 5.0,
+      "priorUpper": 5.0
+    },
+    {
+      "date": "1999-11-16",
+      "lower": 5.5,
+      "upper": 5.5,
+      "deltaBp": 25,
+      "priorLower": 5.25,
+      "priorUpper": 5.25
+    },
+    {
+      "date": "2000-02-02",
+      "lower": 5.75,
+      "upper": 5.75,
+      "deltaBp": 25,
+      "priorLower": 5.5,
+      "priorUpper": 5.5
+    },
+    {
+      "date": "2000-03-21",
+      "lower": 6.0,
+      "upper": 6.0,
+      "deltaBp": 25,
+      "priorLower": 5.75,
+      "priorUpper": 5.75
+    },
+    {
+      "date": "2000-05-16",
+      "lower": 6.5,
+      "upper": 6.5,
+      "deltaBp": 50,
+      "priorLower": 6.0,
+      "priorUpper": 6.0
+    },
+    {
+      "date": "2001-01-03",
+      "lower": 6.0,
+      "upper": 6.0,
+      "deltaBp": -50,
+      "priorLower": 6.5,
+      "priorUpper": 6.5
+    },
+    {
+      "date": "2001-01-31",
+      "lower": 5.5,
+      "upper": 5.5,
+      "deltaBp": -50,
+      "priorLower": 6.0,
+      "priorUpper": 6.0
+    },
+    {
+      "date": "2001-03-20",
+      "lower": 5.0,
+      "upper": 5.0,
+      "deltaBp": -50,
+      "priorLower": 5.5,
+      "priorUpper": 5.5
+    },
+    {
+      "date": "2001-04-18",
+      "lower": 4.5,
+      "upper": 4.5,
+      "deltaBp": -50,
+      "priorLower": 5.0,
+      "priorUpper": 5.0
+    },
+    {
+      "date": "2001-05-15",
+      "lower": 4.0,
+      "upper": 4.0,
+      "deltaBp": -50,
+      "priorLower": 4.5,
+      "priorUpper": 4.5
+    },
+    {
+      "date": "2001-06-27",
+      "lower": 3.75,
+      "upper": 3.75,
+      "deltaBp": -25,
+      "priorLower": 4.0,
+      "priorUpper": 4.0
+    },
+    {
+      "date": "2001-08-21",
+      "lower": 3.5,
+      "upper": 3.5,
+      "deltaBp": -25,
+      "priorLower": 3.75,
+      "priorUpper": 3.75
+    },
+    {
+      "date": "2001-09-17",
+      "lower": 3.0,
+      "upper": 3.0,
+      "deltaBp": -50,
+      "priorLower": 3.5,
+      "priorUpper": 3.5
+    },
+    {
+      "date": "2001-10-02",
+      "lower": 2.5,
+      "upper": 2.5,
+      "deltaBp": -50,
+      "priorLower": 3.0,
+      "priorUpper": 3.0
+    },
+    {
+      "date": "2001-11-06",
+      "lower": 2.0,
+      "upper": 2.0,
+      "deltaBp": -50,
+      "priorLower": 2.5,
+      "priorUpper": 2.5
+    },
+    {
+      "date": "2001-12-11",
+      "lower": 1.75,
+      "upper": 1.75,
+      "deltaBp": -25,
+      "priorLower": 2.0,
+      "priorUpper": 2.0
+    },
+    {
+      "date": "2002-11-06",
+      "lower": 1.25,
+      "upper": 1.25,
+      "deltaBp": -50,
+      "priorLower": 1.75,
+      "priorUpper": 1.75
+    },
+    {
+      "date": "2003-06-25",
+      "lower": 1.0,
+      "upper": 1.0,
+      "deltaBp": -25,
+      "priorLower": 1.25,
+      "priorUpper": 1.25
+    },
+    {
+      "date": "2004-06-30",
+      "lower": 1.25,
+      "upper": 1.25,
+      "deltaBp": 25,
+      "priorLower": 1.0,
+      "priorUpper": 1.0
+    },
+    {
+      "date": "2004-08-10",
+      "lower": 1.5,
+      "upper": 1.5,
+      "deltaBp": 25,
+      "priorLower": 1.25,
+      "priorUpper": 1.25
+    },
+    {
+      "date": "2004-09-21",
+      "lower": 1.75,
+      "upper": 1.75,
+      "deltaBp": 25,
+      "priorLower": 1.5,
+      "priorUpper": 1.5
+    },
+    {
+      "date": "2004-11-10",
+      "lower": 2.0,
+      "upper": 2.0,
+      "deltaBp": 25,
+      "priorLower": 1.75,
+      "priorUpper": 1.75
+    },
+    {
+      "date": "2004-12-14",
+      "lower": 2.25,
+      "upper": 2.25,
+      "deltaBp": 25,
+      "priorLower": 2.0,
+      "priorUpper": 2.0
+    },
+    {
+      "date": "2005-02-02",
+      "lower": 2.5,
+      "upper": 2.5,
+      "deltaBp": 25,
+      "priorLower": 2.25,
+      "priorUpper": 2.25
+    },
+    {
+      "date": "2005-03-22",
+      "lower": 2.75,
+      "upper": 2.75,
+      "deltaBp": 25,
+      "priorLower": 2.5,
+      "priorUpper": 2.5
+    },
+    {
+      "date": "2005-05-03",
+      "lower": 3.0,
+      "upper": 3.0,
+      "deltaBp": 25,
+      "priorLower": 2.75,
+      "priorUpper": 2.75
+    },
+    {
+      "date": "2005-06-30",
+      "lower": 3.25,
+      "upper": 3.25,
+      "deltaBp": 25,
+      "priorLower": 3.0,
+      "priorUpper": 3.0
+    },
+    {
+      "date": "2005-08-09",
+      "lower": 3.5,
+      "upper": 3.5,
+      "deltaBp": 25,
+      "priorLower": 3.25,
+      "priorUpper": 3.25
+    },
+    {
+      "date": "2005-09-20",
+      "lower": 3.75,
+      "upper": 3.75,
+      "deltaBp": 25,
+      "priorLower": 3.5,
+      "priorUpper": 3.5
+    },
+    {
+      "date": "2005-11-01",
+      "lower": 4.0,
+      "upper": 4.0,
+      "deltaBp": 25,
+      "priorLower": 3.75,
+      "priorUpper": 3.75
+    },
+    {
+      "date": "2005-12-13",
+      "lower": 4.25,
+      "upper": 4.25,
+      "deltaBp": 25,
+      "priorLower": 4.0,
+      "priorUpper": 4.0
+    },
+    {
+      "date": "2006-01-31",
+      "lower": 4.5,
+      "upper": 4.5,
+      "deltaBp": 25,
+      "priorLower": 4.25,
+      "priorUpper": 4.25
+    },
+    {
+      "date": "2006-03-28",
+      "lower": 4.75,
+      "upper": 4.75,
+      "deltaBp": 25,
+      "priorLower": 4.5,
+      "priorUpper": 4.5
+    },
+    {
+      "date": "2006-05-10",
+      "lower": 5.0,
+      "upper": 5.0,
+      "deltaBp": 25,
+      "priorLower": 4.75,
+      "priorUpper": 4.75
+    },
+    {
+      "date": "2006-06-29",
+      "lower": 5.25,
+      "upper": 5.25,
+      "deltaBp": 25,
+      "priorLower": 5.0,
+      "priorUpper": 5.0
+    },
+    {
+      "date": "2007-09-18",
+      "lower": 4.75,
+      "upper": 4.75,
+      "deltaBp": -50,
+      "priorLower": 5.25,
+      "priorUpper": 5.25
+    },
+    {
+      "date": "2007-10-31",
+      "lower": 4.5,
+      "upper": 4.5,
+      "deltaBp": -25,
+      "priorLower": 4.75,
+      "priorUpper": 4.75
+    },
+    {
+      "date": "2007-12-11",
+      "lower": 4.25,
+      "upper": 4.25,
+      "deltaBp": -25,
+      "priorLower": 4.5,
+      "priorUpper": 4.5
+    },
+    {
+      "date": "2008-01-22",
+      "lower": 3.5,
+      "upper": 3.5,
+      "deltaBp": -75,
+      "priorLower": 4.25,
+      "priorUpper": 4.25
+    },
+    {
+      "date": "2008-01-30",
+      "lower": 3.0,
+      "upper": 3.0,
+      "deltaBp": -50,
+      "priorLower": 3.5,
+      "priorUpper": 3.5
+    },
+    {
+      "date": "2008-03-18",
+      "lower": 2.25,
+      "upper": 2.25,
+      "deltaBp": -75,
+      "priorLower": 3.0,
+      "priorUpper": 3.0
+    },
+    {
+      "date": "2008-04-30",
+      "lower": 2.0,
+      "upper": 2.0,
+      "deltaBp": -25,
+      "priorLower": 2.25,
+      "priorUpper": 2.25
+    },
+    {
+      "date": "2008-10-08",
+      "lower": 1.5,
+      "upper": 1.5,
+      "deltaBp": -50,
+      "priorLower": 2.0,
+      "priorUpper": 2.0
+    },
+    {
+      "date": "2008-10-29",
+      "lower": 1.0,
+      "upper": 1.0,
+      "deltaBp": -50,
+      "priorLower": 1.5,
+      "priorUpper": 1.5
+    },
+    {
+      "date": "2008-12-16",
+      "lower": 0.0,
+      "upper": 0.25,
+      "deltaBp": -75,
+      "priorLower": 1.0,
+      "priorUpper": 1.0
+    },
+    {
+      "date": "2015-12-17",
+      "lower": 0.25,
+      "upper": 0.5,
+      "deltaBp": 25,
+      "priorLower": 0.0,
+      "priorUpper": 0.25
+    },
+    {
+      "date": "2016-12-15",
+      "lower": 0.5,
+      "upper": 0.75,
+      "deltaBp": 25,
+      "priorLower": 0.25,
+      "priorUpper": 0.5
+    },
+    {
+      "date": "2017-03-16",
+      "lower": 0.75,
+      "upper": 1.0,
+      "deltaBp": 25,
+      "priorLower": 0.5,
+      "priorUpper": 0.75
+    },
+    {
+      "date": "2017-06-15",
+      "lower": 1.0,
+      "upper": 1.25,
+      "deltaBp": 25,
+      "priorLower": 0.75,
+      "priorUpper": 1.0
+    },
+    {
+      "date": "2017-12-14",
+      "lower": 1.25,
+      "upper": 1.5,
+      "deltaBp": 25,
+      "priorLower": 1.0,
+      "priorUpper": 1.25
+    },
+    {
+      "date": "2018-03-22",
+      "lower": 1.5,
+      "upper": 1.75,
+      "deltaBp": 25,
+      "priorLower": 1.25,
+      "priorUpper": 1.5
+    },
+    {
+      "date": "2018-06-14",
+      "lower": 1.75,
+      "upper": 2.0,
+      "deltaBp": 25,
+      "priorLower": 1.5,
+      "priorUpper": 1.75
+    },
+    {
+      "date": "2018-09-27",
+      "lower": 2.0,
+      "upper": 2.25,
+      "deltaBp": 25,
+      "priorLower": 1.75,
+      "priorUpper": 2.0
+    },
+    {
+      "date": "2018-12-20",
+      "lower": 2.25,
+      "upper": 2.5,
+      "deltaBp": 25,
+      "priorLower": 2.0,
+      "priorUpper": 2.25
+    },
+    {
+      "date": "2019-08-01",
+      "lower": 2.0,
+      "upper": 2.25,
+      "deltaBp": -25,
+      "priorLower": 2.25,
+      "priorUpper": 2.5
+    },
+    {
+      "date": "2019-09-19",
+      "lower": 1.75,
+      "upper": 2.0,
+      "deltaBp": -25,
+      "priorLower": 2.0,
+      "priorUpper": 2.25
+    },
+    {
+      "date": "2019-10-31",
+      "lower": 1.5,
+      "upper": 1.75,
+      "deltaBp": -25,
+      "priorLower": 1.75,
+      "priorUpper": 2.0
+    },
+    {
+      "date": "2020-03-04",
+      "lower": 1.0,
+      "upper": 1.25,
+      "deltaBp": -50,
+      "priorLower": 1.5,
+      "priorUpper": 1.75
+    },
+    {
+      "date": "2020-03-16",
+      "lower": 0.0,
+      "upper": 0.25,
+      "deltaBp": -100,
+      "priorLower": 1.0,
+      "priorUpper": 1.25
+    },
+    {
+      "date": "2022-03-17",
+      "lower": 0.25,
+      "upper": 0.5,
+      "deltaBp": 25,
+      "priorLower": 0.0,
+      "priorUpper": 0.25
+    },
+    {
+      "date": "2022-05-05",
+      "lower": 0.75,
+      "upper": 1.0,
+      "deltaBp": 50,
+      "priorLower": 0.25,
+      "priorUpper": 0.5
+    },
+    {
+      "date": "2022-06-16",
+      "lower": 1.5,
+      "upper": 1.75,
+      "deltaBp": 75,
+      "priorLower": 0.75,
+      "priorUpper": 1.0
+    },
+    {
+      "date": "2022-07-28",
+      "lower": 2.25,
+      "upper": 2.5,
+      "deltaBp": 75,
+      "priorLower": 1.5,
+      "priorUpper": 1.75
+    },
+    {
+      "date": "2022-09-22",
+      "lower": 3.0,
+      "upper": 3.25,
+      "deltaBp": 75,
+      "priorLower": 2.25,
+      "priorUpper": 2.5
+    },
+    {
+      "date": "2022-11-03",
+      "lower": 3.75,
+      "upper": 4.0,
+      "deltaBp": 75,
+      "priorLower": 3.0,
+      "priorUpper": 3.25
+    },
+    {
+      "date": "2022-12-15",
+      "lower": 4.25,
+      "upper": 4.5,
+      "deltaBp": 50,
+      "priorLower": 3.75,
+      "priorUpper": 4.0
+    },
+    {
+      "date": "2023-02-02",
+      "lower": 4.5,
+      "upper": 4.75,
+      "deltaBp": 25,
+      "priorLower": 4.25,
+      "priorUpper": 4.5
+    },
+    {
+      "date": "2023-03-23",
+      "lower": 4.75,
+      "upper": 5.0,
+      "deltaBp": 25,
+      "priorLower": 4.5,
+      "priorUpper": 4.75
+    },
+    {
+      "date": "2023-05-04",
+      "lower": 5.0,
+      "upper": 5.25,
+      "deltaBp": 25,
+      "priorLower": 4.75,
+      "priorUpper": 5.0
+    },
+    {
+      "date": "2023-07-27",
+      "lower": 5.25,
+      "upper": 5.5,
+      "deltaBp": 25,
+      "priorLower": 5.0,
+      "priorUpper": 5.25
+    },
+    {
+      "date": "2024-09-19",
+      "lower": 4.75,
+      "upper": 5.0,
+      "deltaBp": -50,
+      "priorLower": 5.25,
+      "priorUpper": 5.5
+    },
+    {
+      "date": "2024-11-08",
+      "lower": 4.5,
+      "upper": 4.75,
+      "deltaBp": -25,
+      "priorLower": 4.75,
+      "priorUpper": 5.0
+    },
+    {
+      "date": "2024-12-19",
+      "lower": 4.25,
+      "upper": 4.5,
+      "deltaBp": -25,
+      "priorLower": 4.5,
+      "priorUpper": 4.75
+    },
+    {
+      "date": "2025-09-18",
+      "lower": 4.0,
+      "upper": 4.25,
+      "deltaBp": -25,
+      "priorLower": 4.25,
+      "priorUpper": 4.5
+    },
+    {
+      "date": "2025-10-30",
+      "lower": 3.75,
+      "upper": 4.0,
+      "deltaBp": -25,
+      "priorLower": 4.0,
+      "priorUpper": 4.25
+    },
+    {
+      "date": "2025-12-11",
+      "lower": 3.5,
+      "upper": 3.75,
+      "deltaBp": -25,
+      "priorLower": 3.75,
+      "priorUpper": 4.0
+    },
+    {
+      "date": "2026-09-17",
+      "lower": 3.75,
+      "upper": 4.0,
+      "deltaBp": 25,
+      "priorLower": 3.5,
+      "priorUpper": 3.75
+    },
+    {
+      "date": "2026-12-10",
+      "lower": 4.0,
+      "upper": 4.25,
+      "deltaBp": 25,
+      "priorLower": 3.75,
+      "priorUpper": 4.0
+    }
+  ]
+}
