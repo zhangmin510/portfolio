@@ -2500,7 +2500,7 @@
     "category": "语言与阅读",
     "about": "覆盖百余种语言的平行朗读语音数据，可用于比较同一任务在不同语言上的表现。",
     "example": "把录音“明天九点在车站集合”逐字转写。如果把“九点”听成“六点”，应记一次替换错误。",
-    "metric": "语音转写常用词错误率 WER，即替换、漏词、插词数之和除以参考词数，越低越好。",
+    "metric": "语音转写常用词错误率 WER，即替换、漏词、插词数之和除以参考词数，越低越好。 中文等标为 CER 的项目按字符计错，评分单位为字。",
     "method": "向模型输入录音，在约定的文本规范化与分词规则下，对齐模型转写及参考文本，再计算错误率。",
     "origin": "https://huggingface.co/datasets/google/fleurs",
     "uses": [
@@ -2524,6 +2524,20 @@
         "date": "2025-03-20",
         "url": "https://openai.com/index/introducing-our-next-generation-audio-models/",
         "result": "OpenAI 报告其在 FLEURS 等转写基准上的 WER 低于此前的 Whisper 模型。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Transcribe Live 1",
+        "date": "2026-12-10",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=8",
+        "result": "流式转写，普通话 CER 7.01%，美国英语 WER 2.99%。第 8 页按语言分别报告。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Transcribe 1",
+        "date": "2026-12-10",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=8",
+        "result": "批量转写，普通话 CER 6.80%，美国英语 WER 2.71%。此处列举两种语言，未汇总全部语种。"
       }
     ]
   },
@@ -5535,6 +5549,77 @@
         "date": "2026-12-08",
         "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
         "result": "1109 ± 24。同表未列 Nano Banana 2.1 的该项成绩。"
+      }
+    ]
+  },
+  {
+    "id": "voice-arena-asr",
+    "name": "Voice Arena · 语音转写",
+    "category": "视觉与多模态",
+    "about": "检查不同英语口音下的转写表现，区分整句词错误和关键实体的识别错误。",
+    "example": "录音里说的是“到 Bristol 找 Morgan”。即使大部分单词正确，地名或人名听错仍会影响后续操作。",
+    "metric": "词错误率 WER 越低越好，实体准确率越高越好。",
+    "method": "Google 在 2026 年 12 月报告中列出七种英语口音的分项和汇总，分别报告流式与批量转写。两项指标的分母不同。",
+    "origin": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=4",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini Transcribe Live 1",
+        "date": "2026-12-10",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=4",
+        "result": "七种英语口音汇总，流式 WER 6.1%，实体准确率 72.7%。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Transcribe 1",
+        "date": "2026-12-10",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=4",
+        "result": "同组口音的批量 WER 6.0%，实体准确率 72.7%。"
+      }
+    ]
+  },
+  {
+    "id": "aa-wer",
+    "name": "AA-WER · 语音识别错误率",
+    "category": "视觉与多模态",
+    "about": "Artificial Analysis 汇总多套语音数据上的转写错误率，分别观察实时和批量处理。",
+    "example": "给同一批访谈录音做在线字幕和离线归档。分别计算转写错误，避免把可读完全文的系统与边听边写的系统混排。",
+    "metric": "AA-WER，以百分比呈现，越低越好。",
+    "method": "采用 Google 12 月 10 日评测报告第 5、6 页转录的两组结果。流式和批量分表展示，参评系统也有差异。",
+    "origin": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=5",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini Transcribe Live 1",
+        "date": "2026-12-10",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=5",
+        "result": "流式 AA-WER 2.6%。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Transcribe 1",
+        "date": "2026-12-10",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=6",
+        "result": "批量 AA-WER 2.2%。"
+      }
+    ]
+  },
+  {
+    "id": "svq-noise",
+    "name": "SVQ · 短语音问句抗噪",
+    "category": "视觉与多模态",
+    "about": "Simple Voice Questions 在不同背景声下测试短问题的转写。",
+    "example": "同一句“明早几点发车”，先在安静房间播放，再叠加街道车流声。核对各版本的转写，记录多听、漏听和听错的词。",
+    "metric": "按噪声条件分别报告词错误率 WER，越低越好。",
+    "method": "Google 选取多语种短语音问题，分别测清晰语音、背景人声、媒体噪声和交通噪声。四种条件沿用同一流式识别设置。",
+    "origin": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=7",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini Transcribe Live 1",
+        "date": "2026-12-10",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=7",
+        "result": "清晰语音 10.34%，背景人声 11.88%，媒体噪声 11.18%，交通噪声 13.78%。"
       }
     ]
   }

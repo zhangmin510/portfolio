@@ -360,8 +360,8 @@ def fund_memberships(active):
         (
             "humn",
             "Roundhill HUMN",
-            "2026-12-10",
-            "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12092026.csv",
+            "2026-12-11",
+            "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12102026.csv",
         ),
     ]
     by_code = {}

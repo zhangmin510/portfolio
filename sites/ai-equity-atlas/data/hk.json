@@ -1,23 +1,23 @@
 {
   "market": "HK",
-  "asOf": "2026-12-10",
-  "methodology": "12 月 9 日港交所交易日报可核对本页 282 个主板及 11 个 GEM 股本证券代码。11 月 20 日的基础筛查匹配 2,731 个代码，检索其中 2,727 份非空公司简介中的人工智能、机器人、智能驾驶、算力、数据中心及光互连等关键词，并人工复核业务描述。本期复核 4 个中证主题指数的 12 月 9 日成分和 3 只主题基金 12 月 9 至 10 日的港股持仓。另从 Global X 香港 12 月 9 日的逐日持仓核对 10 只港股 ETF。港交所科技 100 和港美科技指数已反映 11 月 27 日临时剔除。港交所 5 个所列指数的 12 月定期调整均在 12 月 14 日生效。其他指数、公司档案和发行人证据按各条所列日期保留。",
+  "asOf": "2026-12-11",
+  "methodology": "12 月 10 日港交所交易日报可核对本页 282 个主板及 11 个 GEM 股本证券代码。11 月 20 日的基础筛查匹配 2,731 个代码，检索其中 2,727 份非空公司简介中的人工智能、机器人、智能驾驶、算力、数据中心及光互连等关键词，并人工复核业务描述。4 个中证主题指数采用 12 月 10 日成分，11 个恒生指数及 5 个港交所指数以 11 月 30 日完整名单为基础。恒生科技指数已按 12 月 7 日生效的调整从 30 只扩至 50 只。AIQ 与 BOTZ 持仓截至 12 月 9 日，HUMN 文件内日期为 12 月 11 日。另从 Global X 香港 12 月 9 日的逐日持仓核对 10 只港股 ETF。港交所科技 100 和港美科技指数已反映 11 月 27 日临时剔除。港交所 5 个所列指数的 12 月定期调整均在 12 月 14 日生效。其他指数、公司档案和发行人证据按各条所列日期保留。",
   "sources": [
     {
       "id": "hk-main",
       "kind": "exchange",
       "title": "香港交易所 · 主板证券日报表",
-      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261209e.htm",
-      "asOf": "2026-12-09",
-      "scope": "12 月 9 日交易日报中核对到本页 282 个已收录股本证券代码。"
+      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261210e.htm",
+      "asOf": "2026-12-10",
+      "scope": "12 月 10 日交易日报中核对到本页 282 个已收录股本证券代码。"
     },
     {
       "id": "hk-gem",
       "kind": "exchange",
       "title": "香港交易所 · GEM 证券日报表",
-      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/GEM/e_G261209.htm",
-      "asOf": "2026-12-09",
-      "scope": "12 月 9 日交易日报中核对到本页 11 个已收录股本证券代码。"
+      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/GEM/e_G261210.htm",
+      "asOf": "2026-12-10",
+      "scope": "12 月 10 日交易日报中核对到本页 11 个已收录股本证券代码。"
     },
     {
       "id": "hk-f10",
@@ -31,8 +31,8 @@
       "id": "hk-hkexai",
       "kind": "index",
       "title": "香港交易所人工智能指数 · 全部 40 股",
-      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/HKEXAI/FULL-Constituents-List/HKEXAI-full-cons_20261030.csv",
-      "asOf": "2026-10-30",
+      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/HKEXAI/FULL-Constituents-List/HKEXAI-full-cons_20261130.csv",
+      "asOf": "2026-11-30",
       "scope": "完整 40 个港股样本；港交所涵盖 AI 芯片、基础设施、模型及应用。 11 月 27 日公布的季度调整于 12 月 14 日生效。"
     },
     {
@@ -40,40 +40,40 @@
       "kind": "index",
       "title": "恒生人工智能主题指数 · 40 个港股样本",
       "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fzh-cn%2Fhsait.pdf",
-      "asOf": "2026-10-30",
-      "scope": "取 2026 年 10 月单张完整港股成分。核心算力、算法、模型和机器人。"
+      "asOf": "2026-11-30",
+      "scope": "按 2026 年 11 月 30 日月报核对港股成分。核心算力、算法、模型和机器人。"
     },
     {
       "id": "hk-hscpt",
       "kind": "index",
       "title": "恒生算力主题指数 · 40 个港股样本",
       "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fzh-cn%2Fhscpt.pdf",
-      "asOf": "2026-10-30",
-      "scope": "取 2026 年 10 月单张完整港股成分。涵盖运算、网络、存储与相关基础设施。"
+      "asOf": "2026-11-30",
+      "scope": "按 2026 年 11 月 30 日月报核对港股成分。涵盖运算、网络、存储与相关基础设施。"
     },
     {
       "id": "hk-hsscaii",
       "kind": "index",
       "title": "恒生港股通人工智能基础设施指数 · 40 个港股样本",
       "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fzh-cn%2Fhsscaii.pdf",
-      "asOf": "2026-10-30",
-      "scope": "取 2026 年 10 月单张完整港股成分。涉及半导体、计算设备与零部件等供应链环节。"
+      "asOf": "2026-11-30",
+      "scope": "按 2026 年 11 月 30 日月报核对港股成分。涉及半导体、计算设备与零部件等供应链环节。"
     },
     {
       "id": "hk-hsusrt",
       "kind": "index",
       "title": "恒生港美机器人主题指数 · 20 个港股样本",
       "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fzh-cn%2Fhsusrt.pdf",
-      "asOf": "2026-10-30",
-      "scope": "取 2026 年 10 月单张完整港股成分。指数共 40 股，港股组 20 股全部纳入。"
+      "asOf": "2026-11-30",
+      "scope": "按 2026 年 11 月 30 日月报核对港股成分。指数共 40 股，港股组 20 股全部纳入。"
     },
     {
       "id": "hk-hsami",
       "kind": "index",
       "title": "恒生港股通自动驾驶主题指数 · 30 个港股样本",
       "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fzh-cn%2Fhsami.pdf",
-      "asOf": "2026-10-30",
-      "scope": "取 2026 年 10 月单张完整港股成分。包括整车、配套部件与自动驾驶技术供应商。"
+      "asOf": "2026-11-30",
+      "scope": "按 2026 年 11 月 30 日月报核对港股成分。包括整车、配套部件与自动驾驶技术供应商。"
     },
     {
       "id": "hk-aiq",
@@ -95,9 +95,9 @@
       "id": "hk-humn",
       "kind": "fund",
       "title": "Roundhill HUMN · 人形机器人港股持仓",
-      "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12092026.csv",
-      "asOf": "2026-12-10",
-      "scope": "取基金管理人文件中标记 12/10/2026、账户为 HUMN 的全部 8 个香港股票仓位。"
+      "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12102026.csv",
+      "asOf": "2026-12-11",
+      "scope": "取基金管理人文件中标记 12/11/2026、账户为 HUMN 的全部 8 个香港股票仓位。"
     },
     {
       "id": "hk-pahealth",
@@ -312,7 +312,7 @@
       "kind": "index",
       "title": "恒生半导体产业指数 · 40 个港股样本",
       "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fzh-cn%2Fhssii.pdf",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。跟踪香港上市芯片设计、制造、封装测试、集成解决方案及应用公司。"
     },
     {
@@ -320,7 +320,7 @@
       "kind": "index",
       "title": "恒生港股通算力主题指数 · 30 个港股样本",
       "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fzh-cn%2Fhssccpt.pdf",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。覆盖可经港股通买卖的运算、网络、存储及相关基础设施公司。"
     },
     {
@@ -328,23 +328,23 @@
       "kind": "index",
       "title": "恒生港股通人工智能主题指数 · 39 个港股样本",
       "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fzh-cn%2Fhsscai.pdf",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。选取业务涉及人工智能主题、可经港股通交易的香港上市公司。"
     },
     {
       "id": "hk-hkexsemi",
       "kind": "index",
       "title": "香港交易所半导体指数 · 30 个港股样本",
-      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/HKEXSEMI/FULL-Constituents-List/HKEXSEMI-full-cons_20261030.csv",
-      "asOf": "2026-10-30",
+      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/HKEXSEMI/FULL-Constituents-List/HKEXSEMI-full-cons_20261130.csv",
+      "asOf": "2026-11-30",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。跟踪香港上市半导体企业，覆盖芯片设计、制造及相关产业链。"
     },
     {
       "id": "hk-hkexkrxs",
       "kind": "index",
       "title": "香港交易所韩国交易所半导体指数 · 15 个港股样本",
-      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/KRX/FULL-Constituent-list/HKEXKRXS-full-cons_20261030.csv",
-      "asOf": "2026-10-30",
+      "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/KRX/FULL-Constituent-list/HKEXKRXS-full-cons_20261130.csv",
+      "asOf": "2026-11-30",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。香港和韩国各 15 个半导体股票样本。在全景图中可查看其中的香港上市公司。"
     },
     {
@@ -352,7 +352,7 @@
       "kind": "index",
       "title": "中证港股通人工智能主题指数 · 40 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932493cons.xls",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。从港股通中选取为 AI 提供基础资源、技术及应用的公司。"
     },
     {
@@ -360,7 +360,7 @@
       "kind": "index",
       "title": "中证香港人工智能主题指数 · 40 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932587cons.xls",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。聚焦在香港上市、提供人工智能基础资源、技术或应用的公司。"
     },
     {
@@ -368,7 +368,7 @@
       "kind": "index",
       "title": "中证港股通机器人主题指数 · 30 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932599cons.xls",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。选取港股通范围内从事机器人本体、感知决策、运动执行及相关算力业务的公司。"
     },
     {
@@ -376,7 +376,7 @@
       "kind": "index",
       "title": "中证港股通人工智能应用指数 · 31 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932775cons.xls",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。选取可经港股通交易的人工智能技术平台、模型及应用公司。"
     },
     {
@@ -506,6 +506,14 @@
       "url": "https://www.hkex.com.hk/-/media/HKEX_Common/Market/Indices/HKEX-Tech-US-Tech-100/Circular/20261125-Removal/20261125_EN_HKEXUST_ADHOC_CHG.pdf",
       "asOf": "2026-11-25",
       "scope": "公告于 11 月 27 日开市生效。成分关联以 10 月 30 日完整名单合并该调整。"
+    },
+    {
+      "id": "hk-hstech-review-202612",
+      "kind": "index",
+      "title": "恒生指数公司 · 恒生科技指数扩容",
+      "url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/press_releases/content/20261120T174500.pdf",
+      "asOf": "2026-11-20",
+      "scope": "公告附录三列出完整名单。12 月 7 日生效，保留原有 30 只，新增 20 只。12 月 9 日 Global X 恒生科技 ETF 的 50 个独立股票代码与名单一致。"
     }
   ],
   "companies": [

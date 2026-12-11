@@ -1,30 +1,30 @@
 {
  "market": "CN",
- "asOf": "2026-12-10",
- "methodology": "11 月 20 日以上海、深圳、北京交易所 5,579 只在册人民币普通股为底表，筛查主营业务、26 个直接相关板块、21 个配套板块及具名公司资料。12 月 10 日重新核对收录企业中 681 个沪市及 1,103 个深市代码和简称。同期从巨潮资讯披露代码表核对 84 个北交所样本，代码及简称均相符。北交所完整名录、公司档案和板块关系沿用上期记录。另按中证 12 月 9 日、国证 11 月 30 日的成分复核 20 个主题指数，按 12 月 9 日 BOTZ 与 10 日 HUMN 的披露复核两只机器人基金的沪深持仓。板块包括研发、合作、参股及采购关系，配套板块样本须有 AI 关键词或独立业务证据。 另按 Global X 香港 12 月 9 日披露的逐日持仓，补充旗下港股 ETF 与已有沪深样本的持仓关系。",
+ "asOf": "2026-12-11",
+ "methodology": "11 月 20 日以上海、深圳、北京交易所 5,579 只在册人民币普通股为底表，筛查主营业务、26 个直接相关板块、21 个配套板块及具名公司资料。12 月 11 日按交易所名录核对沪市 681 个、深市 1,103 个代码和简称，并用巨潮资讯披露代码表核对北交所 84 个样本。北交所完整名录、公司档案和板块关系沿用上期记录。另按中证 12 月 10 日、国证 11 月 30 日的成分复核 20 个主题指数，按 12 月 9 日 BOTZ 与 11 日 HUMN 的披露复核两只机器人基金的沪深持仓。板块包括研发、合作、参股及采购关系，配套板块样本须有 AI 关键词或独立业务证据。 另按 Global X 香港 12 月 9 日披露的逐日持仓，补充旗下港股 ETF 与已有沪深样本的持仓关系。",
  "sources": [
   {
    "id": "cn-list-sh",
    "kind": "exchange",
    "title": "上海证券交易所 · 股票列表",
    "url": "https://www.sse.com.cn/assortment/stock/list/share/",
-   "scope": "12 月 10 日读取交易所股票名录，2,318 个代码符合本页普通股规则，其中 681 个来自已收录样本。用于核对代码及证券简称。",
-   "asOf": "2026-12-10"
+   "scope": "12 月 11 日读取交易所股票名录，2,317 个代码符合本页普通股规则，其中 681 个来自已收录样本。用于核对代码及证券简称。",
+   "asOf": "2026-12-11"
   },
   {
    "id": "cn-list-sz",
    "kind": "exchange",
    "title": "深圳证券交易所 · 股票列表",
    "url": "https://www.szse.cn/market/product/stock/list/index.html",
-   "scope": "12 月 10 日读取交易所股票名录，2,906 个代码符合本页普通股规则，其中 1,103 个来自已收录样本。用于核对代码及证券简称。",
-   "asOf": "2026-12-10"
+   "scope": "12 月 11 日读取交易所股票名录，2,906 个代码符合本页普通股规则，其中 1,103 个来自已收录样本。用于核对代码及证券简称。",
+   "asOf": "2026-12-11"
   },
   {
    "id": "cn-list-bj",
    "kind": "exchange",
    "title": "北京证券交易所 · 股票列表",
    "url": "https://www.bse.cn/nq/listedcompany.html",
-   "scope": "11 月 20 日北交所名录有 356 只证券符合本页普通股规则。12 月 10 日名录接口返回 HTTP 403，当日另使用巨潮资讯披露代码表核对 84 只已收录样本的代码与简称。",
+   "scope": "11 月 20 日北交所名录有 356 只证券符合本页普通股规则。12 月 11 日名录接口返回 HTTP 403，当日另使用巨潮资讯披露代码表核对 84 只已收录样本的代码与简称。",
    "asOf": "2026-11-20"
   },
   {
@@ -32,8 +32,8 @@
    "kind": "other",
    "title": "巨潮资讯 · 信息披露证券代码与简称",
    "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
-   "asOf": "2026-12-10",
-   "scope": "12 月 10 日读取信息披露证券代码表，共 6,271 条，其中 362 条为 920 开头的 A 股。逐笔核对本页 84 个北交所样本，代码及简称均相符。北交所全市场名录沿用 11 月 20 日底表。"
+   "asOf": "2026-12-11",
+   "scope": "12 月 11 日读取信息披露证券代码表，共 6,271 条，其中 362 条为 920 开头的 A 股。逐笔核对本页 84 个北交所样本，代码及简称均相符。北交所全市场名录沿用 11 月 20 日底表。"
   },
   {
    "id": "cn-profiles",
@@ -425,7 +425,7 @@
    "title": "中证人工智能主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930713cons.xls",
    "scope": "指数代码 930713，完整样本 50 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-931071",
@@ -433,7 +433,7 @@
    "title": "中证人工智能产业指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931071cons.xls",
    "scope": "指数代码 931071，完整样本 50 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-931441",
@@ -441,7 +441,7 @@
    "title": "中证人工智能50指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931441cons.xls",
    "scope": "指数代码 931441，完整样本 50 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-931487",
@@ -449,7 +449,7 @@
    "title": "中证沪港深人工智能50指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931487cons.xls",
    "scope": "指数代码 931487，完整样本 50 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-931688",
@@ -457,7 +457,7 @@
    "title": "中证算力基础设施主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931688cons.xls",
    "scope": "指数代码 931688，完整样本 50 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-932359",
@@ -465,7 +465,7 @@
    "title": "中证国新国企人工智能主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932359cons.xls",
    "scope": "指数代码 932359，完整样本 40 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-932383",
@@ -473,7 +473,7 @@
    "title": "中证沪深港算力主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932383cons.xls",
    "scope": "指数代码 932383，完整样本 58 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-932438",
@@ -481,7 +481,7 @@
    "title": "中证科创创业机器人指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932438cons.xls",
    "scope": "指数代码 932438，完整样本 40 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-932456",
@@ -489,7 +489,7 @@
    "title": "中证科创创业人工智能指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
    "scope": "指数代码 932456，完整样本 50 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-932579",
@@ -497,7 +497,7 @@
    "title": "中证科创创业人工智能应用臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932579cons.xls",
    "scope": "指数代码 932579，完整样本 50 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-932610",
@@ -505,7 +505,7 @@
    "title": "中证人工智能应用软件臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932610cons.xls",
    "scope": "指数代码 932610，完整样本 50 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-932636",
@@ -513,7 +513,7 @@
    "title": "中证人工智能应用臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932636cons.xls",
    "scope": "指数代码 932636，完整样本 50 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-932644",
@@ -521,7 +521,7 @@
    "title": "中证科创创业人工智能应用软件臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932644cons.xls",
    "scope": "指数代码 932644，完整样本 49 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-932737",
@@ -529,7 +529,7 @@
    "title": "中证中银沪深港人工智能产业指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932737cons.xls",
    "scope": "指数代码 932737，完整样本 314 只。689009 为存托凭证，未计入 A 股普通股底表。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-950180",
@@ -537,7 +537,7 @@
    "title": "上证科创板人工智能指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
    "scope": "指数代码 950180，完整样本 30 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-950398",
@@ -545,7 +545,7 @@
    "title": "上证科创板人工智能应用臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950398cons.xls",
    "scope": "指数代码 950398，完整样本 30 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-csi-H30590",
@@ -553,7 +553,7 @@
    "title": "中证机器人指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
    "scope": "指数代码 H30590，完整样本 64 只。",
-   "asOf": "2026-12-09"
+   "asOf": "2026-12-10"
   },
   {
    "id": "cn-cni-970070",
@@ -591,9 +591,9 @@
    "id": "cn-fund-humn",
    "kind": "fund",
    "title": "Roundhill HUMN · 机器人主题持仓",
-   "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12092026.csv",
+   "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12102026.csv",
    "scope": "读取基金披露的全部持仓，按基金账户和沪深股票代码匹配到 7 只 A 股。基金配置是主题性关联依据。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-11"
   },
   {
    "id": "cn-co-000977",

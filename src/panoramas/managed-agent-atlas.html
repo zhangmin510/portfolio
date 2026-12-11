@@ -310,8 +310,8 @@
               <p data-label="状态与工具">内置工具、应用工具与 MCP。需显式挂载 Memory Store 才能跨会话保留资料。Deployments 可定时启动会话。12 月 9 日推出的异步工具测试版可让会话在等待工具时继续工作。自定义工具默认直接放行，涉及写入时可改为 always_ask，逐次确认。</p>
             </li>
             <li class="platform" data-mode="loop runtime">
-              <div><h3>Amazon Bedrock AgentCore</h3><div class="sources"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">版本记录</a><a href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-harness-generally-available/">正式发布</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html">Harness</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html">运行会话</a></div></div>
-              <p data-label="托管范围">AgentCore Harness 已正式可用，提供配置驱动的编排。Runtime 也可运行自带代码。12 月起新建运行时默认用 V2，从快照启动。存量运行时保留原版本，GovCloud（美国西部）新建仍用 V1。Rust SDK 支持 Runtime 与 Identity。</p>
+              <div><h3>Amazon Bedrock AgentCore</h3><div class="sources"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">版本记录</a><a href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-harness-generally-available/">正式发布</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html">Harness</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html">运行会话</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html#runtime-cpu-architecture">CPU 架构</a></div></div>
+              <p data-label="托管范围">AgentCore Harness 已正式可用，提供配置驱动的编排。Runtime 也可运行自带代码。12 月起新建运行时默认用 V2，从快照启动。存量运行时保留原版本，GovCloud（美国西部）新建仍用 V1。Rust SDK 支持 Runtime 与 Identity。用 CLI 新建 V2 微虚机时，默认选择 ARM64，也可用 <code>--cpu-configurations</code> 指定 x86_64。架构创建后固定，部署前要确认容器镜像和依赖包与之匹配。</p>
               <p data-label="状态与工具">隔离运行会话，可选 AgentCore Memory。工具可通过 Gateway、MCP 或内置浏览器和代码执行器接入。</p>
             </li>
             <li class="platform" data-mode="loop">
@@ -437,7 +437,7 @@
       <div class="wrap">
         <header class="section-header">
           <h2>来源与口径</h2>
-          <p>本次于 <time datetime="2026-12-10">2026 年 12 月 10 日</time> 复核 Claude、Google 和 AWS 的托管能力。地区、预览资格、数据保留、配额和计费应按目标部署核实。</p>
+          <p>本次于 <time datetime="2026-12-11">2026 年 12 月 11 日</time> 复核 Claude、Google 和 AWS 的托管能力。地区、预览资格、数据保留、配额和计费应按目标部署核实。</p>
         </header>
         <ul class="source-notes">
           <li><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude · 12 月 9 日工具更新</a></li>

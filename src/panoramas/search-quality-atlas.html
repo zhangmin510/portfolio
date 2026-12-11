@@ -2709,7 +2709,7 @@
           </div>
           <div class="pair-foot">
             <a class="plainlink" id="apiLink" href="#api">分享这组 API 对照 ↗</a
-            ><span>接口资料核对于 2026.12.10</span>
+            ><span>Exa 和 Perplexity 接口更新于 2026.12.11</span>
           </div>
           <p class="aside-note">
             收录原图的 22 款产品，并补入博查、智谱、Exa、Tavily
@@ -2901,7 +2901,7 @@
             <tbody id="histBody"></tbody>
           </table>
           <p class="aside-note">
-            资料截至 2026 年 12 月 10 日。灰度开放、正式上线、早期 SDK
+            资料截至 2026 年 12 月 11 日。灰度开放、正式上线、早期 SDK
             或公开研究分别注明。只有出处发布日期时会说明。较早的末条记录代表公开证据止于该处。
             以 Google 为例，<a href="https://blog.google/products-and-platforms/products/search/discovery-updates-insights/" target="_blank" rel="noopener noreferrer">12 月 1 日面板更新</a>后，站长可以看到 AI 搜索带来的点击和点击率。12 月 9 日才开放程序化读取。比如某页展示 800 次、收到 24 次点击，点击率为 3%。这个示例只能说明站点获得的访问，无法推出搜索引擎的市场份额。
           </p>
@@ -3629,7 +3629,7 @@
           <div id="sourceList" class="source-list"></div>
         </section>
         <footer class="end">
-          <span>中美搜索产品评测全景图 · 资料核对 2026.12.10</span><a href="#top">回到开头 ↑</a>
+          <span>中美搜索产品评测全景图 · 更新于 2026.12.11</span><a href="#top">回到开头 ↑</a>
         </footer>
       </div>
     </main>
@@ -5768,13 +5768,15 @@
             "status": "独立搜索 API",
             "service": "Perplexity Search API / Agent API",
             "scope": "Search API 检索公开网页，Agent API 可进一步搜索、读取来源并完成多步研究。",
-            "features": "支持多查询和域名过滤。Time Machine 可指定过去 365 天内的截止时点，仅搜索当时已由 Perplexity 保存的页面版本，适合用历史题做回测。",
-            "output": "POST /search 返回排序条目、标题、URL、相关正文片段及可用日期。Agent API 则返回综合答案和引文。",
+            "features": "Search API 支持多查询和域名过滤。Time Machine 可回查过去 365 天内已保存的网页快照。要展开折叠内容、点选日期或下载文件，可给 Agent API 加上 browser 工具。启用 Code Mode 后还可以用程序调用浏览器。",
+            "output": "POST /search 返回排序条目、标题、URL、相关正文片段及可用日期。Agent API 可返回综合答案和引文，浏览器操作逐次记为 mcp_call，容器用量记在 usage.sandbox。",
             "access": "用开发者 API key 调用。官方将旧 Sonar 端点的退役日定为 2026-09-27，原有问答集成应迁往 Agent API。",
             "contrast": "Brave LLM Context 可控制每个来源的 token 预算。Perplexity 的历史快照可以约束当时到底看得到哪些内容。按文章发布日期过滤无法重建修改前的正文。",
             "links": [
               ["Search API 快速入门", "https://docs.perplexity.ai/docs/search/quickstart"],
               ["Time Machine 的快照范围", "https://docs.perplexity.ai/docs/search/time-machine"],
+              ["浏览器操作与计费示例", "https://docs.perplexity.ai/docs/agent-api/tools/browser"],
+              ["Code Mode 与并行读取", "https://www.perplexity.ai/hub/blog/introducing-code-mode-in-the-agent-api"],
               ["Agent API 与 Sonar 迁移", "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/how-to"],
               ["Sonar 退役公告", "https://community.perplexity.ai/t/sonar-is-moving-to-the-agent-api/5802"]
             ],
@@ -5875,12 +5877,14 @@
             "status": "独立搜索 API",
             "service": "Exa Search / Contents",
             "scope": "开放网页，可聚焦公司、人物或学术出版物等类别。不同类别支持的过滤项有差异。",
-            "features": "用自然语言描述想找的页面。Search 可同时取相关原文片段、正文或摘要。已知 URL 时用 Contents，便于保留证据和后续分析。",
+            "features": "Exa 3.1 可用 objective 补充检索目的。Search 可同时取原文片段、正文或摘要。用 Decisions 给每条结果附上结构化问题的判断概率。已知 URL 时可用 Contents 读取。",
             "output": "results 含 URL 与标题。按请求可取 text、highlights、summary 或子页面，出版物类别还可含学术元数据。",
             "access": "使用 Exa API Key 调用 POST /search。要单独读取已知页面可调用 /contents。",
             "contrast": "同样要把原文交给自己的模型，Exa 可按论文、人物或公司聚焦检索，并指定 highlights。Tavily 则可一次请求同时带回搜索结果、抽取正文及可选答案。",
             "links": [
               ["Exa Search 参数与内容类别", "https://exa.ai/docs/reference/search"],
+              ["Exa 3.1 的时延和片段测试", "https://exa.ai/blog/exa-3-1"],
+              ["Decisions 的输入与输出", "https://exa.ai/docs/search/decisions"],
               ["Exa Contents", "https://exa.ai/docs/reference/get-contents"]
             ],
             "signature": "按论文、人物或公司聚焦检索，取相关原文段落。"
@@ -6265,15 +6269,17 @@
             "launchDate": "2022-12-07",
             "launchEvent": "Perplexity Ask 上线。创始人回顾，初版把 GPT-3.5 和 Bing 检索连接起来回答问题。",
             "launchUrl": "https://stripe.com/sessions/2024/a-blueprint-for-ai-acceleration",
-            "updateDate": "2026-12-03",
-            "updateEvent": "Agent API 新增 Code Mode。模型可以写一段脚本并行查询、读取多个来源，减少逐个调用工具所需的模型往返。",
-            "updateUrl": "https://www.perplexity.ai/hub/blog/introducing-code-mode-in-the-agent-api",
+            "updateDate": "2026-12-10",
+            "updateEvent": "Perplexity 为 Agent API 增加浏览器工具，可在网页中点击、填表、截图和下载文件。操作记录可在返回结果中逐条检查。日期取自官方更新日志的 RSS 发布时间。",
+            "updateUrl": "https://docs.perplexity.ai/docs/agent-api/tools/browser",
+            "updateExtraUrl": "https://docs.perplexity.ai/docs/resources/changelog/rss.xml",
             "updateKind": "API",
             "originType": "自建网页索引",
             "origin": "当前官方说明明确写明，Search API 运行在 Perplexity 自有索引上，用户产品也使用这个索引。初版曾接 Bing。模型供应商和检索索引是两层，其他垂直来源的占比未披露。",
             "originUrl": "https://www.perplexity.ai/api-platform/search-api",
-            "price": "独立 Search API 标准搜索每 1,000 次请求 5 美元，Fast Search 为 1 美元，均不另计 token。一请求最多 5 个 query，按一次请求收费。Agent API 另计模型与工具费用。",
-            "priceUrl": "https://www.perplexity.ai/api-platform/search-api",
+            "price": "独立 Search API 每千次成功请求标准版 5 美元，Fast Search 1 美元。每次最多 5 个查询，不计 token。Agent API 的浏览器按容器使用时间收费，每 20 分钟 0.03 美元，不足 20 分钟按一段计。例如同一容器用 21 分钟，容器费为 0.06 美元。点击和截图不按次收费，模型 token 另计。",
+            "priceUrl": "https://docs.perplexity.ai/docs/getting-started/pricing",
+            "priceExtraUrl": "https://docs.perplexity.ai/docs/agent-api/tools/browser",
             "forms": ["网页结果", "生成答案", "深度研究", "正文读取"],
             "priceType": "按量",
             "consumerPrice": "个人版有免费入口和更高用量的 Pro、Max 订阅。免费版的模型与高级功能受额度限制，个人订阅与 API 单独使用。",
@@ -6380,9 +6386,9 @@
             "launchDate": "2023-04-21",
             "launchEvent": "前身 Metaphor 开放搜索 API Beta。搜索引擎网页在 2022 年 11 月已上线，此处按开发者接口开放日计。",
             "launchUrl": "https://searchrights.org/systems/metaphor-systems.html",
-            "updateDate": "2026-12-02",
-            "updateEvent": "Exa Decisions 允许在搜索请求中附带结构化判断题，按结果返回选择或分值的概率，代码可以直接消费。",
-            "updateUrl": "https://exa.ai/docs/changelog",
+            "updateDate": "2026-12-10",
+            "updateEvent": "Exa 3.1 新增 objective 参数。按厂商测试，Lite 的搜索时延中位数从 408 降至 134 毫秒，第 95 百分位从 1,298 降至 501 毫秒。Auto 的两项数值分别从 1,378 降至 843、从 3,617 降至 2,006 毫秒。这里统计单次搜索，完整任务还要算上模型生成等耗时。",
+            "updateUrl": "https://exa.ai/blog/exa-3-1",
             "updateKind": "API",
             "launchExtraUrl": "https://exa.ai/blog/announcing-series-b",
             "originType": "自建网页索引",
@@ -7704,7 +7710,7 @@
           const from = Date.UTC(y, (m || 1) - 1, d || 1);
           return [from, d ? from : m ? Date.UTC(y, m, 0) : Date.UTC(y, 11, 31)];
         }
-        const histEnd = Date.UTC(2026, 11, 10);
+        const histEnd = Date.UTC(2026, 11, 11);
         function drawHistory(rows) {
           const recent = get("histZoom").value === "recent";
           const start = Date.UTC(recent ? 2025 : 1994, 0, 1);
@@ -7823,7 +7829,7 @@
           ],
           pricing: [
             "个人端与开发者价格",
-            "核对日为 2026-12-10。价格按原地区、币种、套餐与计量单位列示。一次提问可能发起多次检索，生成、阅读或推理 token 也可能单独收费。商务定价与未公开价格保留原样。",
+            "2026-12-10 核对各项价格，12 月 11 日复核 Exa 和 Perplexity。价格按原地区、币种、套餐与计量单位列示。一次提问可能发起多次检索，生成、阅读或推理 token 也可能单独收费。商务定价与未公开价格保留原样。",
           ],
         };
         const marketQuery = new URLSearchParams(location.search);

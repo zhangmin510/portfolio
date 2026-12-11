@@ -174,7 +174,7 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft
 @media(max-width:480px){.lane-grid{grid-template-columns:1fr;padding:15px;gap:25px}.lane-head{min-height:110px;padding:16px}.lane-head strong{font-size:21px}.lane-top{margin-bottom:8px}.lane-head small{font-size:11px}.map-group{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;min-height:0;padding:12px}.group-title{grid-column:1 / -1;font-size:14px;margin-bottom:6px}.project-chip .chip-name{font-size:11px}.project-chip{min-height:36px;padding:7px}.map-bottom span{max-width:65%}.detail-title{font-size:32px}.hero h1{font-size:40px}}
 
   </style>
-<meta name="description" content="AI 大模型与智能体评测行业交互全景图，支持赛道、方向、项目三层下钻，收录 40 个代表基准、框架与平台。">
+<meta name="description" content="AI 大模型与智能体评测行业交互全景图，支持赛道、方向、项目三层下钻，收录 41 个代表基准、框架与平台。">
 <script src="/panoramas/vendor/chart.umd.min.js"></script>
 <script>if(typeof Chart!=='undefined') Chart.defaults.animation = false;</script>
 <!-- portfolio-nav:start --><style>
@@ -209,13 +209,13 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
  <header class="topbar"><button class="mobile-toggle" onclick="toggleSidebar()" aria-label="打开导航"><span data-icon="menu"></span></button><div class="topbar-label"><span data-icon="compass"></span>AI 研究 / 行业图谱</div><div class="top-actions"><label class="searchbox"><span data-icon="search"></span><span class="sr-only">搜索项目、赛道或关键词</span><input id="globalSearch" type="search" placeholder="搜索项目、赛道或关键词…" autocomplete="off"><kbd>/</kbd></label><button class="quiet-button" onclick="showMethod()"><span data-icon="info"></span>阅读指南</button></div></header>
  <div class="viz-menu"><button class="viz-menu-toggle" onclick="toggleMenu()" aria-label="页面工具" aria-expanded="false" aria-controls="vizMenuDropdown"><span data-icon="more"></span></button><div class="viz-menu-dropdown" id="vizMenuDropdown"><button onclick="cycleTheme()"><span id="themeIcon" data-icon="sun"></span><span id="themeLabel">切换深色模式</span></button><button onclick="downloadHTML()"><span data-icon="download"></span>下载 HTML</button><button onclick="downloadImage()"><span data-icon="image"></span>导出当前页 PNG</button><button onclick="window.print()"><span data-icon="print"></span>打印 / 另存 PDF</button></div></div>
  <main class="content" id="main-content" tabindex="-1">
-  <section class="hero animate" aria-labelledby="pageTitle"><div><div class="eyebrow">THE AI EVALUATION LANDSCAPE</div><h1 id="pageTitle">AI 评测行业全景</h1><p>从模型能力到真实任务，探索大模型与智能体的评测生态。<br>点击赛道，逐层深入，找到每一种能力的衡量方式。</p></div><div class="hero-stats" aria-label="图谱收录规模"><div class="hero-stat"><strong class="mono" id="domainCount">06</strong><span>核心赛道</span></div><div class="hero-stat"><strong class="mono" id="groupCount">18</strong><span>细分方向</span></div><div class="hero-stat"><strong class="mono" id="itemCount">40</strong><span>代表项目</span></div></div></section>
+  <section class="hero animate" aria-labelledby="pageTitle"><div><div class="eyebrow">THE AI EVALUATION LANDSCAPE</div><h1 id="pageTitle">AI 评测行业全景</h1><p>从模型能力到真实任务，探索大模型与智能体的评测生态。<br>点击赛道，逐层深入，找到每一种能力的衡量方式。</p></div><div class="hero-stats" aria-label="图谱收录规模"><div class="hero-stat"><strong class="mono" id="domainCount">06</strong><span>核心赛道</span></div><div class="hero-stat"><strong class="mono" id="groupCount">18</strong><span>细分方向</span></div><div class="hero-stat"><strong class="mono" id="itemCount">41</strong><span>代表项目</span></div></div></section>
   <div class="route-line"><nav class="breadcrumb" id="breadcrumb" aria-label="当前位置"></nav><div class="depth-steps" id="depthSteps" aria-label="下钻层级"></div></div>
   <section id="view" aria-label="评测行业图谱"></section>
-  <footer class="footer"><span>EVAL ATLAS / 2026.12　·　研究分类与项目选编，非市场份额排名</span><button onclick="showMethod()">40 个项目 · 官方页面 / 原始论文来源 <span aria-hidden="true">↗</span></button></footer>
+  <footer class="footer"><span>EVAL ATLAS / 2026.12　·　研究分类与项目选编，非市场份额排名</span><button onclick="showMethod()">41 个项目 · 官方页面 / 原始论文来源 <span aria-hidden="true">↗</span></button></footer>
  </main>
 </div>
-<dialog class="dialog" id="methodDialog" aria-labelledby="methodTitle"><div class="row between"><span class="eyebrow">A GUIDE TO EXPLORING</span><button class="icon-button" onclick="document.getElementById('methodDialog').close()" aria-label="关闭阅读指南"><span data-icon="close"></span></button></div><h2 id="methodTitle">一张地图，三层深入。</h2><p>图谱按“评什么”和“如何评”组织 AI 评测生态。由全景进入赛道、细分方向，再到具体项目，保留完整探索路径。</p><div class="dialog-route"><div><b>00</b>行业全景</div><div><b>01</b>核心赛道</div><div><b>02</b>细分方向</div><div><b>03</b>项目详情</div></div><p><strong>如何阅读</strong></p><ul><li>点击赛道标题逐层下钻，点击项目名称可直接打开详情。</li><li>点击上方路径可返回任意层级；浏览器前进、后退同样有效。</li><li>按 / 搜索名称、机构、关键词；收藏仅保存在当前浏览器。</li><li>图谱与目录视图可切换，目录支持项目类型和赛道筛选。</li></ul><p><strong>内容与口径</strong></p><p>本页精选 6 条赛道、18 个方向和 40 个代表项目，并非穷尽式名录。分类、适用场景和阅读提醒为编辑归纳；项目介绍附官方站点、官方文档或原始论文。数量仅表示本图收录规模，不表示市场规模、份额或排名。</p><p>本页不提供实时模型分数。比较结果前，应固定基准版本、提示词、工具环境、采样与运行预算；具体方法以所链接的来源为准。</p><p class="subtle">资料核对 2026-12-10 · 核心浏览与下钻支持离线；外部来源及 PNG 导出所用组件需要联网。</p></dialog>
+<dialog class="dialog" id="methodDialog" aria-labelledby="methodTitle"><div class="row between"><span class="eyebrow">A GUIDE TO EXPLORING</span><button class="icon-button" onclick="document.getElementById('methodDialog').close()" aria-label="关闭阅读指南"><span data-icon="close"></span></button></div><h2 id="methodTitle">一张地图，三层深入。</h2><p>图谱按“评什么”和“如何评”组织 AI 评测生态。由全景进入赛道、细分方向，再到具体项目，保留完整探索路径。</p><div class="dialog-route"><div><b>00</b>行业全景</div><div><b>01</b>核心赛道</div><div><b>02</b>细分方向</div><div><b>03</b>项目详情</div></div><p><strong>如何阅读</strong></p><ul><li>点击赛道标题逐层下钻，点击项目名称可直接打开详情。</li><li>点击上方路径可返回任意层级；浏览器前进、后退同样有效。</li><li>按 / 搜索名称、机构、关键词；收藏仅保存在当前浏览器。</li><li>图谱与目录视图可切换，目录支持项目类型和赛道筛选。</li></ul><p><strong>内容与口径</strong></p><p>本页精选 6 条赛道、18 个方向和 41 个代表项目，并非穷尽式名录。分类、适用场景和阅读提醒为编辑归纳；项目介绍附官方站点、官方文档或原始论文。数量仅表示本图收录规模，不表示市场规模、份额或排名。</p><p>本页不提供实时模型分数。比较结果前，应固定基准版本、提示词、工具环境、采样与运行预算；具体方法以所链接的来源为准。</p><p class="subtle">资料核对 2026-12-11 · 核心浏览与下钻支持离线；外部来源及 PNG 导出所用组件需要联网。</p></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sr-only" id="announcement" aria-live="polite"></div>
 <noscript><p style="padding:24px">请启用 JavaScript，以浏览可交互的评测图谱。</p></noscript>
@@ -789,6 +789,28 @@ var DATA = [
               "语音",
               "音频",
               "多任务"
+            ]
+          },
+          {
+            "id": "voice-arena-asr",
+            "name": "Voice Arena · 语音转写",
+            "type": "基准",
+            "owner": "Voice Arena",
+            "description": "用多种英语口音的录音核对转写，分别测整句的词错误率和人名、地名等实体的准确率。",
+            "metrics": [
+              "词错误率 WER",
+              "实体准确率",
+              "分口音结果"
+            ],
+            "method": "同组语音分别做实时和批量转写 → 核对词及实体 → 比较各口音子集",
+            "use": "给语音客服选型时，单独检查姓名和地点是否听对。",
+            "note": "Google 12 月 10 日公布的七种英语口音汇总中，实时与批量 WER 分别为 6.1% 和 6.0%，实体准确率均为 72.7%。两个指标的分母不同。",
+            "url": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=4",
+            "tags": [
+              "实时转写",
+              "语音识别",
+              "口音",
+              "实体准确率"
             ]
           }
         ]
