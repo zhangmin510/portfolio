@@ -1,7 +1,7 @@
 {
   "version": 1,
   "basePath": "/panoramas/",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "vendors": [
     {
       "file": "chart.umd.min.js",
@@ -16,6 +16,28 @@
     }
   ],
   "pages": [
+    {
+      "slug": "llm-train-infer-pipeline",
+      "title": "大模型训练与推理全流程",
+      "subtitle": "每个环节卡在算力、显存还是带宽？",
+      "description": "沿 11 个环节查看 2026 年的创新和瓶颈，用三个估算器核对训练时长、decode 屋顶线和 KV 显存，对照中美模型、芯片与约束。",
+      "category": "模型与训练",
+      "tags": [
+        "预训练",
+        "强化学习",
+        "Prefill",
+        "Decode",
+        "KV cache",
+        "HBM",
+        "Rubin",
+        "昇腾",
+        "中美对比"
+      ],
+      "source": "src/panoramas/llm-train-infer-pipeline.html",
+      "updatedAt": "2026-12-12",
+      "updateSummary": "新上线：截至 2026-12-12，覆盖 DeepSeek V4、Kimi K3、GPT-6、Gemini 4、Rubin、Groq 3 LPU、TPU 8 与昇腾 950。",
+      "sourceSha256": "7ffcb74fdd2acfe3d48440c4d9839cc61abf8b6be2fddc29a265c99dbf314e8a"
+    },
     {
       "slug": "child-health",
       "title": "0–18 岁儿童常见病速查",

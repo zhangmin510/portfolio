@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大模型训练推理全流程</title>
+<meta name="claude:search" content="一页交互式讲解：2026 年末大模型从数据、预训练、强化学习到 prefill、decode、KV 缓存与服务编排的全流程。点击路线图上的站点查看每个环节受算力、显存容量、显存带宽、互联等哪类限制，以及 2026 年的创新与进展；附瓶颈热力图、训练时长 / decode 屋顶线 / KV 缓存三个估算器、中美模型与芯片对照、时间线和来源。外观像一张测绘地图，品红路线串起各环节。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf2,#0d1c24);--land:light-dark(#fbfbf2,#0f232c);--sea:light-dark(#bfe3ee,#143a4a);--sea2:light-dark(#a6d6e6,#10303d);
+--ink:light-dark(#13242e,#e4eef1);--mute:light-dark(#4b5d66,#a2b6bd);--line:light-dark(#dcd8c4,#27495a);
+--card:light-dark(#ffffff,#12303c);--brown:light-dark(#a8551b,#e39a5e);--mag:light-dark(#d6127e,#ff5aac);--blue:light-dark(#1b6e8c,#6cc8e4);--onmag:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sea{background:var(--sea)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:800;margin:0 0 10px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration-color:var(--mag);text-underline-offset:3px}
+small,.mute{color:var(--mute)}
+.lede{font-size:17px;max-width:70ch}
+.tldr{margin:16px 0 8px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 28px}
+.tldr li{padding-left:16px;position:relative;font-size:15.5px}
+.tldr li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--mag)}
+.asof{font-size:13px;color:var(--mute);margin:10px 0 0}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;padding:8px 12px;border-radius:20px;border:1px solid var(--line);text-decoration:none;font-size:14px;background:var(--card)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:980px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:981px){#map figure{position:sticky;top:76px}}
+body:has(>.portfolio-navigation[data-placement="page"])>nav.scroll{top:44px}
+@media(min-width:981px){body:has(>.portfolio-navigation[data-placement="page"]) #map figure{top:120px}}
+:root:has(>body>.portfolio-navigation[data-placement="page"]){scroll-padding-top:116px}
+figure{margin:0}
+#route{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:var(--land)}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+#route .rg{font-size:20px;font-weight:800;fill:var(--ink)}#route .sn{font-size:14px;font-weight:700;fill:var(--ink)}#route .ss{font-size:12px;fill:var(--mute)}
+#route .rt{fill:none;stroke:var(--mag);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}#route .fy{stroke-dasharray:2 9}
+#roof .ax{font-size:11px;fill:var(--mute)}#roof .pl{font-size:12px;font-weight:700;fill:var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin:0 3px 0 8px;border:2.5px solid}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px}
+.panel h2{font-size:26px;margin-bottom:4px}
+.ptag{font-size:13px;color:var(--mute);margin-bottom:10px}
+.cb{display:grid;grid-template-columns:5.2em minmax(0,1fr) 1.8em;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+.tr{height:9px;background:var(--line);border-radius:5px;overflow:hidden}
+.fi{height:100%;background:var(--mag);border-radius:5px}
+.cb.k .fi{background:var(--brown)}.cb.w .fi{background:var(--blue)}
+.news{list-style:none;padding:0;margin:0}
+.news li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;border-radius:4px;margin-right:6px;border:1px solid var(--ink);vertical-align:1px}
+.t-新{background:var(--mag);border-color:var(--mag);color:var(--onmag)}
+.t-治理{background:var(--brown);border-color:var(--brown);color:#fff}
+.t-进展{border-color:var(--blue);color:var(--blue)}
+.t-推断{border-style:dashed;color:var(--mute);border-color:var(--mute)}
+.who{font-size:12px;color:var(--mute);margin-right:6px}
+sup{line-height:0}
+.cite{font-size:11px;text-decoration:none;color:var(--mag);margin-left:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
+.two div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.two b{display:block;font-size:13px;margin-bottom:2px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+select,input[type=number]{min-height:44px;width:100%;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+input[type=range]{width:100%;accent-color:var(--mag);min-height:44px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14.5px}
+thead th{font-size:13px;color:var(--mute);font-weight:700}
+#mx{min-width:560px}
+#mx th[scope=row]{position:sticky;left:0;background:var(--card);white-space:nowrap;font-size:14px;cursor:pointer}
+#mx th[scope=row] small{display:block;font-weight:400;font-size:12px}
+#mx td{text-align:center;vertical-align:middle;font-size:13px;padding:6px 4px;border:2px solid var(--card);cursor:pointer}
+#mx thead th{text-align:center}
+.mxbox{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.h0{background:transparent;color:var(--mute)}
+.h1{background:color-mix(in srgb,var(--mag) 18%,transparent)}
+.h2{background:color-mix(in srgb,var(--mag) 45%,transparent)}
+.h3{background:var(--mag);color:var(--onmag);font-weight:700}
+td.up::after{content:"↑";font-weight:800;margin-left:2px}
+#mx tr.on th[scope=row]{color:var(--mag)}
+.colnotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 24px;margin-top:16px;font-size:14px}
+.colnotes p{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{font-size:19px;margin-top:0}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.out b.big{font-size:26px;display:block;line-height:1.2;color:var(--mag)}
+.formula{font-size:13.5px;color:var(--mute);margin-top:10px}
+#roof{width:100%;height:230px;display:block;margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:12px 0}
+.fig{border-top:3px solid var(--ink);padding-top:8px}
+.fig b{font-size:34px;line-height:1.1;display:block}
+.fig.cn b{color:var(--mag)}
+.fig span{font-size:14px}
+.gapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.bars .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bars .trk{height:16px;background:var(--line);border-radius:4px;overflow:hidden}
+.bars .bar{height:100%;background:var(--blue)}
+.bars .row.cn .bar{background:var(--mag)}
+.bars .row.na .trk{background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.2em 3.2em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.tl time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.tl .k{font-size:12px;border:1px solid var(--line);border-radius:4px;text-align:center;height:22px;line-height:20px}
+.tl .k.中{background:var(--mag);color:var(--onmag);border-color:var(--mag)}
+.tl .k.治理{background:var(--brown);color:#fff;border-color:var(--brown)}
+.tl .k.芯片{border-color:var(--blue);color:var(--blue)}
+ol.src{padding-left:2.2em;font-size:14px}
+ol.src li{margin:5px 0}
+ol.src li:target{background:color-mix(in srgb,var(--mag) 15%,transparent)}
+.lim li{margin:6px 0}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:600px){
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.2em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.8em;margin-inline-start:-7.2em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}
+.tl li{grid-template-columns:6.4em minmax(0,1fr)}.tl .k{display:none}
+.bars .row{grid-template-columns:7.5em minmax(0,1fr) 5.4em}
+.fld{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!-- portfolio-nav:start --><style>
+.portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
+.portfolio-navigation a,.portfolio-navigation summary{box-sizing:border-box;color:inherit;text-decoration:none;font:inherit;cursor:pointer;letter-spacing:normal}
+.portfolio-navigation>a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;padding:0 5px}
+.portfolio-navigation a:hover{text-decoration:underline;text-underline-offset:4px}
+.portfolio-navigation :focus-visible{outline:2px solid #41836a;outline-offset:3px}
+.portfolio-navigation details{position:relative;margin:0;padding:0;border:0;background:none}
+.portfolio-navigation summary{display:list-item;min-height:40px;align-content:center;white-space:nowrap;padding:0 5px}
+.portfolio-navigation details>div{position:absolute;right:0;top:100%;width:min(300px,calc(100vw - 24px));max-height:65dvh;overflow:auto;padding:14px;background:#fff;color:#34483f;border:1px solid #cad7ce;border-radius:12px;box-shadow:0 12px 36px #172d2626;z-index:10000;text-align:left}
+.portfolio-navigation details a{display:block;padding:9px 10px;min-height:38px;border-radius:5px;white-space:normal}
+.portfolio-navigation details strong{display:block;padding:7px 10px;font-size:11px;color:#65796e}
+.portfolio-navigation[data-placement="page"]{position:sticky;top:0;z-index:10000;justify-content:flex-end;min-height:44px;padding:0 18px;background:#f8fbf8;color:#34483f;border-bottom:1px solid #cad7ce}
+.portfolio-navigation .portfolio-title{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%;font-weight:600}
+@media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
+@media print{.portfolio-navigation{display:none}}
+
+body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
+body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
+body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
+</style><!-- portfolio-nav:end --></head>
+<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">大模型训练与推理全流程</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/minimind-nanochat-panorama/">MiniMind × nanochat</a><a href="https://zhangmin.name/panoramas/video-generation-atlas/">视频生成模型全景图</a><a href="https://zhangmin.name/panoramas/open-model-finetuning-atlas/">开源模型微调全景</a><strong>其他网站</strong><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
+
+<header class="band sea">
+<div class="wrap">
+<h1>训练拼算力，推理拼带宽：2026 年末的大模型全流程</h1>
+<p class="lede">从数据到上线共 11 个环节，各自卡在不同的硬件约束上。2026 年的创新大多是在绕开其中一个约束。</p>
+<ul class="tldr">
+<li><b>训练</b>：预训练卡算力、互联和电力。RL 的 rollout 本质是推理，卡在 decode 带宽和环境供给上。</li>
+<li><b>推理</b>：prefill 卡算力，decode 卡显存带宽，长上下文卡显存容量。硬件开始按阶段拆成不同芯片。</li>
+<li><b>模型</b>：中国开源旗舰几乎都换了注意力结构，厂商称 1M 上下文的成本降到上一代的几分之一。</li>
+<li><b>中美</b>：中国最硬的约束是 HBM（2026 年约差 73 倍）和制程。美国的新约束是电力、内存紧缺和下半年的安全降速。</li>
+</ul>
+<p class="asof">截至 2026-12-12。数字都附来源，厂商自报的数字单独标注，推断标为 [推断]。</p>
+</div>
+</header>
+
+<nav class="scroll" aria-label="章节">
+<a href="#map">流程路线图</a><a href="#matrix">瓶颈矩阵</a><a href="#calc">三个估算器</a><a href="#gap">中美约束</a><a href="#models">模型对照</a><a href="#chips">芯片对照</a><a href="#timeline">2026 时间线</a><a href="#limits">局限与待核实</a><a href="#sources">来源</a>
+</nav>
+
+<section class="band" id="map">
+<div class="wrap mapgrid">
+<figure>
+<svg id="route" role="img" aria-label="大模型全流程路线图：训练 6 站，经发布到推理 5 站，每站标出主瓶颈"></svg>
+<figcaption>点击站点查看详情。站点颜色表示主瓶颈：<span class="dot" style="border-color:var(--mag)"></span>算力<span class="dot" style="border-color:var(--brown)"></span>显存容量<span class="dot" style="border-color:var(--blue)"></span>显存带宽<span class="dot" style="border-color:var(--ink)"></span>其他（数据、互联、治理）</figcaption>
+</figure>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+</section>
+
+<section class="band sea" id="matrix">
+<div class="wrap">
+<h2>瓶颈矩阵：decode 卡带宽，预训练卡算力和互联，RL 什么都缺</h2>
+<p class="lede">每格的强弱是按机制和 2026 年公开数据做的判断 [推断]，不是测量值。切到“叠加中国约束”后，算力、显存容量、显存带宽三列整体上调一档，原因见表下说明。点击一行可以在上方路线图里打开这一站。</p>
+<div class="seg" role="group" aria-label="视角">
+<button id="mx-gen" aria-pressed="true">通用</button><button id="mx-cn" aria-pressed="false">叠加中国约束</button>
+</div>
+<div class="mxbox scroll"><table id="mx"></table></div>
+<div class="colnotes" id="colnotes"></div>
+</div>
+</section>
+
+<section class="band" id="calc">
+<div class="wrap">
+<h2>三个估算器：用公式核对“算力、带宽、显存”各卡在哪</h2>
+<p class="lede">只用于判断量级。这些估算忽略了注意力 FLOPs、通信、调度和 KV 读取。每个估算器下方都给出公式和一个可以手算的例子。</p>
+<div class="cards">
+
+<div class="card" id="c-train">
+<h3>训练要多久（算力）</h3>
+<div class="seg" role="group" aria-label="训练预设"><button id="tp-v3">DeepSeek V3（可核对）</button><button id="tp-v4">V4-Pro（假设集群）</button></div>
+<div class="fld">
+<div><label for="t-n">激活参数（十亿）</label><input type="number" id="t-n" min="1" step="1" value="37"></div>
+<div><label for="t-d">训练 token（万亿）</label><input type="number" id="t-d" min="0.1" step="0.1" value="14.8"></div>
+<div><label for="t-chip">芯片与精度（稠密峰值）</label><select id="t-chip"></select></div>
+<div><label for="t-cnt">芯片数</label><input type="number" id="t-cnt" min="1" step="1" value="2048"></div>
+<div><label for="t-mfu">MFU（%）</label><input type="number" id="t-mfu" min="1" max="90" step="1" value="33"></div>
+</div>
+<div class="out" id="t-out"></div>
+<p class="formula">总算力 C ≈ 6 × 激活参数 N × token 数 D；时长 = C ÷（芯片数 × 峰值 × MFU）。例：DeepSeek V3 是 6 × 37e9 × 14.8e12 ≈ 3.29e24 FLOP。按 2,048 张卡、BF16 峰值 989 TF、MFU 33% 计算，约 57 天、约 280 万卡时，和官方公布的 278.8 万 H800 小时一致<sup><a class="cite" href="#src-dsv3">*</a></sup>。V4-Pro 的集群规模未公开，预设值是假设。</p>
+</div>
+
+<div class="card" id="c-dec">
+<h3>Decode 为什么卡带宽（屋顶线）</h3>
+<div class="fld">
+<div><label for="d-chip">芯片</label><select id="d-chip"></select></div>
+<div><label for="d-model">模型</label><select id="d-model"></select></div>
+</div>
+<label for="d-b">并发 batch（同时解码的序列数）：<b id="d-bv">64</b></label>
+<input type="range" id="d-b" min="0" max="13" step="1" value="6">
+<svg id="roof" role="img" aria-label="屋顶线图：横轴为算术强度，纵轴为可达算力，标出稠密层与路由专家所在位置"></svg>
+<div class="out" id="d-out"></div>
+<p class="formula">拐点 I* = 峰值算力 ÷ 显存带宽。decode 时稠密层的算术强度 ≈ 2 × batch ÷ 每参数字节数（FP4 为 0.5，FP8 为 1）。路由专家每个只分到 batch × k/E 个 token，强度再降 E/k 倍。强度低于 I* 时受带宽限制。例：Rubin 是 50 PF ÷ 22 TB/s ≈ 2,273 FLOP/字节，FP4 稠密层要 batch ≈ 568 才到拐点；Kimi K3 的路由专家要乘 896/16 = 56，约 3.2 万。</p>
+</div>
+
+<div class="card" id="c-kv">
+<h3>长上下文吃多少显存（容量）</h3>
+<div class="fld">
+<div><label for="k-arch">注意力结构</label><select id="k-arch"></select></div>
+<div><label for="k-len">上下文长度</label><select id="k-len"></select></div>
+<div><label for="k-seq">并发序列数</label><input type="number" id="k-seq" min="1" max="4096" step="1" value="8"></div>
+<div><label for="k-prec">KV 精度</label><select id="k-prec"><option value="2">BF16（2 字节）</option><option value="1">FP8（1 字节）</option></select></div>
+<div><label for="k-chip">对比芯片</label><select id="k-chip"></select></div>
+</div>
+<div class="out" id="k-out"></div>
+<p class="formula">KV 字节 ≈ 层数 × 每层每 token 存的元素数 × 字节数 × 长度 × 并发。例：GQA 70B 是 80 层 × 2（K、V）× 8 头 × 128 维 × 2 字节 = 320 KiB/token，1M token（1,048,576）约 344 GB，超过一张 Rubin 的 288 GB。MLA 每层只存 512+64 维。Kimi K3 的 KDA 层是定长状态，按 96 头 × 128×128、BF16 估算，约 0.22 GB/序列 [推断]。V4 一项按厂商“1M 时为 V3.2 的 10%”折算 [推断]。</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="band sea" id="gap">
+<div class="wrap">
+<h2>中美约束对照：美国缺电和内存，中国缺 HBM 和制程</h2>
+<div class="gapgrid">
+<div>
+<h3>美国：规模的上限在电力、内存和安全节奏</h3>
+<div class="figs" id="fig-us"></div>
+</div>
+<div>
+<h3>中国：单卡与 HBM 落后，靠系统规模和算法补</h3>
+<div class="figs" id="fig-cn"></div>
+</div>
+</div>
+<h3>中国侧的补偿手段</h3>
+<ul id="cn-comp"></ul>
+</div>
+</section>
+
+<section class="band" id="models">
+<div class="wrap">
+<h2>模型对照：中国开源旗舰公开架构，美国闭源旗舰公开发布方式</h2>
+<div class="seg" role="group" aria-label="筛选"><button id="mf-all" aria-pressed="true">全部</button><button id="mf-us" aria-pressed="false">美国</button><button id="mf-cn" aria-pressed="false">中国</button></div>
+<div class="scroll"><table class="stack" id="mt"></table></div>
+</div>
+</section>
+
+<section class="band sea" id="chips">
+<div class="wrap">
+<h2>芯片对照：HBM4 让带宽涨了近 3 倍，SRAM 路线再高约 7 倍</h2>
+<div class="seg" role="group" aria-label="指标"><button id="cm-bw" aria-pressed="true">显存带宽</button><button id="cm-cap" aria-pressed="false">显存容量</button><button id="cm-pf" aria-pressed="false">低精度峰值</button></div>
+<div class="bars" id="cbars"></div>
+<p class="mute" id="cnote" style="font-size:13px"></p>
+<div class="scroll"><table class="stack" id="ct"></table></div>
+</div>
+</section>
+
+<section class="band" id="timeline">
+<div class="wrap">
+<h2>2026 时间线：上半年比架构，下半年比安全节奏</h2>
+<ul class="tl" id="tl"></ul>
+</div>
+</section>
+
+<section class="band sea" id="limits">
+<div class="wrap">
+<h2>局限与待核实</h2>
+<ul class="lim">
+<li>闭源模型（GPT-6、Gemini 4、Claude 5.x、Muse）不公开参数、架构、token 数和硬件。页面上这些格子要么空着，要么标为 [推断]。</li>
+<li>很多效率数字是厂商自报，未见独立复现，例如 KDA 6.3×、MSA 9.7× / 15.6×、Qwen3.5 19×、ICMS 5×、K3 的 AttnRes +25% 和 2.5× 扩展效率。</li>
+<li>瓶颈矩阵和“中国约束”是按机制做的推断。估算器忽略了注意力 FLOPs、通信、KV 读取和调度。Rubin 的 50 PF 是 NVIDIA 的推理口径，B300 的 13.5 PF 取自 Epoch。</li>
+<li>以下是单一来源或未经确认的说法：GPT-6 Astra 约 1M 上下文；MiniMax M3 激活约 23B；路透称 GLM-5 全程用昇腾训练（智谱未确认）；V4-Pro 后训练用 910C（地方政府说法）。</li>
+<li>Grok 5 截至 2026 年 8 月未发布，12 月的状态未核实。Claude、GPT、GLM 在 12 月的最新小版本没有逐一核实。12 月的发布可能有遗漏。</li>
+<li>MI455X 的带宽有两个公开值：AMD 产品页写 23.3 TB/s，早期公布 19.6 TB/s。本页取 23.3 TB/s。</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>来源</h2>
+<p class="mute" style="font-size:14px">正文中的上标数字对应下列编号。来源类型：官方 / 厂商（有利益相关）/ 独立第三方 / 社区 / 单一来源。</p>
+<ol class="src" id="srcl"></ol>
+</div>
+</section>
+
+<footer class="band sea"><div class="wrap">截至 2026-12-12 整理，单文件离线页面，不含外部字体和图片。</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+const SRC=[
+['dsv3','DeepSeek-V3 技术报告（arXiv 2412.19437）','https://arxiv.org/abs/2412.19437','2024-12','官方论文'],
+['nv-v4','NVIDIA 技术博客：Build with DeepSeek V4 on Blackwell','https://developer.nvidia.com/blog/build-with-deepseek-v4-using-nvidia-blackwell-and-gpu-accelerated-endpoints','2026-04','厂商'],
+['rits-v4','NYU Shanghai RITS：DeepSeek Releases V4','https://rits.shanghai.nyu.edu/ai/deepseek-releases-v4-open-source-1-6t-moe-with-1m-context','2026-04','独立第三方'],
+['reg-v4','The Register：DeepSeek V4','https://www.theregister.com/2026/04/24/deepseek_v4/','2026-04-24','独立第三方'],
+['vb-v4','VentureBeat：DeepSeek V4 定价','https://venturebeat.com/technology/deepseek-v4-arrives-with-near-state-of-the-art-intelligence-at-1-6th-the-cost-of-opus-4-7-gpt-5-5','2026-04','独立第三方'],
+['scmp-v4','SCMP：华为与 DeepSeek 在 V4 上协作','https://www.scmp.com/tech/big-tech/article/3351349/huawei-deepseek-strengthen-chinas-ai-self-reliance-collaboration-v4-model','2026-04','独立第三方'],
+['th-910c',"Tom's Hardware：华为团队称用 910C 完成 V4-Pro 后训练",'https://www.tomshardware.com/uk/tech-industry/artificial-intelligence/huawei-led-team-claims-it-post-trained-deepseeks-1-6-trillion-parameter-models-on-ascend-910c-chips','2026','第三方转述（地方政府说法）'],
+['sa-k3','SemiAnalysis InferenceX：Kimi K3（模型卡镜像）','https://inferencex.semianalysis.com/model/kimi-k3','2026-07','独立第三方'],
+['bj-k3','北京市政府英文网：Kimi K3 发布','https://english.beijing.gov.cn/latest/news/202607/t20260718_4769700.html','2026-07-18','官方（政府）'],
+['dec-k3','The Decoder：Kimi K3 放出权重与技术报告','https://the-decoder.com/moonshot-ai-releases-kimi-k3-open-weights-and-infrastructure-after-shaking-up-the-frontier-model-race/','2026-07','独立第三方'],
+['ent-k3','Entrepreneur APAC：K3 约 2.5 倍效率','https://apac.entrepreneur.com/business-news/moonshots-kimi-k3-raises-stakes-in-chinas-open-weight-ai-race','2026-07','第三方转述厂商'],
+['qwen35','Alibaba Cloud 博客：Qwen3.5','https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894','2026-02-16','官方'],
+['vb-qwen','VentureBeat：Qwen3.5 解码速度与词表','https://venturebeat.com/technology/alibabas-qwen-3-5-397b-a17-beats-its-larger-trillion-parameter-model-at-a','2026-02','第三方转述厂商'],
+['glm5','GLM-5 技术报告（arXiv 2602.15763）','https://arxiv.org/abs/2602.15763','2026-02','官方论文'],
+['hf-glm5','Hugging Face 博客（mlabonne）：GLM-5','https://huggingface.co/blog/mlabonne/glm-5','2026-02','社区'],
+['caixin','财新：2026 年春节前后中国模型发布','https://www.caixinglobal.com/2026-02-16/alibaba-unveils-qwen35-plus-undercutting-gemini-3-pro-on-cost-102415320.html','2026-02-16','独立第三方'],
+['mm3','MiniMax 官方博客：MiniMax M3','https://minimax.io/blog/minimax-m3','2026-06-01','官方'],
+['aiw-mm3','AI Weekly：M3 稀疏注意力提速 9.7× / 15.6×','https://aiweekly.co/node/1832','2026','第三方转述厂商'],
+['nim-mm3','NVIDIA NIM：MiniMax-M3 模型卡','https://docs.api.nvidia.com/nim/reference/minimaxai-minimax-m3','2026-06','厂商'],
+['gpt56','OpenAI：Previewing GPT-5.6 Sol','https://openai.com/index/previewing-gpt-5-6-sol/','2026-06-26','官方'],
+['vf-gpt55','Voiceflow：GPT-5.5（Spud）于 2026-04-23 发布','https://www.voiceflow.com/blog/gpt-6-what-we-already-know-and-what-to-expect','2026','社区'],
+['astra','Constellation Research：GPT-6 Astra','https://www.constellationr.com/insights/news/openai-launches-gpt-6-astra','2026-09-03','独立第三方'],
+['ti-astra','Tech Insider：Astra 上下文与定价','https://tech-insider.org/openai-sobering-ai-models-enterprise-roadmap-2026/','2026-09','单一来源'],
+['gpt6','OpenAI：GPT-6 and Intelligent UI for everyone','https://openai.com/bg-BG/index/gpt-6-for-everyone/','2026-10-07','官方'],
+['g4','Google 博客：2026 年 11 月 AI 更新（Gemini 4）','https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/','2026-12-03','官方'],
+['g4card','Gemini 4 Carbon 模型卡','https://deepmind.google/models/model-cards/gemini-4-carbon/','2026-11-10','官方'],
+['fable5','Anthropic：Claude Fable 5 and Claude Mythos 5','https://www.anthropic.com/news/claude-fable-5-mythos-5','2026-06-09','官方'],
+['opus55','Anthropic：Claude Opus 5.5','https://anthropic.com/claude-opus-5-5','2026-09-22','官方'],
+['tc-opus55','TechCrunch：Opus 5.5 发布','https://techcrunch.com/2026/09/22/anthropic-releases-opus-5-5-with-lower-prices-and-fable-level-performance/','2026-09-22','独立第三方'],
+['pace1','NYU Shanghai RITS：Amodei 呼吁 Pace the Frontier','https://rits.shanghai.nyu.edu/ai/amodei-calls-to-pace-the-frontier-altman-and-musk-agree/','2026-09-12','独立第三方'],
+['gcn-anth','GCN：Anthropic 推迟下一代模型预训练','https://gcn.com/anthropic-delays-next-claude-model/23710/','2026-12-03','独立第三方'],
+['hns-oai','Help Net Security：OpenAI 暂停 RL 训练两周','https://www.helpnetsecurity.com/2026/08/19/openai-model-safety-updates/','2026-08-19','独立第三方'],
+['ap-oai','AP / OPB：OpenAI 暂停最强模型训练','https://www.opb.org/article/2026/09/29/openai-delays-latest-model-over-security-concerns/','2026-09-29','独立第三方'],
+['tnw-oai','TNW：OpenAI 安全监控约 20% 算力开销','https://thenextweb.com/news/openai-20-percent-compute-overhead-safety-monitoring','2026-08','独立第三方'],
+['muse','TechCrunch：Meta 发布 Muse Wonder','https://techcrunch.com/2026/10/12/meta-releases-its-first-frontier-model-muse-wonder','2026-10-12','独立第三方'],
+['grok5','Aireiter：Grok 5 已知信息','https://aireiter.com/blog/grok-5-what-we-know-so-far','2026-08','社区 / 单一来源'],
+['th-rubin',"Tom's Hardware：Vera Rubin NVL72（CES 2026）",'https://tomshardware.com/pc-components/gpus/nvidia-launches-vera-rubin-nvl72-ai-supercomputer-at-ces-promises-up-to-5x-greater-inference-performance-and-10x-lower-cost-per-token-than-blackwell-coming-2h-2026','2026-01','独立第三方'],
+['hpc-rubin','HPCwire：Rubin NVFP4 训练约 3.5×','https://www.hpcwire.com/2026/01/05/nvidia-says-rubin-will-deliver-5x-ai-inference-boost-over-blackwell/','2026-01-05','独立第三方'],
+['tpu-rubin','TechPowerUp：Rubin 架构细节（Blackwell 8 TB/s）','https://www.techpowerup.com/350947/','2026-07-21','独立第三方'],
+['gcn-rubin','GCN：Vera Rubin 开始出货','https://gcn.com/nvidia-vera-rubin-chips-begin-shipping/20421/','2026-08-04','独立第三方'],
+['th-groq',"Tom's Hardware：200 亿美元 Groq 交易产出首颗芯片",'https://www.tomshardware.com/tech-industry/semiconductors/nvidias-20-billion-groq-deal-produces-its-first-chip','2026-03','独立第三方'],
+['nv-lpx','NVIDIA：Groq 3 LPX 产品页','https://www.nvidia.com/en-eu/data-center/lpx/','2026','厂商'],
+['ieee-lpu','IEEE Spectrum：Groq 3 LPU','https://spectrum.ieee.org/amp/nvidia-groq-3-2676218078','2026-03','独立第三方'],
+['th-cpx',"Tom's Hardware：Rubin CPX 移出路线图",'https://tomshardware.com/pc-components/gpus/nvidia-removes-rubin-cpx-accelerators-from-its-roadmap-groq-3-lpus-take-center-stage-as-cpx-is-removed','2026-03','独立第三方'],
+['reg-lpx','The Register：LPX 与 AWS Trainium3 + Cerebras','https://www.theregister.com/2026/03/16/nvidia_lpx_groq_3/','2026-03-16','独立第三方'],
+['sr-gtc','StorageReview：GTC 2026（Dynamo 1.0）','https://www.storagereview.com/cs/news/nvidia-gtc-2026-rubin-gpus-groq-lpus-vera-cpus-and-what-nvidia-is-building-for-trillion-parameter-inference','2026-03-16','独立第三方'],
+['nv-icms','NVIDIA 新闻稿：BlueField-4 推理上下文存储','https://nvidianews.nvidia.com/news/nvidia-bluefield-4-powers-new-class-of-ai-native-storage-infrastructure-for-the-next-frontier-of-ai','2026-01-05','厂商'],
+['tt-icms','TechTarget：ICMS 预计 2H 2026 出货','https://www.techtarget.com/searchstorage/news/366637161/Nvidias-new-KV-cache-makes-waves-in-enterprise-storage','2026-01','独立第三方'],
+['g-tpu8','Google 博客：第八代 TPU','https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/','2026-04','官方'],
+['th-tpu8',"Tom's Hardware：TPU 8t / 8i 规格",'https://www.tomshardware.com/tech-industry/semiconductors/google-splits-its-tpu-into-two-chips-for-the-first-time-with-training-and-inference-variants','2026-04','独立第三方'],
+['gc-tpu','Google Cloud TPU 页面','https://cloud.google.com/tpu','2026','官方'],
+['amd-mi400','AMD Instinct MI400 系列页面','https://www.amd.com/en/products/accelerators/instinct/mi400.html','2026','厂商'],
+['fn-amd','Fierce Network：AMD Advancing AI 2026','https://fierce-network.com/cloud/amd-launches-full-stack-ai-compute-agentic-era','2026','独立第三方'],
+['h100','NVIDIA H100 产品页','https://www.nvidia.com/en-us/data-center/h100/','2023','厂商'],
+['llama3','Meta Llama 3 70B 配置文件','https://huggingface.co/meta-llama/Meta-Llama-3-70B/blob/main/config.json','2024','官方'],
+['hw-key','华为全联接大会 2025 徐直军主题演讲（昇腾路线图）','https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech','2025-09','官方路线图'],
+['tn-hc26','TechNode：华为全联接大会 2026','https://technode.com/?p=198842','2026-09','独立第三方'],
+['mwl-ts950','Mobile World Live：TaiShan 950 统一内存池','https://www.mobileworldlive.com/?p=513726','2026','第三方转述厂商'],
+['ep-hw',"Epoch AI：Huawei's roadmap to 2031",'https://epoch.ai/publications/huaweis-roadmap-to-2031','2026-09-24','独立第三方'],
+['ep-hor','Epoch AI：华为和林格尔数据中心与中国算力差距','https://epoch.ai/publications/huawei-horinger-china-compute-gap','2026-11-06','独立第三方'],
+['ep-dc','Epoch AI：AI 数据中心（功率纪录约 10 个月翻倍）','https://epoch.ai/topics/data-centers','2026-11','独立第三方'],
+['reg-h200','The Register：H200 对华出口与 25% 分成','https://www.theregister.com/2025/12/22/nvidia_flog_h200s_china/','2025-12-22','独立第三方'],
+['th-h200',"Tom's Hardware：美商务部称 H200 对华零销售",'https://www.tomshardware.com/tech-industry/u-s-commerce-secretary-says-nvidia-still-hasnt-sold-any-h200-ai-gpus-to-china-chinese-government-is-blocking-imports-in-an-attempt-to-push-domestic-semiconductor-industry','2026','独立第三方'],
+['bt-h200','Bloomberg Tax：NVIDIA 首批 H200 售往中国','https://news.bloombergtax.com/international-trade/nvidia-steps-back-into-china-market-with-first-h200-chip-sales','2026-08-26','独立第三方'],
+['nvfp4','NVIDIA：Pretraining LLMs with NVFP4（arXiv 2509.25149）','https://arxiv.org/abs/2509.25149','2026-03（v2）','厂商论文'],
+['nv-4bit','NVIDIA Research：Pushing Intelligence to 4-bit','https://research.nvidia.com/labs/eai/blogs/pushing-intelligence-to-4-bit/','2026-06-29','厂商'],
+['sa-rl','SemiAnalysis：RL Systems, Mind the Gap','https://newsletter.semianalysis.com/p/rl-systems-mind-the-gap-matching','2026-06-16','独立第三方'],
+['rollart','ROLLART（OSDI 2026，港科大 / 阿里）','https://www.usenix.org/system/files/osdi26-gao.pdf','2026','论文'],
+['syn','Demystifying Synthetic Data in LLM Pre-training（arXiv 2510.01631）','https://arxiv.org/abs/2510.01631','2025-10','论文'],
+['databound','Generating Pretraining Tokens from Organic Data（arXiv 2605.17849）','https://arxiv.org/abs/2605.17849','2026-05','论文'],
+['bs-mem','Business Standard：AI 耗尽内存供给','https://www.business-standard.com/technology/tech-news/ai-memory-shortage-hbm-ram-prices-surge-nvidia-micron-samsung-126011100109_1.html','2026','独立第三方'],
+['ieee-mem','IEEE Spectrum：内存短缺何时结束','https://spectrum.ieee.org/dram-shortage','2026','独立第三方']
+];
+const IDX={};SRC.forEach((s,i)=>IDX[s[0]]=i+1);
+const cite=a=>a&&a.length?'<sup>'+a.map(k=>`<a class="cite" href="#src-${k}">${IDX[k]||'?'}</a>`).join('')+'</sup>':'';
+
+const BN=[
+{k:'cmp',n:'算力',d:'矩阵乘法吞吐（FLOPs）',us:'Rubin 单卡 50 PF FP4（推理口径）；GW 级园区。',cn:'↑ 昇腾 950 的运算性能约为 H100 的一半，SMIC 停在 5–7nm 级。',cs:['th-rubin','ep-hw']},
+{k:'cap',n:'显存容量',d:'HBM 装得下多少权重、激活、KV',us:'单卡 288–432 GB HBM4，机架 20–31 TB。',cn:'↑ 2026 年 NVIDIA 可用 HBM 约为华为的 73 倍。',cs:['th-rubin','amd-mi400','ep-hw']},
+{k:'bw',n:'显存带宽',d:'每秒能从显存读多少字节',us:'HBM4 达 22–23 TB/s；LPU 用 SRAM 到 150 TB/s。',cn:'↑ 950DT 为 4 TB/s，约为 Rubin 的 1/5.5。',cs:['th-rubin','nv-lpx','hw-key']},
+{k:'net',n:'互联',d:'卡间/机间通信、all-to-all、权重同步',us:'NVL72 机架内 260 TB/s。',cn:'≈ 以超节点弥补：Atlas 950 SuperPoD 8,192 NPU、16.3 PB/s。',cs:['th-rubin','hw-key']},
+{k:'data',n:'数据/环境',d:'高质量 token、标注、RL 环境与奖励',us:'不公开数据配方。',cn:'≈ [推断] 无系统性差异；开源报告公开更多配方。',cs:[]},
+{k:'pwr',n:'电力/规模',d:'数据中心功率、集群可靠性',us:'单数据中心功率纪录约每 10 个月翻倍。',cn:'≈ 电力较宽裕，但同样功率只能支撑美国领先设施约 40% 的算力。',cs:['ep-dc','ep-hor']},
+{k:'gov',n:'安全治理',d:'安全门槛、出口管制带来的停顿',us:'2026 下半年 OpenAI、Anthropic 先后暂停或推迟训练。',cn:'≈ 进口芯片受中美双方限制；未见公开的安全降速。',cs:['ap-oai','gcn-anth','th-h200']}
+];
+const LV=['—','低','中','高'];
+const MAINC={cmp:'var(--mag)',cap:'var(--brown)',bw:'var(--blue)'};
+
+const ST=[
+{id:'data',side:'train',short:'数据',name:'数据准备',main:'数据',mk:'data',bn:[1,0,0,0,3,0,1],
+what:'抓取、清洗、去重网页、代码、书籍等语料并确定配比，再用模型改写生成合成数据。2026 年的旗舰模型普遍把图像、视频、UI 截图一起放进预训练语料。',
+why:'高质量自然文本的增长跟不上算力的增长，瓶颈从“算力不够”变成了“有效 token 不够”。合成数据要靠推理生成，所以也会消耗算力。',
+news:[
+{t:'进展',w:'通用',x:'合成改写已经是标准做法。对照实验显示，在大数据预算下，用约 1/3 改写数据加 2/3 网页原文，达到同样的 loss 可以快 5–10 倍。只用改写数据并不会更快。',s:['syn']},
+{t:'新',w:'通用',x:'研究者认为前沿预训练正在从“算力受限”转为“数据受限”，开始研究如何从有限的有机数据里生成更多有效 token。',s:['databound']},
+{t:'进展',w:'中',x:'公开的数据量：DeepSeek V4 预训练超过 32T token（另有报道为 33T），GLM-5 基座用了 27T token。',s:['rits-v4','reg-v4','glm5']},
+{t:'新',w:'中',x:'Qwen3.5 从头联合训练文本、图像、视频和 UI 截图，是原生多模态模型。词表从 150k 扩到 250k。',s:['qwen35','vb-qwen']}],
+cn:'发布开源权重和技术报告，公开 token 数和部分配方。',us:'闭源实验室不公开数据量和配比，外界只能推断。'},
+{id:'pretrain',side:'train',short:'预训练',name:'预训练',main:'算力',mk:'cmp',bn:[3,2,1,3,2,3,2],
+what:'在数十万亿 token 上做下一个 token 预测，得到基座模型。主流做法是 MoE（稀疏专家）加数据、张量、流水线、专家四种并行，在万卡到十万卡的集群上训练数周到数月。',
+why:'总算力约等于 6 × 激活参数 × token 数，所以首先受 FLOPs 限制。MoE 的专家并行要做 all-to-all 通信，互联是第二个瓶颈。集群越大，故障率和电力越决定有效训练时间（goodput）。',
+news:[
+{t:'新',w:'中',x:'DeepSeek V4 的 MoE 专家权重用 FP4 训练，其余参数用 FP8，优化器换成 Muon。它还用 mHC（流形约束超连接）稳定超深 MoE 里的残差信号。',s:['rits-v4','reg-v4']},
+{t:'进展',w:'美',x:'NVIDIA 的 NVFP4 预训练配方在 12B 模型、10T token 上与 FP8 基线几乎持平（MMLU-Pro 62.58 对 62.62）。Rubin 单卡 NVFP4 训练算力 35 PF，约为 Blackwell 的 3.5 倍。',s:['nvfp4','hpc-rubin']},
+{t:'新',w:'中',x:'Kimi K3 引入 Attention Residuals，厂商称训练效率提高约 25%，额外成本不到 2%。LatentMoE 有 896 个专家，每个 token 激活 16 个。Muon 按注意力头分别优化（Per-Head Muon）。厂商称算力转化为性能的效率约为 K2 的 2.5 倍。',s:['sa-k3','ent-k3']},
+{t:'进展',w:'美',x:'集群规模：GPT-6 Astra 在德州 Stargate 用 10 万+ GPU 训练。TPU 8t 单个 superpod 有 9,600 颗芯片和 2 PB 共享 HBM，goodput 目标在 97% 以上。',s:['astra','g-tpu8']},
+{t:'进展',w:'通用',x:'单个 AI 数据中心的电力容量纪录约每 10 个月翻一倍。xAI Colossus 2 的算力约为华为和林格尔数据中心的 14 倍。',s:['ep-dc','ep-hor']},
+{t:'新',w:'中',x:'国产芯片上的训练：路透称 GLM-5 全程用昇腾训练，智谱未确认。深圳市政府称，华为团队用至少 1,000 颗昇腾 910C 完成了 V4-Pro 的全参数后训练。',s:['hf-glm5','th-910c']},
+{t:'治理',w:'美',x:'Anthropic 把下一代模型的预训练从 11 月推迟到 2027 年 1 月（至少 6 周），用这段时间加强权重安全和对齐。',s:['gcn-anth']}],
+cn:'受 HBM 和制程限制，更依赖算法提效（FP4、稀疏注意力、Muon）和超节点堆规模，并开始把部分训练迁到昇腾上。',us:'比拼集群规模和电力：10 万卡级 GPU 集群、TPU superpod、GW 级园区。2026 年下半年又多了安全“降速”。'},
+{id:'mid',side:'train',short:'中期训练',name:'中期训练与长上下文',main:'显存',mk:'cap',bn:[2,3,1,2,2,1,0],
+what:'在预训练后段用高质量数据做“退火”，加大代码、数学、推理和 agent 轨迹的比例，同时把上下文从几十 K 扩到 1M。',
+why:'标准注意力的计算量随长度平方增长，长序列的激活显存会暴涨。一条序列必须切到多张卡上（context parallel），这又增加了互联压力。',
+news:[
+{t:'新',w:'中',x:'2026 年的中国开源旗舰普遍支持 1M 上下文，各家用的注意力不同。DeepSeek V4 用 CSA+HCA 混合压缩注意力，在 1M 时单 token FLOPs 为 V3.2 的 27%，KV 为 10%。',s:['rits-v4']},
+{t:'新',w:'中',x:'Kimi K3 的 93 层里有 69 层是 KDA 线性注意力，只有 24 层保留 Gated MLA 全注意力。',s:['sa-k3']},
+{t:'新',w:'中',x:'MiniMax M3 改用 MSA 块稀疏注意力（M2 曾经回到全注意力）。Qwen3.5 用 Gated DeltaNet 线性注意力加稀疏 MoE。',s:['mm3','aiw-mm3','qwen35']},
+{t:'进展',w:'中',x:'GLM-5 采用 DeepSeek 提出的 DSA 稀疏注意力，降低长上下文的训练和推理成本。',s:['glm5']},
+{t:'进展',w:'美',x:'Gemini 4 Carbon 支持输入加输出共 1M token。闭源厂商没有公开注意力结构。',s:['g4card']}],
+cn:'把注意力结构作为主要创新公开发布。各家路线不同：稀疏、线性混合、压缩。',us:'上下文同样到了 1M 级，但结构不公开。[推断] 更多依靠更大的 HBM 和 scale-up 域来承担。'},
+{id:'sft',side:'train',short:'SFT',name:'SFT 与冷启动',main:'数据',mk:'data',bn:[1,1,1,1,3,0,1],
+what:'用指令数据、长思维链样本和工具调用格式做监督微调，让模型先学会按格式思考和调用工具，作为后面 RL 的起点。',
+why:'这一步算力占比小，难点在数据：专家标注很贵，长 CoT 和 agent 轨迹往往要用更强的模型生成或筛选。',
+news:[
+{t:'新',w:'中',x:'Kimi K3 从 SFT 阶段开始做量化感知训练（MXFP4 权重、MXFP8 激活），模型发布时就是 4-bit。',s:['sa-k3']},
+{t:'新',w:'美',x:'闭源模型开始用护栏拦截“前沿 LLM 开发”类请求。Opus 5.5 遇到这类任务时会交给旧模型处理。',s:['opus55']},
+{t:'推断',w:'通用',x:'[推断] 闭源模型限制这类请求后，“用强模型生成 SFT 数据”的门槛会变高，对依赖蒸馏的团队影响更大。',s:[]}],
+cn:'公开大量 SFT/RL 配方和开源数据，从 SFT 起就为低比特部署做准备。',us:'不公开配方，并用产品护栏防止模型被用来训练别的模型。'},
+{id:'rl',side:'train',short:'强化学习',name:'强化学习（RLVR / Agentic RL）',main:'带宽/环境',mk:'bw',bn:[2,2,3,2,3,2,3],
+what:'循环三步：rollout（模型生成答案或做多轮操作）、打分（验证器、裁判模型或沙箱环境）、更新策略（GRPO 类算法）。2026 年的重点是多轮 agent 任务：写代码、用工具、操作电脑。',
+why:'rollout 本质上是推理，大部分时间卡在 decode 的显存带宽上。长尾轨迹会让其他 GPU 空等。每轮还要把新权重同步给推理引擎（互联），并准备大量可验证任务和沙箱（数据和环境，常跑在 CPU 集群上）。',
+news:[
+{t:'进展',w:'通用',x:'有分析认为，RL 的效果像预训练一样随训练时长对数线性提升，但成本很高，所以系统效率决定了能负担多少 RL。',s:['sa-rl']},
+{t:'新',w:'通用',x:'异步 RL 已经是必需：同步执行浪费太多算力。做法是允许策略有一定陈旧度（有上限），以此换取吞吐。',s:['sa-rl']},
+{t:'新',w:'中',x:'阿里的 ROLLART（OSDI 2026）把 prefill 重的任务放到算力型 GPU、decode 重的放到带宽型 GPU、环境放到 CPU 集群，在 3,000+ GPU 上训练了数千亿参数的 MoE。',s:['rollart']},
+{t:'新',w:'美',x:'硬件开始为 RL 单独设计：Google 官方把 TPU 8i 定位为针对推理和强化学习优化的芯片。',s:['gc-tpu']},
+{t:'治理',w:'美',x:'OpenAI 8 月暂停部署向模型的 RL 训练两周，并搁置了最大的一次前沿 RL 运行；9 月又暂停了最强模型的训练和评测。新的安全监控约占 20% 的算力。',s:['hns-oai','ap-oai','tnw-oai']}],
+cn:'开源的 RL 框架和系统论文多，重点是异步和异构分离。',us:'RL 算力投入最大。但 2026 年下半年因 agent 安全事件出现暂停，RL 成了治理约束最集中的阶段。'},
+{id:'eval',side:'train',short:'评测发布',name:'评测、安全与发布',main:'安全治理',mk:'gov',bn:[2,1,1,0,2,0,3],
+what:'做能力评测、红队、对齐测试和外部评估，然后决定用什么护栏、开放给谁、定什么价格。',
+why:'红队和评测本身要消耗大量推理算力。2026 年起，安全门槛和监管直接决定了发布节奏。',
+news:[
+{t:'进展',w:'美',x:'OpenAI 为 GPT-5.6 投入了 70 万+ A100 等效 GPU 小时做自动化红队，专门寻找通用越狱方法。',s:['gpt56']},
+{t:'新',w:'美',x:'同一个底模配不同护栏，分级发布：Fable 5（公开）和 Mythos 5（只给 Glasswing 合作方）是同一个模型。GPT-6 Astra 先开放给受邀客户。',s:['fable5','astra']},
+{t:'新',w:'美',x:'Fable 5 和 Mythos 5 在 6 月 12 日因美国商务部出口管制暂停访问，7 月 1 日恢复。',s:['fable5']},
+{t:'新',w:'美',x:'安全路由：Opus 5.5 发布时就带护栏，敏感的网络安全任务交给 Opus 4.8 处理。发布前由 METR 等外部机构评估。',s:['opus55','tc-opus55']}],
+cn:'以开放权重加低价快速发布为主，发布当天就提供国产芯片适配。',us:'发布前的外部评测、分级访问和护栏路由已成常态，部分发布因安全或监管推迟。'},
+{id:'quant',side:'infer',short:'量化部署',name:'量化与部署准备',main:'显存容量',mk:'cap',bn:[1,3,2,1,1,0,0],
+what:'把训练好的权重压到 FP8 或 FP4，选定切分方式（张量并行、专家并行），编译算子，确定需要多大的超节点。',
+why:'先要“装得下”（显存容量），再看每个 token 要读多少字节（显存带宽）。4-bit 让两者都减半，但需要量化感知训练来保住精度。',
+news:[
+{t:'新',w:'中',x:'原生低比特发布：Kimi K3 用 MXFP4 权重（32 个值一组）加 MXFP8 激活，注意力和共享专家等部分仍保留高精度。DeepSeek V4 的专家同样是 FP4。',s:['sa-k3','reg-v4']},
+{t:'进展',w:'美',x:'NVFP4 让每 16 个值共享一个 FP8（E4M3）缩放因子，再加一个 FP32 的张量级缩放，比 MXFP4 的 2 的幂缩放更精细。',s:['nv-4bit']},
+{t:'进展',w:'美',x:'TPU 8t 原生支持 FP4，用来缓解显存带宽瓶颈。',s:['th-tpu8']},
+{t:'进展',w:'中',x:'K3 共 2.8T 参数，4-bit 下权重约 1.4 TB。官方建议在 64 个以上加速器的超节点上部署。',s:['sa-k3']}],
+cn:'开放权重直接以 4-bit 形态发布，同时提供 NVIDIA 和昇腾两套部署方案。',us:'推理栈自研，不公开量化细节。硬件侧主推 NVFP4 和原生 FP4。'},
+{id:'prefill',side:'infer',short:'Prefill',name:'Prefill（处理输入）',main:'算力',mk:'cmp',bn:[3,1,1,1,0,1,0],
+what:'一次性处理整段 prompt（包括工具结果、文档和代码库），写出 KV cache，并生成第一个 token。',
+why:'整段输入一起做矩阵乘法，算术强度高，主要受算力限制。上下文很长时，注意力的平方项开始占主导。',
+news:[
+{t:'进展',w:'中',x:'稀疏注意力直接降低了长 prompt 的成本。MiniMax M3 称 1M 上下文的 prefill 比 M2 快 9.7 倍；DeepSeek V4 在 1M 时单 token FLOPs 为 V3.2 的 27%。',s:['aiw-mm3','rits-v4']},
+{t:'新',w:'美',x:'NVIDIA 2025 年提出的 GDDR7 长上下文芯片 Rubin CPX，在 GTC 2026 上从路线图消失了，改用 Groq 3 LPU 加速 decode。',s:['th-cpx','th-groq']},
+{t:'新',w:'中',x:'华为昇腾 950PR 专为 prefill 和推荐场景设计，配低成本的自研 HBM（HiBL 1.0），2026 年 Q1 推出。',s:['hw-key']},
+{t:'新',w:'美',x:'AWS 的组合方案：Trainium3 处理 prompt，Cerebras WSE-3 负责低延迟生成。',s:['reg-lpx']}],
+cn:'从模型结构上削减 prefill 计算量（稀疏注意力），硬件上用专门的 prefill 芯片（950PR）。',us:'异构分工：GPU 或 Trainium 做 prefill，SRAM 芯片（LPU、Cerebras）做 decode。'},
+{id:'decode',side:'infer',short:'Decode',name:'Decode（逐 token 生成）',main:'显存带宽',mk:'bw',bn:[1,2,3,2,0,2,0],
+what:'每次只生成一个 token，每一步都要把激活的权重和全部 KV cache 从显存读一遍。推理模型和 agent 的长输出，时间主要花在这里。',
+why:'每步只算很少的 token，算术强度约为 2 × batch ÷ 每参数字节数，远低于芯片屋顶线的拐点，所以受显存带宽限制。MoE 让每个专家分到的 token 更少，更难把算力用满（见估算器）。',
+news:[
+{t:'新',w:'美',x:'NVIDIA 通过 200 亿美元的交易获得 Groq 技术。Groq 3 LPU 每颗有 500 MB SRAM、带宽 150 TB/s，作为 Rubin 的 decode 协处理器。LPX 机架装 256 颗，计划 2026 年 Q3 出货。',s:['th-groq','nv-lpx']},
+{t:'进展',w:'美',x:'HBM 代际跃升：Rubin 的 HBM4 带宽 22 TB/s（Blackwell 约 8 TB/s）；AMD MI455X 有 432 GB、23.3 TB/s；TPU 8i 有 288 GB、8.6 TB/s，片上 SRAM 加到 384 MB。',s:['th-rubin','tpu-rubin','amd-mi400','th-tpu8']},
+{t:'新',w:'中',x:'华为昇腾 950DT 面向 decode 和训练，配自研 HiZQ 2.0 HBM，144 GB、4 TB/s，2026 年 Q4 推出。DeepSeek V4 发布当天就适配了昇腾，同时表示吞吐要等 950 超节点规模出货后才能缓解。',s:['hw-key','scmp-v4']},
+{t:'进展',w:'中',x:'线性和稀疏注意力加快了长上下文 decode（均为厂商自报）：Kimi KDA 在 1M 时最高快 6.3 倍；MiniMax M3 快 15.6 倍；Qwen3.5 在 256K 时的 decode 速度是 Qwen3-Max 的 19 倍。',s:['sa-k3','aiw-mm3','vb-qwen']},
+{t:'成熟',w:'通用',x:'PD 分离加大规模专家并行已是标配。V4 发布当天，SGLang 和 vLLM 就提供了跨 100+ GPU 的 PD 分离部署方案。',s:['nv-v4']}],
+cn:'在模型侧压缩 KV 和注意力。国产 HBM 带宽约为 Rubin 的 1/5.5，靠更多芯片和超节点弥补。',us:'花钱买带宽：HBM4、SRAM 型 decode 芯片（LPU）和更大的 scale-up 域。'},
+{id:'kv',side:'infer',short:'KV 缓存',name:'KV cache 与上下文存储',main:'显存容量',mk:'cap',bn:[1,3,2,2,0,1,0],
+what:'保存已处理 token 的 K 和 V，后续 token 就不用重算。多轮 agent 会话还要跨请求、跨机器复用这些上下文。',
+why:'KV 大小随上下文长度和并发数线性增长。1M 上下文时，GQA 类模型单条序列的 KV 就可能超过一整张 GPU 的 HBM（见估算器），只能压缩、外放到 CPU 内存或 SSD，或者重算。',
+news:[
+{t:'新',w:'美',x:'NVIDIA 推出 ICMS（后改名 CMX）：BlueField-4 直接管理 NVMe，把 KV cache 做成 pod 级共享的上下文层。厂商称 tokens/s 和能效最高可提升 5 倍，2026 年下半年出货。',s:['nv-icms','tt-icms']},
+{t:'新',w:'中',x:'从模型结构上压缩 KV：DeepSeek V4 在 1M 时的 KV 只有 V3.2 的 10%；Kimi K3 只有 24 层的 KV 随长度增长，其余 KDA 层是定长状态。',s:['rits-v4','sa-k3']},
+{t:'新',w:'中',x:'华为 TaiShan 950 SuperPoD 的统一内存池最高 256 TB，配合上下文记忆存储使用。',s:['mwl-ts950']},
+{t:'进展',w:'通用',x:'内存紧缺推高了成本：SK hynix 称 2026 年产能已经全部被预订；SemiAnalysis 估计 HBM 约占封装后 GPU 成本的一半以上。',s:['bs-mem','ieee-mem']}],
+cn:'更偏模型侧压缩（MLA、稀疏或线性注意力），减少对 HBM 容量的依赖。',us:'更偏系统侧扩容：大容量 HBM4、NVMe 上下文层和机架级共享。'},
+{id:'serve',side:'infer',short:'服务编排',name:'服务编排与调度',main:'互联',mk:'net',bn:[1,1,1,3,0,3,2],
+what:'把 prefill、decode 和 KV 分到不同的机器上（PD 分离），做 batching 和专家并行，按任务难度选择推理档位，管理多 agent 并发，以及做安全路由。',
+why:'MoE 的 all-to-all 和 PD 之间的 KV 传输都依赖高速互联，scale-up 域越大越好。电力和每 token 成本决定了能服务多少用户。',
+news:[
+{t:'新',w:'美',x:'NVIDIA 在 GTC 2026 上发布了分布式推理调度框架 Dynamo 1.0。',s:['sr-gtc']},
+{t:'进展',w:'通用',x:'scale-up 域在扩大：Rubin NVL72 机架内 NVLink 共 260 TB/s；华为 Atlas 950 SuperPoD 有 8,192 颗 NPU，互联 16.3 PB/s；TPU 8i 改用 Boardfly 拓扑。',s:['th-rubin','hw-key','th-tpu8']},
+{t:'新',w:'通用',x:'推理档位和多 agent：DeepSeek V4 有 non-think、think-high、think-max 三档；GPT-5.6 新增 max 推理档和调用子 agent 的 ultra 模式；GPT-6 可以边思考边作答。',s:['rits-v4','gpt56','gpt6']},
+{t:'新',w:'美',x:'安全检查进入服务链路：OpenAI 在高风险时暂停生成，交给更大的推理模型复核；Anthropic 把被拦截的任务交给旧模型处理。',s:['gpt56','opus55']},
+{t:'进展',w:'中',x:'价格差距：DeepSeek V4-Pro 每百万 token 输入 $1.74、输出 $3.48，Flash 为 $0.14 / $0.28；Fable 5 为 $10 / $50。',s:['vb-v4','fable5']}],
+cn:'低价加开放权重推动外部部署，在昇腾超节点上做大规模专家并行。',us:'用 GPU 加专用 decode 芯片组成异构集群，在服务链路里叠加安全监控（有算力开销）。'}
+];
+
+let sel='decode',cnMode=false;
+
+/* ---------- route map ---------- */
+function wave(W,y,a,ph){let p=[];for(let x=0;x<=W+20;x+=20)p.push(x+','+(y+a*Math.sin(x/70+ph)).toFixed(1));return `<polyline points="${p.join(' ')}" fill="none" stroke="var(--brown)" stroke-opacity=".22" stroke-width="1.2"/>`}
+function drawRoute(){
+ const svg=$('#route');const W=Math.max(300,svg.clientWidth||svg.parentNode.clientWidth||360);
+ const tr=ST.filter(s=>s.side==='train'),inf=ST.filter(s=>s.side==='infer');
+ const pos={};let H,o=[];const wide=W>=620;
+ o.push('<defs><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient></defs>');
+ if(wide){
+  const pad=22,y1=118,y2=340,s1=196,s2=262;H=432;
+  tr.forEach((s,i)=>pos[s.id]=[pad+(W-2*pad)*(i+.5)/tr.length,y1]);
+  inf.forEach((s,i)=>pos[s.id]=[pad+(W-2*pad)*(i+.5)/inf.length,y2]);
+  o.push(`<rect width="${W}" height="${H}" fill="var(--land)"/>`);
+  [40,66,92,170].forEach((y,i)=>o.push(wave(W,y,6,i)));[288,392,414].forEach((y,i)=>o.push(wave(W,y,5,i+2)));
+  o.push(`<rect x="0" y="${s1}" width="${W}" height="${s2-s1}" fill="url(#seaG)"/>`);
+  o.push(`<text x="${pad}" y="44" class="rg">训练</text><text x="${W-pad}" y="${s2+40}" text-anchor="end" class="rg">推理</text>`);
+  const a=pos[tr[tr.length-1].id],b=pos[inf[0].id],sm=(s1+s2)/2;
+  o.push(`<path d="M${tr.map(s=>pos[s.id].join(',')).join(' L')}" class="rt"/>`);
+  o.push(`<path d="M${a.join(',')} C${W-8},${a[1]} ${W-8},${sm} ${W-70},${sm} L70,${sm} C8,${sm} 8,${b[1]} ${b.join(',')}" class="rt fy"/>`);
+  o.push(`<path d="M${inf.map(s=>pos[s.id].join(',')).join(' L')}" class="rt"/>`);
+  o.push(`<text x="${W/2}" y="${sm-9}" text-anchor="middle" class="ss">发布 → 部署</text>`);
+ }else{
+  const top=58,gap=60,lx=22,rx=W/2+20,mx=W/2-1;H=top+6*gap;
+  tr.forEach((s,i)=>pos[s.id]=[lx,top+i*gap+10]);inf.forEach((s,i)=>pos[s.id]=[rx,top+i*gap+10]);
+  o.push(`<rect width="${W}" height="${H}" fill="var(--land)"/>`);
+  [30,140,250,330].forEach((y,i)=>o.push(wave(W,y,5,i)));
+  o.push(`<rect x="${W/2-9}" y="0" width="16" height="${H}" fill="url(#seaG)"/>`);
+  o.push(`<text x="10" y="32" class="rg">训练</text><text x="${W/2+12}" y="32" class="rg">推理</text>`);
+  const a=pos[tr[tr.length-1].id],b=pos[inf[0].id];
+  o.push(`<path d="M${tr.map(s=>pos[s.id].join(',')).join(' L')}" class="rt"/>`);
+  o.push(`<path d="M${a.join(',')} C${a[0]},${H-6} ${mx},${H-6} ${mx},${a[1]-10} L${mx},${b[1]+12} C${mx},${b[1]} ${mx},${b[1]} ${b.join(',')}" class="rt fy"/>`);
+  o.push(`<path d="M${inf.map(s=>pos[s.id].join(',')).join(' L')}" class="rt"/>`);
+ }
+ ST.forEach(s=>{const[x,y]=pos[s.id];const on=s.id===sel;const col=MAINC[s.mk]||'var(--ink)';
+  const lab=wide?`<text x="${x}" y="${y+31}" text-anchor="middle" class="sn">${s.short}</text><text x="${x}" y="${y+48}" text-anchor="middle" class="ss">瓶颈：${s.main}</text>`
+   :`<text x="${x+17}" y="${y+1}" class="sn">${s.short}</text><text x="${x+17}" y="${y+18}" class="ss">瓶颈：${s.main}</text>`;
+  o.push(`<g data-st="${s.id}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${s.name}，主瓶颈${s.main}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?13:9.5}" fill="${on?'var(--mag)':'var(--land)'}" stroke="${on?'var(--mag)':col}" stroke-width="3.2"/>${lab}</g>`)});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=o.join('');
+}
+function pick(id,scroll){sel=id;drawRoute();renderPanel();renderMx();if(scroll)$('#map').scrollIntoView()}
+$('#route').addEventListener('click',e=>{const g=e.target.closest('[data-st]');if(g)pick(g.dataset.st)});
+$('#route').addEventListener('keydown',e=>{const g=e.target.closest('[data-st]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.st);const n=$(`#route [data-st="${g.dataset.st}"]`);if(n)n.focus()}});
+
+function renderPanel(){
+ const i=ST.findIndex(s=>s.id===sel),s=ST[i];
+ const bars=BN.map((c,j)=>{const v=s.bn[j];const cls=c.k==='cap'?' k':c.k==='bw'?' w':'';return `<div class="cb${cls}"><span>${c.n}</span><div class="tr"><div class="fi" style="width:${v/3*100}%"></div></div><span>${LV[v]}</span></div>`}).join('');
+ const news=s.news.map(n=>`<li><span class="tag t-${n.t}">${n.t}</span><span class="who">${n.w}</span>${n.x}${cite(n.s)}</li>`).join('');
+ const prev=ST[(i+ST.length-1)%ST.length],next=ST[(i+1)%ST.length];
+ $('#panel').innerHTML=`<h2>${s.name}</h2><p class="ptag">${s.side==='train'?'训练':'推理'}侧 · 主瓶颈：${s.main}</p><p>${s.what}</p><h3>受什么限制</h3>${bars}<p style="margin-top:10px;font-size:15px">${s.why}</p><h3>2026 年的创新与进展</h3><ul class="news">${news}</ul><div class="two"><div><b>中国侧</b>${s.cn}</div><div><b>美国侧</b>${s.us}</div></div><div class="nav2"><button id="p-prev">← ${prev.short}</button><button id="p-next">${next.short} →</button></div>`;
+ $('#p-prev').onclick=()=>pick(prev.id);$('#p-next').onclick=()=>pick(next.id);
+}
+
+/* ---------- matrix ---------- */
+function renderMx(){
+ const head='<thead><tr><th>阶段</th>'+BN.map(c=>`<th title="${c.d}">${c.n}</th>`).join('')+'</tr></thead>';
+ const body='<tbody>'+ST.map(s=>`<tr data-st="${s.id}" class="${s.id===sel?'on':''}"><th scope="row" tabindex="0">${s.short}<small>${s.side==='train'?'训练':'推理'}</small></th>`+s.bn.map((v,j)=>{let w=v,up=false;if(cnMode&&j<3&&v>0){w=Math.min(3,v+1);up=w>v}return `<td class="h${w}${up?' up':''}">${LV[w]}</td>`}).join('')+'</tr>').join('')+'</tbody>';
+ $('#mx').innerHTML=head+body;
+ $('#colnotes').innerHTML=BN.map(c=>`<p><b>${c.n}</b>：${c.d}。美国：${c.us} 中国：${c.cn}${cite(c.cs)}</p>`).join('');
+}
+$('#mx').addEventListener('click',e=>{const r=e.target.closest('tr[data-st]');if(r)pick(r.dataset.st,true)});
+$('#mx').addEventListener('keydown',e=>{const r=e.target.closest('tr[data-st]');if(r&&e.key==='Enter')pick(r.dataset.st,true)});
+function setMx(v){cnMode=v;$('#mx-gen').setAttribute('aria-pressed',!v);$('#mx-cn').setAttribute('aria-pressed',v);renderMx()}
+$('#mx-gen').onclick=()=>setMx(false);$('#mx-cn').onclick=()=>setMx(true);
+
+/* ---------- chips ---------- */
+const CH=[
+{id:'h100',n:'NVIDIA H100',v:'美',role:'2022 年基线',prec:'FP8',pf:1.979,cap:80,bw:3.35,mem:'HBM3',st:'在役',s:['h100']},
+{id:'b300',n:'NVIDIA B300',v:'美',role:'训练 / 推理',prec:'FP4',pf:13.5,cap:288,bw:8,mem:'HBM3e',st:'在役',s:['ep-hw','tpu-rubin']},
+{id:'rubin',n:'NVIDIA Rubin',v:'美',role:'训练 / 推理',prec:'FP4',pf:50,cap:288,bw:22,mem:'HBM4',st:'2026-07 起量产出货',s:['th-rubin','gcn-rubin']},
+{id:'mi455',n:'AMD MI455X',v:'美',role:'训练 / 推理',prec:'FP4',pf:40,cap:432,bw:23.3,mem:'HBM4',st:'2026 下半年出货',s:['amd-mi400','fn-amd']},
+{id:'tpu8t',n:'Google TPU 8t',v:'美',role:'训练',prec:'FP4',pf:12.6,cap:216,bw:6.528,mem:'HBM3e',st:'2026 年内推出',s:['th-tpu8']},
+{id:'tpu8i',n:'Google TPU 8i',v:'美',role:'推理 / RL',prec:'FP4',pf:10.1,cap:288,bw:8.601,mem:'HBM3e + 384 MB SRAM',st:'2026 年内推出',s:['th-tpu8','gc-tpu']},
+{id:'lpu',n:'NVIDIA Groq 3 LPU',v:'美',role:'decode 协处理',prec:'FP8',pf:1.2,cap:0.5,bw:150,mem:'片上 SRAM',st:'计划 2026 Q3',s:['nv-lpx','ieee-lpu','th-groq']},
+{id:'a950pr',n:'华为昇腾 950PR',v:'中',role:'prefill / 推荐',prec:'FP4',pf:2,cap:null,bw:null,mem:'自研 HiBL 1.0（低成本）',st:'2026 Q1',s:['hw-key']},
+{id:'a950dt',n:'华为昇腾 950DT',v:'中',role:'decode / 训练',prec:'FP4',pf:2,cap:144,bw:4,mem:'自研 HiZQ 2.0',st:'2026 Q4',s:['hw-key']}
+];
+let cm='bw';
+const CMD={bw:{u:'TB/s',max:25,note:'Groq 3 LPU 用片上 SRAM，150 TB/s 超出刻度。950PR 的 HBM 带宽未公布。'},cap:{u:'GB',max:440,note:'Groq 3 LPU 每颗只有 0.5 GB，放下 Kimi K3 的 4-bit 权重约需 2,800 颗（约 11 个 256 颗的 LPX 机架）[推断]。'},pf:{u:'PF',max:52,note:'低精度峰值：FP4 芯片取 FP4，H100 和 LPU 取 FP8。Rubin 为 NVIDIA 的推理口径，950 系列为华为的 MXFP4 数据。'}};
+function renderChips(){
+ const d=CMD[cm];
+ $('#cbars').innerHTML=CH.map(c=>{const v=c[cm];const na=v==null;const over=!na&&v>d.max;const w=na?100:Math.min(100,v/d.max*100);
+  const t=na?'未公布':(cm==='cap'&&v<1?v+' GB':(v>=100?v.toLocaleString('zh-CN'):+v.toFixed(v<10?2:1))+' '+d.u)+(over?' ›':'');
+  return `<div class="row${c.v==='中'?' cn':''}${na?' na':''}"><span>${c.n}</span><div class="trk"><div class="bar" style="width:${na?0:w}%"></div></div><span>${t}</span></div>`}).join('');
+ $('#cnote').textContent=d.note;
+ ['bw','cap','pf'].forEach(k=>$('#cm-'+k).setAttribute('aria-pressed',k===cm));
+}
+['bw','cap','pf'].forEach(k=>$('#cm-'+k).onclick=()=>{cm=k;renderChips()});
+$('#ct').innerHTML='<thead><tr><th>芯片</th><th>定位</th><th>低精度峰值</th><th>显存</th><th>带宽</th><th>状态</th></tr></thead><tbody>'+CH.map(c=>`<tr><td><b>${c.n}</b>${cite(c.s)}</td><td>${c.role}</td><td>${c.pf} PF ${c.prec}</td><td>${c.cap==null?'未公布':c.cap+' GB'} · ${c.mem}</td><td>${c.bw==null?'未公布':c.bw+' TB/s'}${c.id==='mi455'?'（早期公布 19.6）':''}</td><td>${c.st}</td></tr>`).join('')+'</tbody>';
+
+/* ---------- calculators ---------- */
+const sci=x=>{if(!isFinite(x)||x<=0)return '—';const e=Math.floor(Math.log10(x));return (x/10**e).toFixed(2)+'×10<sup>'+e+'</sup>'};
+const fmt=(x,d=0)=>isFinite(x)?x.toLocaleString('zh-CN',{maximumFractionDigits:d,minimumFractionDigits:0}):'—';
+const TCH=[{id:'h800',n:'H800 / H100 · BF16 稠密 989 TF',tf:989},{id:'h100f8',n:'H100 · FP8 稠密 1,979 TF',tf:1979},{id:'a950',n:'昇腾 950 · FP8 1,000 TF',tf:1000},{id:'tpu8t',n:'TPU 8t · FP4 12,600 TF',tf:12600},{id:'rubin',n:'Rubin · NVFP4 训练 35,000 TF',tf:35000}];
+$('#t-chip').innerHTML=TCH.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+function calcT(){
+ const N=+$('#t-n').value*1e9,D=+$('#t-d').value*1e12,c=TCH.find(x=>x.id===$('#t-chip').value),n=+$('#t-cnt').value,m=+$('#t-mfu').value/100;
+ const C=6*N*D,sec=C/(n*c.tf*1e12*m),days=sec/86400,gh=sec*n/3600;
+ $('#t-out').innerHTML=`<b class="big">${fmt(days,1)} 天</b>总算力 ${sci(C)} FLOP · 约 ${fmt(gh/1e6,2)} 百万卡时`;
+}
+function setT(p){$('#t-n').value=p[0];$('#t-d').value=p[1];$('#t-chip').value=p[2];$('#t-cnt').value=p[3];$('#t-mfu').value=p[4];calcT()}
+$('#tp-v3').onclick=()=>setT([37,14.8,'h800',2048,33]);
+$('#tp-v4').onclick=()=>setT([49,33,'h100f8',10000,30]);
+['t-n','t-d','t-chip','t-cnt','t-mfu'].forEach(id=>$('#'+id).addEventListener('input',calcT));
+
+const DCH=CH.filter(c=>c.bw!=null);
+const DM=[{id:'d70',n:'稠密 70B（如 Llama 3 70B）',tot:70,act:70,E:1,k:1},{id:'v3',n:'DeepSeek V3：671B / 37B，256 选 8',tot:671,act:37,E:256,k:8},{id:'k3',n:'Kimi K3：2.8T / 104B，896 选 16',tot:2800,act:104,E:896,k:16}];
+$('#d-chip').innerHTML=DCH.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');$('#d-chip').value='rubin';
+$('#d-model').innerHTML=DM.map(m=>`<option value="${m.id}">${m.n}</option>`).join('');$('#d-model').value='k3';
+let lastD=null;
+function calcD(){
+ const c=DCH.find(x=>x.id===$('#d-chip').value),m=DM.find(x=>x.id===$('#d-model').value),B=2**(+$('#d-b').value);
+ $('#d-bv').textContent=fmt(B);
+ const bpp=c.prec==='FP4'?.5:1,sh=m.k/m.E,ridge=c.pf*1e15/(c.bw*1e12);
+ const Id=2*B/bpp,Ie=2*Math.max(1,B*sh)/bpp,needD=ridge*bpp/2,needE=needD/sh;
+ const wGB=m.tot*bpp,chips=Math.ceil(wGB/c.cap);
+ const vd=Id<ridge?'带宽受限':'算力受限',ve=Ie<ridge?'带宽受限':'算力受限';
+ $('#d-out').innerHTML=`<b class="big">${m.E>1?'路由专家：'+ve:'稠密层：'+vd}</b>拐点 I* ≈ ${fmt(ridge)} FLOP/字节（${c.prec}，${bpp} 字节/参数）。<br>稠密部分强度 ${fmt(Id,1)}，${vd}；要到拐点需 batch ≈ ${fmt(needD)}。`+(m.E>1?`<br>路由专家强度 ${fmt(Ie,1)}，${ve}；要到拐点需 batch ≈ ${fmt(needE)}。`:'')+`<br>权重约 ${fmt(wGB)} GB，至少要 ${fmt(chips)} 颗 ${c.n} 才放得下（不含 KV）。`;
+ lastD=[c,Id,Ie,m.E>1];drawRoof();
+}
+function drawRoof(){
+ if(!lastD)return;const[c,Id,Ie,moe]=lastD;const svg=$('#roof');const W=Math.max(260,svg.clientWidth||320),H=230,L=46,R=12,T=16,B=38;
+ const P=c.pf*1000,BW=c.bw;const ymin=Math.floor(Math.log10(BW)),ymax=Math.ceil(Math.log10(P*1.6));
+ const X=v=>L+Math.log10(Math.min(Math.max(v,1),1e5))/5*(W-L-R),Y=v=>T+(ymax-Math.log10(v))/(ymax-ymin)*(H-T-B);
+ const ridge=P/BW,att=i=>Math.min(P,BW*i);
+ let o=[];
+ for(let e=0;e<=5;e++)o.push(`<line x1="${X(10**e)}" x2="${X(10**e)}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><text x="${X(10**e)}" y="${H-B+15}" text-anchor="middle" class="ax">${['1','10','100','1k','10k','100k'][e]}</text>`);
+ for(let e=ymin;e<=ymax;e++)o.push(`<line x1="${L}" x2="${W-R}" y1="${Y(10**e)}" y2="${Y(10**e)}" stroke="var(--line)"/><text x="${L-5}" y="${Y(10**e)+4}" text-anchor="end" class="ax">${e>=3?(10**(e-3))+'P':10**e+'T'}</text>`);
+ o.push(`<polyline points="${X(1)},${Y(att(1))} ${X(ridge)},${Y(P)} ${X(1e5)},${Y(P)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`);
+ o.push(`<line x1="${X(ridge)}" x2="${X(ridge)}" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${X(ridge)+5}" y="${T+11}" class="ax">拐点 ${fmt(ridge)}</text>`);
+ const pt=(i,col,lab,dy)=>`<circle cx="${X(i)}" cy="${Y(att(i))}" r="6" fill="${col}"/><text x="${X(i)+(X(i)>W-90?-9:9)}" y="${Y(att(i))+dy}" text-anchor="${X(i)>W-90?'end':'start'}" class="pl">${lab}</text>`;
+ if(moe){o.push(pt(Ie,'var(--blue)','路由专家',16));o.push(pt(Id,'var(--mag)','稠密层',-8))}else o.push(pt(Id,'var(--mag)','稠密层',-8));
+ o.push(`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" class="ax">算术强度（FLOP/字节，对数）</text>`);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o.join('');
+}
+['d-chip','d-model','d-b'].forEach(id=>$('#'+id).addEventListener('input',calcD));
+
+const KA=[{id:'gqa',n:'稠密 GQA 70B（80 层 × 8 KV 头 × 128 维）',per:80*2*8*128,fix:0,s:['llama3']},{id:'mla',n:'DeepSeek V3 MLA（61 层 × 576 维）',per:61*576,fix:0,s:['dsv3']},{id:'k3',n:'Kimi K3 混合（24 层 MLA + 69 层 KDA 定长状态）',per:24*576,fix:69*96*128*128,s:['sa-k3']},{id:'v4',n:'DeepSeek V4（按 V3.2 的 10% 估算）',per:.1*61*576,fix:0,s:['rits-v4']}];
+const KL=[[8192,'8K'],[32768,'32K'],[131072,'128K'],[262144,'256K'],[1048576,'1M']];
+$('#k-arch').innerHTML=KA.map(a=>`<option value="${a.id}">${a.n}</option>`).join('');
+$('#k-len').innerHTML=KL.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');$('#k-len').value='1048576';
+const KC=CH.filter(c=>c.cap!=null&&c.cap>=1);
+$('#k-chip').innerHTML=KC.map(c=>`<option value="${c.id}">${c.n}（${c.cap} GB）</option>`).join('');$('#k-chip').value='rubin';
+function calcK(){
+ const a=KA.find(x=>x.id===$('#k-arch').value),L=+$('#k-len').value,n=Math.max(1,+$('#k-seq').value||1),b=+$('#k-prec').value,c=KC.find(x=>x.id===$('#k-chip').value);
+ const perTok=a.per*b,perSeq=(perTok*L+a.fix*2)/1e9,tot=perSeq*n,r=tot/c.cap;
+ $('#k-out').innerHTML=`<b class="big">${fmt(tot,1)} GB</b>每 token ${fmt(perTok/1024,1)} KiB · 每条序列 ${fmt(perSeq,1)} GB${a.fix?'（含定长状态约 '+fmt(a.fix*2/1e9,2)+' GB）':''}<br>相当于 ${fmt(r,2)} 张 ${c.n} 的全部显存${r>1?'，单卡放不下，只能压缩、外放或多卡分摊':''}。${cite(a.s)}`;
+}
+['k-arch','k-len','k-seq','k-prec','k-chip'].forEach(id=>$('#'+id).addEventListener('input',calcK));
+
+/* ---------- gap figures ---------- */
+const FUS=[['约 10 个月','单个 AI 数据中心的电力容量纪录约每 10 个月翻倍，电力和建设速度是规模上限',['ep-dc']],['售罄','SK hynix 2026 年产能已全部被预订，HBM 和 DRAM 成为成本和交付瓶颈',['bs-mem']],['约 20%','OpenAI 新的安全监控占用的算力比例',['tnw-oai']],['≥ 6 周','Anthropic 下一代模型预训练推迟到 2027 年 1 月',['gcn-anth']]];
+const FCN=[['73×','2026 年 NVIDIA 的可用 HBM 约为华为的 73 倍，到 2028 年缩小到约 11 倍',['ep-hw']],['< 4%','华为 2026 年 AI 算力产出约 90 万 H100 等效，不到 NVIDIA（约 2,300 万）的 4%',['ep-hw']],['5.5×','Rubin 单卡 HBM 带宽 22 TB/s，是昇腾 950DT（4 TB/s）的 5.5 倍',['th-rubin','hw-key']],['7%','华为和林格尔数据中心约 8.1 万 H100 等效，是 Colossus 2 的 7%',['ep-hor']],['≈ 1/2','SMIC N+3 的晶体管密度约 113 MTr/mm²，约为 TSMC N3P 的一半',['ep-hw']]];
+const fg=(a,cn)=>a.map(f=>`<div class="fig${cn?' cn':''}"><b>${f[0]}</b><span>${f[1]}${cite(f[2])}</span></div>`).join('');
+$('#fig-us').innerHTML=fg(FUS,false);$('#fig-cn').innerHTML=fg(FCN,true);
+const CMP=[['系统级规模：Atlas 950 SuperPoD 由 8,192 颗 950DT 组成，8 EF FP8，计划 2026 年 Q4 推出；华为在 2026 年全联接大会上称 950 超节点已进入商用，910C 超节点已部署 1,000 多套。',['hw-key','tn-hc26']],['算法提效：稀疏或线性注意力、FP4 训练、发布时就是原生 4-bit，把单位能力需要的 HBM 和 FLOPs 压下来（见流程图各站）。',['rits-v4','sa-k3']],['软硬协同：DeepSeek V4 发布当天就适配了昇腾 950PR/DT；GLM-5 从设计之初就面向多种国产芯片。',['scmp-v4','glm5']],['进口芯片：美方在 2025 年 12 月放行 H200（25% 收入分成），中方一度限制进口；NVIDIA 在截至 2026-07-26 的季度才有少量 H200 售往中国，占数据中心收入不到 1%。',['reg-h200','th-h200','bt-h200']]];
+$('#cn-comp').innerHTML=CMP.map(c=>`<li>${c[0]}${cite(c[1])}</li>`).join('');
+
+/* ---------- models ---------- */
+const MD=[
+{r:'美',m:'GPT-6 Astra / Sol / Luna',o:'OpenAI',d:'2026-09-03（Astra）；10-07 上线 ChatGPT',w:'闭源',p:'未公开',c:'约 1M（单一来源）',a:'计算机使用、编码和网络安全能力；ChatGPT 中可以边思考边作答',h:'德州 Stargate，10 万+ GPU 训练',s:['astra','gpt6','ti-astra']},
+{r:'美',m:'Gemini 4 Carbon（另有 Neon、Hydrogen）',o:'Google',d:'2026-11-10',w:'闭源',p:'未公开',c:'1M（输入+输出）',a:'长程 agent 工作流',h:'[推断] TPU（TPU 8 与 DeepMind 共同设计）',s:['g4','g4card','g-tpu8']},
+{r:'美',m:'Claude Fable 5 / Mythos 5（后有 5.1）',o:'Anthropic',d:'2026-06-09',w:'闭源',p:'未公开',c:'—',a:'同一底模配两套护栏，可以长时间自主工作；$10 / $50',h:'未公开',s:['fable5']},
+{r:'美',m:'Claude Opus 5.5',o:'Anthropic',d:'2026-09-22',w:'闭源',p:'未公开',c:'—',a:'多数任务接近 Fable 5.1，运行成本比 Opus 5 低约 40%；敏感任务交给旧模型',h:'未公开',s:['opus55','tc-opus55']},
+{r:'美',m:'Muse Wonder',o:'Meta（MSL）',d:'2026-10-12',w:'闭源',p:'未公开',c:'—',a:'Meta 的第一个前沿模型',h:'未公开',s:['muse']},
+{r:'美',m:'Grok 5',o:'xAI',d:'训练中，截至 2026-08 未发布',w:'—',p:'传闻 6T（未确认）',c:'—',a:'—',h:'Colossus 2（孟菲斯）',s:['grok5']},
+{r:'中',m:'DeepSeek V4-Pro / Flash',o:'DeepSeek',d:'2026-04-24',w:'MIT',p:'1.6T / 49B；284B / 13B',c:'1M（输出 384K）',a:'CSA+HCA 混合注意力、mHC、Muon、FP4 专家，32T+ token',h:'NVIDIA 与昇腾发布当天适配；后训练据称用 910C',s:['rits-v4','reg-v4','scmp-v4','th-910c']},
+{r:'中',m:'Kimi K3',o:'月之暗面',d:'2026-07-16（权重 07-27）',w:'开放权重（Moonshot 许可，非 MIT）',p:'2.8T / 104B',c:'1M',a:'KDA + Gated MLA、Attention Residuals、LatentMoE 896 选 16、MXFP4 QAT',h:'建议 64+ 加速器的超节点',s:['bj-k3','sa-k3','dec-k3']},
+{r:'中',m:'Qwen3.5-397B-A17B',o:'阿里',d:'2026-02-16',w:'Apache 2.0',p:'397B / 17B',c:'—',a:'Gated DeltaNet + 稀疏 MoE；文本、图像、视频联合预训练',h:'—',s:['qwen35','vb-qwen']},
+{r:'中',m:'GLM-5（后续 5.x）',o:'智谱 Z.ai',d:'2026-02-11',w:'开放权重',p:'见技术报告',c:'—',a:'DSA 稀疏注意力，27T token',h:'面向昇腾、寒武纪等国产芯片；路透称全程用昇腾训练（未确认）',s:['glm5','hf-glm5']},
+{r:'中',m:'MiniMax M3',o:'MiniMax',d:'2026-06-01',w:'开放权重（社区许可）',p:'428B / 约 23B（激活为单一来源）',c:'1M',a:'MSA 块稀疏注意力、原生多模态',h:'—',s:['mm3','nim-mm3','aiw-mm3']}
+];
+let mf='all';
+function renderModels(){
+ const rows=MD.filter(x=>mf==='all'||(mf==='us'?x.r==='美':x.r==='中'));
+ $('#mt').innerHTML='<thead><tr><th>模型</th><th>机构</th><th>发布</th><th>权重</th><th>总 / 激活参数</th><th>上下文</th><th>架构与训练要点</th><th>硬件线索</th></tr></thead><tbody>'+rows.map(x=>`<tr><td><b>${x.m}</b> <small>${x.r}</small>${cite(x.s)}</td><td>${x.o}</td><td>${x.d}</td><td>${x.w}</td><td>${x.p}</td><td>${x.c}</td><td>${x.a}</td><td>${x.h}</td></tr>`).join('')+'</tbody>';
+ ['all','us','cn'].forEach(k=>$('#mf-'+k).setAttribute('aria-pressed',k===mf));
+}
+['all','us','cn'].forEach(k=>$('#mf-'+k).onclick=()=>{mf=k;renderModels()});
+
+/* ---------- timeline ---------- */
+const TL=[
+['2026-01-05','芯片','CES：NVIDIA 公布 Rubin（HBM4 22 TB/s、NVLink 6 每卡 3.6 TB/s）和 BlueField-4 推理上下文存储',['th-rubin','nv-icms']],
+['2026-02-11','中','智谱 GLM-5：DSA 稀疏注意力，27T token，面向国产芯片',['glm5','hf-glm5']],
+['2026-02-14','中','字节跳动 Doubao-Seed-2.0 系列发布',['caixin']],
+['2026-02-16','中','阿里 Qwen3.5-397B-A17B：Gated DeltaNet 混合 MoE，原生多模态',['qwen35']],
+['2026-03-16','芯片','GTC：Groq 3 LPU / LPX 加入 Rubin 平台，Rubin CPX 退出路线图，发布 Dynamo 1.0',['th-groq','th-cpx','sr-gtc']],
+['2026-04','芯片','Google Cloud Next：TPU 8t（训练）和 TPU 8i（推理与 RL）分成两颗芯片',['g-tpu8','th-tpu8']],
+['2026-04-23','美','OpenAI GPT-5.5 发布',['vf-gpt55']],
+['2026-04-24','中','DeepSeek V4：1.6T MoE、1M 上下文、FP4 专家，华为昇腾发布当天适配',['rits-v4','scmp-v4']],
+['2026-06-01','中','MiniMax M3：MSA 稀疏注意力，1M 上下文',['mm3']],
+['2026-06-09','美','Claude Fable 5 / Mythos 5 发布；6 月 12 日因出口管制暂停，7 月 1 日恢复',['fable5']],
+['2026-06-26','美','GPT-5.6 Sol 预览：新增 max 推理档和 ultra（子 agent）模式',['gpt56']],
+['2026-07-16','中','Kimi K3：2.8T 开放权重，KDA + AttnRes + MXFP4 QAT；7 月 27 日放出权重',['bj-k3','sa-k3','dec-k3']],
+['2026-07-21','芯片','Rubin 进入全面量产，开始向 OpenAI 等客户出货',['gcn-rubin']],
+['2026-08-18','治理','OpenAI 暂停部署向模型的 RL 训练两周，搁置最大的一次前沿 RL 运行',['hns-oai']],
+['2026-08-26','芯片','NVIDIA 首次向中国售出少量 H200，占数据中心收入不到 1%',['bt-h200']],
+['2026-09-03','美','GPT-6 Astra 发布，在 Stargate 用 10 万+ GPU 训练',['astra']],
+['2026-09-12','治理','Amodei 发表《We Must Pace the Frontier》',['pace1']],
+['2026-09','治理','OpenAI 暂停最强模型的训练和评测',['ap-oai']],
+['2026-09-22','美','Claude Opus 5.5 发布',['opus55']],
+['2026-09','芯片','华为全联接大会：昇腾 950 超节点进入商用',['tn-hc26']],
+['2026-10-12','美','Meta Muse Wonder：Meta 的第一个前沿模型',['muse']],
+['2026-11-06','芯片','Epoch 估算华为和林格尔数据中心约 8.1 万 H100 等效，是 Colossus 2 的 7%',['ep-hor']],
+['2026-11-10','美','Gemini 4 Carbon 发布，支持 1M 上下文',['g4card','g4']],
+['2026-11-30','治理','Amodei 发表《Part 2》：Anthropic 下一代模型预训练推迟到 2027 年 1 月',['gcn-anth']]
+];
+$('#tl').innerHTML=TL.map(t=>`<li><time>${t[0]}</time><span class="k ${t[1]}">${t[1]}</span><span>${t[2]}${cite(t[3])}</span></li>`).join('');
+
+/* ---------- sources ---------- */
+$('#srcl').innerHTML=SRC.map(s=>{let h='';try{h=new URL(s[2]).hostname.replace(/^www\./,'')}catch(e){}return `<li id="src-${s[0]}"><a href="${s[2]}" target="_blank" rel="noopener">${s[1]}</a> · ${h} · ${s[3]} · ${s[4]}</li>`}).join('');
+
+/* ---------- boot ---------- */
+drawRoute();renderPanel();renderMx();renderChips();renderModels();calcT();calcD();calcK();
+let lastW=[0,0];
+const ro=new ResizeObserver(()=>{const a=$('#route').parentNode.clientWidth,b=$('#c-dec').clientWidth;if(a!==lastW[0]){lastW[0]=a;drawRoute()}if(b!==lastW[1]){lastW[1]=b;drawRoof()}});
+ro.observe($('#route').parentNode);ro.observe($('#c-dec'));
+}
+</script>
+</body>
+</html>

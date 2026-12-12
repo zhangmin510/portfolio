@@ -9,7 +9,7 @@
 
 - 简洁的单栏终端主页，保留个人介绍、命令输入和轻量导航
 - 首页直接提供十二个网站入口，`sites` / `websites` 命令可查看介绍，`cd sites` 可按目录浏览
-- `panoramas` 命令与全景图入口，连接 37 张独立目录发布的交互图谱
+- `panoramas` 命令与全景图入口，连接 38 张独立目录发布的交互图谱
 - 评测探索局：12 关游戏式知识地图、24 道情境挑战、4 个实验与全书阅读，进度本地保存
 - 全景图目录支持主题筛选、关键词搜索与手机浏览，可切换[更新摘要](https://zhangmin.name/panoramas/?view=updates)查看每张图最近补充的内容。详见[本轮资料与统计期](docs/panoramas-2026-12-11.md)
 - 真实表单驱动的命令行交互，兼容键盘、触屏与屏幕阅读器
@@ -71,6 +71,7 @@ Ctrl+L 清屏，Ctrl+A / E 移动到行首 / 行尾。页面内容以终端输�
 
 | 全景图 | 目录链接 |
 | --- | --- |
+| 大模型训练与推理全流程 | [llm-train-infer-pipeline/](https://zhangmin.name/panoramas/llm-train-infer-pipeline/) |
 | 0–18 岁儿童常见病速查 | [child-health/](https://zhangmin.name/panoramas/child-health/) |
 | PStack 与 AI 编程工作流全景图 | [pstack/](https://zhangmin.name/panoramas/pstack/) |
 | 美元加息降息周期全景图 | [fed-rate-cycles/](https://zhangmin.name/panoramas/fed-rate-cycles/) |
