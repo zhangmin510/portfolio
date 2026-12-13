@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中美 AI 算力全景</title>
+<meta name="claude:search" content="截至 2026 年 12 月的中美 AI 算力对比交互页：算力规模、出口管制时间线、芯片技术路线和芯片厂、云厂商、大模型厂商之间的合作网络。读者可以筛选芯片卡片、切换中美关系网、点开节点看每条合作的出处和置信度。白底红蓝两色，类似经济周刊的数据专题页。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#555c60,#9fb0b8);
+--panel:light-dark(#e3ecf0,#18252c);--line:light-dark(#c9d5db,#2a3a42);
+--us:light-dark(#2e6f8e,#6fb3d4);--cn:light-dark(#e3120b,#ff5a4f);--acc:light-dark(#e3120b,#ff5a4f);
+--usbg:light-dark(#dcebf2,#16303d);--cnbg:light-dark(#fbe3e1,#3a1a18);
+--hi:light-dark(#1f7a4a,#6fd39d);--mid:light-dark(#9a6a00,#e3b54a);--lo:light-dark(#b0261f,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC","STSong",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:10px}h3{font-size:20px;margin:22px 0 8px}
+p{margin:.5em 0}a{color:var(--us)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.tab{display:inline-block;background:var(--acc);color:#fff;font-weight:700;font-size:14px;padding:4px 10px;margin-bottom:14px}
+.lede{color:var(--mute);max-width:70ch}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:999px;background:var(--panel)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+ol.bluf{padding-left:1.3em;margin:16px 0 0}ol.bluf li{margin:0 0 10px;max-width:70ch}
+ol.bluf b{color:var(--acc)}
+.asof{font-size:14px;color:var(--mute);margin-top:8px}
+.pic{background:var(--panel);padding:20px;border-top:4px solid var(--ink)}
+.pic .lab{font-size:14px;color:var(--mute)}
+.big{display:grid;gap:14px;margin:12px 0}
+.brow .nm{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.brow .nm span:last-child{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,4vw,40px);line-height:1}
+.bar{height:38px;background:var(--line);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;display:block}
+.us i{background:var(--us)}.cn i{background:var(--cn)}
+.split{display:flex;height:28px;margin-top:6px}.split div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.note{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;line-height:1.4;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin:2px 4px 2px 0;white-space:nowrap}
+.c-高{color:var(--hi);border-color:var(--hi)}.c-中{color:var(--mid);border-color:var(--mid)}.c-低{color:var(--lo);border-color:var(--lo)}
+.src{font-size:13px}.src a{color:var(--mute)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.us{background:var(--usbg)}td.cn{background:var(--cnbg)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.hb{display:grid;gap:8px;margin:10px 0}
+.hr{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.hr .t{height:24px;background:var(--line);position:relative}
+.hr .t i{position:absolute;inset:0 auto 0 0}
+.hr .t b{position:absolute;left:6px;top:2px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap;text-shadow:0 0 2px rgba(0,0,0,.4)}
+.hr .t i.dash{background:repeating-linear-gradient(45deg,var(--cn),var(--cn) 6px,transparent 6px,transparent 10px)}
+.stackbar{display:flex;height:40px;margin:10px 0}.stackbar div{color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;border-right:1px solid var(--bg)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button.chip{font:inherit;font-size:14px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.chip:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tl{list-style:none;padding:0;margin:12px 0;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:4px 0 16px 18px}
+.tl li::before{content:"";position:absolute;left:-8px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--mute)}
+.tl li.us::before{background:var(--us)}.tl li.cn::before{background:var(--cn)}.tl li.co::before{background:var(--ink)}
+.tl .d{font-weight:700;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin:12px 0}
+.card{background:var(--bg);border:1px solid var(--line);padding:14px;border-top:4px solid var(--mute)}
+.card.us{border-top-color:var(--us)}.card.cn{border-top-color:var(--cn)}
+.card h4{margin:0 0 4px;font-size:17px}
+.card dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:2px 8px;margin:8px 0;font-size:14px}
+.card dt{color:var(--mute)}.card dd{margin:0}
+.netwrap{overflow-x:auto;background:var(--bg);border:1px solid var(--line);margin:12px 0}
+svg.net{display:block;min-width:700px;width:100%;height:auto}
+svg.net text{font-size:13px;fill:var(--ink);pointer-events:none}
+svg.net .colh{font-size:12px;fill:var(--mute);font-weight:600}
+svg.net g.n{cursor:pointer}
+svg.net g.n rect{stroke:var(--line);stroke-width:1}
+svg.net g.n:focus{outline:none}svg.net g.n:focus rect{stroke:var(--acc);stroke-width:3}
+svg.net path{fill:none;stroke-width:1.6;opacity:.55}
+svg.net .dim{opacity:.08}svg.net path.on{opacity:1;stroke-width:2.6}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:18px;height:8px;margin-right:5px;vertical-align:middle;background:var(--c)}
+.panel{background:var(--panel);padding:14px;margin:10px 0;min-height:60px}
+.elist{display:grid;gap:10px;margin:10px 0}
+.edge{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--c);padding:10px 12px}
+.edge .h{font-weight:700}
+.kpi td:first-child{font-weight:600;width:16%}
+.warn{border-left:4px solid var(--acc);padding:8px 12px;background:var(--cnbg);margin:12px 0}
+ul.gap li{margin-bottom:8px;max-width:80ch}
+ol.srcs{font-size:14px;padding-left:1.6em}ol.srcs li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.hr{grid-template-columns:7.5em minmax(0,1fr)}.kpi td:first-child{width:auto}}
+@media(prefers-reduced-motion:no-preference){.bar i,.hr .t i{transition:width .4s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!-- portfolio-nav:start --><style>
+.portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
+.portfolio-navigation a,.portfolio-navigation summary{box-sizing:border-box;color:inherit;text-decoration:none;font:inherit;cursor:pointer;letter-spacing:normal}
+.portfolio-navigation>a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;padding:0 5px}
+.portfolio-navigation a:hover{text-decoration:underline;text-underline-offset:4px}
+.portfolio-navigation :focus-visible{outline:2px solid #41836a;outline-offset:3px}
+.portfolio-navigation details{position:relative;margin:0;padding:0;border:0;background:none}
+.portfolio-navigation summary{display:list-item;min-height:40px;align-content:center;white-space:nowrap;padding:0 5px}
+.portfolio-navigation details>div{position:absolute;right:0;top:100%;width:min(300px,calc(100vw - 24px));max-height:65dvh;overflow:auto;padding:14px;background:#fff;color:#34483f;border:1px solid #cad7ce;border-radius:12px;box-shadow:0 12px 36px #172d2626;z-index:10000;text-align:left}
+.portfolio-navigation details a{display:block;padding:9px 10px;min-height:38px;border-radius:5px;white-space:normal}
+.portfolio-navigation details strong{display:block;padding:7px 10px;font-size:11px;color:#65796e}
+.portfolio-navigation[data-placement="page"]{position:sticky;top:0;z-index:10000;justify-content:flex-end;min-height:44px;padding:0 18px;background:#f8fbf8;color:#34483f;border-bottom:1px solid #cad7ce}
+.portfolio-navigation .portfolio-title{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%;font-weight:600}
+@media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
+@media print{.portfolio-navigation{display:none}}
+
+body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
+body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
+body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
+</style><!-- portfolio-nav:end --></head>
+<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">中美 AI 算力全景</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/zhuhai-airshow/">珠海航展全景对比</a><a href="https://zhangmin.name/panoramas/ai-infra-book/">AI Infra 交互读本</a><a href="https://zhangmin.name/panoramas/ai-subscription-token-atlas/">AI 订阅与 Token Plan 全景图</a><strong>其他网站</strong><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
+
+<nav class="top" aria-label="章节"><div class="scroll">
+<a href="#top">结论</a><a href="#scale">算力规模</a><a href="#control">管制与供给</a><a href="#tech">技术路线</a><a href="#net">合作网络</a><a href="#gaps">局限</a><a href="#sources">出处</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+<div>
+<span class="tab">算力专题</span>
+<h1>美国握有七成以上 AI 算力，中国在用规模和自研芯片补单卡差距</h1>
+<p class="asof">数据截至 2026-12-12。每条事实带出处、日期、来源类型和置信度。</p>
+<ol class="bluf">
+<li><b>存量差距大且在扩大。</b>Epoch 按海关数据估算，2022 年到 2026 年上半年美国累计到货约 1,980 万 H100e（72%），中国约 260 万（10%，含国产芯片）。2026 年上半年新增算力美国占 78%。</li>
+<li><b>中国加速卡市场正在换芯。</b>IDC 数据显示 2026 年上半年中国数据中心加速卡里英伟达占 34%，华为占 28%；华为称 2026 年昇腾发货超 100 万颗。美方批准的约 58 万颗 H200 因中方限制没能全部交付，英伟达 11 月已停止对华出货。</li>
+<li><b>技术路线分叉。</b>美国靠台积电 3nm 和 HBM4 堆单卡（Rubin 单卡 22 TB/s 带宽），中国受限于 SMIC 7nm 级和 HBM，改用超大超节点（Atlas 950，8,192 卡）拼规模。HBM 是中方最紧的约束。</li>
+<li><b>合作模式不同。</b>美国是多年期大额长约加交叉持股：OpenAI 签约约 26–29 GW，Anthropic 招股书列出约 8,000 亿美元算力合同。中国是大厂自研芯片垂直整合（阿里平头哥、百度昆仑芯），加上模型对国产芯片的 Day-0 适配。</li>
+<li><b>约束不同。</b>美国卡在电力、并网和设备；中国卡在先进制程和 HBM。BIS 11 月 19 日的远程访问新规规定，向中国总部企业提供超过约 760 张 H100 等效的算力需许可，并把泰国、马来西亚等五国纳入出口许可，基本堵住了海外租用英伟达算力的路。阿里判断 2027–2028 年是国内算力最紧的时期。</li>
+</ol>
+</div>
+<figure class="pic" aria-label="中美累计 AI 算力对比图">
+<div class="lab">2022 年至 2026 年 6 月累计到货的 AI 算力（百万 H100 等效）</div>
+<div class="big">
+<div class="brow us"><div class="nm"><span>美国</span><span>19.8</span></div><div class="bar"><i style="width:100%"></i></div></div>
+<div class="brow cn"><div class="nm"><span>中国（含国产）</span><span>2.6</span></div><div class="bar"><i style="width:13.1%"></i></div></div>
+</div>
+<div class="lab" style="margin-top:14px">全球累计 27.4 百万 H100e 的去向</div>
+<div class="split" aria-hidden="true">
+<div style="width:72%;background:var(--us)">美国 72%</div><div style="width:10%;background:var(--cn)">10%</div><div style="width:5%;background:#7a8a92">欧</div><div style="width:13%;background:#b3c0c6;color:#222">其他</div>
+</div>
+<p class="lab" style="margin-top:14px">新增算力里美国的份额</p>
+<div class="hb" id="usshare"></div>
+<p class="note">来源：<a href="https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer">Epoch AI Chip Imports explorer</a>（2026-10-27）。海关口径，代表到货而非上线；中国估算区间 190 万到 420 万 H100e。<span class="tag">第三方数据</span><span class="tag c-中">置信 中</span></p>
+</figure>
+</div></header>
+
+<section class="band alt" id="scale"><div class="wrap">
+<h2>算力规模：美国在存量、增量和单体园区上都领先</h2>
+<p class="lede">各项口径不同，不能互相换算。特别是工信部的 EFLOPS 没有说明精度，和 Epoch 的 H100 等效不是一回事。</p>
+<div class="tw"><table class="stack kpi" id="kpi"><thead><tr><th>指标</th><th>美国</th><th>中国</th><th>口径与出处</th></tr></thead><tbody></tbody></table></div>
+
+<div class="grid2">
+<div>
+<h3>2026 年第三季度单季资本开支（十亿美元）</h3>
+<div class="hb" id="capex"></div>
+<p class="note">美股公司取财报口径（微软为 FY27 Q1，甲骨文为 FY27 Q1）。腾讯、阿里按 1 美元约 7.1 元人民币换算，换算是本页推断。字节跳动未披露，市场估算 2026 全年约 2,000 亿元。</p>
+</div>
+<div>
+<h3>全球最大 AI 数据中心，当前 IT 功率（MW）</h3>
+<div class="hb" id="dc"></div>
+<p class="note">Epoch 估算，误差一般在 1.4 倍以内；榜单没有列出中国站点。中国侧最大的已公布规划是华为 Atlas 950 SuperCluster：64 个超节点、约 52 万颗昇腾 950DT，2026 年四季度上市。</p>
+</div>
+</div>
+
+<h3>2026 年上半年中国数据中心 AI 加速卡出货份额（IDC）</h3>
+<div class="stackbar" id="idc"></div>
+<div class="legend" id="idcl"></div>
+<p class="note">IDC 数据经 Reuters 和 TechNode 转述（2026-10-14）。英伟达 67.8 万颗，同比降 44%；华为 57.2 万颗。由两家的数量和份额反推，总量约 200 万颗（推断）。</p>
+</div></section>
+
+<section class="band" id="control"><div class="wrap">
+<h2>管制与供给：双方都在收紧，H200 窗口基本关闭</h2>
+<p class="lede">美方管芯片、设备、HBM 和远程访问；中方管采购和进口，把需求推向国产芯片。</p>
+<div class="ctrl" id="tlf"></div>
+<ul class="tl" id="tl"></ul>
+<h3>BIS 远程访问规则要点（已核联邦公报原文）</h3>
+<div class="tw"><table class="stack" id="rule"><thead><tr><th>项目</th><th>内容</th><th>出处</th></tr></thead><tbody></tbody></table></div>
+<div class="warn">英伟达 10-Q（2026-12-09 提交）：第三季度来自中国总部客户的收入 110.5 亿美元，占 9.5%，其中 Hopper 数据中心产品 24 亿美元；因 H200 库存和采购义务计提 4 亿美元。公司正在审查台湾地区的先进芯片出货，并表示可能的罚款金额无法估计。</div>
+</div></section>
+
+<section class="band alt" id="tech"><div class="wrap">
+<h2>技术路线：美国拼单卡，中国拼规模</h2>
+<p class="lede">同一维度上的中美做法并排放。单芯片性能各家口径不同（稀疏或稠密、FP4 或 FP8），下面的图只比内存带宽和容量这类口径一致的指标。</p>
+<div class="tw"><table class="stack" id="dims"><thead><tr><th>维度</th><th>美国</th><th>中国</th><th>出处</th></tr></thead><tbody></tbody></table></div>
+
+<h3>单芯片 HBM 指标</h3>
+<div class="ctrl" id="memf"></div>
+<div class="hb" id="mem"></div>
+<p class="note">斜纹条表示 2027 年及以后才上市的路线图产品。数值来自厂商规格，第三方汇总转述。</p>
+
+<h3>主要芯片</h3>
+<div class="ctrl" id="chipf"></div>
+<div class="cards" id="chips"></div>
+</div></section>
+
+<section class="band" id="net"><div class="wrap">
+<h2>合作网络：谁给谁供芯片、卖算力、投资和适配</h2>
+<p class="lede">左列是芯片和供应链，中列是云和算力商，右列是模型厂。点节点只看它的关系，点空白处恢复。下方列表和网络同步筛选，手机上可以直接读列表。</p>
+<div class="ctrl" id="netc"></div>
+<div class="ctrl" id="nett"></div>
+<div class="legend" id="leg"></div>
+<div class="netwrap"><svg class="net" id="svg" role="img" aria-label="合作关系网络图"></svg></div>
+<div class="panel" id="sel">点一个节点查看它的全部合作。</div>
+<div class="elist" id="elist"></div>
+</div></section>
+
+<section class="band alt" id="gaps"><div class="wrap">
+<h2>局限与待核实</h2>
+<ul class="gap">
+<li>中美没有同口径的“总算力”。Epoch 用海关数据，只能看到到货，看不到是否上线，也看不到台湾本地留用的芯片；工信部 EFLOPS 未说明精度，两者不能换算。</li>
+<li>BIS 远程访问规则已对照联邦公报原文（91 FR 74970）和 BIS FAQ（2026-12-01 版）核过。原文没有定义“总部”，也没有给出持股比例门槛，跨国子公司怎么算要等 BIS 后续解释。门槛折合约 760 张 H100、H200 落在逐案审查档，这两点是本页按 TPP 推算。</li>
+<li>中国单体数据中心功率没有找到公开排名，所以“最大园区”一项只有美国数据。字节跳动 2026 年资本开支约 2,000 亿元是市场估算。</li>
+<li>Kimi K3.1 Pro 和 MiniMax 的昇腾适配来自 2026-12-12 的社交媒体转述，置信度低。字节与天数智芯洽谈 5 万颗、寒武纪对字节“60 万颗”订单都是匿名信源或未核实。</li>
+<li>Meta 与 Crux AI 的 TPU 租赁仍在谈判；Nebius 与 Meta 的金额有 120 亿和最高 270 亿美元两种说法，本页取 Forbes 的 120 亿美元。</li>
+<li>OpenAI 与英伟达 10 GW、最高 1,000 亿美元的协议截至 2026-10 没有一手来源确认最终签署。OpenAI 各合同多为“最高”额度，加总约 26–29 GW 混合了上限和下限。</li>
+<li>寒武纪 2026 年三季报原文没有读到，只用了上半年数据。英伟达 Vera Rubin 的制程本页未核实。</li>
+<li>人民币换算美元按 7.1 处理，只用于画图比较。</li>
+</ul>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>出处</h2>
+<p class="lede">按编号列出。类型：官方 = 公司或政府原文；第三方数据 = 研究机构数据集；媒体 = 新闻报道转述；社媒 = 社交平台转述。</p>
+<ol class="srcs" id="srcs"></ol>
+<footer>本页为离线单文件，无外部依赖。生成日期 2026-12-12。</footer>
+</div></section>
+
+<script>
+{
+const S={
+s1:["Epoch AI：Introducing the AI Chip Imports explorer","https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer","2026-10-27","第三方数据"],
+s2:["Epoch AI：Largest AI data centers ranked by power capacity","https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity","2026-12","第三方数据"],
+s3:["新华网：我国智能算力规模达 2592 EFLOPS（工信部谢存，国新办发布会）","https://www.news.cn/tech/20261020/f97a5ecec1f84f9082ecd974a5dc9663/c.html","2026-10-20","官方（媒体转载）"],
+s4:["TechNode：Nvidia's China AI chip share falls to 34% as Huawei reaches 28%（IDC）","https://technode.com/2026/10/14/nvidias-china-ai-chip-share-falls-to-34-as-huawei-reaches-28/","2026-10-14","第三方数据（媒体转述）"],
+s5:["Hyperscaler capex by quarter","https://hyperscalerscapex.com/","2026-11","第三方汇总（财报）"],
+s6:["新浪财经：第三季度财报里的 AI，钱花出去了，收入跟上了吗？","https://finance.sina.com.cn/roll/2026-11-21/doc-iniznthe3432246.shtml","2026-11-21","媒体（财报与电话会）"],
+s7:["腾讯新闻：中国科技大厂 AI 竞赛进入资产负债表时代","https://news.qq.com/rain/a/20261118A01MIB00","2026-11-18","媒体"],
+s8:["CNMO：华为今年营收有望首破万亿，昇腾发货量超百万（徐直军讲话）","https://phone.cnmo.com/news/824439.html","2026-12-12","官方表态（媒体转述）"],
+s9:["华为：徐直军华为全联接大会 2025 主题演讲","https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech","2025-09-18","官方"],
+s10:["Tom's Hardware：Huawei details AI accelerator roadmap, pulls in next-gen Ascend NPUs","https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-details-ai-accelerator-roadmap-pulls-in-next-generation-ascend-npus-by-quarters-fp4-performance-of-the-ascend-960pr-doubles-expectations","2026-09-18","媒体（官方发布）"],
+s11:["The Substrate：Where China's AI chip supply chain stands in 2026","https://www.the-substrate.net/p/where-chinas-ai-chip-supply-chain","2026-06-02","第三方分析"],
+s12:["TrendForce：NVIDIA's delayed 10-Q, H200 China shipments halted","https://www.trendforce.com/news/2026/12/10/news-nvidias-delayed-10-q-h200-china-shipments-halted-successor-licenses-not-being-pursued-key-takeaways/","2026-12-10","媒体（公司文件）"],
+s13:["CASRAI：Bessent says Nvidia chip export policy holds after remote-access curbs","https://casrai.org/news/bessent-us-nvidia-chip-export-policy-china-holds-remote-access-2026","2026-11-20","媒体"],
+s14:["Tom's Hardware：Chinese customs told to block H200 imports","https://www.tomshardware.com/tech-industry/chinese-customs-told-to-block-h200-imports-report-claims-directive-would-effectively-ban-the-nvidia-ai-chip-from-china","2026-01-14","媒体（Reuters 转述）"],
+s15:["Al Jazeera：China bans tech firms from Nvidia chip purchases: report","https://www.aljazeera.com/economy/2025/9/17/china-bans-tech-firms-from-nvidia-chip-purchases-report","2025-09-17","媒体（FT 转述）"],
+s16:["Forbes：Chinese AI firms rush to rent Nvidia chips abroad before a new US rule","https://www.forbes.com/sites/jonmarkman/2026/11/12/chinese-ai-firms-rush-to-rent-nvidia-chips-abroad-before-a-new-us-rule/","2026-11-12","媒体"],
+s17:["VKTR：Nvidia reinstates Jensen Huang as CEO 11 days after his resignation","https://www.vktr.com/ai-news/nvidia-reinstates-jensen-huang-as-ceo-11-days-after-his-resignation/","2026-11","媒体"],
+s18:["GPUwerk：Vera Rubin for buyers（汇总 NVIDIA 原文链接）","https://gpuwerk.com/blog/nvidia-vera-rubin-for-buyers/","2026-11-07","第三方汇总"],
+s19:["Forbes：Google adds TPU 8tx and 8i Max as its AI chip business nears 100 customers","https://www.forbes.com/sites/jonmarkman/2026/11/10/google-adds-tpu-8tx-and-8i-max-as-its-ai-chip-business-nears-100-customers/","2026-11-10","媒体"],
+s20:["Spheron：Hyperscaler custom AI chips in 2026","https://www.spheron.network/blog/hyperscaler-custom-ai-chips-2026-trainium-tpu-maia-mtia-vs-nvidia-gpu/","2026","第三方汇总"],
+s21:["AMD Newsroom：AMD and OpenAI update（Advancing AI 2026）","https://newsroom.amd.com/news/aai-2026-openai-update/","2026-07-23","官方"],
+s22:["Tom's Hardware：Anthropic's IPO filing details ~$800B in TPU and GPU contracts","https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ipo-filing-shows-most-of-its-compute-goes-to-r-and-d-not-serving-customers-company-details-massive-usd800-billion-in-tpu-and-gpu-contracts","2026-10-29","媒体（公司文件）"],
+s23:["Safeguard：OpenAI's compute plan, Stargate and the 26 gigawatts","https://safeguard.sh/resources/blog/openai-compute-commitments-stargate-and-26-gigawatts-explained","2026-10-19","第三方汇总"],
+s24:["State of AI Report：Compute Index","https://www.stateof.ai/compute","2026-10-01","第三方数据"],
+s25:["Seoul Economic Daily：Google in talks to lease TPUs to Meta（Bloomberg 转述）","https://en.sedaily.com/world/2026/12/03/google-in-talks-to-lease-tpus-to-meta-challenging-nvidia","2026-12-03","媒体"],
+s26:["Forbes：CoreWeave becomes AI's landlord with Meta and Anthropic deals","https://www.forbes.com/sites/janakirammsv/2026/04/13/coreweave-becomes-ais-landlord-with-meta-and-anthropic-deals/","2026-04-13","媒体"],
+s27:["Al Jazeera：SpaceX backs Anthropic with data centre deal","https://www.aljazeera.com/economy/2026/5/6/spacex-backs-anthropic-with-data-centre-deal-amidst-musks-openai-lawsuit","2026-05-06","媒体"],
+s28:["NVIDIA：OpenAI and NVIDIA announce strategic partnership to deploy 10 GW","https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership-to-deploy-10gw-of-nvidia-systems","2025-09-22","官方"],
+s29:["Anthropic：Microsoft, NVIDIA and Anthropic announce strategic partnerships","https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships","2025-11-18","官方"],
+s30:["Anthropic：Expanding our use of Google Cloud TPUs and services","https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services","2025-10-23","官方"],
+s31:["OpenAI：Cerebras partnership","https://openai.com/index/cerebras-partnership/","2026-01","官方"],
+s32:["ChinaTalk：DeepSeek V4","https://www.chinatalk.media/p/deepseek-v4","2026-04-27","第三方分析"],
+s33:["SCMP：China's chipmakers rush to embrace DeepSeek's V4","https://www.scmp.com/tech/big-tech/article/3352644/chinas-chipmakers-rush-embrace-deepseeks-v4-which-names-stand-out","2026-05-06","媒体"],
+s34:["eWEEK：Z.ai debuts first major model trained fully on Huawei's AI chip stack","https://www.eweek.com/pt/news/zai-glm-image-huawei/","2026-01-15","媒体（公司公告）"],
+s35:["腾讯新闻（界面转载）：智谱、MiniMax 进一步与国产芯片绑定","https://news.qq.com/rain/a/20260827A04OLC00","2026-08-27","媒体（基金推广性质）"],
+s36:["新浪：顶尖大模型集体换芯（Kimi K3.1 Pro 等）","https://www.sina.cn/weibo/detail/5375329192641062.html","2026-12-12","社媒转述"],
+s37:["第一财经（东方财富转载）：字节跳动加量采购国产芯片","https://finance.eastmoney.com/a/202606173774779225.html","2026-06-17","媒体（匿名信源）"],
+s38:["量子位：阿里自研 AI 芯片“真武”性能比肩 H20","https://www.qbitai.com/2026/01/373755.html","2026-01-29","媒体"],
+s39:["科技新报：平头哥 PPU 出货超越寒武纪","https://technews.tw/?p=1506294","2026-01-30","媒体（匿名信源）"],
+s40:["界面：昆仑芯完成文心 5.1 重要版本训练，天池 256 卡超节点 6 月上市","https://m.jiemian.com/article/14421027.html","2026-05-13","官方发布（媒体转述）"],
+s41:["同花顺：百度明年上市 1024 卡超节点","https://stock.10jqka.com.cn/20261112/c681749226.shtml","2026-11-12","官方发布（媒体转述）"],
+s42:["199IT：寒武纪 2026 年上半年营收 59.96 亿元","http://www.199it.com/archives/1844540.html","2026-08","公司财报（媒体转述）"],
+s43:["同花顺：国产算力芯片告别“躺赢”（三季报汇总）","https://news.10jqka.com.cn/20261023/c680991016.shtml","2026-10-22","媒体（财报）"],
+s44:["IEA：Data centre electricity use surged in 2025","https://iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions","2026-04-16","官方机构"],
+s45:["IEA：Energy and AI，Energy demand from AI（经 TaoApex 转引）","https://iea.org/reports/energy-and-ai/energy-demand-from-ai","2025","官方机构（二手转引）"],
+s46:["Presenc AI：Chinese AI chips landscape 2026","https://presenc.ai/research/chinese-ai-chips-landscape-2026","2026-05-15","第三方汇总"],
+s47:["Federal Register 91 FR 74970：Addressing Remote Access to Advanced Semiconductors（2026-23529，RIN 0694-AK50）","https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm","2026-11-19","官方"],
+s48:["BIS：Remote Access Rule Frequently Asked Questions（2026-12-01 版）","https://www.bis.gov/media/documents/faq-12.1.2026.pdf","2026-12-01","官方"]
+};
+
+const KPI=[
+["累计 AI 算力到货（2022–2026H1）","约 1,980 万 H100e，全球 72%","约 260 万 H100e，全球 10%；其中华为和寒武纪国产芯片约占 40%；区间 190–420 万","Epoch 海关口径，只算到货",["s1"],"中"],
+["新增算力份额","2022–2024 年每年约 60–63%；2025 年 72%；2026H1 78%","未单列（全球其余国家合计 22%）","Epoch 海关口径",["s1"],"中"],
+["芯片数量与算力份额","—","芯片数量占全球 18%，算力只占 10%，说明单芯片性能偏低；只算进口则为 12% 和 6%","Epoch",["s1"],"中"],
+["官方口径智能算力","没有对应的官方统计","2,592 EFLOPS（截至 2026-09 末），同比增长 146%","工信部信息通信管理局，精度未说明，不能换算成 H100e",["s3"],"中"],
+["最大运行中园区","Colossus 2 约 1,246 MW；Anthropic–Amazon New Carlisle 约 1,037 MW","无公开排名；华为规划 Atlas 950 SuperCluster 约 52 万卡（2026Q4）","Epoch IT 功率估算；华为官方规划",["s2","s9"],"中"],
+["2026 年资本开支","四大云全年指引：微软约 1,700 亿、Alphabet 1,950–2,050 亿、亚马逊约 2,200 亿、Meta 1,350–1,450 亿美元；中值加总约 7,300 亿美元（推断）","腾讯前三季度 1,662 亿元，第三季度 814 亿元（同比 +527%）；阿里第三季度 505 亿元（+60%）；字节全年估约 2,000 亿元","美股为公司指引；中国为季报，字节为市场估算",["s5","s6","s7"],"中"],
+["加速卡出货结构","—","2026H1：英伟达 34%（67.8 万颗）、华为 28%（57.2 万颗）、平头哥 7%、寒武纪 5%、昆仑芯 4%、海光 3%","IDC，经 Reuters/TechNode 转述",["s4"],"高"],
+["国产芯片产量","—","华为 2025 年约 81 万颗昇腾；2026 年发货超 100 万颗（徐直军 2026-12）；寒武纪 2026H1 营收 59.96 亿元（+108%）","IDC/Reuters；华为表态；公司财报",["s11","s8","s42"],"中"],
+["英伟达对华收入","—","FY27 第三季度来自中国总部客户 110.5 亿美元（占 9.5%），其中 Hopper 24 亿美元","英伟达 10-Q",["s12"],"高"],
+["电力","到 2030 年数据中心用电增加约 240 TWh（+130%）；燃气轮机、变压器紧张，并网审批延迟","到 2030 年增加约 175 TWh（+170%）；“东数西算”把算力放到西部风光资源区","IEA 基准情景；2025 年全球数据中心用电 +17%",["s45","s44"],"中"]
+];
+
+const CAPEX=[["亚马逊",77.3,"us"],["Alphabet",51.4,"us"],["微软",45.2,"us"],["Meta",34.9,"us"],["甲骨文",28.5,"us"],["腾讯",+(814.3/7.1).toFixed(1),"cn"],["阿里巴巴",+(504.8/7.1).toFixed(1),"cn"]];
+const DC=[["Colossus 2（SpaceXAI）",1246],["Anthropic–Amazon New Carlisle",1037],["OpenAI Stargate Abilene",824],["Meta Prometheus",676],["微软 Fairwater Atlanta",636]];
+const IDC=[["英伟达",34,"#7a8a92"],["华为",28,"var(--cn)"],["平头哥",7,"#c4473f"],["寒武纪",5,"#d9736c"],["昆仑芯",4,"#e8a19c"],["海光",3,"#f0c2be"],["其他",19,"#b3c0c6"]];
+
+const TL=[
+["2024-10","co","台积电停止为华为代工；华为此前囤积约 290 万颗台积电制造的裸片，支撑了 910C 的大部分出货",["s11"],"中"],
+["2024-12","us","美国禁止向中国出售 HBM2E 及以上的高带宽内存",["s11"],"高"],
+["2025-09","cn","据 FT，网信办要求大型科技公司停止采购英伟达 RTX Pro 6000D",["s15"],"中"],
+["2025-12","us","美国政府批准 H200 对华销售，附 25% 关税和军事用途认证",["s14","s11"],"中"],
+["2026-01","cn","据 Reuters，中国海关被告知不放行 H200 进口，“特殊情况”除外",["s14"],"中"],
+["2026-01","us","美国众议院以 369 比 22 通过《远程访问安全法案》，等待参议院审议",["s16"],"高"],
+["2026-04","us","BIS 致函美国设备商，暂停向华虹、华力关联工厂的部分出货",["s11"],"中"],
+["2026-05-11","us","截至该日 BIS 批准 21 份许可、共 879,868 颗处理器：H200 579,868 颗、AMD MI325X 约 30 万颗（批准不等于交付）",["s13"],"中"],
+["2026-08","co","CNBC：字节、阿里、腾讯通过泰国、马来西亚、日本的海外数据中心使用英伟达算力",["s16"],"中"],
+["2026-11","co","英伟达停止对华 H200 出货，不再为后续产品申请许可；黄仁勋 11-12 辞任 CEO，约 11 天后复职",["s12","s17"],"高"],
+["2026-11-19","us","BIS 远程访问临时最终规则当天生效：数据中心向总部在 D:5 国家（含中国）或澳门的企业提供超过 1,200 万 aggregate TPP 的算力访问需许可，按算力访问量计、可跨多个联网数据中心合并计算；同时正式废止 AI Diffusion Rule",["s47","s48"],"高"],
+["2026-11-19","us","同一规则把印尼、马来西亚、新加坡、泰国、巴西列入先进计算芯片出口许可要求，正是中国企业租用海外算力的主要地点；美国总部最终用户按月报告可免许可",["s47"],"高"],
+["2026-12-21","us","规则生效前已在途的芯片须在此日前完成交付（只管实物出货，不管远程访问）",["s47","s48"],"高"],
+["2027-01-19","us","远程访问规则公众评论截止",["s47"],"高"],
+["2027-02-17","us","生效前已向中国等 D:5 企业提供超门槛算力的数据中心，须在此日前向 BIS 取得授权；生效后新开始的访问没有宽限期",["s47","s48"],"高"],
+["2026-11-20","us","财长贝森特表示现有对华芯片出口限额维持不变，远程访问已被限制",["s13"],"中"],
+["2026-11","cn","阿里财报电话会：受新规影响下调明年云收入增速目标至 30–45%，判断 2027–2028 年是国内算力最紧时期",["s6"],"中"]
+];
+
+const RULE=[
+["生效与评论期","2026-11-19 公布并生效，属临时最终规则；评论截止 2027-01-19",["s47"],"高"],
+["许可触发条件","明知数据中心向 D:5 或澳门总部企业提供超过 1,200 万 aggregate TPP 的算力访问；按访问量算，不按机房规模，可跨“联网数据中心”合并（§744.24）",["s47","s48"],"高"],
+["门槛相当于多少卡","按 H100 单卡 TPP 约 1.58 万估算，约 760 张 H100 等效（本页推断）",["s47"],"中"],
+["覆盖对象","总部或最终母公司在 D:5 或澳门的企业；也覆盖为这类企业训练或提供模型的非 D:5 客户。“总部”原文未定义，没有持股比例门槛",["s47","s48"],"高"],
+["尽职调查","数据中心须核查客户是否被 D:5 或澳门主体直接或间接控制；客户拒绝提供信息视为红旗，推定“明知”",["s47"],"高"],
+["宽限期","已在提供超门槛访问的数据中心 90 天内（至 2027-02-17）申请授权；生效后新开始的访问无宽限期；在途货物至 2026-12-21",["s47","s48"],"高"],
+["新增五国","印尼、马来西亚、新加坡、泰国、巴西纳入先进计算出口许可；逐案审查，美国总部最终用户按月报告可豁免",["s47"],"高"],
+["对华审批政策","TPP 低于 21,000 且 DRAM 总带宽低于 6,500 GB/s 的对华或澳门出口逐案审查；其余推定拒绝。H200（TPP 约 1.58 万、带宽 4.8 TB/s）落在逐案审查档（本页推断）",["s47"],"高"],
+["豁免","只用于商业推荐系统的算力访问（不含生成内容的系统），且向 BIS 报送信息；阿联酋“批准实体”免许可",["s47","s48"],"高"],
+["废止","正式废止 AI Diffusion Rule：全球许可要求和国家分级、模型权重管制 4E091、许可例外 AIA 和 LPP、Data Center VEU",["s47"],"高"]
+];
+
+const DIMS=[
+["制程","台积电 3nm 已量产（Trainium3、Maia 200）；台积电称需求远超产能","SMIC 7nm 级量产，7nm 及以下约 4.5–6 万片/月；N+3 介于 7nm 和 5nm 之间，良率约为台积电的三分之一",["s20","s19","s11"]],
+["HBM","Rubin：HBM4 288 GB、22 TB/s；SK 海力士、美光、三星供应","2024-12 起禁运；囤货估约 1,300 万堆栈、2025 年底耗尽；长鑫 HBM3 良率约 50%，2026 年产量估 200–700 万堆栈；华为自研 HiBL/HiZQ",["s18","s11"]],
+["单芯片算力","Rubin：NVFP4 训练 35 PFLOPS（稠密）、推理 50 PFLOPS（稀疏）；B300 为 15/20","昇腾 950：FP8 1 PFLOPS、FP4 2 PFLOPS；960DT：FP8 2、FP4 4 PFLOPS（2027Q1）",["s18","s9","s10"]],
+["纵向扩展","NVLink 每 GPU 3.6 TB/s，NVL72 一柜 72 颗 GPU 封装","灵衢 UB 2.0，每芯片 2 TB/s；Atlas 950 超节点 8,192 卡、总互联 16 PB/s；Atlas 960 最多 15,488 卡（2027Q4）",["s18","s9"]],
+["软件栈","CUDA 生态；Google 开源 TorchTPU，PyTorch 代码不改即可跑 TPU","CANN 开源（910B/C 部分计划 2025 年底完成）、MindSpore；DeepSeek V4 用 TileLang 替代 CUDA 内核，并用 MXFP4",["s19","s9","s32"]],
+["迭代节奏","Blackwell → Rubin（2026-08 出货）→ Rubin Ultra（2027H2，传 Kyber 机柜或推迟到 2028）","950PR（2026-03）→ 950DT（2026Q4）→ 960DT（2027Q1）→ 970（2028）→ 980（2029），从 960 起一年一代",["s18","s10"]],
+["自研 ASIC","Google TPU（8t/8i，2026-11 加 8tx/8i Max，近百家客户）、AWS Trainium3、微软 Maia 200、Meta MTIA、OpenAI 与博通定制","阿里平头哥真武、百度昆仑芯，与华为、寒武纪一起占 IDC 统计的国产份额大头",["s19","s20","s23","s4"]]
+];
+
+const CHIPS=[
+["NVIDIA Vera Rubin（NVL72）","us","GPU","2026-08 量产出货","HBM4 288 GB · 22 TB/s","NVFP4 训练 35 PF（稠密）","NVLink 3.6 TB/s",["s18"],"高"],
+["NVIDIA B300","us","GPU","在产","288 GB · 8 TB/s","FP4 15 PF（稠密）","NVLink 1.8 TB/s",["s18"],"高"],
+["NVIDIA Rubin Ultra / Kyber","us","GPU","官方 2027H2；传或推迟到 2028","未公布","未公布","Kyber 机柜",["s18"],"中"],
+["AMD MI455X / Helios","us","GPU","2026H2 起为 OpenAI 上线","未核实","未核实","Helios 整柜 + EPYC Venice",["s21"],"高"],
+["Google TPU Ironwood（第 7 代）","us","ASIC","2025 年底 GA","192 GB · 7.37 TB/s","FP8 4,614 TFLOPS","TPU pod",["s20"],"中"],
+["Google TPU 8t / 8i / 8tx / 8i Max","us","ASIC","2026-04 发布 8t/8i；2026-11-09 加 8tx、8i Max","未核实","8i Max 双芯封装","可部署到客户自有机房",["s19"],"中"],
+["AWS Trainium3","us","ASIC","在产，仅 EC2 Trn3","144 GB · 4.9 TB/s","未公布","3nm",["s20"],"中"],
+["微软 Maia 200","us","ASIC","2026-01 公布，Azure 内部使用","216 GB · 7 TB/s","原生 FP8/FP4","台积电 3nm",["s20"],"中"],
+["Meta MTIA 300 / 400","us","ASIC","300 在产（推荐），400 测试中","未公布","未公布","内部",["s20"],"中"],
+["OpenAI × 博通定制加速器","us","ASIC","2026 年底起部署，2029 年完成","未公布","未公布","以太网",["s23"],"中"],
+["华为昇腾 910C","cn","NPU","2024–2025 主力","8×HBM2E · 3.2 TB/s","未核实","台积电裸片 + SMIC 7nm",["s11"],"中"],
+["华为昇腾 950PR","cn","NPU","2026-03 发布；Reuters 称 2026 年计划出货 75 万颗","128 GB · 1.6 TB/s（HiBL 1.0）","FP8 1 PF · FP4 2 PF","2 TB/s，SIMD+SIMT 新架构",["s9","s11","s32","s10"],"高"],
+["华为昇腾 950DT","cn","NPU","2026Q4","144 GB · 4 TB/s（HiZQ 2.0）","FP8 1 PF · FP4 2 PF","2 TB/s；Atlas 950 超节点 8,192 卡",["s9"],"高"],
+["华为昇腾 960DT / 960PR","cn","NPU","960DT 2027Q1，960PR 2027Q3","960DT 288 GB · 9.6 TB/s","FP8 2 PF；960PR FP4 8 PF","2.2 TB/s",["s10"],"中"],
+["寒武纪 思元 690","cn","NPU","2026H1 批量供货","未公开","未公开","—",["s42","s46"],"中"],
+["平头哥 真武 810E / V900","cn","GPU","810E 2026-01 上线；V900 2027Q1 量产","810E：96 GB HBM2e","业内称与 H20 相当；V900 为 M890 的 3 倍","片间 700 GB/s",["s38","s6"],"中"],
+["昆仑芯 P800 / M100 / M300","cn","ASIC","P800 万卡集群；M100 推理已上市；M300 2027","未公开","未公开","天池 256 卡超节点（2026-06），1024 卡（2027）",["s40","s41"],"高"],
+["海光 DCU","cn","GPU","在产；第三季度公司营收 58.56 亿元","未公开","未公开","—",["s43"],"中"],
+["摩尔线程 MTT S5000","cn","GPU","在产；京东云十万卡集群采用","未公开","未公开","FlagOS",["s43","s46"],"中"],
+["沐曦 C 系列（C500/C600）","cn","GPU","前三季度营收同比 +106–151%，扭亏","未公开","未公开","—",["s43","s46"],"中"]
+];
+
+const MEM=[
+["Rubin",22,288,"us",0],["B300",8,288,"us",0],["Ironwood",7.37,192,"us",0],["Maia 200",7,216,"us",0],["Trainium3",4.9,144,"us",0],
+["昇腾 960DT",9.6,288,"cn",1],["昇腾 950DT",4,144,"cn",0],["昇腾 910C",3.2,null,"cn",0],["昇腾 950PR",1.6,128,"cn",0],["真武 810E",null,96,"cn",0]
+];
+
+const ET={buy:["采购/租赁算力","#2e6f8e"],inv:["投资/认股权","#8a4fbf"],train:["在其上训练","#e3120b"],adapt:["推理适配","#e08a00"],own:["自研垂直","#1f7a4a"],sup:["供应链","#7a8a92"]};
+
+const NET={
+us:{cols:["芯片","云与算力商","模型厂"],
+nodes:[
+["nv","NVIDIA",0],["amd","AMD",0],["gtpu","Google TPU",0],["trn","AWS Trainium",0],["avgo","博通",0],["cbs","Cerebras",0],["maia","微软 Maia",0],
+["az","微软 Azure",1],["orcl","甲骨文 OCI",1],["aws","AWS",1],["gcp","Google Cloud",1],["cw","CoreWeave",1],["nb","Nebius",1],["nsc","Nscale",1],["lam","Lambda",1],["sx","SpaceXAI",1],["crux","Crux AI",1],
+["oai","OpenAI",2],["ant","Anthropic",2],["meta","Meta",2],["apple","Apple",2],["cog","Cognition",2]],
+edges:[
+["nv","oai","inv","至少 10 GW Vera Rubin 系统，英伟达最高投资 1,000 亿美元、按每 GW 部署释放；截至 2026-10 无一手来源确认最终签署","2025-09-22",["s28","s23"],"中"],
+["amd","oai","inv","6 GW MI450，OpenAI 获最多 1.6 亿股 AMD 认股权；Helios 2026H2 起经多家部署伙伴上线，2027 年加速","2025-10-06",["s21","s23"],"高"],
+["avgo","oai","own","10 GW 定制加速器加以太网，2026 年底起部署，2029 年完成","2025-10-13",["s23"],"中"],
+["cbs","oai","buy","750 MW Cerebras 算力","2026-01",["s31","s24"],"高"],
+["orcl","oai","buy","Stargate：最多 4.5 GW，5 年约 3,000 亿美元","2025",["s23"],"中"],
+["az","oai","buy","新增 2,500 亿美元 Azure 服务；微软持股约 27%，不再有算力优先承接权","2025-10-28",["s23"],"高"],
+["aws","oai","buy","380 亿美元，GB200/GB300","2025-11",["s23"],"高"],
+["trn","oai","buy","AWS Trainium 约 2 GW","2026",["s24"],"中"],
+["cw","oai","buy","三份合同共 224 亿美元","2025",["s23"],"中"],
+["gtpu","ant","buy","最多 100 万颗 TPU，2026 年超 1 GW；招股书：Google 至少 1,145 亿美元（2026-04 到 2033-07）","2025-10-23",["s30","s22"],"高"],
+["avgo","ant","buy","Google TPU 的 5 年设备租赁，租金约 1,612 亿美元，部分 2026 年上线、更多 2027 年起","2026",["s22","s19"],"高"],
+["aws","ant","buy","至少 1,100 亿美元（2026-05 到 2036-04），含 Trainium","2026",["s22"],"高"],
+["az","ant","buy","300 亿美元 Azure 承诺、最多 1 GW；招股书列至少 449 亿美元","2025-11-18",["s29","s22"],"高"],
+["nv","ant","inv","英伟达最多投资 100 亿美元并联合优化；微软最多投资 50 亿美元","2025-11-18",["s29"],"高"],
+["az","ant","inv","微软最多投资 50 亿美元","2025-11-18",["s29"],"高"],
+["sx","ant","buy","Colossus 1 全部算力，22 万颗以上英伟达 GPU、300 MW；招股书列最高 1,205 亿美元，至 2029 年","2026-05-06",["s27","s22"],"高"],
+["nsc","ant","buy","最高 446 亿美元，Vera Rubin NVL72，至 2033 年","2026",["s22"],"中"],
+["lam","ant","buy","约 413 亿美元，其中 349 亿美元任一方可终止","2026",["s22"],"中"],
+["amd","ant","buy","MI450（Helios）预计超 200 亿美元，无固定承诺，首批 2027 年","2026",["s22"],"中"],
+["cw","ant","buy","多年期合同，金额未披露，用于 Claude 生产服务","2026-04-10",["s26"],"高"],
+["gcp","meta","buy","通过 Google Cloud 使用 TPU，金额数十亿美元","2026-04",["s25"],"中"],
+["crux","meta","buy","375 MW TPU 容量、5 年租赁，据 Bloomberg 处于最终谈判（未成交）","2026-12-02",["s25"],"低"],
+["cw","meta","buy","扩大到 210 亿美元，至 2032-12，含 Vera Rubin","2026-04-09",["s26"],"高"],
+["nb","meta","buy","5 年 120 亿美元专用算力（另有最高 270 亿美元的说法）","2026-04",["s26"],"中"],
+["gtpu","apple","train","Apple 在最新 TPU 上扩大基础模型训练","2026-11",["s19"],"中"],
+["gtpu","crux","sup","Blackstone 与 Alphabet 设立的 TPU 云，计划 2027 年租入 500 MW","2026",["s25"],"中"],
+["gtpu","gcp","own","TPU 计入 Google Cloud 收入；2026Q3 云收入 307 亿美元（+103%），积压订单 5,610 亿美元","2026-11",["s19"],"高"],
+["trn","aws","own","Trainium3 仅通过 EC2 Trn3 提供","2026",["s20"],"中"],
+["maia","az","own","Maia 200 部署在 Azure，承载 Copilot 和 OpenAI API 流量","2026-01",["s20"],"中"],
+["nv","sx","sup","Colossus 2 当前约 1,246 MW，全球最大运行中 AI 园区","2026-12",["s2"],"中"],
+["nv","orcl","sup","Vera Rubin 扩展到多 GW，OCI NVL72 正式可用","2026-10-27",["s18"],"高"],
+["nv","cw","sup","Vera Rubin NVL72 生产级交付","2026-09-30",["s18"],"高"],
+["cw","cog","buy","Cognition 为 CoreWeave Vera Rubin 首个生产客户","2026-09-30",["s18"],"高"]
+]},
+cn:{cols:["芯片与供应链","云与算力","模型厂"],
+nodes:[
+["smic","中芯国际（代工）",0],["cxmt","长鑫存储（HBM）",0],["hw","华为昇腾",0],["cam","寒武纪",0],["th","平头哥",0],["klx","昆仑芯",0],["hg","海光 DCU",0],["mt","摩尔线程",0],["ilu","天数智芯",0],["nvcn","英伟达（H20/H200）",0],
+["hwc","华为超节点/华为云",1],["ali","阿里云",1],["bdc","百度智能云",1],["volc","字节（火山引擎）",1],["jd","京东云",1],["sea","海外租用算力",1],
+["qwen","千问（阿里）",2],["ernie","文心（百度）",2],["ds","DeepSeek",2],["zp","智谱",2],["kimi","月之暗面",2],["mm","MiniMax",2],["step","阶跃星辰",2],["bd","字节模型",2]],
+edges:[
+["smic","hw","sup","SMIC 7nm 代工昇腾；台积电裸片库存耗尽后转向 SMIC","2026",["s11"],"中"],
+["cxmt","hw","sup","长鑫 2025H2 起向华为等送样 HBM3，初始良率约 50%","2025",["s11"],"中"],
+["hw","hwc","own","Atlas 950 超节点 2026Q4 上市；2026 年昇腾发货超 100 万颗","2026-12",["s9","s8"],"高"],
+["hw","zp","train","GLM-Image 全程在昇腾 Atlas 800T A2 和 MindSpore 上训练","2026-01-14",["s34"],"高"],
+["hw","ds","adapt","DeepSeek V4 推理适配昇腾 950PR，华为 2026-04-24 确认；V4 训练仍用英伟达；DeepSeek 称 950 超节点放量后 Pro 降价","2026-04",["s32","s33"],"高"],
+["hw","kimi","adapt","Kimi K3.1 Pro 与昇腾完成训推适配（昇腾开源软件大会，社媒转述）","2026-12-12",["s36"],"低"],
+["hw","mm","adapt","MiniMax 完成昇腾适配，未给细节（社媒转述）","2026-12-12",["s36"],"低"],
+["hw","volc","buy","字节训练使用华为昇腾高端训练卡（匿名信源）","2026-06-17",["s37"],"中"],
+["cam","volc","buy","字节训练使用寒武纪训练卡；“60 万颗”订单未核实","2026-06-17",["s37"],"中"],
+["ilu","volc","buy","字节洽谈至少 5 万颗推理卡，未确认","2026-06-17",["s37"],"低"],
+["volc","bd","own","字节自有模型的算力底座；2026 全年资本开支市场估约 2,000 亿元","2026",["s7"],"低"],
+["th","ali","own","真武 PPU 在阿里云多个万卡集群部署，服务 400 多家客户；IDC 份额 7%","2026-01",["s38","s39","s4"],"中"],
+["ali","qwen","train","真武 PPU 大规模用于千问训推；电话会称下一代千问已在国产芯片上训练，百炼已用国产芯片推理","2026-11",["s38","s6"],"中"],
+["klx","bdc","own","P800 已交付多个万卡集群；天池 256 卡超节点 2026-06 上市，1024 卡 2027 年","2026-05-13",["s40","s41"],"高"],
+["bdc","ernie","train","文心 5.1 重要版本在全国产昆仑芯万卡集群训练，有效训练率 97%","2026-05-13",["s40"],"高"],
+["bdc","ds","adapt","天池超节点支持文心、DeepSeek、GLM、MiniMax 推理（百度表述）","2026-05-13",["s40"],"中"],
+["cam","ds","adapt","DeepSeek V4 Day-0 适配","2026-04",["s46"],"中"],
+["hg","ds","adapt","DeepSeek V4 Day-0 适配","2026-04",["s46"],"中"],
+["mt","ds","adapt","DeepSeek V4 Day-0 推理（FlagOS）","2026-04",["s46"],"中"],
+["hg","step","adapt","Step5 Preview Day-0 适配","2026-10-15",["s43"],"中"],
+["mt","jd","buy","京东云拟建十万卡智算集群，采用摩尔线程 GPU","2026-09-09",["s43"],"中"],
+["nvcn","sea","sup","英伟达要求云伙伴至少 51% 服务卖给中国以外客户（FT）；11-19 新规后，向中国总部企业提供超过 1,200 万 aggregate TPP 的访问需许可，泰国、马来西亚、新加坡等五国另被纳入出口许可","2026-11",["s16","s47"],"中"],
+["sea","volc","buy","字节在泰国、马来西亚、日本的海外数据中心使用英伟达算力（CNBC）","2026-08",["s16"],"中"],
+["sea","ali","buy","阿里同上，使用海外英伟达算力（CNBC）","2026-08",["s16"],"中"],
+["nvcn","ds","train","DeepSeek V4 训练仍使用英伟达 GPU","2026-04",["s32"],"中"]
+]}
+};
+
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const order=Object.keys(S);
+const sref=ids=>ids.map(i=>`<a href="#${i}" title="${esc(S[i][0])}">[${order.indexOf(i)+1}]</a>`).join(' ');
+const conf=c=>`<span class="tag c-${c}">置信 ${c}</span>`;
+const stype=ids=>[...new Set(ids.map(i=>S[i][3].replace(/（.*$/,'')))].map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+
+// hero mini bars
+$('#usshare').innerHTML=[["2022–24 年",61.5],["2025 年",72],["2026 上半年",78]].map(([n,v])=>`<div class="hr"><span>${n}</span><div class="t"><i style="width:${v}%;background:var(--us)"></i><b>${v===61.5?'约 60–63':v}%</b></div></div>`).join('');
+
+// KPI
+$('#kpi tbody').innerHTML=KPI.map(r=>`<tr><td>${esc(r[0])}</td><td class="us">${esc(r[1])}</td><td class="cn">${esc(r[2])}</td><td><span class="note">${esc(r[3])}</span><br>${stype(r[4])}${conf(r[5])} <span class="src">${sref(r[4])}</span></td></tr>`).join('');
+
+const hbar=(el,rows,max,fmt)=>{$(el).innerHTML=rows.map(r=>`<div class="hr"><span>${esc(r.n)}</span><div class="t"><i class="${r.d?'dash':''}" style="width:${Math.max(2,r.v/max*100)}%;${r.d?'':'background:var(--'+r.c+')'}"></i><b style="${(r.d||r.v/max<.3)?'left:calc('+Math.max(2,r.v/max*100)+'% + 6px);color:var(--ink);text-shadow:none':''}">${fmt(r.v)}</b></div></div>`).join('')};
+hbar('#capex',CAPEX.map(([n,v,c])=>({n,v,c})),80,v=>v.toFixed(1));
+hbar('#dc',DC.map(([n,v])=>({n,v,c:'us'})),1300,v=>v.toLocaleString('en-US'));
+$('#idc').innerHTML=IDC.map(([n,v,c])=>`<div style="width:${v}%;background:${c}" title="${n} ${v}%">${v>=19?n+' '+v+'%':''}</div>`).join('');
+$('#idcl').innerHTML=IDC.map(([n,v,c])=>`<span style="--c:${c}">${n} ${v}%</span>`).join('');
+
+// timeline
+const TLF=[["all","全部"],["us","美方动作"],["cn","中方动作"],["co","企业与市场"]];
+let tlk='all';
+const drawTL=()=>{$('#tlf').innerHTML=TLF.map(([k,n])=>`<button class="chip" id="tl-${k}" aria-pressed="${k===tlk}">${n}</button>`).join('');
+$('#tl').innerHTML=TL.slice().sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:0).filter(t=>tlk==='all'||t[1]===tlk).map(t=>`<li class="${t[1]}"><div class="d">${esc(t[0])}</div><div>${esc(t[2])}</div><div>${stype(t[3])}${conf(t[4])} <span class="src">${sref(t[3])}</span></div></li>`).join('');
+for(const [k] of TLF)$('#tl-'+k).onclick=()=>{tlk=k;drawTL()}};
+drawTL();
+
+$('#rule tbody').innerHTML=RULE.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${stype(r[2])}${conf(r[3])} <span class="src">${sref(r[2])}</span></td></tr>`).join('');
+
+// dims
+$('#dims tbody').innerHTML=DIMS.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="us">${esc(r[1])}</td><td class="cn">${esc(r[2])}</td><td class="src">${sref(r[3])}</td></tr>`).join('');
+
+// memory chart
+let mk='bw';
+const drawMem=()=>{$('#memf').innerHTML=[["bw","内存带宽 TB/s"],["cap","HBM 容量 GB"]].map(([k,n])=>`<button class="chip" id="mem-${k}" aria-pressed="${k===mk}">${n}</button>`).join('');
+const i=mk==='bw'?1:2,max=mk==='bw'?22:300;
+const rows=MEM.filter(m=>m[i]!=null).sort((a,b)=>b[i]-a[i]).map(m=>({n:m[0]+(m[4]?'（2027）':''),v:m[i],c:m[3],d:m[4]}));
+hbar('#mem',rows,max,v=>String(v));
+$('#mem-bw').onclick=()=>{mk='bw';drawMem()};$('#mem-cap').onclick=()=>{mk='cap';drawMem()}};
+drawMem();
+
+// chip cards
+let cf={c:'all',t:'all'};
+const drawChips=()=>{
+const b1=[["all","全部"],["us","美国"],["cn","中国"]].map(([k,n])=>`<button class="chip" id="cc-${k}" aria-pressed="${cf.c===k}">${n}</button>`).join('');
+const b2=[["all","全部类型"],["GPU","GPU"],["ASIC","ASIC"],["NPU","NPU"]].map(([k,n])=>`<button class="chip" id="ct-${k}" aria-pressed="${cf.t===k}">${n}</button>`).join('');
+$('#chipf').innerHTML=b1+b2;
+$('#chips').innerHTML=CHIPS.filter(c=>(cf.c==='all'||c[1]===cf.c)&&(cf.t==='all'||c[2]===cf.t)).map(c=>`<article class="card ${c[1]}"><h4>${esc(c[0])}</h4><span class="tag">${c[1]==='us'?'美国':'中国'} · ${c[2]}</span>${conf(c[8])}<dl><dt>状态</dt><dd>${esc(c[3])}</dd><dt>内存</dt><dd>${esc(c[4])}</dd><dt>算力</dt><dd>${esc(c[5])}</dd><dt>互联</dt><dd>${esc(c[6])}</dd></dl><div class="src">${stype(c[7])} ${sref(c[7])}</div></article>`).join('');
+for(const k of ['all','us','cn'])$('#cc-'+k).onclick=()=>{cf.c=k;drawChips()};
+for(const k of ['all','GPU','ASIC','NPU'])$('#ct-'+k).onclick=()=>{cf.t=k;drawChips()};
+};
+drawChips();
+
+// network
+let nk='us',types=new Set(Object.keys(ET)),selN=null;
+const svgNS='http://www.w3.org/2000/svg';
+const drawNet=()=>{
+const N=NET[nk];
+$('#netc').innerHTML=[["us","美国关系网"],["cn","中国关系网"]].map(([k,n])=>`<button class="chip" id="nk-${k}" aria-pressed="${nk===k}">${n}</button>`).join('');
+$('#nett').innerHTML=Object.entries(ET).map(([k,[n]])=>`<button class="chip" id="et-${k}" aria-pressed="${types.has(k)}">${n}</button>`).join('');
+$('#leg').innerHTML=Object.values(ET).map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join('');
+const W=900,cx=[20,360,700],bw=180,bh=30,gap=40,top=50;
+const cols=[[],[],[]];N.nodes.forEach(n=>cols[n[2]].push(n));
+const H=top+Math.max(...cols.map(c=>c.length))*gap+10;
+const pos={};cols.forEach((c,ci)=>{const off=(H-top-c.length*gap)/2;c.forEach((n,i)=>pos[n[0]]={x:cx[ci],y:top+off+i*gap,l:n[1],c:ci})});
+const E=N.edges.filter(e=>types.has(e[2]));
+const rel=new Set();if(selN){rel.add(selN);E.forEach(e=>{if(e[0]===selN||e[1]===selN){rel.add(e[0]);rel.add(e[1])}})}
+let h=`<rect x="0" y="0" width="${W}" height="${H}" fill="transparent" data-bg="1"/>`;
+h+=N.cols.map((t,i)=>`<text class="colh" x="${cx[i]}" y="24">${esc(t)}</text>`).join('');
+E.forEach((e,i)=>{const a=pos[e[0]],b=pos[e[1]];if(!a||!b)return;
+const on=selN&&(e[0]===selN||e[1]===selN);const dim=selN&&!on;
+let x1=a.x+bw,y1=a.y+bh/2,x2=b.x,y2=b.y+bh/2;
+if(a.c===b.c){x1=a.x+bw;x2=b.x+bw;}
+const mx=a.c===b.c?x1+60:(x1+x2)/2;
+h+=`<path d="M${x1},${y1} C${mx},${y1} ${a.c===b.c?mx:mx},${y2} ${x2},${y2}" stroke="${ET[e[2]][1]}" class="${on?'on':''} ${dim?'dim':''}"><title>${esc(pos[e[0]].l+' → '+pos[e[1]].l+'：'+e[3])}</title></path>`});
+for(const [id,p] of Object.entries(pos)){const dim=selN&&!rel.has(id);
+const fill=p.c===0?(nk==='us'?'var(--usbg)':'var(--cnbg)'):p.c===1?'var(--panel)':'var(--bg)';
+h+=`<g class="n ${dim?'dim':''}" tabindex="0" role="button" aria-label="${esc(p.l)}" data-id="${id}"><rect x="${p.x}" y="${p.y}" width="${bw}" height="${bh}" rx="6" fill="${fill}" ${selN===id?'stroke="var(--acc)" stroke-width="3"':''}/><text x="${p.x+10}" y="${p.y+20}">${esc(p.l)}</text></g>`}
+const svg=$('#svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+svg.querySelectorAll('g.n').forEach(g=>{const f=()=>{selN=selN===g.dataset.id?null:g.dataset.id;drawNet()};g.addEventListener('click',ev=>{ev.stopPropagation();f()});g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}})});
+svg.querySelector('[data-bg]').addEventListener('click',()=>{if(selN){selN=null;drawNet()}});
+const L=E.filter(e=>!selN||e[0]===selN||e[1]===selN);
+$('#sel').innerHTML=selN?`<b>${esc(pos[selN].l)}</b>：${L.length} 条关系。<button class="chip" id="clr">显示全部</button>`:`共 ${E.length} 条关系。点一个节点只看它的合作。`;
+if(selN)$('#clr').onclick=()=>{selN=null;drawNet()};
+$('#elist').innerHTML=L.map(e=>`<div class="edge" style="--c:${ET[e[2]][1]}"><div class="h">${esc(pos[e[0]].l)} → ${esc(pos[e[1]].l)} <span class="tag">${ET[e[2]][0]}</span>${conf(e[6])}</div><div>${esc(e[3])}</div><div class="src">${esc(e[4])} · ${stype(e[5])} ${sref(e[5])}</div></div>`).join('');
+for(const k of ['us','cn'])$('#nk-'+k).onclick=()=>{nk=k;selN=null;drawNet()};
+for(const k of Object.keys(ET))$('#et-'+k).onclick=()=>{types.has(k)?types.delete(k):types.add(k);if(!types.size)types=new Set(Object.keys(ET));drawNet()};
+};
+drawNet();
+
+// sources
+$('#srcs').innerHTML=order.map(k=>`<li id="${k}"><a href="${esc(S[k][1])}">${esc(S[k][0])}</a> · ${esc(S[k][2])} · <span class="tag">${esc(S[k][3])}</span></li>`).join('');
+}
+</script>
+</body>
+</html>
