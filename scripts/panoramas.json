@@ -17,6 +17,27 @@
   ],
   "pages": [
     {
+      "slug": "politics-panorama",
+      "title": "政治全景图",
+      "subtitle": "天天开会、峰会和党争，普通人得到了什么？",
+      "description": "从 G20、APEC 和国内党派政治到就业、物价和收入，拆开中间三层传导链；附 2008 年危机反事实、全球极端贫困 75 年数据、中美国内政治 2025–2026 事件时间线和问责检查清单。",
+      "category": "公共治理",
+      "tags": [
+        "G20",
+        "政治经济学",
+        "反事实",
+        "全球贫困",
+        "中美政治",
+        "政府停摆",
+        "反腐",
+        "问责"
+      ],
+      "source": "src/panoramas/politics-panorama.html",
+      "updatedAt": "2026-12-13",
+      "updateSummary": "新上线：资料截至 2026-12-13，含世界银行 2026 年 9 月贫困数据、2026 年中期选举 AP 统计、五中全会与陈吉宁案。",
+      "sourceSha256": "5629ad000cd899b41b05ca5a2e35ffde1e469cb8627ec0718083ac08cb1f7d10"
+    },
+    {
       "slug": "senior-health",
       "title": "60 岁以后常见病全景图",
       "subtitle": "男女各要防什么，哪些信号必须马上就医？",

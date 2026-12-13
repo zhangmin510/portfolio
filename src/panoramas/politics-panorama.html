@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>政治全景图 · 峰会、党争与普通人生活</title>
+<meta name="description" content="政治家开会、峰会和党争，到底和普通人的生活有什么关系？用因果全景图、2008 年危机反事实、全球贫困长期数据、中美国内政治事件时间线和问责检查清单，把这条链路拆开来看。">
+<link rel="canonical" href="https://zhangmin.name/panoramas/politics-panorama/">
+<meta name="claude:search" content="一张交互式政治全景图：从峰会、国事访问、国内党派政治到普通人就业、物价、收入的因果链。可点击节点查看时滞与可见度，切换 2008 年危机的有无协调反事实，查看全球极端贫困长期数据，对比中美国内政治的机制与 2025–2026 年事件时间线，并用问责检查清单评估任意政策。黑白配薄荷绿的参考文档风格。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#dcdcdc,#2c2c2c);--card:light-dark(#f6f6f6,#161616);--mint:#b8f5d0;--mintInk:light-dark(#0f5a34,#b8f5d0);--field:light-dark(#b8f5d0,#123524);--fieldInk:light-dark(#0b2a19,#e6fff0);--warn:light-dark(#8a3b00,#ffb37a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--mintInk)}
+.mute{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tag.v{border-color:var(--mintInk);color:var(--mintInk)}
+.tag.i{border-color:var(--warn);color:var(--warn)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.scroll a{flex:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px}
+nav.band{padding-block:12px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+body:has(>.portfolio-navigation[data-placement="page"]) nav.band{top:44px}
+html:has(.portfolio-navigation[data-placement="page"]){scroll-padding-top:116px}
+/* hero */
+.hero{background:var(--field);color:var(--fieldInk)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.bluf{font-size:18px;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fig b{display:block;font-size:clamp(28px,4.5vw,44px);line-height:1.05}
+.fig span{font-size:13px;display:block;margin-top:4px}
+@media(max-width:760px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+/* map */
+.map{position:relative;margin-top:16px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);position:relative;z-index:1}
+.col h3{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:10px}
+.node{display:block;width:100%;min-height:44px;margin:0 0 10px;padding:10px 12px;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;cursor:pointer;transition:opacity .15s}
+.node:focus-visible,button:focus-visible,label:focus-within{outline:2px solid var(--mintInk);outline-offset:2px}
+.node.on{border-color:var(--mintInk);background:var(--field);color:var(--fieldInk)}
+.node.path{border-color:var(--mintInk)}
+.node.dim{opacity:.35}
+svg#links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;color:var(--line)}
+svg#links line{stroke:currentColor;stroke-width:1.5}
+svg#links line.hot{stroke:var(--mintInk);stroke-width:2.5}
+.detail{margin-top:16px;padding:16px;border-radius:12px;background:var(--card);border-left:4px solid var(--mintInk)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+.kv div span{display:block;font-size:12px;color:var(--mute)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.col{border-left:2px solid var(--line);padding-left:12px}.col+.col{margin-top:4px}.kv{grid-template-columns:minmax(0,1fr)}}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border-radius:12px;padding:16px}
+/* bars */
+.bars{margin-top:12px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}
+.track{height:22px;background:var(--card);border-radius:0 4px 4px 0}
+.fill{height:100%;background:var(--mintInk);border-radius:0 4px 4px 0}
+.fill.soft{background:light-dark(#7bd3a3,#4f9e73)}
+.row b{font-variant-numeric:tabular-nums}
+/* toggle */
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chain .st{padding:10px 12px;border-radius:10px;background:var(--card);font-size:15px}
+.chain .st.bad{border:1.5px solid var(--warn)}
+.chain .st.good{border:1.5px solid var(--mintInk)}
+.chain .ar{color:var(--mute)}
+/* spectrum */
+.spec{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,light-dark(#e9b48c,#7a3c12),light-dark(#e6e6e6,#333),var(--mint));margin:18px 0 8px}
+.specl{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.specl div{max-width:46%}
+/* checklist */
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;background:var(--card);margin-bottom:8px;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#2a9d63}
+.score{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.1}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+/* timeline */
+.ev{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ev .dt{font-weight:700;font-variant-numeric:tabular-nums}
+.ev .cc{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:4px;margin-top:4px;background:var(--card)}
+.ev .cc.us{border:1px solid currentColor}
+.ev .cc.cn{background:var(--ink);color:var(--bg)}
+.ev .ppl{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--field);color:var(--fieldInk);font-size:15px}
+.ev .src{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* table */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+ul{padding-left:1.2em;margin:0 0 12px}li{margin-bottom:6px}
+.alt{background:var(--card)}
+.alt .card,.alt .track{background:var(--bg)}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:5.5em minmax(0,1fr) 5.5em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap grid">
+    <div>
+      <h1>政治全景图</h1>
+      <p class="bluf">政治的价值大多体现在「没有发生的坏事」上，所以普通人很难感觉到。长期看生活确实变好了，但近十年全球减贫基本停滞，你的体感有数据支持。</p>
+      <p class="mute" style="color:inherit;opacity:.8">截至 2026-12-13 · 数据来自世界银行、Brookings 等，见文末 Sources</p>
+    </div>
+    <div class="figs">
+      <div class="fig"><b>60%→10%</b><span>全球极端贫困率，1950→2025</span></div>
+      <div class="fig"><b>≈8.2 亿</b><span>2024 年极端贫困人口（约十分之一）</span></div>
+      <div class="fig"><b>5 万亿</b><span>美元，2009 年 G20 协调刺激总额</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="band"><div class="wrap scroll">
+  <a href="#map">因果全景</a><a href="#why">为什么看不见</a><a href="#cf">2008 反事实</a><a href="#data">生活变好没</a><a href="#range">或正或负</a><a href="#critique">批评成立处</a><a href="#uscn">中美国内政治</a><a href="#check">问责清单</a><a href="#limits">局限</a><a href="#src">Sources</a>
+</div></nav>
+
+<section class="band" id="map">
+  <div class="wrap">
+    <h2>从峰会到你的工资，中间隔着三层</h2>
+    <p class="mute">点击任一节点，高亮它的上下游路径，并查看时滞、可见度和证据等级。</p>
+    <div class="map" id="mapbox">
+      <svg id="links" aria-hidden="true"></svg>
+      <div class="cols" id="cols"></div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band alt" id="why">
+  <div class="wrap">
+    <h2>感觉不到效果，主要有三个结构性原因</h2>
+    <div class="cards" id="whyCards"></div>
+    <h3 style="margin-top:28px">一项峰会协议传导到体感的典型时滞 <span class="tag i">推断</span></h3>
+    <div class="bars" id="lagBars"></div>
+    <p class="mute">时长是量级示意，不是测量值；不同政策差别很大。</p>
+  </div>
+</section>
+
+<section class="band" id="cf">
+  <div class="wrap">
+    <h2>2008 年：同一场危机，两种走向</h2>
+    <p>政治的价值很难评估，因为看不到「没有它会怎样」。切换看看。</p>
+    <div class="seg" role="group" aria-label="反事实切换">
+      <button id="cfYes" class="on" type="button">实际：有协调</button>
+      <button id="cfNo" type="button">反事实：无协调</button>
+    </div>
+    <div class="chain" id="chain"></div>
+    <p class="mute" id="cfNote" style="margin-top:12px"></p>
+  </div>
+</section>
+
+<section class="band alt" id="data">
+  <div class="wrap">
+    <h2>普通人生活：长期大幅改善，近十年停住了</h2>
+    <div class="two">
+      <div>
+        <h3>全球极端贫困率 <span class="tag v">已核实</span></h3>
+        <div class="bars" id="rateBars"></div>
+        <h3 style="margin-top:20px">全球极端贫困人口 <span class="tag v">已核实</span></h3>
+        <div class="bars" id="headBars"></div>
+        <p class="mute">口径说明：世界银行 2025 年把国际贫困线改为每天 3 美元（2021 PPP），各版本估算在 8.1–8.4 亿之间浮动。</p>
+      </div>
+      <div class="cards" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
+        <div class="card"><h3>近况</h3><p style="margin:0">世界银行 2026 年 10 月报告：全球减贫进展已基本停滞，速度是三十多年来最慢的。</p></div>
+        <div class="card"><h3>分布</h3><p style="margin:0">全球一半以上的贫困人口所在国家贫困率在上升，主要原因是冲突和治理薄弱。</p></div>
+        <div class="card"><h3>含义</h3><p style="margin:0">治理好坏直接决定贫困率走向。这正说明政治的作用不是零。<span class="tag i">推断</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="range">
+  <div class="wrap">
+    <h2>政治家的作用不是零，而是或正或负</h2>
+    <div class="spec" role="img" aria-label="从负面到正面的连续光谱"></div>
+    <div class="specl">
+      <div><b>负向</b><br>冲突、治理薄弱、政策僵局 → 贫困上升、危机失控</div>
+      <div style="text-align:right"><b>正向</b><br>危机协调、稳定规则、执行到位 → 托底与长期增长</div>
+    </div>
+    <p class="mute" style="margin-top:14px">真正的成本不是供养政治家的薪酬（在财政中占比很小），而是坏政策。<span class="tag i">推断</span></p>
+  </div>
+</section>
+
+<section class="band alt" id="critique">
+  <div class="wrap">
+    <h2>你的批评站得住的三点</h2>
+    <div class="cards" id="critCards"></div>
+  </div>
+</section>
+
+<section class="band" id="uscn">
+  <div class="wrap">
+    <h2>中美国内政治：机制不同，代价都落到普通人身上</h2>
+    <p>美国的斗争是公开的两党竞争，冲击直接、看得见；中国的斗争发生在党内人事和纪律层面，过程不公开，对普通人的影响更间接、更难观察。以下只陈述已发生的事实和各方说法，不做优劣判断。</p>
+    <div class="tw" style="margin-top:12px"><table class="stack"><thead><tr><th>维度</th><th>美国</th><th>中国</th></tr></thead><tbody id="cmpBody"></tbody></table></div>
+
+    <h3 style="margin-top:28px">2025-10 至 2026-12 事件时间线</h3>
+    <div class="seg" role="group" aria-label="按国家筛选">
+      <button id="fAll" class="on" type="button">全部</button>
+      <button id="fUS" type="button">美国</button>
+      <button id="fCN" type="button">中国</button>
+    </div>
+    <div id="timeline"></div>
+
+    <h3 style="margin-top:28px">两种视角</h3>
+    <p class="mute">同一件事，支持者和批评者的解读不同。这里只列出各方的主要论点。</p>
+    <div class="cards" id="views"></div>
+  </div>
+</section>
+
+<section class="band" id="check">
+  <div class="wrap two">
+    <div>
+      <h2>问责检查清单</h2>
+      <p>问题不是「要不要政治家」，而是「什么机制让他们对普通人负责」。拿任意一个政府、部门或一项政策来对照勾选。<span class="tag i">通用框架</span></p>
+      <div class="chk" id="chk"></div>
+    </div>
+    <div class="card" style="position:sticky;top:80px">
+      <div class="mute">满足项</div>
+      <div class="score" id="score">0 / 5</div>
+      <p id="verdict" style="margin:8px 0 0"></p>
+      <p class="mute" style="margin-top:10px">这是讨论用的思考框架，不是经过验证的评分量表。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="limits">
+  <div class="wrap">
+    <h2>局限与待核实</h2>
+    <ul>
+      <li>「峰会 → 普通人生活」的因果链是<b>推断</b>，学界很难精确量化单次会议的效果。<span class="tag">confidence: 中</span></li>
+      <li>2010 年后 G20 的实际作用有争议：危机管理被普遍认可，常态化的政策协调成效有限。</li>
+      <li>「无协调」反事实链条来自当事人（时任澳大利亚总理陆克文）的说法，不是实证估计。</li>
+      <li>贫困数字随世界银行口径修订变动（8.08–8.39 亿），页面取 2026 年 9 月更新的 2024 年值。</li>
+      <li>时滞图是量级示意，问责清单是通用框架，都没有经过实证校准。</li>
+      <li>中国党内人事变动的真实原因外界无法核实，官方只公布结论；「对普通人」一栏中关于中国的影响大多是推断。<span class="tag">confidence: 低</span></li>
+      <li>美国中期选举席位来自 AP 截至 2026-12-12 的统计，此后可能变化；页面不判断哪个政党掌控国会。</li>
+      <li>中美两国的对比只描述机制和事件，不构成对两种制度的优劣评价。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="src">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <div class="tw"><table class="stack"><thead><tr><th>来源</th><th>支撑内容</th><th>日期</th><th>类型</th></tr></thead><tbody id="srcBody"></tbody></table></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">政治全景图 · 生成于 2026-12-13 · 单文件离线可用</div></footer>
+
+<script>
+{
+const DATA={
+  layers:[
+    {id:'L1',name:'① 政治活动'},{id:'L2',name:'② 直接产出'},{id:'L3',name:'③ 传导渠道'},{id:'L4',name:'④ 普通人感受'}],
+  nodes:[
+    {id:'summit',l:'L1',n:'G20 / APEC 峰会',lag:'当天出声明',vis:'高（新闻天天报）',ev:'v',note:'峰会本身只产出共识和承诺，要靠各国回去执行。2008–2009 年作为危机管理平台公认有效，之后常态协调成效有限。'},
+    {id:'visit',l:'L1',n:'国事访问',lag:'数月到数年',vis:'高',ev:'i',note:'主要产出是双边协议和关系管理，经济效果取决于后续是否落地。'},
+    {id:'party',l:'L1',n:'国内党派政治',lag:'一个立法周期',vis:'高',ev:'i',note:'决定预算和立法能否通过。内耗严重时会形成政策僵局。美国的例子是 2025–2026 年两次政府停摆；中国的党内政治主要表现为人事和纪律调整，详见「中美国内政治」一节。'},
+    {id:'admin',l:'L1',n:'日常治理与执行',lag:'持续',vis:'低（没人报道）',ev:'i',note:'最不显眼、对普通人影响可能最大的一层：政策执行的质量。'},
+    {id:'crisis',l:'L2',n:'危机协调',lag:'数周到数月',vis:'中',ev:'v',note:'例：2009 年 G20 各国合计约 5 万亿美元刺激，被称为史上最大规模的协调财政刺激。'},
+    {id:'rules',l:'L2',n:'贸易与关税规则',lag:'1–3 年',vis:'低',ev:'i',note:'决定进出口成本和企业布局，最后体现为商品价格和岗位。'},
+    {id:'reg',l:'L2',n:'金融监管标准',lag:'数年',vis:'很低',ev:'v',note:'例：2009 年伦敦峰会把金融稳定论坛升级为金融稳定理事会（FSB），所有 G20 成员都加入。'},
+    {id:'budget',l:'L2',n:'预算与立法',lag:'1–2 年',vis:'中',ev:'i',note:'税收和支出结构的直接载体。'},
+    {id:'deadlock',l:'L2',n:'政策僵局',lag:'持续',vis:'中',ev:'i',note:'负向产出：该做的决定做不了，不确定性上升。'},
+    {id:'expect',l:'L3',n:'市场预期与信心',lag:'即时',vis:'低',ev:'v',note:'2008 年 G20 领导人联合表态，给持续下跌的全球经济信心托住了底。'},
+    {id:'trade',l:'L3',n:'贸易与投资',lag:'1–3 年',vis:'低',ev:'i',note:'影响企业是否扩产、招人、涨价。'},
+    {id:'fiscal',l:'L3',n:'财政支出与税负',lag:'1–2 年',vis:'中',ev:'i',note:'直接影响可支配收入和公共服务的钱从哪来。'},
+    {id:'stab',l:'L3',n:'金融稳定',lag:'看不见，直到出事',vis:'很低',ev:'i',note:'典型的「没发生的坏事」：银行没倒、存款没蒸发。'},
+    {id:'jobs',l:'L4',n:'就业',lag:'',vis:'高',ev:'i',note:'普通人最直接的感受之一，但很少能追溯到某次会议。'},
+    {id:'prices',l:'L4',n:'物价',lag:'',vis:'高',ev:'i',note:'受贸易规则、货币和财政共同影响。'},
+    {id:'income',l:'L4',n:'收入',lag:'',vis:'高',ev:'i',note:'长期由生产率决定，短期受危机和政策冲击。'},
+    {id:'services',l:'L4',n:'公共服务',lag:'',vis:'中',ev:'i',note:'教育、医疗、基础设施：预算和执行质量的最终体现。'}],
+  links:[['summit','crisis'],['summit','rules'],['summit','reg'],['visit','rules'],['party','budget'],['party','deadlock'],['admin','budget'],
+    ['crisis','expect'],['crisis','fiscal'],['rules','trade'],['reg','stab'],['budget','fiscal'],['deadlock','fiscal'],['deadlock','expect'],
+    ['expect','jobs'],['expect','income'],['trade','jobs'],['trade','prices'],['fiscal','services'],['fiscal','income'],['stab','jobs'],['stab','income']],
+  why:[
+    {t:'好处看不见',d:'挡住的坏事不会被感知。危机协调成功的标志恰恰是「什么都没发生」。',ev:'v'},
+    {t:'见效要好几年',d:'关税、监管、债务规则传导到工资和物价通常要好几年，没法和某次会议对应起来。',ev:'i'},
+    {t:'增长主要不靠政府',d:'增长主要来自技术、企业和劳动。政府更像设定规则、别搞砸：做对了看不出，做错了代价很大。',ev:'i'}],
+  lag:[{s:'峰会声明',m:0.05,t:'当天'},{s:'各国落实立法',m:1,t:'数月–1 年'},{s:'企业与市场调整',m:3,t:'1–3 年'},{s:'工资物价体感',m:5,t:'数年'}],
+  cf:{
+    yes:{steps:['金融危机爆发','G20 首次领导人峰会（2008-11）','协调刺激约 5 万亿美元','新设金融稳定理事会','信心触底回升'],cls:'good',
+      note:'已核实：协调刺激规模与 FSB 设立来自 Brookings 对 2009 年伦敦峰会的回顾；「托住信心」来自 Wilson Center 的评估。'},
+    no:{steps:['金融危机','贸易危机','经济危机','就业危机','社会危机','政治危机'],cls:'bad',
+      note:'推断：这条连锁链来自时任澳大利亚总理陆克文的说法，是当事人观点，不是实证估计。'}},
+  rate:[{y:'1950',v:60},{y:'2025',v:10}],
+  head:[{y:'1990',v:23.1,lab:'23.1 亿'},{y:'2024',v:8.24,lab:'≈8.2 亿'}],
+  crit:[
+    {t:'委托-代理问题',d:'政治家的激励是连任、晋升、派系利益，不一定和普通人的福利一致。公共选择理论专门研究这一点。',ev:'i'},
+    {t:'很多峰会流于形式',d:'有评估认为，G20 在 2008–2009 年是合格的危机管理平台，但 2010 年后在财政协调上只有有限进展。',ev:'v'},
+    {t:'党派内耗',d:'会把本该推进的政策卡住，不确定性和拖延的成本最后由普通人承担。',ev:'i'}],
+  checks:[
+    {id:'c1',t:'可替换',d:'表现差的决策者能否通过制度化途径被换掉'},
+    {id:'c2',t:'预算透明',d:'钱花在哪、花了多少，公众能否查到'},
+    {id:'c3',t:'独立评估',d:'政策做完后，有没有独立机构核算它是否有效'},
+    {id:'c4',t:'专业执行',d:'执行层以专业能力为主，而不是以表态和表演为主'},
+    {id:'c5',t:'外部监督',d:'审计、媒体或司法能否对决策提出有效质疑'}],
+  src:[
+    {t:'Brookings: The April 2009 London G-20 Summit in Retrospect',u:'https://www.brookings.edu/articles/the-april-2009-london-g-20-summit-in-retrospect/',s:'5 万亿美元协调刺激；FSB 设立',d:'2010',k:'独立第三方'},
+    {t:'Brookings (Triggs): The economic and political case for coordinating fiscal stimulus',u:'https://www.brookings.edu/research/the-economic-and-political-case-for-coordinating-fiscal-stimulus/',s:'「史上最大协调财政刺激」；陆克文的连锁危机说法',d:'2018-11',k:'独立第三方'},
+    {t:'Wilson Center: The IMF, G20, and the Global Financial Crisis',u:'https://www.wilsoncenter.org/publication/international-cooperation-time-transition-the-imf-g20-and-the-global-financial-crisis',s:'G20 联合表态托住信心；此后成效「好坏参半」',d:'—',k:'独立第三方'},
+    {t:'Colgate University: G20 fiscal coordination paper',u:'https://colgate.edu/media/20346/download',s:'2010 年后财政协调进展有限',d:'—',k:'独立第三方'},
+    {t:'World Bank Blog: A century of extreme poverty, 1950–2050',u:'https://blogs.worldbank.org/en/opendata/five-facts-about-extreme-poverty-in-the-world-in-long-time-horiz',s:'贫困率 60%→10%（1950–2025）',d:'2026',k:'官方'},
+    {t:'World Bank: September 2026 Global Poverty Update',u:'https://blogs.worldbank.org/en/opendata/september-2026-global-poverty-update-from-the-world-bank--one-in',s:'2024 年超过 8.24 亿人极端贫困',d:'2026-09',k:'官方'},
+    {t:'World Bank Press Release: More and better jobs key to putting poverty reduction back on track',u:'https://www.worldbank.org/en/news/press-release/2026/10/26/more-and-better-jobs-key-to-putting-poverty-reduction-back-on-track',s:'减贫进展基本停滞',d:'2026-10-26',k:'官方'},
+    {t:'World Bank Atlas: Extreme Poverty',u:'https://data360.worldbank.org/en/int/atlas/extreme-poverty',s:'一半以上穷人所在国家贫困上升；三十多年来最慢',d:'2026',k:'官方'},
+    {t:'Our World in Data: The end of progress against extreme poverty?',u:'https://ourworldindata.org/end-progress-extreme-poverty',s:'1990 年 23.1 亿极端贫困人口',d:'2025-11-17',k:'独立第三方'}]
+};
+
+DATA.uscn={
+  cmp:[
+    ['斗争形式','两党在选举、国会、法院公开竞争','党内人事与纪律调整，通过中央全会和中纪委进行'],
+    ['透明度','高：辩论、投票记录、诉讼文书都公开','低：会议闭门，官方通常只公布结果，原因多写作「严重违纪违法」'],
+    ['2025–2026 典型事件','两次联邦政府停摆；最高法院推翻 IEEPA 关税；中期选举','四名政治局委员被调查或开除；五中全会确认开除 33 名中央委员；「十五五」规划通过'],
+    ['对普通人的直接传导','联邦雇员停薪、航班取消、食品券告急、官方经济数据中断；关税成本与退税不确定','直接冲击较少显现；间接影响在于官员和企业的预期、政策执行力度（推断）'],
+    ['纠错 / 制衡来源','选举、法院、国会','党内纪律检查体系；五年规划提供政策连续性']],
+  events:[
+    {d:'2025-10 至 11-12',c:'us',t:'43 天联邦政府停摆，美国史上最长',
+     x:'两党在医保补贴延期问题上僵持，最终以拨款延至 2026 年 1 月 30 日的法案结束，民主党未拿到其核心诉求。',
+     p:'CBO 估计约 110 亿美元经济产出永久损失；约 125 万联邦雇员停薪；数千航班取消或延误。',ev:'v',
+     s:[['Time','https://time.com/7333543/government-shutdown-over/'],['Philadelphia Inquirer','https://www.inquirer.com/business/shutdown-struggling-economy-disruption-snap-federal-workers-flights-consumers-interest-rates-20251112.html'],['ABC News','https://www.goodmorningamerica.com/amp/news/story/government-shutdown-impact-numbers-127484037']]},
+    {d:'2025-10',c:'cn',t:'四中全会：审议「十五五」规划建议，人事大幅调整',
+     x:'37 名中央委员缺席（其中 27 名来自军方），14 名正式和候补委员被开除；前军委副主席何卫东同月被开除党籍。',
+     p:'规划建议为 2026–2030 年经济政策定调；军队人事调整对普通人无直接可见影响（推断）。',ev:'v',
+     s:[['NUS EAI','https://research.nus.edu.sg/eai/wp-content/uploads/2026/01/EAIBB-No.-1864-Chinas-Fourth-Plenum-2025-full-text.pdf'],['Mothership','https://mothership.sg/2026/11/shanghai-party-chief-chen-jining-ccp-politburo-china/']]},
+    {d:'2026-01',c:'cn',t:'军委副主席张又侠、刘振立被立案审查',
+     x:'张又侠是两名军委副主席中排名靠前的一位。据中纪委数据，2025 年全年 98.3 万人受党纪政务处分，其中省部级以上 115 人；2013–2025 年累计超过 700 万人。',
+     p:'反腐覆盖面极广，基层干部同样受影响；对民众的效果取决于腐败是否真正减少，缺少独立评估（推断）。',ev:'v',
+     s:[['AP / OPB','https://www.opb.org/article/2026/01/24/china-s-top-general-under-investigation-in-latest-military-purge/'],['ORF','https://www.orfonline.org/expert-speak/xi-s-anti-graft-drive-reaches-the-pla-s-top-ranks'],['Brasil de Fato（转引中纪委数据）','https://brasildefato.com.br/2026/01/30/investigations-into-top-military-leadership-mark-a-new-phase-in-chinas-anti-corruption-campaign/']]},
+    {d:'2026-01-31',c:'us',t:'再次部分停摆：移民执法争议',
+     x:'明尼阿波利斯两名抗议者遭移民执法人员致死，民主党要求对国土安全部执法加以约束，拨款谈判受阻。参议院当天以 71–29 通过修改后的拨款包，但众议院休会，部分机构仍在 1 月 31 日停摆。',
+     p:'六个月内第二次停摆；拨款不确定性本身就是成本，地方政府和承包商需要为中断做预案。',ev:'v',
+     s:[['NPR','https://www.npr.org/2026/01/31/nx-s1-5694716/partial-government-shutdown'],['States Newsroom','https://www.newsfromthestates.com/article/us-senate-oks-spending-deal-partial-shutdown-still-set-begin-midnight'],['Al Jazeera','https://www.aljazeera.com/news/2026/1/31/us-senate-approves-spending-package-but-short-government-shutdown-likely']]},
+    {d:'2026-02-20',c:'us',t:'最高法院 6–3 裁定 IEEPA 不授权总统征收关税',
+     x:'针对「对等关税」和「芬太尼关税」的行政令被推翻；已缴关税的退税问题（估计约 1700 亿美元）发回下级法院。总统随后依据 1974 年《贸易法》第 122 条宣布 10% 的全球关税。',
+     p:'进口商品成本与企业退税都存在不确定性；这也是司法制衡行政权的一个实例。',ev:'v',
+     s:[['EY','https://globaltaxnews.ey.com/news/2026-0486'],['ASIL','https://asil.org/node/22788'],['CFR','https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts']]},
+    {d:'2026-03-12',c:'cn',t:'全国人大通过「十五五」规划纲要和《国家发展规划法》',
+     x:'规划覆盖 2026–2030 年，重点是科技自立和产业升级；Al Jazeera 报道增长目标为 4.5%–5%。官方称规划征求意见时收到超过 311 万条网民建议。',
+     p:'规划提出提振居民消费、扩大外资市场准入等措施，是中国式政治对普通人影响最直接、最可预期的渠道。',ev:'v',
+     s:[['新华社 / gov.cn','https://english.www.gov.cn/news/202603/13/content_WS69b36c11c6d00ca5f9a09d96.html'],['人民网','https://en.people.cn/n3/2026/0313/c90000-20435586.html'],['Al Jazeera','https://www.aljazeera.com/news/2026/3/12/chinas-key-npc-meeting-comes-to-a-close-as-lower-growth-target-set'],['China Briefing','https://www.china-briefing.com/news/chinas-15th-five-year-plan-key-insights-for-foreign-investors/']]},
+    {d:'2026-10-26 至 29',c:'cn',t:'五中全会：确认开除 33 名中央委员，创 1978 年以来纪录',
+     x:'其中 16 名是高级将领；出席的正式和候补委员共 279 人；全会通过从严治党的决定，并定于 2027 年下半年召开二十一大。',
+     p:'对普通人无直接冲击；信号意义在于未来一年政治重心是人事与纪律（推断）。',ev:'v',
+     s:[['Dimsum Daily','https://www.dimsumdaily.hk/fifth-plenum-confirms-record-33-party-expulsions/'],['AP / CP24','https://www.cp24.com/news/world/2026/10/30/chinas-communist-party-conclave-on-toughening-discipline-sees-record-expulsions-absences/'],['SCMP','https://www.scmp.com/news/china/military/article/3372704/china-widens-pla-anti-graft-campaign-expelling-corporate-chiefs-16-generals-party']]},
+    {d:'2026-11-03',c:'us',t:'中期选举',
+     x:'据 AP 截至太平洋时间 12 月 12 日 19:07 的统计：众议院民主党已赢 260 席、共和党已赢 174 席，另有 1 席在 AP 结果中未计为任何一方赢得，AP 结果未说明原因和归属；参议院民主党合计 56 席（含 2 名与其结党的议员），共和党合计 44 席。这些数字此后可能有变化。民主党一栏在众议院标注「已达多数」、在参议院标注「已达控制」，这两个标记是根据 AP 计数得出的，不是 AP 的判定。',
+     p:'新一届国会 2027 年 1 月就职，拨款、关税授权等议程会受国会构成变化影响（推断）。',ev:'v',
+     s:[['Associated Press 选举结果（截至 2026-12-12 19:07 PT）','']]},
+    {d:'2026-11-24',c:'cn',t:'上海市委书记、政治局委员陈吉宁被调查',
+     x:'他是 2025 年以来第四位被调查的政治局委员，也是 2006 年以来首位被调查的上海市委书记；此前被普遍视为二十一大晋升热门。官方未公布具体指控。',
+     p:'上海是金融中心；地方主官突然变动可能让地方政策短期观望（推断）。',ev:'v',
+     s:[['Al Jazeera','https://aljazeera.com/news/2026/11/24/xis-anti-corruption-campaign-targets-shanghai-party-chief-chen-jining'],['The Standard','https://thestandard.com.hk/china/article/349498/Shanghai-party-chief-Chen-Jining-under-investigation-for-suspected-serious-violations']]}],
+  views:[
+    {t:'美国 · 支持公开竞争的观点',d:'公开竞争和三权制衡能纠错。例：最高法院限制了总统用紧急状态法征关税的权力。',ev:'v'},
+    {t:'美国 · 批评两极化的观点',d:'两党僵持让政府一年内两度停摆，代价由联邦雇员、旅客和低收入家庭承担，43 天停摆造成约 110 亿美元永久损失。',ev:'v'},
+    {t:'中国 · 官方与支持者的观点',d:'反腐是从严治党、清除腐败；五年规划和《国家发展规划法》保证政策长期连续，不受短期选举周期影响。',ev:'v'},
+    {t:'中国 · 批评者与部分分析者的观点',d:'分析人士认为清洗既为改革军队，也为确保对最高领导人的忠诚；也有人认为反腐兼具清除政治对手的作用。过程不透明，外界难以独立核实。',ev:'v'}]
+};
+DATA.src.push(
+  {t:'Time: Longest Shutdown in History Ends',u:'https://time.com/7333543/government-shutdown-over/',s:'43 天停摆；CBO 估计约 110 亿美元损失',d:'2025-11',k:'媒体'},
+  {t:'SCOTUSblog / EY: IEEPA 关税裁决',u:'https://globaltaxnews.ey.com/news/2026-0486',s:'6–3 裁决；约 1700 亿美元退税发回下级法院',d:'2026-02-20',k:'独立第三方'},
+  {t:'NBC News: China\'s top general under investigation',u:'https://www.nbcnews.com/world/china/china-top-general-investigation-latest-military-purge-rcna255717',s:'分析人士：清洗兼为改革军队与确保忠诚',d:'2026-01',k:'媒体'},
+  {t:'Dawn: China says top military official under investigation',u:'https://www.dawn.com/news/amp/1968791',s:'反腐兼具清除政治对手作用的批评观点',d:'2026-01-24',k:'媒体'},
+  {t:'Al Jazeera: China probes Shanghai party chief Chen Jining',u:'https://aljazeera.com/news/2026/11/24/xis-anti-corruption-campaign-targets-shanghai-party-chief-chen-jining',s:'第四位被调查的政治局委员',d:'2026-11-24',k:'媒体'},
+  {t:'Dimsum Daily: Fifth Plenum confirms record 33 Party expulsions',u:'https://www.dimsumdaily.hk/fifth-plenum-confirms-record-33-party-expulsions/',s:'五中全会开除 33 人；出席 279 人',d:'2026-10-29',k:'媒体'},
+  {t:'新华社 / gov.cn: China approves 2026-2030 blueprint',u:'https://english.www.gov.cn/news/202603/13/content_WS69b36c11c6d00ca5f9a09d96.html',s:'「十五五」规划纲要通过',d:'2026-03-13',k:'官方'},
+  {t:'Associated Press 选举结果',u:'',s:'2026 中期选举席位统计（截至 2026-12-12 19:07 PT）',d:'2026-12-12',k:'媒体'});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag=ev=>ev==='v'?'<span class="tag v">已核实</span>':'<span class="tag i">推断</span>';
+
+/* map */
+const cols=$('#cols'),svg=$('#links'),box=$('#mapbox');
+cols.innerHTML=DATA.layers.map(L=>`<div class="col"><h3>${esc(L.name)}</h3>${DATA.nodes.filter(n=>n.l===L.id).map(n=>`<button class="node" type="button" id="n-${n.id}" data-id="${n.id}">${esc(n.n)}</button>`).join('')}</div>`).join('');
+const down=id=>DATA.links.filter(l=>l[0]===id).map(l=>l[1]);
+const up=id=>DATA.links.filter(l=>l[1]===id).map(l=>l[0]);
+function reach(id,f,set=new Set()){for(const x of f(id)){if(!set.has(x)){set.add(x);reach(x,f,set)}}return set}
+let sel='summit';
+function drawLinks(){
+  const b=box.getBoundingClientRect();
+  const first=document.querySelectorAll('.col');
+  const side=first.length>1&&Math.abs(first[0].getBoundingClientRect().top-first[1].getBoundingClientRect().top)<4;
+  if(!side){svg.innerHTML='';return}
+  const on=new Set([sel,...reach(sel,down),...reach(sel,up)]);
+  svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);
+  svg.innerHTML=DATA.links.map(([a,c])=>{
+    const ra=$('#n-'+a).getBoundingClientRect(),rc=$('#n-'+c).getBoundingClientRect();
+    const hot=on.has(a)&&on.has(c);
+    return `<line class="${hot?'hot':''}" x1="${ra.right-b.left}" y1="${ra.top+ra.height/2-b.top}" x2="${rc.left-b.left}" y2="${rc.top+rc.height/2-b.top}"/>`;
+  }).join('');
+}
+function select(id){
+  sel=id;
+  const on=new Set([...reach(id,down),...reach(id,up)]);
+  for(const el of document.querySelectorAll('.node')){
+    const k=el.dataset.id;
+    el.classList.toggle('on',k===id);el.classList.toggle('path',on.has(k));el.classList.toggle('dim',k!==id&&!on.has(k));
+    el.setAttribute('aria-pressed',k===id);
+  }
+  const n=DATA.nodes.find(x=>x.id===id);
+  const L=DATA.layers.find(x=>x.id===n.l);
+  $('#detail').innerHTML=`<h3>${esc(n.n)} ${tag(n.ev)}</h3><div class="kv"><div><span>所在层</span>${esc(L.name)}</div><div><span>典型时滞</span>${esc(n.lag||'—（终点）')}</div><div><span>普通人可见度</span>${esc(n.vis)}</div></div><p style="margin:0">${esc(n.note)}</p>`;
+  drawLinks();
+}
+cols.addEventListener('click',e=>{const b=e.target.closest('.node');if(b)select(b.dataset.id)});
+const roMap=new ResizeObserver(drawLinks);roMap.observe(box);
+
+/* why */
+$('#whyCards').innerHTML=DATA.why.map(w=>`<div class="card"><h3>${esc(w.t)} ${tag(w.ev)}</h3><p style="margin:0">${esc(w.d)}</p></div>`).join('');
+const lmax=Math.max(...DATA.lag.map(x=>x.m));
+$('#lagBars').innerHTML=DATA.lag.map(x=>`<div class="row"><span>${esc(x.s)}</span><div class="track"><div class="fill soft" style="width:${Math.max(2,x.m/lmax*100)}%"></div></div><b>${esc(x.t)}</b></div>`).join('');
+
+/* counterfactual */
+function cf(k){
+  const c=DATA.cf[k];
+  $('#cfYes').classList.toggle('on',k==='yes');$('#cfNo').classList.toggle('on',k==='no');
+  $('#cfYes').setAttribute('aria-pressed',k==='yes');$('#cfNo').setAttribute('aria-pressed',k==='no');
+  $('#chain').innerHTML=c.steps.map((s,i)=>`${i?'<span class="ar">→</span>':''}<span class="st ${i?c.cls:''}">${esc(s)}</span>`).join('');
+  $('#cfNote').textContent=c.note;
+}
+$('#cfYes').onclick=()=>cf('yes');$('#cfNo').onclick=()=>cf('no');
+
+/* data bars */
+$('#rateBars').innerHTML=DATA.rate.map(x=>`<div class="row" title="${x.y} 年：${x.v}%"><span>${x.y}</span><div class="track"><div class="fill" style="width:${x.v}%"></div></div><b>${x.v}%</b></div>`).join('');
+const hmax=Math.max(...DATA.head.map(x=>x.v));
+$('#headBars').innerHTML=DATA.head.map(x=>`<div class="row" title="${x.y} 年：${x.lab}"><span>${x.y}</span><div class="track"><div class="fill" style="width:${x.v/hmax*100}%"></div></div><b>${x.lab}</b></div>`).join('');
+
+/* critique */
+$('#critCards').innerHTML=DATA.crit.map(c=>`<div class="card"><h3>${esc(c.t)} ${tag(c.ev)}</h3><p style="margin:0">${esc(c.d)}</p></div>`).join('');
+
+/* checklist */
+let saved={};try{saved=JSON.parse(localStorage.getItem('polmap-chk')||'{}')}catch(e){}
+$('#chk').innerHTML=DATA.checks.map(c=>`<label for="${c.id}"><input type="checkbox" id="${c.id}" ${saved[c.id]?'checked':''}><span><b>${esc(c.t)}</b><br><span class="mute">${esc(c.d)}</span></span></label>`).join('');
+function score(){
+  const st={};let n=0;for(const c of DATA.checks){st[c.id]=$('#'+c.id).checked;if(st[c.id])n++}
+  try{localStorage.setItem('polmap-chk',JSON.stringify(st))}catch(e){}
+  $('#score').textContent=`${n} / ${DATA.checks.length}`;
+  $('#verdict').textContent=n>=4?'问责链条较完整：坏决策更容易被发现和纠正。':n>=2?'部分问责：有纠错渠道，但存在明显盲区。':'问责薄弱：决策好坏很难被追究，普通人承担的风险更大。';
+}
+$('#chk').addEventListener('change',score);
+
+/* US-China */
+$('#cmpBody').innerHTML=DATA.uscn.cmp.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+const lnk=s=>s[1]?`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`:esc(s[0]);
+let flt='all';
+function tl(){
+  const ev=DATA.uscn.events.filter(e=>flt==='all'||e.c===flt);
+  $('#timeline').innerHTML=ev.map(e=>`<div class="ev"><div><div class="dt">${esc(e.d)}</div><span class="cc ${e.c}">${e.c==='us'?'美国':'中国'}</span></div><div><h3>${esc(e.t)} ${tag(e.ev)}</h3><p style="margin:0">${esc(e.x)}</p><div class="ppl"><b>对普通人：</b>${esc(e.p)}</div><div class="src">来源：${e.s.map(lnk).join(' · ')}</div></div></div>`).join('');
+  for(const [id,k] of [['fAll','all'],['fUS','us'],['fCN','cn']]){$('#'+id).classList.toggle('on',flt===k);$('#'+id).setAttribute('aria-pressed',flt===k)}
+}
+$('#fAll').onclick=()=>{flt='all';tl()};$('#fUS').onclick=()=>{flt='us';tl()};$('#fCN').onclick=()=>{flt='cn';tl()};
+$('#views').innerHTML=DATA.uscn.views.map(v=>`<div class="card"><h3>${esc(v.t)}</h3><p style="margin:0">${esc(v.d)}</p></div>`).join('');
+tl();
+
+/* sources */
+$('#srcBody').innerHTML=DATA.src.map(s=>`<tr><td>${s.u?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`:esc(s.t)}</td><td>${esc(s.s)}</td><td>${esc(s.d)}</td><td>${esc(s.k)}</td></tr>`).join('');
+
+select('summit');cf('yes');score();
+}
+</script>
+</body>
+</html>
