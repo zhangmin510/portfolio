@@ -17,6 +17,27 @@
   ],
   "pages": [
     {
+      "slug": "agi-panorama",
+      "title": "AGI 全景图与判定器",
+      "subtitle": "AGI 到了吗？用 8 把尺子自己判",
+      "description": "用 8 类判断标准逐项判定 AGI 是否到达，可换定义、换规则、逐项改判，并切换 2026、2027、2028 三个时间点；附发展时间线、METR 时间视界趋势、奇点信号检查与未来两年变化。",
+      "category": "评测与可靠性",
+      "tags": [
+        "AGI",
+        "判定器",
+        "METR",
+        "ARC-AGI",
+        "时间视界",
+        "递归自我改进",
+        "奇点",
+        "2027–2028"
+      ],
+      "source": "src/panoramas/agi-panorama.html",
+      "updatedAt": "2026-12-13",
+      "updateSummary": "新上线：截至 2026-12-13，覆盖 GPT-6 Astra、Claude Opus 5.5、METR Q4 更新、ARC Prize 2026 结果与 Anthropic 研发加速评估，现状判定为未达到。",
+      "sourceSha256": "5638d59ff8d92de212af9348860697f3eaf84ca5584a0ff5e3c73da63572e125"
+    },
+    {
       "slug": "zhuhai-airshow",
       "title": "珠海航展全景对比",
       "subtitle": "珠海航展在世界上排第几？",
