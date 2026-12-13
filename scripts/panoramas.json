@@ -17,6 +17,26 @@
   ],
   "pages": [
     {
+      "slug": "senior-health",
+      "title": "60 岁以后常见病全景图",
+      "subtitle": "男女各要防什么，哪些信号必须马上就医？",
+      "description": "按 9 大系统和男性、女性、共同三列排开 45 种常见病，查症状、易忽视信号、急症表现与预防；附 8 个拨打 120 的信号和 24 项体检与疫苗时间表。",
+      "category": "生活与成长",
+      "tags": [
+        "老年健康",
+        "慢性病",
+        "癌症筛查",
+        "急症信号",
+        "男女差异",
+        "体检",
+        "疫苗"
+      ],
+      "source": "src/panoramas/senior-health.html",
+      "updatedAt": "2026-12-13",
+      "updateSummary": "新上线：资料截至 2026-12-13，含国家卫健委 2024 年癌症筛查方案、ISH 2026 血压分级与 ACS 2026 年 PSA 建议。",
+      "sourceSha256": "2650eaf9db8c16051fa2bfc93c6806378e29390b399c22d9a38bdd9f8deae016"
+    },
+    {
       "slug": "agi-panorama",
       "title": "AGI 全景图与判定器",
       "subtitle": "AGI 到了吗？用 8 把尺子自己判",
