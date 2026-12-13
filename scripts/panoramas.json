@@ -17,6 +17,27 @@
   ],
   "pages": [
     {
+      "slug": "china-us-ai-compute",
+      "title": "中美 AI 算力全景",
+      "subtitle": "美国握七成以上算力，中国靠规模和自研芯片追赶",
+      "description": "对比中美 AI 算力规模、出口管制时间线和芯片技术路线，可筛选芯片卡片、切换中美合作网络，点开每条芯片厂、云厂商与模型厂的合作查看出处和置信度。",
+      "category": "行业与基础设施",
+      "tags": [
+        "AI 算力",
+        "中美对比",
+        "出口管制",
+        "BIS",
+        "昇腾",
+        "HBM",
+        "超节点",
+        "合作网络"
+      ],
+      "source": "src/panoramas/china-us-ai-compute.html",
+      "updatedAt": "2026-12-13",
+      "updateSummary": "新上线：数据截至 2026-12-12，含 Epoch 芯片进口估算、IDC 2026 上半年国产加速卡份额，以及已对照联邦公报原文核过的 BIS 远程访问新规。",
+      "sourceSha256": "a1e7ac16c6499f7b6804f150c1e627b08242ca554b1093b8f8ea4587d1d3a531"
+    },
+    {
       "slug": "politics-panorama",
       "title": "政治全景图",
       "subtitle": "天天开会、峰会和党争，普通人得到了什么？",
