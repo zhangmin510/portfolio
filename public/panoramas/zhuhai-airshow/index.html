@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>珠海航展全景对比</title>
+<meta name="claude:search" content="An offline comparison page that sets the Zhuhai Airshow (Airshow China) against Paris, Farnborough, Dubai, Singapore, ILA Berlin, Aero India and MAKS. Readers tap a positioning map, switch metrics on bar charts, scan an overview table, and trace how the weapons and equipment shown at Zhuhai changed across the 2022, 2024 and 2026 editions. Sky-blue header with orange highlights, sources and caveats at the end; similar to a newspaper data feature or an industry benchmark report.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6edf5);--mute:light-dark(#4b5e74,#9db0c4);
+--line:light-dark(#d8e2ec,#223950);--card:light-dark(#f2f7fb,#10233a);--alt:light-dark(#f7fafc,#0e1d31);
+--sky:light-dark(#4fb3e8,#12385a);--skyink:light-dark(#0a1c31,#eaf4fc);--skymute:light-dark(#163d5e,#a9c8e2);
+--bub:light-dark(#ffffff,#1f4d74);--acc:#ff7a1a;--acctext:light-dark(#a84400,#ff9b52);
+--bar:light-dark(#9db5cb,#46637f);--chip:light-dark(#e7eff6,#173049)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--alt)}
+h1{font-size:clamp(28px,4.4vw,48px);line-height:1.12;margin:.2em 0 .4em;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.25;margin:0 0 .5em;font-weight:800}
+h3{font-size:18px;margin:0 0 .4em}
+p{margin:.4em 0 .8em;max-width:72ch}
+a{color:inherit;text-underline-offset:3px}
+small,.note{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;line-height:1.4;padding:1px 7px;border-radius:99px;background:var(--chip);color:var(--mute);margin-left:4px;white-space:nowrap;vertical-align:1px}
+.tag.inf{background:light-dark(#fff1e6,#3a2412);color:var(--acctext)}
+.tag.low{background:light-dark(#fde9e9,#3a1616);color:light-dark(#a12a2a,#ff8a8a)}
+/* hero */
+.hero{background:var(--sky);color:var(--skyink)}
+.hero .meta{font-size:14px;color:var(--skymute);margin:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+@media(min-width:980px){.hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}}
+.lede{font-size:17px;color:var(--skyink)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:18px 0 0}
+.figs div{padding-top:8px;border-top:2px solid color-mix(in srgb,var(--skyink) 30%,transparent)}
+.figs dt{font-size:13px;color:var(--skymute)}
+.figs dd{margin:0;font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.15}
+.figs dd small{font-size:13px;font-weight:400;color:var(--skymute);display:block}
+.mapbox{background:color-mix(in srgb,var(--bg) 18%,transparent);border-radius:16px;padding:12px 12px 8px}
+#map{display:block;width:100%;height:340px;overflow:visible}
+#map g.b{cursor:pointer;outline:none}
+#map g.b:focus-visible circle{stroke-width:3}
+.mapcard{background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:15px}
+.mapcard b{font-size:16px}
+.mapcap{font-size:13px;color:var(--skymute);margin:8px 2px 0}
+/* nav */
+.toc{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+body:has(>.portfolio-navigation[data-placement="page"]) .toc{top:44px}
+html:has(.portfolio-navigation[data-placement="page"]){scroll-padding-top:108px}
+.toc a{flex:none;font-size:14px;text-decoration:none;padding:8px 12px;border-radius:99px;background:var(--chip);min-height:36px;display:flex;align-items:center}
+/* conclusions */
+.concl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:8px}
+.concl div{background:var(--card);border-radius:14px;padding:16px 18px}
+.concl b{display:block;font-size:17px;margin-bottom:4px}
+.concl p{margin:0;font-size:15px}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible,.toc a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* bars */
+.bars{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(5.5em,8em) minmax(0,1fr) minmax(5.5em,auto);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.row .nm{font-size:15px;line-height:1.3}
+.row .nm small{display:block;font-size:12px}
+.track{height:14px;border-radius:0 4px 4px 0;background:transparent;position:relative}
+.fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.row.zh .fill{background:var(--acc)}
+.row.zh .nm{font-weight:800}
+.row .val{font-size:15px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.row .na{font-size:13px;color:var(--mute)}
+.row .sub{grid-column:2/4;font-size:12.5px;color:var(--mute);margin-top:-4px}
+@media(max-width:600px){.row{grid-template-columns:4.8em minmax(0,1fr) auto;gap:8px}}
+.cav{font-size:14px;color:var(--mute);background:var(--card);border-radius:10px;padding:10px 12px;margin-top:12px}
+/* table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+tr.zh td{background:light-dark(#fff4ea,#2a1c10)}
+tr.zh td:first-child{font-weight:800}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0;font-size:17px}.stack td:first-child::before{display:none}}
+/* arms */
+.eds{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:10px 0 26px}
+.ed{background:var(--card);border-radius:14px;padding:16px 18px}
+.ed .yr{font-size:28px;font-weight:800;line-height:1}
+.ed .tl{font-size:15px;color:var(--acctext);font-weight:700;margin:6px 0 10px}
+.ed dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0 0 10px;font-size:14.5px}
+.ed dt{color:var(--mute)}.ed dd{margin:0;font-weight:600}
+.ed ul{margin:0;padding-left:1.1em;font-size:14.5px}
+.ed li{margin:3px 0}
+.thr{display:grid;gap:16px}
+.th{border-top:1px solid var(--line);padding-top:12px}
+.th h3{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border-radius:10px;padding:10px 12px;font-size:14.5px;position:relative}
+.step i{font-style:normal;font-weight:800;font-size:13px;color:var(--mute);display:block}
+.step.last{background:light-dark(#fff4ea,#2a1c10)}
+.take{font-size:15px;margin:8px 0 0}
+.take b{color:var(--acctext)}
+/* caliber */
+.cmp{display:grid;gap:10px;margin:10px 0}
+.cmp .row{grid-template-columns:minmax(0,1fr) auto}.cmp .nm{grid-column:1/-1}.cmp .fill{background:var(--ink)}.cmp .row.lo .fill{background:var(--bar)}
+ul.plain{padding-left:1.1em;margin:.4em 0}
+ul.plain li{margin:6px 0;max-width:75ch}
+/* sources */
+ol.src{padding-left:1.4em;font-size:14px}
+ol.src li{margin:5px 0;overflow-wrap:anywhere}
+footer{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .35s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!-- portfolio-nav:start --><style>
+.portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
+.portfolio-navigation a,.portfolio-navigation summary{box-sizing:border-box;color:inherit;text-decoration:none;font:inherit;cursor:pointer;letter-spacing:normal}
+.portfolio-navigation>a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;padding:0 5px}
+.portfolio-navigation a:hover{text-decoration:underline;text-underline-offset:4px}
+.portfolio-navigation :focus-visible{outline:2px solid #41836a;outline-offset:3px}
+.portfolio-navigation details{position:relative;margin:0;padding:0;border:0;background:none}
+.portfolio-navigation summary{display:list-item;min-height:40px;align-content:center;white-space:nowrap;padding:0 5px}
+.portfolio-navigation details>div{position:absolute;right:0;top:100%;width:min(300px,calc(100vw - 24px));max-height:65dvh;overflow:auto;padding:14px;background:#fff;color:#34483f;border:1px solid #cad7ce;border-radius:12px;box-shadow:0 12px 36px #172d2626;z-index:10000;text-align:left}
+.portfolio-navigation details a{display:block;padding:9px 10px;min-height:38px;border-radius:5px;white-space:normal}
+.portfolio-navigation details strong{display:block;padding:7px 10px;font-size:11px;color:#65796e}
+.portfolio-navigation[data-placement="page"]{position:sticky;top:0;z-index:10000;justify-content:flex-end;min-height:44px;padding:0 18px;background:#f8fbf8;color:#34483f;border-bottom:1px solid #cad7ce}
+.portfolio-navigation .portfolio-title{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%;font-weight:600}
+@media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
+@media print{.portfolio-navigation{display:none}}
+
+body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
+body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
+body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
+</style><!-- portfolio-nav:end --></head>
+<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">珠海航展全景对比</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/ai-infra-book/">AI Infra 交互读本</a><a href="https://zhangmin.name/panoramas/ai-subscription-token-atlas/">AI 订阅与 Token Plan 全景图</a><a href="https://zhangmin.name/panoramas/ai-compute-atlas/">全球 AI 算力中心全景</a><strong>其他网站</strong><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
+
+<header class="band hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="meta">全球主要航展全景对比 · 数据截至 2026-12-13（第十六届闭幕当日，本届交易数据尚未公布）</p>
+   <h1>珠海航展：规模已进第一梯队，国际化和全球订单还差一截</h1>
+   <p class="lede">论展商数量，珠海已和新加坡、迪拜同档，约为巴黎的一半。但本国展商约占八成多，公布的签约额连续多届停在约 400 亿美元，西方主力军机也不到场。它最独特的价值，是中国新装备的首发舞台。</p>
+   <dl class="figs">
+    <div><dt>展商（2026）</dt><dd>1100+<small>近 50 个国家和地区</small></dd></div>
+    <div><dt>观众（2024）</dt><dd>约 59 万<small>含大量公众</small></dd></div>
+    <div><dt>签约（2024）</dt><dd>约 395 亿美元<small>2856 亿元，1195 架飞机</small></dd></div>
+    <div><dt>本国展商占比（2024）</dt><dd>约 84%<small>巴黎约 46%</small></dd></div>
+   </dl>
+  </div>
+  <figure class="mapbox" style="margin:0">
+   <svg id="map" role="img" aria-label="各航展定位图：横轴为民用到防务，纵轴为国际化程度"></svg>
+   <div id="mapcard" class="mapcard" aria-live="polite"></div>
+   <figcaption class="mapcap">点气泡看详情。气泡大小 = 展商数量（MAKS 无数据，用空心圈表示）。位置是根据公开数据做的定性判断<span class="tag inf">推断</span>，不是官方排名。</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav class="toc scroll" aria-label="章节">
+ <a href="#concl">核心结论</a><a href="#metrics">指标对比</a><a href="#table">总览表</a><a href="#arms">近三届装备变化</a><a href="#trend">珠海三十年</a><a href="#caliber">口径陷阱</a><a href="#limits">局限与待核实</a><a href="#sources">Sources</a>
+</nav>
+
+<main>
+<section id="concl" class="band">
+ <div class="wrap">
+  <h2>核心结论</h2>
+  <div class="concl">
+   <div><b>规模：第一梯队，但不是第一</b><p>2026 年展商超过 1100 家，和新加坡（1100 家）、迪拜（1500 家）同档，约为巴黎（2400 家）的一半。观众约 59 万（2024），在已公布总数的航展里仅次于 Aero India 自报的 80 万以上，但两者公众占比都很高。</p></div>
+   <div><b>国际化：本国展商占八成多</b><p>2024 年境外展商 159 家，约占 16%，和 Aero India 相近；巴黎的法国企业约占 46%。美方 2026 年只派代表团、不带飞机，西方主力军机缺席。</p></div>
+   <div><b>交易：金额平台期，口径偏宽</b><p>公布签约额 2016、2022、2024 三届都在约 400 亿美元，低于迪拜 2025（约 2020 亿）和范堡罗 2026（约 847 亿）。珠海的数字包含航天、军贸、框架和意向协议，不宜直接横比。</p></div>
+   <div><b>独特性：中国装备的首发舞台</b><p>近三届从"空军为主"扩到空、海、陆、天加无人的全域防务展。据 Reuters，分析人士认为它的重点是战略信号，交易是次要的。</p></div>
+   <div><b>格局变化<span class="tag inf">推断</span></b><p>俄罗斯 MAKS 自 2021 年后连续停办，延到 2027 年；苏-57 和"勇士"飞行表演队转而在珠海亮相。在俄方相关展示上，珠海的分量在上升。</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="metrics" class="band alt">
+ <div class="wrap">
+  <h2>指标对比：换个尺子，排名就变</h2>
+  <p class="note">每家取最近一届的公开数据，年份标在名字下方。橙色为珠海。灰字"未公布"表示没有查到可比数字，不代表为零。</p>
+  <div class="chips" id="mchips" role="group" aria-label="选择指标"></div>
+  <div class="bars" id="mbars"></div>
+  <div class="cav" id="mcav"></div>
+ </div>
+</section>
+
+<section id="table" class="band">
+ <div class="wrap">
+  <h2>总览表</h2>
+  <div class="scroll"><table class="stack" id="tbl">
+   <thead><tr><th>航展</th><th>创办 · 周期</th><th>最新一届</th><th>展商</th><th>观众</th><th>交易口径</th><th>侧重</th></tr></thead>
+   <tbody></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section id="arms" class="band alt">
+ <div class="wrap">
+  <h2>近三届（2022 / 2024 / 2026）展出装备的变化</h2>
+  <p>三届之间最明显的变化有三点：隐身战机从一型变成两型，并开始面向出口；无人装备从展品类别升级为独立展区；展示范围从航空扩到海上。参展装备的"型"数逐届减少（50 余型 → 36 型 → 33 型），但统计口径可能不同，不宜读成规模缩小<span class="tag inf">推断</span>。</p>
+  <div class="eds" id="eds"></div>
+  <h3 style="font-size:20px">按主线看演变</h3>
+  <div class="chips" id="tchips" role="group" aria-label="选择主线"></div>
+  <div class="thr" id="thr"></div>
+ </div>
+</section>
+
+<section id="trend" class="band">
+ <div class="wrap">
+  <h2>珠海三十年：展商翻了近两倍，签约额 2016 年后横盘</h2>
+  <p class="note">只列出查到可靠数字的年份，空缺年份不补。2021、2022 两届的展商数含线上展商。</p>
+  <div class="chips" id="rchips" role="group" aria-label="选择趋势指标"></div>
+  <div class="bars" id="rbars"></div>
+  <div class="cav">签约额从 2016 年起一直在约 400 亿美元，飞机数却从 187 架涨到 1195 架。可能的原因包括：订单结构转向单价较低的国产民机和无人机、军贸与航天合同的周期，或统计口径变化<span class="tag inf">推断</span>。</div>
+ </div>
+</section>
+
+<section id="caliber" class="band alt">
+ <div class="wrap">
+  <h2>口径陷阱：同一届航展，金额可以差 4 倍</h2>
+  <p>范堡罗 2024 是最好的例子：主办方公布的数字和独立机构按资产价值估算的数字相差约 4 倍。</p>
+  <div class="cmp" id="cmp"></div>
+  <ul class="plain">
+   <li><b>目录价 vs 成交价</b>：范堡罗 2026 年的 847 亿美元按厂商目录价计算，不含客户实际拿到的保密折扣。</li>
+   <li><b>确认订单 vs 意向</b>：巴黎 2025 年的"550 余架"把确认订单和承诺合在一起；珠海的"合作协议"也包含框架和意向协议。</li>
+   <li><b>是否含防务和投资</b>：迪拜 2025 年的 2020 亿美元是"主要协议与投资"的合计；珠海 2024 年的 2856 亿元里，中国航天科技集团一家就签了近 600 亿元，范围远超飞机。</li>
+   <li><b>结论</b>：签约额只适合比量级，不适合排座次。更可比的指标是展商数、本国展商占比和代表团数。</li>
+  </ul>
+ </div>
+</section>
+
+<section id="limits" class="band">
+ <div class="wrap">
+  <h2>局限与待核实</h2>
+  <ul class="plain">
+   <li>第十六届（2026）闭幕数据（签约额、观众数、成交飞机数）在本页制作时尚未公布。已知首日中国商飞签约约 250 架（央视），其他媒体报道为"超 200 架"或"C919 获 210 架"，口径不一。</li>
+   <li>"世界五大航展"是中方的自我定位，没有查到第三方排名背书<span class="tag">confidence: 中</span>。</li>
+   <li>珠海 2024 年"24 万专业观众"只出现在一个第三方活动页面上<span class="tag low">单一来源</span>。</li>
+   <li>范堡罗 2026 年 1636 家展商来自一位业内人士的文章<span class="tag low">单一来源</span>；官方 2024 年的数字为 1500 家。</li>
+   <li>首届（1996）签约额：中新网两篇报道分别为"近 20 亿美元"和"约 166 亿元"（按当年汇率基本一致）；英文维基为约 40 亿美元，存在冲突，本页采用前者。</li>
+   <li>Aero India 观众"80 万以上"为主办方自报，含公众开放日，可信度无法独立核实<span class="tag low">自报未验证</span>。</li>
+   <li>MAKS 2021 年签约额按当年汇率折算为约 36 亿美元<span class="tag inf">推断</span>；展商数未查到。</li>
+   <li>巴黎（1909）、ILA（1909）、范堡罗（1948 年起在范堡罗举办）、迪拜（1989）的创办年份为常识或由届数推算，没有逐一核对原始资料<span class="tag">confidence: 中</span>。</li>
+   <li>装备部分只覆盖官方和主流媒体点名的"首展首秀"，不是完整清单；2022 年外军飞行表演队参演情况未检索到。</li>
+   <li>定位图的坐标是作者基于展商结构、订单类型和代表团来源做的定性判断<span class="tag inf">推断</span>。</li>
+  </ul>
+ </div>
+</section>
+
+<section id="sources" class="band alt">
+ <div class="wrap">
+  <h2>Sources</h2>
+  <p class="note">标签：官方 = 主办方或政府机构；媒体 = 新闻报道（多为转述官方数字）；第三方 = 独立分析机构；单一来源 / 自报未验证见上节。</p>
+  <ol class="src" id="src"></ol>
+  <footer>本页为离线单文件，不依赖外部资源。数据截至 2026-12-13。</footer>
+ </div>
+</section>
+</main>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+
+const DATA={
+shows:[
+ {id:'paris',nm:'巴黎',full:'巴黎航展 Paris Air Show',where:'法国 · 巴黎勒布尔热',since:'1909',cycle:'单数年 6 月',ed:'2025（第 55 届）',x:.25,y:.92,
+  m:{ex:{v:2400,y:'2025',n:'来自 48 国'},vis:{v:305200,y:'2025'},trade:{v:141000,y:'2025'},deal:{v:null,y:'2025',n:'不公布总额；民机订单+承诺 550 余架'},home:{v:46,y:'2025',n:'法国企业 1124 家'},del:{v:400,y:'2025',n:'约 400 个军民代表团'}},
+  deal:'民机订单+承诺 550 余架（ISTAT）；官方不公布总金额',focus:'民机订单主场，Airbus / Boeing 大单集中地',
+  why:'展商和观众都是最多的，外国展商过半，国际化最高；订单以民机为主，所以偏民用。'},
+ {id:'farn',nm:'范堡罗',full:'范堡罗航展 Farnborough',where:'英国 · 汉普郡',since:'1948',cycle:'双数年 7 月',ed:'2026',x:.36,y:.78,lab:'l',
+  m:{ex:{v:1636,y:'2026',n:'单一来源；2024 官方为 1500 家 / 60 余国'},vis:{v:141580,y:'2026',n:'来自 136 国'},trade:{v:74000,y:'2024',n:'2024 年数字；2026 年未单列'},deal:{v:847,y:'2026',n:'目录价；353 架飞机+904 台发动机确认订单'},home:{v:null,n:'未公布'},del:{v:390,y:'2024',n:'2024 年 390 余个军民及航天代表团'}},
+  deal:'847 亿美元（目录价，ADS 统计），353 架飞机确认订单',focus:'民机为主，近年防务分量上升',
+  why:'和巴黎轮流做全球民机订单主场；来访者来自 136 国。2026 年业内评论认为防务话题更突出。'},
+ {id:'dubai',nm:'迪拜',full:'迪拜航展 Dubai Airshow',where:'阿联酋 · 迪拜世界中心',since:'1989',cycle:'单数年 11 月',ed:'2025（第 19 届）',x:.55,y:.88,
+  m:{ex:{v:1500,y:'2025',n:'其中 440 家首次参展'},vis:{v:248788,y:'2025'},trade:{v:null,n:'未单列'},deal:{v:2020,y:'2025',n:'"主要协议与投资"合计，含防务'},home:{v:null,n:'未公布'},del:{v:490,y:'2025',n:'来自 115 国'}},
+  deal:'2020 亿美元（主要协议与投资），Emirates 单笔 414 亿',focus:'海湾航司大单 + 防务，军民并重',
+  why:'代表团来自 115 国，最多；金额最高，但包含投资和防务，口径最宽。'},
+ {id:'sg',nm:'新加坡',full:'新加坡航展 Singapore Airshow',where:'新加坡 · 樟宜展览中心',since:'2008',cycle:'双数年 2 月',ed:'2026（第 10 届）',x:.50,y:.60,
+  m:{ex:{v:1100,y:'2026',n:'来自 50 余个国家和地区'},vis:{v:null,y:'2026',n:'2026 年只公布专业观众；2024 年为 5 万专业+6 万公众'},trade:{v:65000,y:'2026',n:'来自 130 余个国家和地区'},deal:{v:null,n:'不公布总额'},home:{v:null,n:'未公布'},del:{v:255,y:'2026',n:'来自 97 国'}},
+  deal:'不公布总额',focus:'亚太军民两用，东南亚采购方为主',
+  why:'自称亚洲最具影响力的航展；专业观众来自 130 余个国家和地区，但其中东南亚约占八成。'},
+ {id:'ila',nm:'柏林 ILA',full:'柏林航展 ILA Berlin',where:'德国 · 柏林勃兰登堡机场',since:'1909',cycle:'双数年 6 月',ed:'2026',x:.62,y:.50,
+  m:{ex:{v:765,y:'2026',n:'来自 37 国'},vis:{v:110000,y:'2026',n:'来自 106 国'},trade:{v:null,n:'未单列'},deal:{v:null,n:'不公布总额'},home:{v:null,n:'未公布'},del:{v:330,y:'2026',n:'来自 60 国'}},
+  deal:'不公布总额',focus:'欧洲防务与航天，政策发布平台',
+  why:'规模较小，自称"精品"航展；2026 年防务成为焦点。'},
+ {id:'zh',nm:'珠海',full:'珠海航展（中国航展）Airshow China',where:'中国 · 广东珠海',since:'1996',cycle:'双数年 11 月（2026 年为 12 月）',ed:'2026（第 16 届）',x:.78,y:.38,zh:1,
+  m:{ex:{v:1100,y:'2026',n:'近 50 个国家和地区'},vis:{v:590000,y:'2024',n:'含大量公众'},trade:{v:240000,y:'2024',n:'单一来源，可信度低'},deal:{v:395,y:'2024',n:'2856 亿元，含航天、军贸、框架和意向'},home:{v:84,y:'2024',n:'境外展商 159 家 / 1022 家'},del:{v:null,y:'2026',n:'未公布团数；50 多国空军代表到场'}},
+  deal:'2024：2856 亿元（约 395 亿美元），1195 架飞机；2026 待公布',focus:'中国军备首发 + 国产民机 + 低空经济',
+  why:'本国展商约占 84%，美欧主力军机不来；装备首发和战略信号是核心，所以偏防务、国际化较低。'},
+ {id:'aero',nm:'Aero India',full:'印度航展 Aero India',where:'印度 · 班加罗尔',since:'1996',cycle:'单数年 2 月',ed:'2025（第 15 届）',x:.90,y:.24,
+  m:{ex:{v:931,y:'2025',n:'印度企业 782 家'},vis:{v:800000,y:'2025',n:'主办方自报，含公众'},trade:{v:null,n:'未单列'},deal:{v:null,n:'201 份 MoU、266 项合作，未统一折算'},home:{v:84,y:'2025',n:'782 / 931'},del:{v:null,n:'约 500 名代表来自 100 国（人数，不是团数）'}},
+  deal:'201 份 MoU / 266 项合作，未折算金额',focus:'印度国防采购与本土化',
+  why:'由印度国防部主办，本国展商约占 84%，和珠海很像；外国厂商来是为了争取印度订单。'},
+ {id:'maks',nm:'MAKS（停办）',full:'莫斯科航展 MAKS',where:'俄罗斯 · 茹科夫斯基',since:'1993',cycle:'单数年 7 月（2023 年起停办）',ed:'2021（最后一次线下）',x:.70,y:.08,
+  m:{ex:{v:null,n:'未查到'},vis:{v:135000,y:'2021'},trade:{v:null,n:'未单列'},deal:{v:36,y:'2021',n:'2650 亿卢布，按当年汇率折算（推断）'},home:{v:null,n:'未公布'},del:{v:null,n:'未查到'}},
+  deal:'2021：2650 亿卢布（约 36 亿美元，换算推断）',focus:'俄国防工业展示；2023–2026 连续取消',
+  why:'2021 年被俄方专家评为 1999 年以来国际参与最少的一届；之后停办，计划 2027 年恢复。'}
+],
+metrics:[
+ {k:'ex',l:'展商数量',u:'家',cav:'各家展商口径不同：有的把联合展团成员单独计数，珠海 2021、2022 年还含线上展商。'},
+ {k:'vis',l:'观众总数',u:'人',cav:'含公众开放日。珠海和 Aero India 的公众占比很高，观众多不等于专业影响力大。'},
+ {k:'trade',l:'专业观众',u:'人',cav:'只有少数航展单独公布专业观众。珠海的 24 万只出现在一个第三方页面，范堡罗用的是 2024 年数字。'},
+ {k:'deal',l:'公布签约额',u:'亿美元',cav:'口径差别很大：目录价还是成交价、确认订单还是意向、是否含防务和投资。只适合比量级，详见「口径陷阱」。'},
+ {k:'home',l:'本国展商占比',u:'%',cav:'越低说明外国展商越多。只有巴黎、珠海、Aero India 三家公布了能算出比例的数字。'},
+ {k:'del',l:'官方代表团',u:'个',cav:'军民代表团数量，反映政府和军方层面的到场意愿。珠海只公布"50 多国空军代表"，没有团数。'}
+],
+trend:{
+ ex:{l:'展商数量',u:'家',rows:[['1996',400,'400 余家'],['2014',700,'近 700 家'],['2018',770,'约 770 家'],['2021',700,'约 700 家，含线上'],['2022',740,'740 余家，含线上'],['2024',1022,'1022 家，境外 159 家'],['2026',1100,'超 1100 家']]},
+ co:{l:'来源国家和地区',u:'个',rows:[['1996',25,''],['2014',41,''],['2018',43,''],['2022',43,'含线上'],['2024',47,''],['2026',50,'近 50 个']]},
+ deal:{l:'公布签约额',u:'亿美元',rows:[['1996',20,'16 个项目'],['2012',118,'30 个项目'],['2014',234,'只统计前三天专业日'],['2016',400,'超 400 亿，187 架飞机'],['2022',398,'549 架飞机'],['2024',395,'2856 亿元，1195 架飞机'],['2026',null,'闭幕数据待公布']]}
+},
+eds:[
+ {yr:'2022',no:'第 14 届',tl:'空军为主，陆军入场',st:[['空军','50 余型'],['陆军','首次派现役直升机'],['海军','—']],
+  f:['运油-20 首次公开飞行','歼-16、攻击-2 无人机首次参展','歼-20 四机编队，首次降落珠海，参展机全部换装国产发动机','翼龙-3 真机首次公开','航空工业 55 项展品首次公开，无人机展品 43 项，创新高']},
+ {yr:'2024',no:'第 15 届',tl:'隐身双机同框，海军入场',st:[['空军','36 型，分 4 大板块'],['陆军','7 型'],['海军','首次组织实装参展']],
+  f:['歼-35A 首次亮相（国产发动机），与歼-20 同框','红-19 地空导弹系统首次亮相','歼-20S、歼-15T、歼-15D、直-20J 亮相','俄苏-57 首次来华并飞行表演；"勇士"时隔 8 年回归','"九天"无人机系统、"虎鲸"大型隐身无人作战艇','首次"空、海、陆"一体化动态演示']},
+ {yr:'2026',no:'第 16 届',tl:'一展三区：空海陆天加无人',st:[['空军','33 型 60 余件'],['陆军','6 类 24 型'],['海军','3 艘主战舰艇实装开放']],
+  f:['歼-20A 首展首飞','运-20B 首次参展、首次公开飞行、开放货舱','歼-35A 首次真机进馆，带 AVIC 标识（央视评论员认为大概率是外贸型）','直-20F 舰载反潜直升机首次亮相','055 珠海舰、075 湖北舰、054A 黄山舰停靠高栏港开放登舰','莲洲无人装备展示区：反无人机 7 个课目真装演示','VT4B 主战坦克首次展出','俄"勇士"与阿联酋"骑士"同场，后者驾驶国产 L-15E']}
+],
+threads:[
+ {k:'隐身战机',s:['歼-20 一型；四机编队，首次降落珠海','歼-35A 首次亮相并与歼-20 同框；苏-57 首次来华','歼-20A 首展首飞；歼-35A 真机进馆，面向国际市场'],t:'从一型隐身机，到重型加中型两型并行，再到升级型和疑似外贸型。'},
+ {k:'国产发动机',s:['参展的歼-20 全部换装国产发动机','歼-35A 装国产发动机','运-20B、歼-20A 换装国产发动机'],t:'连续三届把"换装国产动力"当卖点，从战斗机扩展到大型运输机。'},
+ {k:'无人与反无人',s:['航空工业无人机展品 43 项，创新高；攻击-2、翼龙-3','"无人与反无人作战"成为空军四大板块之一；九天、虎鲸；105 家企业 125 架无人机','独立的莲洲无人装备展示区；无人装备约占地面动态演示的一半；反无人机按"探测—接管—干扰—摧毁—拦截"演示'],t:'从一个展品类别，升级为独立展区和完整的攻防链条。'},
+ {k:'军种与维度',s:['空军为主，陆军首次派现役直升机','海军首次组织实装参展（以舰载机为主）；首次空海陆一体动态演示','新增高栏海上装备展示区，主战舰艇实装开放'],t:'从航空展扩展成空、海、陆、天全域防务展。'},
+ {k:'体系支撑',s:['运油-20 首次公开飞行；空警-500、轰-6K、红-9B 亮相','红-19 首次亮相；按 4 大板块成体系展示','运-20B、空警-600（模型或编队元素）；空军展台首次增设"数智"板块'],t:'重点从单架飞机转向加油、预警、投送、防空反导等体系节点。'},
+ {k:'外军与外贸',s:['未检索到外军飞行表演队参演信息','苏-57 首次来华飞行表演；"勇士"回归','俄"勇士"和阿联酋"骑士"同场，后者驾驶国产 L-15E；歼-35A 疑似外贸型进馆'],t:'外军参与和出口信号在增强，但美欧主力军机仍未参展。'}
+],
+cmp:[['主办方公布（订单金额）',1058,'1058 亿美元'],['Cirium Ascend 估算（Base Full-Life Value）',260,'约 260 亿美元']],
+src:[
+ ['南方+：第十五届中国航展闭幕数据','https://www.sfccn.com/2024/11-17/zOMDE1MTNfMTk2ODAzOQ.html','2024-11-17','媒体'],
+ ['观察者网：境外展商 159 家，增长 104%','https://www.guancha.cn/economy/2024_11_17_755717.shtml','2024-11-17','媒体'],
+ ['科技日报：超 1100 家企业参展第十六届中国航展','https://www.stdaily.com/web/gdxw/2026-12/10/content_627636.html','2026-12-10','媒体'],
+ ['中国网/21 经济网：参展装备超 3000 件，航空器 170 余架次','https://www.21jingji.com/article/20261208/herald/5c09282105ee15ea93cd19bce52cd1d6.html','2026-12-08','媒体'],
+ ['中新网：中国航展三十年的变与不变','https://www.chinanews.com.cn/gn/2026/12-06/10743664.shtml','2026-12-06','媒体'],
+ ['中新网：珠海航展 18 年历程（1996、2012、2014 数据）','https://www.chinanews.com.cn/mil/2014/11-17/6781738.shtml','2014-11-17','媒体'],
+ ['前瞻产业研究院：2018 年中国航展举办情况','https://www.qianzhan.com/analyst/detail/220/181122-e5697a6a.html','2018-11-22','第三方'],
+ ['中新网：第十四届中国航展闭幕（398 亿美元，549 架）','https://www.chinanews.com.cn/cj/2022/11-13/9893566.shtml','2022-11-13','媒体'],
+ ['央视焦点访谈：2022 年 43 国 740 多家企业','https://cn.chinadaily.com.cn/a/202211/12/WS637045e5a3109bd995a4fb16.html','2022-11-12','媒体'],
+ ['界面新闻：珠海航展成交额与广交会对比','https://m.jiemian.com/article/12005291.html','2024-11','媒体'],
+ ['Reuters（via BusinessDay）：分析人士认为重在战略信号','https://www.businessday.co.za/world/international-companies/2026-12-07-china-showcases-military-advances-at-major-air-show/','2026-12-07','媒体'],
+ ['Travel Extra：美方代表团到场但不带飞机','https://www.travelextra.ie/airshow-china-opens-in-zhuhai-with-aircraft-debuts-and-comac-orders/','2026-12','媒体'],
+ ['Latin Times：50 多国空军代表到场','https://www.latintimes.com/china-j-20a-first-public-airshow-flight-602338','2026-12','媒体'],
+ ['央视网：第十六届开幕，商飞首日 250 架订单','https://news.cctv.com/2026/12/07/ARTIhqGZ94ClHxXnUpn1wH9r261207.shtml','2026-12-07','媒体'],
+ ['Unmanned Systems Technology：Airshow China 2024 专业观众 24 万','https://www.unmannedsystemstechnology.com/events/airshow-china/','—','单一来源'],
+ ['SIAE：巴黎航展 2025 官方报告','https://www.siae.fr/wp-content/uploads/2025/06/2025-06-23-PR-International-Paris-Air-Show-2025-Report.pdf','2025-06-23','官方'],
+ ['Viparis：巴黎 2025 专业观众 14.1 万','https://viparis.com/en/our-venues/paris-le-bourget-en/case-studies/realisation-10','2025','官方'],
+ ['ISTAT：巴黎 2025 民机订单与承诺 550 余架','https://www.istat.org/ISTAT-Online-DEV/ArtMID/1208/ArticleID/1636/The-French-Connection','2025','第三方'],
+ ['EDR Magazine：巴黎 2025 约 400 个代表团','https://www.edrmagazine.eu/paris-air-show-2025','2025','媒体'],
+ ['Business Jet Interiors：范堡罗 2026 观众 141,580，交易 847 亿美元','https://www.businessjetinteriorsinternational.com/news/events-awards/farnborough-international-airshow-attendance-up-41-on-2024.html','2026-07-31','媒体'],
+ ['ADS Advance：范堡罗 2026 订单明细','https://www.adsadvance.co.uk/?p=35840','2026-07','官方'],
+ ['Aviation Business News：范堡罗 2026 展商 1636 家','https://www.aviationbusinessnews.com/mro/mro-interviews-comments-articles/city-insider-why-capacity-constraints-not-orders-was-the-focus-at-farnborough-international-airshow','2026','单一来源'],
+ ['Business Traveller：范堡罗 2026 金额按目录价计算','https://www.businesstraveller.com/news/farnborough-airshow-2026-final-orders/','2026-07','媒体'],
+ ['Farnborough：2024 年 1500 家展商、390 余代表团','https://www.farnborough.com/news/news-blog/farnborough-international-airshow-2024-delivered-the-apex-of-aviation','2024-08-01','官方'],
+ ['Farnborough：2024 年订单 1058 亿美元','https://farnboroughairshow.com/resources/news-blogs/blog-list/farnborough-international-airshow-2024-delivered-the-apex-of-aviation/','2024-08','官方'],
+ ['ISTAT：范堡罗 2024 Cirium 估值约 260 亿美元','https://www.istat.org/ISTAT-Online/ISTAT-Online/Airlines/ArtMID/1204/ArticleID/1681/The-Deals-and-Displays-at-Farnborough','2024-09-15','第三方'],
+ ['AJG：范堡罗 2024 专业观众 7.4 万','https://specialty.ajg.com/plane-talking/farnborough-international-airshow-2024','2024-08-06','第三方'],
+ ['MEED：迪拜 2025 数据','https://guest.meed.com/?p=14672','2025-11-27','媒体'],
+ ['Dubai Media Office：迪拜 2025 观众与交易','https://mediaoffice.ae/en/news/2025/november/24-11/dubai-airshow-2025-attracts-over-248000-visitors','2025-11-24','官方'],
+ ['Singapore Airshow：2026 by the numbers','https://www.singaporeairshow.com/the-show','2026','官方'],
+ ['Singapore Airshow 展商手册：观众与展商地区分布','https://www.singaporeairshow.com/qql/slot/adg_resource_download/fe01/33337a285_14.pdf','2026','官方'],
+ ['AAP：新加坡 2024 年 5 万专业+6 万公众','https://www.aap.com.au/aapreleases/cision20260201ae75897','2026-02-01','官方'],
+ ['ILA Berlin：2026 facts and figures','https://ila-berlin.com/en/facts-figures','2026','官方'],
+ ['ILA Berlin：2026 outlook factsheet（"boutique"定位）','https://ila-berlin.de/sites/default/files/2026-01/ila_2026_factsheet_outlook_en.pdf','2026-01','官方'],
+ ['heise：ILA 2026 防务成焦点','https://heise.de/-11333109','2026-06','媒体'],
+ ['CAPS：Aero India 2023 vs 2025 对比表','https://capssindia.org/wp-content/uploads/2025/09/6-Dinesh-Kumar-Pandey.pdf','2025','第三方'],
+ ['The Moscow Times：MAKS 推迟到 2027','https://www.themoscowtimes.com/2026/06/12/russia-delays-flagship-aerospace-exhibition-to-2027-a92989','2026-06-12','媒体'],
+ ['Известия：MAKS-2021 签约 2650 亿卢布','https://iz.ru/1198041/2021-07-25/na-aviasalone-maks-2021-podpisali-soglasheniia-na-265-mlrd-rublei','2021-07-25','媒体'],
+ ['360.ru：MAKS-2021 访客 13.5 万','https://360.ru/tekst/obschestvo/checkmate-i-samolet/','2021-07','媒体'],
+ ['Газета.ru：MAKS-2021 国际参与为 1999 年以来最少','https://www.gazeta.ru/army/2021/07/25/13799648.shtml','2021-07-25','媒体'],
+ ['中国日报/新华网：2022 年空军 50 型装备，运油-20 等首次参展','https://cn.chinadaily.com.cn/a/202211/14/WS6371a56ba3109bd995a4fc79.html','2022-11-14','媒体'],
+ ['澎湃：2022 翼龙-3 真机首次亮相，陆军首次派现役直升机','https://m.thepaper.cn/baijiahao_20618994','2022-11','媒体'],
+ ['新华网：2024 年空军 36 型装备成体系亮相','https://www.news.cn/politics/20241112/3b26a83fefd4484bbdcf388324bf3e85/c.html','2024-11-12','媒体'],
+ ['现代快报：2024 年空军 4 大板块，歼-35A、红-19 首次展出','https://szb.xdplus.cn/xdkb/pc/attachment/202411/12/39f59c25-764d-4cd1-aac5-0fe036111d24.pdf','2024-11-12','媒体'],
+ ['人民日报：2024 年海军首次实装参展、陆军 7 型','https://paper.people.com.cn/rmrbwap/html/2024-11/14/nw.D110000renmrb_20241114_3-07.htm','2024-11-14','媒体'],
+ ['光明网：苏-57 首次来华','https://m.gmw.cn/2024-11/10/content_1303893152.htm','2024-11-10','媒体'],
+ ['南都：俄"勇士"飞行表演队 2024 时隔 8 年回归，2026 再次参加','https://m.mp.oeeee.com/a/BAAFRD0000202609121664807.html','2026-09-12','媒体'],
+ ['川观新闻：2024 年"虎鲸"等首发首秀','https://cbgc.scol.com.cn/news/5650618','2024-11-17','媒体'],
+ ['人民日报：第十六届中国航展看什么（空军 33 型、反无人机演示、VT4B）','https://www.peopleapp.com/column/30053713956-500007818571','2026-12-07','媒体'],
+ ['川观新闻：2026 首展首飞清单（歼-20A、运-20B、歼-35A 进馆）','https://cbgc.scol.com.cn/news/8203806','2026-12-07','媒体'],
+ ['央视新闻：2026 十大看点（外军表演队、L-15E）','https://www.yzwb.net/news/txs/202612/t20261207_419875.html','2026-12-07','媒体'],
+ ['香港 01：直-20F、海军编队开放，"海陆空天全域防务展"','https://global.hk01.com/%E5%8D%B3%E6%97%B6%E4%B8%AD%E5%9B%BD/60419457/','2026-12','媒体'],
+ ['CGTN：无人装备约占地面动态演示一半','https://news.cgtn.com/news/2026-12-08/Airshow-China-marks-30-years-with-record-range-of-exhibits-1SHHtRITJi8/share_amp.html','2026-12-08','媒体'],
+ ['腾讯新闻/央视：陆军 6 类 24 型，空军 33 型 60 余件','https://news.qq.com/rain/a/20261205A06UBX00','2026-12-05','媒体']
+]};
+
+const S=DATA.shows;
+/* ---------- positioning map ---------- */
+let sel='zh';
+const svg=$('#map'),card=$('#mapcard');
+function showCard(id){
+ sel=id;const s=S.find(o=>o.id===id);
+ card.innerHTML=`<b>${esc(s.full)}</b><br><small>${esc(s.where)} · ${esc(s.since)} 年创办 · ${esc(s.cycle)} · 最新：${esc(s.ed)}</small>
+ <p style="margin:6px 0 4px">侧重：${esc(s.focus)}</p><p style="margin:0">定位理由<span class="tag inf">推断</span>：${esc(s.why)}</p>`;
+ svg.querySelectorAll('g.b').forEach(g=>g.setAttribute('aria-pressed',g.dataset.id===id));
+ drawMap();
+}
+function drawMap(){
+ const W=svg.clientWidth||600,H=Math.round(Math.max(300,Math.min(440,W*.66)));
+ svg.style.height=H+'px';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const L=26,R=14,T=14,B=34,pw=W-L-R,ph=H-T-B,k=Math.min(1,W/640);
+ let o=`<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="none" stroke="var(--skyink)" stroke-opacity=".25"/>`;
+ o+=`<line x1="${L+pw/2}" y1="${T}" x2="${L+pw/2}" y2="${T+ph}" stroke="var(--skyink)" stroke-opacity=".18" stroke-dasharray="4 4"/><line x1="${L}" y1="${T+ph/2}" x2="${L+pw}" y2="${T+ph/2}" stroke="var(--skyink)" stroke-opacity=".18" stroke-dasharray="4 4"/>`;
+ o+=`<text x="${L+pw/2}" y="${H-10}" text-anchor="middle" font-size="12.5" fill="var(--skymute)">← 民用商业为主　　　防务 / 战略为主 →</text>`;
+ o+=`<text transform="translate(14 ${T+ph/2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="var(--skymute)">国际化程度 →</text>`;
+ const pts=S.map(s=>{const ex=s.m.ex.v;return{s,cx:L+s.x*pw,cy:T+(1-s.y)*ph,r:ex?(6+Math.sqrt(ex)*.46)*(.62+.38*k):9}});
+ pts.sort((a,b)=>b.r-a.r);
+ for(const p of pts){const s=p.s,on=s.id===sel,zh=s.zh;
+  const fill=zh?'var(--acc)':(s.m.ex.v?'var(--bub)':'none');
+  const left=s.lab==='l'||p.cx+p.r+60>L+pw, ta=left?'end':'start', tx=left?p.cx-p.r-5:p.cx+p.r+5;
+  o+=`<g class="b" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.full)}">
+   <circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${fill}" fill-opacity="${zh?1:.92}" stroke="var(--skyink)" stroke-width="${on?2.5:1.2}" ${s.m.ex.v?'':'stroke-dasharray="3 3"'}/>
+   <circle cx="${p.cx}" cy="${p.cy}" r="${Math.max(p.r,22)}" fill="transparent"/>
+   <text x="${tx}" y="${p.cy+4}" text-anchor="${ta}" font-size="${zh?14:13}" font-weight="${zh||on?800:500}" fill="var(--skyink)" paint-order="stroke" stroke="var(--sky)" stroke-width="3">${esc(s.nm)}</text></g>`;}
+ svg.innerHTML=o;
+ svg.querySelectorAll('g.b').forEach(g=>{g.onclick=()=>showCard(g.dataset.id);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showCard(g.dataset.id)}}});
+}
+const mapRO=new ResizeObserver(()=>drawMap());mapRO.observe(svg);
+
+/* ---------- metric bars ---------- */
+const fmt=(v,u)=>{if(v==null)return'';if(u==='人')return v>=10000?(Math.round(v/1000)/10)+' 万':v.toLocaleString('zh-CN');if(u==='%')return v+'%';if(u==='亿美元')return v.toLocaleString('zh-CN')+' 亿美元';return v.toLocaleString('zh-CN')+' '+u};
+let mk='ex';
+function drawMetric(){
+ const m=DATA.metrics.find(x=>x.k===mk);
+ $('#mchips').innerHTML=DATA.metrics.map(x=>`<button type="button" id="m-${x.k}" aria-pressed="${x.k===mk}">${esc(x.l)}</button>`).join('');
+ $('#mchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{mk=b.id.slice(2);drawMetric()});
+ const rows=S.map(s=>({s,d:s.m[m.k]||{v:null}})).sort((a,b)=>(b.d.v??-1)-(a.d.v??-1));
+ const max=Math.max(...rows.map(r=>r.d.v||0));
+ $('#mbars').innerHTML=rows.map(({s,d})=>`<div class="row${s.zh?' zh':''}" title="${esc(s.full)}：${esc(d.n||'')}">
+  <span class="nm">${esc(s.nm)}<small>${esc(d.y||'')}</small></span>
+  ${d.v==null?`<span class="na">未公布</span><span></span>`:`<div class="track"><div class="fill" style="width:${(d.v/max*100).toFixed(1)}%"></div></div><span class="val">${esc(fmt(d.v,m.u))}</span>`}
+  ${d.n?`<span class="sub">${esc(d.n)}</span>`:''}</div>`).join('');
+ $('#mcav').textContent='口径说明：'+m.cav;
+}
+drawMetric();
+
+/* ---------- table ---------- */
+$('#tbl tbody').innerHTML=S.map(s=>`<tr class="${s.zh?'zh':''}"><td>${esc(s.full)}</td><td>${esc(s.since)} · ${esc(s.cycle)}</td><td>${esc(s.ed)}</td>
+ <td>${s.m.ex.v?esc(fmt(s.m.ex.v,'家')):'—'}${s.m.ex.n?`<br><small>${esc(s.m.ex.n)}</small>`:''}</td>
+ <td>${s.m.vis.v?esc(fmt(s.m.vis.v,'人'))+`<small>（${esc(s.m.vis.y)}）</small>`:'—'}</td>
+ <td>${esc(s.deal)}</td><td>${esc(s.focus)}</td></tr>`).join('');
+
+/* ---------- equipment ---------- */
+$('#eds').innerHTML=DATA.eds.map((e,i)=>`<article class="ed"><div class="yr">${esc(e.yr)} <small style="font-size:15px;font-weight:600">${esc(e.no)}</small></div>
+ <div class="tl">${esc(e.tl)}</div><dl>${e.st.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+ <ul>${e.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+let tk='全部';
+function drawThreads(){
+ const keys=['全部',...DATA.threads.map(t=>t.k)];
+ $('#tchips').innerHTML=keys.map((k,i)=>`<button type="button" id="t-${i}" aria-pressed="${k===tk}">${esc(k)}</button>`).join('');
+ $('#tchips').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{tk=keys[i];drawThreads()});
+ const list=tk==='全部'?DATA.threads:DATA.threads.filter(t=>t.k===tk);
+ const yrs=['2022','2024','2026'];
+ $('#thr').innerHTML=list.map(t=>`<div class="th"><h3>${esc(t.k)}</h3><div class="steps">${t.s.map((x,i)=>`<div class="step${i===2?' last':''}"><i>${yrs[i]}</i>${esc(x)}</div>`).join('')}</div><p class="take"><b>变化：</b>${esc(t.t)}</p></div>`).join('');
+}
+drawThreads();
+
+/* ---------- Zhuhai trend ---------- */
+let rk='ex';
+function drawTrend(){
+ const keys=Object.keys(DATA.trend);
+ $('#rchips').innerHTML=keys.map(k=>`<button type="button" id="r-${k}" aria-pressed="${k===rk}">${esc(DATA.trend[k].l)}</button>`).join('');
+ $('#rchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{rk=b.id.slice(2);drawTrend()});
+ const t=DATA.trend[rk],max=Math.max(...t.rows.map(r=>r[1]||0));
+ $('#rbars').innerHTML=t.rows.map(([y,v,n])=>`<div class="row zh"><span class="nm">${esc(y)}</span>
+  ${v==null?`<span class="na">待公布</span><span></span>`:`<div class="track"><div class="fill" style="width:${(v/max*100).toFixed(1)}%"></div></div><span class="val">${esc(v.toLocaleString('zh-CN')+' '+t.u)}</span>`}
+  ${n?`<span class="sub">${esc(n)}</span>`:''}</div>`).join('');
+}
+drawTrend();
+
+/* ---------- caliber ---------- */
+const cm=Math.max(...DATA.cmp.map(c=>c[1]));
+$('#cmp').innerHTML=DATA.cmp.map(([a,v,l],i)=>`<div class="row${i===1?' lo':''}"><span class="nm" style="font-weight:600">${esc(a)}</span><div class="track"><div class="fill" style="width:${(v/cm*100).toFixed(1)}%"></div></div><span class="val">${esc(l)}</span></div>`).join('')+'<p class="note" style="margin:4px 0 0">范堡罗 2024：两个数字描述的是同一批订单。</p>';
+
+/* ---------- sources ---------- */
+$('#src').innerHTML=DATA.src.map(([t,u,d,ty])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> <small>${esc(d)}</small> <span class="tag${ty==='单一来源'?' low':''}">${esc(ty)}</span></li>`).join('');
+
+showCard('zh');
+}
+</script>
+</body>
+</html>

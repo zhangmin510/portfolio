@@ -1,7 +1,7 @@
 {
   "version": 1,
   "basePath": "/panoramas/",
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "vendors": [
     {
       "file": "chart.umd.min.js",
@@ -16,6 +16,27 @@
     }
   ],
   "pages": [
+    {
+      "slug": "zhuhai-airshow",
+      "title": "珠海航展全景对比",
+      "subtitle": "珠海航展在世界上排第几？",
+      "description": "把珠海和巴黎、范堡罗、迪拜等 7 个主要航展放上同一张定位图，切换 6 个指标比规模、国际化与签约额，并追踪 2022、2024、2026 三届展出装备的变化。",
+      "category": "行业与基础设施",
+      "tags": [
+        "珠海航展",
+        "中国航展",
+        "巴黎航展",
+        "范堡罗",
+        "迪拜航展",
+        "防务装备",
+        "歼-35A",
+        "口径对比"
+      ],
+      "source": "src/panoramas/zhuhai-airshow.html",
+      "updatedAt": "2026-12-13",
+      "updateSummary": "新上线：数据截至 2026-12-13，第十六届闭幕交易数据待公布；含近三届展出装备的变化。",
+      "sourceSha256": "b2e7ed7517974be19faacd30c62079140e99d0dc9eb3cf08134647dc8841b759"
+    },
     {
       "slug": "llm-train-infer-pipeline",
       "title": "大模型训练与推理全流程",
