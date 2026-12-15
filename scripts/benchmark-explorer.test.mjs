@@ -98,7 +98,7 @@ describe('Benchmark Explorer · public catalog', () => {
   })
   it('A07 A08 · counts families by evidence role and filters on a single matching report', () => {
     const r = byId.get('browsecomp-zh')
-    expect(countUses({ ...r, uses: r.uses.concat(r.uses) })).toBe(1)
+    expect(countUses({ ...r, uses: r.uses.concat(r.uses) })).toBe(countUses(r))
     expect(countUses(r, {}, 'third')).toBe(1)
     expect(ids('', { user: ['Tongyi DeepResearch'], role: ['third'] })).toEqual([])
     expect(ids('通义 DeepResearch')).toEqual(ids('', { user: ['Tongyi DeepResearch'], role: ['vendor'] }))

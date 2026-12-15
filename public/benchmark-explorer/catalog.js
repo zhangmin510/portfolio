@@ -1,3 +1,11 @@
+import splits from './split-access.js'
+import availability from './availability.js'
+import reviews from './review.js'
+import { classify, systemType, reportTime } from './facets.js'
+import community, { corrections } from './community.js'
+import organizations from './organizations.js'
+import editions from './editions.js'
+export { organizations, editions }
 import moreAdoption from './more-adoption.js'
 import china from './china.js'
 import america from './america.js'
@@ -58,7 +66,7 @@ export const status = {
   active: ['持续维护', 'Maintained'],
   fixed: ['稳定版本', 'Stable'],
   review: ['待复核', 'Review needed'],
-  archived: ['已归档', 'Archived'],
+  archived: ['停止维护 / 归档', 'Retired / archived'],
   replaced: ['已被替代', 'Superseded'],
   unknown: ['未核实', 'Unverified'],
 }
@@ -203,9 +211,28 @@ export const records = [
   ...america,
   ...world,
   ...boards,
+  ...community,
 ]
-  .map((r) => {
-    let uses = [...(r.uses || []), ...(adoption[r.id] || []), ...(moreAdoption[r.id] || [])]
+  .map((base) => {
+    const update = reviews[base.id]
+    const correction = corrections[base.id]
+    const r = {
+      ...base,
+      ...update,
+      ...(update ? { reviewedOn: '2026-12-15' } : {}),
+      ...correction,
+      links: { ...base.links, ...update?.links, ...correction?.links },
+    }
+    for (const [k, v] of Object.entries(r.links)) if (v === null) delete r.links[k]
+    if (base.updated && base.updated !== r.updated && !r.updated?.startsWith(base.updated))
+      r.previousUpdate = { date: base.updated, change: base.change, url: base.links.update }
+    let uses = [
+      ...(base.uses || []),
+      ...(update?.uses || []),
+      ...(adoption[r.id] || []),
+      ...(moreAdoption[r.id] || []),
+    ]
+    if (correction?.uses) uses = correction.uses
     uses = uses
       .filter(
         (u, i) =>
@@ -214,7 +241,14 @@ export const records = [
           ) === i,
       )
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-    return { status: 'unknown', ...r, uses, order: order.includes(r.id) ? order.indexOf(r.id) : 100 }
+    const entry = {
+      status: 'unknown',
+      availability:
+        availability[base.id] || splits[base.id]?.map((row) => ({ ...row, source: r.accessUrl })) || [],
+      ...r,
+      uses,
+    }
+    return { ...entry, ...classify(entry), order: order.includes(r.id) ? order.indexOf(r.id) : 100 }
   })
   .sort((a, b) => a.order - b.order)
 // These entries remain independently searchable without inflating the project count.
@@ -237,7 +271,9 @@ export function evidence(r, f = {}) {
     (u) =>
       (!f.role?.length || f.role.includes(u.kind)) &&
       (!f.user?.length || f.user.includes(u.name)) &&
-      (!f.by?.length || f.by.includes(u.by)),
+      (!f.by?.length || f.by.includes(u.by)) &&
+      (!f.objectType?.length || f.objectType.includes(systemType(u))) &&
+      (!f.recency?.length || f.recency.includes(reportTime(u.date))),
   )
 }
 export function countUses(r, f = {}, kind = 'vendor') {
@@ -295,12 +331,23 @@ const searchIndex = new Map(
         ),
       )
       .flat()
-    const keys = [r.name, r.id, r.org, ...orgNames, ...r.uses.flatMap((u) => [u.name, u.by])].map(normal)
+    const orgAliases = organizations
+      .filter((o) => Object.values(o.roles).some((ids) => ids.includes(r.id)))
+      .flatMap((o) => [o.name, ...(o.alias || [])])
+    const keys = [
+      ...orgAliases,
+      r.name,
+      r.id,
+      r.org,
+      ...orgNames,
+      ...r.uses.flatMap((u) => [u.name, u.by]),
+    ].map(normal)
     const text = [
       r.id,
       r.alias,
       r.org,
       ...orgNames,
+      ...orgAliases,
       ...r.desc,
       ...r.io,
       ...r.tasks,
@@ -368,7 +415,7 @@ const patterns = [
   ['domains', 'search', /搜索|检索|search|retrieval/i],
   ['domains', 'code', /编程|软件工程|代码|coding|programming/i],
   ['domains', 'context', /长文|长上下文|long.context/i],
-  ['domains', 'math', /数学|科学问答|mathematics|^math$|^science$/i],
+  ['domains', 'math', /数学|科学问答|mathematics|math(?:ematical)? reasoning|^math$|^science$/i],
   ['domains', 'vision', /多模态|图表理解|multimodal/i],
   ['domains', 'knowledge', /知识|常识|knowledge/i],
   ['domains', 'agents', /智能体|工具调用|\bagents?\b/i],
@@ -397,7 +444,7 @@ const patterns = [
   ['region', 'SEA', /东南亚|southeast asia/i],
   ['access', 'offline', /离线|offline/i],
   ['access', 'self', /自测|自评|self.test/i],
-  ['access', 'online', /联网|live web/i],
+  ['access', 'online', /(?<!互)联网|live web/i],
   ['access', 'translated', /翻译版|中文翻译|translated/i],
 ]
 export function intent(input) {
@@ -409,8 +456,19 @@ export function intent(input) {
     hard = {},
     pref = {}
   if (!n) return { hard, pref }
-  const unscorable = /(自有|自己|自己的|my own|own|自备).{0,15}(url|链接|网址)|top\s*10\s*url/i.test(q)
-  if (unscorable) return { hard, pref, unscorable }
+  const unscorable =
+    /(自有|自己|自己的|my own|own|自备).{0,15}(url|链接|网址)|top\s*10\s*url/i.test(q) ||
+    (/(?:url|网址|链接)/i.test(q) &&
+      /(?:无标注|没(?:有)?(?:相关性)?标注|缺少标注|未标注|没有金标|unlabel[l]?ed|without (?:relevance )?(?:labels|annotations|judgments)|no (?:relevance )?labels)/i.test(
+        q,
+      ) &&
+      /(?:排序|打分|重排|排名|rank|scor)/i.test(q))
+  if (unscorable) {
+    if (/中文|chinese/i.test(q)) hard.langs = ['zh']
+    if (/英文|english/i.test(q)) hard.langs = ['en']
+    if (/离线|offline/i.test(q)) hard.access = ['offline']
+    return { hard, pref, unscorable }
+  }
   if (institutions.some((group) => group.some((term) => normal(term) === n))) return { hard, pref, term: n }
   if (exactNames.has(n)) return { hard, pref, term: n }
   if (/^(?:text.to.)?sql$|自然语言转\s*sql|文本转\s*sql/i.test(q)) hard.tasks = ['sql', 'text-sql']
@@ -494,6 +552,19 @@ export function intent(input) {
     if (key === 'domains' && f.tasks) continue
     ;(f[key] ??= []).push(value)
   }
+  if (/(?:优先|最好|prefer\w*)[^，,。]{0,10}(?:维护|maintain)/i.test(q)) pref.status = ['active', 'fixed']
+  if (/(?:优先|最好|prefer\w*)[^，,。]{0,10}(?:采用|adopt)/i.test(q)) pref.role = ['vendor']
+  if (/(?:只看|必须有|仅看)(?:厂商|模型|产品)采用/i.test(q)) hard.role = ['vendor']
+  if (/中文互联网|中国互联网|Chinese web/i.test(q) && /检索|搜索|search/i.test(q) && !hard.tasks)
+    hard.domains = ['search']
+  if (/浏览器操作|网页操作|browser (?:use|automation)/i.test(q)) {
+    hard.tasks = ['browser']
+    delete hard.domains
+  }
+  if (/候选.{0,6}(段落|文档)|rank (?:candidate )?passages/i.test(q)) {
+    hard.tasks = ['rerank']
+    delete hard.domains
+  }
   if (hard.tasks?.includes('gaokao')) hard.region = ['CN']
   if (/中英(文)?(均|都|双)|both (english|chinese)/i.test(q)) hard.langs = ['both']
   const term = Object.keys(hard).length || Object.keys(pref).length ? undefined : n
@@ -505,14 +576,24 @@ export function applies(r, key, values) {
     return r.langs.includes('zh') && r.langs.includes('en') && r.bilingual !== false
   if (key === 'access')
     return values.every((v) => r.access.includes(v) || r.partitions?.some((p) => p.access.includes(v)))
+  if (key === 'available')
+    return r.availability?.some((row) => values.every((field) => row[field] === 'open')) || false
   if (key === 'picked') return values.includes(r.id)
   if (key === 'targetType') return values.includes(recordKind(r))
   const v = r[key]
   return Array.isArray(v) ? values.some((x) => v.includes(x)) : values.includes(v)
 }
 export function matches(r, f) {
-  if ((f.user?.length || f.role?.length || f.by?.length) && !evidence(r, f).length) return false
-  if (!Object.entries(f).every(([k, v]) => ['user', 'role', 'by'].includes(k) || applies(r, k, v)))
+  if (
+    (f.user?.length || f.role?.length || f.by?.length || f.objectType?.length || f.recency?.length) &&
+    !evidence(r, f).length
+  )
+    return false
+  if (
+    !Object.entries(f).every(
+      ([k, v]) => ['user', 'role', 'by', 'objectType', 'recency'].includes(k) || applies(r, k, v),
+    )
+  )
     return false
   const languages = f.langs?.includes('both') ? ['zh', 'en'] : f.langs
   const eligible = (p) => applies(p, 'access', f.access) && (!p.region || applies(p, 'region', f.region))
@@ -557,7 +638,8 @@ export function results({ q = '', filters = {}, sort = '', skip = [], tab = 'all
               : 0
       if (!score) return []
     }
-    for (const [k, v] of Object.entries(spec.pref)) if (applies(r, k, v)) score += 2
+    for (const [k, v] of Object.entries(spec.pref))
+      if (!skip.includes(k) && matches(r, { [k]: v })) score += 2
     if (hard.tasks?.includes('web') && r.tasks.includes('qa')) score++
     if (hard.tasks?.length || filters.tasks?.length) {
       if (r.type === 'bench') score += 0.5
@@ -567,10 +649,12 @@ export function results({ q = '', filters = {}, sort = '', skip = [], tab = 'all
     return [{ r, score }]
   })
   const compare = (a, b) =>
-    sort === 'adoption'
-      ? countUses(b.r, filters) - countUses(a.r, filters)
-      : sort === 'updated' || sort === 'released' || sort === 'paperDate'
-        ? (b.r[sort] || '').localeCompare(a.r[sort] || '')
-        : b.score - a.score
+    sort === 'reportDate'
+      ? (evidence(b.r, filters)[0]?.date || '').localeCompare(evidence(a.r, filters)[0]?.date || '')
+      : sort === 'adoption'
+        ? countUses(b.r, filters) - countUses(a.r, filters)
+        : sort === 'updated' || sort === 'released' || sort === 'paperDate'
+          ? (b.r[sort] || '').localeCompare(a.r[sort] || '')
+          : b.score - a.score
   return all.sort(compare).map((x) => x.r)
 }

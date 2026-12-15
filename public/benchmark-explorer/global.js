@@ -359,15 +359,32 @@ export default [
       'Average subject accuracies. Report validation and test results separately.',
     ],
     limit: [
-      '测试答案未公开。提交说明仍可查，在线服务能否接收结果待复核。',
-      'Test labels are withheld. Submission instructions are documented, but current service availability needs review.',
+      '新公告已开放完整测试集。旧说明仍称答案保密，正式榜单是否接受提交需另查。',
+      'The newer release makes the full test set available. Earlier instructions still describe hidden labels. Current submission availability is unverified.',
     ],
-    access: ['self', 'partial', 'offline'],
+    access: ['self', 'offline'],
+    updated: '2025-07-27',
+    change: [
+      '官方宣布开放完整测试集，允许本地评测。',
+      'The project announced the full test set for local evaluation.',
+    ],
+    maintenance: [
+      '数据卡已公布完整测试集。正式成绩提交说明仍可查，服务状态待复核。',
+      'The full test set is documented. Submission instructions remain online, but the service needs review.',
+    ],
+    maintenanceUrl: 'https://github.com/hkust-nlp/ceval#news',
+    accessNote: [
+      '官方数据卡的 2025 年 7 月公告支持本地评测。已核对 52 科的测试分区统计，12,342 题均有选项答案。',
+      'The July 2025 update allows local evaluation. Aggregate statistics show choice labels for all 12,342 test items across 52 subjects.',
+    ],
+    accessUrl: 'https://huggingface.co/datasets/ceval/ceval-exam/viewer/accountant/test',
     requirements: [
-      '共 13,948 题。每科 dev 含 5 个示例，val 共 1,346 题可离线自测。按说明，正式测试需登录并提交按学科和题号组织的 UTF-8 JSON。数据为 CC BY-NC-SA 4.0。',
-      '13,948 questions. Five dev examples per subject and 1,346 validation items for offline testing. Official instructions require login and UTF-8 JSON keyed by subject and item ID. Data licensed CC BY-NC-SA 4.0.',
+      '共 13,948 题，每科 dev 有 5 个示例，val 共 1,346 题。区分本地测试与按历史说明提交的正式成绩。数据许可为 CC BY-NC-SA 4.0。',
+      '13,948 items, five dev examples per subject and 1,346 validation items. Distinguish local evaluation from historical leaderboard submissions. CC BY-NC-SA 4.0.',
     ],
     links: {
+      update:
+        'https://huggingface.co/datasets/ceval/ceval-exam/blob/617524a00b307ff6f9933702f724131fe12ca7ce/README.md',
       data: 'https://huggingface.co/datasets/ceval/ceval-exam',
       code: 'https://github.com/hkust-nlp/ceval',
       docs: 'https://github.com/hkust-nlp/ceval/blob/main/README_zh.md#如何提交',

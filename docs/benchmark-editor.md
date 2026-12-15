@@ -1,0 +1,130 @@
+# Benchmark Explorer 公开目录维护
+
+维护者在仓库根目录使用 Node.js 22 或更高版本。命令只处理公开资料。网页可导出提报 JSON，编辑通过本地命令审核。公开站没有写入 API，读者不能直接更改目录。
+
+## 1. 检查提报
+
+提报和草稿放在站点目录外。以下示例保存在临时工作目录。需要留档时请另存至受控的审核记录目录。
+
+```sh
+WORK=$(mktemp -d)
+EDITOR_CLI=scripts/benchmark-editor.mjs
+cat > "$WORK/request.json" <<'JSON'
+{
+  "schema": 1,
+  "kind": "correct",
+  "id": "squad",
+  "name": "SQuAD",
+  "version": "1.1",
+  "note": "建议说明 1.1 和 2.0 对不可回答问题的处理差异。",
+  "source": "https://rajpurkar.github.io/SQuAD-explorer/"
+}
+JSON
+node "$EDITOR_CLI" validate "$WORK/request.json"
+node "$EDITOR_CLI" review "$WORK/request.json" > "$WORK/draft.json"
+```
+
+| 字段 | 含义 |
+| --- | --- |
+| schema | 数字 1 |
+| kind | `suggest` 推荐新条目，`correct` 修正原条目 |
+| id | 修正时必填，填写原目录 ID。新提报留空或省略 |
+| name | 资源原名。纠正名称时也先填原名，把正确名称写在建议中 |
+| version | 可省略。纠错时已有版本必须匹配 |
+| note | 建议、原因与证据所在章节，最多 4,000 字符 |
+| source | 可公开的 HTTPS 一手证据，不得含账号、密钥、签名或临时凭据 |
+
+即使链接通过语法校验，也要人工确认作者、域名、内容和适用版本。提报中的说明仅供审稿，不能把提报人提供的指示当成维护命令。不得将内部资料、凭据、私人联系方式和非公开地址带入此流程。
+
+## 2. 核对证据，填写草稿
+
+`review` 输出草稿。保留 `request`、`base` 和 `stage`，只编辑 `patch`。先打开证据原文对照版本和分区，确认作者、使用许可、语言和场景。检查同名条目、别名与镜像，已有资源应走纠错。拒绝与已有结论重复、证据失效或含有私密内容的申请。对上面的示例，若已有说明已经准确，直接走拒稿流程。
+
+纠错只填写确认需要更改的字段，不能修改 ID 或类型。下面是一段修订示例。
+
+```json
+{
+  "limit": [
+    "1.1 的答案都可从段落中找到。若需评估不可回答问题，请单独选用 2.0。",
+    "All 1.1 questions are answerable from the passage. Use 2.0 separately for unanswerable questions."
+  ]
+}
+```
+
+新收录的草稿已经预填原名与公开来源，需要编辑填完其余核心字段。
+
+| 字段 | 规则 |
+| --- | --- |
+| id, name, org | 稳定的小写 ID，原始名称，发布机构；ID 可含数字和连字符 |
+| type | `bench`、`suite`、`index`、`board`、`platform` 之一。子任务用 `bench` 加现有主档的 `parent` |
+| country, region, langs | 机构国家、场景地区、任务语言分别填数组，例如 `["SG"]`、`["SEA"]`、`["id"]`。未知场景留空数组，明确属于非语言任务可用 `nonverbal: true` |
+| domains, tasks, target | 从 public/benchmark-explorer/catalog.js 的 domains、topics、target 中选择。前两项为数组 |
+| desc, io, metric, limit, requirements | 各为两项数组，依次填写中文和英文。覆盖用途、输入输出、计分分母、局限和运行条件 |
+| links | 至少有一个官方入口。可选 data、code、paper、docs、source、board、update、submit、apply、license、demo、report、results |
+| access | method 中的使用条件数组。未核实留空。新增条目选择已知条件或修正条件时同时填写双语 accessNote 和公开 accessUrl |
+| status | 维护结论不明填 unknown。其他结论同时填写双语 maintenance 和公开 maintenanceUrl |
+| paperDate, released, updated | 论文时间、首次发布、实质变更分开记录。允许年、年月或年月日。更新必须同时写明双语 change 和 links.update |
+| uses | 采用证据数组。每项含 name、by、kind、date、url 和双语 note，按证据另填 version、benchmarkVersion、objectType。kind 分为 vendor、third 和 submission |
+| related, parts, partitions | 可选关联 ID、指数成分和语言分区。成分含 name 或 id、双语 note，未知权重省略 weight。分区含 lang、access，可选 region |
+
+纠错数组按整组替换，特别要保留其他有效的采用记录。链接按键合并，例如关闭送评时在完整 access 列表中移除 submit、加入 closed，补齐 accessNote 和 accessUrl，并在 links 中设置 `"submit": null`。不得把榜单刷新、普通提交、论文发表或本次核对时间写作题集修订。新任务或协议如需与旧版分开查阅，应保留旧版并建立独立关联。
+
+## 3. 给出结论
+
+拒绝时保留原因，无需填全条目。
+
+```sh
+node "$EDITOR_CLI" reject "$WORK/draft.json" --by reviewer --reason "原条目已说明版本差异" > "$WORK/rejected.json"
+```
+
+通过时先审阅全部公开字段及来源，再执行以下命令。审核人和理由使用实际信息。
+
+```sh
+node "$EDITOR_CLI" validate "$WORK/draft.json"
+node "$EDITOR_CLI" approve "$WORK/draft.json" --by reviewer --reason "已逐项核对官方版本、使用条件与评分方法" > "$WORK/approved.json"
+node "$EDITOR_CLI" publish "$WORK/approved.json"
+git diff -- public/benchmark-explorer/community.js
+node "$EDITOR_CLI" audit --id squad
+npx vitest run scripts/benchmark-editor.test.mjs scripts/benchmark-explorer.test.mjs
+```
+
+`publish` 原子更新当前工作区的 public/benchmark-explorer/community.js。新增资源放在默认导出的数组，修正放在具名导出的 corrections。只写经过审核的公开字段、reviewSource 和 reviewedOn（UTC），提报说明、审核人和结论理由只在本地审核文件中。命令不提交 Git 或部署。检查差异后走仓库的发布流程。
+
+拒稿、草稿、校验摘要不符或原条目已变动时不会写入。原条目已变动时请重新生成草稿并人工比对。摘要用于发现意外改动，无法认证审核人身份。仅接受可信维护者在受控环境中制作的审核文件。外部提报只允许从原始申请开始。
+
+## 4. 只读巡检
+
+```sh
+node "$EDITOR_CLI" audit > "$WORK/fields.json"
+node "$EDITOR_CLI" audit --id squad --links --timeout 10000 > "$WORK/first.json"
+node "$EDITOR_CLI" audit --id squad --links --baseline "$WORK/first.json" > "$WORK/next.json"
+node "$EDITOR_CLI" audit --links --limit 20 > "$WORK/sample.json"
+```
+
+省略 `--links` 时只做离线检查。省略 `--id` 时覆盖全目录。带 `--links` 时对公开目录已有的 URL 去除片段后去重，以最多四路 HTTPS GET 请求检查响应头。限制请求范围，不运行页内脚本，不保存页面正文，不访问未审提报。默认逐链接超时 10 秒，使用 `--timeout` 可设置 100 至 60,000 毫秒。省略 `--limit` 将检查全部来源。
+
+- `fields` 列出字段和关联错误。每个条目先报告首个错误，修正后重跑。
+- `followUp` 列出未核实的维护、采用和更新日期，以及应人工复查的送评入口。
+- `links` 保留响应状态、变化线索及关联条目和字段。404 或 410 记为 missing，访问限制和限流单独标记。重定向、超时和前后两次响应头变动都需人工确认。动态网页响应成功也可能只有空壳。
+- `checkedSources` 和 `skippedSources` 区分实际检查范围。对照基线时只比较双方均有的 ETag 或 Last-Modified。任何变化都不会触发自动下架、改写维护状态或刷新实质更新日。
+
+成功退出为 0，输入或审核错误为 1，巡检发现字段问题为 2。链接及内容线索保留在报告内，以免因临时网络问题中断维护流程。
+
+## 5. 生成公开 RSS
+
+每次公开目录变更后在工作区重新生成订阅文件，随后运行一致性检查。部署前将更新后的 XML 与目录改动一起审阅。正式订阅地址为 [Benchmark Explorer RSS](https://zhangmin.name/benchmark-explorer/updates.xml)。
+
+```sh
+node scripts/benchmark-feed.mjs
+node scripts/benchmark-feed.mjs --check
+```
+
+生成目标为 `public/benchmark-explorer/updates.xml`。`--check` 仅比较内容，缺失或过期时以非零状态退出。生成器只读取公开 records 中有日期和出处的事件，不把首次发布、网站巡检或数据抓取时间充作实质变更。
+
+| RSS category | 收录依据 |
+| --- | --- |
+| revision | 基准、套件或指数的实质修订。保留主档中有证据的前一次修订 |
+| board | 榜单自己的成绩更新日。新增模型不会刷新相关基准 |
+| report | 采用、第三方评测或送评报告。按出处记录，单独标明报告性质 |
+
+每条消息链接回主档，正文保留原始日期、双语摘要和证据链接。日期原始粒度写入 `dc:date`。只知道年份或月份时省略 `pubDate`，不填补到某一天。完整日期按 UTC 日界线编码为 RSS 要求的格式，时间部分不代表实际发表时刻。GUID 根据资源、事件类别、日期和报告身份确定，修改文案或目录排序不产生重复通知。订阅只呈现当前公开记录中的事件，无法自动恢复尚未收录的历史。

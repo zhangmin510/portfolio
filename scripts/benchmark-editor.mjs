@@ -1,0 +1,501 @@
+#!/usr/bin/env node
+// Local editorial workflow. Only publish writes to the public tree.
+import { createHash } from 'node:crypto'
+import { readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
+import { isIP } from 'node:net'
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
+import {
+  records,
+  organizations,
+  editions,
+  byId,
+  domains,
+  topics,
+  method,
+  status,
+  target,
+  role,
+  normal,
+} from '../public/benchmark-explorer/catalog.js'
+import community, { corrections } from '../public/benchmark-explorer/community.js'
+import { inspectLinks } from './benchmark-editor-links.mjs'
+
+const output = fileURLToPath(new URL('../public/benchmark-explorer/community.js', import.meta.url))
+const original = readFileSync(output, 'utf8')
+const fail = (condition, why) => {
+  if (!condition) throw Error(why)
+}
+const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
+const includes = (dictionary, value) => typeof value === 'string' && Object.hasOwn(dictionary, value)
+const isText = (value, max = 1500) =>
+  typeof value === 'string' &&
+  !!value.trim() &&
+  value.length <= max &&
+  !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/u.test(value)
+const text = (value, field, max) => fail(isText(value, max), field + ' 需填写有效文字')
+const both = (value) => Array.isArray(value) && value.length === 2 && value.every((s) => isText(s))
+const validId = (id) =>
+  typeof id === 'string' &&
+  /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) &&
+  id.length <= 100 &&
+  !(id in Object.prototype) &&
+  id !== 'prototype'
+const date = (value) => {
+  if (typeof value !== 'string' || !/^\d{4}(-\d{2}){0,2}$/.test(value)) return false
+  const full = value + (value.length === 4 ? '-01-01' : value.length === 7 ? '-01' : '')
+  const parsed = new Date(full)
+  return Number.isFinite(+parsed) && parsed.toISOString().startsWith(full)
+}
+const digest = (data) => createHash('sha256').update(JSON.stringify(data)).digest('hex')
+const knownKeys = (obj, allowed, field) => {
+  fail(object(obj), field + ' 必须是 JSON 对象')
+  for (const key of Object.keys(obj)) {
+    fail(allowed.includes(key), field + ' 出现不支持的字段 ' + key)
+  }
+}
+
+export function checkURL(value) {
+  text(value, 'URL', 2048)
+  fail(!/[\s\\"<>]/u.test(value), 'URL 包含非法字符')
+  const { protocol, hostname, port, username, password, searchParams } = new URL(value)
+  fail(
+    protocol === 'https:' &&
+      hostname.includes('.') &&
+      !port &&
+      !username &&
+      !password &&
+      !isIP(hostname) &&
+      !hostname.startsWith('[') &&
+      !/(^|\.)(?:localhost|local|internal|home|lan|test|invalid|onion)\.?$/i.test(hostname),
+    '仅接收公开 HTTPS 页面，不接收内网、IP、凭据或自定义端口',
+  )
+  for (const key of searchParams.keys()) {
+    fail(
+      !/(?:api[_-]?key|token|password|signature|credential|authorization|^sig$)/i.test(key),
+      '请移除 URL 中的密钥、凭据和签名',
+    )
+  }
+}
+
+export function validate(input) {
+  knownKeys(input, ['schema', 'kind', 'id', 'name', 'version', 'note', 'source'], '提报')
+  fail(
+    input.schema === 1 && ['suggest', 'correct'].includes(input.kind),
+    '提报格式应为 schema 1、suggest 或 correct',
+  )
+  text(input.name, 'name', 250)
+  text(input.note, 'note', 4000)
+  if (input.version !== undefined && input.version !== '') text(input.version, 'version', 160)
+  checkURL(input.source)
+  if (input.kind === 'correct') {
+    fail(validId(input.id) && byId.has(input.id), '纠错需要已有条目 ID')
+    const record = byId.get(input.id)
+    fail(normal(input.name) === normal(record.name), '纠错对象名称与 ID 不匹配')
+    if (input.version && record.version)
+      fail(input.version === record.version, '纠错版本与目录不同，请手动核对')
+  } else fail(input.id === undefined || input.id === '', '推荐新条目不需要 ID')
+  return input
+}
+
+const bilingual = ['desc', 'io', 'metric', 'limit', 'requirements']
+const allowed = [
+  'id',
+  'name',
+  'type',
+  'alias',
+  'org',
+  'country',
+  'region',
+  'langs',
+  'domains',
+  'tasks',
+  'target',
+  'access',
+  'status',
+  'links',
+  'paperDate',
+  'released',
+  'updated',
+  'change',
+  'version',
+  'related',
+  'parent',
+  'nonverbal',
+  'bilingual',
+  'uses',
+  'partitions',
+  'parts',
+  'maintenance',
+  'maintenanceUrl',
+  'accessNote',
+  'accessUrl',
+  ...bilingual,
+]
+const linkNames = [
+  'data',
+  'code',
+  'paper',
+  'docs',
+  'source',
+  'board',
+  'update',
+  'submit',
+  'apply',
+  'license',
+  'demo',
+  'report',
+  'results',
+]
+const langName = new Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' })
+const regionName = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' })
+const language = (s) => typeof s === 'string' && /^[a-z]{2,3}$/.test(s) && !!langName.of(s)
+const country = (s) => typeof s === 'string' && /^[A-Z]{2}$/.test(s) && !!regionName.of(s)
+const region = (s) => country(s) || ['global', 'SEA', 'Africa'].includes(s)
+const array = (xs, test, min = 0) =>
+  Array.isArray(xs) && xs.length >= min && xs.every(test) && new Set(xs).size === xs.length
+const methods = (xs) =>
+  array(xs, (s) => includes(method, s)) &&
+  !(xs.includes('online') && xs.includes('offline')) &&
+  !(xs.includes('submit') && xs.includes('closed')) &&
+  (!xs.includes('offline') || xs.includes('self'))
+
+// Record validation is shared by approval, publication and read-only audits.
+export function checkRecord(r, all = byId, strict = false) {
+  fail(object(r) && validId(r.id), '无效条目 ID')
+  text(r.name, 'name', 250)
+  text(r.org, 'org', 500)
+  fail(['bench', 'suite', 'index', 'board', 'platform'].includes(r.type), '未知的资源类型')
+  fail(includes(status, r.status) && includes(target, r.target), '无效的维护状态或被测对象')
+  fail(array(r.country, country, strict ? 1 : 0), 'country 需为机构国家代码数组')
+  fail(array(r.region, region), 'region 需为场景地区代码数组')
+  fail(array(r.langs, language), 'langs 需为语言代码数组')
+  fail(
+    array(r.domains, (s) => includes(domains, s), 1),
+    '无效领域 domains',
+  )
+  fail(
+    array(r.tasks, (s) => includes(topics, s), 1),
+    '无效任务 tasks',
+  )
+  fail(methods(r.access), '无效或冲突的 access 使用条件')
+  for (const k of bilingual) fail(both(r[k]), k + ' 需要 [中文, English]')
+  for (const k of ['alias', 'version']) if (r[k] !== undefined && r[k] !== '') text(r[k], k)
+  for (const k of ['bilingual', 'nonverbal']) {
+    if (k in r) fail(typeof r[k] === 'boolean', k + ' 需为布尔值')
+  }
+  for (const k of ['released', 'paperDate', 'updated', 'reviewedOn']) {
+    if (k in r && r[k] !== '') fail(date(r[k]), '无效日期 ' + k)
+  }
+  knownKeys(r.links, linkNames, 'links')
+  fail(Object.keys(r.links).length > 0, '需要公开来源链接')
+  Object.values(r.links).forEach(checkURL)
+  if ('reviewSource' in r) checkURL(r.reviewSource)
+  if (r.type === 'board') fail(r.links.board || r.links.source, '请提供原榜单入口')
+  if (r.updated) fail(both(r.change) && r.links.update, 'updated 需要 change 及 links.update')
+  if ('change' in r) fail(both(r.change), 'change 需要双语说明')
+  for (const [k, src] of [
+    ['maintenance', 'maintenanceUrl'],
+    ['accessNote', 'accessUrl'],
+  ]) {
+    if (!(k in r || src in r)) continue
+    fail(both(r[k]), k + ' 需要双语说明')
+    checkURL(r[src])
+  }
+  if (strict && !r.langs.length && ['bench', 'suite'].includes(r.type))
+    fail(r.nonverbal, '请列出评测语言，非语言任务请标 nonverbal')
+  if (strict && r.status !== 'unknown') fail(r.maintenanceUrl, '维护结论需要 maintenance 和 maintenanceUrl')
+  if (strict && r.access.length) fail(r.accessUrl, '使用条件需要 accessNote 和 accessUrl')
+  if (r.access.includes('closed')) fail(!r.links.submit, '送评关闭后请移除 links.submit')
+  if (strict && r.access.includes('submit')) fail(r.links.submit, '开放送评需要 links.submit')
+  const reference = (s) => validId(s) && s !== r.id && all.has(s)
+  if ('parent' in r && r.parent != null) fail(reference(r.parent), '无效的 parent')
+  if ('related' in r) fail(array(r.related, reference), '无效或重复的 related 引用')
+  for (const field of ['uses', 'parts', 'partitions']) {
+    if (field in r) fail(Array.isArray(r[field]), field + ' 需要数组')
+  }
+  for (const p of r.parts || []) {
+    knownKeys(p, ['id', 'name', 'weight', 'note'], 'parts')
+    if (p.id !== undefined) fail(reference(p.id), '无效的指数成分引用')
+    if (p.name !== undefined || !p.id) text(p.name, 'parts.name')
+    if ('weight' in p) text(p.weight, 'parts.weight')
+    fail(both(p.note), 'parts.note 需要双语说明')
+  }
+  for (const p of r.partitions || []) {
+    knownKeys(p, ['lang', 'region', 'access'], 'partitions')
+    fail(r.langs.includes(p.lang) && methods(p.access), '语言分区与条目不一致')
+    if ('region' in p) fail(array(p.region, region), '分区地区无效')
+  }
+  const evidence = new Set()
+  for (const u of r.uses || []) {
+    knownKeys(
+      u,
+      ['name', 'by', 'kind', 'date', 'url', 'note', 'version', 'benchmarkVersion', 'family', 'objectType'],
+      'uses',
+    )
+    for (const field of ['name', 'by']) text(u[field], 'uses.' + field)
+    for (const field of ['version', 'benchmarkVersion', 'family'])
+      if (field in u && u[field] !== '') text(u[field], field)
+    fail(includes(role, u.kind) && date(u.date) && both(u.note), '采用记录需要有效关系、日期与双语依据')
+    if ('objectType' in u)
+      fail(['model', 'agent', 'api', 'product'].includes(u.objectType), '采用对象类型无效')
+    checkURL(u.url)
+    const key = JSON.stringify([u.name, u.version, u.kind, u.url])
+    fail(!evidence.has(key), '重复采用记录')
+    evidence.add(key)
+  }
+}
+
+export function review(request) {
+  validate(request)
+  const old = byId.get(request.id)
+  const patch = old
+    ? {}
+    : {
+        id: '',
+        name: request.name,
+        type: 'bench',
+        org: '',
+        ...(request.version ? { version: request.version } : {}),
+        country: [],
+        region: [],
+        langs: [],
+        domains: [],
+        tasks: [],
+        target: 'model',
+        access: [],
+        status: 'unknown',
+        ...Object.fromEntries(bilingual.map((k) => [k, ['', '']])),
+        links: { source: request.source },
+      }
+  return { stage: 'draft', request, base: old ? digest(old) : null, patch }
+}
+
+function prepare(draft, all = byId) {
+  const { request, base, patch } = draft
+  validate(request)
+  knownKeys(patch, allowed, 'patch')
+  const old = all.get(request.id)
+  fail((old ? digest(old) : null) === base, '目录条目已变动，请重新审阅')
+  if (old) {
+    fail(!('id' in patch), '纠错不允许改动 ID')
+    fail(!('type' in patch) || patch.type === old.type, '纠错不允许改动资源类型')
+    if ('status' in patch && patch.status !== 'unknown') {
+      fail(patch.maintenance && patch.maintenanceUrl, '维护变更需要复核理由和出处')
+    }
+    if ('access' in patch) fail(patch.accessNote && patch.accessUrl, '使用方式变更需要说明和出处')
+    if ('updated' in patch || 'change' in patch)
+      fail(patch.change && patch.links?.update, '实质更新需要同批提交变更说明和来源')
+  }
+  const next = { ...old, ...patch }
+  if (old && 'links' in patch) {
+    knownKeys(patch.links, linkNames, 'links')
+    next.links = { ...old.links, ...patch.links }
+    for (const [k, v] of Object.entries(next.links)) if (v === null) delete next.links[k]
+  }
+  checkRecord(next, all, !old)
+  if (old) {
+    fail(
+      Object.keys(patch).some((k) => digest([next[k]]) !== digest([old[k]])),
+      '纠错没有实际变化',
+    )
+  } else {
+    fail(!all.has(next.id), '该 ID 已存在')
+    for (const r of all.values()) {
+      fail(normal(r.name) !== normal(next.name) || r.type !== next.type, '同名同类型资源已经存在 ' + r.id)
+    }
+  }
+  return patch
+}
+
+export function decide(draft, stage, by, reason) {
+  knownKeys(draft, ['stage', 'request', 'base', 'patch'], 'draft')
+  fail(draft.stage === 'draft' && ['approved', 'rejected'].includes(stage), '审核需要待审草稿')
+  text(by, '审核人', 100)
+  text(reason, '审核理由')
+  validate(draft.request)
+  if (stage === 'approved') prepare(draft)
+  const review = { ...draft, stage, by, reason, reviewedOn: new Date().toISOString().slice(0, 10) }
+  return { ...review, digest: digest(review) }
+}
+
+export function publication(decision) {
+  const { digest: expected, ...doc } = decision
+  fail(doc.stage === 'approved' && expected === digest(doc), '需要已通过且未被改动的审核文件')
+  const { stage, by, reason, reviewedOn, ...rest } = doc
+  fail(date(reviewedOn) && reviewedOn.length === 10, '缺少审核日期')
+  decide({ ...rest, stage: 'draft' }, stage, by, reason)
+  const fields = { ...prepare(doc), reviewedOn, reviewSource: doc.request.source }
+  const additions = [...community]
+  const changes = { ...corrections }
+  const id = doc.request.id || fields.id
+  if (doc.request.kind === 'suggest') additions.push(fields)
+  else {
+    changes[id] = { ...changes[id], ...fields }
+    if (fields.links) changes[id].links = { ...corrections[id]?.links, ...fields.links }
+  }
+  const pretty = (x) => JSON.stringify(x, null, 2)
+  return {
+    id,
+    content:
+      '// Reviewed public fields only. See docs/benchmark-editor.md.\n' +
+      'export const corrections = ' +
+      pretty(changes) +
+      '\nexport default ' +
+      pretty(additions) +
+      '\n',
+  }
+}
+
+function publish(decision) {
+  const { id, content } = publication(decision)
+  const temp = output + '.tmp'
+  writeFileSync(temp, content, { flag: 'wx' })
+  try {
+    fail(original === readFileSync(output, 'utf8'), 'community.js 已变动，请重试')
+    renameSync(temp, output)
+  } catch (err) {
+    unlinkSync(temp)
+    throw err
+  }
+  return { id, file: 'public/benchmark-explorer/community.js', stage: 'published-locally' }
+}
+
+export async function audit({ id, links = false, timeout = 10000, limit, baseline } = {}) {
+  const list = id ? records.filter((r) => r.id === id) : records
+  fail(list.length, '找不到巡检条目')
+  const fields = [],
+    followUp = [],
+    sources = new Map(),
+    seen = new Set()
+  for (const r of list) {
+    try {
+      fail(!seen.has(r.id), '重复 ID')
+      checkRecord(r)
+    } catch (e) {
+      fields.push({ id: r.id, problem: e.message })
+    }
+    seen.add(r.id)
+    const reasons = []
+    if (['unknown', 'review'].includes(r.status)) reasons.push('维护状态待核实')
+    if (!r.access?.length) reasons.push('使用条件待核实')
+    if (r.access?.includes('submit')) reasons.push('复查送评是否开放')
+    if (r.type === 'bench' && !r.uses?.length) reasons.push('采用证据待核实')
+    if (!r.updated) reasons.push('实质更新日期未核实')
+    if (reasons.length) followUp.push({ id: r.id, reasons })
+    function collect(field, url) {
+      if (!url) return
+      let key
+      try {
+        checkURL(url)
+        const u = new URL(url)
+        u.hash = ''
+        key = u.href
+      } catch {
+        return
+      }
+      if (!sources.has(key)) sources.set(key, [])
+      sources.get(key).push({ id: r.id, field })
+    }
+    for (const [key, url] of Object.entries(r.links || {})) collect('links.' + key, url)
+    collect('maintenanceUrl', r.maintenanceUrl)
+    collect('accessUrl', r.accessUrl)
+    collect('reviewSource', r.reviewSource)
+    collect('previousUpdate.url', r.previousUpdate?.url)
+    r.availability?.forEach((row, i) => collect('availability.' + i, row.source))
+    editions[r.id]?.forEach((entry) => collect('editions.' + entry.version, entry.url))
+    for (const org of organizations) {
+      if (Object.values(org.roles).some((ids) => ids.includes(r.id)))
+        collect('organization.' + org.name, org.url)
+    }
+    if (Array.isArray(r.uses)) r.uses.forEach((u, i) => collect('uses.' + i, u?.url))
+  }
+  const checked = links ? await inspectLinks(sources, { timeout, limit, baseline, checkURL }) : []
+  return {
+    checkedAt: new Date().toISOString(),
+    records: list.length,
+    uniqueSources: sources.size,
+    checkedSources: checked.length,
+    skippedSources: sources.size - checked.length,
+    linksForReview: checked.filter((x) => x.review).length,
+    fields,
+    followUp,
+    links: checked,
+  }
+}
+
+function jsonFile(file) {
+  fail(file, '缺少文件路径')
+  const input = readFileSync(file, 'utf8')
+  fail(input.length <= 5_000_000, '文件过大')
+  return JSON.parse(input)
+}
+
+async function main() {
+  const {
+    positionals: [command, file, ...more],
+    values,
+  } = parseArgs({
+    allowPositionals: true,
+    options: Object.fromEntries(
+      ['by', 'reason', 'id', 'timeout', 'limit', 'baseline', 'links', 'help'].map((k) => [
+        k,
+        { type: ['links', 'help'].includes(k) ? 'boolean' : 'string' },
+      ]),
+    ),
+  })
+  if (values.help || !command) {
+    console.log(
+      'validate FILE | review FILE | approve DRAFT --by NAME --reason TEXT | reject DRAFT --by NAME --reason TEXT | publish APPROVED | audit [--id ID] [--links] [--limit N] [--timeout MS] [--baseline FILE]\n详见 docs/benchmark-editor.md',
+    )
+    return
+  }
+  const flags = {
+    validate: [],
+    review: [],
+    approve: ['by', 'reason'],
+    reject: ['by', 'reason'],
+    publish: [],
+    audit: ['id', 'links', 'timeout', 'limit', 'baseline'],
+  }
+  fail(Object.hasOwn(flags, command) && !more.length, '未知命令或多余参数')
+  fail(
+    Object.keys(values).every((k) => flags[command].includes(k)),
+    '该命令不支持这些选项',
+  )
+  let result
+  if (command === 'audit') {
+    fail(!file, '使用 --id 选择巡检条目')
+    fail(values.links || !(values.limit || values.baseline || values.timeout), '检查网址时需要 --links')
+    result = await audit({ ...values, baseline: values.baseline && jsonFile(values.baseline) })
+  } else {
+    const doc = jsonFile(file)
+    switch (command) {
+      case 'validate':
+        if (doc.stage === 'draft') prepare(doc)
+        else validate(doc)
+        result = { valid: true, stage: doc.stage || 'submission' }
+        break
+      case 'review':
+        result = review(doc)
+        break
+      case 'approve':
+      case 'reject':
+        result = decide(doc, command === 'approve' ? 'approved' : 'rejected', values.by, values.reason)
+        break
+      case 'publish':
+        result = publish(doc)
+        break
+    }
+  }
+  console.log(JSON.stringify(result, null, 2))
+  if (command === 'audit' && result.fields.length) process.exitCode = 2
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err.message)
+    process.exitCode = 1
+  })
+}

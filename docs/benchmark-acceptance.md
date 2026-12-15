@@ -1,0 +1,41 @@
+# Benchmark Explorer 试用验收
+
+在网站仓库根目录运行。脚本仅读取本地公开目录和指定试用文件，结果写到标准输出。请把试用文件和报告保存在网站目录之外。
+
+```sh
+node scripts/benchmark-acceptance.mjs --summary
+node scripts/benchmark-acceptance.mjs > /tmp/benchmark-report.json
+node scripts/benchmark-acceptance.mjs --tasks > /tmp/benchmark-tasks.json
+node scripts/benchmark-acceptance.mjs --trials /path/to/trials.json > /tmp/trial-report.json
+node scripts/benchmark-acceptance.mjs --check --summary
+node_modules/.bin/vitest run scripts/benchmark-acceptance.test.mjs
+```
+
+默认输出 JSON，包含汇总、分组、每道题的前五名和候选集合、逐项字段缺口与试用失败原因。`--summary` 只看汇总。`--check` 在有分母的指标低于建议目标时返回非零退出码。分母为零时比率与达标判定均为 null，无试用数据时无法判定两分钟选型表现。
+
+## 组织人工试用
+
+1. 用 `--tasks` 导出无答案任务单。安排不同地区的参与者使用中英文界面，交叉分配两种查询语言。记录实际使用的界面语言。地区由参与者自报。
+2. 从读题开始计时。请参与者找到一个满足条件的基准，解释选择理由并找到数据、代码、申请或结果入口。观察员记录秒数、最终选择和两个判定。超时和中途放弃都保留，没有选中时用 null，未完成的环节填 false。
+3. 每次试用一行对象，合并成 UTF-8 JSON 数组。不要包含姓名、邮箱、私有资源或凭证。下表是格式说明，不含真实试用成绩。
+
+| 字段 | 取值 |
+|---|---|
+| caseId | 任务单中的完整 ID，例如 repo-en |
+| userRegion | 参与者所在地，两位大写地区码 |
+| uiLanguage | zh 或 en |
+| seconds | 有解题的实际用时，非负数，允许小数 |
+| selectedId | 有解题所选条目的公开目录 ID 或 null |
+| reasonAccepted | 有解题是否说清任务和使用条件，由观察员判定，布尔值 |
+| foundNext | 有解题是否找到适用入口，布尔值 |
+| reportedNoMatch | 无解题是否明确识别无完全匹配且未偷换条件，布尔值，替代前四个有解题字段 |
+
+有解题要求不超过 120 秒、选中预设候选、理由成立且找到入口，四者同时满足计一次成功，建议目标 80%。无解题单列，目标全部通过。失败记录中的 # 后为原数组从 1 起的序号。格式不合要求会报错，避免悄悄缩小分母。
+
+## 解释自动报告
+
+- `search.topFive` 调用网站同一目录检索函数，限定基准与套件。前五名中命中任一候选即通过，建议目标 90%。`search.noMatch` 要求完全匹配总数为零，建议目标 100%。这两项用于固定样例回归，不能推算真实访客成功率，也无法验证页面上的替代说明。
+- 任务来自方案场景及跨领域公开目录，候选 ID 独立列在 `scripts/benchmark-acceptance-cases.mjs`。正式试用前请领域评审冻结可接受集合、硬条件和目录版本。新增数据可能使原无解题变成有解题。应复查任务与来源，保留旧版结果。
+- `fields` 遍历去重基准主档。要求双语摘要、发布机构和地区、任务语言或明确非语言任务、场景地、使用方式及双语条件、版本、已判定的维护状态及双语出处说明、带依据的实质更新、具名且有证据的采用或第三方评测、来源和核验日全部具备。建议目标 95%。这是一项严格的已知值检查。未核实、待复核和缺证据均算缺口。缺采用证据不表示无人使用。
+- `fields.unknown` 按字段列未知数、分母、比例和样例，`missingById` 可定位单条缺口。核验日沿用界面标明的目录核对日，单独列出具备逐条核验日期的数量 `individualReviews`。脚本检查结构和证据入口，来源是否准确仍需人工核对。
+- 每项的 `groups` 按用户地区、界面语言、查询语言、任务语言、发布地、场景地、领域和访问方式给出分母、比率与最多四个失败例。任务分组来自题设条件，any 表示未限制。自动检索没有真实用户地区和界面语言，用 n/a 标识。字段报告按主档实际属性分组，缺值为 unknown。跨国或多标签主档各组分别计一次，全局只计一次，各组分母不能相加还原总数。

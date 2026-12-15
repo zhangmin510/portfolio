@@ -1,5 +1,21 @@
 import {
+  changeLabels,
+  changed,
+  snapshot,
+  coverage,
+  membership,
+  partsDiff,
+  collections,
+  candidatesMissingOne,
+  roles,
+  emphasis,
+} from './selection.js'
+import { dimensions, facets, systemType, resourceTypes, accessLevels } from './facets.js'
+import {
   records,
+  projects,
+  organizations,
+  editions,
   recordKind,
   byId,
   types,
@@ -19,7 +35,7 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js'
+} from './catalog.js?v=1215r4'
 import { icon, mark } from './icons.js'
 const $ = (s) => document.querySelector(s),
   modal = $('#modal'),
@@ -56,6 +72,7 @@ let q = '',
   detail = '',
   popup = '',
   focusCountry = '',
+  chosenEdition = '',
   toastTimer
 const t = (zh, eng) => (en ? eng : zh)
 const tr = (a) => (Array.isArray(a) ? a[+en] || a[0] : a)
@@ -75,9 +92,11 @@ const label = {
   role: ['采用证据', 'Evidence'],
   user: ['模型或产品', 'Model or product'],
   by: ['评测方', 'Evaluator'],
+  ...dimensions,
   org: ['发布机构', 'Publisher'],
 }
 const menus = {
+  ...facets,
   targetType: kind,
   domains,
   tasks: topics,
@@ -95,6 +114,7 @@ const sortNames = {
   released: ['最近发布', 'Latest release'],
   paperDate: ['论文首发', 'First preprint'],
   adoption: ['厂商采用数', 'Vendor count'],
+  reportDate: ['最近评测报告', 'Latest report'],
 }
 const linkNames = {
   code: ['代码', 'Code'],
@@ -160,6 +180,10 @@ function hash() {
   if (tab !== 'all') p.set('tab', tab)
   for (const [k, vs] of Object.entries(filters)) for (const v of vs) p.append(k, v)
   if (skip.length) p.set('skip', skip.join(','))
+  if (popup === 'organizations' && company) {
+    p.set('organization', company)
+    if (roleChoice) p.set('orgRole', roleChoice)
+  }
   if (sort) p.set('sort', sort)
   if (cards) p.set('view', 'grid')
   if (popup === 'topic' && focusCountry) p.set('topic', focusCountry)
@@ -170,6 +194,7 @@ function hash() {
     p.set('item', detail)
     const v = byId.get(detail)?.version
     if (v) p.set('v', v)
+    if (editions[detail]?.some((v) => v.version === chosenEdition)) p.set('edition', chosenEdition)
   }
   return p.size ? '#' + p : ''
 }
@@ -187,6 +212,13 @@ function read() {
   cards = p.get('view') === 'grid'
   compare = unique((p.get('compare') || '').split(',').filter((x) => byId.has(x))).slice(0, 4)
   detail = byId.has(p.get('item')) ? p.get('item') : ''
+  chosenEdition = editions[detail]?.find((x) => x.version === p.get('edition'))?.version || ''
+  if (organizations.some((o) => o.name === p.get('organization'))) {
+    company = p.get('organization')
+    roleChoice = Object.hasOwn(roles, p.get('orgRole')) ? p.get('orgRole') : ''
+    popup = 'organizations'
+    return
+  }
   focusCountry = options('country').includes(p.get('topic')) ? p.get('topic') : ''
   popup = detail
     ? p.get('panel') === 'boards' && records.some((x) => x.type === 'board' && x.related?.includes(detail))
@@ -232,6 +264,216 @@ for (const board of records.filter((r) => r.type === 'board')) {
   }
 }
 const languagesFor = (r) => (r.nonverbal ? t('非语言任务', 'Nonverbal') : names('langs', r.langs))
+const tracked = get('tracked', {})
+const following = () => Object.keys(tracked).filter((id) => byId.has(id))
+const differences = (id) => changed(tracked[id], snapshot(byId.get(id), editions[id]))
+const waiting = () => following().filter((id) => differences(id).length)
+let gapDimension = 'domains',
+  gapSource = 'saved',
+  company = '',
+  roleChoice = '',
+  localFeedback
+function watchButton(r) {
+  return btn(
+    'watch',
+    r.id,
+    (tracked[r.id] ? icon('check') : icon('star', 14)) +
+      (tracked[r.id] ? t('取消订阅', 'Unfollow') : t('订阅变更', 'Follow changes')),
+    'outline',
+  )
+}
+function watchPanel() {
+  const all = following(),
+    feed = waiting()
+  return `<p>${t('每次打开目录时，在此浏览器对比你订阅的版本、使用方式、评测报告和指数组成。也可用 RSS 阅读器跟踪全站实质变更。', 'This browser checks followed versions, access, reports and index components when you open the catalog. An RSS feed tracks dated changes across the catalog.')}</p>
+ <div class="chips">${out(new URL('./updates.xml', location.href).href, t('全站 RSS', 'Catalog RSS'), 'outline')}
+ ${feed.length ? btn('read-all', '', t('全部标记已读', 'Mark all read'), 'outline') : ''}</div>
+ ${section(
+   t('订阅的项目', 'Following') + ' · ' + all.length,
+   all.length
+     ? [...feed, ...all.filter((id) => !feed.includes(id))]
+         .map((id) => {
+           const r = byId.get(id),
+             diff = differences(id)
+           return `<div class="part"><div>${ref(r)}${watchButton(r)}</div><p>${diff.length ? diff.map((k) => tr(changeLabels[k])).join(' · ') : t('订阅后暂无新变化', 'No changes since last check')}</p>${diff.length ? btn('read', id, t('标记已读', 'Mark read'), 'bare') : ''}</div>`
+         })
+         .join('')
+     : t(
+         '打开条目，选择“订阅变更”即可在这里跟踪。',
+         'Open an entry and choose Follow changes to track it here.',
+       ),
+ )}`
+}
+function shortlistPanel() {
+  const candidates =
+    gapSource === 'saved' ? saved : gapSource === 'compare' ? compare : current().map((r) => r.id)
+  const shortlist = candidates.filter((id) => group(byId.get(id)) === 'bench')
+  const pool = records.filter((x) => group(x) === 'bench')
+  const rows = coverage(pool, shortlist, gapDimension)
+  const missing = rows.filter((x) => !x.selected).length
+  return `<p>${t('检查公开候选覆盖哪些能力。分母包括基准、套件及单列子任务，同一条目可跨多个维度。点击一行查找补充候选。', 'Inspect coverage of public selections. Totals include suites and individual tasks. An entry may appear in several groups. Select a row to explore candidates.')}</p>
+ <div class="chips">${[
+   ['saved', t('我的收藏', 'Saved')],
+   ['compare', t('对比清单', 'Comparison')],
+   ['current', t('当前结果', 'Current results')],
+ ]
+   .map(([id, text]) => btn('gap-source', id, text, gapSource === id ? 'on' : ''))
+   .join('')}</div>
+ <div class="chips groupselect">${['domains', 'tasks', 'langs', 'country', 'region', 'access', 'target'].map((k) => btn('gap-dim', k, tr(label[k]), gapDimension === k ? 'on' : '')).join('')}</div>
+ <div class="part"><div><strong>${shortlist.length} ${t('个候选', 'candidates')}</strong><span>${t('未覆盖', 'Missing')} ${missing} / ${rows.length}</span></div></div>
+ ${rows.map((x) => btn('gap-find', gapDimension + '|' + x.key, val(gapDimension, x.key) + '<span>' + x.selected + ' / ' + x.total + icon('arrow', 14) + '</span>', x.selected ? 'org' : 'org gap')).join('')}`
+}
+function studyTopics() {
+  return (
+    `<div class="chips">${['zh', 'en', 'both'].map((code) => btn('language-scope', code, val('langs', code), 'outline')).join('')}${btn('coverage', '', t('候选覆盖分析', 'Check coverage'), 'outline')}</div>` +
+    collections
+      .map(
+        (c) =>
+          `<details class="guide"><summary>${h(tr(c.title))}</summary><p>${h(tr(c.why))}</p><div class="chips">${c.ids
+            .map((id) => byId.get(id))
+            .filter(Boolean)
+            .map(ref)
+            .join('')}</div></details>`,
+      )
+      .join('')
+  )
+}
+function orgPanel() {
+  const entry = organizations.find((o) => o.name === company)
+  if (!entry)
+    return (
+      `<p>${t('按角色查找已核实合作关系。下方保留全部原始署名。', 'Explore documented roles, then browse all publisher credits below.')}</p><div class="chips">${organizations.map((o) => btn('org-open', o.name, h(o.name), 'outline')).join('')}</div>` +
+      section(
+        t('全部署名', 'All publisher credits'),
+        options('org')
+          .map((v) => btn('reverse', 'org|' + v, h(v) + icon('right'), 'org'))
+          .join(''),
+      )
+    )
+  const ins = Object.entries(entry.roles).filter(([, ids]) => ids.length)
+  return (
+    `<h2>${h(entry.name)}</h2><p>${names('country', entry.country)} · ${h(entry.alias?.join(' / '))}</p><div class="chips">${out(entry.url, t('机构来源', 'Source'), 'outline')}${btn('org-open', '', t('其他机构', 'Other organizations'), 'outline')}</div>
+ <div class="chips groupselect">${ins.map(([key, ids]) => btn('org-role', key, tr(roles[key]) + ' ' + ids.length, roleChoice === key ? 'on' : '')).join('')}</div>` +
+    ins
+      .filter(([k]) => !roleChoice || k === roleChoice)
+      .map(([k, ids]) =>
+        section(
+          tr(roles[k]),
+          '<div class="chips">' +
+            ids
+              .map((id) => byId.get(id))
+              .filter(Boolean)
+              .map(ref)
+              .join('') +
+            '</div>',
+        ),
+      )
+      .join('')
+  )
+}
+function orgLinks(r) {
+  const groups = organizations.flatMap((o) => {
+    const matches = Object.keys(o.roles).filter((k) => o.roles[k].includes(r.id))
+    return matches.length
+      ? [btn('org-open', o.name, h(o.name) + ' · ' + matches.map((k) => tr(roles[k])).join(' / '), 'outline')]
+      : []
+  })
+  return groups.length
+    ? section(t('机构与职责', 'Organization roles'), '<div class="chips">' + groups.join('') + '</div>')
+    : ''
+}
+function resourcePanel(r) {
+  if (!r.availability?.length) return ''
+  return section(
+    t('分区与资源', 'Splits and resources'),
+    r.availability
+      .map(
+        (row) => `<div class="part">
+ <div><strong>${h(tr(row.scope))}</strong>${out(row.source, t('官方资料', 'Source'))}</div>
+ <div class="resource-levels">${Object.entries(resourceTypes)
+   .map(
+     ([k, title]) =>
+       `<span>${tr(title)}<b class="level-${row[k] || 'unknown'}">${tr(accessLevels[row[k] || 'unknown'])}</b></span>`,
+   )
+   .join('')}</div>
+ ${row.note ? `<p>${h(tr(row.note))}</p>` : ''}</div>`,
+      )
+      .join(''),
+  )
+}
+function versionPanel(r) {
+  const versions = editions[r.id] || []
+  const partTitle = (p) => h(byId.get(p.id)?.name || p.name || p.id)
+  const rev = membership(editions, r.id).filter(
+    ({ index, v }) => index !== 'aa-search' && v.version !== byId.get(index)?.version,
+  )
+  const reverse = rev.length
+    ? section(
+        t('其他版本收录', 'Other index editions'),
+        rev
+          .map(
+            ({ index, part, v }) =>
+              `<div class="part">${btn('edition', index + '|' + v.version, h(byId.get(index).name) + ' · ' + h(v.version), 'outline')} ${out(v.url, t('来源', 'Source'))} · ${h(part.weight ?? unk())}<p>${h(tr(part.note))}</p></div>`,
+          )
+          .join(''),
+      )
+    : ''
+  if (!versions.length) return reverse
+  const history = versions
+    .map((v, i) => {
+      const prev = versions[i + 1],
+        delta = prev?.partial || v.partial ? null : partsDiff(prev?.parts, v.parts)
+      const names = (a) => a.map(partTitle).join(' · ')
+      const changes = delta
+        ? [
+            delta.added.length ? t('新增', 'Added') + ' · ' + names(delta.added) : '',
+            delta.removed.length ? t('移除', 'Removed') + ' · ' + names(delta.removed) : '',
+            ...delta.changed.map((p) => partTitle(p) + ' · ' + h(p.previous) + ' → ' + h(p.weight)),
+          ]
+            .filter(Boolean)
+            .join('<br>')
+        : ''
+      return `<details class="guide" data-edition="${h(v.version)}" ${(chosenEdition ? v.version === chosenEdition : i === 0) ? 'open' : ''}><summary>${h(v.version)} ${h(v.date)}</summary>
+ <p>${proofNote(v.summary, v.url)}</p><div class="chips">${btn('edition-share', v.version, icon('link', 14) + t('复制此版本链接', 'Copy edition link'), 'outline')}</div>${changes ? `<div class="part"><strong>${t('相比', 'Compared with')} ${h(prev.version)}</strong><p>${changes}</p></div>` : ''}
+ ${(v.parts || []).map((p) => `<div class="part"><div>${byId.has(p.id) ? ref(byId.get(p.id)) : partTitle(p)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')}</details>`
+    })
+    .join('')
+  return section(t('版本差异', 'Edition changes'), history) + reverse
+}
+function barriers(r) {
+  const list = []
+  if (!r.access.length) list.push(t('当前获取方式', 'Current access'))
+  if (['unknown', 'review'].includes(r.status)) list.push(t('维护情况', 'Maintenance'))
+  if (!r.updated) list.push(t('最近实质更新', 'Last revision'))
+  if (!r.uses.length) list.push(t('采用记录', 'Adoption evidence'))
+  if (!r.version) list.push(t('版本号', 'Version'))
+  return list.join(' · ') || t('复核运行依赖及许可', 'Confirm dependencies and licensing')
+}
+function feedbackForm(r) {
+  return `<form id="feedbackForm" class="feedback-form">
+ <label>${t('原名', 'Name')}<input name="name" required maxlength="200" value="${h(localFeedback?.name ?? r?.name)}"></label>
+ <label>${t('版本（可选）', 'Version (optional)')}<input name="version" maxlength="100" value="${h(localFeedback?.version ?? r?.version)}"></label>
+ <label>${t('原始出处', 'Primary source')}<input name="source" type="url" required pattern="https://.+" placeholder="https://" value="${h(localFeedback?.source)}"></label>
+ <label>${t('建议与依据', 'Suggestion and evidence')}<textarea name="note" required maxlength="4000" rows="4">${h(localFeedback?.note)}</textarea></label>
+ <button type="submit" class="outline">${t('下载提报文件', 'Download submission')}</button></form><p>${t('将下载的 JSON 内容粘贴到下方 GitHub 议题。下载仅保存在本机。', 'Paste the downloaded JSON into the GitHub issue below. Downloads stay local.')}</p>`
+}
+document.addEventListener('submit', (e) => {
+  if (e.target.id !== 'feedbackForm') return
+  e.preventDefault()
+  const values = Object.fromEntries(new FormData(e.target))
+  const body = {
+    schema: 1,
+    kind: detail ? 'correct' : 'suggest',
+    ...(detail ? { id: detail } : {}),
+    ...values,
+  }
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(body, null, 2)], { type: 'application/json' }))
+  a.download = 'benchmark-submission.json'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+})
+
 function header() {
   document.documentElement.lang = en ? 'en' : 'zh-CN'
   const title = t('全球 AI 评测导航', 'Explore AI benchmarks')
@@ -239,7 +481,7 @@ function header() {
   $('#bar').innerHTML =
     `<a class="brand" href="./"><img src="./logo.svg" width="33" height="33" alt="">Benchmark Explorer</a>
  <nav>${['all', 'bench', 'index', 'board', 'platform', 'topic'].map((k) => btn('tab', k, tr(types[k]), k === tab ? 'on' : '')).join('')}</nav>
- <div class="bar-tools">${btn('language', '', icon('globe', 16) + t('English', '中文'), 'lang') + btn('tab', 'saved', icon('star', 17) + `<span>${tr(types.saved)}</span>${saved.length ? `<b>${saved.length}</b>` : ''}`, 'saves ' + (tab === 'saved' ? 'on' : ''), tr(types.saved)) + btn('menu', '', icon('menu', 21), 'hamb', t('导航', 'Menu'))}</div>`
+ <div class="bar-tools">${btn('language', '', icon('globe', 16) + t('English', '中文'), 'lang') + btn('tab', 'saved', icon('star', 17) + `<span>${tr(types.saved)}</span>${waiting().length ? '<i class="unread"></i>' : ''}${saved.length ? `<b>${saved.length}</b>` : ''}`, 'saves ' + (tab === 'saved' ? 'on' : ''), tr(types.saved)) + btn('menu', '', icon('menu', 21), 'hamb', t('导航', 'Menu'))}</div>`
   $('#title').textContent = title
   $('#coverage').innerHTML =
     '<div>' +
@@ -279,7 +521,7 @@ function header() {
       .map((a) => btn('sample', tr(a), tr(a)))
       .join('')
   $('#foot').innerHTML =
-    `<a href="/">← ZhangMin.name</a>${btn('about', '', t('收录与排序说明', 'About the catalog'))}${btn('feedback', '', t('纠错与推荐', 'Corrections & suggestions'))}<span>${t('目录快照', 'Snapshot')} · 2026-12-15</span>`
+    `<a href="/">← ZhangMin.name</a>${btn('watchlist', '', t('变更订阅', 'Following') + (waiting().length ? ' · ' + waiting().length : ''))}${btn('about', '', t('收录与排序说明', 'About the catalog'))}${btn('feedback', '', t('纠错与推荐', 'Corrections & suggestions'))}<span>${t('目录快照', 'Snapshot')} · 2026-12-15</span>`
 }
 function sidebar() {
   const base = { ...filters }
@@ -298,6 +540,27 @@ function sidebar() {
     })
     .join('')}</div>`
 }
+const filterSearch = () =>
+  `<input type="search" class="mini-search" id="miniSearch" aria-label="${t('查找选项', 'Find options')}" placeholder="${t('查找选项、机构或模型', 'Find options, organizations or models')}">`
+function searchOptions() {
+  const field = $('#miniSearch')
+  if (!field) return
+  const term = normal(field.value)
+  for (const el of modal.querySelectorAll('[data-a="filter"],[data-a="org-open"],[data-a="reverse"]')) {
+    const key = el.dataset.v.split('|')[0],
+      v = el.dataset.v.split('|').at(-1)
+    const aliases = el.dataset.a === 'org-open' ? organizations.find((o) => o.name === v)?.alias : []
+    const text = normal(
+      [el.textContent, ...(aliases || []), ...(menus[key]?.[v] || []), ...(label[key] || [])].join(' '),
+    )
+    el.hidden = !!term && !text.includes(term)
+  }
+  for (const group of modal.querySelectorAll('.filter-group'))
+    group.hidden = !group.querySelector('button:not([hidden])')
+}
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'miniSearch') searchOptions()
+})
 function filterList(keys) {
   return keys
     .map(
@@ -318,7 +581,10 @@ function controls(rows) {
     if (!skip.includes(k))
       cs.push(btn('skip', k, tr(label[k]) + ' · ' + names(k, vs) + icon('cross', 14), 'chip'))
   for (const [k, vs] of Object.entries(spec.pref))
-    cs.push(`<span class="chip">${t('优先', 'Prefer')} · ${names(k, vs)}</span>`)
+    if (!skip.includes(k))
+      cs.push(btn('skip', k, t('优先', 'Prefer') + ' · ' + names(k, vs) + icon('cross', 14), 'chip'))
+  if (!skip.includes('tasks') && emphasis[spec.hard.tasks?.[0]])
+    cs.push(`<span class="reason">${tr(emphasis[spec.hard.tasks[0]])}</span>`)
   const quick = ['country', 'langs', 'region', 'access', 'status']
   const isSearch = (spec.hard.domains || filters.domains || []).includes('search')
   const selected = filters.domains || spec.hard.domains
@@ -358,15 +624,20 @@ function controls(rows) {
  ${cs.length || q ? `<div class="chips activechips">${cs.join('')}${btn('preset', '', icon('star', 14) + t('保存筛选', 'Save view'), 'bare')}${btn('reset', '', t('清空', 'Clear'), 'bare')}</div>` : ''}
  ${amb ? `<div class="chips branches">${t('你想查找', 'Choose a scope')} ${['country', 'region'].map((k) => btn('scope', k + '|' + amb, val(k, amb) + ' · ' + tr(label[k]), 'outline')).join('')}</div>` : ''}
  ${subtopics.length ? `<div class="chips branches">${(isSearch ? Object.keys(topics).filter((x) => subtopics.includes(x)) : subtopics).map((v) => btn('filter', 'tasks|' + v, val('tasks', v), filters.tasks?.includes(v) ? 'on' : '')).join('')}</div>` : ''}
- ${tab === 'saved' ? `<div class="presets"><b>${t('本机保存的筛选', 'Saved views on this device')}</b>${presets.length ? presets.map((p, i) => `<div>${btn('restore', i, h(p.name))}${btn('forget', i, icon('cross'), 'bare', t('删除', 'Remove'))}</div>`).join('') : t('搜索后可保存当前条件。', 'Save a view after searching.')}</div>` : ''}
+ ${tab === 'saved' ? `<div class="chips branches">${btn('watchlist', '', t('我的订阅', 'Following') + ' · ' + following().length + (waiting().length ? ' (' + waiting().length + ')' : ''), 'outline')}${btn('coverage', '', t('检查候选覆盖', 'Check coverage'), 'outline')}</div><div class="presets"><b>${t('本机保存的筛选', 'Saved views on this device')}</b>${presets.length ? presets.map((p, i) => `<div>${btn('restore', i, h(p.name))}${btn('forget', i, icon('cross'), 'bare', t('删除', 'Remove'))}</div>`).join('') : t('搜索后可保存当前条件。', 'Save a view after searching.')}</div>` : ''}
  ${tab === 'platform' ? `<div class="chips branches">${btn('organizations', '', icon('platform') + t('浏览全部发布机构', 'Browse all publishers'), 'outline')}</div>` : ''}`
 }
 function badges(r) {
-  if (!r.access.length) return '<span class="badge">' + t('使用待核实', 'Access unverified') + '</span>'
+  if (!r.access.length)
+    return (
+      '<span class="badge">' +
+      (r.accessNote ? t('获取待确认', 'Access unresolved') : t('使用待核实', 'Access unverified')) +
+      '</span>'
+    )
   return r.access.map((k) => `<span class="badge ${k}">${val('access', k)}</span>`).join('')
 }
 function maintenance(r) {
-  return `<span class="status ${r.status}">${tr(status[r.status])}</span><small>${r.updated || t('更新未披露', 'No date disclosed')}</small>`
+  return `<span class="status ${r.status}" title="${h(tr(r.maintenance) || tr(r.change))}">${tr(status[r.status])}</span><small>${r.updated || t('更新未披露', 'No date disclosed')}</small>${r.updated && r.change ? `<small class="revision-note" title="${h(tr(r.change))}">${h(tr(r.change))}</small>` : ''}`
 }
 function saveButton(r) {
   const on = saved.includes(r.id)
@@ -421,17 +692,16 @@ function empty() {
   if (tab === 'saved' && !saved.length)
     return `<div class="empty">${icon('star', 30)}<h3>${t('暂无收藏', 'No saved items yet')}</h3><p>${t('点击条目右侧的书签，即可在这台设备上保存。', 'Bookmark an entry to save it on this device.')}</p>${btn('reset', '', t('浏览目录', 'Explore'), 'solid')}</div>`
   const url = intent(q).unscorable
-  const alternatives = []
-  for (const k of Object.keys(filters)) {
-    const next = { ...filters }
-    delete next[k]
-    const count = results({ ...state(), filters: next }).length
-    if (count)
-      alternatives.push(btn('drop', k, t('移除', 'Remove') + ' ' + tr(label[k]) + ' · ' + count, 'outline'))
-  }
+  const alternatives = candidatesMissingOne(state(), intent(q).hard, results).map(
+    ({ type, k, items }) =>
+      `<div class="relax">${btn(type, k, t('移除', 'Remove') + ' ' + tr(label[k]) + ' · ' + items.length, 'outline')}<small>${items
+        .slice(0, 3)
+        .map((r) => h(r.name))
+        .join(' · ')}</small></div>`,
+  )
   return `<div class="empty">${icon('search', 28)}<h3>${t('完全匹配 0 项', '0 exact matches')}</h3>
  <p>${url ? t('评估自有 URL 排序需要查询、候选链接及逐条相关性标注。固定语料重排和在线问答无法直接为这批链接判分。', 'Ranking your own URLs requires queries, candidate links and relevance labels. Fixed-corpus reranking and live QA cannot score those URLs directly.') : t('当前目录没有同时满足这些条件的条目。请核对关键词，或选择要移除的条件。', 'No entry meets all current conditions. Check the keywords or choose a constraint to remove.')}</p>
- <div class="chips">${alternatives.join('')}${url ? btn('sample', t('中文检索重排', 'Chinese reranking'), t('改看固定语料重排', 'Switch to fixed-corpus reranking'), 'outline') : ''}${btn('reset', '', t('重置条件', 'Start over'), 'outline')}</div></div>`
+ <div class="chips">${alternatives.join('')}${url ? btn('alt-task', 'rerank', t('改看固定语料重排', 'Switch to fixed-corpus reranking'), 'outline') : ''}${btn('reset', '', t('重置条件', 'Start over'), 'outline')}</div></div>`
 }
 const pageSize = 24
 let viewKey,
@@ -459,6 +729,18 @@ function section(title, body) {
 }
 const ref = (r) => btn('detail', r.id, h(r.name) + icon('right', 13), 'outline')
 const pair = (title, text) => `<div><dt>${title}</dt><dd>${text}</dd></div>`
+const proofNote = (text, url) => (text ? h(tr(text)) + ' ' + out(url, t('查看依据', 'Source')) : '')
+function detailsOfRevision(r) {
+  const current = [
+    r.updated || unk(),
+    h(tr(r.change)),
+    r.updated && r.links.update ? out(r.links.update, t('查看依据', 'Source')) : '',
+  ]
+    .filter(Boolean)
+    .join(' · ')
+  const prev = r.previousUpdate
+  return current + (prev ? '<p>' + h(prev.date) + ' · ' + proofNote(prev.change, prev.url) + '</p>' : '')
+}
 function detailView(r) {
   const linked = records.filter(
     (x) =>
@@ -494,10 +776,14 @@ function detailView(r) {
  ${pair(t('输入与产出', 'Input → output'), h(tr(r.io)))}
  ${pair(t('如何判分', 'Scoring'), h(tr(r.metric)))}
  ${pair(t('使用条件', 'Requirements'), h(tr(r.requirements)))}
+ ${r.boardType?.length ? pair(tr(label.boardType), names('boardType', r.boardType)) : ''}
+ ${r.transparency ? pair(tr(label.transparency), val('transparency', r.transparency)) : ''}
+ ${r.accessNote ? pair(t('获取范围', 'Availability'), proofNote(r.accessNote, r.accessUrl)) : ''}
  ${(r.partitions || []).map((p) => pair(val('langs', p.lang), (p.region?.length ? names('region', p.region) + ' · ' : '') + badges(p))).join('')}
  ${pair(t('使用局限', 'Limitations'), h(tr(r.limit)))}</dl>
+ ${resourcePanel(r)}
  ${r.parts?.length ? section(t('组成与权重', 'Components and weights'), r.parts.map((p) => `<div class="part"><div>${byId.has(p.id) ? ref(byId.get(p.id)) : h(p.name)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')) : ''}
- ${section(t('维护与时间线', 'Maintenance and timeline'), `<dl>${pair(tr(label.status), tr(status[r.status]))}${pair(t('首次发布', 'Released'), r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), [r.updated || unk(), h(tr(r.change)), r.links.update ? out(r.links.update, t('查看依据', 'Evidence')) : ''].filter(Boolean).join(' · '))}${pair(t('目录核对', 'Catalog review'), '2026-12-15')}</dl>`)}
+ ${section(t('维护与时间线', 'Maintenance and timeline'), `<dl>${pair(tr(label.status), tr(status[r.status]))}${r.maintenance ? pair(t('复核依据', 'Review evidence'), proofNote(r.maintenance, r.maintenanceUrl)) : ''}${pair(t('首次发布', 'Released'), r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), detailsOfRevision(r))}${pair(t('目录核对', 'Catalog review'), (r.reviewedOn || '2026-12-15') + (r.reviewSource ? ' · ' + out(r.reviewSource, t('目录来源', 'Review source')) : ''))}</dl>`)}
  ${
    group(r) === 'bench'
      ? section(
@@ -508,32 +794,70 @@ function detailView(r) {
                  (
                    u,
                  ) => `<div class="evidence"><div><strong>${tr(role[u.kind])}</strong> · ${reverse('user', u.name)} ${h(u.version)} </div>
- <small>${h(u.by)} · ${h(u.date || unk())} · ${t('基准版本', 'Benchmark version')} ${h(u.benchmarkVersion || unk())}</small><p>${h(tr(u.note))}</p>${out(u.url, t('原始记录', 'Original record'))}</div>`,
+ <small>${systemType(u) ? val('objectType', systemType(u)) + ' · ' : ''}${h(u.by)} · ${h(u.date || unk())} · ${t('基准版本', 'Benchmark version')} ${h(u.benchmarkVersion || unk())}</small><p>${h(tr(u.note))}</p>${out(u.url, t('原始记录', 'Original record'))}</div>`,
                )
                .join('')
            : `<p>${t('未核实采用记录。', 'No adoption evidence verified yet.')}</p>`,
        )
      : ''
  }
+ ${versionPanel(r)}${orgLinks(r)}
  ${included.length ? section(t('被以下指数纳入', 'Included in'), included.map((x) => `<div class="part">${ref(x)} ${h(x.version)}<p>${h(tr(x.parts.find((p) => p.id === r.id).note))}</p></div>`).join('')) : ''}
  ${linked.length ? section(t('相关基准、套件与榜单', 'Related entries'), `<div class="chips">${linked.map(ref).join('')}</div>`) : ''}
  ${alternatives.length ? section(t('同类任务', 'Similar tasks'), alternatives.map((x) => `<div class="part">${ref(x)}<p>${h(tr(x.desc))}</p></div>`).join('')) : ''}
  ${peers.length ? section(t('同一发布方', 'Same publisher'), `<div class="chips">${peers.map(ref).join('')}</div>`) : ''}
  <p class="note">${t('用途与方法为本站双语整理。可用性依据公开文档，未代跑评测。许可、费用及送评状态以原站为准。', 'Editorial summaries based on source documentation. No runs performed. Confirm licenses, costs and submission status at the source.')}</p>
- ${btn('feedback', r.id, t('反馈条目信息', 'Suggest a correction'), 'bare')}`
+ <div class="chips">${watchButton(r)}${btn('feedback', r.id, t('反馈条目信息', 'Suggest a correction'), 'bare')}</div>`
 }
 function compareView() {
   const entries = compare.map((id) => byId.get(id))
   const lines = [
     [t('候选', 'Selected'), (r) => ref(r) + pickButton(r, true)],
-    [t('适用任务', 'Best for'), (r) => h(tr(r.desc))],
+    [t('推荐用于', 'Best for'), (r) => h(tr(r.desc))],
     [t('输入与产出', 'Input → output'), (r) => h(tr(r.io))],
     [t('版本与语言', 'Version & language'), (r) => h(r.version || unk()) + ' · ' + languagesFor(r)],
     [t('判分口径', 'Scoring'), (r) => h(tr(r.metric))],
-    [tr(label.access), (r) => badges(r) + '<p>' + h(tr(r.requirements)) + '</p>'],
-    [t('维护与更新', 'Maintenance'), (r) => maintenance(r) + '<p>' + h(tr(r.change)) + '</p>'],
-    [tr(label.role), (r) => usage(r)],
+    ...(entries.some((r) => r.availability?.length)
+      ? [
+          [
+            t('可用分区', 'Splits'),
+            (r) =>
+              r.availability
+                .map(
+                  (row) =>
+                    `<p>${out(row.source, tr(row.scope))} · ${Object.keys(resourceTypes)
+                      .filter((k) => row[k] && row[k] !== 'unknown')
+                      .map((k) => tr(resourceTypes[k]) + ' ' + tr(accessLevels[row[k]]))
+                      .join(' / ')}</p>`,
+                )
+                .join('') || fallback(),
+          ],
+        ]
+      : []),
+    [
+      tr(label.access),
+      (r) => badges(r) + '<p>' + h(tr(r.requirements)) + '</p>' + proofNote(r.accessNote, r.accessUrl),
+    ],
+    [
+      t('维护与更新', 'Maintenance'),
+      (r) =>
+        tr(status[r.status]) +
+        '<p>' +
+        detailsOfRevision(r) +
+        '</p>' +
+        proofNote(r.maintenance, r.maintenanceUrl),
+    ],
+    [
+      tr(label.role),
+      (r) =>
+        usage(r) +
+        evidence(r, filters)
+          .slice(0, 3)
+          .map((u) => '<p>' + out(u.url, tr(role[u.kind]) + ' · ' + u.name + ' · ' + u.date) + '</p>')
+          .join(''),
+    ],
     [t('不适用 / 限制', 'Limitations'), (r) => h(tr(r.limit))],
+    [t('待核实', 'To verify'), barriers],
     [t('下一步', 'Next step'), extLinks],
   ]
   return `<table><tbody>${lines.map(([title, fn]) => `<tr><th>${title}</th>${entries.map((r) => `<td>${fn(r)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
@@ -541,12 +865,34 @@ function compareView() {
 function topicView() {
   const codes = focusCountry ? [focusCountry] : options('country')
   return (
+    (focusCountry ? '' : studyTopics()) +
     `<p>${t('发布地区看团队署名，本土场景看实际任务。联合发布项目可在多个地区找到，全球只计一次。', 'Publisher regions reflect affiliations. Local tasks reflect the material. Joint projects appear in multiple countries and count once globally.')}</p>` +
     codes
       .map((code) => {
         const from = records.filter((r) => r.country.includes(code))
         const choices = [
           ['bench', t('独立基准', 'Benchmarks'), from.filter((r) => recordKind(r) === 'bench')],
+          ...(!focusCountry
+            ? []
+            : [
+                [
+                  'revisions',
+                  t('有实质更新日期', 'Dated revisions'),
+                  from
+                    .filter((r) => recordKind(r) === 'bench' && r.updated)
+                    .sort((a, b) => b.updated.localeCompare(a.updated)),
+                ],
+                [
+                  'vendors',
+                  t('厂商公开采用', 'Vendor reports'),
+                  from.filter((r) => recordKind(r) === 'bench' && countUses(r)),
+                ],
+                [
+                  'independent',
+                  t('第三方评测', 'Third-party results'),
+                  from.filter((r) => recordKind(r) === 'bench' && countUses(r, {}, 'third')),
+                ],
+              ]),
           ['suite', t('套件', 'Suites'), from.filter((r) => r.type === 'suite')],
           [
             'region',
@@ -617,11 +963,14 @@ function dialog() {
     title = t('候选对比', 'Compare entries')
     body = compareView()
     actions =
+      btn('coverage', '', t('覆盖缺口', 'Coverage'), 'bare') +
       btn('share', '', icon('link') + t('分享候选', 'Share list'), 'solid') +
       btn('export', '', t('导出 Markdown', 'Export Markdown'), 'outline')
   } else if (popup === 'more' || popup === 'domains') {
     title = t('筛选资源', 'Filter catalog')
-    body = filterList(popup === 'domains' ? ['domains'] : Object.keys(label).filter((k) => k !== 'picked'))
+    body =
+      filterSearch() +
+      filterList(popup === 'domains' ? ['domains'] : Object.keys(label).filter((k) => k !== 'picked'))
     actions =
       btn('clearfilters', '', t('清空筛选', 'Clear filters'), 'bare') +
       btn('close', '', t('查看结果', 'Show results') + ' · ' + current().length, 'solid')
@@ -631,11 +980,17 @@ function dialog() {
       : t('国家与地区专题', 'Countries and regions')
     body = topicView()
     if (focusCountry) actions = btn('share', '', icon('link') + t('分享专题', 'Share collection'), 'solid')
+  } else if (popup === 'watchlist') {
+    title = t('订阅变更', 'Follow changes')
+    body = watchPanel()
+  } else if (popup === 'coverage') {
+    title = t('候选覆盖与缺口', 'Coverage and gaps')
+    body = shortlistPanel()
   } else if (popup === 'organizations') {
-    title = t('发布机构', 'Publishers')
-    body = options('org')
-      .map((v) => btn('reverse', 'org|' + v, h(v) + icon('right'), 'org'))
-      .join('')
+    title = t('机构与职责', 'Organization roles')
+    body = orgPanel()
+    if (!company) body = filterSearch() + body
+    else actions = btn('share', '', t('分享机构', 'Share organization'), 'solid')
   } else if (popup === 'menu') {
     title = 'Benchmark Explorer'
     body = ['all', 'bench', 'index', 'board', 'platform', 'topic', 'saved']
@@ -654,7 +1009,9 @@ function dialog() {
         '\n\n' +
         t('建议与依据链接：', 'Suggestion and source URL: '),
     )
-    body = `<p>${t('请附上条目、版本、建议和原始出处。GitHub 上的反馈公开可见，请勿填写私人信息。审核后再更新目录。', 'Include an entry, version, suggestion and original source. GitHub issues are public. Omit personal information. Changes are reviewed before inclusion.')}</p>${out(url.href, t('前往 GitHub 提交', 'Open GitHub issue'), 'outline')}`
+    body =
+      feedbackForm(r) +
+      `<p>${t('请附上条目、版本、建议和原始出处。GitHub 上的反馈公开可见，请勿填写私人信息。审核后再更新目录。', 'Include an entry, version, suggestion and original source. GitHub issues are public. Omit personal information. Changes are reviewed before inclusion.')}</p>${out(url.href, t('前往 GitHub 提交', 'Open GitHub issue'), 'outline')}`
   } else {
     title = t('收录与排序说明', 'About this catalog')
     body =
@@ -671,8 +1028,8 @@ function dialog() {
           '查找方式',
           'How to search',
           t(
-            '按名称、别名与中英文任务词检索。可移除识别出的条件。同一筛选项内多选表示任一匹配，使用条件需同时满足。中英均有要求同一任务的中英文分区。',
-            'Search by name, alias or task in either language. Remove inferred filters as needed. Within a filter, alternatives are allowed except access requirements, which must all hold. Both languages must cover the same task.',
+            '按名称、别名与中英文任务词检索。可移除识别出的条件。同一筛选项内多选表示任一匹配，使用条件需同时满足。中英均有要求同一任务的中英文分区。资源开放项多选时须在同一条分区说明中得到证实。',
+            'Search by name, alias or task in either language. Remove inferred filters as needed. Within a filter, alternatives are allowed except access requirements, which must all hold. Both languages must cover the same task. Open materials must be confirmed in one split record.',
           ),
         ],
         [
@@ -687,8 +1044,8 @@ function dialog() {
           '证据边界',
           'Evidence',
           t(
-            '可自测按文档标注，可能限于公开分区，本站未试跑。论文首发只表示相应预印本的首次提交，不能推断数据发布或更新。日期沿用来源精度。更新不含排版与新增成绩。厂商报告按模型系列去重，第三方测试另计。未核实表示缺少可靠证据。',
-            'Self-testing follows documentation and may be limited to public splits. We have not run the evaluations. First preprint shows the paper’s initial submission and does not establish a dataset revision. Dates retain source precision. Formatting and new scores do not count as benchmark revisions. Vendor reports count model families separately from third-party results. Unverified indicates insufficient evidence.',
+            '可自测按文档标注，可能限于公开分区，本站未试跑。论文首发只表示相应预印本的首次提交，不能推断数据发布或更新。日期沿用来源精度。更新不含排版与新增成绩。厂商报告按模型系列去重，第三方测试另计。新收录的论文记录按所引版本的发布日期展示。未核实表示缺少可靠证据。',
+            'Self-testing follows documentation and may be limited to public splits. We have not run the evaluations. First preprint shows the paper’s initial submission and does not establish a dataset revision. Dates retain source precision. Formatting and new scores do not count as benchmark revisions. Vendor reports count model families separately from third-party results. New paper records use the date of the cited revision. Unverified indicates insufficient evidence.',
           ),
         ],
         [
@@ -704,20 +1061,29 @@ function dialog() {
         .join('') + btn('feedback', '', t('纠错与推荐', 'Corrections and suggestions'), 'outline')
   }
   const y = modal.querySelector('.scroll')?.scrollTop || 0
-  const same = modal.open && modal.dataset.view === popup + detail + focusCountry
-  modal.dataset.view = popup + detail + focusCountry
+  const same =
+    modal.open &&
+    modal.dataset.view === popup + detail + focusCountry + (popup === 'organizations' ? company : '')
+  const oldSearch = same ? $('#miniSearch')?.value : ''
+  modal.dataset.view = popup + detail + focusCountry + (popup === 'organizations' ? company : '')
   modal.className = popup
   modal.innerHTML = `<div class="cap"><b id="dialogTitle">${title}</b>${btn('language', '', icon('globe', 15) + t('English', '中文'), 'lang')}${btn('close', '', icon('cross', 22), 'bare', t('关闭', 'Close'))}</div><div class="scroll">${body}</div>${actions ? `<div class="dialog-actions">${actions}</div>` : ''}`
+  if (oldSearch && $('#miniSearch')) {
+    $('#miniSearch').value = oldSearch
+    searchOptions()
+  }
   modal.setAttribute('aria-labelledby', 'dialogTitle')
   if (!modal.open) modal.showModal()
   modal.querySelector('.scroll').scrollTop = same ? y : 0
+  if (!same && chosenEdition && isDetail)
+    modal.querySelector('[data-edition][open]')?.scrollIntoView({ block: 'start' })
 }
 function render() {
   header()
   const nextResult = JSON.stringify([q, filters, skip, sort, tab, tab === 'saved' ? saved : []])
   if (nextResult !== resultKey) limits = {}
   resultKey = nextResult
-  const nextView = JSON.stringify([resultKey, limits, en, cards, saved, compare, presets])
+  const nextView = JSON.stringify([tracked, resultKey, limits, en, cards, saved, compare, presets])
   if (viewKey !== nextView) {
     const rows = current()
     $('#side').innerHTML = sidebar()
@@ -738,7 +1104,22 @@ function download() {
     .map((id) => byId.get(id))
     .map(
       (r) =>
-        `## [${r.name}](${location.origin}${location.pathname}#item=${r.id}${r.version ? '&v=' + encodeURIComponent(r.version) : ''}) · ${r.version || unk()}\n\n${[r.desc, r.io, r.metric, r.limit, r.requirements].map(tr).join('\n\n')}\n\n${tr(status[r.status])} · ${r.updated || unk()}\n\n${r.uses.map((u) => '[' + tr(role[u.kind]) + ' · ' + u.name + ' · ' + (u.date || unk()) + '](' + u.url + ')').join('  \n')}\n\n${Object.entries(
+        `## [${r.name}](${location.origin}${location.pathname}#item=${r.id}${r.version ? '&v=' + encodeURIComponent(r.version) : ''}) · ${r.version || unk()}\n\n${[r.desc, r.io, r.metric, r.limit, r.requirements].map(tr).join('\n\n')}\n\n${t('待核实', 'To verify')} · ${barriers(r)}\n\n${r.accessNote ? '[' + tr(r.accessNote) + '](' + r.accessUrl + ')\n\n' : ''}${tr(status[r.status])} · ${r.updated || unk()} · ${tr(r.change) || ''}\n\n${r.availability
+          .map(
+            (a) =>
+              '[' +
+              tr(a.scope) +
+              '](' +
+              a.source +
+              ') · ' +
+              Object.keys(resourceTypes)
+                .filter((k) => a[k])
+                .map((k) => tr(resourceTypes[k]) + ' ' + tr(accessLevels[a[k]]))
+                .join(' / '),
+          )
+          .join(
+            '\n\n',
+          )}\n\n${r.maintenance ? '[' + tr(r.maintenance) + '](' + r.maintenanceUrl + ')\n\n' : ''}${r.uses.map((u) => '[' + tr(role[u.kind]) + ' · ' + u.name + ' · ' + u.by + ' · ' + (u.date || unk()) + '](' + u.url + ') ' + tr(u.note)).join('  \n')}\n\n${Object.entries(
           r.links,
         )
           .map(([k, v]) => '[' + tr(linkNames[k] || k) + '](' + v + ')')
@@ -789,7 +1170,7 @@ document.addEventListener('click', async (e) => {
   if (e.target.closest('a')) return
   const el = e.target.closest('[data-a]') || e.target.closest('article')?.querySelector('[data-a=detail]')
   document.querySelectorAll('details[open]').forEach((d) => {
-    if (!d.contains(e.target)) d.open = false
+    if (!d.contains(e.target) && !d.classList.contains('guide')) d.open = false
   })
   if (!el) {
     if (e.target === modal) {
@@ -802,6 +1183,58 @@ document.addEventListener('click', async (e) => {
     [k, x] = v.split('|')
   const scroll = ['tab', 'reverse', 'sample', 'scope', 'restore', 'reset'].includes(a)
   switch (a) {
+    case 'watch':
+      if (tracked[v]) delete tracked[v]
+      else tracked[v] = snapshot(byId.get(v), editions[v])
+      put('tracked', tracked)
+      break
+    case 'read-all':
+    case 'read':
+      for (const id of v ? [v] : following()) tracked[id] = snapshot(byId.get(id), editions[id])
+      put('tracked', tracked)
+      break
+    case 'coverage':
+      gapSource = popup === 'compare' ? 'compare' : tab === 'saved' || saved.length ? 'saved' : 'current'
+      popup = 'coverage'
+      break
+    case 'gap-dim':
+      gapDimension = v
+      break
+    case 'gap-source':
+      gapSource = v
+      break
+    case 'gap-find':
+      reset()
+      tab = 'bench'
+      filters[k] = [x]
+      break
+    case 'alt-task':
+      for (const [facet, values] of Object.entries(intent(q).hard))
+        if (!skip.includes(facet)) filters[facet] = unique([...(filters[facet] || []), ...values])
+      q = ''
+      skip = []
+      filters.tasks = [v]
+      tab = 'bench'
+      break
+    case 'language-scope':
+      reset()
+      tab = 'bench'
+      filters.langs = [v]
+      break
+    case 'organizations':
+    case 'org-open':
+      popup = 'organizations'
+      detail = ''
+      company = v
+      roleChoice = ''
+      break
+    case 'org-role':
+      roleChoice = roleChoice === v ? '' : v
+      break
+    case 'feedback':
+      popup = 'feedback'
+      localFeedback = undefined
+      break
     case 'tab':
       if (v === 'topic') {
         focusCountry = ''
@@ -815,6 +1248,7 @@ document.addEventListener('click', async (e) => {
       detail = ''
       break
     case 'language':
+      if (popup === 'feedback') localFeedback = Object.fromEntries(new FormData($('#feedbackForm')))
       en = !en
       put('en', en)
       break
@@ -870,6 +1304,17 @@ document.addEventListener('click', async (e) => {
           tab = 'bench'
           filters.targetType = [k]
         }
+        if (['revisions', 'vendors', 'independent'].includes(k)) {
+          tab = 'bench'
+          filters.targetType = ['bench']
+          if (k === 'revisions') {
+            filters.proof = ['revision']
+            sort = 'updated'
+          } else {
+            filters.role = [k === 'vendors' ? 'vendor' : 'third']
+            sort = 'reportDate'
+          }
+        }
         if (k === 'board' || k === 'platform') tab = k
       }
       break
@@ -877,8 +1322,14 @@ document.addEventListener('click', async (e) => {
       reset()
       filters[k] = [x]
       break
+    case 'edition':
+      detail = k
+      chosenEdition = x
+      popup = 'detail'
+      break
     case 'boards':
     case 'detail':
+      chosenEdition = ''
       detail = v
       popup = a
       break
@@ -903,9 +1354,19 @@ document.addEventListener('click', async (e) => {
     case 'unpick':
       compare = []
       break
+    case 'edition-share':
     case 'share': {
+      if (a === 'edition-share') {
+        chosenEdition = v
+        push(true)
+      }
       const url = new URL(location.href)
-      if (popup === 'topic' && focusCountry) url.hash = 'topic=' + focusCountry
+      if (popup === 'organizations' && company)
+        url.hash = new URLSearchParams({
+          organization: company,
+          ...(roleChoice ? { orgRole: roleChoice } : {}),
+        }).toString()
+      else if (popup === 'topic' && focusCountry) url.hash = 'topic=' + focusCountry
       else if (tab === 'saved') {
         const search = new URLSearchParams(url.hash.slice(1))
         search.delete('tab')
