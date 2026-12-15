@@ -147,3 +147,24 @@ describe('本地判分适用范围', () => {
     expect(matches(r, { access: ['offline'] })).toBe(false)
   })
 })
+
+describe('开发方的评测报告', () => {
+  const direct = (id, name) => evidence(byId.get(id), { role: ['vendor'], user: [name] })
+  it('同篇报告的 WebArena 和 VisualWebArena 保留各自的视觉模型，在线分数不算作离线 Mind2Web 的结果', () => {
+    const web = direct('webarena', 'WebChallenger')[0]
+    const visual = direct('visualwebarena', 'WebChallenger')[0]
+    expect(web.url).toBe(visual.url)
+    expect(web.note[0]).toContain('Qwen2.5-VL-7B-Instruct')
+    expect(visual.note[0]).toContain('Qwen3-VL-4B-Instruct')
+    expect(direct('mind2web', 'WebChallenger')).toHaveLength(0)
+    expect(direct('mind2web', 'MindAct')[0].version).toBe('Flan-T5-XL')
+  })
+  it('样本范围、子集和历史使用协议分别取自原报告', () => {
+    expect(direct('financebench', 'MimirRAG')[0].note[0]).toContain('150 题')
+    expect(direct('wildguard', 'BingoGuard')[0].benchmarkVersion).toBe('WildGuardTest')
+    expect(direct('q-bench', 'Q-Instruct')[0].benchmarkVersion).toBe('LLVisionQA-test')
+    const historical = direct('carla', 'InterFuser')[0]
+    expect(historical.benchmarkVersion).toBeUndefined()
+    expect(historical.note[0]).toContain('2022')
+  })
+})

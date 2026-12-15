@@ -4818,6 +4818,18 @@ export default {
   "carla": {
     "uses": [
       {
+        "name": "InterFuser",
+        "by": "SenseTime Research · University of Toronto · Chinese University of Hong Kong · Shanghai AI Laboratory",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2207.14024v5#page=6",
+        "objectType": "agent",
+        "note": [
+          "第 6 页 · 表 1 · 仅为 2022 年历史榜实验。报告驾驶分、路线完成率与违规得分。论文没有标出此处采用的协议号，不归入 2.1。",
+          "p. 6 · Table 1 · Historical leaderboard experiment in 2022. Reports driving score, route completion and infraction score. The paper does not specify a protocol version here. Do not attribute it to 2.1."
+        ],
+        "date": "2022-12-07"
+      },
+      {
         "name": "CarLLaVA",
         "by": "CARLA Leaderboard",
         "kind": "third",
@@ -4870,6 +4882,7 @@ export default {
         "benchmarkVersion": "AD Leaderboard 2.0"
       }
     ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "8ee0dcb720224c11eacf9af5493fc0f307aebedb",
@@ -6857,6 +6870,22 @@ export default {
     ]
   },
   "cmm-math": {
+    "uses": [
+      {
+        "name": "Math-LMM",
+        "by": "East China Normal University",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2409.02834v3#page=13",
+        "objectType": "model",
+        "note": [
+          "第 13 页 · 表 4 · 作者的 7B 和 72B 模型按教育阶段报告准确率，按数学科目的结果另见第 14 页表 5。",
+          "p. 13 · Table 4 · The authors’ 7B and 72B models report accuracy by education level. Table 5 on p. 14 breaks down mathematical subjects."
+        ],
+        "date": "2024-11-01",
+        "version": "7B · 72B"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "updated": "2024-10-15",
     "links": {
       "update": "https://github.com/ECNU-ICALK/EduChat-Math/commit/44650cbc59d8738b0a4036092b5f5ee0820f184e",
@@ -6891,7 +6920,6 @@ export default {
         "url": "https://github.com/ECNU-ICALK/EduChat-Math/issues/7#issuecomment-2382371883"
       }
     ],
-    "reviewedOn": "2026-12-16",
     "partition": "test_data",
     "partitionUrl": "https://github.com/ECNU-ICALK/EduChat-Math/blob/ccaedb70c923e90b43bd861f22446b1c68218940/data/test_data.jsonl",
     "partitionNote": [
@@ -7374,13 +7402,27 @@ export default {
     ]
   },
   "code-search-net": {
+    "uses": [
+      {
+        "name": "NBoW+Weighted",
+        "by": "Tencent Cloud · Alibaba Group",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2201.11313v1#page=5",
+        "objectType": "model",
+        "note": [
+          "第 5 页 · 表 3 · 在 CodeSearchNet 挑战的检索评估中，列出带权模型的整体 NDCG 和六种编程语言的分项。没有为人工评估推定语料版本。",
+          "p. 5 · Table 3 · The weighted retrieval model reports overall NDCG and results for six programming languages on the CodeSearchNet challenge. Corpus edition is not inferred for the human relevance assessment."
+        ],
+        "date": "2022-01-27"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "version": "CodeSearchNet v2 · corpus",
     "versionUrl": "https://github.com/github/CodeSearchNet/blob/106e827405c968597da938f6b373d30183918869/README.md",
     "versionNote": [
       "v2 标识作者分发的六种语言代码语料。挑战赛人工标注另存，不为其推断版本。",
       "v2 identifies the six-language source-code archives. Human challenge judgments are separate and have no inferred version."
     ],
-    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -11804,6 +11846,22 @@ export default {
     "accessUrl": "https://www.robots.ox.ac.uk/~vgg/data/fgvc-aircraft/"
   },
   "financebench": {
+    "uses": [
+      {
+        "name": "MimirRAG",
+        "by": "Copenhagen Business School · Jyske Bank",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2605.25030v1#page=20",
+        "objectType": "agent",
+        "note": [
+          "第 20 页 · 表 10 · 第二轮实验的 GPT-4.1、20 个文本块设置。表内正确、错误和未答合计 150 题，不能据此推断全量题库成绩。",
+          "p. 20 · Table 10 · Second iteration with GPT-4.1 and 20 chunks. Correct, incorrect and unanswered total 150 items. This does not establish performance on the entire collection."
+        ],
+        "date": "2026-05-24",
+        "version": "Iteration 2 · GPT-4.1"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "updated": "2024-12-03",
     "links": {
       "update": "https://github.com/patronus-ai/financebench/commit/cc39aeb4afdf33909ee1412188bf89035950c2eb",
@@ -14844,6 +14902,21 @@ export default {
     }
   },
   "imagereward": {
+    "uses": [
+      {
+        "name": "ImageReward",
+        "by": "Tsinghua University · Zhipu AI · Beijing University of Posts and Telecommunications",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2304.05977v4#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 3 · 团队评估自研偏好模型。偏好准确率基于 466 条提示、6,399 次比较，召回与过滤使用另一组 371 条提示，按提示平均。",
+          "p. 7 · Table 3 · The authors evaluate their own reward model. Preference accuracy uses 6,399 comparisons from 466 prompts. Recall and filtering use another 371 prompts. Scores average over prompts."
+        ],
+        "date": "2023-12-28"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "links": {
       "data": "https://huggingface.co/datasets/zai-org/ImageRewardDB"
     },
@@ -17483,6 +17556,33 @@ export default {
     ]
   },
   "logiqa": {
+    "uses": [
+      {
+        "name": "DAGN",
+        "by": "Sun Yat-sen University · Tencent Robotics X · University of Sydney · Chinese University of Hong Kong",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2103.14349v2#page=4",
+        "objectType": "model",
+        "note": [
+          "第 4 页 · 表 2 · 表 2 对照增强前后的 DAGN，分别列出 LogiQA 开发集和测试集准确率。相邻表格是 ReClor。",
+          "p. 4 · Table 2 · Table 2 separates development and test accuracy for DAGN with and without augmentation. The adjacent table covers ReClor."
+        ],
+        "date": "2021-04-08"
+      },
+      {
+        "name": "MERIt",
+        "by": "Shandong University · National University of Singapore",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2203.00357v1#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 1 · 采用 LogiQA 的 Dev 和 Test 两列，区分 MERIt 基础行与未披露该成绩的组合行。",
+          "p. 7 · Table 1 · The LogiQA Dev and Test columns report the MERIt row separately from the combined model without LogiQA results."
+        ],
+        "date": "2022-03-01"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "links": {
       "data": "https://github.com/lgw863/LogiQA-dataset/tree/ff6c4cbca47627b3ac2da94a29fa28204a167b41"
     },
@@ -19394,6 +19494,22 @@ export default {
     "reviewedOn": "2026-12-16"
   },
   "mind2web": {
+    "uses": [
+      {
+        "name": "MindAct",
+        "by": "The Ohio State University",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2306.06070v3#page=7",
+        "objectType": "agent",
+        "note": [
+          "第 7 页 · 表 2 · 作者报告自研智能体在跨任务、跨网站及跨领域三组离线任务上的元素准确率、操作 F1 和成功率。",
+          "p. 7 · Table 2 · The authors report element accuracy, operation F1 and success rates for their own agent on offline Cross-Task, Cross-Website and Cross-Domain splits."
+        ],
+        "date": "2023-12-09",
+        "version": "Flan-T5-XL"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -23036,6 +23152,35 @@ export default {
     ]
   },
   "nuscenes": {
+    "uses": [
+      {
+        "name": "BEVFormer",
+        "by": "Nanjing University · Shanghai AI Laboratory · University of Hong Kong",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2203.17270v2#page=8",
+        "objectType": "model",
+        "note": [
+          "第 8 页 · 表 1 · 只取测试分区表 1 的相机输入、R101 主干行。报告三维检测 NDS、mAP 和各误差项，验证集另见表 2。",
+          "p. 8 · Table 1 · Table 1, camera-only R101 row for 3D detection on test. Reports NDS, mAP and error terms. Table 2 covers validation."
+        ],
+        "date": "2022-07-13",
+        "version": "R101"
+      },
+      {
+        "name": "SparseBEV",
+        "by": "Nanjing University · Shanghai AI Laboratory",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2308.09244v2#page=6",
+        "objectType": "model",
+        "note": [
+          "第 6 页 · 表 2 · 三维检测测试分区。单独看 V2-99 基本配置，双分支及使用未来帧的行分开记录。",
+          "p. 6 · Table 2 · 3D detection on test, basic V2-99 setting. Keep separate from dual-branch and future-frame variants."
+        ],
+        "date": "2023-09-05",
+        "version": "V2-99"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "b40adc467b919192899405d9b77871afee8efa07",
@@ -24789,6 +24934,23 @@ export default {
     ]
   },
   "q-bench": {
+    "uses": [
+      {
+        "name": "Q-Instruct",
+        "by": "Nanyang Technological University · Shanghai Jiao Tong University · SenseTime Research · A*STAR",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2311.06783v1#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 4 · 使用 LLVisionQA 测试分区的选项问答，列出作者微调模型的两种训练策略，开发分区另见表 3。未包含 A2 描述任务。",
+          "p. 7 · Table 4 · The LLVisionQA test split compares two tuning strategies for the authors’ model on option-based QA. Development results are in Table 3. A2 description is outside this evaluation."
+        ],
+        "date": "2023-11-12",
+        "version": "LLaVA-v1.5-7B · tuned",
+        "benchmarkVersion": "LLVisionQA-test"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "links": {
       "data": "https://huggingface.co/datasets/teowu/LLVisionQA-QBench"
     },
@@ -24902,7 +25064,6 @@ export default {
     ],
     "regionUrl": "https://arxiv.org/pdf/2309.14181v3#page=1",
     "versionScope": "split",
-    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "f19783ea1890212794ab220c90c7f71342a6289b",
@@ -31021,6 +31182,33 @@ export default {
     "accessUrl": "https://github.com/google-research-datasets/tydiqa/blob/43cde6d598c1cf88c1a8b9ed32e89263ffb5e03b/README.md"
   },
   "unigeo": {
+    "uses": [
+      {
+        "name": "GAPS",
+        "by": "University of Strathclyde",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2401.16287v1#page=12",
+        "objectType": "model",
+        "note": [
+          "第 12 页 · 表 2 · 采用 UniGeo 联合训练配置，计算和证明分别报告前十候选命中率，单独训练结果另列。",
+          "p. 12 · Table 2 · The joint UniGeo configuration separates top-10 accuracy on calculation and proving. Single-family training results are reported apart."
+        ],
+        "date": "2024-01-29"
+      },
+      {
+        "name": "GOLD",
+        "by": "University of Strathclyde",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2405.00494v1#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 1 · 表 1 的 UniGeo CAL 与 Prv 是两组测试分区，采用前十候选命中率。图示真值配置仅适用于另两个数据集。",
+          "p. 7 · Table 1 · The UniGeo CAL and Prv test columns use top-10 accuracy. The ground-truth diagram setting applies only to the other datasets in the table."
+        ],
+        "date": "2024-05-01"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "links": {
       "data": "https://github.com/chen-judge/UniGeo/blob/80d06daea234fbd9b92dccb4ffe5ade1a4855e28/README.md",
       "update": "https://github.com/chen-judge/UniGeo/commit/ee10edb9b7bffa7b68c3b39657a4b2539427922d"
@@ -31839,6 +32027,21 @@ export default {
     ]
   },
   "visualwebarena": {
+    "uses": [
+      {
+        "name": "WebChallenger",
+        "by": "ML Collective · longsurf.ai · independent coauthor",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2606.10423v1#page=7",
+        "objectType": "agent",
+        "note": [
+          "第 7 页 · 表 1 · 仅引用 VWA 列。表下注明视觉组件改为 Qwen3-VL-4B-Instruct，配置不同于同一行的 WebArena。",
+          "p. 7 · Table 1 · VWA column only. The footnote specifies Qwen3-VL-4B-Instruct as the vision component in place of the one used for WebArena."
+        ],
+        "date": "2026-06-09"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "updated": "2024-11-08",
     "links": {
       "update": "https://github.com/web-arena-x/visualwebarena/commit/f161b0b10c9f0f346b32c839db7ee7aa0d97385d",
@@ -32644,6 +32847,34 @@ export default {
     }
   },
   "webarena": {
+    "uses": [
+      {
+        "name": "WebChallenger",
+        "by": "ML Collective · longsurf.ai · independent coauthor",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2606.10423v1#page=7",
+        "objectType": "agent",
+        "note": [
+          "第 7 页 · 表 1 · WebArena 列为团队开发的智能体，视觉模型为 Qwen2.5-VL-7B-Instruct。另列的在线 Mind2Web 不归入原始离线分区。",
+          "p. 7 · Table 1 · The WebArena column uses the authors’ agent with Qwen2.5-VL-7B-Instruct for vision. The separate Online-Mind2Web column does not cover the original offline splits."
+        ],
+        "date": "2026-06-09"
+      },
+      {
+        "name": "CORA",
+        "by": "Xidian University · Peking University et al.",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2612.07560v1#page=6",
+        "objectType": "agent",
+        "note": [
+          "第 6 页 · 表 1 · 表 1b 比较 4B 系统完成网页任务的成功率。",
+          "p. 6 · Table 1 · Panel b compares web task success rates against the 4B reference systems."
+        ],
+        "date": "2026-12-04",
+        "version": "4B"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "history": [
       {
         "date": "2023-10-24",
@@ -32662,22 +32893,6 @@ export default {
     "change": [
       "地图后端启动脚本修正归档解压路径，影响地图任务环境的初始化。任务标注仍按 v0.2.0 读取。",
       "Fixed archive paths in the map backend bootstrap script, affecting setup for map tasks. Task annotation scope remains v0.2.0."
-    ],
-    "reviewedOn": "2026-12-16",
-    "uses": [
-      {
-        "name": "CORA",
-        "by": "Xidian University · Peking University et al.",
-        "kind": "vendor",
-        "url": "https://arxiv.org/pdf/2612.07560v1#page=6",
-        "objectType": "agent",
-        "note": [
-          "第 6 页 · 表 1 · 表 1b 比较 4B 系统完成网页任务的成功率。",
-          "p. 6 · Table 1 · Panel b compares web task success rates against the 4B reference systems."
-        ],
-        "date": "2026-12-04",
-        "version": "4B"
-      }
     ],
     "region": [
       "US",
@@ -33558,6 +33773,23 @@ export default {
     ]
   },
   "wildguard": {
+    "uses": [
+      {
+        "name": "BingoGuard",
+        "by": "University of California, Los Angeles · Salesforce · Microsoft Research",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2503.06550v1#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 2 · 表 2 区分 WildGuardTest 提问和回复的分类 F1，列名为 WildP 与 WildR。此处不推断拒答识别成绩。",
+          "p. 10 · Table 2 · The WildP and WildR columns report F1 for prompt and response classification on WildGuardTest. No refusal classification result inferred."
+        ],
+        "date": "2025-03-09",
+        "version": "Llama 3.1 8B",
+        "benchmarkVersion": "WildGuardTest"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "updated": "2024-07-03",
     "links": {
       "update": "https://github.com/allenai/wildguard/commit/28c9d21e32e1191b526cdb605b9de11c17b58479"
