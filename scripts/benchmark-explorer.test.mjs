@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import {
   records,
+  normal,
+  projects,
+  recordKind,
   byId,
   results,
   matches,
@@ -63,7 +66,7 @@ describe('Benchmark Explorer · public catalog', () => {
       ]),
     )
     expect(ids('信息检索')).toEqual(ids('information retrieval'))
-    expect(ids('评真实代码仓库的 Issue 修复')).toEqual(['swe-bench-verified', 'swe-bench'])
+    expect(ids('评真实代码仓库的 Issue 修复')).toEqual(['swe-bench-verified', 'swe-bench', 'swe-lancer'])
     expect(ids('我有一批候选段落，想测谁排得更好')[0]).toBe('t2reranking')
     expect(ids('中文检索重排，必须可离线')[0]).toBe('t2reranking')
   })
@@ -129,5 +132,79 @@ describe('Benchmark Explorer · public catalog', () => {
     expect(
       ids('I need an English web-search benchmark for hard-to-find facts, preferably from a U.S. team.')[0],
     ).toBe('browsecomp')
+  })
+})
+
+describe('Benchmark Explorer · global expansion', () => {
+  const boards = records.filter((r) => r.type === 'board')
+  const canonical = (url) => url.split('#')[0].replace('arxiv.org/pdf/', 'arxiv.org/abs/')
+  it('counts independent projects separately from suites, subsets, translations and versions', () => {
+    expect(projects.length).toBeGreaterThanOrEqual(300)
+    expect(new Set(projects.map((r) => normal(r.name))).size).toBe(projects.length)
+    const sources = projects.map(({ links: l }) =>
+      canonical(l.paper || l.source || l.data || l.code || l.docs || l.board),
+    )
+    expect(new Set(sources).size).toBe(projects.length)
+    expect(boards.length).toBeGreaterThanOrEqual(50)
+    expect(new Set(boards.map((r) => r.links.board)).size).toBe(boards.length)
+    expect(new Set(projects.flatMap((r) => r.domains))).toEqual(new Set(Object.keys(domains)))
+    expect(ids('', { targetType: ['bench'] })).toEqual(projects.map((r) => r.id))
+    for (const id of [
+      'us-history',
+      'govreport',
+      'swe-bench-verified',
+      'mmlu-zh',
+      'deepresearch-bench-ii',
+      'masakhaner-sw',
+    ])
+      expect(recordKind(byId.get(id))).toBe('edition')
+    for (const r of records) {
+      expect(
+        results({ q: r.name, tab: r.type === 'suite' ? 'bench' : r.type }).find((x) => x.id === r.id)?.id,
+        r.name,
+      ).toBe(r.id)
+      if (r.paperDate) {
+        expect(r.links.paper).toMatch(/^https:\/\/arxiv.org\/abs\//)
+        expect(r.paperDate).toMatch(/^\d{4}-\d\d-\d\d$/)
+      }
+    }
+  })
+  it('keeps two regional collections independently filterable without duplicating joint projects', () => {
+    for (const c of ['CN', 'US']) {
+      const rows = ids('', { country: [c], targetType: ['bench'] })
+      expect(rows.length).toBeGreaterThanOrEqual(100)
+      expect(rows).toEqual(projects.filter((r) => r.country.includes(c)).map((r) => r.id))
+      expect(ids('', { country: [c] }, 'board').length).toBeGreaterThanOrEqual(20)
+    }
+    const both = ids('', { country: ['CN', 'US'] })
+    expect(both.filter((x) => x === 'bigcodebench')).toHaveLength(1)
+    expect(ids('', { country: ['CN'] })).toContain('masakhanews')
+    expect(ids('', { country: ['US'] })).toContain('masakhanews')
+    expect(ids('', { region: ['CN', 'US'] })).not.toContain('masakhanews')
+    expect(ids('', { country: ['KR'], langs: ['ja'] })).toContain('jaquad')
+    expect(ids('', { region: ['US'], langs: ['zh'] })).not.toContain('medqa')
+    expect(ids('美国本土场景', { langs: ['zh'] })).not.toContain('medqa')
+    expect(ids('', { region: ['US'], langs: ['en'] })).toContain('medqa')
+    expect(ids('中文金融')).toContain('fineval')
+    expect(ids('中文高考题')[0]).toBe('gaokao-bench')
+    expect(ids('美国政府法案摘要')[0]).toBe('billsum')
+    expect(ids('U.S. bill summarization')[0]).toBe('billsum')
+    expect(ids('美国团队发布的英文数学竞赛题')[0]).toBe('math')
+    expect(ids('北京大学')).toContain('cfbench')
+    expect(ids('清华大学')).toContain('longbench')
+    expect(ids('SQL')).toEqual(expect.arrayContaining(['spider', 'sesql']))
+  })
+  it('retains archived results, access gaps and direct evidence without inventing updates', () => {
+    expect(byId.get('rank-motchallenge').status).toBe('archived')
+    expect(byId.get('spider').access).toContain('closed')
+    expect(byId.get('rank-seed-bench').status).toBe('review')
+    expect(byId.get('gaia').updated).toBe('2025-10')
+    expect(byId.get('gaia').paperDate).toBe('2023-11-21')
+    expect(ids('', { access: ['self'] })).not.toContain('vggsound')
+    expect(ids('', { user: ['GPT-5'], role: ['vendor'] })).toContain('video-mme')
+    expect(byId.get('gaokao-bench').uses.some((u) => u.kind === 'third')).toBe(true)
+    expect(records.filter((r) => !r.access.length).every((r) => !matches(r, { access: ['offline'] }))).toBe(
+      true,
+    )
   })
 })

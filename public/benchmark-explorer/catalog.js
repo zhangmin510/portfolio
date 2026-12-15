@@ -1,3 +1,8 @@
+import moreAdoption from './more-adoption.js'
+import china from './china.js'
+import america from './america.js'
+import world from './world.js'
+import boards from './boards.js'
 import search from './search.js'
 import globalData from './global.js'
 import fields from './fields.js'
@@ -30,7 +35,8 @@ export const types = {
   topic: ['专题', 'Topics'],
 }
 export const kind = {
-  bench: ['基准', 'Benchmark'],
+  bench: ['独立基准', 'Benchmark'],
+  edition: ['子任务与其他版本', 'Subtasks & variants'],
   suite: ['套件', 'Suite'],
   index: types.index,
   board: types.board,
@@ -100,6 +106,55 @@ export const topics = {
   desktop: ['桌面操作', 'Desktop'],
   'function-call': ['函数调用', 'Function calling'],
   general: ['综合能力', 'General'],
+  gaokao: ['高考', 'Gaokao'],
+  bill: ['法案摘要', 'Bill summaries'],
+  'math-contest': ['数学竞赛', 'Math contests'],
+  reasoning: ['推理', 'Reasoning'],
+  sql: ['数据库查询', 'Database queries'],
+  grammar: ['语法', 'Grammar'],
+  'language-model': ['语言建模', 'Language modeling'],
+  moderation: ['内容审核', 'Moderation'],
+  proof: ['形式化证明', 'Formal proofs'],
+  'code-reasoning': ['代码推理', 'Code reasoning'],
+  programming: ['竞赛编程', 'Competitive coding'],
+  terminal: ['终端操作', 'Terminal'],
+  research: ['科研任务', 'Research tasks'],
+  browser: ['浏览器操作', 'Browser tasks'],
+  mobile: ['移动端操作', 'Mobile tasks'],
+  navigation: ['导航与定位', 'Navigation'],
+  caption: ['图像与声音描述', 'Captioning'],
+  video: ['视频理解', 'Video'],
+  law: ['法律', 'Law'],
+  finance: ['金融', 'Finance'],
+  writing: ['写作', 'Writing'],
+  'long-context': ['长上下文', 'Long context'],
+  'fact-check': ['事实核验', 'Fact checking'],
+  safety: ['安全评测', 'Safety evaluation'],
+  ocr: ['文字识别', 'OCR'],
+  'video-qa': ['视频问答', 'Video QA'],
+  'audio-qa': ['音频问答', 'Audio QA'],
+  geometry: ['几何', 'Geometry'],
+  'code-edit': ['代码编辑', 'Code editing'],
+  'text-sql': ['文本转 SQL', 'Text to SQL'],
+  'text-video': ['文生视频', 'Text to video'],
+  editing: ['图像编辑', 'Image editing'],
+  dialogue: ['对话', 'Dialogue'],
+  tools: ['工具使用', 'Tool use'],
+  control: ['控制策略', 'Control policies'],
+  'multi-agent': ['多智能体', 'Multi-agent'],
+  classification: ['分类', 'Classification'],
+  segmentation: ['图像分割', 'Segmentation'],
+  speaker: ['说话人识别', 'Speaker recognition'],
+  'audio-event': ['声音事件', 'Sound events'],
+  detection: ['目标检测', 'Object detection'],
+  flow: ['光流', 'Optical flow'],
+  tracking: ['目标跟踪', 'Tracking'],
+  pose: ['姿态估计', 'Pose estimation'],
+  'super-resolution': ['超分辨率', 'Super-resolution'],
+  sentiment: ['情感分析', 'Sentiment'],
+  tagging: ['标注', 'Tagging'],
+  separation: ['音源分离', 'Source separation'],
+  translation: ['翻译', 'Translation'],
   catalog: ['目录', 'Directory'],
 }
 export const regions = {
@@ -139,9 +194,18 @@ const order = [
   'osworld',
   'humaneval',
 ]
-export const records = [...search, ...globalData, ...fields, ...ecosystem]
+export const records = [
+  ...search,
+  ...globalData,
+  ...fields,
+  ...ecosystem,
+  ...china,
+  ...america,
+  ...world,
+  ...boards,
+]
   .map((r) => {
-    let uses = [...(r.uses || []), ...(adoption[r.id] || [])]
+    let uses = [...(r.uses || []), ...(adoption[r.id] || []), ...(moreAdoption[r.id] || [])]
     uses = uses
       .filter(
         (u, i) =>
@@ -153,6 +217,13 @@ export const records = [...search, ...globalData, ...fields, ...ecosystem]
     return { status: 'unknown', ...r, uses, order: order.includes(r.id) ? order.indexOf(r.id) : 100 }
   })
   .sort((a, b) => a.order - b.order)
+// These entries remain independently searchable without inflating the project count.
+const variants = new Set(['deepresearch-bench-ii', 'masakhaner-sw', 'jcommonsenseqa'])
+export const recordKind = (r) =>
+  r.type === 'bench' && (r.parent || variants.has(r.id) || r.access.includes('translated'))
+    ? 'edition'
+    : r.type
+export const projects = records.filter((r) => recordKind(r) === 'bench')
 export const byId = new Map(records.map((r) => [r.id, r]))
 export const unique = (a) => [...new Set(a)]
 const countryNames = ['zh', 'en'].map((l) => new Intl.DisplayNames([l], { type: 'region' }))
@@ -176,7 +247,101 @@ export function countUses(r, f = {}, kind = 'vendor') {
       .map((u) => u.family || normal(u.name).replace(/^(claude|gpt|gemini).*/, '$1')),
   ).length
 }
+const institutions = [
+  ['北京大学', '北大', 'Peking University', 'PKU'],
+  ['清华大学', '清华', 'Tsinghua University', 'THU'],
+  ['复旦大学', '复旦', 'Fudan University'],
+  ['上海交通大学', '上海交大', 'SJTU', 'Shanghai Jiao Tong University'],
+  ['中国科学院', '中科院', 'Chinese Academy of Sciences'],
+  ['上海人工智能实验室', 'Shanghai AI Laboratory', 'Shanghai AI Lab'],
+  ['浙江大学', '浙大', 'Zhejiang University'],
+  ['中国人民大学', '人大', 'Renmin University of China'],
+  ['香港大学', '港大', 'HKU', 'University of Hong Kong'],
+  ['香港科技大学', '港科大', 'HKUST', 'Hong Kong University of Science and Technology'],
+  ['斯坦福大学', '斯坦福', 'Stanford'],
+  ['加州大学伯克利分校', '伯克利', 'UC Berkeley', 'University of California Berkeley'],
+  ['耶鲁大学', '耶鲁', 'Yale University'],
+  ['卡内基梅隆大学', '卡内基梅隆', 'CMU', 'Carnegie Mellon University'],
+  ['麻省理工学院', '麻省理工', 'MIT', 'Massachusetts Institute of Technology'],
+  ['纽约大学', 'NYU', 'New York University'],
+  ['普林斯顿大学', '普林斯顿', 'Princeton University'],
+  ['华盛顿大学', 'University of Washington'],
+  ['康奈尔大学', '康奈尔', 'Cornell'],
+  ['哈佛大学', '哈佛', 'Harvard'],
+  ['艾伦人工智能研究所', 'Allen Institute for AI', 'Allen AI', 'AI2'],
+  ['字节跳动', '字节', 'ByteDance'],
+  ['阿里巴巴', '阿里', 'Alibaba'],
+  ['百度', 'Baidu'],
+  ['腾讯', 'Tencent'],
+  ['小米', 'Xiaomi'],
+  ['商汤', 'SenseTime'],
+  ['智源', 'BAAI'],
+  ['谷歌', 'Google'],
+  ['微软', 'Microsoft'],
+  ['亚马逊', 'Amazon'],
+  ['新加坡国立大学', 'National University of Singapore', 'NUS'],
+  ['南洋理工大学', 'Nanyang Technological University', 'NTU'],
+]
+const searchIndex = new Map(
+  records.map((r) => {
+    const name = normal(r.name),
+      id = normal(r.id)
+    const orgNames = institutions
+      .filter((set) =>
+        set.some((term) =>
+          term.length <= 5
+            ? r.org.split(/[^a-z0-9\p{Script=Han}]/iu).includes(term)
+            : r.org.toLowerCase().includes(term.toLowerCase()),
+        ),
+      )
+      .flat()
+    const keys = [r.name, r.id, r.org, ...orgNames, ...r.uses.flatMap((u) => [u.name, u.by])].map(normal)
+    const text = [
+      r.id,
+      r.alias,
+      r.org,
+      ...orgNames,
+      ...r.desc,
+      ...r.io,
+      ...r.tasks,
+      ...r.tasks.flatMap((x) => topics[x] || []),
+      ...r.domains.flatMap((x) => domains[x] || []),
+      ...(r.type === 'board' ? (r.related || []).map((k) => byId.get(k)?.name) : []),
+    ].map(normal)
+    return [r, { name, id, keys, text }]
+  }),
+)
+const exactNames = new Set(records.flatMap((r) => [r.name, r.id].map(normal)))
+const directTerms = [...new Set([...searchIndex.values()].flatMap((item) => item.keys))]
 const patterns = [
+  ['tasks', 'gaokao', /高考|gao.?kao/i],
+  ['tasks', 'text-image', /文生图|图像生成|text.to.image/i],
+  ['tasks', 'bill', /法案摘要|议案摘要|(?:bills?|legislation) summari|summari[sz]\w* .*bills?\b/i],
+  ['tasks', 'math-contest', /数学竞赛|竞赛数学|math(ematics)? (competition|contest)/i],
+  ['tasks', 'image-qa', /视觉问答|看图问答|图片问答|visual (qa|question answering)/i],
+  ['tasks', 'classification', /图片分类|图像分类|image classification/i],
+  ['tasks', 'ocr', /文字识别|光学字符|手写识别|\bocr\b/i],
+  ['tasks', 'video-qa', /视频问答|video (qa|question answering)/i],
+  ['tasks', 'text-video', /文生视频|视频生成|text.to.video/i],
+  ['tasks', 'editing', /图像编辑|image editing/i],
+  ['tasks', 'segmentation', /语义分割|图像分割|视频分割|segmentation/i],
+  ['tasks', 'detection', /目标检测|object detection/i],
+  ['tasks', 'speech', /语音转写|speech.to.text/i],
+  ['tasks', 'translation', /翻译任务|机器翻译|machine translation/i],
+  ['tasks', 'proof', /形式化证明|定理证明|theorem proving|formal proof/i],
+  ['tasks', 'terminal', /终端操作|命令行|terminal (use|tasks?)/i],
+  ['tasks', 'browser', /浏览器操作|browser (use|tasks?)/i],
+  ['tasks', 'mobile', /手机操作|移动端操作|安卓操作|mobile (use|tasks?)/i],
+  ['tasks', 'law', /法律|司法|法务|legal (reasoning|tasks?|documents?)|^law$/i],
+  ['tasks', 'finance', /金融|财报|finance|financial/i],
+  ['tasks', 'health', /医学|医疗|临床|medical|healthcare/i],
+  ['tasks', 'sentiment', /情感分析|情绪分类|sentiment/i],
+  ['tasks', 'writing', /写作|creative writing/i],
+  ['tasks', 'manipulation', /机器人操作|机械臂|robot(ic)? manipulation/i],
+  ['tasks', 'fact-check', /事实核验|事实核查|fact.check/i],
+  ['tasks', 'programming', /算法竞赛|竞赛编程|competitive (coding|programming)/i],
+  ['tasks', 'code-edit', /代码编辑|code editing/i],
+  ['tasks', 'dialogue', /对话|dialogue|multi.turn conversation/i],
   ['tasks', 'speech', /语音识别|speech recognition|^asr$/i],
   ['tasks', 'ner', /命名实体识别|named entity recognition/i],
   ['tasks', 'chart', /图表问答|图表理解|chart reading/i],
@@ -223,8 +388,12 @@ const patterns = [
   ['country', 'JP', /日本(机构|发布|团队)|japanese team/i],
   ['country', 'DE', /德国(机构|发布|团队)|german team/i],
   ['country', 'SG', /新加坡|singapore/i],
-  ['region', 'CN', /中国(本土|互联网|网络|网站|市场|场景)|chinese (web|internet|market)/i],
-  ['region', 'US', /美国(本土|市场|场景|政府报告|历?史)|(?:u\.?s\.?|american) (government|history|market)/i],
+  ['region', 'CN', /中国(本土|互联网|网络|网站|市场|场景|高考|法律|历史)|chinese (web|internet|market)/i],
+  [
+    'region',
+    'US',
+    /美国(本土|市场|场景|政府|历?史|法案|国会|法律|数学竞赛)|(?:u\.?s\.?|american|united states) (government|history|market|bills?|legal|law|math competition)/i,
+  ],
   ['region', 'SEA', /东南亚|southeast asia/i],
   ['access', 'offline', /离线|offline/i],
   ['access', 'self', /自测|自评|self.test/i],
@@ -242,14 +411,14 @@ export function intent(input) {
   if (!n) return { hard, pref }
   const unscorable = /(自有|自己|自己的|my own|own|自备).{0,15}(url|链接|网址)|top\s*10\s*url/i.test(q)
   if (unscorable) return { hard, pref, unscorable }
+  if (institutions.some((group) => group.some((term) => normal(term) === n))) return { hard, pref, term: n }
+  if (exactNames.has(n)) return { hard, pref, term: n }
+  if (/^(?:text.to.)?sql$|自然语言转\s*sql|文本转\s*sql/i.test(q)) hard.tasks = ['sql', 'text-sql']
   const specificLang = Object.keys(langs).find(
     (code) => code !== 'both' && (code === n || langs[code].some((name) => normal(name) === n)),
   )
   if (specificLang) return { hard: { langs: [specificLang] }, pref }
-  const direct = records.some((r) =>
-    [r.name, r.id, r.org, ...r.uses.flatMap((u) => [u.name, u.by])].some((s) => normal(s).includes(n)),
-  )
-
+  const direct = directTerms.some((s) => s.includes(n))
   const geo = Object.entries(regions).find(([, a]) => a.some((name) => normal(name) === n))
   if (geo && !['global', 'SEA', 'Africa'].includes(geo[0])) return { hard, pref, ambiguous: geo[0] }
   if (geo) return { hard: { region: [geo[0]] }, pref }
@@ -277,6 +446,31 @@ export function intent(input) {
       n !== 'retrieval' &&
       ![
         'rag',
+        'ocr',
+        'asr',
+        'sql',
+        'texttosql',
+        'legal',
+        'finance',
+        'financial',
+        'law',
+        'medical',
+        'sentiment',
+        'segmentation',
+        'writing',
+        'audio',
+        'safety',
+        'math',
+        'mathematics',
+        '编程',
+        '代码',
+        '检索',
+        '搜索',
+        '语音',
+        '医疗',
+        '金融',
+        '中国团队',
+        '美国团队',
         'websearch',
         'searchapi',
         'multimodal',
@@ -300,6 +494,7 @@ export function intent(input) {
     if (key === 'domains' && f.tasks) continue
     ;(f[key] ??= []).push(value)
   }
+  if (hard.tasks?.includes('gaokao')) hard.region = ['CN']
   if (/中英(文)?(均|都|双)|both (english|chinese)/i.test(q)) hard.langs = ['both']
   const term = Object.keys(hard).length || Object.keys(pref).length ? undefined : n
   return { hard, pref, term }
@@ -311,7 +506,7 @@ export function applies(r, key, values) {
   if (key === 'access')
     return values.every((v) => r.access.includes(v) || r.partitions?.some((p) => p.access.includes(v)))
   if (key === 'picked') return values.includes(r.id)
-  if (key === 'targetType') return values.includes(r.type)
+  if (key === 'targetType') return values.includes(recordKind(r))
   const v = r[key]
   return Array.isArray(v) ? values.some((x) => v.includes(x)) : values.includes(v)
 }
@@ -320,10 +515,10 @@ export function matches(r, f) {
   if (!Object.entries(f).every(([k, v]) => ['user', 'role', 'by'].includes(k) || applies(r, k, v)))
     return false
   const languages = f.langs?.includes('both') ? ['zh', 'en'] : f.langs
-  if (r.partitions && f.access?.length && !languages?.length)
-    return r.partitions.some((p) => applies(p, 'access', f.access))
+  const eligible = (p) => applies(p, 'access', f.access) && (!p.region || applies(p, 'region', f.region))
+  if (r.partitions && !languages?.length) return r.partitions.some(eligible)
   if (r.partitions && languages?.length) {
-    const valid = (l) => r.partitions.some((p) => p.lang === l && applies(p, 'access', f.access))
+    const valid = (l) => r.partitions.some((p) => p.lang === l && eligible(p))
     return f.langs.includes('both') ? languages.every(valid) : languages.some(valid)
   }
   return true
@@ -340,28 +535,24 @@ export function results({ q = '', filters = {}, sort = '', skip = [], tab = 'all
       !matches(r, { langs: hard.langs || filters.langs, access })
     )
       return []
+    if (
+      r.partitions &&
+      (!matches(r, { langs: filters.langs, region: hard.region, access }) ||
+        !matches(r, { langs: hard.langs, region: filters.region, access }))
+    )
+      return []
     if (spec.ambiguous && ![...r.country, ...r.region].includes(spec.ambiguous)) return []
-    const s = spec.term,
-      name = normal(r.name)
+    const s = spec.term
     let score = 0
     if (s) {
-      const hay = [
-        r.id,
-        r.alias,
-        r.org,
-        ...r.desc,
-        ...r.io,
-        ...r.tasks,
-        ...r.domains.flatMap((x) => domains[x] || []),
-        ...evidence(r, filters).flatMap((u) => [u.by, u.name, u.version]),
-        ...(r.type === 'board' ? (r.related || []).map((id) => byId.get(id)?.name) : []),
-      ]
+      const { name, id, text } = searchIndex.get(r)
       score =
-        name === s || normal(r.id) === s
+        name === s || id === s
           ? 8
           : name.includes(s)
             ? 6
-            : hay.some((x) => normal(x).includes(s))
+            : text.some((x) => x.includes(s)) ||
+                evidence(r, filters).some((u) => [u.by, u.name, u.version].some((x) => normal(x).includes(s)))
               ? 3
               : 0
       if (!score) return []
@@ -378,7 +569,7 @@ export function results({ q = '', filters = {}, sort = '', skip = [], tab = 'all
   const compare = (a, b) =>
     sort === 'adoption'
       ? countUses(b.r, filters) - countUses(a.r, filters)
-      : sort === 'updated' || sort === 'released'
+      : sort === 'updated' || sort === 'released' || sort === 'paperDate'
         ? (b.r[sort] || '').localeCompare(a.r[sort] || '')
         : b.score - a.score
   return all.sort(compare).map((x) => x.r)
