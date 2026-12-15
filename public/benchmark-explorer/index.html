@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Benchmark Explorer · 全球 AI 评测导航</title>
+    <meta
+      name="description"
+      content="按任务、评测语言、地区和使用方式查找 AI 基准，核对版本、采用证据与原始榜单。Find, compare and shortlist AI benchmarks."
+    />
+    <link rel="canonical" href="https://zhangmin.name/benchmark-explorer/" />
+    <link rel="icon" href="./logo.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header><div class="wrap bar" id="bar"></div></header>
+    <main>
+      <section class="hero">
+        <div class="wrap hero-in">
+          <img class="globe" src="./earth.svg" alt="" aria-hidden="true" />
+          <div class="lead">
+            <h1 id="title">全球 AI 评测导航</h1>
+            <form id="search" role="search">
+              <svg viewBox="0 0 24 24">
+                <circle cx="10.5" cy="10.5" r="7.5" />
+                <path d="m16 16 5 5" />
+              </svg>
+              <input id="q" type="search" maxlength="180" autocomplete="off" spellcheck="false" />
+              <button class="solid" id="submit"></button>
+            </form>
+            <div id="samples"></div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap layout">
+        <aside id="side"></aside>
+        <section class="results" id="catalog">
+          <div id="tools"></div>
+          <div id="rows" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+    <noscript>请启用 JavaScript 浏览目录。Enable JavaScript to browse the catalog.</noscript>
+    <footer id="foot" class="wrap"></footer>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

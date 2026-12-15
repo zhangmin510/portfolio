@@ -22,6 +22,7 @@
 - A Chinese interactive history of Grand Theft Auto traces the release timeline, the changing depictions of Liberty City, Vice City and Los Santos, and the series’ game design. [GTA series panorama](https://zhangmin.name/panoramas/gta-series/)
 - [RSI panorama](https://zhangmin.name/panoramas/recursive-self-improvement/): Chinese interactive field guide to recursive self-improvement, with six conceptual layers, twelve research references, four step-by-step instructional cases, and an illustrative feedback simulator.
 
+- [Benchmark Explorer](https://zhangmin.name/benchmark-explorer/): bilingual AI benchmark selection, methods, adoption evidence and original leaderboards.
 - [Frontier Benchmarks](https://github.com/zhangmin510/frontier-benchmarks): Chinese benchmark explorer covering 23 evaluations of frontier OpenAI and Anthropic models.
 - [2×2 Cube Lab](https://zhangmin.name/cube-guide/): interactive Chinese tutorial with diagrams, formula playback, a draggable 3D cube, quizzes, and local progress tracking.
 - [MeetingCopter](https://github.com/zhangmin510/MeetingCopter): macOS meeting reminder MVP built with Swift 6.

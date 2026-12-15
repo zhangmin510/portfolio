@@ -12,6 +12,18 @@
     ]
   },
   {
+    "slug": "benchmark-explorer",
+    "name": "Benchmark Explorer",
+    "label": "全球 AI 评测导航",
+    "summary": "从任务出发，中英文检索、对比评测基准，查看版本、可用条件、采用证据与原始榜单。",
+    "href": "https://zhangmin.name/benchmark-explorer/",
+    "related": [
+      "eval-quest",
+      "evalfrontier",
+      "evalpapers"
+    ]
+  },
+  {
     "slug": "china-civ",
     "name": "中华舆图",
     "label": "中国文明地图",
