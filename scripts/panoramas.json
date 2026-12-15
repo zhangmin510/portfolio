@@ -1,7 +1,7 @@
 {
   "version": 1,
   "basePath": "/panoramas/",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-15",
   "vendors": [
     {
       "file": "chart.umd.min.js",
@@ -16,6 +16,85 @@
     }
   ],
   "pages": [
+    {
+      "slug": "ai-search-benchmark-paper",
+      "title": "AI 搜索评测论文全景图",
+      "subtitle": "如何找到值得研究的搜索评测问题？",
+      "description": "按题源和时效对比 37 个基准，查找尚未覆盖的维度组合。给 6 个选题调权重，估算样本量，再用 20 项清单检查投稿准备。",
+      "category": "Agent 与搜索",
+      "tags": [
+        "AI 搜索",
+        "Benchmark",
+        "论文选题",
+        "污染",
+        "统计功效",
+        "样本量",
+        "BrowseComp"
+      ],
+      "source": "src/panoramas/ai-search-benchmark-paper.html",
+      "updatedAt": "2026-12-15",
+      "updateSummary": "资料截至 2026-12-08，收录 37 个评测基准和 8 项方法研究，附实验设计、来源和待核实项。",
+      "sourceSha256": "5febd0bff226e05a5dcecc0d3f2d1146d31dc9c634dd577c7bf9f6d17ba0e805"
+    },
+    {
+      "slug": "car-maintenance",
+      "title": "油车保养全景图",
+      "subtitle": "按里程和车龄，下一次保养该查什么、换什么？",
+      "description": "选择用车工况、变速箱和驱动形式，查看下次保养及后续 4 次安排。在里程表中对照 18 个项目的周期和依据。",
+      "category": "生活与成长",
+      "tags": [
+        "燃油车",
+        "机油",
+        "保养手册",
+        "火花塞",
+        "里程",
+        "车龄"
+      ],
+      "source": "src/panoramas/car-maintenance.html",
+      "updatedAt": "2026-12-15",
+      "updateSummary": "原稿资料截至 2026-12-07，补充高里程排期和严苛工况提示。估算结果需对照具体车型手册。",
+      "sourceSha256": "0d522fdc1e6b14939506ba22d8e948ae29aef8f144503cb624dc7f8ad2247c9b"
+    },
+    {
+      "slug": "investment-atlas",
+      "title": "投资全景图",
+      "subtitle": "股票、基金、期权的成本和风险怎么算？",
+      "description": "沿股票、基金和期权三条线梳理投资概念，用虚构案例试算加仓后的平均成本、卖出看跌期权的有效成本和回本所需涨幅。",
+      "category": "市场与产业链",
+      "tags": [
+        "股票",
+        "基金",
+        "期权",
+        "风险管理",
+        "投资学习",
+        "持仓成本"
+      ],
+      "source": "src/panoramas/investment-atlas.html",
+      "updatedAt": "2026-12-15",
+      "updateSummary": "基于 2026-11-30 原稿整理，使用教学示例演示成本与风险，附公开参考资料。",
+      "sourceSha256": "4498d3d67940f084496d28b00acc3b332e0e182a85af98260b2b8db72220d37f"
+    },
+    {
+      "slug": "human-ai-agreement",
+      "title": "人机一致性全景图",
+      "subtitle": "逐条打分有分歧，为什么产品排名仍然接近？",
+      "description": "编辑混淆矩阵，对比 κ、QWK 等指标。模拟 12 个产品的排序，查看显著反转，试用 alt-test 替代检验和 PPI 纠偏。",
+      "category": "评测与可靠性",
+      "tags": [
+        "LLM-as-a-Judge",
+        "人机一致性",
+        "人工标注",
+        "混淆矩阵",
+        "Kappa",
+        "Kendall",
+        "alt-test",
+        "PPI++"
+      ],
+      "source": "src/panoramas/human-ai-agreement.html",
+      "updatedAt": "2026-12-15",
+      "updateSummary": "基于 2026-11-23 原稿整理，附可复制的 Python 复算代码、文献参考与交互实验。",
+      "sourceSha256": "f46b0f8cf54cb95e855a9980b6649eb661a30f1890b7f29db6d704aba6021b83"
+    },
     {
       "slug": "china-us-ai-compute",
       "title": "中美 AI 算力全景",

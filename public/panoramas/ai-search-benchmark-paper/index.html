@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 搜索评测论文全景图</title>
+<meta name="description" content="交互对比 37 个 AI 搜索评测基准与 8 项方法研究，探索选题空白、估算样本量并逐项检查投稿准备。">
+<style>
+/* VOICE 工作文档：研究规划手册，密集、可核查，结论先行
+   IDEA 工程数据手册（datasheet）：钴蓝标题条 + 一格一格精确面板
+   PICTURE 版图散点：题源（构造谜题→真实需求）× 时效（静态→持续刷新），左下拥挤、右上稀疏
+   COLOUR 白 / 深夜蓝底，钴蓝主色，墨色辅助，橙红只标空白与风险
+   TYPE Space Grotesk（本机有则用）+ 系统中文黑体；不外链字体，离线可读
+   LAYOUT 桌面：左结论与指标、右版图；720px 两栏收窄；手机：标题→版图→结论 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mut:light-dark(#555c6e,#9ba4ba);--line:light-dark(#d8ddeb,#262d45);--pale:light-dark(#eef2ff,#121a36);--co:light-dark(#1240e0,#7f98ff);--hot:light-dark(#d63d12,#ff7d4f);--strip:light-dark(#1240e0,#1a3ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:72ch}a{color:var(--co)}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--mut);font-size:15px;margin-bottom:16px}
+.panel{border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--bg)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin:2px 4px 2px 0;white-space:nowrap}
+.scroll,pre{overflow-x:auto}code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:13px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+button,select,input{font:inherit;color:inherit}
+.chip{min-height:40px;padding:6px 12px;border:1px solid var(--line);background:var(--bg);border-radius:99px;cursor:pointer;font-size:14px;margin:0 6px 6px 0}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px;fill:var(--ink)}
+.bar{height:10px;background:var(--pale);border-radius:2px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--co)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);flex:0 0 5.5em;color:var(--mut);font-size:12px}}
+</style>
+<style>
+@media(min-width:900px){
+  body:has(>.portfolio-navigation) .nav{top:44px}
+  html:has(.portfolio-navigation){scroll-padding-top:116px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<!-- portfolio-nav:start --><style>
+.portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
+.portfolio-navigation a,.portfolio-navigation summary{box-sizing:border-box;color:inherit;text-decoration:none;font:inherit;cursor:pointer;letter-spacing:normal}
+.portfolio-navigation>a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;padding:0 5px}
+.portfolio-navigation a:hover{text-decoration:underline;text-underline-offset:4px}
+.portfolio-navigation :focus-visible{outline:2px solid #41836a;outline-offset:3px}
+.portfolio-navigation details{position:relative;margin:0;padding:0;border:0;background:none}
+.portfolio-navigation summary{display:list-item;min-height:40px;align-content:center;white-space:nowrap;padding:0 5px}
+.portfolio-navigation details>div{position:absolute;right:0;top:100%;width:min(300px,calc(100vw - 24px));max-height:65dvh;overflow:auto;padding:14px;background:#fff;color:#34483f;border:1px solid #cad7ce;border-radius:12px;box-shadow:0 12px 36px #172d2626;z-index:10000;text-align:left}
+.portfolio-navigation details a{display:block;padding:9px 10px;min-height:38px;border-radius:5px;white-space:normal}
+.portfolio-navigation details strong{display:block;padding:7px 10px;font-size:11px;color:#65796e}
+.portfolio-navigation[data-placement="page"]{position:sticky;top:0;z-index:10000;justify-content:flex-end;min-height:44px;padding:0 18px;background:#f8fbf8;color:#34483f;border-bottom:1px solid #cad7ce}
+.portfolio-navigation .portfolio-title{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%;font-weight:600}
+@media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
+@media print{.portfolio-navigation{display:none}}
+
+body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
+body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
+body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
+</style><!-- portfolio-nav:end --></head>
+<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">AI 搜索评测论文全景图</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/pstack/">PStack 与 AI 编程工作流全景图</a><a href="https://zhangmin.name/panoramas/search-quality-atlas/">中美搜索产品评测全景图</a><a href="https://zhangmin.name/panoramas/deepseek-harness/">DeepSeek Harness 全景图</a><strong>其他网站</strong><a href="https://zhangmin.name/benchmark-explorer/">Benchmark Explorer</a><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
+
+<style>
+.top{background:var(--strip);color:#fff}
+.top h1{font-size:clamp(28px,4vw,46px);max-width:20em}
+.top p{color:#dfe6ff;max-width:80ch;margin:10px 0 0}
+.asof{font-size:14px;color:#c9d4ff;margin-top:10px}
+.nav{display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--bg);scrollbar-width:thin}
+.nav a{flex:none;padding:8px 10px;font-size:14px;text-decoration:none;color:var(--ink);border-radius:4px;white-space:nowrap}.nav a:hover{background:var(--pale)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .mapcol{order:-1}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:14px 0}
+.kpis div{background:var(--bg);padding:10px 12px}.kpis b{display:block;font:600 clamp(24px,3vw,32px)/1.1 "Space Grotesk",system-ui,sans-serif;color:var(--co)}.kpis span{font-size:13px;color:var(--mut)}
+@media(min-width:900px){.k4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.concl{margin:0;padding-left:20px}.concl li{margin-bottom:8px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin:6px 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#mapfig{min-height:420px}
+@media(max-width:600px){#mapfig{min-height:360px}}
+#detail{margin-top:10px;min-height:96px}
+</style>
+<header class="top band"><div class="wrap">
+<h1>AI 搜索评测论文全景图</h1>
+<p>模型答对一道题，靠的是检索还是记忆？从 37 个基准出发，找出中文口语、时效与成本等维度的研究空白，再设计对照实验、估算样本量，写成一篇可复现的评测论文。</p>
+<div class="asof">截至 2026-12-08 · 37 个基准条目 + 8 篇方法论工作 · 资料出处与未核实项见页尾</div>
+</div></header>
+<nav class="nav" aria-label="章节">
+<a href="#map">版图</a><a href="#sat">饱和与污染</a><a href="#gaps">空白查找</a><a href="#ideas">选题矩阵</a><a href="#influence">影响力自检</a><a href="#design">设计决策</a><a href="#stats">样本量</a><a href="#exp">实验矩阵</a><a href="#paper">论文骨架</a><a href="#release">发布</a><a href="#road">路线图</a><a href="#risks">审稿攻击面</a><a href="#limits">待核实</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="map"><div class="wrap hero">
+<div>
+<h2>核心结论</h2>
+<div class="kpis">
+<div><b>92.2%</b><span>BrowseComp 头部系统自报（2026-07），人类 trainer 2 小时内 29.2%</span></div>
+<div><b>44.5%</b><span>不给搜索工具时，单个模型在 BrowseComp 上的闭卷 pass@4</span></div>
+<div><b>63.2%</b><span>模型发布中重点展示的 benchmark 只被一家厂商使用</span></div>
+<div><b>3,757</b><span>NeurIPS 2026 Evaluations &amp; Datasets 投稿，比 2025 年多 80%</span></div>
+</div>
+<ol class="concl">
+<li><b>短答案深搜已饱和。</b>BrowseComp 发布时 GPT-4o 0.6%、Deep Research 51.5%，约 15 个月后头部自报 92.2%。再出一个“更难的 BrowseComp”，寿命很短。</li>
+<li><b>影响力转向测量科学。</b>LiveBrowseComp 发现现有基准闭卷就能拿到可观分数，新鲜题闭卷低于 2%；BrowseComp-Plus 用固定语料把检索器与 agent 拆开；NeurIPS 把 D&amp;B 赛道改名 E&amp;D，把评测本身当研究对象。</li>
+<li><b>空白在交叉处。</b>按本页标注，同时覆盖“中文 + 真实用户分布 + 时效 + 引文支持度”的现有基准为 0；“口语短 query”和“成本/延迟”两个维度没有任务型基准覆盖。</li>
+<li><b>采纳是碎片化的。</b>要进 model card，需要一个 headline 指标、一条命令跑通的 harness、前沿系统已在榜上。</li>
+<li><b>推荐路线。</b>论点定为“真实分布 × 搜索增益分解”，live + 快照双轨发布。ACL ARR（1/4）、SIGIR（1/21）、ICML（1/22）太近；先 arXiv + leaderboard，主投 NeurIPS 2027 E&amp;D（日期未公布）。</li>
+</ol>
+</div>
+<div class="mapcol">
+<h2>版图：谜题挤在左下，右上稀疏</h2>
+<div class="legend" id="legend"></div>
+<div id="famchips" role="group" aria-label="按家族筛选"></div>
+<div class="fig" id="mapfig"><svg id="mapsvg" role="img" aria-label="基准散点版图"></svg></div>
+<div class="panel" id="detail" aria-live="polite"></div>
+<p class="sub" style="margin-top:8px">坐标是编者按论文描述给出的判断（推断），不是测量值。不选家族即显示全部；点一个点或下表一行查看详情；带橙圈的含中文。</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h3>基准总表 <span class="sub" id="tcount"></span></h3>
+<input id="q" type="search" placeholder="搜索名称、机构、关键词" aria-label="搜索基准" style="width:min(420px,100%);padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin:6px 0 10px;font-size:16px">
+<div class="scroll"><table class="stack" id="btable"><thead><tr><th>名称</th><th>时间</th><th>规模</th><th>环境 / 答案</th><th>关键数字或发现</th><th>状态</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:22px">方法论地基（不上版图，但论文必须引用并回应）</h3>
+<div class="scroll"><table class="stack" id="mtable"><thead><tr><th>工作</th><th>时间 / venue</th><th>对你的论文意味着什么</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#satfig{min-height:330px}
+.hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.hb .bar{height:14px}.hb .bar>i.h{background:var(--hot)}.hb .bar>i.m{background:var(--mut)}
+</style>
+<section class="band" id="sat" style="background:var(--pale)"><div class="wrap">
+<h2>饱和与污染：分数涨得快，一部分来自记忆</h2>
+<p class="sub">曲线：BrowseComp 前沿分数（厂商自报，第三方聚合站整理）。条形：LiveBrowseComp 的“记忆 vs 搜索”拆解。</p>
+<div class="two">
+<div class="panel"><div class="fig" id="satfig"><svg id="satsvg" role="img" aria-label="BrowseComp 前沿分数随时间变化"></svg></div></div>
+<div class="panel">
+<h3>同一模型，拿掉搜索之后（MiniMax M2.5）</h3>
+<div class="hb"><span>BrowseComp 闭卷 pass@4</span><div class="bar"><i class="h" style="width:44.5%"></i></div><span class="num">44.5</span></div>
+<div class="hb"><span>BrowseComp 证据屏蔽</span><div class="bar"><i class="m" style="width:8%"></i></div><span class="num">8.0</span></div>
+<h3 style="margin-top:14px">现有基准 × 模型（24 组）</h3>
+<div class="hb"><span>闭卷 pass@4 平均</span><div class="bar"><i class="h" style="width:38.9%"></i></div><span class="num">38.9</span></div>
+<div class="hb"><span>证据屏蔽平均</span><div class="bar"><i class="m" style="width:6.2%"></i></div><span class="num">6.2</span></div>
+<h3 style="margin-top:14px">LiveBrowseComp（近 90 天事实）</h3>
+<div class="hb"><span>闭卷，所有模型</span><div class="bar"><i class="h" style="width:2%"></i></div><span class="num">&lt;2</span></div>
+<div class="hb"><span>开搜索 avg@4 最高</span><div class="bar"><i style="width:43.2%"></i></div><span class="num">43.2</span></div>
+<p class="sub" style="margin-top:10px">含义：<b>“搜索增益 = 开搜索 − 闭卷”</b>才是搜索能力；只报开搜索分数会把记忆算进去。另一条通道是搜索时污染：检索直接搜到带答案的基准副本（如 HuggingFace 上的数据），HAL 的日志里也看到 agent 去 HuggingFace 找基准。</p>
+</div>
+</div>
+<div class="kpis k4" style="margin-top:18px">
+<div><b>3.86% → 55.9%</b><span>BrowseComp-Plus，BM25 下 Search-R1 vs GPT-5</span></div>
+<div><b>55.9% → 70.1%</b><span>同一 GPT-5，只把检索器换成 Qwen3-Embedding-8B</span></div>
+<div><b>12–14%</b><span>DeepWeb-Bench 错误中检索失败的占比；推导与校准失败超 70%</span></div>
+<div><b>40–80%</b><span>DeepTRACE：各系统引文准确率区间</span></div>
+</div>
+</div></section>
+
+<style>
+.dimrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px;padding:3px 0;cursor:pointer;border-radius:4px}
+.dimrow:hover{background:var(--pale)}.dimrow.gap span:first-child{color:var(--hot);font-weight:600}.dimrow.gap .bar>i{background:var(--hot)}
+#gapres li{margin-bottom:4px}
+.big{font:600 clamp(28px,4vw,40px)/1.1 "Space Grotesk",system-ui,sans-serif}
+</style>
+<section class="band" id="gaps"><div class="wrap">
+<h2>空白查找：单维度都有人做，交叉处是空的</h2>
+<p class="sub">条形：每个评测维度被多少个任务型基准覆盖（橙色 ≤2 个）。筛选：选几个维度，看有没有基准同时覆盖。维度标注是编者根据论文摘要做的判断（推断）。</p>
+<div class="two">
+<div class="panel" id="dimbars"></div>
+<div class="panel">
+<h3>选择必须同时覆盖的维度</h3>
+<div id="dimchips" role="group" aria-label="选择维度"></div>
+<div style="margin:10px 0"><span class="big" id="gapn">0</span> <span id="gaplab">个基准同时覆盖</span></div>
+<ul id="gapres" style="padding-left:18px;margin:0"></ul>
+<p class="sub" id="gapnear" style="margin-top:10px"></p>
+</div>
+</div>
+</div></section>
+
+<style>
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px 18px;margin-bottom:14px}
+.wgrid label{font-size:14px;display:grid;grid-template-columns:minmax(0,1fr) 2.5em;align-items:center;gap:4px}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--co);height:32px}
+.idea{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,9em);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.idea .rk{font:600 22px/1 "Space Grotesk",system-ui;color:var(--co)}.idea.top1 .rk{color:var(--hot)}
+.idea small{color:var(--mut);display:block;font-size:13px}
+@media(max-width:600px){.idea{grid-template-columns:2em minmax(0,1fr)}.idea .sc{grid-column:2}}
+</style>
+<section class="band" id="ideas" style="background:var(--pale)"><div class="wrap">
+<h2>选题矩阵：按你的权重排序</h2>
+<p class="sub">六个候选论点，1–5 分是编者判断（推断）。拖动权重，排序实时变化。“数据适配”衡量现有数据能否用于这个选题。这里假设研究者拥有获授权且已去标识的中文查询样本和时效标签。</p>
+<div class="panel"><div class="wgrid" id="weights"></div><div id="idealist"></div></div>
+<p style="margin-top:12px"><b>推荐组合：</b>以 I2「搜索增益分解」+ I1「排名迁移审计」为一条论点，用 I4「live + 快照双轨中文时效基准」作为载体，I3 的引文审计作为一节分析。一篇论文只立一个 thesis：<i>“现有深搜排名在真实中文需求上是否成立，其中多少来自搜索、多少来自记忆。”</i></p>
+</div></section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px}
+.cgrid label{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:6px 0;cursor:pointer}
+.cgrid input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--co)}
+.cases td:first-child{font-weight:600;white-space:nowrap}
+</style>
+<section class="band" id="influence"><div class="wrap">
+<h2>影响力从哪来：六个先例拆解 + 投稿前自检</h2>
+<div class="scroll"><table class="stack cases"><thead><tr><th>先例</th><th>它做对了什么</th><th>可借的具体做法</th></tr></thead><tbody id="cases"></tbody></table></div>
+<div style="display:flex;align-items:baseline;gap:12px;margin:22px 0 8px;flex-wrap:wrap"><h3 style="margin:0">自检清单</h3><span class="big" id="ckscore">0/20</span><button class="chip" id="ckreset" type="button">清空</button></div>
+<div class="bar" style="height:12px;margin-bottom:14px"><i id="ckbar" style="width:0"></i></div>
+<div class="cgrid" id="checklist" style="grid-template-columns:repeat(auto-fit,minmax(14em,1fr))"></div>
+<p class="sub" style="margin-top:8px">勾选只保存在本浏览器。</p>
+</div></section>
+
+<style>
+.dec{padding:12px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg button{min-height:40px;padding:6px 12px;border:1px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button .rec{font-size:12px;color:var(--hot);margin-left:4px}
+.seg button[aria-pressed=true] .rec{color:var(--bg)}
+#simout h3{margin-top:12px}#simout ul{padding-left:18px;margin:4px 0}
+</style>
+<section class="band" id="design" style="background:var(--pale)"><div class="wrap">
+<h2>设计决策模拟器：每个选择都会带来要还的债</h2>
+<p class="sub">五个关键决策。选一个组合，结果面板随即列出它引入的效度威胁和必须做的缓解。“推荐”标签是本页建议。</p>
+<div class="two">
+<div class="panel" id="decs"></div>
+<div class="panel" id="simout" aria-live="polite"></div>
+</div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.fld input,.fld select{padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;width:100%}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.res div{background:var(--bg);padding:12px}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr)}}.res b{display:block;font:600 clamp(24px,3vw,34px)/1.1 "Space Grotesk",system-ui;color:var(--co)}.res span{font-size:13px;color:var(--mut)}
+.fx{font-size:13px;background:var(--pale);padding:10px;border-radius:6px;margin-top:10px}
+</style>
+<section class="band" id="stats"><div class="wrap">
+<h2>样本量：100 题的基准只能分辨约 ±10 分的差异</h2>
+<p class="sub">审稿人最常问“差异显著吗”。先用这里定题量，再决定配对设计（同一题集上比较两个系统）。</p>
+<div class="calc">
+<div class="panel">
+<div class="fld"><label for="cp">观测准确率 p</label><input id="cp" type="number" step="0.01" min="0.01" max="0.99" value="0.50"></div>
+<div class="fld"><label for="cn">题量 n</label><input id="cn" type="number" step="1" min="10" value="300"></div>
+<div class="fld"><label for="cp1">系统 A 准确率</label><input id="cp1" type="number" step="0.01" min="0.01" max="0.99" value="0.50"></div>
+<div class="fld"><label for="cp2">系统 B 准确率</label><input id="cp2" type="number" step="0.01" min="0.01" max="0.99" value="0.60"></div>
+<div class="fld"><label for="cpsi">配对不一致比例 ψ</label><input id="cpsi" type="number" step="0.01" min="0.01" max="1" value="0.20"></div>
+<div class="fld"><label for="cpow">统计功效</label><select id="cpow"><option value="0.8416212">0.80</option><option value="1.2815516">0.90</option></select></div>
+<p class="sub" style="margin:6px 0 0">α = 0.05 双侧。ψ = 两个系统一对一错的题所占比例，可从 pilot 估计。</p>
+</div>
+<div>
+<div class="res">
+<div><b id="o1">—</b><span>Wilson 95% CI</span></div>
+<div><b id="o2">—</b><span>独立样本：每组所需题量</span></div>
+<div><b id="o3">—</b><span>配对（McNemar）：所需题量</span></div>
+</div>
+<div class="fx">
+<b>公式</b><br>Wilson：(p + z²/2n ± z·√(p(1−p)/n + z²/4n²)) / (1 + z²/n)<br>
+独立两比例：n = [z<sub>α/2</sub>√(2p̄(1−p̄)) + z<sub>β</sub>√(p₁(1−p₁)+p₂(1−p₂))]² / Δ²<br>
+配对 McNemar（Connor 近似）：n = [z<sub>α/2</sub>√ψ + z<sub>β</sub>√(ψ−Δ²)]² / Δ²<br>
+<b>算例</b>：p=0.5，n=300 → [0.444, 0.556]；0.50 vs 0.60、功效 0.8 → 独立 388 题/组，配对 ψ=0.2 → 155 题。
+</div>
+<h3 style="margin-top:14px">现有基准在当前 p 下的分辨率（95% CI 半宽）</h3>
+<div id="resol"></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.mx .M{color:var(--bg);background:var(--co);font-weight:600}
+#mx{min-width:600px}.mx .S{background:var(--pale);color:var(--co);font-weight:600}
+</style>
+<section class="band" id="exp" style="background:var(--pale)"><div class="wrap">
+<h2>实验矩阵：系统 × 条件，必做格决定论文能否立住</h2>
+<p class="sub">M = 必做，S = 建议，— = 可省。每格都报告准确率 + 95% CI、k≥3 次运行的方差、每题美元成本、token、延迟、搜索调用数。</p>
+<div class="scroll"><table class="mx" id="mx" style="background:var(--bg)"></table></div>
+<div class="cgrid" style="margin-top:16px">
+<div class="panel"><h3>必报指标</h3><ul style="padding-left:18px;margin:0;font-size:14px">
+<li>Acc + Wilson CI；pass@k 与 avg@k 分开报</li>
+<li>搜索增益 = Acc<sub>开搜索</sub> − Acc<sub>闭卷</sub></li>
+<li>claim 支持率、引文可达率</li>
+<li>校准：答案置信度 vs 正确率（BrowseComp 原文发现开浏览后校准更差）</li>
+<li>成本前沿：准确率–美元–延迟 Pareto</li>
+<li>排名稳定性：bootstrap Kendall τ 区间</li></ul></div>
+<div class="panel"><h3>必做消融</h3><ul style="padding-left:18px;margin:0;font-size:14px">
+<li>换检索器（BM25 / dense / 商用 API），固定 LLM</li>
+<li>搜索预算（轮数、调用上限）</li>
+<li>推理强度（HAL 发现多数运行中更高推理强度反而降准）</li>
+<li>scaffold 固定 vs 各家原生（排名可靠性只对“模型+scaffold”成立）</li>
+<li>judge 替换（两个不同家族 judge 的一致性）</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.ol{counter-reset:s;list-style:none;padding:0;margin:0}
+.ol li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.5em;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+@media(max-width:600px){.ol li{grid-template-columns:minmax(0,1fr) 3em}.ol li .d{grid-column:1/-1;order:3;color:var(--mut)}}
+.figs li{margin-bottom:6px;font-size:14px}
+</style>
+<section class="band" id="paper"><div class="wrap">
+<h2>论文骨架：一个 thesis，四个 RQ，八张图</h2>
+<div class="two">
+<div>
+<h3>标题与摘要公式</h3>
+<p style="font-size:15px">标题：<b>名称 + 对现有评测的断言</b>，例如“X：搜索智能体在搜索，还是在回忆？”。摘要五句：缺口 → 构建方法 → 规模与质控 → 一个带数字的 headline 发现 → 发布物。</p>
+<h3 style="margin-top:14px">研究问题</h3>
+<ol style="padding-left:20px;font-size:15px;margin:0">
+<li>RQ1：BrowseComp 类排名在真实中文需求分布上是否保持？（rank correlation + CI）</li>
+<li>RQ2：开搜索得分中多少来自记忆？（闭卷 / 证据屏蔽 / 开搜索三档）</li>
+<li>RQ3：引文支持度与用户感知可信是否一致？</li>
+<li>RQ4：准确率–成本–延迟的 Pareto 前沿由谁占据？</li></ol>
+<h3 style="margin-top:14px">篇幅分配（占正文比例，建议）</h3>
+<ul class="ol" id="outline"></ul>
+</div>
+<div class="panel">
+<h3>图表清单</h3>
+<ol class="figs" style="padding-left:20px;margin:0">
+<li><b>图 1 teaser</b>：同一批系统在谜题集 vs 真实集上的排名斜率图（RQ1 一眼看懂）</li>
+<li><b>图 2</b>：构建流水线（日志抽样 → 去标识与改写 → 分层 → 答案核验 → 快照冻结）</li>
+<li><b>图 3</b>：数据分布（意图 × 时效档 × 领域），对照 Search Arena 的意图分布</li>
+<li><b>图 4</b>：主结果，带 CI 的点图 + 成本 Pareto</li>
+<li><b>图 5</b>：搜索增益分解堆叠条（记忆 / 搜索 / 未解）</li>
+<li><b>图 6</b>：judge 与人工一致性（κ 按类别分层）</li>
+<li><b>图 7</b>：错误分类（检索失败 / 推导 / 校准 / 引文不支撑）</li>
+<li><b>图 8</b>：时间衰减：同一系统在不同版本上的分数</li>
+<li><b>表 1</b>：与 10+ 个已有基准的维度对比（✓/✗），直接从本页空白查找的维度生成</li></ol>
+<h3 style="margin-top:14px">附录必备</h3>
+<p style="font-size:14px">Datasheet、eval card、标注指南全文、judge 提示词与版本、每题元数据、隐私处理说明、canary GUID、Limitations 独立成节（ACL 2027 强制要求）。</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="release" style="background:var(--pale)"><div class="wrap">
+<h2>发布与采纳：让前沿实验室“顺手就能报”</h2>
+<div class="cgrid" id="release-grid"></div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:8px 0 10px 18px;font-size:14px}
+.tl li::before{content:"";position:absolute;left:-7px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--co)}
+.tl li.no::before{background:var(--mut)}.tl li.now::before{background:var(--hot)}
+.tl .dt{font-weight:600;white-space:nowrap;margin-right:8px}
+.k{font-size:12px;padding:0 6px;border-radius:99px;border:1px solid var(--line);margin-left:6px;white-space:nowrap;color:var(--mut)}
+</style>
+<section class="band" id="road"><div class="wrap">
+<h2>路线图：一月三个截稿都不赶，五月主投</h2>
+<div class="two">
+<ul class="tl" id="timeline"></ul>
+<div class="panel">
+<h3>venue 取舍</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>venue</th><th>为什么</th></tr></thead><tbody>
+<tr><td data-l="venue"><b>NeurIPS 2027 E&amp;D</b>（主投）</td><td data-l="为什么">2026 年起明确把评测方法、审计、复现当作贡献；投稿 3,757 篇、录用 25.8%，与主会持平</td></tr>
+<tr><td data-l="venue">ACL / EMNLP（ARR）</td><td data-l="为什么">中文与语言现象受众强；需独立 Limitations 节；ARR 按两月一轮，可接 EMNLP 2027</td></tr>
+<tr><td data-l="venue">SIGIR 2027 workshop</td><td data-l="为什么">IR 社区（TREC RAG、BrowseComp-Plus 作者群）最懂检索拆解；7 月 San Jose，天津设卫星会场</td></tr>
+<tr><td data-l="venue">arXiv + leaderboard</td><td data-l="为什么">影响力的实际起点：先让系统入榜，再投稿</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="risks" style="background:var(--pale)"><div class="wrap">
+<h2>审稿攻击面：十个最可能的质疑与预案</h2>
+<div class="scroll"><table class="stack" id="risktable" style="background:var(--bg)"><thead><tr><th>质疑</th><th>预案</th><th>先例 / 依据</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="limits"><div class="wrap">
+<h2>局限与待核实</h2>
+<ul style="padding-left:20px;font-size:15px;max-width:90ch">
+<li>BrowseComp 2026 年分数来自第三方聚合站，底层是厂商自报，配置（并行 agent 数、上下文压缩、工具）各不相同；聚合站之间也不一致（如 BenchLM 页面同时列出不同“榜首”）。只当量级看。</li>
+<li>Deep Research 51.5%、GPT-4o 0.6% 为 BrowseComp 原论文数字，本轮只经二手来源与截断摘录确认。</li>
+<li>版图坐标、维度标注、选题打分均为编者判断（推断），用于结构化讨论，不是测量。</li>
+<li>LiveBrowseComp 摘要写“下降 25–40 分”，正文表格差值约 23–36 分；本页用表格数。该文与 DeepWeb-Bench、GISA 等多为未经同行评审的预印本。</li>
+<li>FreshQA 的记忆污染风险来自既有笔记，本轮未复查原文措辞；CRAG 的会议归属、DeepResearch Bench 的细节未逐篇回到原文核对。</li>
+<li>NeurIPS 2027 日期未公布；SIGIR 2027 全文截稿日来自第三方截稿站，以官网为准。</li>
+<li>部分基准的机构未在摘录中出现，表中写“—”。</li>
+</ul>
+</div></section>
+
+<section class="band" id="sources" style="background:var(--pale)"><div class="wrap">
+<h2>Sources</h2>
+<p class="sub">类型：论文 = 同行评审或会议收录；预印本 = arXiv 未见评审；官方 = 会议或机构官网；聚合 = 第三方汇总厂商自报；厂商自建 = 有利益相关。</p>
+<div class="scroll"><table class="stack" id="srctable" style="background:var(--bg)"><thead><tr><th>来源</th><th>日期</th><th>类型</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store=null;try{store=window.localStorage}catch(e){store=null}
+const sget=(k,d)=>{try{const v=store&&store.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sset=(k,v)=>{try{store&&store.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const S={
+s_bc:['BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents（arXiv 2504.12516）','https://arxiv.org/abs/2504.12516','2025-04','官方'],
+s_bcblog:['OpenAI：BrowseComp 发布页（人类 trainer 解题统计）','https://openai.com/index/browsecomp/','2025-04','官方'],
+s_bcpa:['Parallel：BrowseComp explained（引用原论文基线）','https://parallel.ai/articles/browsecomp-benchmark','2026-10','厂商自建'],
+s_steel:['Steel.dev BrowseComp leaderboard','https://leaderboard.steel.dev/leaderboards/browsecomp','2026-10','聚合'],
+s_benchlm:['BenchLM BrowseComp','https://www.benchlm.ai/benchmarks/browseComp','2026-06','聚合'],
+s_dl:['DataLearner BrowseComp','https://www.datalearner.com/en/benchmarks/browsecomp','2026','聚合'],
+s_bczh:['BrowseComp-ZH（arXiv 2504.19314）','https://arxiv.org/abs/2504.19314','2025-04','预印本'],
+s_bcp:['BrowseComp-Plus（ACL 2026 long）','https://aclanthology.org/2026.acl-long.1023/','2026-07','论文'],
+s_xlbcp:['Cross-Lingual BrowseComp-Plus（arXiv 2606.15345）','https://huggingface.co/papers/2606.15345','2026-06','预印本'],
+s_lbc:['LiveBrowseComp（arXiv 2605.28721）','https://arxiv.org/abs/2605.28721','2026-05','预印本'],
+s_lnb:['LiveNewsBench（ICML 2026, PMLR 306）','https://proceedings.mlr.press/v306/zhang26ej.html','2026','论文'],
+s_lsb:['LiveSearchBench（arXiv 2511.01409）','https://arxiv.org/abs/2511.01409','2025-11','预印本'],
+s_stc:['Search-Time Data Contamination（arXiv 2508.13180）','https://arxiv.org/abs/2508.13180','2025-08','预印本'],
+s_sa:['Search Arena: Analyzing Search-Augmented LLMs（ICLR 2026）','https://arxiv.org/abs/2506.05334','2026-03','论文'],
+s_sa2:['Search Arena ICLR 2026 slides','https://iclr.cc/media/iclr-2026/Slides/10009954.pdf','2026','官方'],
+s_ws:['WideSearch（ICLR 2026）','https://arxiv.org/abs/2508.07999','2025-08','论文'],
+s_dws:['DeepWideSearch（arXiv 2510.20168）','https://arxiv.org/abs/2510.20168','2025-10','预印本'],
+s_gisa:['GISA: General Information-Seeking Assistants（arXiv 2602.08543）','https://arxiv.org/abs/2602.08543','2026-02','预印本'],
+s_dsqa:['DeepSearchQA（arXiv 2601.20975）','https://arxiv.org/abs/2601.20975','2026-01','预印本'],
+s_drb:['Who is the Agent to Blame?（引 DeepResearch Bench 为 ICLR 2026）','https://arxiv.org/abs/2608.24306','2026-08','预印本'],
+s_drb2:['DeepResearch Bench II（arXiv 2601.08536）','https://arxiv.org/abs/2601.08536','2026-01','预印本'],
+s_rr:['ResearchRubrics（arXiv 2511.07685）','https://arxiv.org/abs/2511.07685','2025-11','预印本'],
+s_draco:['DRACO（Perplexity，arXiv 2602.11685）','https://arxiv.org/abs/2602.11685','2026-02','厂商自建'],
+s_deer:['DEER（arXiv 2512.17776）','https://arxiv.org/abs/2512.17776','2025-12','预印本'],
+s_drbench:['DRBench（ICLR 2026）','https://arxiv.org/abs/2510.00172','2026-03','论文'],
+s_dwb:['DeepWeb-Bench（arXiv 2605.21482）','https://arxiv.org/abs/2605.21482','2026-05','预印本'],
+s_miro:['MiroEval（MiroMind，arXiv 2603.28407）','https://arxiv.org/abs/2603.28407','2026-03','厂商自建'],
+s_m2w2:['Mind2Web 2（NeurIPS 2025 D&B）','https://arxiv.org/abs/2506.21506','2025-06','论文'],
+s_lrb:['LiveResearchBench（arXiv 2510.14240）','https://arxiv.org/abs/2510.14240','2025-10','预印本'],
+s_dtrace:['DeepTRACE: Auditing Deep Research AI Systems','https://www.microsoft.com/en-us/research/publication/deeptrace-auditing-deep-research-ai-systems-for-tracking-reliability-across-citations-and-evidence/','2025','预印本'],
+s_cnv:['Cited but Not Verified（arXiv 2605.06635）','https://arxiv.org/abs/2605.06635','2026-05','预印本'],
+s_fx:['FutureX（ICLR 2026）','https://arxiv.org/abs/2508.11987','2025-08','论文'],
+s_daily:['DailyReport（arXiv 2606.12871）','https://arxiv.org/abs/2606.12871','2026-06','预印本'],
+s_pw:['Evaluating the Search Agent in a Parallel World（arXiv 2603.04751）','https://arxiv.org/abs/2603.04751','2026-03','预印本'],
+s_seal:['SealQA（arXiv 2506.01062）','https://arxiv.org/abs/2506.01062','2025-06','预印本'],
+s_sqv:['SimpleQA Verified（Google DeepMind，arXiv 2509.07968）','https://arxiv.org/abs/2509.07968','2025-09','预印本'],
+s_mmsp:['MMSearch-Plus（arXiv 2508.21475）','https://arxiv.org/abs/2508.21475','2025-08','预印本'],
+s_mmbc:['MM-BrowseComp（arXiv 2508.13186）','https://arxiv.org/abs/2508.13186','2025-08','预印本'],
+s_bcv3:['BrowseComp-V3（arXiv 2602.12876）','https://arxiv.org/abs/2602.12876','2026-02','预印本'],
+s_neos:['Neos（列出 BC-VL 399 题、BC-V3 300 题等评测集规模）','https://arxiv.org/abs/2610.17043','2026-10','预印本'],
+s_xb:['xbench：HSG 常青评测介绍','https://www.hsgcap.com/?p=2883','2025','官方'],
+s_xbhf:['xbench DeepSearch-2510 数据集（canary 加密）','https://huggingface.co/datasets/xbench/DeepSearch-2510','2025-10','官方'],
+s_trec:['Overview of the TREC 2025 RAG Track（arXiv 2603.09891）','https://arxiv.org/abs/2603.09891','2026-03','官方'],
+s_nug:['The Great Nugget Recall / AutoNuggetizer（arXiv 2504.15068）','https://arxiv.org/abs/2504.15068','2025-04','预印本'],
+s_hal:['Holistic Agent Leaderboard（ICLR 2026）','https://arxiv.org/abs/2510.11977','2025-10','论文'],
+s_mwm:['Measuring what Matters: Construct Validity in LLM Benchmarks（NeurIPS 2025 D&B）','https://arxiv.org/abs/2511.04703','2025-11','论文'],
+s_rel:['Agent Evaluation Reliability: More Tasks Won’t (Always) Fix An Agent Leaderboard','https://arxiv.org/abs/2610.00651','2026-10','预印本'],
+s_dse:['Deep Research, Shallow Evaluation（arXiv 2603.06942）','https://arxiv.org/abs/2603.06942','2026-03','预印本'],
+s_adopt:['模型发布中的 benchmark 使用分析（arXiv 2605.14164）','https://arxiv.org/abs/2605.14164','2026-05','预印本'],
+s_ecard:['Evaluation Cards（arXiv 2606.09809）','https://arxiv.org/abs/2606.09809','2026-06','预印本'],
+s_synth:['Synthetic vs Authentic Query Distributions in RAG Evaluation（arXiv 2609.14579）','https://arxiv.org/abs/2609.14579','2026-09','预印本'],
+s_ned:['NeurIPS 2026 Evaluations & Datasets Track CFP','https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets','2026-03','官方'],
+s_nedr:['Reflections on the NeurIPS 2026 E&D Track','https://blog.neurips.cc/?p=1823','2026','官方'],
+s_icml:['ICML 2027 Dates','https://icml.cc/Conferences/2027/Dates','2026','官方'],
+s_acl:['ACL 2027 First Call for Papers','https://www.aclweb.org/portal/content/acl-2027-first-call-papers','2026','官方'],
+s_sigir:['SIGIR 2027 截稿（第三方截稿站）','https://mldeadlines.com/conference/sigir-2027/','2026','聚合'],
+s_sigirw:['SIGIR’27 Call for Workshop Proposals','https://www.aclweb.org/portal/node/14631','2026','官方']
+};
+
+const FAM={deep:'深搜短答案',fact:'事实性',qa:'经典 QA / RAG',wide:'广度聚合',report:'深度研究报告',cite:'引文归因',live:'时效 / Live',pref:'真实偏好',mm:'多模态'};
+const GRP={deep:0,fact:0,qa:0,mm:0,wide:1,report:1,cite:1,live:2,pref:3};
+const GCOL=['var(--co)','var(--ink)','var(--hot)','var(--mut)'];
+const GNAME=['短答案 / 深搜 / 多模态','广度 / 报告 / 引文','时效 / Live','真实偏好'];
+const ENV={web:'开放网页',fixed:'固定语料',sim:'模拟环境',static:'静态题集',mixed:'混合'};
+const ANS={short:'短答案',set:'集合 / 表格',report:'长报告',pref:'偏好投票',nugget:'nugget',forecast:'预测'};
+const ST={sat:'饱和',act:'活跃',new:'新兴',risk:'污染风险',ref:'基线'};
+const DIM={acc:'答案正确性',evid:'证据召回',cite:'引文支持度',fresh:'时效',breadth:'广度 / 完整性',process:'过程 / 轨迹',cost:'成本 / 延迟',robust:'噪声 / 冲突',real:'真实用户分布',zh:'中文',oral:'口语短 query',mm:'多模态',human:'人类偏好',repro:'可复现',contam:'抗污染'};
+
+const B=[
+{id:'bc',n:'BrowseComp',fam:'deep',d:'2025-04',org:'OpenAI',sz:'1,266 题',env:'web',ans:'short',key:'逆向构造“难找易验”；人类 trainer 2 小时内解出 29.2%；2026-07 头部自报 92.2%',st:'sat',x:.05,y:.10,lab:1,dims:['acc','evid'],src:['s_bc','s_bcblog','s_steel']},
+{id:'bczh',n:'BrowseComp-ZH',fam:'deep',d:'2025-04',org:'港科大（广州）/ 北大等',sz:'289 题 · 11 领域',env:'web',ans:'short',key:'中文网页生态版；发布时最好成绩为 OpenAI DeepResearch 42.9%',st:'act',x:.11,y:.17,dims:['acc','evid','zh'],src:['s_bczh']},
+{id:'xb',n:'xbench-DeepSearch',fam:'deep',d:'2025-06',org:'红杉中国 xbench',sz:'按版本发布（如 2510）',env:'web',ans:'short',key:'“常青”机制持续换题；数据集带 canary 并加密发布',st:'act',x:.20,y:.50,lab:1,dims:['acc','evid','zh','contam'],src:['s_xb','s_xbhf']},
+{id:'bcp',n:'BrowseComp-Plus',fam:'deep',d:'2025-08',org:'Waterloo 等 · ACL 2026',sz:'约 10 万篇人工核验文档',env:'fixed',ans:'short',key:'BM25 下 Search-R1 3.86% vs GPT-5 55.9%；换 Qwen3-Embedding-8B 后 GPT-5 升至 70.1%',st:'act',x:.09,y:.02,dims:['acc','evid','repro','cite'],src:['s_bcp']},
+{id:'lbc',n:'LiveBrowseComp',fam:'live',d:'2026-05',org:'—',sz:'335 题 · 8 类',env:'web',ans:'short',key:'只用近 90 天事实；闭卷低于 2%；相对 BrowseComp 下降约 23–36 分；人类解出率 31%；存档快照',st:'new',x:.12,y:.78,lab:1,dims:['acc','evid','fresh','contam','repro'],src:['s_lbc']},
+{id:'mhqa',n:'Multi-hop QA 套件',fam:'qa',d:'2018',org:'NQ / TriviaQA / HotpotQA / 2Wiki / MuSiQue',sz:'各数千至数万',env:'static',ans:'short',key:'多数题一次查询或参数知识即可解，难以区分现代搜索 agent',st:'sat',x:.38,y:.04,dims:['acc','evid'],src:['s_ws']},
+{id:'crag',n:'CRAG',fam:'qa',d:'2024',org:'Meta',sz:'—',env:'mixed',ans:'short',key:'RAG 综合基准，被后续工作归入“用检索取新信息”一类',st:'ref',x:.44,y:.12,dims:['acc','evid','fresh'],src:['s_sqv']},
+{id:'trec',n:'TREC RAG 2024/25',fam:'qa',d:'2025',org:'NIST / Waterloo 等',sz:'MS MARCO V2.1 语料 · 2025 年 150+ 提交',env:'fixed',ans:'nugget',key:'2025 改用多句长叙述 query；自动 nugget 评测与人工在 run 级高度一致',st:'act',x:.52,y:.34,lab:1,dims:['acc','evid','cite','repro'],src:['s_trec','s_nug']},
+{id:'fresh',n:'FreshQA',fam:'live',d:'2023',org:'Vu et al.',sz:'—',env:'web',ans:'short',key:'时效类经典基准，依赖人工更新；记忆污染风险需复核',st:'risk',x:.40,y:.42,dims:['acc','fresh'],src:['s_sqv']},
+{id:'sqa',n:'SimpleQA',fam:'fact',d:'2024-10',org:'OpenAI',sz:'—',env:'static',ans:'short',key:'短答案参数事实性，很快成为行业标准；后被指出标签噪声、主题偏置与冗余',st:'risk',x:.25,y:.05,dims:['acc'],src:['s_sqv']},
+{id:'sqv',n:'SimpleQA Verified',fam:'fact',d:'2025-09',org:'Google DeepMind',sz:'1,000 题',env:'static',ans:'short',key:'去重、主题平衡、来源核对后的清洗版；只测参数知识，适合当闭卷对照',st:'act',x:.28,y:.11,dims:['acc'],src:['s_sqv']},
+{id:'seal',n:'SealQA',fam:'fact',d:'2025-06',org:'Virginia Tech',sz:'Seal-0 / Seal-Hard / LongSeal',env:'web',ans:'short',key:'刻意制造冲突、噪声、无用的搜索结果；推理模型易被噪声带偏',st:'risk',x:.22,y:.16,dims:['acc','robust'],src:['s_seal']},
+{id:'mmsp',n:'MMSearch-Plus',fam:'mm',d:'2025-08',org:'港大 / 华为',sz:'311 题',env:'web',ans:'short',key:'必须从图像抽细粒度线索，在检索噪声下交叉核验来源',st:'act',x:.18,y:.04,dims:['mm','acc','robust'],src:['s_mmsp']},
+{id:'mmbc',n:'MM-BrowseComp',fam:'mm',d:'2025-08',org:'字节等',sz:'224 题（扩展版 400）',env:'web',ans:'short',key:'发布时 o3 带工具仅 29.02%',st:'act',x:.04,y:.20,dims:['mm','acc'],src:['s_mmbc','s_neos']},
+{id:'bcv',n:'BrowseComp-VL / V3',fam:'mm',d:'2026-02',org:'—',sz:'399 / 300 题',env:'web',ans:'short',key:'视觉 + 垂直领域 + 可验证，多模态深搜的 BrowseComp 化',st:'act',x:.13,y:.22,dims:['mm','acc'],src:['s_bcv3','s_neos']},
+{id:'ws',n:'WideSearch',fam:'wide',d:'2025-08',org:'字节 Seed · ICLR 2026',sz:'200 题（中英各 100）· 15+ 领域',env:'web',ans:'set',key:'测“量大但不难”的信息收集，题目基于真实用户 query；逐项核对 Item-F1',st:'act',x:.70,y:.08,lab:1,dims:['breadth','acc','zh','real'],src:['s_ws']},
+{id:'dws',n:'DeepWideSearch',fam:'wide',d:'2025-10',org:'—',sz:'—',env:'web',ans:'set',key:'深度 × 广度组合；SOTA agent 平均成功率 2.39%',st:'act',x:.30,y:.20,dims:['breadth','acc'],src:['s_dws']},
+{id:'gisa',n:'GISA',fam:'wide',d:'2026-02',org:'人大',sz:'373 题',env:'web',ans:'set',key:'item / set / list / table 四种答案格式；含 live 子集与完整人类搜索轨迹；最好 19.30% EM',st:'new',x:.70,y:.48,lab:1,dims:['acc','breadth','process','real','contam'],src:['s_gisa']},
+{id:'dsqa',n:'DeepSearchQA',fam:'wide',d:'2026-01',org:'—',sz:'900 题 · 17 领域',env:'web',ans:'set',key:'强调召回型穷举，而非“大海捞针”式精确命中',st:'new',x:.42,y:.20,dims:['breadth','acc'],src:['s_dsqa']},
+{id:'dwb',n:'DeepWeb-Bench',fam:'wide',d:'2026-05',org:'北大',sz:'100 任务 × 64 格 = 6,400 格',env:'web',ans:'set',key:'最高 33.37%（Codex CLI + GPT-5.5）；GPT-5.5 四档评分，人工抽检 κ = 0.82',st:'new',x:.34,y:.06,dims:['acc','breadth','process'],src:['s_dwb']},
+{id:'drb',n:'DeepResearch Bench',fam:'report',d:'2025-06',org:'Du et al. · ICLR 2026',sz:'—',env:'web',ans:'report',key:'报告质量与引文分开打分，深度研究报告类的早期标杆',st:'act',x:.48,y:.18,dims:['acc','cite','breadth'],src:['s_drb']},
+{id:'drb2',n:'DeepResearch Bench II',fam:'report',d:'2026-01',org:'—',sz:'132 任务',env:'web',ans:'report',key:'rubric 从专家报告中抽取；最强系统通过的 rubric 不到 50%',st:'new',x:.57,y:.06,dims:['acc','breadth','evid'],src:['s_drb2']},
+{id:'rr',n:'ResearchRubrics',fam:'report',d:'2025-11',org:'Scale AI',sz:'2,593 条专家 rubric',env:'web',ans:'report',key:'系统比较二元 / 三元判分与 rubric 细度对 judge 的影响',st:'act',x:.53,y:.14,dims:['acc','breadth'],src:['s_rr']},
+{id:'draco',n:'DRACO',fam:'report',d:'2026-02',org:'Perplexity（厂商自建）',sz:'100 任务 · 10 领域 · 40 国来源',env:'web',ans:'report',key:'任务取自生产环境 deep research 的真实用法',st:'new',x:.82,y:.15,lab:1,anc:'r',dims:['acc','breadth','real'],src:['s_draco']},
+{id:'deer',n:'DEER',fam:'report',d:'2025-12',org:'—',sz:'50 任务 · 13 领域',env:'web',ans:'report',key:'7 维 25 子维专家体系，落成 101 条 rubric',st:'act',x:.50,y:.08,dims:['acc','breadth'],src:['s_deer']},
+{id:'drbench',n:'DRBench',fam:'report',d:'2025-10',org:'ServiceNow · ICLR 2026',sz:'100 任务 · 10 领域',env:'sim',ans:'report',key:'企业场景深度研究，评洞见召回与事实性',st:'act',x:.60,y:.02,dims:['acc','evid','cite','repro'],src:['s_drbench']},
+{id:'miro',n:'MiroEval',fam:'report',d:'2026-03',org:'MiroMind（厂商自建）',sz:'含 70 个纯文本任务',env:'web',ans:'report',key:'同时评研究过程与最终报告，含多模态任务；人工核验精度 92.0%',st:'new',x:.46,y:.28,dims:['process','acc','mm'],src:['s_miro']},
+{id:'m2w2',n:'Mind2Web 2',fam:'report',d:'2025-06',org:'OSU · NeurIPS 2025 D&B',sz:'130 任务 · 1000+ 小时人工',env:'web',ans:'report',key:'Agent-as-a-Judge（树状 rubric）同时判正确性与归因；答案随时间变化；含人类表现',st:'act',x:.62,y:.62,lab:1,dims:['acc','cite','fresh','breadth'],src:['s_m2w2']},
+{id:'lrb',n:'LiveResearchBench',fam:'report',d:'2025-10',org:'—',sz:'100 任务',env:'web',ans:'report',key:'专家整理、checklist 校验的动态多面研究任务',st:'act',x:.58,y:.54,dims:['acc','fresh','breadth'],src:['s_lrb']},
+{id:'dtrace',n:'DeepTRACE',fam:'cite',d:'2025',org:'—',sz:'—',env:'web',ans:'report',key:'各系统引文准确率 40–80%；辩论类问题回答高度片面',st:'act',x:.66,y:.12,dims:['cite','robust'],src:['s_dtrace']},
+{id:'cnv',n:'Cited but Not Verified',fam:'cite',d:'2026-05',org:'—',sz:'14 个模型',env:'web',ans:'report',key:'端到端解析引文，查 URL 可达、主题相关、事实一致；judge 经人工校准',st:'new',x:.62,y:.21,dims:['cite'],src:['s_cnv']},
+{id:'lnb',n:'LiveNewsBench',fam:'live',d:'2026-02',org:'Columbia · ICML 2026',sz:'自动生成 + 人工核验测试子集',env:'web',ans:'short',key:'从新闻持续生成新题，把搜索能力和记忆分开；同时提供训练集',st:'new',x:.38,y:.86,lab:1,dims:['acc','fresh','contam'],src:['s_lnb']},
+{id:'lsb',n:'LiveSearchBench',fam:'live',d:'2025-11',org:'—',sz:'—',env:'web',ans:'short',key:'从真实编辑流自动合成题目，并校验时间一致性',st:'act',x:.24,y:.90,dims:['acc','fresh','contam'],src:['s_lsb']},
+{id:'fx',n:'FutureX',fam:'live',d:'2025-08',org:'字节 Seed / 复旦等 · ICLR 2026',sz:'每日更新',env:'web',ans:'forecast',key:'只问结果未知的未来事件，天然无污染；评了 25 个模型 / agent',st:'act',x:.56,y:.98,lab:1,dims:['acc','fresh','contam'],src:['s_fx']},
+{id:'daily',n:'DailyReport',fam:'live',d:'2026-06',org:'中科大 / 美团',sz:'—',env:'web',ans:'report',key:'任务取自微博、Facebook 热门话题与用户评论，面向日常搜索',st:'new',x:.86,y:.80,lab:1,anc:'l',dims:['real','fresh','zh','breadth'],src:['s_daily']},
+{id:'pw',n:'Parallel World',fam:'live',d:'2026-03',org:'—',sz:'—',env:'sim',ans:'short',key:'用模型生成“平行世界”证据；点名静态基准两种失效：难度坍塌与事实漂移',st:'new',x:.07,y:.60,dims:['contam','repro','fresh'],src:['s_pw']},
+{id:'sa',n:'Search Arena',fam:'pref',d:'2025-06',org:'LMArena / UC Berkeley · ICLR 2026',sz:'24,069 对话 · 12,652 票 · 71 种语言',env:'web',ans:'pref',key:'仅 19.3% 是事实查找；用户偏好引用更多的回答，即使引用并不支撑论断',st:'act',x:.95,y:.68,lab:1,anc:'l',dims:['human','real','cite'],src:['s_sa','s_sa2']}
+];
+
+const M=[
+['Measuring what Matters','2025-11 · NeurIPS 2025 D&B','29 位专家审查 445 个 LLM benchmark，构念效度普遍薄弱；给出 8 条建议和清单。引言里先定义“测什么、不测什么”。','s_mwm'],
+['Holistic Agent Leaderboard','2025-10 · ICLR 2026','21,730 次 rollout、约 4 万美元；多数运行中更高推理强度反而降准；日志里发现 agent 去 HuggingFace 搜基准。必须报成本、看日志。','s_hal'],
+['Search-Time Contamination','2025-08','检索直接命中含原题与答案的页面（如 HuggingFace）。搜索工具要屏蔽泄露源，并抽查轨迹。','s_stc'],
+['Agent Evaluation Reliability','2026-10','用 G-theory 分解方差：“模型+scaffold”排名很可靠（Eρ² 0.935–0.994），底层模型排名弱得多（0.148–0.841）。论文要说清结论是关于系统还是关于模型。','s_rel'],
+['Deep Research, Shallow Evaluation','2026-03','批评长文评测的元评测只看与人类总体偏好是否一致。judge 验证要分维度、分类别。','s_dse'],
+['Benchmark 使用碎片化分析','2026-05','重点展示的 benchmark 63.2% 只被一家厂商用，38.5% 只出现在一次发布里；真正普及的只有 GPQA Diamond、LiveCodeBench、AIME 2025 等少数。','s_adopt'],
+['Evaluation Cards','2026-06','汇总 5,816 个模型、635 个 benchmark、101,843 条结果，发现报告字段普遍缺失。发布时附 eval card。','s_ecard'],
+['NeurIPS 2026 E&D 赛道','2026','D&B 更名 E&D，评测方法、审计、复现、负结果都算贡献；3,757 篇投稿，录用 970 篇（25.8%）。','s_ned']
+];
+
+/* ---------- map ---------- */
+let fam=new Set();let sel='lbc';
+const visible=b=>!fam.size||fam.has(b.fam);
+$('#legend').innerHTML=GNAME.map((g,i)=>`<span><i style="background:${GCOL[i]}"></i>${g}</span>`).join('')+'<span><i style="background:none;border:2px solid var(--hot)"></i>含中文</span>';
+function chips(){$('#famchips').innerHTML=Object.entries(FAM).map(([k,v])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${fam.has(k)}">${v}</button>`).join('')}
+chips();
+$('#famchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.f;fam.has(k)?fam.delete(k):fam.add(k);chips();drawMap();table()});
+const svg=$('#mapsvg');
+function drawMap(){
+const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+const nar=W<520;const m={l:nar?24:30,r:12,t:12,b:nar?38:42};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+const X=v=>m.l+v*iw,Y=v=>m.t+(1-v)*ih;
+const crowd=B.filter(b=>b.x<.4&&b.y<.25).length;
+const sparse=B.filter(b=>b.x>.7&&b.y>.6);const auto=sparse.filter(b=>b.ans==='short'||b.ans==='set').length;
+let s='';
+s+=`<rect x="${X(0)}" y="${Y(.26)}" width="${X(.4)-X(0)}" height="${Y(0)-Y(.26)}" fill="var(--pale)" stroke="var(--line)"/>`;
+s+=`<rect x="${X(.7)}" y="${Y(1)}" width="${X(1)-X(.7)}" height="${Y(.6)-Y(1)}" fill="none" stroke="var(--hot)" stroke-dasharray="5 4"/>`;
+s+=`<text x="${X(.4)}" y="${Y(.26)-6}" text-anchor="end" style="fill:var(--mut)">拥挤区 ${crowd} 个</text>`;
+s+=`<text x="${X(1)-6}" y="${Y(1)+16}" text-anchor="end" style="fill:var(--hot)">${nar?'稀疏区 · 可判分 '+auto:'稀疏区：可自动判分 '+auto+' 个'}</text>`;
+s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(0)}" stroke="var(--ink)"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(1)}" stroke="var(--ink)"/>`;
+s+=`<text x="${X(0)}" y="${H-10}">${nar?'构造谜题':'题源：构造谜题'}</text><text x="${X(1)}" y="${H-10}" text-anchor="end">${nar?'真实需求 →':'真实用户需求 →'}</text>`;
+s+=`<text transform="translate(${m.l-10},${Y(0)}) rotate(-90)" style="font-size:13px">${nar?'静态 → 刷新':'时效：静态 → 持续刷新'}</text>`;
+B.filter(visible).forEach(b=>{const cx=X(b.x),cy=Y(b.y),g=GRP[b.fam],on=b.id===sel,r=on?9:6.5;
+const fill=g===3?'var(--bg)':GCOL[g];const stroke=g===3?'var(--ink)':'var(--bg)';
+s+=`<g data-id="${b.id}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(b.n)}">`;
+s+=`<circle cx="${cx}" cy="${cy}" r="18" fill="transparent"/>`;
+if(b.dims.includes('zh'))s+=`<circle cx="${cx}" cy="${cy}" r="${r+3.5}" fill="none" stroke="var(--hot)" stroke-width="2"/>`;
+s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${on?'var(--hot)':stroke}" stroke-width="${on?3:1.5}"/>`;
+if((b.lab&&!nar)||on){const left=b.anc==='l'||(b.anc!=='r'&&b.x>.75);s+=`<text x="${cx+(left?-11:11)}" y="${cy+4}" text-anchor="${left?'end':'start'}" style="font-weight:${on?700:400}">${esc(b.n)}</text>`}
+s+='</g>'});
+svg.innerHTML=s}
+const ro1=new ResizeObserver(drawMap);ro1.observe(svg);
+function pick(id){sel=id;drawMap();detail();document.querySelectorAll('#btable tr[data-id]').forEach(r=>r.style.background=r.dataset.id===id?'var(--pale)':'')}
+svg.addEventListener('click',e=>{const g=e.target.closest('g[data-id]');if(g)pick(g.dataset.id)});
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('g[data-id]');if(g){e.preventDefault();pick(g.dataset.id)}}});
+function srcLinks(arr){return arr.map(k=>`<a href="${S[k][1]}">${esc(S[k][0].split('（')[0])}</a>`).join(' · ')}
+function detail(){const b=B.find(x=>x.id===sel);if(!b)return;
+$('#detail').innerHTML=`<h3>${esc(b.n)} <span class="tag">${ST[b.st]}</span><span class="tag">${FAM[b.fam]}</span></h3><p style="font-size:14px;margin:0 0 6px">${esc(b.org)} · ${b.d} · ${esc(b.sz)} · ${ENV[b.env]} · ${ANS[b.ans]}</p><p style="font-size:15px;margin:0 0 6px">${esc(b.key)}</p><div>${b.dims.map(d=>`<span class="tag">${DIM[d]}</span>`).join('')}</div><p style="font-size:13px;margin:6px 0 0">来源：${srcLinks(b.src)}</p>`}
+
+/* ---------- table ---------- */
+function table(){const q=$('#q').value.trim().toLowerCase();
+const rows=B.filter(visible).filter(b=>!q||(b.n+b.org+b.key+FAM[b.fam]).toLowerCase().includes(q)).sort((a,b)=>a.d<b.d?1:-1);
+$('#tcount').textContent=`${rows.length} / ${B.length}`;
+$('#btable tbody').innerHTML=rows.map(b=>`<tr data-id="${b.id}" style="cursor:pointer${b.id===sel?';background:var(--pale)':''}"><td data-l="名称"><b>${esc(b.n)}</b><br><span class="sub" style="font-size:13px">${esc(b.org)}</span></td><td data-l="时间" class="num" style="text-align:left">${b.d}</td><td data-l="规模">${esc(b.sz)}</td><td data-l="环境 / 答案">${ENV[b.env]} / ${ANS[b.ans]}</td><td data-l="关键">${esc(b.key)}</td><td data-l="状态"><span class="tag" style="${b.st==='risk'||b.st==='sat'?'border-color:var(--hot);color:var(--hot)':''}">${ST[b.st]}</span></td></tr>`).join('')||'<tr><td colspan="6">没有匹配的基准。</td></tr>'}
+$('#q').addEventListener('input',table);
+$('#btable').addEventListener('click',e=>{const r=e.target.closest('tr[data-id]');if(r){pick(r.dataset.id);document.getElementById('mapfig').scrollIntoView({block:'center',behavior:'smooth'})}});
+$('#mtable tbody').innerHTML=M.map(r=>`<tr><td data-l="工作"><a href="${S[r[3]][1]}"><b>${esc(r[0])}</b></a></td><td data-l="时间">${esc(r[1])}</td><td data-l="意味着">${esc(r[2])}</td></tr>`).join('');
+
+/* ---------- saturation chart ---------- */
+const P=[['2025-04',0.6,'GPT-4o','base'],['2025-04',51.5,'OpenAI Deep Research','f'],['2026-02',84.0,'Claude Opus 4.6','f'],['2026-04',90.1,'GPT-5.5 Pro','f'],['2026-07',92.2,'GPT-5.6 Sol Ultra（4 agent 并行）','f']];
+const ssv=$('#satsvg');
+function drawSat(){const W=ssv.clientWidth,H=ssv.clientHeight;if(!W||!H)return;const nar=W<520;
+const m={l:40,r:nar?14:20,t:28,b:34};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+const t=d=>{const[y,mo]=d.split('-').map(Number);return y*12+mo};const t0=t('2025-03'),t1=t('2026-09');
+const X=d=>m.l+(t(d)-t0)/(t1-t0)*iw,Y=v=>m.t+(1-v/100)*ih;let s='';
+[0,25,50,75,100].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" style="fill:var(--mut)">${v}</text>`});
+['2025-04','2025-10','2026-04'].forEach(d=>{s+=`<text x="${X(d)}" y="${H-10}" text-anchor="middle" style="fill:var(--mut)">${d}</text>`});
+s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(29.2)}" y2="${Y(29.2)}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${W-m.r}" y="${Y(29.2)-6}" text-anchor="end">人类 trainer 2 小时内 29.2%</text>`;
+const f=P.filter(p=>p[3]==='f');s+=`<polyline fill="none" stroke="var(--co)" stroke-width="3" points="${f.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
+P.forEach((p,i)=>{const last=i===P.length-1;s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${last?6:4.5}" fill="${last?'var(--hot)':p[3]==='f'?'var(--co)':'var(--mut)'}"/>`;
+const lbl=nar?`${p[1]}%`:`${p[1]}% ${p[2]}`;const anchor=last?'end':'start';const dx=last?-10:8;const dy=p[1]<5?-8:(last?-10:14);
+s+=`<text x="${X(p[0])+dx}" y="${Y(p[1])+dy}" text-anchor="${anchor}" style="${last?'font-weight:700':''}">${esc(lbl)}</text>`});
+s+=`<text x="${m.l}" y="16" style="font-weight:600">BrowseComp 前沿准确率（%）</text>`;
+ssv.innerHTML=s}
+const ro2=new ResizeObserver(drawSat);ro2.observe(ssv);
+
+/* ---------- gaps ---------- */
+const cov={};Object.keys(DIM).forEach(d=>cov[d]=B.filter(b=>b.dims.includes(d)).length);
+const maxc=Math.max(...Object.values(cov));
+let dsel=new Set(['zh','real','fresh','cite']);
+function gaps(){
+$('#dimbars').innerHTML='<h3>维度覆盖数（点一行加入筛选）</h3>'+Object.keys(DIM).sort((a,b)=>cov[a]-cov[b]).map(d=>`<div class="dimrow${cov[d]<=2?' gap':''}" data-d="${d}" role="button" tabindex="0"><span>${DIM[d]}</span><div class="bar"><i style="width:${cov[d]/maxc*100}%"></i></div><span class="num">${cov[d]}</span></div>`).join('')+'<p class="sub" style="margin:8px 0 0">成本 / 延迟在 HAL 这类排行榜层面有人做，但没有搜索任务基准把它作为一等指标。</p>';
+$('#dimchips').innerHTML=Object.entries(DIM).map(([k,v])=>`<button class="chip" type="button" data-d="${k}" aria-pressed="${dsel.has(k)}">${v}</button>`).join('');
+const need=[...dsel];const hit=need.length?B.filter(b=>need.every(d=>b.dims.includes(d))):[];
+$('#gapn').textContent=hit.length;$('#gapn').style.color=hit.length?'var(--co)':'var(--hot)';
+$('#gaplab').textContent=need.length?`个基准同时覆盖这 ${need.length} 个维度`:'（未选维度）';
+$('#gapres').innerHTML=hit.map(b=>`<li><a href="#map" data-id="${b.id}">${esc(b.n)}</a> · ${esc(b.d)}</li>`).join('')||(need.length?'<li style="color:var(--hot)">空白：没有现有基准同时覆盖。这就是可以占位的交叉点。</li>':'');
+if(need.length>1){const near=B.map(b=>[b,need.filter(d=>b.dims.includes(d)).length]).filter(x=>x[1]===need.length-1);$('#gapnear').innerHTML=near.length?'差一个维度就覆盖的：'+near.map(([b])=>`${esc(b.n)}（缺 ${need.filter(d=>!b.dims.includes(d)).map(d=>DIM[d]).join('、')}）`).join('；'):''}else $('#gapnear').textContent='';
+}
+gaps();
+$('#dimchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;dsel.has(d)?dsel.delete(d):dsel.add(d);gaps()});
+const addDim=e=>{const r=e.target.closest('.dimrow');if(!r)return;dsel.add(r.dataset.d);gaps()};
+$('#dimbars').addEventListener('click',addDim);$('#dimbars').addEventListener('keydown',e=>{if(e.key==='Enter')addDim(e)});
+$('#gapres').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a){fam=new Set();chips();pick(a.dataset.id);table()}});
+
+/* ---------- ideas ---------- */
+const CR=[['nov','新颖度',25],['life','抗饱和寿命',20],['adopt','被采纳潜力',20],['feas','5 个月可行性',15],['fit','数据适配',15],['risk','审稿风险低',5]];
+const ID=[
+['I1','排名迁移审计：谜题分布 vs 真实中文需求','同一批系统在 BrowseComp 类题与真实日志抽样题上的排名是否一致；契合 E&D 的“评测即研究对象”。风险：日志隐私与许可。',{nov:5,life:4,adopt:3,feas:3,fit:5,risk:3}],
+['I2','搜索增益分解协议','每题跑闭卷 / 证据屏蔽 / 固定语料 / 开放网页四档，报告“搜索增益”而非裸分。LiveBrowseComp 证明了问题存在，但没给通用协议。',{nov:4,life:5,adopt:4,feas:4,fit:4,risk:4}],
+['I3','引文支持度审计：感知可信 vs 实际可信','claim 级支持标注 + 用户偏好，检验 Search Arena 的发现在中文是否成立；补中文 ALCE 类空白。',{nov:3,life:4,adopt:3,feas:3,fit:4,risk:3}],
+['I4','live + 快照双轨中文时效基准','按 T0–T3 时效分档，按 YYMM 版本刷新，每版冻结语料快照。',{nov:3,life:5,adopt:4,feas:3,fit:5,risk:3}],
+['I5','成本感知 Pareto 排行','准确率–美元–延迟三维前沿，含 Baidu / Serper / Brave / Tavily 作为后端的对照；最快能做完。',{nov:3,life:3,adopt:3,feas:5,fit:4,risk:4}],
+['I6','“更难的 BrowseComp-X”（反例）','只提难度：发布即被追平，参照 BrowseComp 约 15 个月从 51.5% 到 92.2%。',{nov:1,life:1,adopt:3,feas:4,fit:2,risk:2}]
+];
+const savedWeights=sget('aisb-w',null);
+const W8=Object.fromEntries(CR.map(([id,,initial])=>{
+  const value=savedWeights?.[id];
+  return [id, Number.isFinite(value)&&value>=0&&value<=50 ? value : initial];
+}));
+$('#weights').innerHTML=CR.map(c=>`<label for="w-${c[0]}"><span>${c[1]}</span><b class="num" id="wv-${c[0]}">${W8[c[0]]}</b><input type="range" id="w-${c[0]}" min="0" max="50" step="5" value="${W8[c[0]]}"></label>`).join('');
+function ideas(){const tot=CR.reduce((a,c)=>a+W8[c[0]],0)||1;
+const sc=ID.map(i=>[i,CR.reduce((a,c)=>a+W8[c[0]]*i[3][c[0]],0)/tot]).sort((a,b)=>b[1]-a[1]);
+$('#idealist').innerHTML=sc.map(([i,v],k)=>`<div class="idea${k===0?' top1':''}"><span class="rk">${k+1}</span><div><b>${i[0]} · ${esc(i[1])}</b><small>${esc(i[2])}</small><small>${CR.map(c=>`${c[1]} ${i[3][c[0]]}`).join(' · ')}</small></div><div class="sc"><b class="num" style="font-size:20px">${v.toFixed(2)}</b><div class="bar"><i style="width:${v/5*100}%;${k===0?'background:var(--hot)':''}"></i></div></div></div>`).join('')}
+ideas();
+$('#weights').addEventListener('input',e=>{const id=e.target.id.replace('w-','');W8[id]=+e.target.value;$('#wv-'+id).textContent=e.target.value;sset('aisb-w',W8);ideas()});
+
+/* ---------- influence ---------- */
+const CASES=[
+['BrowseComp','难找易验：短答案让判分便宜可靠；发布即附 simple-evals 代码','逆向构造 + 三道难度检查（模型解不出、搜索首页找不到、他人 10 分钟解不出）；数据 XOR 加密 + canary GUID','s_bc'],
+['BrowseComp-Plus','把“谁的功劳”拆开：同一 agent 换检索器，分数差一截','固定语料 + 人工核验证据 + 难负例；检索器与 agent 两张榜','s_bcp'],
+['Search Arena','真实用户、规模大、全开源；给出反直觉发现','开放 24K 对话与完整轨迹；用偏好数据揭示“引用多 ≠ 引用对”','s_sa'],
+['Mind2Web 2','任务真实且长程；评测方法本身是贡献','Agent-as-a-Judge + 树状 rubric，同时判正确性与归因；报告人类表现','s_m2w2'],
+['LiveBrowseComp','直接挑战现有基准的效度','闭卷 / 证据屏蔽对照把“记忆”量化；存档快照保可复现','s_lbc'],
+['xbench','常青机制让榜单持续有新闻','按版本号刷新题目（如 2510）；数据加密 + canary 声明','s_xbhf']];
+$('#cases').innerHTML=CASES.map(c=>`<tr><td data-l="先例"><a href="${S[c[3]][1]}">${esc(c[0])}</a></td><td data-l="做对了">${esc(c[1])}</td><td data-l="可借">${esc(c[2])}</td></tr>`).join('');
+const CK=[['效度',[['v1','引言第一段定义构念：测什么、明确不测什么'],['v2','题目分布对标真实使用，并公布与真实分布的差距'],['v3','人类基线，写明时间预算与工具'],['v4','答案唯一性审计（逆向构造题的多解风险）']]],
+['可靠性',[['r1','每个数字带 95% CI，k≥3 次运行报方差'],['r2','用功效分析定题量（见下方计算器）'],['r3','judge 与人工一致性 κ ≥ 0.75，按类别分层报告'],['r4','排名稳定性：bootstrap 区间或 G-theory']]],
+['抗污染',[['c1','canary GUID + 加密发布'],['c2','保留私有 held-out 子集'],['c3','闭卷 / 证据屏蔽对照，报告搜索增益'],['c4','搜索工具屏蔽 HuggingFace、GitHub 等泄露源，并抽查轨迹']]],
+['可复现',[['p1','每个版本冻结语料快照与检索日志'],['p2','一条命令跑通的 harness，公开 scaffold、工具、预算配置'],['p3','报告每题美元成本、token、延迟'],['p4','版本号 + 公开更新节奏']]],
+['采纳',[['a1','一个 headline 指标，适合放进 model card 的一行'],['a2','发布当天榜上已有 ≥10 个前沿与开源系统'],['a3','提前联系 ≥1 家前沿实验室或开源模型团队'],['a4','许可与隐私合规：真实日志去标识化、表层改写、法务审批']]]];
+let ck=sget('aisb-ck',{})||{};
+function cklist(){$('#checklist').innerHTML=CK.map(([g,items])=>`<div class="panel"><h3>${g}</h3>${items.map(([id,t])=>`<label for="ck-${id}"><input type="checkbox" id="ck-${id}" data-k="${id}" ${ck[id]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>`).join('');score()}
+function score(){const n=CK.reduce((a,g)=>a+g[1].length,0),d=Object.values(ck).filter(Boolean).length;$('#ckscore').textContent=`${d}/${n}`;$('#ckbar').style.width=(d/n*100)+'%'}
+cklist();
+$('#checklist').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;sset('aisb-ck',ck);score()});
+$('#ckreset').addEventListener('click',()=>{ck={};sset('aisb-ck',ck);cklist()});
+
+/* ---------- design simulator ---------- */
+const DEC=[
+['env','评测环境',[
+['web','开放网页',0,'贴近真实使用','结果随时间漂移、不可复现；搜索时污染','记录检索日志与时间戳；屏蔽泄露域名；k≥3 次运行','BrowseComp、Mind2Web 2'],
+['fixed','固定语料',0,'可复现，可单独评检索器','语料与真实网页偏离；构建成本高','人工核验证据文档 + 挖难负例','BrowseComp-Plus、TREC RAG'],
+['sim','模拟世界',0,'无污染，可无限生成','生态效度存疑，生成器带偏差','抽真实网页子集做相关性校验','Parallel World、DRBench'],
+['dual','双轨：开放网页 + 每版快照',1,'主榜贴近真实，快照保复现','成本最高，两套 harness 要维护','快照与开放网页分数分开报，算两者相关','LiveBrowseComp（存档快照）']]],
+['src','题目来源',[
+['inv','逆向构造谜题',0,'难，答案易验','题目不自然，与真实需求偏离；多解风险','多人独立求解查唯一性；声明不代表真实分布','BrowseComp'],
+['exp','专家撰写',0,'质量高','贵、规模小、带专家偏好','多专家交叉审；公布专家背景','Mind2Web 2、DeepResearch Bench II'],
+['log','真实日志抽样（构造题 ≤40%）',1,'生态效度最高','隐私与许可；答案难定；长尾稀疏','去标识 + 表层改写；分层抽样；法务审批','WideSearch、Search Arena'],
+['auto','自动生成（新闻 / 编辑流）',0,'可持续刷新，规模大','题型单一、模板痕迹','人工核验子集；题型多样性统计','LiveNewsBench、LiveSearchBench']]],
+['ans','答案形态',[
+['short','短答案',0,'判分便宜可靠','只测“找到”，不测综合','配合广度或引文子任务','SimpleQA、BrowseComp'],
+['set','集合 / 表格',0,'测广度，可逐项核验','实体对齐与归一化难','写清归一化规则并开源判分脚本','WideSearch、GISA'],
+['rep','长报告 + rubric',0,'贴近 deep research','judge 方差大，rubric 质量决定上限','rubric 来自专家材料；报告 judge 方差','DeepResearch Bench II、ResearchRubrics'],
+['mix','短答案 / 集合为主 + claim 级引文轨',1,'主指标稳，同时测“可信”','claim 抽取与支持判定需单独校准','claim 支持 judge 单独做人工一致性','DeepTRACE、Mind2Web 2']]],
+['judge','判分方式',[
+['rule','规则 / EM',0,'最稳，零 judge 偏差','只适用于短答案','同义答案表 + 数值容差','BrowseComp（数值给小容差）'],
+['llm','LLM judge + 人工校准',1,'可扩展，覆盖开放答案','位置、冗长、自偏好偏差','κ ≥ 0.75；换家族 judge 复核；分类别报告','DeepWeb-Bench（κ = 0.82）'],
+['agent','Agent-as-a-Judge',0,'能核验时变答案与引文','贵，judge 本身需要元评测','按维度做元评测，而非只看总体偏好','Mind2Web 2'],
+['human','人工',0,'金标准','贵，难持续','只用于校准与子集','Search Arena']]],
+['upd','更新节奏',[
+['static','静态一次性',0,'简单，便于比较','寿命短：难度坍塌、事实漂移','—','多数 2024 年前基准'],
+['ver','按版本刷新（YYMM）',1,'抗污染，旧版仍可复现','跨版本可比性需锚题','每版保留 10–20% 锚题做等值','xbench（2510 版）'],
+['live','持续 live',0,'最抗污染','跨时间不可比','锚题 + 时间加权报告','FutureX、LiveNewsBench']]]];
+let choice=Object.fromEntries(DEC.map(d=>[d[0],d[2].find(o=>o[2])[0]]));
+function decs(){$('#decs').innerHTML=DEC.map(([k,t,opts])=>`<div class="dec"><b>${t}</b><div class="seg" role="group" aria-label="${t}">${opts.map(o=>`<button type="button" data-k="${k}" data-v="${o[0]}" aria-pressed="${choice[k]===o[0]}">${esc(o[1])}${o[2]?'<span class="rec">推荐</span>':''}</button>`).join('')}</div></div>`).join('');
+const ch=DEC.map(([k,t,opts])=>[t,opts.find(o=>o[0]===choice[k])]);const rec=ch.filter(c=>c[1][2]).length;
+$('#simout').innerHTML=`<p><span class="big" style="color:${rec===DEC.length?'var(--co)':'var(--hot)'}">${rec}/${DEC.length}</span> 项与推荐一致</p><h3>得到</h3><ul>${ch.map(c=>`<li><b>${c[0]}</b>：${esc(c[1][3])}</li>`).join('')}</ul><h3 style="color:var(--hot)">引入的威胁</h3><ul>${ch.map(c=>`<li>${esc(c[1][4])}</li>`).join('')}</ul><h3>必须做的缓解</h3><ul>${ch.filter(c=>c[1][5]!=='—').map(c=>`<li>${esc(c[1][5])}</li>`).join('')}</ul><h3>先例</h3><p style="font-size:14px">${ch.map(c=>esc(c[1][6])).join('；')}</p>`}
+decs();
+$('#decs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;choice[b.dataset.k]=b.dataset.v;decs()});
+
+/* ---------- stats ---------- */
+const z=1.959964;
+function wilson(p,n){const z2=z*z,den=1+z2/n,c=(p+z2/(2*n))/den,h=z*Math.sqrt(p*(1-p)/n+z2/(4*n*n))/den;return[c-h,c+h]}
+function nUnpaired(p1,p2,zb){const pb=(p1+p2)/2,d=Math.abs(p2-p1);return Math.ceil((z*Math.sqrt(2*pb*(1-pb))+zb*Math.sqrt(p1*(1-p1)+p2*(1-p2)))**2/(d*d))}
+function nPaired(psi,d,zb){if(psi<=d*d)return NaN;return Math.ceil((z*Math.sqrt(psi)+zb*Math.sqrt(psi-d*d))**2/(d*d))}
+const SIZES=[['DeepWeb-Bench',100],['WideSearch',200],['BrowseComp-ZH',289],['LiveBrowseComp',335],['GISA',373],['DeepSearchQA',900],['BrowseComp',1266]];
+function calc(){const p=+$('#cp').value,n=+$('#cn').value,p1=+$('#cp1').value,p2=+$('#cp2').value,psi=+$('#cpsi').value,zb=+$('#cpow').value;
+const ok=p>0&&p<1&&Number.isInteger(n)&&n>=10;if(ok){const[a,b]=wilson(p,n);$('#o1').textContent=`${a.toFixed(3)}–${b.toFixed(3)}`}else $('#o1').textContent='—';
+const nu=(p1>0&&p1<1&&p2>0&&p2<1&&p1!==p2)?nUnpaired(p1,p2,zb):NaN;$('#o2').textContent=isFinite(nu)?nu.toLocaleString():'—';
+const delta=Math.abs(p2-p1), maxPsi=Math.min(p1+p2,2-p1-p2);
+const np=Number.isFinite(nu)&&psi>=delta-1e-12&&psi<=maxPsi+1e-12?nPaired(psi,delta,zb):NaN;
+$('#o3').textContent=isFinite(np)?np.toLocaleString():Number.isFinite(nu)?('ψ 范围 '+delta.toFixed(2)+'–'+maxPsi.toFixed(2)):'—';
+const pp=ok?p:.5;const hw=SIZES.map(([nm,k])=>{const[a,b]=wilson(pp,k);return[nm,k,(b-a)/2]});const mx=Math.max(...hw.map(h=>h[2]));
+$('#resol').innerHTML=hw.map(([nm,k,h])=>`<div class="hb"><span>${nm}（${k.toLocaleString()}）</span><div class="bar"><i style="width:${h/mx*100}%"></i></div><span class="num">±${(h*100).toFixed(1)}</span></div>`).join('')}
+['#cp','#cn','#cp1','#cp2','#cpsi','#cpow'].forEach(s=>$(s).addEventListener('input',calc));calc();
+
+/* ---------- experiment matrix ---------- */
+const CON=['闭卷','证据屏蔽','固定语料 · BM25','固定语料 · dense','开放网页'];
+const SYS=[['前沿闭源模型 + 原生搜索（3–4 家）','MMMMM'],['商用 AI 搜索 / Deep Research 产品（中外各 2–3 个）','S———M'],['开源权重模型 + 统一 scaffold（≥5 个）','MMMMM'],['训练型搜索 agent（Search-R1 类小模型）','S—MMS'],['搜索 API 后端对照（Baidu / Serper / Brave / Tavily）× 固定 LLM','————M'],['人类基线（限时，可用通用搜索）','————M']];
+$('#mx').innerHTML=`<thead><tr><th>系统组</th>${CON.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${SYS.map(([s,c])=>`<tr><td>${esc(s)}</td>${[...c].map(x=>`<td class="${x==='M'?'M':x==='S'?'S':''}">${x}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+/* ---------- outline ---------- */
+const OUT=[['1 引言 + teaser 图','缺口、thesis、三个贡献、headline 数字',12],['2 相关工作 + 对比表','按本页家族组织，表 1 维度对比',8],['3 构念与设计','测什么、不测什么；五个设计决策及理由',15],['4 构建与质控','抽样、改写、答案核验、快照、隐私',15],['5 评测协议','四档条件、judge 校准、统计方法',10],['6 主结果','带 CI 的排名、成本 Pareto',20],['7 分析','搜索增益、排名迁移、引文、错误分类',15],['8 局限与伦理','独立成节',5]];
+$('#outline').innerHTML=OUT.map(([a,b,p])=>`<li><b>${a}</b><span class="d">${b}</span><span class="num">${p}%</span></li>`).join('');
+
+/* ---------- release ---------- */
+const REL=[['数据','HuggingFace 发布，题目与答案加密，附 canary GUID 与“不得明文转载”声明；保留私有 held-out 子集用于榜单防刷。'],['Harness','一条命令跑通，默认屏蔽泄露域名；输出逐题 JSONL（检索日志、token、耗时、成本），可直接复算 CI。'],['Leaderboard','每条成绩附配置卡：模型、scaffold、工具、搜索预算、日期；同时展示准确率、搜索增益、成本三栏。'],['版本','按 YYMM 命名（参照 xbench 2510），旧版冻结并可下载快照；锚题做跨版等值。'],['文档','Datasheet + eval card + 标注指南 + judge 提示词；Limitations 与隐私处理独立成节。'],['采纳','发布前与前沿实验室及开源模型团队沟通评测脚本；headline 指标设计成 model card 里的一行。']];
+$('#release-grid').innerHTML=REL.map(([h,t])=>`<div class="panel"><h3>${h}</h3><p style="font-size:14px;margin:0">${esc(t)}</p></div>`).join('');
+
+/* ---------- timeline ---------- */
+const TL=[['2026-12-08','定构念与选题（本页）','建议','now'],['2026-12 下旬','pilot 100 题 + judge 与人工校准 + 估 ψ','建议',''],['2027-01-04','ACL 2027 ARR 截稿：不赶','官方','no'],['2027-01-14 / 21','SIGIR 2027 摘要 / 全文：不赶','聚合','no'],['2027-01-22','ICML 2027 全文：不赶','官方','no'],['2027-01 至 02','规模化到 ≥500 题；接入 ≥12 个系统；四档条件全跑','建议',''],['2027-03','arXiv v1 + leaderboard + harness 开源','建议',''],['2027-04','第二版刷新（2704）；收社区提交','建议',''],['2027-04-17','SIGIR 2027 workshop 论文建议截稿','官方',''],['约 2027-05','NeurIPS 2027 E&D 主投（日期未公布）','推断',''],['2027-07-18 至 24','SIGIR 2027，San Jose，天津卫星会场','官方','']];
+$('#timeline').innerHTML=TL.map(([d,t,k,c])=>`<li class="${c}"><span class="dt">${d}</span>${esc(t)}<span class="k">${k}</span></li>`).join('');
+
+/* ---------- risks ---------- */
+const RK=[['又一个 BrowseComp 变体','论点放在测量（排名迁移、搜索增益），不是难度；表 1 突出别人没有的维度','LiveBrowseComp、BrowseComp-Plus'],['LLM judge 不可靠','能规则判分的先规则；judge 与人工 κ ≥ 0.75 并按类别报；换家族 judge 复核','DeepWeb-Bench κ = 0.82；Deep Research, Shallow Evaluation'],['题量小，差异不显著','功效分析定题量；配对设计；报 CI 与运行方差','本页样本量计算器'],['开放网页不可复现','每版冻结快照 + 检索日志；固定语料轨道','BrowseComp-Plus、LiveBrowseComp'],['题目已被污染或搜索时泄露','新鲜题 + canary + 加密；屏蔽泄露域名；闭卷对照','Search-Time Contamination、HAL 日志发现'],['题目不自然','真实日志抽样为主，构造题 ≤40%；公布与真实分布的差距','合成 vs 真实 query 分布研究'],['真实日志的隐私与许可','去标识化、表层改写、只发布改写后 query；法务审批；数据卡写明','—'],['只有中文，普适性存疑','定位为中文生态；加小规模英文平行子集或跨语言对照','Cross-Lingual BrowseComp-Plus'],['商用产品版本漂移','记录调用日期与版本；按版本复测','xbench 常青机制'],['结论是关于模型还是系统？','固定 scaffold 比模型，原生配置比系统，分开写结论','Agent Evaluation Reliability']];
+$('#risktable tbody').innerHTML=RK.map(r=>`<tr><td data-l="质疑"><b>${esc(r[0])}</b></td><td data-l="预案">${esc(r[1])}</td><td data-l="依据">${esc(r[2])}</td></tr>`).join('');
+
+/* ---------- sources ---------- */
+$('#srctable tbody').innerHTML=Object.values(S).map(([t,u,d,k])=>`<tr><td data-l="来源"><a href="${u}">${esc(t)}</a></td><td data-l="日期" class="num" style="text-align:left">${d}</td><td data-l="类型">${k}</td></tr>`).join('');
+
+detail();table();
+}
+</script>
+</body>
+</html>

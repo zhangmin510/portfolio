@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>油车保养全景图</title>
+<meta name="description" content="输入里程、车龄和用车工况，查下次保养和后续四次项目，对照 18 项保养周期与适用条件。具体安排以随车手册为准。">
+<style>
+/* VOICE  everyday tool, calm as a workshop service booklet
+   IDEA   the car's printed 保养手册: an odometer plus a stamp grid, one column per visit
+   PICTURE live odometer with the next-visit verdict; the full stamp grid from 首保 to 20 万 km
+   COLOUR white ground, graphite header band, amber 小 / blue 中 / red 大
+   TYPE   system CJK sans; monospace odometer digits
+   LAYOUT laptop: inputs | odometer + verdict, grid full width below; phone: verdict, inputs, grid scrolls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#15171a,#eceef0);--mute:light-dark(#59606a,#9da4ad);--line:light-dark(#e1e4e8,#2b3036);--panel:light-dark(#f4f5f7,#1a1d21);--hdr:light-dark(#1e2125,#08090b);--t1:light-dark(#c98700,#f2b632);--t2:light-dark(#1d68cc,#5ea4ff);--t3:light-dark(#cf261c,#ff5b4f);--cur:light-dark(#fff2c9,#2d2710)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:16px}
+.lede{color:var(--mute);max-width:70ch;margin:0 0 18px}
+.scroll{overflow-x:auto}
+a{color:var(--t2)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--mute)}
+html{scroll-padding-top:16px}
+html:has(body>.portfolio-navigation[data-placement="page"]){scroll-padding-top:60px}
+@media(max-width:760px){
+ html{scroll-padding-top:52px}
+ html:has(body>.portfolio-navigation[data-placement="page"]){scroll-padding-top:96px}
+ body>.portfolio-navigation[data-placement="page"]~.sbar{top:44px}
+}
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;border-radius:4px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- portfolio-nav:start --><style>
+.portfolio-navigation{box-sizing:border-box;padding:0;border:0;overflow:visible;background:transparent;display:flex;align-items:center;gap:12px;flex-shrink:0;font:12px/1.5 system-ui,sans-serif;color:inherit;isolation:isolate}
+.portfolio-navigation a,.portfolio-navigation summary{box-sizing:border-box;color:inherit;text-decoration:none;font:inherit;cursor:pointer;letter-spacing:normal}
+.portfolio-navigation>a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;padding:0 5px}
+.portfolio-navigation a:hover{text-decoration:underline;text-underline-offset:4px}
+.portfolio-navigation :focus-visible{outline:2px solid #41836a;outline-offset:3px}
+.portfolio-navigation details{position:relative;margin:0;padding:0;border:0;background:none}
+.portfolio-navigation summary{display:list-item;min-height:40px;align-content:center;white-space:nowrap;padding:0 5px}
+.portfolio-navigation details>div{position:absolute;right:0;top:100%;width:min(300px,calc(100vw - 24px));max-height:65dvh;overflow:auto;padding:14px;background:#fff;color:#34483f;border:1px solid #cad7ce;border-radius:12px;box-shadow:0 12px 36px #172d2626;z-index:10000;text-align:left}
+.portfolio-navigation details a{display:block;padding:9px 10px;min-height:38px;border-radius:5px;white-space:normal}
+.portfolio-navigation details strong{display:block;padding:7px 10px;font-size:11px;color:#65796e}
+.portfolio-navigation[data-placement="page"]{position:sticky;top:0;z-index:10000;justify-content:flex-end;min-height:44px;padding:0 18px;background:#f8fbf8;color:#34483f;border-bottom:1px solid #cad7ce}
+.portfolio-navigation .portfolio-title{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%;font-weight:600}
+@media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
+@media print{.portfolio-navigation{display:none}}
+
+body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
+body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
+body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
+</style><!-- portfolio-nav:end --></head>
+<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">油车保养全景图</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/senior-health/">60 岁以后常见病全景图</a><a href="https://zhangmin.name/panoramas/child-health/">0–18 岁儿童常见病速查</a><a href="https://zhangmin.name/panoramas/toddler-dance/">1–3岁宝宝律动舞</a><strong>其他网站</strong><a href="https://zhangmin.name/benchmark-explorer/">Benchmark Explorer</a><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
+
+<style>
+.sbar{display:none}
+@media(max-width:760px){.sbar{display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:9;background:var(--hdr);color:#fff;padding:8px 16px;font-size:14px;border-bottom:1px solid #000}.sbar b{padding:1px 8px;border-radius:5px;background:var(--t3)}.sbar b[data-l="1"]{background:var(--t1);color:#1a1300}.sbar b[data-l="2"]{background:var(--t2)}}
+.hdr{background:var(--hdr);color:#f3f4f6}
+.hdr h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.hdr .sub{color:#bcc3cb;margin:10px 0 0;max-width:64ch}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 28px;margin:22px 0 0;padding:0;list-style:none}
+.keys li{border-top:2px solid #3b4047;padding-top:8px;font-size:15px;color:#dde1e6}
+.keys b{color:#fff}
+</style>
+<div class="sbar" id="sbar" aria-live="polite"></div>
+<header class="hdr band"><div class="wrap">
+<h1>油车保养全景图</h1>
+<p class="sub">输入里程和车龄，按「公里或时间，先到为准」排出从首保到约 20 万 km 的每一次保养，并标出哪次是小保养、中保养、大保养。原稿资料核对日期 2026-12-07。</p>
+<ul class="keys">
+<li><b>「大保养」是通俗叫法。</b>手册按每个项目各自的周期写。所谓大保养，是几个长周期项目恰好落在同一次。</li>
+<li><b>公里和时间，先到为准。</b>年均里程低于 1 万 km 时，机油（1 年）、刹车油（2 年）、空调滤芯常常先按时间到期。</li>
+<li><b>长周期项目看配置。</b>变速箱油 4–10 万 km 看类型，火花塞 3–10 万 km 看材质，正时皮带 6–10 万 km 或 3–5 年，链条一般不定期换。</li>
+<li><b>4S 店建议的周期可能比手册短。</b>例如明锐手册为每 1 万 km，经销商建议每 5,000 km。最终以你这台车的保养手册为准。</li>
+</ul>
+</div></header>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+.inp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:460px){.inp{grid-template-columns:minmax(0,1fr)}}
+.inp .full{grid-column:1/-1}
+.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=number],select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=range]{width:100%;accent-color:var(--t3);min-height:36px;margin:0}
+:focus-visible{outline:3px solid var(--t2);outline-offset:2px}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+.btn:hover{border-color:var(--mute)}
+.odo{display:flex;gap:5px;align-items:flex-end;flex-wrap:wrap}
+.odo span{background:#16181b;color:#fff;font:700 clamp(30px,6vw,54px)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:.16em .1em;border-radius:6px;min-width:1.05em;text-align:center;box-shadow:inset 0 -.18em 0 rgba(255,255,255,.07),inset 0 .18em 0 rgba(0,0,0,.35);border:1px solid #2c3035}
+.odo em{font-style:normal;font-size:18px;color:var(--mute);margin-left:6px}
+.next{display:flex;gap:14px;align-items:center;margin:20px 0 10px;flex-wrap:wrap}
+.lvl{font-weight:800;font-size:22px;padding:8px 14px;border-radius:10px;color:#fff;background:var(--t3);white-space:nowrap}
+.lvl[data-l="1"]{background:var(--t1);color:#1a1300}.lvl[data-l="2"]{background:var(--t2)}
+.nkm{font-size:clamp(22px,3vw,28px);font-weight:700}
+.bar{height:10px;border-radius:5px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--t3);width:0;transition:width .4s}
+.res h3{margin:18px 0 8px;font-size:14px;color:var(--mute);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);font-size:15px;background:var(--bg)}
+.chip i{width:10px;height:10px;border-radius:3px;background:var(--t1)}
+.chip i.t2{background:var(--t2)}.chip i.t3{background:var(--t3)}
+.flag{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--cur);font-size:14px}
+.flag:empty{display:none}
+.up{width:100%;border-collapse:collapse;font-size:14px}
+.up td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}
+.up td:first-child{padding-left:0}
+.up .lv{display:inline-block;padding:0 6px;border-radius:4px;font-size:12px;color:#fff;background:var(--t3);white-space:nowrap}
+.up .lv[data-l="1"]{background:var(--t1);color:#1a1300}.up .lv[data-l="2"]{background:var(--t2)}
+</style>
+<section class="band" id="calc"><div class="wrap tool">
+<form class="inp" id="f" onsubmit="return false">
+  <label class="f full">当前里程（km）
+    <input type="number" id="km" min="0" max="400000" step="500" inputmode="numeric">
+    <input type="range" id="kmr" min="0" max="400000" step="500" aria-label="当前里程滑块">
+  </label>
+  <label class="f">车龄（年）<input type="number" id="age" min="0" max="30" step="0.5" inputmode="decimal"></label>
+  <label class="f">工况<select id="sev"></select></label>
+  <label class="f full">机油换油周期<select id="oil"></select></label>
+  <label class="f">变速箱<select id="trans"></select></label>
+  <label class="f">火花塞<select id="plug"></select></label>
+  <label class="f">正时机构<select id="timing"></select></label>
+  <label class="f">冷却液<select id="cool"></select></label>
+  <label class="f">驱动形式<select id="drive"></select></label>
+  <div class="f" style="align-self:end"><button type="button" class="btn" id="reset">恢复示例</button></div>
+  <p class="note full" style="margin:0">初始示例为 3 年、45,000 km、CVT、链条、铱金火花塞的家用车。设置保存在当前浏览器中。</p>
+</form>
+<div class="res" aria-live="polite">
+  <div class="odo" id="odo"></div>
+  <p class="note" style="margin:6px 0 0" id="ann"></p>
+  <div class="next"><div class="lvl" id="nlvl"></div><div><div class="nkm num" id="nkm"></div><div class="note" id="nwhen"></div></div></div>
+  <div class="bar" title="距上次保养到下次保养的进度"><i id="nbar"></i></div>
+  <p class="note">按前期保养均已完成估算。实际项目以车辆手册和上次保养记录为准，已到期项目请勿推迟到下次换油。</p>
+  <h3>本次预计项目</h3><div class="chips" id="nR"></div>
+  <h3>顺带检查</h3><div class="note" id="nI" style="font-size:15px;color:var(--ink)"></div>
+  <p class="flag" id="tflag"></p>
+  <h3>之后 4 次</h3><table class="up"><tbody id="up"></tbody></table>
+</div>
+</div></section>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.mxw{border:1px solid var(--line);border-radius:10px}
+.mx{border-collapse:separate;border-spacing:0;font-size:14px}
+.mx th,.mx td{padding:0;text-align:center;border-bottom:1px solid var(--line);height:40px;min-width:46px}
+.mx .h{position:sticky;left:0;z-index:2;background:var(--bg);text-align:left;padding:4px 12px;min-width:170px;max-width:210px;border-right:1px solid var(--line)}
+.mx thead th{font-weight:600;font-size:13px;height:auto;padding:5px 3px;white-space:nowrap}
+.mx thead .h{z-index:3}
+.mx .lb{display:inline-block;min-width:30px;line-height:22px;border-radius:5px;font-size:12px;color:#fff;background:var(--t3)}
+.mx .lb[data-l="1"]{background:var(--t1);color:#1a1300}.mx .lb[data-l="2"]{background:var(--t2)}.mx .lb[data-l="0"]{background:var(--mute)}
+.mx .cur{background:var(--cur)}
+.mx .r{display:inline-block;width:18px;height:18px;border-radius:4px;background:var(--t1);vertical-align:middle}
+.mx .r.t2,.legend .r.t2{background:var(--t2)}.mx .r.t3,.legend .r.t3{background:var(--t3)}
+.legend .r{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--t1)}
+.ring{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--mute);vertical-align:middle;opacity:.75}
+.mx .nm{font-weight:600;display:block;line-height:1.25}
+.mx .cy{font-size:12px;color:var(--mute);display:block;line-height:1.3}
+.mx tbody tr:hover td{background:color-mix(in srgb,var(--panel) 70%,transparent)}
+@media(max-width:600px){.mx .h{min-width:128px;max-width:140px;padding:4px 8px}.mx th,.mx td{min-width:40px}}
+</style>
+<section class="band" id="map" style="background:var(--panel)"><div class="wrap">
+<h2>全景图：每一次保养换什么</h2>
+<p class="lede">每一列是一次进店，列宽等于你的换油间隔。色块是更换，圆圈是检查，表头色条是这次的级别。黄色底色那一列是你的下一次。手机上可以左右滑动。</p>
+<div class="legend">
+  <span><i class="r"></i>小保养项（机油、机滤、换位）</span>
+  <span><i class="r t2"></i>中保养项（三滤）</span>
+  <span><i class="r t3"></i>大保养项（油液、火花塞、正时）</span>
+  <span><i class="ring"></i>检查</span>
+</div>
+<div class="scroll mxw"><table class="mx" id="mx"><caption class="note" style="text-align:left;padding:8px 12px;caption-side:bottom" id="mxcap"></caption></table></div>
+<p class="note">排法：每个项目的到期点按固定倍数排（例如每 1.5 万 km 就是 1.5、3、4.5 万……），每个到期点放进离它最近的那一次保养，距离相同取早的。时间周期按「月数 ÷ 12 × 年均里程」换算成公里，再与公里周期取小。换油间隔达到 1 万 km 时，另按半个间隔标出首保，换机油和机滤。</p>
+</div></section>
+
+<style>
+.fil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.fil button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.fil button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card header{display:flex;align-items:center;gap:8px}
+.card header .r{width:12px;height:12px;border-radius:3px;background:var(--t1);flex:none}
+.card header .r.t2{background:var(--t2)}.card header .r.t3{background:var(--t3)}.card header .r.t0{background:transparent;border:2px solid var(--mute);border-radius:50%}
+.card h3{font-size:18px;flex:1}
+.card p{margin:0;font-size:15px}
+.card .eff{font-weight:600}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px}
+.card dt{color:var(--mute);white-space:nowrap}.card dd{margin:0}
+.card .src{font-size:13px;color:var(--mute);margin-top:auto}
+</style>
+<section class="band" id="items"><div class="wrap">
+<h2>每一项的周期和依据</h2>
+<p class="lede">周期写的是常见区间和代表性手册，粗体一行是按你当前设置算出来的结果。依据链接到页尾来源，标了来源类型。</p>
+<div class="fil" id="fil" role="group" aria-label="按系统筛选"></div>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.tb{width:100%;border-collapse:collapse;font-size:15px}
+.tb th,.tb td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb th{font-size:13px;color:var(--mute);font-weight:600}
+.tb td.n{text-align:right}
+.tm{font-size:12px;padding:0 5px;border-radius:4px;margin-left:4px;white-space:nowrap}
+.tm.t{background:var(--cur)}.tm.k{border:1px solid var(--line);color:var(--mute)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0;text-align:left}.stack td::before{content:attr(data-l);display:block;color:var(--mute);font-size:13px}.stack td[colspan]::before{display:none}}
+</style>
+<section class="band" id="severe" style="background:var(--panel)"><div class="wrap two">
+<div>
+<h2>这些情况要缩短周期</h2>
+<p class="lede">下表整理自丰田新西兰手册的严苛工况说明，本田手册对多尘和变速箱油另有数字。页面的「严苛」选项把受影响项目的公里和月数都乘 0.7，这是经验折算，不是厂家统一规定。</p>
+<table class="tb stack"><thead><tr><th>工况</th><th>先缩短或多查什么</th></tr></thead><tbody id="sevT"></tbody></table>
+</div>
+<div>
+<h2>低里程车：时间往往先到</h2>
+<p class="lede">同样的周期，年均里程不同，实际间隔差很多。标黄的格子是按时间先到。机油一列用你选的换油周期，表内均按正常工况比较。</p>
+<div class="scroll"><table class="tb" id="tfT"></table></div>
+</div>
+</div></section>
+
+<section class="band" id="upsell"><div class="wrap">
+<h2>不在手册定期项目里、常被推荐的</h2>
+<p class="lede">这些不一定没用，但多数手册不把它们列为定期更换项。有明确症状或诊断结论再做。</p>
+<table class="tb stack"><thead><tr><th style="width:28%">项目或说法</th><th>怎么看</th><th style="width:14%">依据</th></tr></thead><tbody id="upT"></tbody></table>
+</div></section>
+
+<section class="band" id="limits" style="background:var(--panel)"><div class="wrap">
+<h2>局限与待核实</h2>
+<ul style="margin:0;padding-left:1.2em;max-width:80ch">
+<li>所有数字是跨品牌的常见区间和几本代表性手册，不对应任何具体车型。<b>你的保养手册优先于本页。</b>手册写「检查，必要时更换」的项目，本页按常见做法给了更换周期。</li>
+<li>计算器假设之前每一项都按时做了。漏做过的项目，从上次实际更换的里程和日期重新算。</li>
+<li>变速箱油、火花塞、电瓶、空调滤芯的数字主要来自中文媒体汇总，其中多篇新浪汽车文章标注为 AI 生成，只当区间参考。官方来源能覆盖的数字，优先用了丰田、本田、大众、斯柯达手册。</li>
+<li>干式双离合的阀体油，各说法分歧：有的说免维护，有的说 4 万 km 换。涡轮直喷车的火花塞常比表中更短。</li>
+<li>没有包含：费用、混动和插混车型、液压助力油、气门间隙、喷油嘴、四轮定位（换胎、跑偏或吃胎时做）。</li>
+<li>「严苛」系数 0.7 和首保按半个间隔，都是本页的简化。</li>
+</ul>
+</div></section>
+
+<section class="band" id="src"><div class="wrap">
+<h2>来源</h2>
+<div class="scroll"><table class="tb stack"><thead><tr><th>来源</th><th>类型</th><th>日期</th></tr></thead><tbody id="srcT"></tbody></table></div>
+<p class="note" style="margin-top:14px">原稿资料核对日期 2026-12-07。本页不是维修建议，涉及安全的项目（刹车、轮胎）以专业检测为准。</p>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fk=n=>Math.round(n).toLocaleString('en-US');
+const wan=n=>{const v=n/10000;return (v>=1?String(+v.toFixed(2)):String(+v.toFixed(2)))+'万'};
+
+const SRC=[
+ {id:'toynz',t:'Toyota NZ：汽油车保养要求（周期表 PDF）',u:'https://www.toyota.co.nz/globalassets/owners/servicing-your-toyota/toyota-petrol-service-requirements.pdf',d:'检索于 2026-12',ty:'官方'},
+ {id:'toyus',t:'Toyota USA：Scheduled Maintenance Guide（每 5,000 英里或 6 个月，含轮胎换位）',u:'https://assets.sia.toyota.com/publications/en/omms-s/05ToyAllMS_MS0011/pdf/51e3smt.pdf',d:'2005 版',ty:'官方'},
+ {id:'toylc',t:'Toyota Land Cruiser 100 技术资料：SLLC 与 LLC 冷却液周期',u:'https://lc100e.github.io/pdf/ncf/ncf258e/m_05_0289.pdf',d:'原厂资料转载',ty:'官方'},
+ {id:'lexgx',t:'Lexus GX 用户手册：冷却液首次 120 个月，之后每 60 个月',u:'https://www.manualslib.com/manual/813373/Lexus-Gx.html?page=70',d:'手册转载',ty:'官方'},
+ {id:'toyyaris',t:'Toyota Yaris 保养周期表（正时皮带 15 万 km）',u:'https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-05Yaris/pdf/Yaris05SMG.pdf',d:'2008 版',ty:'官方'},
+ {id:'honda',t:'Honda Maintenance Minder 保养子项目（多尘空滤、严苛变速箱油）',u:'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3V02626IOM/enu/details/131237047-192706.html',d:'检索于 2026-12',ty:'官方'},
+ {id:'honda2',t:'Honda 用户手册：无提示时机油每年换，刹车油每 3 年换',u:'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A30A2323IOM/enu/details/131236047-12935.html',d:'检索于 2026-12',ty:'官方'},
+ {id:'vw',t:'汽车之家：一汽-大众速腾官方保养周期（1.4TSI / 1.6L）',u:'https://www.autohome.com.cn/442/856/42/Section.html',d:'转述官方手册',ty:'媒体'},
+ {id:'skoda',t:'汽车之家：2015 款明锐官方周期与 4S 店实际周期对比',u:'https://www.autohome.com.cn/use/201407/820837.html',d:'2014',ty:'媒体'},
+ {id:'superb',t:'上汽斯柯达：速派保养规范（PDF）',u:'https://m.saicskoda.com.cn/assets/pdf/service/maintain/superbCar.pdf',d:'2020-09 版',ty:'官方'},
+ {id:'haynes',t:'Haynes：Toyota maintenance plans 汇总',u:'https://uk.haynes.com/de/pages/maintenance-plans-car-toyota',d:'检索于 2026-12',ty:'独立第三方'},
+ {id:'belt',t:'汽车之家车问答：正时皮带更换周期',u:'https://www.autohome.com.cn/ask/25114343.html',d:'检索于 2026-12',ty:'社区'},
+ {id:'chain',t:'什么值得买：正时皮带自检指南（如何区分皮带和链条）',u:'https://post.smzdm.com/p/avgnwx0p',d:'2026-03-12',ty:'社区'},
+ {id:'gb',t:'《汽车工程》2025 年第 4 期：轮胎花纹深度试验（引 GB 7258 的 1.6 mm 下限）',u:'https://castjournals.cast.org.cn/joweb/qcygc/EN/PDF/10.19562/j.chinasae.qcgc.2025.04.019',d:'2025',ty:'独立第三方'},
+ {id:'nhtsa',t:'美国 NHTSA 轮胎安全指南（胎纹与换位）',u:'https://www.nhtsa.gov/vehicle-safety/tires',d:'检索于 2026-12',ty:'官方'},
+ {id:'tire',t:'汽车之家车问答：轮胎花纹深度标准',u:'https://www.autohome.com.cn/ask/14356549.html',d:'检索于 2026-12',ty:'社区'},
+ {id:'trans',t:'新浪汽车：AT / CVT / 双离合换油周期汇总',u:'https://auto.sina.cn/2026-07-21/detail-iniipatu4893420.d.html',d:'2026-07-21',ty:'媒体汇总'},
+ {id:'brake',t:'新浪汽车：刹车油 2 年 / 4 万 km 与含水量 3%',u:'https://auto.sina.cn/2026-07-11/detail-inihktzi8389296.d.html',d:'2026-07-11',ty:'媒体汇总'},
+ {id:'plug',t:'新浪汽车：火花塞按材质的更换周期',u:'https://auto.sina.cn/2026-07-14/detail-inihtzzz4189595.d.html',d:'2026-07-14',ty:'媒体汇总'},
+ {id:'minor',t:'新浪汽车：小保养与大保养的区别',u:'https://auto.sina.cn/2026-07-14/detail-inihtvuc4078327.d.html',d:'2026-07-14',ty:'媒体汇总'},
+ {id:'upsell',t:'新浪：定期保养项目与避坑',u:'https://www.sina.cn/news/article/nikpxkk9576199.html',d:'2026',ty:'媒体汇总'},
+ {id:'batt',t:'知乎：汽车蓄电池更换周期与自检',u:'https://www.zhihu.com/tardis/jm/art/2032844967182340994',d:'2026',ty:'社区'}
+];
+const SN=Object.fromEntries(SRC.map((s,i)=>[s.id,i+1]));
+
+const O={
+ oil:[{v:'5000',km:5000,mo:6,l:'5,000 km / 6 个月（矿物油）'},{v:'7500',km:7500,mo:6,l:'7,500 km / 6 个月（半合成）'},{v:'10000',km:10000,mo:12,l:'10,000 km / 12 个月（全合成，多数手册）'},{v:'15000',km:15000,mo:12,l:'15,000 km / 12 个月（部分手册长周期）'}],
+ trans:[{v:'at',km:60000,mo:72,l:'AT 液力自动挡'},{v:'cvt',km:40000,mo:36,l:'CVT 无级变速'},{v:'wdct',km:60000,mo:60,l:'湿式双离合'},{v:'ddct',km:100000,mo:0,l:'干式双离合'},{v:'mt',km:80000,mo:0,l:'手动挡'}],
+ plug:[{v:'ni',km:30000,l:'镍合金（约 3 万 km）'},{v:'pt',km:60000,l:'铂金（约 6 万 km）'},{v:'ir',km:100000,l:'铱金 / 铱铂金（约 10 万 km）'}],
+ timing:[{v:'chain',l:'正时链条'},{v:'belt',l:'正时皮带'}],
+ cool:[{v:'ll',l:'超长效（首次 16 万 km / 10 年）'},{v:'std',l:'普通长效（4 万 km / 2 年）'}],
+ drive:[{v:'fwd',l:'前驱'},{v:'rwd',l:'后驱'},{v:'awd',l:'四驱'}],
+ sev:[{v:'n',f:1,l:'正常'},{v:'s',f:0.7,l:'严苛（拥堵、短途、多尘、山路、拖挂）'}]
+};
+
+const IT=[
+ {id:'oil',n:'机油',sys:'发动机',tier:1,oil:1,sev:1,iv:c=>({km:c.oil.km,mo:c.oil.mo}),cyc:'矿物油 5,000 km / 6 个月；全合成多为 1 万 km / 1 年（大众 TSI、斯柯达）；部分手册 1.5 万 km（丰田新西兰、大众 1.6L）。本田无提示时每年换。',why:'润滑、冷却和清洁发动机，会随里程和时间氧化变质。',risk:'油泥增多、磨损加快；短途冷车多时容易乳化。',src:['toyus','vw','superb','toynz','honda2']},
+ {id:'flt',n:'机油滤清器',sys:'发动机',tier:1,oil:1,sev:1,iv:c=>({km:c.oil.km,mo:c.oil.mo}),cyc:'与机油同换。',why:'拦住机油里的金属屑和积碳。',risk:'滤芯堵塞后，脏油经旁通阀直接进入油道。',src:['toynz','vw']},
+ {id:'rot',n:'轮胎换位',sys:'轮胎',tier:1,sev:0,iv:()=>({km:10000}),cyc:'约 1 万 km，丰田美国手册举例为每 5,000 英里。前后轮规格不同时先查手册是否允许换位。',why:'让四条轮胎磨损均匀。',risk:'偏磨，轮胎提前报废。',src:['toyus','nhtsa']},
+ {id:'air',n:'空气滤芯',sys:'滤清',tier:2,sev:1,iv:()=>({km:20000,mo:24}),cyc:'约 2 万 km / 2 年（大众 TSI）；丰田新西兰每次检查、7.5 万 km 换；本田建议多尘地区 2.4 万 km 换。',why:'过滤进入发动机的空气。',risk:'进气阻力变大，动力和油耗变差；斯柯达手册提示脏滤芯可能损坏涡轮。',src:['vw','toynz','honda','superb']},
+ {id:'cab',n:'空调滤芯',sys:'滤清',tier:2,sev:1,iv:()=>({km:20000,mo:12}),cyc:'常见 1 年或 2 万 km；大众 TSI 手册为 3 万 km / 2 年；多尘地区要缩短（斯柯达举例 5,000 km）。',why:'过滤进入车厢的花粉和颗粒物。',risk:'出风变小、有异味，制冷效果下降。',src:['vw','skoda','superb']},
+ {id:'fuel',n:'汽油滤芯',sys:'滤清',tier:2,sev:0,iv:()=>({km:30000,mo:24}),cyc:'外置式约 3 万 km / 2 年（大众 TSI）；油箱内置式多为长寿命，先看手册有没有列。',why:'拦截燃油里的杂质，保护油泵和喷油嘴。',risk:'供油不足，加速发闷。',src:['vw']},
+ {id:'plug',n:'火花塞',sys:'点火',tier:3,sev:0,iv:c=>({km:c.plug.km}),cyc:'按材质：镍约 3 万、铂金约 6 万、铱金约 10 万 km；涡轮直喷常更短；Haynes 汇总丰田汽油机为 3–6 万 km。',why:'点燃混合气，电极会逐渐烧蚀。',risk:'怠速抖、加速无力、油耗上升，严重时缺缸。',src:['plug','haynes']},
+ {id:'atf',n:'变速箱油',sys:'传动',tier:3,sev:1,iv:c=>({km:c.trans.km,mo:c.trans.mo}),cyc:'AT 4–8 万、CVT 4–6 万、湿式双离合约 6 万（大众 DSG 6 万）、干式双离合齿轮油约 10 万 km。丰田新西兰 AT/CVT 9 万 km 换；本田 HR-V 经常在山区以极低车速行驶时 4 万 km。',why:'润滑齿轮、建立油压、散热；CVT 和湿式双离合对油液最敏感。',risk:'换挡顿挫、打滑，严重时阀体卡滞，维修费用高。',src:['trans','toynz','honda','vw']},
+ {id:'dif',n:'差速器油',sys:'传动',tier:3,sev:1,show:c=>c.drive!=='fwd',iv:()=>({km:30000}),cyc:'后驱和四驱车：丰田新西兰每 3 万 km 换。前驱车的差速器通常在变速驱动桥里。',why:'润滑主减速器齿轮。',risk:'齿轮磨损、异响。',src:['toynz']},
+ {id:'trf',n:'分动箱油',sys:'传动',tier:3,sev:1,show:c=>c.drive==='awd',iv:()=>({km:45000}),cyc:'四驱车：丰田新西兰每 4.5 万 km 换。',why:'润滑分配前后轴动力的齿轮箱。',risk:'四驱系统异响、磨损。',src:['toynz']},
+ {id:'belt',n:'正时皮带套件',sys:'发动机',tier:3,sev:0,show:c=>c.timing==='belt',iv:()=>({km:80000,mo:60}),cyc:'常见 6–10 万 km 或 3–5 年，先到为准；丰田部分车型 15 万 km。张紧轮、惰轮一起换，常顺带换水泵。',why:'让曲轴和凸轮轴同步，橡胶件会随时间老化。',risk:'断裂时气门可能撞上活塞，需要大修发动机。',src:['belt','toyyaris']},
+ {id:'chain',n:'正时链条',sys:'发动机',tier:0,sev:0,show:c=>c.timing==='chain',iv:()=>({km:100000,type:'I'}),cyc:'手册通常不列更换周期，本页按约 10 万 km 检查一次（经验）。冷启动有链条拍打声时就查。',why:'金属链条，靠机油润滑。',risk:'机油长期超期会加速链条拉长和张紧器失效。',src:['chain']},
+ {id:'acc',n:'附件皮带',sys:'发动机',tier:0,sev:0,iv:()=>({km:30000,type:'I'}),cyc:'大众每 3 万 km 检查，丰田每次保养检查；有裂纹或异响再换。',why:'带动发电机、空调压缩机。',risk:'打滑异响，断了会没法充电、空调失效。',src:['vw','toynz']},
+ {id:'bf',n:'刹车油',sys:'制动',tier:3,sev:1,iv:()=>({km:40000,mo:24}),cyc:'常见 2 年或 4 万 km；大众每 2 年；丰田新西兰 3 万 km；本田 3 年。更换时机以手册及专业检测为准。',why:'传递刹车踏板的压力，会持续吸收空气中的水分。',risk:'含水升高后沸点下降，连续制动时可能出现气阻、踏板发软。',src:['vw','toynz','honda2','brake']},
+ {id:'pad',n:'刹车片 / 刹车盘',sys:'制动',tier:0,sev:0,iv:()=>({type:'C'}),cyc:'每次保养量厚度，按磨损更换，没有固定里程。',why:'摩擦制动的消耗件。',risk:'磨穿后伤及刹车盘，制动距离变长。',src:['toynz','honda']},
+ {id:'cool',n:'冷却液',sys:'冷却',tier:3,sev:0,iv:c=>c.cool==='ll'?{km1:160000,mo1:120,km:80000,mo:60}:{km:40000,mo:24},cyc:'丰田超长效：首次 16 万 km / 10 年，之后每 8 万 km / 5 年；普通长效：4 万 km / 2 年。',why:'带走发动机热量，同时防冻、防锈。',risk:'防锈能力下降，水泵和散热器腐蚀；冰点不够，冬天会冻。',src:['toylc','lexgx','toynz']},
+ {id:'tire',n:'轮胎',sys:'轮胎',tier:0,sev:0,iv:()=>({type:'C'}),cyc:'花纹深度磨到约 1.6 mm 或与磨损标记齐平时应更换，低于 3 mm 湿地抓地力明显下降；用了 5–6 年重点查老化。',why:'车上唯一接触地面的部件。',risk:'排水变差，雨天制动距离变长、容易打滑。',src:['gb','tire','nhtsa']},
+ {id:'bat',n:'蓄电池',sys:'电气',tier:1,sev:0,iv:()=>({mo:48}),cyc:'普通电瓶约 3–4 年，启停车用的 EFB / AGM 约 4–6 年；本页按 4 年标出，3 年后每年测一次。',why:'启动发动机，给全车电器供电。',risk:'冬天或长时间停放后打不着火。',src:['batt']}
+];
+
+const SEV=[
+ ['重载或拖挂','机油机滤、刹车油、变速箱油缩短；制动、传动、底盘螺栓多查'],
+ ['长时间怠速或低速行驶（出租、快递）','机油机滤缩短'],
+ ['低温下单程不到 10 km、发动机没热透','机油机滤缩短'],
+ ['多尘','机油机滤缩短；空滤、空调滤、制动和刹车油多查。本田：多尘地区空滤每 2.4 万 km'],
+ ['烂路、泥路','制动和刹车油多查；转向、悬挂球头和防尘套按一半周期查'],
+ ['涉水或泡水','马上查制动；尽快查变速箱油和差速器油是否进水'],
+ ['经常在山区以极低车速行驶（本田 HR-V）','变速箱油每 4 万 km 换']
+];
+const UP=[
+ ['发动机内部清洗、燃油添加剂','多数手册的定期项目里没有。正常换机油、加合格汽油即可；有积碳症状再诊断。','媒体汇总',['upsell']],
+ ['空调管路清洗、节气门清洗','同样不在多数手册的定期更换项里。出风有异味、怠速不稳时再做。','媒体汇总',['upsell']],
+ ['「变速箱油终身免维护」','和多本手册不符：丰田新西兰 AT/CVT 9 万 km 换，大众 DSG 6 万 km 换，本田 HR-V 经常在山区以极低车速行驶时 4 万 km 换。以你车的手册原文为准。','官方',['toynz','vw','honda']],
+ ['「每 5,000 km 必须换一次机油」','根据车型和工况确定周期，不能只看机油类型。明锐手册 1 万 km，经销商建议 5,000 km。','官方 + 媒体',['superb','skoda']],
+ ['「大保养套餐」一次全换','各项目周期不同，按手册单项到期再换，不必打包。所谓大保养，只是多个项目恰好同一次到期。','媒体汇总',['minor']]
+];
+
+const DEF={km:45000,age:3,oil:'10000',trans:'cvt',plug:'ir',timing:'chain',cool:'ll',drive:'fwd',sev:'n'};
+const KEY='oilcar-maint-v1';
+let S=Object.assign({},DEF);
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&typeof j==='object')S=Object.assign({},DEF,j)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pick=k=>O[k].find(o=>o.v===S[k])||O[k][0];
+let flt='全部';
+
+function ctx(){
+ const km=Math.min(400000,Math.max(0,+S.km||0)),age=Math.min(30,Math.max(0,+S.age||0));
+ const annual=age>0?Math.min(80000,Math.max(2000,Math.round(km/age))):15000;
+ return {km,annual,sevF:pick('sev').f,oil:pick('oil'),trans:pick('trans'),plug:pick('plug'),timing:S.timing,cool:S.cool,drive:S.drive};
+}
+function eff(km,mo,c,sev){
+ const f=sev?c.sevF:1;
+ const kmE=km?km*f:Infinity,moE=mo?mo*f:Infinity;
+ const tk=moE/12*c.annual;
+ return {e:Math.min(kmE,tk),byTime:tk<kmE,kmE,moE};
+}
+function plan(c){
+ const o=eff(c.oil.km,c.oil.mo,c,true);
+ const step=Math.floor(o.e+1e-7);
+ const maxKm=Math.max(Math.min(200000,c.annual*20),(Math.ceil(c.km/step)+4)*step);
+ const cols=[];
+ if(step>=10000)cols.push({km:step/2,first:true});
+ for(let k=step;k<=maxKm;k+=step)cols.push({km:k});
+ const rows=IT.filter(it=>!it.show||it.show(c)).map(it=>{
+  const v=it.iv(c),type=v.type||'R',marks=cols.map(()=>'');
+  if(type==='C'){cols.forEach((col,i)=>{marks[i]='I'});return {it,v,type,marks}}
+  const e=eff(v.km,v.mo,c,it.sev),e1=v.km1?eff(v.km1,v.mo1,c,it.sev):null;
+  if(it.oil){cols.forEach((col,i)=>{marks[i]='R'});return {it,v,type,e,e1,marks}}
+  // 到期点按固定倍数排（首次 e1，之后每 e），各自放进最近的一次保养，距离相同取早的
+  const idx=cols.map((col,i)=>i).filter(i=>!cols[i].first),last=cols[cols.length-1].km;
+  for(let d=(e1||e).e,n=0;isFinite(d)&&d<=last+step/2&&n<cols.length*2;d+=e.e,n++){
+   let b=-1,bd=Infinity;
+   for(const i of idx){const dd=Math.abs(cols[i].km-d);if(dd<bd){bd=dd;b=i}}
+   if(b>=0)marks[b]=type;
+  }
+  return {it,v,type,e,e1,marks};
+ });
+ cols.forEach((col,i)=>{let t=1;rows.forEach(r=>{if(r.marks[i]==='R')t=Math.max(t,r.it.tier)});col.lv=col.first?1:t});
+ return {step,cols,rows,o};
+}
+const LV=['','小保养','中保养','大保养'];
+const lvName=col=>col.first?'首保':LV[col.lv];
+function when(c,k){
+ const m=Math.round((k-c.km)/c.annual*12),d=new Date();
+ d.setDate(1);d.setMonth(d.getMonth()+m);
+ return d.getFullYear()+'年'+(d.getMonth()+1)+'月';
+}
+function cycText(r,c){
+ if(r.type==='C')return '每次保养检查';
+ const e=r.e,pre=r.type==='I'?'检查':'';
+ const kw=n=>fk(n)+' km';
+ const one=x=>x.byTime?`${+x.moE.toFixed(1)} 个月≈${kw(x.e)}`:kw(x.e);
+ return (r.e1?`首次 ${one(r.e1)}，之后 `:'每 ')+one(e)+(pre?' '+pre:'');
+}
+
+function renderTool(c,P){
+ $('#odo').innerHTML=String(Math.round(c.km)).padStart(6,'0').split('').map(d=>`<span>${d}</span>`).join('')+'<em>km</em>';
+ $('#ann').textContent=`年均约 ${fk(c.annual)} km（${+S.age>0?'按里程 ÷ 车龄估算，范围 2,000–80,000 km':'车龄为 0 时按 15,000 km'}）· 换油间隔 ${fk(P.step)} km`+(P.o.byTime?'，按时间先到':'');
+ let i=P.cols.findIndex(col=>col.km>=c.km);if(i<0)i=P.cols.length-1;
+ const col=P.cols[i],prev=i>0?P.cols[i-1].km:0;
+ const R=P.rows.filter(r=>r.marks[i]==='R'),Ic=P.rows.filter(r=>r.marks[i]==='I');
+ const L=$('#nlvl');L.textContent=lvName(col);L.dataset.l=col.lv;
+ $('#nkm').textContent=`下一次：${fk(col.km)} km`;
+ const gap=col.km-c.km;
+ $('#nwhen').textContent=gap>0?`还差 ${fk(gap)} km，约 ${when(c,col.km)}`:'就是现在';
+ $('#nbar').style.width=Math.max(2,Math.min(100,(c.km-prev)/Math.max(1,col.km-prev)*100))+'%';
+ $('#nR').innerHTML=R.map(r=>`<span class="chip"><i class="t${r.it.tier}"></i>${esc(r.it.n)}</span>`).join('');
+ $('#nI').textContent=Ic.map(r=>r.it.n).join('、')||'—';
+ const tb=P.rows.filter(r=>r.e&&r.type==='R'&&(r.e1||r.e).byTime&&isFinite((r.e1||r.e).e)&&r.it.id!=='bat'&&r.it.id!=='flt').map(r=>r.it.n);
+ const outside=+S.age>0&&(c.km/S.age<2000||c.km/S.age>80000);
+ $('#tflag').textContent=outside?'年均里程超出估算范围，表中里程和日期仅供演示。请按实际保养日期和手册核对。':tb.length?`按你的年均里程，这些项目按时间先到：${tb.join('、')}。别等公里数。`:'';
+ const rows=[];
+ for(let j=i+1;j<P.cols.length&&rows.length<4;j++){
+  const cc=P.cols[j],rr=P.rows.filter(r=>r.marks[j]==='R').map(r=>r.it.n);
+  rows.push(`<tr><td class="num">${fk(cc.km)} km<div class="note">${when(c,cc.km)}</div></td><td><span class="lv" data-l="${cc.lv}">${lvName(cc)}</span></td><td>${esc(rr.join('、'))}</td></tr>`);
+ }
+ $('#up').innerHTML=rows.join('')||'<tr><td class="note">超出全景图范围</td></tr>';
+ $('#sbar').innerHTML=`下次 <span class="num">${fk(col.km)} km</span><b data-l="${col.lv}">${lvName(col)}</b><span>共 ${R.length} 项</span>`;
+ return i;
+}
+function renderMatrix(c,P,cur){
+ const H=P.cols.map((col,i)=>`<th class="${i===cur?'cur':''}" scope="col">${i===cur?'下次':''}</th>`).join('');
+ const K=P.cols.map((col,i)=>`<th class="num ${i===cur?'cur':''}">${wan(col.km)}</th>`).join('');
+ const Y=P.cols.map((col,i)=>`<th class="note num ${i===cur?'cur':''}" style="font-weight:400">${(col.km/c.annual).toFixed(1)}年</th>`).join('');
+ const B=P.cols.map((col,i)=>`<th class="${i===cur?'cur':''}"><span class="lb" data-l="${col.lv}">${col.first?'首':['','小','中','大'][col.lv]}</span></th>`).join('');
+ const body=P.rows.map(r=>`<tr><th class="h" scope="row"><span class="nm">${esc(r.it.n)}</span><span class="cy">${esc(cycText(r,c))}</span></th>`+r.marks.map((m,i)=>`<td class="${i===cur?'cur':''}">${m==='R'?`<i class="r t${r.it.tier}" title="更换"></i>`:m==='I'?'<i class="ring" title="检查"></i>':''}</td>`).join('')+'</tr>').join('');
+ $('#mx').innerHTML=`<caption class="note" style="text-align:left;padding:8px 12px;caption-side:bottom">共 ${P.cols.length} 次进店，覆盖到 ${fk(P.cols[P.cols.length-1].km)} km（约 ${(P.cols[P.cols.length-1].km/c.annual).toFixed(0)} 年）。</caption><thead><tr><th class="h"></th>${H}</tr><tr><th class="h">里程</th>${K}</tr><tr><th class="h note" style="font-weight:400">车龄</th>${Y}</tr><tr><th class="h">级别</th>${B}</tr></thead><tbody>${body}</tbody>`;
+ const cell=$('#mx thead th.cur');
+ if(cell){const w=$('.mxw');w.scrollLeft=Math.max(0,cell.offsetLeft-w.clientWidth/2)}
+}
+function srcLinks(ids){return ids.map(id=>{const s=SRC[SN[id]-1];return `<a href="#s-${id}">[${SN[id]}]</a> <span class="tag">${esc(s.ty)}</span>`}).join(' ')}
+function renderCards(c,P){
+ const sys=['全部',...new Set(IT.map(i=>i.sys))];
+ $('#fil').innerHTML=sys.map(s=>`<button type="button" aria-pressed="${s===flt}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+ const byId=Object.fromEntries(P.rows.map(r=>[r.it.id,r]));
+ $('#cards').innerHTML=IT.filter(it=>flt==='全部'||it.sys===flt).map(it=>{
+  const r=byId[it.id];
+  const eff=r?'按你的设置：'+cycText(r,c):'当前设置不适用（看驱动形式或正时机构）';
+  const t=it.iv(c).type?'t0':'t'+it.tier;
+  return `<article class="card"><header><span class="r ${t}"></span><h3>${esc(it.n)}</h3><span class="tag">${esc(it.sys)}</span></header><p>${esc(it.cyc)}</p><p class="eff">${esc(eff)}</p><dl><dt>作用</dt><dd>${esc(it.why)}</dd><dt>不换会怎样</dt><dd>${esc(it.risk)}</dd></dl><p class="src">依据：${srcLinks(it.src)}</p></article>`;
+ }).join('');
+}
+function renderTables(c){
+ $('#sevT').innerHTML=SEV.map(s=>`<tr><td data-l="工况">${esc(s[0])}</td><td data-l="缩短">${esc(s[1])}</td></tr>`).join('')+`<tr><td colspan="2" class="note">依据：${srcLinks(['toynz','honda'])}</td></tr>`;
+ const cols=[['机油',c.oil.km,c.oil.mo],['空调滤芯',20000,12],['刹车油',40000,24]];
+ const ann=[5000,8000,10000,15000,20000,30000];
+ $('#tfT').innerHTML=`<thead><tr><th>年均里程</th>${cols.map(x=>`<th class="n">${x[0]}<div class="note" style="font-weight:400">${fk(x[1])} km / ${x[2]} 月</div></th>`).join('')}</tr></thead><tbody>`+ann.map(a=>{
+  const cc={annual:a,sevF:1};
+  return `<tr><td class="num">${fk(a)} km</td>`+cols.map(x=>{const e=eff(x[1],x[2],cc,false);return `<td class="n num">${fk(Math.round(e.e/500)*500)}<span class="tm ${e.byTime?'t':'k'}">${e.byTime?'时间':'里程'}</span></td>`}).join('')+'</tr>';
+ }).join('')+'</tbody>';
+ $('#upT').innerHTML=UP.map(u=>`<tr><td data-l="项目"><b>${esc(u[0])}</b></td><td data-l="怎么看">${esc(u[1])}</td><td data-l="依据">${srcLinks(u[3])}</td></tr>`).join('');
+ $('#srcT').innerHTML=SRC.map((s,i)=>`<tr id="s-${s.id}"><td data-l="来源">[${i+1}] <a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a></td><td data-l="类型"><span class="tag">${esc(s.ty)}</span></td><td data-l="日期" class="num">${esc(s.d)}</td></tr>`).join('');
+}
+
+function render(){
+ const c=ctx(),P=plan(c);
+ const cur=renderTool(c,P);
+ renderMatrix(c,P,cur);
+ renderCards(c,P);
+ renderTables(c);
+}
+function sync(){
+ $('#km').value=S.km;$('#kmr').value=S.km;$('#age').value=S.age;
+ for(const k of ['oil','trans','plug','timing','cool','drive','sev'])$('#'+k).value=S[k];
+}
+for(const k of ['oil','trans','plug','timing','cool','drive','sev']){
+ const el=$('#'+k);el.innerHTML=O[k].map(o=>`<option value="${o.v}">${esc(o.l)}</option>`).join('');
+ el.addEventListener('change',()=>{S[k]=el.value;save();render()});
+}
+$('#km').addEventListener('input',e=>{const v=Math.max(0,Math.min(400000,+e.target.value||0));S.km=v;$('#kmr').value=v;save();render()});
+$('#kmr').addEventListener('input',e=>{S.km=+e.target.value;$('#km').value=S.km;save();render()});
+$('#age').addEventListener('input',e=>{S.age=Math.max(0,Math.min(30,+e.target.value||0));save();render()});
+for(const id of ['km','age'])$('#'+id).addEventListener('change',sync);
+$('#reset').addEventListener('click',()=>{flt='全部';S=Object.assign({},DEF);save();sync();render()});
+$('#fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.s;renderCards(ctx(),plan(ctx()))});
+sync();render();
+}
+</script>
+</body>
+</html>
