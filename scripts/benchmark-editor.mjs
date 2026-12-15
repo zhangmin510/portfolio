@@ -13,6 +13,7 @@ import {
   byId,
   domains,
   topics,
+  languageOverrides,
   method,
   status,
   target,
@@ -20,6 +21,7 @@ import {
   normal,
 } from '../public/benchmark-explorer/catalog.js'
 import community, { corrections } from '../public/benchmark-explorer/community.js'
+import { resourceTypes, accessLevels, versionScopes } from '../public/benchmark-explorer/facets.js'
 import { inspectLinks } from './benchmark-editor-links.mjs'
 
 const output = fileURLToPath(new URL('../public/benchmark-explorer/community.js', import.meta.url))
@@ -126,6 +128,19 @@ const allowed = [
   'bilingual',
   'uses',
   'partitions',
+  'partition',
+  'partitionNote',
+  'partitionUrl',
+  'availability',
+  'regionNote',
+  'regionUrl',
+  'versionNote',
+  'versionUrl',
+  'versionScope',
+  'releaseUrl',
+  'references',
+  'history',
+  'snapshotRef',
   'parts',
   'maintenance',
   'maintenanceUrl',
@@ -150,9 +165,10 @@ const linkNames = [
 ]
 const langName = new Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' })
 const regionName = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' })
-const language = (s) => typeof s === 'string' && /^[a-z]{2,3}$/.test(s) && !!langName.of(s)
+const language = (s) =>
+  typeof s === 'string' && /^[a-z]{2,3}$/.test(s) && (includes(languageOverrides, s) || !!langName.of(s))
 const country = (s) => typeof s === 'string' && /^[A-Z]{2}$/.test(s) && !!regionName.of(s)
-const region = (s) => country(s) || ['global', 'SEA', 'Africa'].includes(s)
+const region = (s) => country(s) || ['global', 'SEA', 'Africa', 'Europe'].includes(s)
 const array = (xs, test, min = 0) =>
   Array.isArray(xs) && xs.length >= min && xs.every(test) && new Set(xs).size === xs.length
 const methods = (xs) =>
@@ -198,10 +214,60 @@ export function checkRecord(r, all = byId, strict = false) {
   for (const [k, src] of [
     ['maintenance', 'maintenanceUrl'],
     ['accessNote', 'accessUrl'],
+    ['regionNote', 'regionUrl'],
   ]) {
     if (!(k in r || src in r)) continue
     fail(both(r[k]), k + ' 需要双语说明')
     checkURL(r[src])
+  }
+  if (r.partition !== undefined || r.partitionNote || r.partitionUrl) {
+    text(r.partition, 'partition', 220)
+    fail(both(r.partitionNote), '分区说明需要中英文')
+    checkURL(r.partitionUrl)
+  }
+  for (const k of ['availability', 'references', 'history'])
+    if (k in r) fail(Array.isArray(r[k]), k + ' 需为数组')
+  for (const row of r.availability || []) {
+    const kinds = Object.keys(resourceTypes)
+    knownKeys(row, ['source', 'scope', 'note', ...kinds], 'availability')
+    fail(both(row.scope), '资源范围需要中英文')
+    if (row.note) fail(both(row.note), '资源说明需要中英文')
+    checkURL(row.source)
+    fail(
+      kinds.some((k) => row[k]),
+      '需至少标明一项资源状态',
+    )
+    for (const k of kinds) if (row[k] !== undefined) fail(includes(accessLevels, row[k]), '资源状态无效 ' + k)
+  }
+  if (r.versionUrl) {
+    text(r.version, 'version')
+    checkURL(r.versionUrl)
+  }
+  if (r.versionScope !== undefined)
+    fail(r.versionUrl && includes(versionScopes, r.versionScope), '版本范围需要已定义的类别和来源')
+  if (r.versionNote) fail(both(r.versionNote) && r.versionUrl, '版本说明需要双语及依据')
+  if (r.releaseUrl) {
+    fail(date(r.released), '发布来源需要对应发布日期')
+    checkURL(r.releaseUrl)
+  }
+  if (r.snapshotRef) {
+    const snap = r.snapshotRef
+    knownKeys(snap, ['kind', 'ref', 'url', 'date'], 'snapshotRef')
+    fail(['data', 'repository', 'paper', 'archive', 'protocol'].includes(snap.kind), '未知快照类型')
+    text(snap.ref, 'snapshotRef.ref')
+    if (snap.date) fail(date(snap.date), '快照日期无效')
+    checkURL(snap.url)
+  }
+  for (const item of r.references || []) {
+    fail(both(item.label), '补充来源需要双语标签')
+    checkURL(item.url)
+  }
+  for (const item of r.history || []) {
+    fail(
+      date(item.date) && item.date < r.updated && both(item.change),
+      '历史修订需早于当前修订，并含双语说明',
+    )
+    checkURL(item.url)
   }
   if (strict && !r.langs.length && ['bench', 'suite'].includes(r.type))
     fail(r.nonverbal, '请列出评测语言，非语言任务请标 nonverbal')
@@ -231,13 +297,27 @@ export function checkRecord(r, all = byId, strict = false) {
   for (const u of r.uses || []) {
     knownKeys(
       u,
-      ['name', 'by', 'kind', 'date', 'url', 'note', 'version', 'benchmarkVersion', 'family', 'objectType'],
+      [
+        'name',
+        'by',
+        'kind',
+        'date',
+        'observedOn',
+        'url',
+        'note',
+        'version',
+        'benchmarkVersion',
+        'family',
+        'objectType',
+      ],
       'uses',
     )
     for (const field of ['name', 'by']) text(u[field], 'uses.' + field)
     for (const field of ['version', 'benchmarkVersion', 'family'])
       if (field in u && u[field] !== '') text(u[field], field)
-    fail(includes(role, u.kind) && date(u.date) && both(u.note), '采用记录需要有效关系、日期与双语依据')
+    if ('observedOn' in u) fail(date(u.observedOn) && u.observedOn.length === 10, '查阅日期不完整')
+    const dated = date(u.date) || (u.date === undefined && u.kind === 'third' && u.observedOn)
+    fail(includes(role, u.kind) && dated && both(u.note), '采用记录需要有效关系、日期与双语依据')
     if ('objectType' in u)
       fail(['model', 'agent', 'api', 'product'].includes(u.objectType), '采用对象类型无效')
     checkURL(u.url)
@@ -379,7 +459,7 @@ export async function audit({ id, links = false, timeout = 10000, limit, baselin
     seen.add(r.id)
     const reasons = []
     if (['unknown', 'review'].includes(r.status)) reasons.push('维护状态待核实')
-    if (!r.access?.length) reasons.push('使用条件待核实')
+    if (!r.access?.length || r.proof?.includes('unconfirmed')) reasons.push('使用条件待核实')
     if (r.access?.includes('submit')) reasons.push('复查送评是否开放')
     if (r.type === 'bench' && !r.uses?.length) reasons.push('采用证据待核实')
     if (!r.updated) reasons.push('实质更新日期未核实')
@@ -401,6 +481,10 @@ export async function audit({ id, links = false, timeout = 10000, limit, baselin
     for (const [key, url] of Object.entries(r.links || {})) collect('links.' + key, url)
     collect('maintenanceUrl', r.maintenanceUrl)
     collect('accessUrl', r.accessUrl)
+    for (const key of ['regionUrl', 'versionUrl', 'partitionUrl', 'releaseUrl']) collect(key, r[key])
+    collect('snapshotRef', r.snapshotRef?.url)
+    r.references?.forEach((item, i) => collect('references.' + i, item.url))
+    r.history?.forEach((item, i) => collect('history.' + i, item.url))
     collect('reviewSource', r.reviewSource)
     collect('previousUpdate.url', r.previousUpdate?.url)
     r.availability?.forEach((row, i) => collect('availability.' + i, row.source))

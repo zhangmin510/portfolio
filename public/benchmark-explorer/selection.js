@@ -5,11 +5,19 @@ export function snapshot(r, versions = []) {
     access: JSON.stringify([r.access, r.accessNote, r.links.data, r.links.submit]),
     reports: JSON.stringify(r.uses.map((u) => [u.kind, u.name, u.version, u.url, u.date])),
     composition: JSON.stringify([r.parts, versions.map((v) => v.version)]),
+    details: {
+      revision: JSON.stringify([r.partition, r.partitionUrl, r.versionUrl]),
+      access: JSON.stringify([r.requirements, r.partitions, r.availability]),
+      reports: JSON.stringify(r.uses.map((u) => [u.benchmarkVersion, u.by, u.objectType, u.note])),
+    },
   }
 }
 export function changed(previous, next) {
   if (!previous) return []
-  return Object.keys(next).filter((k) => previous[k] !== next[k])
+  // Accept watches saved before split-level evidence was tracked, without spurious alerts.
+  return Object.keys(changeLabels).filter(
+    (k) => previous[k] !== next[k] || (previous.details && previous.details[k] !== next.details?.[k]),
+  )
 }
 export const changeLabels = {
   revision: ['维护或版本', 'Maintenance or version'],

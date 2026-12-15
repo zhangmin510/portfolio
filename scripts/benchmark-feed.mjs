@@ -55,6 +55,7 @@ export function events(list) {
       const { date, url, change } = r.previousUpdate
       add(category, date, url, change)
     }
+    for (const { date, url, change } of r.history || []) add(category, date, url, change)
     for (const use of r.uses || []) {
       if (!Object.hasOwn(roles, use.kind)) throw Error('Unknown evidence role ' + r.id)
       add('report', use.date, use.url, use.note, use)

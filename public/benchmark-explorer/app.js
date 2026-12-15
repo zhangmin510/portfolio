@@ -10,7 +10,15 @@ import {
   roles,
   emphasis,
 } from './selection.js'
-import { dimensions, facets, systemType, resourceTypes, accessLevels } from './facets.js'
+import {
+  catalogDate,
+  dimensions,
+  facets,
+  versionScopes,
+  systemType,
+  resourceTypes,
+  accessLevels,
+} from './facets.js'
 import {
   records,
   projects,
@@ -194,6 +202,8 @@ function hash() {
     p.set('item', detail)
     const v = byId.get(detail)?.version
     if (v) p.set('v', v)
+    const snap = byId.get(detail)?.snapshotRef
+    if (snap) p.set('ref', snap.ref)
     if (editions[detail]?.some((v) => v.version === chosenEdition)) p.set('edition', chosenEdition)
   }
   return p.size ? '#' + p : ''
@@ -263,7 +273,8 @@ for (const board of records.filter((r) => r.type === 'board')) {
     boardLinks.get(id).push(board)
   }
 }
-const languagesFor = (r) => (r.nonverbal ? t('非语言任务', 'Nonverbal') : names('langs', r.langs))
+const languagesFor = (r) =>
+  r.nonverbal ? t('无需自然语言', 'No natural language required') : names('langs', r.langs)
 const tracked = get('tracked', {})
 const following = () => Object.keys(tracked).filter((id) => byId.has(id))
 const differences = (id) => changed(tracked[id], snapshot(byId.get(id), editions[id]))
@@ -389,7 +400,7 @@ function resourcePanel(r) {
     r.availability
       .map(
         (row) => `<div class="part">
- <div><strong>${h(tr(row.scope))}</strong>${out(row.source, t('官方资料', 'Source'))}</div>
+ <div><strong>${h(tr(row.scope))}</strong>${out(row.source, t('来源', 'Source'))}</div>
  <div class="resource-levels">${Object.entries(resourceTypes)
    .map(
      ([k, title]) =>
@@ -440,13 +451,20 @@ function versionPanel(r) {
     .join('')
   return section(t('版本差异', 'Edition changes'), history) + reverse
 }
+function scopeLabel(r) {
+  return r.versionScope ? tr(versionScopes[r.versionScope]) : ''
+}
+function scopedPrefix(r) {
+  return r.versionScope ? h(scopeLabel(r)) + ' · ' : ''
+}
 function barriers(r) {
   const list = []
-  if (!r.access.length) list.push(t('当前获取方式', 'Current access'))
+  if (r.proof.includes('unconfirmed')) list.push(t('当前获取方式', 'Current access'))
   if (['unknown', 'review'].includes(r.status)) list.push(t('维护情况', 'Maintenance'))
   if (!r.updated) list.push(t('最近实质更新', 'Last revision'))
-  if (!r.uses.length) list.push(t('采用记录', 'Adoption evidence'))
+  if (!r.uses.some((u) => u.kind === 'vendor')) list.push(t('开发方采用记录', 'Developer adoption evidence'))
   if (!r.version) list.push(t('版本号', 'Version'))
+  if (r.proof.includes('implementation')) list.push(t('题集及评分协议版本', 'Dataset and protocol versions'))
   return list.join(' · ') || t('复核运行依赖及许可', 'Confirm dependencies and licensing')
 }
 function feedbackForm(r) {
@@ -521,7 +539,7 @@ function header() {
       .map((a) => btn('sample', tr(a), tr(a)))
       .join('')
   $('#foot').innerHTML =
-    `<a href="/">← ZhangMin.name</a>${btn('watchlist', '', t('变更订阅', 'Following') + (waiting().length ? ' · ' + waiting().length : ''))}${btn('about', '', t('收录与排序说明', 'About the catalog'))}${btn('feedback', '', t('纠错与推荐', 'Corrections & suggestions'))}<span>${t('目录快照', 'Snapshot')} · 2026-12-15</span>`
+    `<a href="/">← ZhangMin.name</a>${btn('watchlist', '', t('变更订阅', 'Following') + (waiting().length ? ' · ' + waiting().length : ''))}${btn('about', '', t('收录与排序说明', 'About the catalog'))}${btn('feedback', '', t('纠错与推荐', 'Corrections & suggestions'))}<span>${t('目录快照', 'Snapshot')} · ${catalogDate}</span>`
 }
 function sidebar() {
   const base = { ...filters }
@@ -682,7 +700,7 @@ function row(r) {
       : ''
   return `<article data-id="${r.id}">
  <div class="identity">${mark(r)}<div><h3>${btn('detail', r.id, h(r.name))}${r.type === 'suite' ? `<em>${tr(kind.suite)}</em>` : recordKind(r) === 'edition' ? `<em>${t('分项', 'Variant')}</em>` : ''}</h3><p>${h(tr(r.desc))}</p>${next}</div></div>
- <div class="language"><span>${r.langs.length > 3 ? names('langs', r.langs.slice(0, 2)) + '…' : languagesFor(r)}</span><small>${h(r.version || (r.country.length > 1 ? r.country.slice(0, 3).join(' · ') : r.country.map((x) => tr(regions[x])).join('')) || unk())}</small></div>
+ <div class="language"><span>${r.langs.length > 3 ? names('langs', r.langs.slice(0, 2)) + '…' : languagesFor(r)}</span><small>${scopedPrefix(r)}${h(r.version || r.partition || (r.country.length > 1 ? r.country.slice(0, 3).join(' · ') : r.country.map((x) => tr(regions[x])).join('')) || unk())}</small></div>
  <div class="badges">${badges(r)}</div>
  <div class="maint" title="${h(tr(r.change))}">${maintenance(r)}</div>
  <div class="uses">${group(r) === 'bench' ? usage(r) : h(r.org)}</div>
@@ -738,8 +756,57 @@ function detailsOfRevision(r) {
   ]
     .filter(Boolean)
     .join(' · ')
-  const prev = r.previousUpdate
-  return current + (prev ? '<p>' + h(prev.date) + ' · ' + proofNote(prev.change, prev.url) + '</p>' : '')
+  return (
+    current +
+    olderRevisions(r)
+      .map((p) => '<p>' + h(p.date) + ' · ' + proofNote(p.change, p.url) + '</p>')
+      .join('')
+  )
+}
+function olderRevisions(r) {
+  const seen = new Set()
+  return [...(r.history || []), r.previousUpdate]
+    .filter((p) => {
+      if (!p || !p.date || (p.date === r.updated && p.url === r.links.update)) return false
+      const key = p.date + ' ' + p.url
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+    .sort((a, b) => b.date.localeCompare(a.date))
+}
+const snapshotLabels = {
+  repository: ['仓库快照', 'Repository snapshot'],
+  data: ['数据快照', 'Data snapshot'],
+  paper: ['论文修订版', 'Paper revision'],
+  archive: ['存档标识', 'Archive identifier'],
+  protocol: ['评测协议', 'Protocol'],
+}
+function refName(snap) {
+  return /^[0-9a-f]{40,64}$/.test(snap.ref) ? snap.ref.slice(0, 10) : snap.ref
+}
+function reportDate(u) {
+  return (
+    u.date ||
+    (u.observedOn
+      ? t('查阅于 ', 'Viewed ') + u.observedOn + t('，报告日期未披露', ', report date unknown')
+      : unk())
+  )
+}
+function partitionLabel(r) {
+  return out(r.partitionUrl, r.partition) + ' · ' + h(tr(r.partitionNote))
+}
+function snapshotDetail(r) {
+  const snap = r.snapshotRef
+  if (!snap) return ''
+  const warning = t(
+    '用于核对材料，项目版本和实质更新日期另列。',
+    'For checking source materials. Project versions and revision dates are listed separately.',
+  )
+  return pair(
+    tr(snapshotLabels[snap.kind]),
+    out(snap.url, refName(snap)) + (snap.date ? ' · ' + h(snap.date) : '') + '<br>' + warning,
+  )
 }
 function detailView(r) {
   const linked = records.filter(
@@ -763,9 +830,12 @@ function detailView(r) {
     )
     .slice(0, 3)
   const reverse = (k, v) => btn('reverse', k + '|' + v, h(v) + icon('arrow', 14), 'reverse')
-  const versions = new URLSearchParams(location.hash.slice(1)).get('v')
-  return `<div class="hero-detail">${mark(r)}<div><small>${tr(kind[recordKind(r)])} · ${h(r.version || t('版本未披露', 'No version stated'))}</small><h2>${h(r.name)}</h2></div></div>
+  const locationParams = new URLSearchParams(location.hash.slice(1))
+  const versions = locationParams.get('v')
+  const snapRef = locationParams.get('ref')
+  return `<div class="hero-detail">${mark(r)}<div><small>${tr(kind[recordKind(r)])} · ${scopedPrefix(r)}${h(r.version || t('版本未披露', 'No version stated'))}</small><h2>${h(r.name)}</h2></div></div>
  ${versions && versions !== r.version ? `<p class="warn">${t('链接指定版本未收录，以下为现有版本。', 'The requested version is unavailable. Showing the catalog edition.')}</p>` : ''}
+ ${snapRef && snapRef !== r.snapshotRef?.ref ? `<p class="warn">${t('分享链接中的快照与当前资料不同，请核对版本。', 'The shared snapshot differs from the current reference. Check the edition before comparing.')}</p>` : ''}
  <p>${h(tr(r.desc))}</p>
  <div class="chips">${badges(r)}</div>
  <div class="chips links">${extLinks(r)}</div>
@@ -773,6 +843,10 @@ function detailView(r) {
  ${pair(tr(label.target), val('target', r.target))}
  ${pair(tr(label.langs), languagesFor(r))}
  ${pair(tr(label.region), names('region', r.region))}
+ ${r.regionNote ? pair(t('场景依据', 'Task context'), proofNote(r.regionNote, r.regionUrl)) : ''}
+ ${r.versionUrl ? pair(scopeLabel(r) || t('版本依据', 'Version source'), out(r.versionUrl, r.version) + (r.versionNote ? ' · ' + h(tr(r.versionNote)) : '')) : ''}
+ ${r.partition ? pair(t('评测分区', 'Evaluation split'), partitionLabel(r)) : ''}
+ ${snapshotDetail(r)}
  ${pair(t('输入与产出', 'Input → output'), h(tr(r.io)))}
  ${pair(t('如何判分', 'Scoring'), h(tr(r.metric)))}
  ${pair(t('使用条件', 'Requirements'), h(tr(r.requirements)))}
@@ -783,7 +857,7 @@ function detailView(r) {
  ${pair(t('使用局限', 'Limitations'), h(tr(r.limit)))}</dl>
  ${resourcePanel(r)}
  ${r.parts?.length ? section(t('组成与权重', 'Components and weights'), r.parts.map((p) => `<div class="part"><div>${byId.has(p.id) ? ref(byId.get(p.id)) : h(p.name)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')) : ''}
- ${section(t('维护与时间线', 'Maintenance and timeline'), `<dl>${pair(tr(label.status), tr(status[r.status]))}${r.maintenance ? pair(t('复核依据', 'Review evidence'), proofNote(r.maintenance, r.maintenanceUrl)) : ''}${pair(t('首次发布', 'Released'), r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), detailsOfRevision(r))}${pair(t('目录核对', 'Catalog review'), (r.reviewedOn || '2026-12-15') + (r.reviewSource ? ' · ' + out(r.reviewSource, t('目录来源', 'Review source')) : ''))}</dl>`)}
+ ${section(t('维护与时间线', 'Maintenance and timeline'), `<dl>${pair(tr(label.status), tr(status[r.status]))}${r.maintenance ? pair(t('复核依据', 'Review evidence'), proofNote(r.maintenance, r.maintenanceUrl)) : ''}${pair(t('首次发布', 'Released'), r.releaseUrl ? out(r.releaseUrl, r.released) : r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), detailsOfRevision(r))}${pair(t('目录核对', 'Catalog review'), (r.reviewedOn || '2026-12-15') + (r.reviewSource ? ' · ' + out(r.reviewSource, t('目录来源', 'Review source')) : ''))}</dl>`)}
  ${
    group(r) === 'bench'
      ? section(
@@ -794,13 +868,14 @@ function detailView(r) {
                  (
                    u,
                  ) => `<div class="evidence"><div><strong>${tr(role[u.kind])}</strong> · ${reverse('user', u.name)} ${h(u.version)} </div>
- <small>${systemType(u) ? val('objectType', systemType(u)) + ' · ' : ''}${h(u.by)} · ${h(u.date || unk())} · ${t('基准版本', 'Benchmark version')} ${h(u.benchmarkVersion || unk())}</small><p>${h(tr(u.note))}</p>${out(u.url, t('原始记录', 'Original record'))}</div>`,
+ <small>${systemType(u) ? val('objectType', systemType(u)) + ' · ' : ''}${h(u.by)} · ${h(reportDate(u))} · ${t('基准版本', 'Benchmark version')} ${h(u.benchmarkVersion || unk())}</small><p>${h(tr(u.note))}</p>${out(u.url, t('原始记录', 'Original record'))}</div>`,
                )
                .join('')
            : `<p>${t('未核实采用记录。', 'No adoption evidence verified yet.')}</p>`,
        )
      : ''
  }
+ ${r.references?.length ? section(t('补充来源', 'Additional sources'), '<div class="chips links">' + r.references.map((x) => out(x.url, tr(x.label))).join('') + '</div>') : ''}
  ${versionPanel(r)}${orgLinks(r)}
  ${included.length ? section(t('被以下指数纳入', 'Included in'), included.map((x) => `<div class="part">${ref(x)} ${h(x.version)}<p>${h(tr(x.parts.find((p) => p.id === r.id).note))}</p></div>`).join('')) : ''}
  ${linked.length ? section(t('相关基准、套件与榜单', 'Related entries'), `<div class="chips">${linked.map(ref).join('')}</div>`) : ''}
@@ -815,7 +890,23 @@ function compareView() {
     [t('候选', 'Selected'), (r) => ref(r) + pickButton(r, true)],
     [t('推荐用于', 'Best for'), (r) => h(tr(r.desc))],
     [t('输入与产出', 'Input → output'), (r) => h(tr(r.io))],
-    [t('版本与语言', 'Version & language'), (r) => h(r.version || unk()) + ' · ' + languagesFor(r)],
+    [
+      t('版本与语言', 'Version & language'),
+      (r) =>
+        scopedPrefix(r) +
+        (r.versionUrl ? out(r.versionUrl, r.version) : h(r.version || unk())) +
+        ' · ' +
+        languagesFor(r) +
+        (r.versionNote ? '<p>' + h(tr(r.versionNote)) + '</p>' : '') +
+        (r.snapshotRef
+          ? '<p>' +
+            out(r.snapshotRef.url, tr(snapshotLabels[r.snapshotRef.kind]) + ' · ' + refName(r.snapshotRef)) +
+            '</p>'
+          : ''),
+    ],
+    ...(entries.some((r) => r.partition)
+      ? [[t('评测分区', 'Evaluation split'), (r) => (r.partition ? partitionLabel(r) : unk())]]
+      : []),
     [t('判分口径', 'Scoring'), (r) => h(tr(r.metric))],
     ...(entries.some((r) => r.availability?.length)
       ? [
@@ -826,9 +917,9 @@ function compareView() {
                 .map(
                   (row) =>
                     `<p>${out(row.source, tr(row.scope))} · ${Object.keys(resourceTypes)
-                      .filter((k) => row[k] && row[k] !== 'unknown')
+                      .filter((k) => row[k])
                       .map((k) => tr(resourceTypes[k]) + ' ' + tr(accessLevels[row[k]]))
-                      .join(' / ')}</p>`,
+                      .join(' / ')}${row.note ? ' · ' + h(tr(row.note)) : ''}</p>`,
                 )
                 .join('') || fallback(),
           ],
@@ -853,7 +944,16 @@ function compareView() {
         usage(r) +
         evidence(r, filters)
           .slice(0, 3)
-          .map((u) => '<p>' + out(u.url, tr(role[u.kind]) + ' · ' + u.name + ' · ' + u.date) + '</p>')
+          .map(
+            (u) =>
+              '<p>' +
+              out(u.url, [tr(role[u.kind]), u.name, u.version, reportDate(u)].filter(Boolean).join(' · ')) +
+              '<br><small>' +
+              t('基准版本 ', 'Benchmark version ') +
+              h(u.benchmarkVersion || unk()) +
+              '</small>' +
+              '</p>',
+          )
           .join(''),
     ],
     [t('不适用 / 限制', 'Limitations'), (r) => h(tr(r.limit))],
@@ -1044,8 +1144,8 @@ function dialog() {
           '证据边界',
           'Evidence',
           t(
-            '可自测按文档标注，可能限于公开分区，本站未试跑。论文首发只表示相应预印本的首次提交，不能推断数据发布或更新。日期沿用来源精度。更新不含排版与新增成绩。厂商报告按模型系列去重，第三方测试另计。新收录的论文记录按所引版本的发布日期展示。未核实表示缺少可靠证据。',
-            'Self-testing follows documentation and may be limited to public splits. We have not run the evaluations. First preprint shows the paper’s initial submission and does not establish a dataset revision. Dates retain source precision. Formatting and new scores do not count as benchmark revisions. Vendor reports count model families separately from third-party results. New paper records use the date of the cited revision. Unverified indicates insufficient evidence.',
+            '可自测按文档标注，可能限于公开分区，本站未试跑。论文首发只表示相应预印本的首次提交，不能推断数据发布或更新。日期沿用来源精度。更新不含排版与新增成绩。厂商采用涵盖企业及研究团队对自研系统的公开评测，按系统系列去重。其他团队的评测另计。新收录的论文记录按所引版本的发布日期展示。未核实表示缺少可靠证据。',
+            'Self-testing follows documentation and may be limited to public splits. We have not run the evaluations. First preprint shows the paper’s initial submission and does not establish a dataset revision. Dates retain source precision. Formatting and new scores do not count as benchmark revisions. Vendor reports include public evaluations by the developers of a system, including research groups. Counts use system families. External evaluations are kept separate. New paper records use the date of the cited revision. Unverified indicates insufficient evidence.',
           ),
         ],
         [
@@ -1099,32 +1199,87 @@ function render() {
     )
   dialog()
 }
+function markdownRecord(r) {
+  const cite = (label, url) =>
+    !url ? label : '[' + String(label).replace(/([\[\]\\])/g, '\\$1') + '](<' + url + '>)'
+  const labeled = (title, value) => value && '**' + title + '** · ' + value
+  const param = new URLSearchParams({ item: r.id })
+  if (r.version) param.set('v', r.version)
+  const snap = r.snapshotRef
+  if (snap) param.set('ref', snap.ref)
+  const resource = (a) =>
+    [
+      cite(tr(a.scope), a.source),
+      Object.keys(resourceTypes)
+        .filter((k) => a[k])
+        .map((k) => tr(resourceTypes[k]) + ' ' + tr(accessLevels[a[k]]))
+        .join(' / '),
+      tr(a.note),
+    ]
+      .filter(Boolean)
+      .join(' · ')
+  return [
+    '## ' + cite(r.name, location.origin + location.pathname + '#' + param),
+    labeled(t('发布 / 运营', 'Publisher'), r.org + ' · ' + names('country', r.country)),
+    labeled(t('评测语言', 'Evaluation language'), languagesFor(r)),
+    labeled(
+      scopeLabel(r) || t('版本', 'Version'),
+      [cite(r.version || unk(), r.versionUrl), tr(r.versionNote)].filter(Boolean).join(' · '),
+    ),
+    r.partition &&
+      labeled(
+        t('评测分区', 'Evaluation split'),
+        cite(r.partition, r.partitionUrl) + ' · ' + tr(r.partitionNote),
+      ),
+    snap && labeled(tr(snapshotLabels[snap.kind]), cite(snap.ref, snap.url)),
+    r.regionNote && labeled(t('场景依据', 'Task context'), cite(tr(r.regionNote), r.regionUrl)),
+    labeled(t('推荐用于', 'Best for'), tr(r.desc)),
+    labeled(t('输入与产出', 'Input and output'), tr(r.io)),
+    labeled(t('如何判分', 'Scoring'), tr(r.metric)),
+    labeled(t('不适用于', 'Limitations'), tr(r.limit)),
+    labeled(t('使用条件', 'Requirements'), tr(r.requirements)),
+    r.accessNote && cite(tr(r.accessNote), r.accessUrl),
+    ...r.availability.map(resource),
+    labeled(
+      t('维护', 'Maintenance'),
+      [tr(status[r.status]), r.maintenance && cite(tr(r.maintenance), r.maintenanceUrl)]
+        .filter(Boolean)
+        .join(' · '),
+    ),
+    labeled(
+      t('最近实质更新', 'Last revision'),
+      r.updated ? cite(r.updated + ' · ' + tr(r.change), r.links.update) : unk(),
+    ),
+    ...olderRevisions(r).map((p) => cite(p.date + ' · ' + tr(p.change), p.url)),
+    labeled(t('待核实', 'To verify'), barriers(r)),
+    ...r.uses.map(
+      (u) =>
+        cite(
+          [
+            tr(role[u.kind]),
+            u.name,
+            u.version,
+            u.by,
+            reportDate(u),
+            t('基准版本 ', 'Benchmark version ') + (u.benchmarkVersion || unk()),
+          ]
+            .filter(Boolean)
+            .join(' · '),
+          u.url,
+        ) +
+        ' ' +
+        tr(u.note),
+    ),
+    ...(r.references || []).map((x) => cite(tr(x.label), x.url)),
+    Object.entries(r.links)
+      .map(([k, v]) => cite(tr(linkNames[k] || k), v))
+      .join(' · '),
+  ]
+    .filter(Boolean)
+    .join('\n\n')
+}
 function download() {
-  const lines = compare
-    .map((id) => byId.get(id))
-    .map(
-      (r) =>
-        `## [${r.name}](${location.origin}${location.pathname}#item=${r.id}${r.version ? '&v=' + encodeURIComponent(r.version) : ''}) · ${r.version || unk()}\n\n${[r.desc, r.io, r.metric, r.limit, r.requirements].map(tr).join('\n\n')}\n\n${t('待核实', 'To verify')} · ${barriers(r)}\n\n${r.accessNote ? '[' + tr(r.accessNote) + '](' + r.accessUrl + ')\n\n' : ''}${tr(status[r.status])} · ${r.updated || unk()} · ${tr(r.change) || ''}\n\n${r.availability
-          .map(
-            (a) =>
-              '[' +
-              tr(a.scope) +
-              '](' +
-              a.source +
-              ') · ' +
-              Object.keys(resourceTypes)
-                .filter((k) => a[k])
-                .map((k) => tr(resourceTypes[k]) + ' ' + tr(accessLevels[a[k]]))
-                .join(' / '),
-          )
-          .join(
-            '\n\n',
-          )}\n\n${r.maintenance ? '[' + tr(r.maintenance) + '](' + r.maintenanceUrl + ')\n\n' : ''}${r.uses.map((u) => '[' + tr(role[u.kind]) + ' · ' + u.name + ' · ' + u.by + ' · ' + (u.date || unk()) + '](' + u.url + ') ' + tr(u.note)).join('  \n')}\n\n${Object.entries(
-          r.links,
-        )
-          .map(([k, v]) => '[' + tr(linkNames[k] || k) + '](' + v + ')')
-          .join(' · ')}`,
-    )
+  const lines = compare.map((id) => markdownRecord(byId.get(id)))
   const a = document.createElement('a')
   a.href = URL.createObjectURL(
     new Blob([`# Benchmark Explorer\n\n${location.href}\n\n` + lines.join('\n\n')], {

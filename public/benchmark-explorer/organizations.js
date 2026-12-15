@@ -40,14 +40,14 @@ export default [
     'https://research.google/',
     {
       publish:
-        'deepsearchqa ifeval fleurs boolq freshqa paws bigbench mbpp androidworld partiprompts speechcommands pubmedqa taskmaster arc-prize tydiqa nusax crafter',
+        'simpleqa-verified deepsearchqa ifeval fleurs boolq freshqa paws bigbench mbpp androidworld partiprompts speechcommands pubmedqa taskmaster arc-prize tydiqa nusax crafter',
       maintain: 'androidworld',
       host: 'rank-androidworld rank-agentbench',
     },
   ),
   entry('Google DeepMind', ['DeepMind', '谷歌深度思维'], 'GB US', 'https://deepmind.google/research/evals/', {
     publish:
-      'deepsearchqa androidworld superglue glue narrativeqa pg19 deepmind-mathematics dm-control deepmind-lab alchemy melting-pot bsuite pgm longfact code-contests clrs',
+      'simpleqa-verified deepsearchqa androidworld superglue glue narrativeqa pg19 deepmind-mathematics dm-control deepmind-lab alchemy melting-pot bsuite pgm longfact code-contests clrs',
     evaluate: 'rank-androidworld',
   }),
   entry(
@@ -122,8 +122,8 @@ export default [
     evaluate: 'sea-helm-id',
   }),
   entry('SWE-bench Team', ['SWE-bench'], 'US', 'https://github.com/SWE-bench/SWE-bench', {
-    publish: 'swe-bench-verified swe-bench',
-    maintain: 'swe-bench swe-bench-verified',
+    publish: 'swe-bench-verified swe-bench swe-bench-multilingual',
+    maintain: 'swe-bench swe-bench-verified swe-bench-multilingual',
     host: 'swe-bench-board',
     evaluate: 'swe-bench-board',
   }),
@@ -369,7 +369,8 @@ export default [
   }),
   entry('香港大学', ['HKU', 'University of Hong Kong', '港大'], 'HK', 'https://www.hku.hk/', {
     publish:
-      'osworld l-eval mmt-bench vl-rewardbench video-mme mvbench unigeo robotwin t2i-compbench emobench',
+      'osworld-verified osworld l-eval mmt-bench vl-rewardbench video-mme mvbench unigeo robotwin t2i-compbench emobench',
+    maintain: 'osworld-verified',
     evaluate: 'rank-osworld',
   }),
   entry(
@@ -556,7 +557,7 @@ export default [
     publish: 'mmmu agentbench mind2web temporalbench',
     evaluate: 'rank-mind2web-2',
   }),
-  entry('University of Michigan', ['UMich', '密歇根大学'], 'US', 'https://web.eecs.umich.edu/', {
+  entry('University of Michigan', ['UMich', '密歇根大学'], 'US', 'https://www.si.umich.edu/', {
     publish: 'emobench cosql',
   }),
   entry(

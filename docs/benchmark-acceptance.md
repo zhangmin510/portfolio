@@ -13,6 +13,8 @@ node_modules/.bin/vitest run scripts/benchmark-acceptance.test.mjs
 
 默认输出 JSON，包含汇总、分组、每道题的前五名和候选集合、逐项字段缺口与试用失败原因。`--summary` 只看汇总。`--check` 在有分母的指标低于建议目标时返回非零退出码。分母为零时比率与达标判定均为 null，无试用数据时无法判定两分钟选型表现。
 
+版本字段检查具名标识。 `node scripts/benchmark-coverage.mjs` 另外输出 `versionScope` 统计及不计项目、工具或环境标识的 `excludingImplementation`。两个结果都不验证题目和评分器能否完整复现。详见[目录复核说明](benchmark-explorer.md)。
+
 ## 组织人工试用
 
 1. 用 `--tasks` 导出无答案任务单。安排不同地区的参与者使用中英文界面，交叉分配两种查询语言。记录实际使用的界面语言。地区由参与者自报。

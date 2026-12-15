@@ -51,10 +51,16 @@ describe('Reviewed public evidence', () => {
     }
   })
   it('distinguishes a clear outcome from missing access and evidence', () => {
-    for (const id of ['chlogic', 'mustc', 'fquad', 'tedlium']) {
+    const chlogic = byId.get('chlogic')
+    expect(chlogic.access).toContain('self')
+    expect(chlogic.access).not.toContain('offline')
+    pair(chlogic.accessNote)
+    link(chlogic.accessUrl)
+    expect(chlogic.availability.some((a) => a.questions === 'open' && a.answers === 'open')).toBe(true)
+    for (const id of ['mustc', 'fquad', 'tedlium']) {
       const r = byId.get(id)
       pair(r.accessNote)
-      expect(r.access).not.toContain('self')
+      expect(r.access).toEqual(['reference'])
     }
     expect(byId.get('humaneval').status).toBe('archived')
     expect(byId.get('humaneval').updated).not.toEqual('2026-10-16')

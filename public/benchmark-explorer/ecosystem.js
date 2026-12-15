@@ -708,7 +708,7 @@ export default [
       'Match split, harness and tool budget. The submission guide points to the experiments repository.',
     ],
     access: ['reference', 'submit'],
-    related: ['swe-bench', 'swe-bench-verified'],
+    related: ['swe-bench', 'swe-bench-verified', 'swe-bench-multilingual'],
     links: {
       board: 'https://www.swebench.com/',
       submit: 'https://www.swebench.com/submit.html',

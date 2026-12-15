@@ -793,4 +793,503 @@ export default [
       source: 'https://www.deepset.ai/imprint',
     },
   },
+  {
+    id: 'fquad2-frenchbench',
+    name: 'FQuAD 2.0 · FrenchBench',
+    alias: 'Fquad2_test FrenchBench FQuAD 2.0 法语问答 无答案问题 拒答 unanswerable answerability',
+    type: 'bench',
+    parent: 'fquad',
+    org: 'FrenchBench · Manuel Faysse',
+    country: ['FR'],
+    region: [],
+    langs: ['fr'],
+    domains: ['language', 'knowledge'],
+    tasks: ['qa'],
+    target: 'model',
+    access: ['self', 'offline', 'partial'],
+    status: 'unknown',
+    links: {
+      data: 'https://huggingface.co/datasets/manu/fquad2_test/tree/5384ce827bbc2156d46e6fcba83d75f8e6e1b4a6/data',
+      docs: 'https://huggingface.co/datasets/manu/fquad2_test/blob/5384ce827bbc2156d46e6fcba83d75f8e6e1b4a6/README.md',
+      paper: 'https://arxiv.org/abs/2109.13209v1',
+      update:
+        'https://huggingface.co/datasets/manu/fquad2_test/commit/a313cec022b11721cecc4b87e5ba872f1ee49267',
+    },
+    reviewedOn: '2026-12-16',
+    version: 'FrenchBench · fquad2_test',
+    versionUrl:
+      'https://huggingface.co/datasets/manu/fquad2_test/blob/5384ce827bbc2156d46e6fcba83d75f8e6e1b4a6/README.md',
+    versionNote: [
+      'FrenchBench 发布的 FQuAD 2.0 选集，原论文只用于说明任务来源。',
+      'FrenchBench selection from FQuAD 2.0. The original paper describes the underlying task.',
+    ],
+    desc: [
+      '给定法语段落，抽取答案或判断问题是否无法回答。',
+      'Extract a French answer span or identify an unanswerable question from the passage.',
+    ],
+    io: ['段落和问题 → 答案片段或无答案标记', 'Passage and question → answer span or no-answer flag'],
+    metric: [
+      '可按 is_impossible 检查可回答性，抽取结果另与多条参考比对。未核实专用评分器。',
+      'Check answerability against is_impossible, then compare spans to multiple references. A dedicated scorer remains unverified.',
+    ],
+    limit: [
+      '仅代表这一抽样。不得当作 FQuAD 1.1 或完整 2.0 测试集，不能移用原榜分数。',
+      'This subset cannot represent the full FQuAD 1.1 or 2.0 test set. Do not inherit original leaderboard scores.',
+    ],
+    requirements: [
+      '使用 Parquet 读取问题与答案。无答案题的空列表是有效标注。先按 is_impossible 区分，再对可回答题评分。',
+      'Read questions and answers from Parquet. Empty answer lists are valid annotations for unanswerable items. Split by is_impossible before scoring answerable items.',
+    ],
+    accessNote: [
+      '已检查四份文件的答案字段与文本位置。数据卡标注 Apache-2.0，复用前另查原始语料条款。',
+      'Checked answer fields and span offsets in all four files. The card lists Apache-2.0. Consult the underlying corpus terms before reuse.',
+    ],
+    accessUrl:
+      'https://huggingface.co/datasets/manu/fquad2_test/blob/5384ce827bbc2156d46e6fcba83d75f8e6e1b4a6/README.md',
+    partition: 'test · valid · *_hasAns',
+    partitionUrl:
+      'https://huggingface.co/datasets/manu/fquad2_test/tree/5384ce827bbc2156d46e6fcba83d75f8e6e1b4a6/data',
+    partitionNote: [
+      'test 共 800 条，400 条可回答。valid 共 200 条，100 条可回答。两个 hasAns 文件是可回答子集，不重复相加。',
+      'Of 800 test and 200 validation examples, 400 and 100 are answerable respectively. The two hasAns files are subsets, not additional examples.',
+    ],
+    availability: [
+      {
+        scope: ['测试集 · 400 条可答与 400 条无答案', 'Test · 400 answerable and 400 unanswerable items'],
+        source:
+          'https://huggingface.co/datasets/manu/fquad2_test/blob/5384ce827bbc2156d46e6fcba83d75f8e6e1b4a6/data/test-00000-of-00001-7afbf23107dc86df.parquet',
+        questions: 'open',
+        answers: 'open',
+      },
+      {
+        scope: [
+          '验证集 · 100 条可答与 100 条无答案',
+          'Validation · 100 answerable and 100 unanswerable items',
+        ],
+        source:
+          'https://huggingface.co/datasets/manu/fquad2_test/blob/5384ce827bbc2156d46e6fcba83d75f8e6e1b4a6/data/valid-00000-of-00001-c57e7fc735be9d5f.parquet',
+        questions: 'open',
+        answers: 'open',
+      },
+    ],
+    maintenance: [
+      '有分区文件替换记录，尚未确认维护周期。',
+      'Split replacements are documented. The maintenance schedule is unconfirmed.',
+    ],
+    maintenanceUrl:
+      'https://huggingface.co/datasets/manu/fquad2_test/tree/5384ce827bbc2156d46e6fcba83d75f8e6e1b4a6',
+    updated: '2023-09-26',
+    change: [
+      '替换测试 Parquet 文件，当天也更新验证文件并单列可回答题。',
+      'Replaced the test Parquet file. Validation and answerable-only files were also updated that day.',
+    ],
+    references: [
+      {
+        label: ['验证文件修订', 'Validation revision'],
+        url: 'https://huggingface.co/datasets/manu/fquad2_test/commit/cdf5d0b520b70ed85b1a945b73c22b59dc79e1ff',
+      },
+      {
+        label: ['可回答题测试文件', 'Answerable test items'],
+        url: 'https://huggingface.co/datasets/manu/fquad2_test/commit/634e40449f29d02638ca02f14b75fc2539c1588e',
+      },
+    ],
+    snapshotRef: {
+      kind: 'data',
+      ref: '5384ce827bbc2156d46e6fcba83d75f8e6e1b4a6',
+      url: 'https://huggingface.co/datasets/manu/fquad2_test/tree/5384ce827bbc2156d46e6fcba83d75f8e6e1b4a6',
+    },
+  },
+  {
+    id: 'simpleqa-verified',
+    name: 'SimpleQA Verified',
+    parent: 'simpleqa',
+    type: 'bench',
+    org: 'Google DeepMind · Google Research',
+    country: ['GB', 'US'],
+    region: ['global'],
+    langs: ['en'],
+    alias: '事实性短答 知识记忆 无工具问答 经核实的 SimpleQA parametric knowledge',
+    domains: ['factual', 'knowledge'],
+    tasks: ['qa'],
+    target: 'model',
+    access: ['self'],
+    desc: [
+      '对 1,000 个经复核的英文短答问题，测模型不用搜索工具时能回答多少事实。',
+      'Tests unaided factual knowledge with 1,000 reviewed English short-answer questions.',
+    ],
+    io: ['英文问题 → 简短事实答案或明确放弃作答', 'English question → short factual answer or abstention'],
+    metric: [
+      '用裁判分为正确、错误、未作答。全体正确率与已答题正确率的调和平均为 F1，越高越好。',
+      'Grade as correct, incorrect or not attempted. F1 is the harmonic mean of accuracy on all questions and accuracy among attempts. Higher is better.',
+    ],
+    limit: [
+      '用搜索服务的实验必须另标工具配置，不能与原论文的闭卷成绩直接比较。',
+      'Search-enabled experiments require a separate protocol and are not directly comparable with the closed-book report.',
+    ],
+    requirements: [
+      '固定 CSV 和评分提示。回答阶段关闭检索与其他工具。官方示例用 GPT-4.1 判分，需单独核对 API 费用。',
+      'Pin the CSV and grading prompt. Disable external tools for answering. The example uses GPT-4.1 as judge, with separate API costs.',
+    ],
+    version: 'Verified',
+    versionUrl:
+      'https://huggingface.co/datasets/google/simpleqa-verified/blob/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/README.md',
+    versionNote: [
+      'Google 复核的衍生集，保留与 OpenAI 原版的关系。',
+      'Google’s reviewed derivative, linked to the original OpenAI benchmark.',
+    ],
+    partition: 'simpleqa_verified.csv',
+    partitionUrl:
+      'https://huggingface.co/datasets/google/simpleqa-verified/blob/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv',
+    partitionNote: [
+      '当前文件含 1,000 行，每行具有问题、参考答案和原题索引。',
+      'All 1,000 rows include a question, reference answer and source index.',
+    ],
+    availability: [
+      {
+        scope: ['题目与答案', 'Questions and answers'],
+        source:
+          'https://huggingface.co/datasets/google/simpleqa-verified/blob/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv',
+        questions: 'open',
+        answers: 'open',
+      },
+      {
+        scope: ['裁判提示与示例', 'Grader prompt and example'],
+        source:
+          'https://huggingface.co/datasets/google/simpleqa-verified/blob/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/README.md',
+        scorer: 'open',
+        code: 'open',
+        note: ['调用裁判所需的模型服务另计。', 'Judge model access is separate.'],
+      },
+    ],
+    status: 'active',
+    maintenance: [
+      '官方维护者按题目索引更正数据。此结论限于 Verified 文件。',
+      'The maintainers issued a correction to the Verified data file.',
+    ],
+    maintenanceUrl:
+      'https://huggingface.co/datasets/google/simpleqa-verified/commit/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc',
+    paperDate: '2025-09-09',
+    updated: '2026-03-09',
+    change: [
+      '按原题索引对照相邻 CSV 版本，1 条题干变化，题量和答案列不变。',
+      'Comparing successive CSVs by source index shows one question edit. Row count and answers are unchanged.',
+    ],
+    links: {
+      data: 'https://huggingface.co/datasets/google/simpleqa-verified/blob/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv',
+      code: 'https://www.kaggle.com/code/nanliao7/simpleqa-verified-benchmark-starter-code',
+      paper: 'https://arxiv.org/abs/2509.07968',
+      docs: 'https://huggingface.co/datasets/google/simpleqa-verified/blob/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/README.md',
+      update:
+        'https://huggingface.co/datasets/google/simpleqa-verified/commit/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc',
+    },
+    snapshotRef: {
+      kind: 'data',
+      ref: '0dc97e0d28d8233463e005cdc4475cc2a13ba2dc',
+      url: 'https://huggingface.co/datasets/google/simpleqa-verified/tree/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc',
+    },
+    uses: [
+      {
+        name: 'Gemini 2.5 Pro',
+        by: 'Google DeepMind · Google Research',
+        note: [
+          '技术报告第 1–2 页。按标准协议禁用外部工具，报告 F1。',
+          'Report pp. 1–2. F1 without external tools under the standard protocol.',
+        ],
+        url: 'https://arxiv.org/pdf/2509.07968v2#page=1',
+        kind: 'vendor',
+        objectType: 'model',
+        benchmarkVersion: 'Verified',
+        date: '2026-03-10',
+      },
+      {
+        name: 'Tavily Search',
+        by: 'Tavily',
+        note: [
+          'SimpleQA Verified 段落。测搜索辅助回答，偏离原版的无工具协议。',
+          'SimpleQA Verified section. Web-assisted answering departs from the original no-tools protocol.',
+        ],
+        url: 'https://www.tavily.com/blog/tavily-ranks-1-on-sealqa-and-simpleqa',
+        kind: 'vendor',
+        objectType: 'api',
+        benchmarkVersion: 'Verified',
+        date: '2026-08-11',
+      },
+      {
+        name: 'Parallel Search',
+        by: 'Parallel',
+        note: [
+          '仅取 Verified 的 100 题。搜索辅助配置按答案准确率比较，不能等同全量闭卷 F1。',
+          '100 Verified questions. Search-assisted accuracy is distinct from full-set closed-book F1.',
+        ],
+        url: 'https://parallel.ai/articles/how-we-evaluate-web-search-apis',
+        kind: 'vendor',
+        objectType: 'api',
+        version: 'Advanced',
+        benchmarkVersion: 'Verified',
+        date: '2026-11-23',
+      },
+    ],
+    reviewedOn: '2026-12-16',
+  },
+  {
+    id: 'swe-bench-multilingual',
+    name: 'SWE-bench Multilingual',
+    parent: 'swe-bench',
+    type: 'bench',
+    org: 'SWE-bench Team',
+    country: ['US'],
+    region: ['global'],
+    langs: ['en'],
+    alias: '多编程语言修复 跨语言真实仓库 Issue 修复 Java Rust JavaScript Ruby PHP Go C C++ TypeScript',
+    domains: ['code', 'agents'],
+    tasks: ['repo'],
+    target: 'agent',
+    access: ['self'],
+    desc: [
+      '在 9 种编程语言的真实仓库中修复 Issue。问题描述主要为英语，代码语言与题面语言分开。',
+      'Resolve real repository issues in nine programming languages. Instructions are mostly English, distinct from the code languages.',
+    ],
+    io: [
+      '仓库基线与 Issue → 可通过回归测试的补丁',
+      'Repository at a base commit and issue → patch passing regression tests',
+    ],
+    metric: [
+      '按单元测试判定已解决任务占比。共 300 个实例，核对需要转为通过及保持通过的测试。',
+      'Share of 300 instances resolved via unit tests. Check which tests must start passing and which must still pass.',
+    ],
+    limit: [
+      'Multilingual 指代码语言。官方介绍写 42 个仓库，当前发布文件按 repo 字段去重为 41 个，差异待发布方澄清。',
+      'Multilingual refers to code. The overview reports 42 repositories. The pinned file has 41 distinct repo values. The discrepancy remains unresolved.',
+    ],
+    requirements: [
+      '按实例固定基础提交、镜像和评测脚本，预留 Docker 存储与执行预算。对比时统一智能体、步数和超时。',
+      'Pin the base commit, image and evaluation script for each instance. Budget for Docker storage and execution. Match the agent, step and timeout limits.',
+    ],
+    version: 'Multilingual',
+    versionUrl:
+      'https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/blob/846e647b9f33c0b51b739d005d13d85493c9af09/README.md',
+    versionNote: [
+      '与 Python 原版、Lite 和 Verified 分别统计。',
+      'Separate from the Python original, Lite and Verified.',
+    ],
+    partition: 'test · 300',
+    partitionUrl:
+      'https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/tree/846e647b9f33c0b51b739d005d13d85493c9af09/data',
+    partitionNote: [
+      '文件含 300 个唯一任务标识，代码覆盖 Ruby、Rust、PHP、Java、Go、C、JavaScript、TypeScript、C++。',
+      '300 distinct task IDs spanning Ruby, Rust, PHP, Java, Go, C, JavaScript, TypeScript and C++.',
+    ],
+    availability: [
+      {
+        scope: ['实例、参考补丁和评测脚本', 'Instances, reference patches and evaluation scripts'],
+        source:
+          'https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/tree/846e647b9f33c0b51b739d005d13d85493c9af09/data',
+        questions: 'open',
+        answers: 'open',
+        scorer: 'open',
+        code: 'open',
+      },
+      {
+        scope: ['实验结果', 'Reported results'],
+        source: 'https://www.swebench.com/multilingual',
+        results: 'open',
+      },
+    ],
+    status: 'active',
+    maintenance: [
+      '最新数据修订涉及测试清单，复现时须固定文件提交。',
+      'A test-list revision affects evaluation. Pin the data commit for reproduction.',
+    ],
+    maintenanceUrl:
+      'https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/commit/846e647b9f33c0b51b739d005d13d85493c9af09',
+    updated: '2026-08-17',
+    change: [
+      '对照前一版，tokio-rs__axum-1730 的 FAIL_TO_PASS 与 PASS_TO_PASS 清单变更。',
+      'Compared with the previous file, the FAIL_TO_PASS and PASS_TO_PASS lists changed for tokio-rs__axum-1730.',
+    ],
+    links: {
+      data: 'https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/tree/846e647b9f33c0b51b739d005d13d85493c9af09/data',
+      code: 'https://www.swebench.com/SWE-bench/guides/evaluation/',
+      docs: 'https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/blob/846e647b9f33c0b51b739d005d13d85493c9af09/README.md',
+      source: 'https://www.swebench.com/multilingual',
+      update:
+        'https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/commit/846e647b9f33c0b51b739d005d13d85493c9af09',
+      board: 'https://www.swebench.com/',
+    },
+    snapshotRef: {
+      kind: 'data',
+      ref: '846e647b9f33c0b51b739d005d13d85493c9af09',
+      url: 'https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/tree/846e647b9f33c0b51b739d005d13d85493c9af09',
+    },
+    uses: [
+      {
+        name: 'Composer',
+        by: 'Cursor',
+        note: [
+          '发布页性能表区分 SWE-bench Multilingual 和 Terminal-Bench 2.0，取 Composer 2 行。',
+          'The launch comparison separates SWE-bench Multilingual from Terminal-Bench 2.0. See the Composer 2 row.',
+        ],
+        url: 'https://cursor.com/blog/composer-2',
+        kind: 'vendor',
+        objectType: 'model',
+        version: '2',
+        benchmarkVersion: 'Multilingual',
+        date: '2026-03-19',
+      },
+      {
+        name: 'Claude 3.7 Sonnet',
+        by: 'SWE-bench Team',
+        note: [
+          '基线实验由评测团队使用 SWE-agent 框架完成。无独立发布日期时保留核验日。',
+          'The benchmark team ran the baseline using SWE-agent. The verification date is retained separately.',
+        ],
+        url: 'https://www.swebench.com/multilingual',
+        kind: 'third',
+        objectType: 'model',
+        benchmarkVersion: 'Multilingual',
+        observedOn: '2026-12-16',
+      },
+    ],
+    reviewedOn: '2026-12-16',
+  },
+  {
+    id: 'osworld-verified',
+    name: 'OSWorld-Verified',
+    parent: 'osworld',
+    type: 'bench',
+    org: 'XLANG Lab · HKU',
+    country: ['HK'],
+    region: ['global'],
+    langs: ['en'],
+    alias: '桌面智能体 电脑使用 电脑操作 验证版 computer use GUI agents 香港大学',
+    domains: ['agents', 'vision'],
+    tasks: ['desktop'],
+    target: 'agent',
+    access: ['self', 'online'],
+    desc: [
+      '运行智能体操作桌面应用，按最终状态判分。Verified 修订了指令和评分器，减少网站变化引起的误判。',
+      'Agents operate desktop applications and are scored on the final state. Verified revises instructions and evaluators to reduce failures caused by site changes.',
+    ],
+    io: [
+      '任务指令、初始虚拟机和屏幕观测 → 操作轨迹与终态',
+      'Instruction, virtual machine and observations → action trajectory and final state',
+    ],
+    metric: [
+      '固定任务清单、步数与运行环境，报告执行检查通过的比例。以本次选定清单为分母。',
+      'Fix the manifest, step budget and environment. Report the fraction passing execution checks over that task list.',
+    ],
+    limit: [
+      '初版与 Verified 的评分器不同，OSWorld 2.0 另测长程任务。不能混用三者的分母。',
+      'The original and Verified evaluators differ. OSWorld 2.0 covers separate long-horizon tasks. Keep all three denominators separate.',
+    ],
+    requirements: [
+      '需要受控的虚拟机或容器、桌面镜像和智能体运行环境。联网任务受页面变化影响，先核对账户、预算、任务清单与重置策略。',
+      'Use isolated virtual machines or containers, a desktop image and an agent harness. Check accounts, budget, resets and the manifest, as live pages can change.',
+    ],
+    version: 'Verified',
+    versionUrl: 'https://xlang.ai/blog/osworld-verified',
+    versionNote: [
+      '本条为 2025 年推出的修订协议。后续评分器提交与首次发布分开记录。',
+      'The revised protocol introduced in 2025. Later evaluator commits are recorded separately from launch.',
+    ],
+    partition: 'test_all.json',
+    partitionUrl:
+      'https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/evaluation_examples/test_all.json',
+    partitionNote: [
+      '固定提交的清单共 10 组、368 个任务标识。此处只统计该文件，不倒推历史榜单题量。',
+      'The pinned manifest has 368 entries in 10 groups. This file count does not establish the size of historical leaderboard runs.',
+    ],
+    availability: [
+      {
+        scope: ['任务与环境配置', 'Task and environment definitions'],
+        source:
+          'https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/evaluation_examples/test_all.json',
+        questions: 'open',
+        note: [
+          '真实网页和虚拟机运行成本另计。',
+          'Live pages and virtual machines impose separate requirements.',
+        ],
+      },
+      {
+        scope: ['执行框架与评分器', 'Execution harness and evaluators'],
+        source:
+          'https://github.com/xlang-ai/OSWorld/tree/824274da89357f35f0be3d2dcb5c1f568c0ebf80/desktop_env/evaluators',
+        scorer: 'open',
+        code: 'open',
+      },
+      {
+        scope: ['Verified 成绩', 'Verified results'],
+        source: 'https://osworld-v1.xlang.ai/',
+        results: 'open',
+      },
+    ],
+    status: 'active',
+    maintenance: [
+      '项目代码持续修正影响终态判分的边界情况。',
+      'The project continues to fix edge cases affecting final-state grading.',
+    ],
+    maintenanceUrl: 'https://github.com/xlang-ai/OSWorld/commit/94511b2b841b1820ec8636b490a5b40bede848e0',
+    released: '2025-07-28',
+    releaseUrl: 'https://xlang.ai/blog/osworld-verified',
+    updated: '2026-12-14',
+    change: [
+      '修订 Writer 字体名比对，避免文档没有可见文字时判为通过。',
+      'Fixed the Writer font-name check to avoid passing documents with no visible text.',
+    ],
+    links: {
+      data: 'https://github.com/xlang-ai/OSWorld/tree/824274da89357f35f0be3d2dcb5c1f568c0ebf80/evaluation_examples',
+      code: 'https://github.com/xlang-ai/OSWorld/tree/824274da89357f35f0be3d2dcb5c1f568c0ebf80',
+      docs: 'https://xlang.ai/blog/osworld-verified',
+      source: 'https://osworld-v2.xlang.ai/',
+      board: 'https://osworld-v1.xlang.ai/',
+      update: 'https://github.com/xlang-ai/OSWorld/commit/94511b2b841b1820ec8636b490a5b40bede848e0',
+    },
+    snapshotRef: {
+      kind: 'repository',
+      ref: '824274da89357f35f0be3d2dcb5c1f568c0ebf80',
+      url: 'https://github.com/xlang-ai/OSWorld/tree/824274da89357f35f0be3d2dcb5c1f568c0ebf80',
+    },
+    uses: [
+      {
+        name: 'GPT-5.5',
+        by: 'OpenAI',
+        note: [
+          '发布比较表的 OSWorld-Verified 行，取 GPT-5.5 列。',
+          'OSWorld-Verified row in the launch table, GPT-5.5 column.',
+        ],
+        url: 'https://openai.com/index/introducing-gpt-5-5/',
+        kind: 'vendor',
+        objectType: 'model',
+        benchmarkVersion: 'Verified',
+        date: '2026-04-23',
+      },
+      {
+        name: 'GPT-5.3-Codex',
+        by: 'OpenAI',
+        note: [
+          '发布报告的附表明确列出 Verified，核对原表运行设置。',
+          'The appendix explicitly names Verified. Check the run settings in the source.',
+        ],
+        url: 'https://openai.com/index/introducing-gpt-5-3-codex/',
+        kind: 'vendor',
+        objectType: 'model',
+        benchmarkVersion: 'Verified',
+        date: '2026-02-05',
+      },
+      {
+        name: 'Claude Sonnet 4',
+        by: 'XLANG Lab',
+        note: [
+          '修订发布方的模型复测。步数与具体执行框架影响可比性。',
+          'Re-evaluation by the benchmark team. Step limits and harness affect comparability.',
+        ],
+        url: 'https://xlang.ai/blog/osworld-verified',
+        kind: 'third',
+        objectType: 'model',
+        benchmarkVersion: 'Verified',
+        date: '2025-07-28',
+      },
+    ],
+    reviewedOn: '2026-12-16',
+  },
 ]

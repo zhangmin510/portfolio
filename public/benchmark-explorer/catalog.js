@@ -1,6 +1,7 @@
 import splits from './split-access.js'
 import availability from './availability.js'
 import reviews from './review.js'
+import supplement from './supplement.js'
 import { classify, systemType, reportTime } from './facets.js'
 import community, { corrections } from './community.js'
 import organizations from './organizations.js'
@@ -170,8 +171,20 @@ export const regions = {
   SEA: ['东南亚', 'Southeast Asia'],
   EU: ['欧盟', 'EU'],
   Africa: ['非洲', 'Africa'],
+  Europe: ['欧洲', 'Europe'],
+}
+// ISO 639-3 names missing from some browser and Node ICU dictionaries.
+export const languageOverrides = {
+  arq: ['阿尔及利亚阿拉伯语', 'Algerian Arabic'],
+  ary: ['摩洛哥阿拉伯语', 'Moroccan Arabic'],
+  bbj: ['戈马拉语', 'Ghomala'],
+  xh: ['科萨语', 'Xhosa'],
+  nij: ['恩加朱语', 'Ngaju'],
+  bjn: ['班贾尔语', 'Banjar'],
+  bbc: ['托巴巴塔克语', 'Batak Toba'],
 }
 export const langs = {
+  ...languageOverrides,
   both: ['中英均有', 'Both EN and ZH'],
   zh: ['中文', 'Chinese'],
   en: ['英文', 'English'],
@@ -215,13 +228,15 @@ export const records = [
 ]
   .map((base) => {
     const update = reviews[base.id]
+    const additions = supplement[base.id]
     const correction = corrections[base.id]
     const r = {
       ...base,
       ...update,
       ...(update ? { reviewedOn: '2026-12-15' } : {}),
+      ...additions,
       ...correction,
-      links: { ...base.links, ...update?.links, ...correction?.links },
+      links: { ...base.links, ...update?.links, ...additions?.links, ...correction?.links },
     }
     for (const [k, v] of Object.entries(r.links)) if (v === null) delete r.links[k]
     if (base.updated && base.updated !== r.updated && !r.updated?.startsWith(base.updated))
@@ -229,6 +244,7 @@ export const records = [
     let uses = [
       ...(base.uses || []),
       ...(update?.uses || []),
+      ...(additions?.uses || []),
       ...(adoption[r.id] || []),
       ...(moreAdoption[r.id] || []),
     ]
@@ -280,9 +296,32 @@ export function countUses(r, f = {}, kind = 'vendor') {
   return unique(
     evidence(r, f)
       .filter((u) => u.kind === kind)
-      .map((u) => u.family || normal(u.name).replace(/^(claude|gpt|gemini).*/, '$1')),
+      .map((u) => {
+        const type = systemType(u) || 'other'
+        const name = normal(u.family || u.name)
+        const family = type === 'model' && !u.family ? name.replace(/^(claude|gpt|gemini).*/, '$1') : name
+        return type + '/' + family
+      }),
   ).length
 }
+const systemAliases = [
+  [/^Doubao/i, '豆包'],
+  [/^Tencent Yuanbao/i, '腾讯元宝', '元宝'],
+  [/^Kimi/i, '月之暗面'],
+  [/^Tongyi DeepResearch/i, '通义深度研究', '通义 DeepResearch'],
+  [/^Qwen/i, '通义千问', '千问'],
+  [/^DeepSeek/i, '深度求索'],
+  [/^Gemini Deep Research/i, '谷歌深度研究'],
+  [/^OpenAI Deep Research/i, 'OpenAI 深度研究'],
+]
+const systemTerms = (u) =>
+  [
+    u.name,
+    u.by,
+    u.version,
+    u.benchmarkVersion,
+    ...systemAliases.filter(([pattern]) => pattern.test(u.name)).flatMap(([, ...aliases]) => aliases),
+  ].filter(Boolean)
 const institutions = [
   ['北京大学', '北大', 'Peking University', 'PKU'],
   ['清华大学', '清华', 'Tsinghua University', 'THU'],
@@ -339,12 +378,17 @@ const searchIndex = new Map(
       r.name,
       r.id,
       r.org,
+      ...(r.partition ? [r.name + ' ' + r.partition] : []),
+      ...(r.version ? [r.name + ' ' + r.version] : []),
       ...orgNames,
-      ...r.uses.flatMap((u) => [u.name, u.by]),
+      ...r.uses.flatMap(systemTerms),
     ].map(normal)
     const text = [
       r.id,
       r.alias,
+      r.partition,
+      r.version && r.name + ' ' + r.version,
+      r.partition && r.name + ' ' + r.partition,
       r.org,
       ...orgNames,
       ...orgAliases,
@@ -633,7 +677,7 @@ export function results({ q = '', filters = {}, sort = '', skip = [], tab = 'all
           : name.includes(s)
             ? 6
             : text.some((x) => x.includes(s)) ||
-                evidence(r, filters).some((u) => [u.by, u.name, u.version].some((x) => normal(x).includes(s)))
+                evidence(r, filters).some((u) => systemTerms(u).some((x) => normal(x).includes(s)))
               ? 3
               : 0
       if (!score) return []

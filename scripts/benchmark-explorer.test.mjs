@@ -50,7 +50,12 @@ describe('Benchmark Explorer · public catalog', () => {
       for (const u of r.uses) {
         expect(role[u.kind]).toBeDefined()
         expect(new URL(u.url).protocol).toBe('https:')
-        expect(u.date).toMatch(/^\d{4}(-\d\d){0,2}$/)
+        if (u.date) expect(u.date).toMatch(/^\d{4}(-\d\d){0,2}$/)
+        else {
+          expect(u.kind).toBe('third')
+          expect(u.observedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+          expect(u.date).toBeUndefined()
+        }
         expect(u.note).toHaveLength(2)
       }
     }
@@ -66,7 +71,12 @@ describe('Benchmark Explorer · public catalog', () => {
       ]),
     )
     expect(ids('信息检索')).toEqual(ids('information retrieval'))
-    expect(ids('评真实代码仓库的 Issue 修复')).toEqual(['swe-bench-verified', 'swe-bench', 'swe-lancer'])
+    expect(ids('评真实代码仓库的 Issue 修复')).toEqual([
+      'swe-bench-verified',
+      'swe-bench',
+      'swe-bench-multilingual',
+      'swe-lancer',
+    ])
     expect(ids('我有一批候选段落，想测谁排得更好')[0]).toBe('t2reranking')
     expect(ids('中文检索重排，必须可离线')[0]).toBe('t2reranking')
   })
@@ -99,7 +109,10 @@ describe('Benchmark Explorer · public catalog', () => {
   it('A07 A08 · counts families by evidence role and filters on a single matching report', () => {
     const r = byId.get('browsecomp-zh')
     expect(countUses({ ...r, uses: r.uses.concat(r.uses) })).toBe(countUses(r))
-    expect(countUses(r, {}, 'third')).toBe(1)
+    expect(countUses(r, { user: ['Doubao'] }, 'third')).toBe(1)
+    expect(countUses(r, { user: ['Doubao'] }, 'vendor')).toBe(0)
+    expect(countUses(r, { objectType: ['product'] }, 'third')).toBeGreaterThanOrEqual(6)
+    expect(countUses(r, {}, 'third')).toBeGreaterThanOrEqual(7)
     expect(ids('', { user: ['Tongyi DeepResearch'], role: ['third'] })).toEqual([])
     expect(ids('通义 DeepResearch')).toEqual(ids('', { user: ['Tongyi DeepResearch'], role: ['vendor'] }))
   })

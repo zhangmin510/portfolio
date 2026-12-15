@@ -30,14 +30,27 @@ export const accessLevels = {
   closed: ['已关闭', 'Closed'],
   unknown: ['待核实', 'Unverified'],
 }
+export const versionScopes = {
+  tool: ['项目或工具版本', 'Project or tool release'],
+  environment: ['运行环境版本', 'Environment release'],
+  split: ['命名分区', 'Named split'],
+  corpus: ['语料版本', 'Corpus release'],
+}
 export const facets = {
   available: resourceTypes,
   proof: {
     revision: ['有实质更新日期', 'Dated revisions'],
+    edition: ['有版本或分区标识', 'Version or split identified'],
+    versioned: ['已注明版本标识', 'Version identifier'],
+    implementation: ['标识为项目、工具或环境版本', 'Project, tool or environment version'],
+    split: ['有分区说明', 'Split documented'],
+    snapshot: ['有可追溯快照', 'Traceable snapshot'],
+    regional: ['有场景依据', 'Task region documented'],
     verified: ['有维护结论', 'Maintenance classified'],
     unresolved: ['维护未核实或待复核', 'Unresolved maintenance'],
     access: ['有获取条件说明', 'Access notes'],
     unconfirmed: ['获取待确认', 'Access unresolved'],
+    referenceOnly: ['仅供参考', 'Reference only'],
     results: ['有评测记录', 'Evaluation reports'],
   },
   objectType: {
@@ -122,10 +135,13 @@ export function systemType(u) {
     return 'model'
   return undefined
 }
+export const catalogDate = '2026-12-16'
+const priorYear = String(Number(catalogDate.slice(0, 4)) - 1) + catalogDate.slice(4)
 export function reportTime(date) {
   if (!date) return
-  if (date >= '2025-12-15' && date <= '2026-12-15') return 'year'
-  if (date < '2025-12') return 'older'
+  // An imprecise date cannot resolve a boundary that falls inside its month or year.
+  if (date >= priorYear && date <= catalogDate) return 'year'
+  if (date < priorYear.slice(0, date.length)) return 'older'
 }
 // Credited project boards, including official platform rankings. Static tables are labeled separately.
 const official = new Set(
@@ -145,14 +161,27 @@ export function classify(r) {
   const spec = [r.io[0], r.requirements[0], r.accessNote?.[0]].join(' ')
   const metric = r.metric.join(' ')
   const board = r.type === 'board'
+  const referenceOnly = access.length === 1 && access[0] === 'reference'
   return {
     available: Object.keys(resourceTypes).filter((k) => r.availability?.some((a) => a[k] === 'open')),
     proof: marked({
       revision: r.updated && !board,
+      edition: (r.version || r.partition) && !board,
+      versioned: r.version && !board,
+      implementation: ['tool', 'environment'].includes(r.versionScope) && !board,
+      split: r.partition,
+      snapshot: r.snapshotRef,
+      regional: r.regionNote,
       verified: r.maintenance && !['review', 'unknown'].includes(r.status),
       unresolved: r.maintenance && ['review', 'unknown'].includes(r.status),
-      access: r.accessNote,
-      unconfirmed: !r.access.length,
+      access:
+        r.accessNote ||
+        r.availability?.some(
+          (a) => a.source && a.scope && (a.questions || a.answers || a.scorer || a.code || a.submit),
+        ),
+      unconfirmed:
+        !access.length || (referenceOnly && r.availability?.some((a) => a.questions === 'unknown')),
+      referenceOnly,
       results: uses.length,
     }),
     objectType: [...new Set(uses.map(systemType).filter(Boolean))],
