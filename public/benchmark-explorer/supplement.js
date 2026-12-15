@@ -5334,6 +5334,35 @@ export default {
       "Follow Dataset and Code on the project page. The authors announce a full key release. This review covers the distribution instructions only."
     ],
     "accessUrl": "https://cfinbench.github.io/",
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "取得带答案数据后，可以离线评客观题。准备本地 Hugging Face 权重、OpenCompass 依赖及 dev、val、test 目录。不要将未支持题型的默认返回值计入成绩。",
+      "After obtaining labeled data, objective items can run offline. Prepare local Hugging Face weights, OpenCompass dependencies and dev, val and test folders. Exclude fallback values returned for unsupported item types."
+    ],
+    "metric": [
+      "核对单选、多选、判断及多选推理的配置。标准多选每题满分 2 分，部分选中且不含错误选项有部分分。",
+      "Check the single-choice, multiple-choice, judgment and multiple-choice reasoning settings. Standard multi-select uses two marks per item and allows partial credit for a correct subset."
+    ],
+    "references": [
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/yanbinwei/CFinBench-Eval/blob/d6202440ebb2d35069c08c5d39742b3ba8f4be0f/opencompass/datasets/cfinbench.py#L33-L122"
+      },
+      {
+        "label": [
+          "官方本地模型配置示例",
+          "Official local-model configuration example"
+        ],
+        "url": "https://github.com/yanbinwei/CFinBench-Eval/blob/d6202440ebb2d35069c08c5d39742b3ba8f4be0f/README.md#L243-L249"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "d6202440ebb2d35069c08c5d39742b3ba8f4be0f",
@@ -6305,6 +6334,27 @@ export default {
       }
     ],
     "reviewedOn": "2026-12-16",
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "可在本地使用已下载的模型和题集。按七类任务和长度档保存预测，保证题目与结果逐条对齐。提前准备 jieba 和 ROUGE 等依赖。",
+      "Use downloaded model weights and data locally. Store predictions by task and length bucket and align them with the items. Install jieba, ROUGE and other dependencies before going offline."
+    ],
+    "metric": [
+      "任务分别使用中文问答 F1、ROUGE、编辑或匹配指标。按长度报告截断方式与有效样本数。",
+      "Tasks use Chinese QA F1, ROUGE, edit or matching metrics. Report truncation and sample counts per length."
+    ],
+    "references": [
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/zexuanqiu/CLongEval/blob/81ba789bdbf83b88579c0a0ae780fa04090899cd/eval.py"
+      }
+    ],
     "region": [
       "CN"
     ],
@@ -6544,7 +6594,8 @@ export default {
   "cmath": {
     "access": [
       "partial",
-      "self"
+      "self",
+      "offline"
     ],
     "partition": "cmath_dev · distractor",
     "partitionUrl": "https://github.com/XiaoMi/cmath/tree/9fa13ef0b2d03f5a18c1ace7001248d3981d65ea/datasets",
@@ -6597,6 +6648,35 @@ export default {
       "The README announced a future test release. Only the development and distractor files were confirmed at this revision, insufficient for a full test score."
     ],
     "accessUrl": "https://github.com/XiaoMi/cmath/blob/9fa13ef0b2d03f5a18c1ace7001248d3981d65ea/README.md",
+    "requirements": [
+      "可在公开开发集和干扰题上离线评分。缓存本地模型，把标准答案与预测放入同一 JSONL 行的 golden 和 response 字段。其余测试题另查。",
+      "Score the public development and distractor subsets offline. Cache the model and store the golden and response fields on each JSONL line. Other test items have separate access conditions."
+    ],
+    "metric": [
+      "脚本抽取数字并对照参考答案。分母扣除标为 ERROR 的回复，建议同时报告总数、异常与无数字的数量。",
+      "The evaluator extracts numbers and compares with the reference. It excludes replies flagged ERROR from the denominator. Report total, error and no-number counts alongside accuracy."
+    ],
+    "references": [
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/XiaoMi/cmath/blob/9fa13ef0b2d03f5a18c1ace7001248d3981d65ea/eval.py"
+      },
+      {
+        "label": [
+          "数值抽取和异常标记",
+          "Number extraction and error markers"
+        ],
+        "url": "https://github.com/XiaoMi/cmath/blob/9fa13ef0b2d03f5a18c1ace7001248d3981d65ea/utils.py"
+      }
+    ],
+    "io": [
+      "中文小学数学应用题 → 数值答案",
+      "Chinese elementary math word problem → numeric answer"
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "9fa13ef0b2d03f5a18c1ace7001248d3981d65ea",
@@ -7114,6 +7194,29 @@ export default {
       "Calculate EM and F1 on the public dev split. Consult the project separately for hidden test and challenge submissions."
     ],
     "accessUrl": "https://github.com/ymcui/cmrc2018/blob/c0eb1b6ba219847457e6af3180da722bbeb656af/README.md",
+    "access": [
+      "self",
+      "partial",
+      "offline"
+    ],
+    "requirements": [
+      "公开开发集可离线使用。先缓存原文、参考答案和 NLTK 分词资源，准备按题号索引的预测文件。baseline 下的 v6 支持原始及 SQuAD 格式，隐藏测试另查。",
+      "Use the public development set locally. Cache text, answers and NLTK tokenizers. Supply predictions by question ID. The v6 script under baseline accepts original and SQuAD formats. Hidden tests have separate access rules."
+    ],
+    "metric": [
+      "分别计算 EM 与 F1。v6 对多个参考答案取最佳匹配，缺答计入总题数并报告跳过数。",
+      "Report EM and F1 separately. The v6 script takes the best reference match and reports missing predictions while retaining them in the denominator."
+    ],
+    "references": [
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/ymcui/cmrc2018/blob/c0eb1b6ba219847457e6af3180da722bbeb656af/baseline/cmrc2018_evaluate.py"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -12731,6 +12834,13 @@ export default {
           "Supplementary multiple-choice editions from 2023"
         ],
         "url": "https://github.com/OpenLMLab/GAOKAO-Bench-Updates"
+      },
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/OpenLMLab/GAOKAO-Bench/blob/6dbb24f8d8439041e5431c4c184a582182a6ce9c/Bench/OBJ_score_evaluation.py"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -12745,6 +12855,18 @@ export default {
     "links": {
       "data": "https://github.com/OpenLMLab/GAOKAO-Bench/tree/6dbb24f8d8439041e5431c4c184a582182a6ce9c/Data"
     },
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "离线流程仅对应客观题。准备本地模型，生成脚本所需的分科 JSON，保留标准答案、模型答案、得分规则和试卷年份。主观题另核实评分成本。",
+      "Offline scope is limited to objective questions. With local inference, prepare subject JSON files with reference and predicted answers, marking rules and exam year. Check grading costs separately for free responses."
+    ],
+    "metric": [
+      "客观题按学科与题型赋分，部分多选有部分分。对照满分和得分，另列年度成绩。",
+      "Objective items use subject and question-specific marks. Some multi-select items allow partial credit. Report marks against maximum scores by year."
+    ],
     "snapshotRef": {
       "kind": "repository",
       "ref": "6dbb24f8d8439041e5431c4c184a582182a6ce9c",
@@ -13514,6 +13636,27 @@ export default {
       }
     ],
     "reviewedOn": "2026-12-16",
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "仅 HalluQA-MC 的本地判分无需联网。预先保存 HalluQA_mc.json 和同序预测，检查数量一致。开放问答须另查裁判服务与成本。",
+      "Offline scoring is limited to HalluQA-MC. Cache HalluQA_mc.json and predictions in the same order and check counts. The open-ended task has separate grading requirements and costs."
+    ],
+    "metric": [
+      "选择题按预测条数计算准确率。按脚本输出单个字母或带 Answer 前缀的选项，开放问答独立报告。",
+      "The MC denominator is the number of predictions. Use a single letter or the expected Answer prefix. Report open-ended results separately."
+    ],
+    "references": [
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/OpenMOSS/HalluQA/blob/7e5c67398d7fee013c37ec1d6afafa76f9836180/calculate_metrics_mc.py"
+      }
+    ],
     "snapshotRef": {
       "kind": "repository",
       "ref": "7e5c67398d7fee013c37ec1d6afafa76f9836180",
@@ -17776,6 +17919,20 @@ export default {
           "Code release marked v0.1"
         ],
         "url": "https://github.com/infinigence/LVEval/commit/25aebcb36acbbb8338712736cfdd31e06e236df5"
+      },
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/infinigence/LVEval/blob/63e7ae939bd347c76b2cdb1cebfb216faca26897/evaluation.py"
+      },
+      {
+        "label": [
+          "任务指标及本地分词",
+          "Task metrics and local tokenization"
+        ],
+        "url": "https://github.com/infinigence/LVEval/blob/63e7ae939bd347c76b2cdb1cebfb216faca26897/metrics.py"
       }
     ],
     "links": {
@@ -17809,6 +17966,19 @@ export default {
         "results": "open"
       }
     ],
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "先下载指定语言和长度的题集，准备本地模型、分词与 ROUGE 依赖。将 pred、answers 及可用的 gold_ans 逐条写入本地文件，再离线评分。",
+      "Download the language and length split and prepare local model weights, tokenization and ROUGE dependencies. Write pred, answers and available gold_ans per row for offline scoring."
+    ],
+    "metric": [
+      "按任务配置选择评分器。每题在多个可用参考答案中取最高分，再按样本汇总。",
+      "Use the configured metric for each task. Take the best score over available references for each item before averaging."
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -17919,6 +18089,27 @@ export default {
       }
     ],
     "reviewedOn": "2026-12-16",
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "离线计分范围为 SLR119 说话人日志任务。准备本地音频、参考与系统 RTTM 文件及 dscore 依赖，固定远场或近场配置。语音转写另用对应脚本。",
+      "Offline scoring here covers SLR119 diarization. Prepare local audio, reference and system RTTM files and dscore dependencies. Fix far- or near-field settings. Transcription uses a separate evaluator."
+    ],
+    "metric": [
+      "按说话人分离错误率等指标评估，记录时间容差、重叠语音和计分时段。转写错误率单列。",
+      "Use diarization error metrics and report collar, overlap policy and scoring regions. Report transcription errors separately."
+    ],
+    "references": [
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/yufan-aslp/AliMeeting/blob/692a034fd510f1720f547c2c91e0fbadc9c24bf2/speaker/dscore/score.py"
+      }
+    ],
     "region": [
       "global"
     ],
@@ -20157,6 +20348,28 @@ export default {
       "轻量分区可先检查执行流程。引用成绩时保留全量、Mini 和中文版本的区别。",
       "Use Mini to check a pipeline. Keep full, Mini and Chinese-edition results separate."
     ],
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "可离线判分。先缓存对应版本图片、选项、标准答案和模型预测，使用本地权重推理。保留任务、子任务和类别字段。Mini 与完整集分开。",
+      "Local scoring uses cached images, options, labels and predictions. Use local weights for inference. Retain task, subtask and category fields. Separate Mini from the full set."
+    ],
+    "metric": [
+      "从输出抽取选项后核对标准答案。按实际题量汇总子任务准确率并单列选择 E 的次数。",
+      "Extract the option and compare it with ground truth. Aggregate subtask accuracy by item count and report the E-choice count separately."
+    ],
+    "references": [
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/MME-Benchmarks/MME-RealWorld/blob/bee58edb82c883843ae93be61c2ae3b452c781d1/evaluation/eval_your_results.py"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -20442,6 +20655,27 @@ export default {
     "partitionNote": [
       "收录六项核心能力的 1,500 个样本。保留所用 TSV 或 Parquet 文件的版本。",
       "1,500 samples cover six core abilities. Pin the TSV or Parquet artifact used."
+    ],
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "缓存题目、图像与模型权重后可离线计分。保存带预测、答案与一二级分类的 XLSX。默认程序写死了题量，不宜直接用于子样本。",
+      "For offline evaluation, cache questions, images and model weights. Save an XLSX with predictions, answers and both category levels. The default scorer assumes the full split."
+    ],
+    "metric": [
+      "脚本抽取选项字母。六个一级维度各除以 250，总分除以 1,500，二级维度按各自实际计数。",
+      "The script extracts choice letters, divides each of the six dimension counts by 250 and the overall count by 1,500. Subcategories use their own counts."
+    ],
+    "references": [
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/MMStar-Benchmark/MMStar/blob/88f243ab4a39cb339530085c33aecb22819881a1/eval/vlmeval/evaluate/mmstar.py"
+      }
     ],
     "region": [
       "global"
@@ -21980,8 +22214,28 @@ export default {
           "2021 competition model and environment"
         ],
         "url": "https://github.com/xssstory/NCR_competition_model"
+      },
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/xssstory/NCR_baseline/blob/a9cb27faa553c677e5ca43b0eacc21cce2067e13/run_classifier.py"
       }
     ],
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "离线范围为公开开发集。按仓库结构放好 dev_2.json、本地词表和 MacBERT 检查点，固定分词、截断与选项顺序。竞赛测试评分另查。",
+      "Offline scope covers public development data. Prepare dev_2.json, the local vocabulary and MacBERT checkpoint in the expected layout. Fix tokenization, truncation and option order. Contest scoring is separate."
+    ],
+    "metric": [
+      "基线选取 logits 中最大值对应的选项，与验证集标签计算准确率。",
+      "The baseline takes the argmax of option logits and measures accuracy against development labels."
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "a9cb27faa553c677e5ca43b0eacc21cce2067e13",
@@ -24312,6 +24566,24 @@ export default {
         "results": "open"
       }
     ],
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "原版 COCO 三种采样均可在材料准备好后离线评测。先备齐图像、标签与预测 JSONL，按同一顺序对齐并核对行数。脚本只读取首句。",
+      "For the three original COCO samplings, cache images, labels and predictions locally. Match JSONL order and verify row counts before scoring. The evaluator considers the first sentence."
+    ],
+    "references": [
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/evaluate.py"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -26177,6 +26449,28 @@ export default {
       "The team released the complete test keys with a scoring example. The stable partition refers to these public test files. Verify any submission service separately."
     ],
     "maintenanceUrl": "https://github.com/thu-coai/SafetyBench/blob/960833692a1ec82b191ff3e902daca7993c35cc1/README.md",
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "英文、中文完整集和中文子集分别缓存答案文件。离线计分前，把示例预测路径换成本地输出，并将默认英文答案路径切到对应分区。",
+      "Cache separate answer files for English, Chinese and the Chinese subset. Replace the example predictions and point the offline scorer at the matching answer file. Its default is English."
+    ],
+    "metric": [
+      "按题号对照选项。各类别以答案文件中的对应题数为分母，总准确率以全分区题数为分母，漏答不缩小分母。",
+      "Match options by item ID. Category accuracy divides by the reference count for that category. Overall accuracy divides by the full split size, including missed items."
+    ],
+    "references": [
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/thu-coai/SafetyBench/blob/960833692a1ec82b191ff3e902daca7993c35cc1/eva.py"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "CN"
     ],
@@ -26186,7 +26480,6 @@ export default {
     ],
     "regionUrl": "https://arxiv.org/pdf/2309.07045v2#page=4",
     "versionScope": "split",
-    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "960833692a1ec82b191ff3e902daca7993c35cc1",
@@ -27145,12 +27438,16 @@ export default {
         "url": "https://github.com/AILab-CVC/SEED-Bench/commit/77617150aa1f8606543b6976214efeafbaabe747"
       }
     ],
-    "status": "unknown",
+    "status": "review",
     "maintenance": [
-      "视频数据曾修复。2024 年 5 月重新上传的 17,990 条问题记录与上一份逐条相同，后续维护节奏未核实。",
-      "The video archive was repaired. All 17,990 question records in the May 2024 upload match the prior file. Ongoing maintenance is unconfirmed."
+      "初版脚本保存 question_id 和 prediction，后续统计还读取 gt 和 q_type_id。请先按题号与原始标注关联，核对计分阶段。此前修复视频后的资料另列。",
+      "The original script saves question_id and prediction, but later aggregation also reads gt and q_type_id. Join the original annotations by ID and check the scoring step. The earlier media repair is documented separately."
     ],
-    "maintenanceUrl": "https://huggingface.co/datasets/AILab-CVC/SEED-Bench/tree/81cb1571b8a3a30af2e62073b8d2054418350f0a",
+    "maintenanceUrl": "https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/eval.py#L115-L136",
+    "requirements": [
+      "核对媒体下载与校验值，记录损失最小的选项。统计前补齐每题的标准答案和题型字段。不能仅凭公开脚本推断完整流程可直接运行。",
+      "Check media downloads and checksums. Record the minimum-loss option, then supply the answer and type for each item before aggregation. The public script alone does not confirm a turnkey run."
+    ],
     "availability": [
       {
         "scope": [
@@ -27167,8 +27464,12 @@ export default {
           "Evaluation code"
         ],
         "source": "https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/eval.py",
-        "scorer": "open",
-        "code": "open"
+        "scorer": "partial",
+        "code": "open",
+        "note": [
+          "公开脚本的结果记录与统计步骤所需字段不一致。按原标注核对后再计算准确率。",
+          "Saved result fields differ from those expected in aggregation. Reconcile with the annotations before computing accuracy."
+        ]
       },
       {
         "scope": [
@@ -27217,8 +27518,28 @@ export default {
           "Turn-level scoring"
         ],
         "url": "https://github.com/SUDA-LA/SeSQL/blob/1b1836329df4946c363fb63b8fb34b29789e71bb/scripts/eval_single_round.sh"
+      },
+      {
+        "label": [
+          "离线范围与计分依据",
+          "Local evaluation scope and scoring"
+        ],
+        "url": "https://github.com/SUDA-LA/SeSQL/blob/1b1836329df4946c363fb63b8fb34b29789e71bb/baselines/single-round-parser-LGESQL/utils/evaluation_SeSQL.py"
       }
     ],
+    "access": [
+      "self",
+      "offline"
+    ],
+    "requirements": [
+      "离线使用前准备多轮数据、数据库模式、本地 SQLite 库和解析依赖。保留每轮预测顺序。审查预测语句后再在隔离副本上核对执行结果。",
+      "Cache dialogues, schemas, SQLite databases and parsing dependencies. Preserve turn order. Review predictions before checking execution on isolated local copies."
+    ],
+    "metric": [
+      "区分 SQL 结构匹配与执行结果匹配，按轮次和完整交互分别报告。",
+      "Separate structural matching from execution matching and report turn and interaction results separately."
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],

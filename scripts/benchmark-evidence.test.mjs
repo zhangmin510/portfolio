@@ -115,3 +115,35 @@ describe('公开目录的证据、版本和分区', () => {
     ).toEqual(['reports'])
   })
 })
+describe('本地判分适用范围', () => {
+  it('核对离线评测的公开子任务与计分依赖', () => {
+    for (const id of 'cmrc2018 native-chinese-reader sesql mme-realworld pope safetybench clongeval lv-eval cmath gaokao-bench halluqa mmstar m2met cfinbench'.split(
+      ' ',
+    )) {
+      const r = byId.get(id)
+      expect(matches(r, { country: ['CN'], access: ['self', 'offline'] }), id).toBe(true)
+      expect(
+        r.references.some(
+          (k) =>
+            k.label[1] === 'Local evaluation scope and scoring' &&
+            /^https:\/\/github\.com\/.+\/blob\/[a-f0-9]{40}\/.+\.py/.test(k.url),
+        ),
+        id,
+      ).toBe(true)
+    }
+    expect(byId.get('cmrc2018').requirements[1]).toContain('NLTK')
+    expect(byId.get('gaokao-bench').requirements[0]).toContain('仅对应客观题')
+    expect(byId.get('halluqa').requirements[0]).toContain('仅 HalluQA-MC')
+    expect(byId.get('mmstar').metric[1]).toContain('1,500')
+    expect(byId.get('cmath').metric[0]).toContain('ERROR')
+    expect(matches(byId.get('safetybench'), { langs: ['both'], access: ['offline'] })).toBe(true)
+  })
+  it('代码已公开仍可存在计分字段不一致的问题', () => {
+    const r = byId.get('seed-bench')
+    expect(r.status).toBe('review')
+    expect(r.maintenance[1]).toContain('q_type_id')
+    expect(r.maintenanceUrl).toMatch(/eval\.py#L115-L136$/)
+    expect(r.availability.some((x) => x.code === 'open' && x.scorer === 'partial')).toBe(true)
+    expect(matches(r, { access: ['offline'] })).toBe(false)
+  })
+})

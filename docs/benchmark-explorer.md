@@ -20,16 +20,24 @@
 
 ### 获取和运行
 
-- 355 项均有获取条件、材料清单和出处。按至少一个分区可自测、需申请、仅部分公开、仅供参考的顺序归类，分别为 335、8、7、5 项。其中明确标为可离线的有 143 项。具体分区仍需逐行核对许可、工具、数据、答案及评分器。
+- 355 项均有获取条件、材料清单和出处。按至少一个分区可自测、需申请、仅部分公开、仅供参考的顺序归类，分别为 335、8、7、5 项。其中明确标为可离线的有 157 项。具体分区仍需逐行核对许可、工具、数据、答案及评分器。
 - 原先的 43 项中，35 项有自测途径，3 项需申请，2 项只确认部分资源，3 项限参考。FQuAD 和 MuST-C 仍缺可确认的原始数据获取入口，TED-LIUM 的原语料已撤下。另列的 [FrenchBench 2.0 分区](https://zhangmin.name/benchmark-explorer/#item=fquad2-frenchbench) 保留独立题量和许可。全库另有 PGM 获取路径待核。
 - 本次核对公开资料及部分数据结构，未代跑模型，也未验证每个送评服务。目录的可自测标记只覆盖注明的分区。请在采用前确认许可、算力和外部服务。
 
+### 离线条件专项
+
+[中国参与的离线基准](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&access=offline)共 18 项。原先缺使用条件的 43 项中，22 项至少有一个离线分区。离线以事先取得授权数据、模型权重与依赖为前提。登录或下载要求仍列在材料和分区说明中。
+
+- [CMRC 2018 v6](https://github.com/ymcui/cmrc2018/blob/c0eb1b6ba219847457e6af3180da722bbeb656af/baseline/cmrc2018_evaluate.py) 在公开开发集上可用本地预测计分。未答题仍进入分母。
+- [HalluQA](https://zhangmin.name/benchmark-explorer/#item=halluqa) 的离线范围仅限选择题。[GAOKAO-Bench](https://zhangmin.name/benchmark-explorer/#item=gaokao-bench) 限客观题。两者均保留其他题型的独立条件。
+- [SEED-Bench 原始脚本](https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/eval.py#L115-L136) 的预测记录未保存汇总读取的 `gt` 和 `q_type_id`。请按题号对齐原始标注并检查字段。目录将该处列入复核，保留公开数据和源码入口。
+
 ### 维护、版本与采用
 
-- 最初的 337 项中，43 项有持续维护依据、78 项有稳定版本、24 项已停止维护或归档、3 项有后继版本。另有 34 项待复核，155 项公开证据不足。维护结论、修订日期、评测报告时间、榜单快照和资料核验日分别保存。
+- 最初的 337 项中，43 项有持续维护依据、78 项有稳定版本、24 项已停止维护或归档、3 项有后继版本。另有 35 项待复核，154 项公开证据不足。维护结论、修订日期、评测报告时间、榜单快照和资料核验日分别保存。
 - 355 个基准及 60 个套件都有版本或分区说明和来源快照。基准中 159 项有版本标识，其中 [21 项标识指向项目、工具或运行环境](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=implementation)，9 项标明具名分区，1 项标明语料版。请核对详情中的来源和适用范围。快照仅用于追溯，缺少官方标识时不推定版本。
 - 355 个基准共有 991 条评测证据，其中 558 条是开发方披露、433 条是第三方评测。多次评测或不同配置单列，页面按对象系列去重。原报告未写基准版本的保留“未披露”。例如 [WideSearch](https://zhangmin.name/benchmark-explorer/#item=widesearch) 将同一份报告中的开发方自测和对其他服务的评测分别归类。
-- 规范化并去掉页内锚点后，共检查 3,626 个不同来源地址。3,625 个取得网页或文件响应，其中 23 个大文件只查了部分内容。[Perplexity 的方法文章](https://www.perplexity.ai/en-GB/hub/blog/rethinking-search-as-code-generation) 对批量请求返回 403，已另行查阅正文。响应成功不保证页面内容、申请资格、许可或送评状态。
+- 规范化并去掉页内锚点后，共检查 3,636 个不同来源地址。3,635 个取得网页或文件响应，其中 23 个大文件只查了部分内容。[Perplexity 的方法文章](https://www.perplexity.ai/en-GB/hub/blog/rethinking-search-as-code-generation) 对批量请求返回 403，已另行查阅正文。响应成功不保证页面内容、申请资格、许可或送评状态。
 
 ### 验收与复查
 
