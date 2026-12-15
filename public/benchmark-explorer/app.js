@@ -43,7 +43,7 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1216r1'
+} from './catalog.js?v=1216r2'
 import { icon, mark } from './icons.js'
 const $ = (s) => document.querySelector(s),
   modal = $('#modal'),
@@ -121,7 +121,7 @@ const sortNames = {
   updated: ['最近实质更新', 'Last revision'],
   released: ['最近发布', 'Latest release'],
   paperDate: ['论文首发', 'First preprint'],
-  adoption: ['厂商采用数', 'Vendor count'],
+  adoption: ['开发方采用数', 'First-party count'],
   reportDate: ['最近评测报告', 'Latest report'],
 }
 const linkNames = {
@@ -984,7 +984,7 @@ function topicView() {
                 ],
                 [
                   'vendors',
-                  t('厂商公开采用', 'Vendor reports'),
+                  t('开发方公开采用', 'First-party reports'),
                   from.filter((r) => recordKind(r) === 'bench' && countUses(r)),
                 ],
                 [
@@ -1136,16 +1136,16 @@ function dialog() {
           '匹配度',
           'Order',
           t(
-            '按类型分组，优先匹配原名和任务，再考虑偏好。相同时使用编辑选列顺序。也可按实质更新、发布、论文首发和已核实厂商系列数排序。不同榜单不合并计分。',
-            'Grouped by resource type. Exact names and task fit precede preferences. Editorial order breaks ties. Sort by revisions, release, first preprint or verified vendor families. No cross-board scores.',
+            '按类型分组，优先匹配原名和任务，再考虑偏好。相同时使用编辑选列顺序。也可按实质更新、发布、论文首发和开发方已披露的模型或产品系列数排序。不同榜单不合并计分。',
+            'Grouped by resource type. Exact names and task fit precede preferences. Editorial order breaks ties. Sort by revisions, release, first preprint or number of system families evaluated by their developers. No cross-board scores.',
           ),
         ],
         [
           '证据边界',
           'Evidence',
           t(
-            '可自测按文档标注，可能限于公开分区，本站未试跑。论文首发只表示相应预印本的首次提交，不能推断数据发布或更新。日期沿用来源精度。更新不含排版与新增成绩。厂商采用涵盖企业及研究团队对自研系统的公开评测，按系统系列去重。其他团队的评测另计。新收录的论文记录按所引版本的发布日期展示。未核实表示缺少可靠证据。',
-            'Self-testing follows documentation and may be limited to public splits. We have not run the evaluations. First preprint shows the paper’s initial submission and does not establish a dataset revision. Dates retain source precision. Formatting and new scores do not count as benchmark revisions. Vendor reports include public evaluations by the developers of a system, including research groups. Counts use system families. External evaluations are kept separate. New paper records use the date of the cited revision. Unverified indicates insufficient evidence.',
+            '可自测按文档标注，可能限于公开分区，本站未试跑。论文首发只表示相应预印本的首次提交，不能推断数据发布或更新。日期沿用来源精度。更新不含排版与新增成绩。开发方采用涵盖厂商和研究团队对自研系统的公开评测，按系统系列去重。其他团队的评测另计。新收录的论文记录按所引版本的发布日期展示。未核实表示缺少可靠证据。',
+            'Self-testing follows documentation and may be limited to public splits. We have not run the evaluations. First preprint shows the paper’s initial submission and does not establish a dataset revision. Dates retain source precision. Formatting and new scores do not count as benchmark revisions. First-party reports cover public evaluations of systems by their own developers, including companies and research groups. Counts use system families. External evaluations are kept separate. New paper records use the date of the cited revision. Unverified indicates insufficient evidence.',
           ),
         ],
         [

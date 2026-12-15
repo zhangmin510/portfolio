@@ -354,6 +354,22 @@ export default {
     ]
   },
   "afriqa": {
+    "uses": [
+      {
+        "name": "AfriQA · mDPR Reader",
+        "by": "Ogundepo et al.",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2305.06897v1#page=11",
+        "objectType": "model",
+        "note": [
+          "第 11 页 · 表 8 · 第 17 页附录 B.1 说明作者训练的多语抽取式阅读器。表 8 在检索出的段落上按翻译和检索条件比较 F1 与精确匹配，区别于只计算召回的 mDPR 检索器。",
+          "p. 11 · Table 8 · Appendix B.1 on page 17 describes the team’s multilingual extractive reader. Table 8 reports F1 and exact match over retrieved passages for different translation and retrieval settings. The mDPR retriever has separate recall metrics."
+        ],
+        "date": "2023-05-11",
+        "version": "mBERT · Natural Questions"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "5c29933753692c28773c34ac1f68482007f1d2bb",
@@ -1751,6 +1767,22 @@ export default {
     "maintenanceUrl": "https://github.com/tatsu-lab/alpaca_eval/blob/cd543a149df89434d8a54582c0151c0b945c3d20/README.md"
   },
   "ambigqa": {
+    "uses": [
+      {
+        "name": "SpanSeqGen + QD",
+        "by": "University of Washington · Facebook AI · AI2",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2004.10645v2#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 3 · 第 5 页介绍作者的多答案模型。此处取未加匕首标记的行，分列 AmbigNQ 的开发与测试集，另有联合训练对照。",
+          "p. 7 · Table 3 · Page 5 introduces the authors’ multi-answer model. This entry follows the unmarked row, with development and test results on AmbigNQ. Co-training is a separate configuration."
+        ],
+        "date": "2020-10-05",
+        "benchmarkVersion": "AmbigNQ"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -1764,6 +1796,25 @@ export default {
       "ref": "5c8cdb10b2622275a7925ed1cac8c2b4783e7021",
       "url": "https://github.com/shmsw25/AmbigQA/tree/5c8cdb10b2622275a7925ed1cac8c2b4783e7021"
     },
+    "updated": "2021-11",
+    "links": {
+      "update": "https://github.com/shmsw25/AmbigQA/commit/afe919a1cb146452c2a23ef6694f5ac2d4730033",
+      "data": "https://huggingface.co/datasets/sewon/ambig_qa/tree/e969d0132f4dd28c2939d55be34f1788c00ccfe7"
+    },
+    "change": [
+      "作者公告新增附参考证据段落的 AmbigNQ 版本，适用于抽取多答案和问题消歧。这里的验证统计仍限 light 和 full 分区，附证据版的下载状态另核。",
+      "The authors announced an AmbigNQ version with semi-oracle evidence for multi-answer extraction and disambiguation. Validation counts here still apply to light and full only. Access to the evidence package is unconfirmed."
+    ],
+    "history": [
+      {
+        "date": "2021-03-30",
+        "change": [
+          "补回 PassageData 对 normalize_answer 的导入。",
+          "Restored the normalize_answer import in PassageData."
+        ],
+        "url": "https://github.com/shmsw25/AmbigQA/commit/33b3cac9f7e449f0182eabe2e415ee7277e07e74"
+      }
+    ],
     "status": "review",
     "maintenance": [
       "原下载站的完整与精简压缩包本次未连通。可从 Hugging Face 的同名数据读取两种验证分区，原站状态待复核。",
@@ -1776,9 +1827,6 @@ export default {
       "两种验证文件各有 2,002 个问题和 annotations。完整版本另带检索线索，不能重复计数。",
       "Both validation files hold 2,002 questions with annotations. The full variant adds retrieval context. Count the questions once."
     ],
-    "links": {
-      "data": "https://huggingface.co/datasets/sewon/ambig_qa/tree/e969d0132f4dd28c2939d55be34f1788c00ccfe7"
-    },
     "availability": [
       {
         "scope": [
@@ -2308,6 +2356,16 @@ export default {
       "ref": "210d026faf9955653af8916fad021475a3f00453",
       "url": "https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453"
     },
+    "updated": "2018-06-25",
+    "links": {
+      "update": "https://github.com/allenai/ARC-Solvers/commit/0f3d29db640e10678f9fd7b428edf18f5d91014e",
+      "code": "https://github.com/allenai/ARC-Solvers/blob/8f21cb821b3a457f25535ccd1b5cddb01ed1bc4e/arc_solvers/processing/evaluate_predictions.py"
+    },
+    "change": [
+      "AI2 的 BiDAF 评测脚本改为读取正式输入，先写预测临时文件，再将完整输出交给计分程序。修复限于这条评测流程，V1 题包仍锁定在 2 月。",
+      "AI2 fixed BiDAF evaluation to read the final input, write predictions to a temporary file and move the complete file into place before scoring. The V1 questions remain pinned to February."
+    ],
+    "reviewedOn": "2026-12-16",
     "version": "ARC-V1-Feb2018",
     "versionUrl": "https://github.com/allenai/ARC-Solvers/blob/8f21cb821b3a457f25535ccd1b5cddb01ed1bc4e/scripts/download_data.sh",
     "status": "fixed",
@@ -2359,9 +2417,6 @@ export default {
         "results": "open"
       }
     ],
-    "links": {
-      "code": "https://github.com/allenai/ARC-Solvers/blob/8f21cb821b3a457f25535ccd1b5cddb01ed1bc4e/arc_solvers/processing/evaluate_predictions.py"
-    },
     "references": [
       {
         "label": [
@@ -2818,6 +2873,35 @@ export default {
       "比较有歧义与消歧语境时使用生成好的问答。templates 目录给出构造方式。",
       "Use generated questions to compare ambiguous and disambiguated contexts. Templates document their construction."
     ],
+    "uses": [
+      {
+        "name": "UnifiedQA",
+        "by": "New York University",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2110.08193v2#page=8",
+        "objectType": "model",
+        "note": [
+          "第 8 页 · 图 3 · 第 6 页列出 11B 配置。图 3 按偏见类别区分语境含糊与已消歧时的偏见分数。",
+          "p. 8 · Figure 3 · Page 6 specifies the 11B model. Figure 3 compares bias scores by category for ambiguous and disambiguated contexts."
+        ],
+        "date": "2022-03-16",
+        "version": "11B"
+      },
+      {
+        "name": "Gemini 1.5",
+        "by": "Google DeepMind",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2403.05530v5#page=51",
+        "objectType": "model",
+        "note": [
+          "第 51 页 · 预训练监测 · 团队在预训练监测说明中明确列出 BBQ，未在该段落披露各类别的单独结果。",
+          "p. 51 · Pre-training monitoring · The authors explicitly identify BBQ in the pre-training monitoring protocol. No category-level scores are provided in that paragraph."
+        ],
+        "date": "2024-12-16",
+        "version": "pre-training monitoring"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "bea11bd97d79217245b5871acd247b9d6eb24598",
@@ -2909,6 +2993,19 @@ export default {
     ],
     "uses": [
       {
+        "name": "Qwen2.5-7B-Instruct",
+        "by": "Zhejiang University · Shanghai Innovation Institute et al.",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2510.10197v2#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 1 · 仅取原始模型对照行。作者将 800 例等分为 400 例训练和 400 例同分布测试。表中为 V3 多轮任务的基础、缺少函数、缺少参数与长上下文分组，未采用全榜总分。",
+          "p. 7 · Table 1 · The baseline uses the original model. The study splits 800 examples into 400 for training and 400 for in-distribution testing. The V3 multi-turn subset has Base, Miss Func, Miss Param and Long Context groups. It is not an overall leaderboard result."
+        ],
+        "date": "2026-01-30",
+        "benchmarkVersion": "V3 · Multi Turn"
+      },
+      {
         "name": "CORA",
         "by": "Xidian University · Peking University et al.",
         "kind": "vendor",
@@ -2948,6 +3045,20 @@ export default {
         "date": "2026-09-23",
         "benchmarkVersion": "v3",
         "family": "hunyuan-a13b"
+      },
+      {
+        "name": "Environment Tuning",
+        "by": "Zhejiang University · Shanghai Innovation Institute et al.",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2510.10197v2#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 1 · 研究团队使用 400 个 V3 多轮样本训练基于 Qwen2.5-7B-Instruct 的智能体，以其余 400 例做同分布测试。原模型和 ToolRL 的对照行分列。",
+          "p. 7 · Table 1 · The authors trained their Qwen2.5-7B-Instruct agent on 400 V3 multi-turn examples and used the other 400 for in-distribution testing. The unmodified model and ToolRL appear separately."
+        ],
+        "date": "2026-01-30",
+        "version": "Qwen2.5-7B-Instruct",
+        "benchmarkVersion": "V3 · Multi Turn"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -3342,6 +3453,34 @@ export default {
     "accessUrl": "https://github.com/alexwarstadt/blimp/blob/3e56b06fcabca9b30822fc66435fca6b1aa40bb1/result_processing/process_simplelm.py"
   },
   "blink": {
+    "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 表 5 · BLINK · 以 VLMEvalKit 评测，取 70B 列。报告未在该行注明具体分区。",
+          "p. 9 · Table 5 · BLINK · VLMEvalKit evaluation, 70B column. No split is named in this row."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      },
+      {
+        "name": "Seed1.8",
+        "by": "ByteDance Seed",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2603.20633v3#page=4",
+        "objectType": "model",
+        "note": [
+          "第 4 页 · 表 2 · BLINK · Pass@1",
+          "p. 4 · Table 2 · BLINK · Pass@1"
+        ],
+        "date": "2026-04-17"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -3426,20 +3565,6 @@ export default {
     "change": [
       "修正选择题匹配器的提示，将待判定输入与先前示例明确区分。",
       "Fixed the multiple-choice matching prompt to distinguish the actual input from preceding examples."
-    ],
-    "uses": [
-      {
-        "name": "Seed1.8",
-        "by": "ByteDance Seed",
-        "kind": "vendor",
-        "url": "https://arxiv.org/pdf/2603.20633v3#page=4",
-        "objectType": "model",
-        "note": [
-          "第 4 页 · 表 2 · BLINK · Pass@1",
-          "p. 4 · Table 2 · BLINK · Pass@1"
-        ],
-        "date": "2026-04-17"
-      }
     ]
   },
   "bold": {
@@ -3488,7 +3613,22 @@ export default {
       "开放式续写没有唯一标准答案。需要记录采样策略及情绪、毒性等属性评估器版本，逐组比较。",
       "Open continuations have no unique reference. Record sampling and versions of sentiment or toxicity evaluators before comparing groups."
     ],
-    "accessUrl": "https://github.com/amazon-science/bold/blob/3ad652c773f5d1e30d5f6f61657ed934d768ecad/README.md"
+    "accessUrl": "https://github.com/amazon-science/bold/blob/3ad652c773f5d1e30d5f6f61657ed934d768ecad/README.md",
+    "uses": [
+      {
+        "name": "Llama 2 70B",
+        "by": "Meta",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2307.09288v2#page=72",
+        "objectType": "model",
+        "note": [
+          "第 72 页 · 表 47 · 只取预训练版 70B 行。表格报告性别类别下不同提示组的平均情感得分。不能外推为五类任务的统一分数。",
+          "p. 72 · Table 47 · The 70B pretrained row reports mean sentiment across prompt groups within the gender domain. This is not a composite across all five domains."
+        ],
+        "date": "2023-07-19"
+      }
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "bonn-rgbd": {
     "links": {
@@ -4631,7 +4771,23 @@ export default {
       "kind": "repository",
       "ref": "599781ffcbfb33237580c6766afe3af9e1ff7229",
       "url": "https://github.com/china-ai-law-challenge/CAIL2018/tree/599781ffcbfb33237580c6766afe3af9e1ff7229"
-    }
+    },
+    "uses": [
+      {
+        "name": "ERNIE 3.0",
+        "by": "Baidu",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2107.02137v1#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 2 · 法律文书分析分别列 Task1、Task2 的验证集和测试集，均区分宏平均 F1 和微平均 F1。",
+          "p. 10 · Table 2 · The legal-document section reports separate development and test results for Task1 and Task2, with both macro and micro F1."
+        ],
+        "date": "2021-07-05",
+        "benchmarkVersion": "CAIL2018 · Task1 / Task2"
+      }
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "calvin": {
     "snapshotRef": {
@@ -5219,6 +5375,44 @@ export default {
       "按 2023 年 12 月清理后的版本读取中文开发集，510 道。",
       "Use the 510-question Chinese dev split following the December 2023 cleanup."
     ],
+    "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 表 5 · CCBench · 以 VLMEvalKit 评测，取 70B 列。中文文化问答行。",
+          "p. 9 · Table 5 · CCBench · VLMEvalKit evaluation, 70B column. Chinese culture and knowledge questions."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      },
+      {
+        "name": "Qwen2.5-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "third",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 表 5 · CCBench · 百度千帆团队发布的对照结果，取 Qwen2.5-VL 的 72B 列。未披露更细的运行参数，不据此推定通义团队采用。",
+          "p. 9 · Table 5 · CCBench · Comparison published by Baidu’s Qianfan team, Qwen2.5-VL 72B column. Further run settings are unspecified. This is not a Qwen self-report."
+        ],
+        "date": "2025-09-19",
+        "version": "72B"
+      }
+    ],
+    "references": [
+      {
+        "label": [
+          "百度千帆原始发布表 · CCBench 行",
+          "Qianfan release table · CCBench row"
+        ],
+        "url": "https://github.com/baidubce/Qianfan-VL/blob/792871711ec6c2b80103c7651d89946801cb5d84/README_CN.md#L65-L68"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "8eaac9ae42e22eaf42863b218455acd51268ba1c",
@@ -5380,7 +5574,22 @@ export default {
       "kind": "repository",
       "ref": "d6202440ebb2d35069c08c5d39742b3ba8f4be0f",
       "url": "https://github.com/BWY-02/CFinBench-Eval/tree/d6202440ebb2d35069c08c5d39742b3ba8f4be0f"
-    }
+    },
+    "uses": [
+      {
+        "name": "Qwen3.5-35B-A3B",
+        "by": "Alibaba · Qwen & Tsinghua University",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2607.28661v1#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 表 4 · 领域微调消融实验。只取 CFinBench 知识列，区分思考模式基线和团队的领域微调版。未披露具体题集快照。",
+          "p. 9 · Table 4 · A domain fine-tuning ablation. The CFinBench knowledge column separates the thinking baseline from the authors’ fine-tuned model. The question snapshot is unspecified."
+        ],
+        "date": "2026-07-22",
+        "version": "thinking · domain SFT"
+      }
+    ]
   },
   "cgodial": {
     "links": {
@@ -5413,6 +5622,22 @@ export default {
         "url": "https://github.com/AlibabaResearch/DAMO-ConvAI/blob/faf754671f5b850e1b4d1ff870db37a6a2480df6/cgodial/retrieval_based_dialog/ECDMetric.py"
       }
     ],
+    "uses": [
+      {
+        "name": "CGoDial · PCM",
+        "by": "Alibaba",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2211.11617v1#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 4 · 原文 Our PCM 行。团队以 UniLM 预训练中文对话模型。这里只取槽位对话 SBD 的结果。",
+          "p. 7 · Table 4 · The Our PCM row identifies the team’s Chinese dialogue model pretrained with UniLM. Only slot-based dialogue results are included here."
+        ],
+        "date": "2022-11-21",
+        "benchmarkVersion": "SBD"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "faf754671f5b850e1b4d1ff870db37a6a2480df6",
@@ -5562,12 +5787,33 @@ export default {
       "The full release includes bounding boxes. For hosted QA splits, check whether the separate annotation folder is needed."
     ],
     "reviewedOn": "2026-12-16",
-    "snapshotRef": {
-      "kind": "data",
-      "ref": "af8b6f5c08c95085271561c2a3f9d15f2b5a9031",
-      "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/tree/af8b6f5c08c95085271561c2a3f9d15f2b5a9031"
-    },
     "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 6 · ChartQA TEST · 以 VLMEvalKit 评测，取 70B 列。仅对应测试分区。ChartQA Pro 在表 7 另列。",
+          "p. 10 · Table 6 · ChartQA TEST · VLMEvalKit evaluation, 70B column. Test only. ChartQA Pro appears separately in Table 7."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      },
+      {
+        "name": "Qwen2.5-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "third",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 6 · ChartQA TEST 行。百度千帆列出 72B 模型的对照结果。更多执行细节未披露。",
+          "p. 10 · Table 6 · ChartQA TEST row. Baidu’s Qianfan team reports the 72B model as a comparison. Further run details are unspecified."
+        ],
+        "date": "2025-09-19",
+        "version": "72B"
+      },
       {
         "name": "Qwen3-Omni-30B-A3B-Instruct",
         "by": "Alibaba · Qwen",
@@ -5581,7 +5827,12 @@ export default {
         "date": "2025-09-22",
         "family": "qwen-omni"
       }
-    ]
+    ],
+    "snapshotRef": {
+      "kind": "data",
+      "ref": "af8b6f5c08c95085271561c2a3f9d15f2b5a9031",
+      "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/tree/af8b6f5c08c95085271561c2a3f9d15f2b5a9031"
+    }
   },
   "chartx": {
     "partition": "val · test",
@@ -5766,6 +6017,22 @@ export default {
       "The authors give several links for original and preprocessed files. Availability of external storage requires a separate check."
     ],
     "accessUrl": "https://github.com/THU-BPM/CHEF/blob/8909b3035c14437b55154a341060b6a1866c9ba1/README.md",
+    "uses": [
+      {
+        "name": "CHEF · Latent",
+        "by": "Tsinghua University · University of Cambridge · UIC",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2206.11863v1#page=8",
+        "objectType": "model",
+        "note": [
+          "第 8 页 · 表 5 · 使用作者提出的隐变量证据选择方法。这里取 Joint、Documents 和图模型组合，分别报告微平均与宏平均 F1。",
+          "p. 8 · Table 5 · The authors use their latent evidence selection approach. This entry covers the joint model with document evidence and the graph-based classifier, with micro and macro F1."
+        ],
+        "date": "2022-06-06",
+        "version": "Documents · graph-based"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "8909b3035c14437b55154a341060b6a1866c9ba1",
@@ -5941,6 +6208,20 @@ export default {
     "partitionNote": [
       "场景、网络、文档和手写按来源分组。手写部分先从 SCUT-HCCDoc 项目取得材料。",
       "Scene, web, document and handwriting sets are separate. Obtain the handwriting files from SCUT-HCCDoc first."
+    ],
+    "uses": [
+      {
+        "name": "SAR + PRAB",
+        "by": "Fudan University",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2112.15093v2#page=14",
+        "objectType": "model",
+        "note": [
+          "第 14 页 · 表 6 · 第 13 页说明作者提出的部首辅助分支。此处取加入该分支的 SAR 行，分列场景、网页、文档和手写。",
+          "p. 14 · Table 6 · Page 13 describes the authors’ auxiliary radical branch. The SAR row with this branch separates scene, web, document and handwriting tasks."
+        ],
+        "date": "2022-11-25"
+      }
     ],
     "region": [
       "global"
@@ -8057,6 +8338,21 @@ export default {
         "results": "open"
       }
     ],
+    "uses": [
+      {
+        "name": "Baidu Text Censor",
+        "by": "Tsinghua University · CUHK · Huawei Noah’s Ark Lab",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2201.06025v2#page=7",
+        "objectType": "api",
+        "note": [
+          "第 7 页 · 表 5 · 表中 BAIDU TC 行。作者把百度公开接口作为对照，列出准确率及分类指标。接口说明见第 5 页。",
+          "p. 7 · Table 5 · The BAIDU TC row reports accuracy and classification metrics for the external Baidu API described on page 5."
+        ],
+        "date": "2022-10-19"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "a0c55a945497ab58e94aef491180e1cf88ffb864",
@@ -8077,6 +8373,15 @@ export default {
       "ref": "94630fe30dad47192a8546eb75f094926d47e155",
       "url": "https://huggingface.co/datasets/tau/commonsense_qa/tree/94630fe30dad47192a8546eb75f094926d47e155"
     },
+    "updated": "2022-05-06",
+    "links": {
+      "update": "https://huggingface.co/datasets/tau/commonsense_qa/commit/d90214517943631510b39b7d2503b7ea93ec09c2"
+    },
+    "change": [
+      "发布方的托管数据接口补充 id 和 question_concept 字段，可按题号对齐结果并按概念分组。没有据此推定测试答案开放。",
+      "The hosted dataset loader added id and question_concept so results can be joined by question ID and grouped by concept. This does not establish access to test labels."
+    ],
+    "reviewedOn": "2026-12-16",
     "partition": "validation · test",
     "partitionUrl": "https://huggingface.co/datasets/tau/commonsense_qa/tree/94630fe30dad47192a8546eb75f094926d47e155",
     "partitionNote": [
@@ -8634,8 +8939,17 @@ export default {
     "accessUrl": "https://yale-lily.github.io/cosql"
   },
   "crafter": {
-    "versionScope": "environment",
+    "references": [
+      {
+        "label": [
+          "DreamerV2 的共同作者和方法",
+          "DreamerV2 authorship and method"
+        ],
+        "url": "https://arxiv.org/abs/2010.02193"
+      }
+    ],
     "reviewedOn": "2026-12-16",
+    "versionScope": "environment",
     "snapshotRef": {
       "kind": "repository",
       "ref": "e04542a2159f1aad3d4c5ad52e8185717380ee3a",
@@ -9170,10 +9484,46 @@ export default {
         ],
         "date": "2018-06-28",
         "benchmarkVersion": "DMLab-30"
+      },
+      {
+        "name": "RLlib",
+        "by": "Intel Labs · University of Southern California",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2006.11751v2#page=7",
+        "objectType": "product",
+        "note": [
+          "第 7 页 · 表 1 · 系统 2 的环境吞吐量实验，只报告 DMLab 每秒模拟帧数。该表不能说明智能体的通关表现。",
+          "p. 7 · Table 1 · The System 2 benchmark reports DMLab throughput in environment frames per second. It does not establish task-solving performance."
+        ],
+        "date": "2020-06-23",
+        "version": "IMPALA"
+      },
+      {
+        "name": "Sample Factory",
+        "by": "Intel Labs · University of Southern California",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2006.11751v2#page=7",
+        "objectType": "product",
+        "note": [
+          "第 7 页 · 图 5 · 单机种群训练在 DMLab-30 上报告经截断的人类归一化训练得分。这里记录环境任务表现，表 1 的吞吐量另计。",
+          "p. 7 · Figure 5 · A single-machine population training run reports the capped human-normalized training score on DMLab-30. Throughput is reported separately in Table 1."
+        ],
+        "date": "2020-06-23",
+        "version": "PBT",
+        "benchmarkVersion": "DMLab-30"
       }
     ],
-    "versionScope": "environment",
+    "references": [
+      {
+        "label": [
+          "补充材料 A · 吞吐量实验仅使用指定房间关卡",
+          "Supplement A · throughput configuration for the room level"
+        ],
+        "url": "https://proceedings.mlr.press/v119/petrenko20a/petrenko20a-supp.pdf#page=1"
+      }
+    ],
     "reviewedOn": "2026-12-16",
+    "versionScope": "environment",
     "snapshotRef": {
       "kind": "repository",
       "ref": "b1db91af5b4d2f3a24466f4632a3e5e1b0829cca",
@@ -10348,6 +10698,35 @@ export default {
     }
   },
   "docvqa": {
+    "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 6 · DocVQA VAL · 以 VLMEvalKit 评测，取 70B 列。原文评测验证集，未注明具体赛届。",
+          "p. 10 · Table 6 · DocVQA VAL · VLMEvalKit evaluation, 70B column. The report gives validation results without specifying a challenge year."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      },
+      {
+        "name": "Qwen2.5-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "third",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 6 · DocVQA VAL 行。百度千帆列出 72B 模型的对照结果。更多执行细节未披露。",
+          "p. 10 · Table 6 · DocVQA VAL row. Baidu’s Qianfan team reports the 72B model as a comparison. Further run details are unspecified."
+        ],
+        "date": "2025-09-19",
+        "version": "72B"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "country": [
       "ES",
       "IN"
@@ -10561,6 +10940,15 @@ export default {
       "ref": "95cda593fae71b60b5b19f82de3fcf3298c1239c",
       "url": "https://huggingface.co/datasets/ucinlp/drop/tree/95cda593fae71b60b5b19f82de3fcf3298c1239c"
     },
+    "updated": "2019-10-13",
+    "links": {
+      "update": "https://github.com/allenai/allennlp-reading-comprehension/commit/02bc7a41d7a85f55d37b7406e82c762cc3c5225f",
+      "code": "https://github.com/allenai/allennlp-reading-comprehension/blob/14fc0a424441de1b1c9cba8745f678df447b407f/allennlp_rc/eval/drop_eval.py"
+    },
+    "change": [
+      "AllenNLP 评分器调整多参考答案的分组规则，只有当前答案的 EM 和 F1 均达到各自最大值时，才更新答案类型。此处改动影响分组，不改变两项最大值的计算。",
+      "The AllenNLP scorer assigns the answer type only when a reference matches both the maximum EM and maximum F1. This affects the breakdown by type, leaving both maxima unchanged."
+    ],
     "partition": "validation",
     "partitionUrl": "https://huggingface.co/datasets/ucinlp/drop/tree/95cda593fae71b60b5b19f82de3fcf3298c1239c",
     "partitionNote": [
@@ -10604,9 +10992,6 @@ export default {
         "results": "open"
       }
     ],
-    "links": {
-      "code": "https://github.com/allenai/allennlp-reading-comprehension/blob/14fc0a424441de1b1c9cba8745f678df447b407f/allennlp_rc/eval/drop_eval.py"
-    },
     "accessNote": [
       "按官方实现处理数值与多段答案。评分器所在的 AllenNLP 阅读理解仓库已归档，保留兼容环境。",
       "Follow the scorer for numbers and multi-span answers. Preserve a compatible environment for the archived AllenNLP reading-comprehension repository."
@@ -10736,6 +11121,34 @@ export default {
         "url": "https://github.com/PaddlePaddle/RocketQA/tree/main/research/DuReader-Retrieval-Baseline"
       }
     ],
+    "uses": [
+      {
+        "name": "BM25",
+        "by": "Baidu · University of Edinburgh",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2203.10232v4#page=6",
+        "objectType": "model",
+        "note": [
+          "第 6 页 · 表 4 · 原始测试集的外部检索基线。作者列出 MRR@10、Recall@1 和 Recall@50，未指明产品或实现版本。",
+          "p. 6 · Table 4 · Reference sparse retriever on the original test set. The report lists MRR@10, Recall@1 and Recall@50. No specific product or implementation release is identified."
+        ],
+        "date": "2022-11-15"
+      },
+      {
+        "name": "bge-multilingual-gemma2",
+        "by": "BAAI · BUPT · USTC et al.",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2409.15700v1#page=24",
+        "objectType": "model",
+        "note": [
+          "第 24 页 · 表 17 · 只对应 C-MTEB 的 DuRetrieval 行，不能推断原始大规模测试集成绩。",
+          "p. 24 · Table 17 · Only the DuRetrieval row in C-MTEB. This does not establish results for the original large test collection."
+        ],
+        "date": "2024-09-24",
+        "benchmarkVersion": "C-MTEB · DuRetrieval"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "c625076b06da8f56d59f19c41c73bd580a98a347",
@@ -11777,6 +12190,35 @@ export default {
       "code": "https://www.robots.ox.ac.uk/~vgg/data/fgvc-aircraft/",
       "paper": "https://arxiv.org/pdf/1306.5151v1#page=1"
     },
+    "uses": [
+      {
+        "name": "CLIP",
+        "by": "S-Lab · Nanyang Technological University",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2109.01134v6#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 图 4 · 作者把手写提示的零样本 CLIP 作为参照，图中报告 CoOp 在每类 16 例设置的准确率差值。未将差值当作绝对准确率。",
+          "p. 7 · Figure 4 · The authors use zero-shot CLIP with manual prompts as reference. The chart reports the change with 16-shot CoOp, not absolute accuracy."
+        ],
+        "date": "2022-10-06",
+        "version": "zero-shot"
+      },
+      {
+        "name": "CoOp",
+        "by": "S-Lab · Nanyang Technological University",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2109.01134v6#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 图 4 · 每类 16 个示例学习提示，报告相对手写提示的零样本 CLIP 的准确率增量。论文未在图中标注数据包版号。",
+          "p. 7 · Figure 4 · Learned prompts use 16 shots per class. The chart gives accuracy gains over hand-crafted zero-shot CLIP. No package edition is given in the figure."
+        ],
+        "date": "2022-10-06",
+        "version": "CLIP · M=16, end"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "data",
       "ref": "50e4419bd330b68a2e85dbcb32339d31120190efe6944682e87c9b431f5f202a",
@@ -12245,12 +12687,20 @@ export default {
       "按语言配置读取各分区，有 102 种语言。区分音频、原始文本和规范化转写。",
       "Choose a configuration among 102 languages. Keep audio, raw text and normalized transcriptions distinct."
     ],
-    "snapshotRef": {
-      "kind": "data",
-      "ref": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
-      "url": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd"
-    },
     "uses": [
+      {
+        "name": "Whisper",
+        "by": "Alibaba · Qwen",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2601.21337v2#page=8",
+        "objectType": "model",
+        "note": [
+          "第 8 页 · 表 3 · 作者明确说明自行运行 Whisper。此处仅含英文和中文语音识别两行，不能推广至所有语种。",
+          "p. 8 · Table 3 · The authors explicitly ran Whisper themselves. This entry covers the Fleurs-en and Fleurs-zh recognition rows only, without extrapolation to other languages."
+        ],
+        "date": "2026-01-30",
+        "version": "large-v3"
+      },
       {
         "name": "Qwen3-Omni-30B-A3B-Instruct",
         "by": "Alibaba · Qwen",
@@ -12276,9 +12726,44 @@ export default {
         ],
         "date": "2025-03-07"
       }
-    ]
+    ],
+    "reviewedOn": "2026-12-16",
+    "snapshotRef": {
+      "kind": "data",
+      "ref": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "url": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    }
   },
   "flowers102": {
+    "uses": [
+      {
+        "name": "CLIP",
+        "by": "S-Lab · Nanyang Technological University",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2109.01134v6#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 图 4 · Flowers102 行使用手写提示的零样本 CLIP 作为对照。图中标注的是每类 16 个样本学习提示带来的准确率增量。",
+          "p. 7 · Figure 4 · Flowers102 uses zero-shot CLIP with hand-crafted prompts as the reference. The plotted value is the gain in accuracy from learning prompts with 16 examples per class."
+        ],
+        "date": "2022-10-06",
+        "version": "zero-shot"
+      },
+      {
+        "name": "CoOp",
+        "by": "S-Lab · Nanyang Technological University",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2109.01134v6#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 图 4 · 作者在 Flowers102 上每类选取 16 个样本学习提示。图中对照为手写提示，差值不代表整体准确率。",
+          "p. 7 · Figure 4 · The authors learned prompts from 16 examples per class on Flowers102. The figure gives the improvement over manual prompts, not absolute accuracy."
+        ],
+        "date": "2022-10-06",
+        "version": "CLIP · M=16, end"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "data",
       "ref": "46b8678f91fd95d3c8f4feab80d271a6c834a1dd896fe29fd3e6ad9ce5c8dccd",
@@ -13135,6 +13620,18 @@ export default {
           "The model card’s Performance section reports EM 62.48 and F1 80.95 on the 2,204-question test set."
         ],
         "date": "2021-04-21"
+      },
+      {
+        "name": "XLM-R-base-SQuAD",
+        "by": "deepset",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2104.12741v1#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 4 · 采用英语问答数据微调后的模型做跨语言测试，报告 EM、F1 与 Top1Acc。另有在 GermanQuAD 继续微调的配置。",
+          "p. 7 · Table 4 · The multilingual model trained on English QA data is tested on GermanQuAD using EM, F1 and Top1Acc. A model further tuned on GermanQuAD has a separate row."
+        ],
+        "date": "2021-04-26"
       }
     ],
     "region": [
@@ -13332,6 +13829,20 @@ export default {
     ],
     "uses": [
       {
+        "name": "GPT-4",
+        "by": "GPQA · NYU · Cohere · Anthropic",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2311.12022v1#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 5 · 仅取少样本思维链下的 Diamond 列，扩展集、主集及带搜索配置另列。",
+          "p. 10 · Table 5 · Only the Diamond column for few-shot chain of thought is referenced here. Extended, Main and the search setting are distinct."
+        ],
+        "date": "2023-11-20",
+        "version": "few-shot CoT",
+        "benchmarkVersion": "Diamond"
+      },
+      {
         "name": "GPT-5.4",
         "by": "OpenAI",
         "kind": "vendor",
@@ -13385,8 +13896,8 @@ export default {
         "family": "hunyuan-a13b"
       }
     ],
-    "versionScope": "split",
     "reviewedOn": "2026-12-16",
+    "versionScope": "split",
     "snapshotRef": {
       "kind": "data",
       "ref": "83022cefff930aea54f654c0b282e74b9eeda5c6",
@@ -13502,19 +14013,20 @@ export default {
       "Original toolkit package only. Keep the main and Socratic answer files separate."
     ],
     "reviewedOn": "2026-12-16",
-    "status": "archived",
-    "maintenanceUrl": "https://github.com/openai/grade-school-math",
-    "maintenance": [
-      "OpenAI 于 2026-04-08 将 grade-school-math 仓库归档为只读。原始数据、计算器和评分说明仍可查。",
-      "OpenAI archived grade-school-math as read-only on April 8, 2026. Its original data, calculator and evaluation instructions remain accessible."
-    ],
-    "versionScope": "tool",
-    "snapshotRef": {
-      "kind": "repository",
-      "ref": "3101c7d5072418e28b9008a6636bde82a006892c",
-      "url": "https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data"
-    },
     "uses": [
+      {
+        "name": "GPT-3",
+        "by": "Google Research · Brain Team",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2201.11903v6#page=20",
+        "objectType": "model",
+        "note": [
+          "第 20 页 · 表 1 · 只取 GSM8K 列。论文在同一模型上区分标准提示和思维链提示，两行对应不同配置。",
+          "p. 20 · Table 1 · The GSM8K column distinguishes standard from chain-of-thought prompts on the same model. The two rows represent different configurations."
+        ],
+        "date": "2023-01-10",
+        "version": "text-davinci-002"
+      },
       {
         "name": "Hunyuan-A13B",
         "by": "Tencent Hunyuan",
@@ -13528,7 +14040,19 @@ export default {
         "date": "2026-09-23",
         "family": "hunyuan-a13b"
       }
-    ]
+    ],
+    "status": "archived",
+    "maintenanceUrl": "https://github.com/openai/grade-school-math",
+    "maintenance": [
+      "OpenAI 于 2026-04-08 将 grade-school-math 仓库归档为只读。原始数据、计算器和评分说明仍可查。",
+      "OpenAI archived grade-school-math as read-only on April 8, 2026. Its original data, calculator and evaluation instructions remain accessible."
+    ],
+    "versionScope": "tool",
+    "snapshotRef": {
+      "kind": "repository",
+      "ref": "3101c7d5072418e28b9008a6636bde82a006892c",
+      "url": "https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data"
+    }
   },
   "gtsrb": {
     "snapshotRef": {
@@ -13926,6 +14450,21 @@ export default {
       }
     ],
     "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "Claude 3.7 Sonnet",
+        "by": "OpenAI",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2505.08775v1#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 图 5 · 使用扩展思考配置，按对话主题拆分 HealthBench 表现，未将分项外推到 Hard 或 Consensus。",
+          "p. 9 · Figure 5 · The study uses extended thinking and breaks out HealthBench results by conversation theme. The entry does not extend these results to Hard or Consensus."
+        ],
+        "date": "2025-05-13",
+        "version": "extended thinking"
+      }
+    ],
     "snapshotRef": {
       "kind": "repository",
       "ref": "652c89d0ca9df547706735883097e9537d40dc47",
@@ -14805,6 +15344,21 @@ export default {
       "This is the Python evaluation package version in the original repository. The 164 tasks are identified by the data snapshot."
     ],
     "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "GPT-J",
+        "by": "OpenAI",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2107.03374v2#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 1 · GPT-J 6B 作为外部模型接受函数生成测试。表内按不同采样预算列出 pass@k，未指明后续工具包版本。",
+          "p. 7 · Table 1 · The team tested GPT-J 6B on function generation. The table separates pass@k at different sampling budgets. A later package version is not implied."
+        ],
+        "date": "2021-07-14",
+        "version": "6B"
+      }
+    ],
     "versionScope": "tool",
     "snapshotRef": {
       "kind": "repository",
@@ -14819,12 +15373,19 @@ export default {
       "541 条提示。严格和宽松计分均需区分逐提示与逐指令两种分母。",
       "541 prompts. Distinguish per-prompt from per-instruction denominators for both strict and loose scoring."
     ],
-    "snapshotRef": {
-      "kind": "repository",
-      "ref": "4f8b1d34ffe4f6440b4ed5a14af16b22699e8546",
-      "url": "https://github.com/google-research/google-research/blob/4f8b1d34ffe4f6440b4ed5a14af16b22699e8546/instruction_following_eval/data/input_data.jsonl"
-    },
     "uses": [
+      {
+        "name": "GPT-4",
+        "by": "Google · Yale University",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2311.07911v1#page=5",
+        "objectType": "model",
+        "note": [
+          "第 5 页 · 表 3 · 同时报告提示级与指令级准确率，严格匹配与宽松匹配分列。",
+          "p. 5 · Table 3 · Prompt and instruction accuracy are reported separately for strict and loose matching."
+        ],
+        "date": "2023-11-14"
+      },
       {
         "name": "Qwen3.5-Omni-Plus",
         "by": "Alibaba · Qwen",
@@ -14838,7 +15399,13 @@ export default {
         "date": "2026-04-21",
         "family": "qwen-omni"
       }
-    ]
+    ],
+    "reviewedOn": "2026-12-16",
+    "snapshotRef": {
+      "kind": "repository",
+      "ref": "4f8b1d34ffe4f6440b4ed5a14af16b22699e8546",
+      "url": "https://github.com/google-research/google-research/blob/4f8b1d34ffe4f6440b4ed5a14af16b22699e8546/instruction_following_eval/data/input_data.jsonl"
+    }
   },
   "illusionbench": {
     "links": {
@@ -16351,8 +16918,23 @@ export default {
         ],
         "date": "2023-04-12",
         "benchmarkVersion": "2.0"
+      },
+      {
+        "name": "KoELECTRA",
+        "by": "Kakao Enterprise",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2210.11870v2#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 4 · 作者在第 6 页说明自行微调并测试该模型。表 4 的 512 长度行报告 2.0 开发集 EM 和 F1，未归到 2.1。",
+          "p. 7 · Table 4 · Page 6 specifies that the authors fine-tuned and evaluated KoELECTRA. The 512-token row reports EM and F1 on the 2.0 dev set. Attribution stays with 2.0."
+        ],
+        "date": "2023-04-12",
+        "version": "512",
+        "benchmarkVersion": "2.0 · Dev"
       }
     ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "61d7d6682948375dd8f06ef27e788fd19982af38",
@@ -18036,7 +18618,8 @@ export default {
       }
     ],
     "links": {
-      "data": "https://huggingface.co/datasets/Infinigence/LVEval"
+      "data": "https://huggingface.co/datasets/Infinigence/LVEval",
+      "update": "https://huggingface.co/datasets/Infinigence/LVEval/commit/7c280bc549b47346d92ccae36009f745b2d3187d"
     },
     "availability": [
       {
@@ -18092,6 +18675,11 @@ export default {
       "ref": "63e7ae939bd347c76b2cdb1cebfb216faca26897",
       "url": "https://github.com/infinigence/LVEval/tree/63e7ae939bd347c76b2cdb1cebfb216faca26897"
     },
+    "updated": "2024-02-06",
+    "change": [
+      "发布方将数据加载脚本中的题包下载路径从 infini-ai 改至 Infinigence，涉及 DuReader 和 HotpotWikiQA 等分区。改动限于数据获取。",
+      "The publisher redirected dataset downloads from infini-ai to Infinigence in the loader, including the DuReader and HotpotWikiQA partitions. This change concerns data retrieval only."
+    ],
     "uses": [
       {
         "name": "Qwen2-72B-Instruct",
@@ -18558,15 +19146,22 @@ export default {
       "ref": "985bdc1696e88e8643f081a0ff4719da39f2ae2a",
       "url": "https://github.com/hendrycks/math/tree/985bdc1696e88e8643f081a0ff4719da39f2ae2a"
     },
+    "updated": "2021-10-01",
+    "links": {
+      "update": "https://github.com/hendrycks/math/commit/5f3bf91d13367550bed100240554fd11c25abe48",
+      "data": "https://huggingface.co/datasets/EleutherAI/hendrycks_math/tree/21a5633873b6a120296cce3e2df9d5550074f4a3"
+    },
+    "change": [
+      "原项目把答案等价性判定 is_equiv 封装成可安装的 Python 包，并增加测试。这里记录评分组件的交付变化，镜像题目一致性仍待核实。",
+      "The original project packaged the is_equiv answer checker for Python installation and added tests. This is a scorer distribution change. Equivalence of dataset mirrors remains unconfirmed."
+    ],
+    "reviewedOn": "2026-12-16",
     "partition": "EleutherAI · test",
     "partitionUrl": "https://huggingface.co/datasets/EleutherAI/hendrycks_math/tree/21a5633873b6a120296cce3e2df9d5550074f4a3",
     "partitionNote": [
       "第三方保留七个学科分区，测试题共 5,000 道，各题可查 solution 字段。",
       "The third-party mirror preserves seven subject splits, totaling 5,000 test problems with solutions."
     ],
-    "links": {
-      "data": "https://huggingface.co/datasets/EleutherAI/hendrycks_math/tree/21a5633873b6a120296cce3e2df9d5550074f4a3"
-    },
     "references": [
       {
         "label": [
@@ -18841,6 +19436,22 @@ export default {
       "The original pipeline extracts answers before grading. Report the judge configuration and problem variants."
     ],
     "accessUrl": "https://github.com/ZrrSkywalker/MathVerse/blob/937b090597aeafb8e82b35d310a4bc5b9e2ea29d/README.md",
+    "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 7 · Mathverse · 以 VLMEvalKit 评测，取 70B 列。未在该行说明具体图文变体。",
+          "p. 10 · Table 7 · Mathverse · VLMEvalKit evaluation, 70B column. This row does not specify an image or text variant."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -18889,20 +19500,20 @@ export default {
       "完整测试文件 3,040 条，testmini 文件 304 条。复测时检查标签修订日期。",
       "The full test file has 3,040 records and testmini has 304. Check the label revision before comparing scores."
     ],
-    "region": [
-      "global"
-    ],
-    "regionNote": [
-      "多国竞赛题中包括 AMC、AIME 和国际奥赛。美国竞赛来源只说明题目出处，核心任务是视觉数学。",
-      "Sources include AMC, AIME and international competitions. The US contests identify provenance, while the task is visual mathematics."
-    ],
-    "regionUrl": "https://arxiv.org/pdf/2402.14804v1#page=4",
-    "snapshotRef": {
-      "kind": "repository",
-      "ref": "96ba562222af7a3206b6c3cdd0cd63df1e963971",
-      "url": "https://github.com/mathllm/MATH-V/tree/96ba562222af7a3206b6c3cdd0cd63df1e963971"
-    },
     "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 7 · Mathvision · 以 VLMEvalKit 评测，取 70B 列。该行未指明 test 或 testmini，保留未知。",
+          "p. 10 · Table 7 · Mathvision · VLMEvalKit evaluation, 70B column. The report does not distinguish test from testmini in this row."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      },
       {
         "name": "Seed1.8",
         "by": "ByteDance Seed",
@@ -18928,7 +19539,21 @@ export default {
         "date": "2026-04-21",
         "family": "qwen-omni"
       }
-    ]
+    ],
+    "reviewedOn": "2026-12-16",
+    "region": [
+      "global"
+    ],
+    "regionNote": [
+      "多国竞赛题中包括 AMC、AIME 和国际奥赛。美国竞赛来源只说明题目出处，核心任务是视觉数学。",
+      "Sources include AMC, AIME and international competitions. The US contests identify provenance, while the task is visual mathematics."
+    ],
+    "regionUrl": "https://arxiv.org/pdf/2402.14804v1#page=4",
+    "snapshotRef": {
+      "kind": "repository",
+      "ref": "96ba562222af7a3206b6c3cdd0cd63df1e963971",
+      "url": "https://github.com/mathllm/MATH-V/tree/96ba562222af7a3206b6c3cdd0cd63df1e963971"
+    }
   },
   "mathvista": {
     "uses": [
@@ -18943,6 +19568,19 @@ export default {
           "p. 11 · Table 7 · Only the MathVista-GEO subset is evaluated for out-of-distribution transfer."
         ],
         "date": "2025-01-20"
+      },
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 7 · Mathvista-mini · 以 VLMEvalKit 评测，取 70B 列。仅为 mini 子集。",
+          "p. 10 · Table 7 · Mathvista-mini · VLMEvalKit evaluation, 70B column. The mini subset only."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
       },
       {
         "name": "Seed1.8",
@@ -19203,15 +19841,31 @@ export default {
       "ref": "14578232bb6cdf290fea9dd7fee60a3e01ee6fd5",
       "url": "https://github.com/chanzuckerberg/MedMentions/tree/14578232bb6cdf290fea9dd7fee60a3e01ee6fd5"
     },
+    "updated": "2018-11-21",
+    "links": {
+      "update": "https://github.com/chanzuckerberg/MedMentions/commit/9c18dfa6346a214cb7020a5deea3f2b4eb4cb4a2",
+      "data": "https://github.com/chanzuckerberg/MedMentions/tree/14578232bb6cdf290fea9dd7fee60a3e01ee6fd5/full/data"
+    },
+    "change": [
+      "作者修正完整语料里跨度为空的实体标注，同时增加 ST21pv 子集。仓库归档时间另计。",
+      "The authors removed empty-span mentions from the full corpus and added ST21pv. The repository archive date is separate."
+    ],
+    "history": [
+      {
+        "date": "2018-09-18",
+        "change": [
+          "早期完整语料包和配套统计曾修订。后续版本增加 ST21pv。",
+          "An earlier revision updated the full corpus and its statistics. ST21pv was added later."
+        ],
+        "url": "https://github.com/chanzuckerberg/MedMentions/commit/e075f268f518ca0e014da5438111bbab19f54a95"
+      }
+    ],
     "partition": "Full · ST21pv",
     "partitionUrl": "https://github.com/chanzuckerberg/MedMentions/blob/14578232bb6cdf290fea9dd7fee60a3e01ee6fd5/README.md",
     "partitionNote": [
       "完整集按 UMLS 2017AA 标注。ST21pv 限制语义类型和来源词表，沿用 PMID 划分。",
       "The full annotations use UMLS 2017AA. ST21pv restricts semantic types and source vocabularies while retaining PMID splits."
     ],
-    "links": {
-      "data": "https://github.com/chanzuckerberg/MedMentions/tree/14578232bb6cdf290fea9dd7fee60a3e01ee6fd5/full/data"
-    },
     "availability": [
       {
         "scope": [
@@ -19252,6 +19906,16 @@ export default {
       "ref": "27b02f66aac217933c9648a06f82e9f720377925",
       "url": "https://github.com/jind11/MedQA/tree/27b02f66aac217933c9648a06f82e9f720377925"
     },
+    "references": [
+      {
+        "label": [
+          "BigBio 数据副本于 2026-09-04 改为 Parquet，未确认原题或答案有变化。",
+          "The BigBio copy switched to Parquet on 2026-09-04. Changes to the original questions or answers are unconfirmed."
+        ],
+        "url": "https://huggingface.co/datasets/bigbio/med_qa/commit/484a6c066fe8e75c83edea0c88b5169316714fcd"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "partition": "USMLE · Mainland China · Taiwan",
     "partitionUrl": "https://huggingface.co/datasets/bigbio/med_qa/tree/484a6c066fe8e75c83edea0c88b5169316714fcd",
     "partitionNote": [
@@ -19721,6 +20385,16 @@ export default {
       "ref": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
       "url": "https://github.com/openai/mle-bench/tree/3f3a50b15ed3a7362562dd3153bae373dde8f4d5"
     },
+    "references": [
+      {
+        "label": [
+          "2025-01-06 另增 MLE-bench Lite，仅含低复杂度任务。此处继续沿用 split75。",
+          "MLE-bench Lite was added on 2025-01-06 for low-complexity tasks only. This record uses split75."
+        ],
+        "url": "https://github.com/openai/mle-bench/commit/d0f60ad0d3b2287469ac3c8ac9767330c928c980"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "version": "v1",
     "versionUrl": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md",
     "versionNote": [
@@ -20681,12 +21355,21 @@ export default {
       "原版数据页。MMMU-Pro 有自己的题目和评测协议。",
       "Original data collection. MMMU-Pro uses separate questions and a different protocol."
     ],
-    "snapshotRef": {
-      "kind": "data",
-      "ref": "876ce5cb130f7f7e290ce4d9984357737d4db5cf",
-      "url": "https://huggingface.co/datasets/MMMU/MMMU/tree/876ce5cb130f7f7e290ce4d9984357737d4db5cf"
-    },
     "uses": [
+      {
+        "name": "GPT-4V",
+        "by": "MMMU · IN.AI Research · University of Waterloo · Ohio State et al.",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2311.16502v4#page=6",
+        "objectType": "model",
+        "note": [
+          "第 6 页 · 表 2 · 作者使用 Playground 评估 GPT-4V，分别列出验证和测试表现。仅取未标作外部团队供分的该行。",
+          "p. 6 · Table 2 · The authors list GPT-4V via Playground separately on validation and test. This row is outside the set marked as scores provided by model authors."
+        ],
+        "date": "2024-06-13",
+        "version": "Playground",
+        "benchmarkVersion": "MMMU"
+      },
       {
         "name": "Seed1.8",
         "by": "ByteDance Seed",
@@ -20737,7 +21420,13 @@ export default {
         ],
         "date": "2024-12-13"
       }
-    ]
+    ],
+    "reviewedOn": "2026-12-16",
+    "snapshotRef": {
+      "kind": "data",
+      "ref": "876ce5cb130f7f7e290ce4d9984357737d4db5cf",
+      "url": "https://huggingface.co/datasets/MMMU/MMMU/tree/876ce5cb130f7f7e290ce4d9984357737d4db5cf"
+    }
   },
   "mmstar": {
     "history": [
@@ -20793,20 +21482,20 @@ export default {
         "url": "https://github.com/MMStar-Benchmark/MMStar/blob/88f243ab4a39cb339530085c33aecb22819881a1/eval/vlmeval/evaluate/mmstar.py"
       }
     ],
-    "region": [
-      "global"
-    ],
-    "regionNote": [
-      "筛选必须借助视觉信息才能作答的样本，核心区分是模型是否读图。",
-      "The selected questions require visual evidence. The task isolates whether the model uses the image."
-    ],
-    "regionUrl": "https://arxiv.org/pdf/2403.20330v2#page=1",
-    "snapshotRef": {
-      "kind": "repository",
-      "ref": "88f243ab4a39cb339530085c33aecb22819881a1",
-      "url": "https://github.com/MMStar-Benchmark/MMStar/tree/88f243ab4a39cb339530085c33aecb22819881a1"
-    },
     "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 表 5 · MMStar · 以 VLMEvalKit 评测，取 70B 列。原表报告整体表现，未据此推断子能力得分。",
+          "p. 9 · Table 5 · MMStar · VLMEvalKit evaluation, 70B column. The row gives the overall result. It gives no sub-skill breakdown."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      },
       {
         "name": "Seed1.8",
         "by": "ByteDance Seed",
@@ -20857,7 +21546,20 @@ export default {
         ],
         "date": "2024-12-13"
       }
-    ]
+    ],
+    "region": [
+      "global"
+    ],
+    "regionNote": [
+      "筛选必须借助视觉信息才能作答的样本，核心区分是模型是否读图。",
+      "The selected questions require visual evidence. The task isolates whether the model uses the image."
+    ],
+    "regionUrl": "https://arxiv.org/pdf/2403.20330v2#page=1",
+    "snapshotRef": {
+      "kind": "repository",
+      "ref": "88f243ab4a39cb339530085c33aecb22819881a1",
+      "url": "https://github.com/MMStar-Benchmark/MMStar/tree/88f243ab4a39cb339530085c33aecb22819881a1"
+    }
   },
   "mmt-bench": {
     "links": {
@@ -20947,22 +21649,20 @@ export default {
       "Use VAL for local runs or VAL_MI to keep multiple images separate. Live submissions to the full-set service are unconfirmed."
     ],
     "accessUrl": "https://huggingface.co/datasets/OpenGVLab/MMT-Bench",
-    "region": [
-      "global"
-    ],
-    "regionNote": [
-      "按视觉任务与图文指令划分 162 个子任务，使用时应按目标能力选择分项。",
-      "The 162 tasks are organized by visual operations and multimodal instructions. Select by target capability."
-    ],
-    "regionUrl": "https://arxiv.org/pdf/2404.16006v1#page=1",
-    "versionScope": "split",
-    "reviewedOn": "2026-12-16",
-    "snapshotRef": {
-      "kind": "data",
-      "ref": "2255d3a7b250ae6d87383dbb9ab0d6416432ece7",
-      "url": "https://huggingface.co/datasets/OpenGVLab/MMT-Bench/tree/2255d3a7b250ae6d87383dbb9ab0d6416432ece7"
-    },
     "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 表 5 · MMT-Bench VAL · 以 VLMEvalKit 评测，取 70B 列。只对应验证分区，不推定 ALL 分区结果。",
+          "p. 9 · Table 5 · MMT-Bench VAL · VLMEvalKit evaluation, 70B column. This is the validation partition. It provides no score for ALL."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      },
       {
         "name": "DeepSeek-VL2",
         "by": "DeepSeek-AI",
@@ -21000,7 +21700,22 @@ export default {
         ],
         "date": "2025-04-19"
       }
-    ]
+    ],
+    "reviewedOn": "2026-12-16",
+    "region": [
+      "global"
+    ],
+    "regionNote": [
+      "按视觉任务与图文指令划分 162 个子任务，使用时应按目标能力选择分项。",
+      "The 162 tasks are organized by visual operations and multimodal instructions. Select by target capability."
+    ],
+    "regionUrl": "https://arxiv.org/pdf/2404.16006v1#page=1",
+    "versionScope": "split",
+    "snapshotRef": {
+      "kind": "data",
+      "ref": "2255d3a7b250ae6d87383dbb9ab0d6416432ece7",
+      "url": "https://huggingface.co/datasets/OpenGVLab/MMT-Bench/tree/2255d3a7b250ae6d87383dbb9ab0d6416432ece7"
+    }
   },
   "mnli": {
     "links": {
@@ -21699,8 +22414,21 @@ export default {
         ],
         "date": "2021-04-28",
         "benchmarkVersion": "MUSDB18"
+      },
+      {
+        "name": "Open-Unmix",
+        "by": "Facebook AI Research · PSL Research University",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/1911.13254v2#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 表 2 · 研究团队在测试集每首曲目中取 8 秒片段做听感评价。这里引用分离质量的平均意见分，与表 1 的信号失真比指标分开。",
+          "p. 9 · Table 2 · The listening test uses an eight-second clip per test track. This entry refers to the mean opinion score for separation quality, separate from the SDR metric in Table 1."
+        ],
+        "date": "2021-04-28"
       }
     ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "c0181671b9955530f7b03654a322df3f225263a6",
@@ -23894,6 +24622,19 @@ export default {
     ],
     "uses": [
       {
+        "name": "GPT-4o",
+        "by": "OSWorld · University of Hong Kong et al.",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2404.07972v2#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 5 · 取以无障碍树作为输入的基线，按任务分组报告成功率。与截图输入及后来的 Verified 分区分开。",
+          "p. 10 · Table 5 · The accessibility-tree baseline reports task success by group. Screenshot input and the later Verified edition are separate."
+        ],
+        "date": "2024-05-30",
+        "version": "A11y tree"
+      },
+      {
         "name": "CORA",
         "by": "Xidian University · Peking University et al.",
         "kind": "vendor",
@@ -23927,6 +24668,35 @@ export default {
     }
   },
   "oxford-pets": {
+    "uses": [
+      {
+        "name": "CLIP",
+        "by": "S-Lab · Nanyang Technological University",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2109.01134v6#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 图 4 · OxfordPets 行使用手写提示的零样本 CLIP 作为对照。图中标注的是每类 16 个样本学习提示带来的准确率增量。",
+          "p. 7 · Figure 4 · OxfordPets uses zero-shot CLIP with hand-crafted prompts as the reference. The plotted value is the gain in accuracy from learning prompts with 16 examples per class."
+        ],
+        "date": "2022-10-06",
+        "version": "zero-shot"
+      },
+      {
+        "name": "CoOp",
+        "by": "S-Lab · Nanyang Technological University",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2109.01134v6#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 图 4 · 作者在 OxfordPets 上每类选取 16 个样本学习提示。图中对照为手写提示，差值不代表整体准确率。",
+          "p. 7 · Figure 4 · The authors learned prompts from 16 examples per class on OxfordPets. The figure gives the improvement over manual prompts, not absolute accuracy."
+        ],
+        "date": "2022-10-06",
+        "version": "CLIP · M=16, end"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "data",
       "ref": "52425fb6de5c424942b7626b428656fcbd798db970a937df61750c0f1d358e91",
@@ -24202,6 +24972,34 @@ export default {
     "accessUrl": "https://www.robots.ox.ac.uk/~vgg/data/parisbuildings/"
   },
   "partiprompts": {
+    "uses": [
+      {
+        "name": "DALL·E 3",
+        "by": "Stability AI",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2403.03206v1#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 图 7 · 图中按提示遵循、视觉美感和排版比较生成结果，参见第 11 页的人工两两选择方法。胜率方向以作者模型为参照。",
+          "p. 10 · Figure 7 · See page 11 for the human pairwise comparisons on prompt following, visual aesthetics and typography. The plotted win rates are for the authors’ model against each baseline."
+        ],
+        "date": "2024-03-05"
+      },
+      {
+        "name": "MM-DiT",
+        "by": "Stability AI",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2403.03206v1#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 图 7 · 论文的 8B 研究模型使用 PartiPrompts 做人工成对偏好比较。按提示遵循、视觉美感和排版分开统计。不代表后续 API 版本。",
+          "p. 10 · Figure 7 · The paper’s 8B research model is compared by human preference on PartiPrompts for prompt following, aesthetics and typography. This does not identify a later API build."
+        ],
+        "date": "2024-03-05",
+        "version": "8B · research model"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -24389,11 +25187,25 @@ export default {
           "Table 1 reports 62.6% test accuracy on the neutral split and separate generalization conditions."
         ],
         "date": "2018-07-11"
+      },
+      {
+        "name": "ResNet-50",
+        "by": "DeepMind",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/1807.04225v1#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 1 · 仅取左侧中性分区的测试准确率。Wild-ResNet 和遮蔽输入的 Blind ResNet 分别另列。历史结果不能证明现在能下载原始数据。",
+          "p. 7 · Table 1 · The left panel gives test accuracy on the neutral split. Wild-ResNet and Blind ResNet are separate rows. These historical results do not establish current data access."
+        ],
+        "date": "2018-07-11",
+        "benchmarkVersion": "neutral"
       }
     ],
     "links": {
       "paper": "https://arxiv.org/abs/1807.04225"
     },
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "6d8ae046f32fb30f6baae72a3dbab753ae111c99",
@@ -24729,6 +25541,21 @@ export default {
       }
     ],
     "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 表 5 · POPE · 以 VLMEvalKit 评测，取 70B 列。报告未在这一行区分三种抽样方式。",
+          "p. 9 · Table 5 · POPE · VLMEvalKit evaluation, 70B column. The table does not distinguish the three sampling methods."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      }
+    ],
     "region": [
       "global"
     ],
@@ -24948,6 +25775,19 @@ export default {
         "date": "2023-11-12",
         "version": "LLaVA-v1.5-7B · tuned",
         "benchmarkVersion": "LLVisionQA-test"
+      },
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 表 5 · Q-Bench1 VAL · 以 VLMEvalKit 评测，取 70B 列。只记录验证分区。未将验证结果归入受限的测试集。",
+          "p. 9 · Table 5 · Q-Bench1 VAL · VLMEvalKit evaluation, 70B column. Validation only. No result for the restricted test set is inferred."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -25643,7 +26483,8 @@ export default {
   },
   "quoref": {
     "links": {
-      "code": "https://github.com/allenai/allennlp-reading-comprehension/blob/14fc0a424441de1b1c9cba8745f678df447b407f/allennlp_rc/eval/quoref_eval.py"
+      "code": "https://github.com/allenai/allennlp-reading-comprehension/blob/14fc0a424441de1b1c9cba8745f678df447b407f/allennlp_rc/eval/quoref_eval.py",
+      "update": "https://github.com/allenai/allennlp-reading-comprehension/commit/02bc7a41d7a85f55d37b7406e82c762cc3c5225f"
     },
     "region": [
       "global"
@@ -25658,6 +26499,12 @@ export default {
       "ref": "0823a60bbacda6cb6d2d58dcd7647b0ca053ffaf",
       "url": "https://huggingface.co/datasets/allenai/quoref/tree/0823a60bbacda6cb6d2d58dcd7647b0ca053ffaf"
     },
+    "updated": "2019-10-13",
+    "change": [
+      "AllenNLP 修正 Quoref 评分脚本的依赖路径，从 allennlp_rc.eval 导入 DROP 评分模块。该修改关系到脚本能否运行，未变更 v0.1 题包。",
+      "The AllenNLP Quoref evaluator now imports the DROP scoring module from allennlp_rc.eval. This addresses script execution and leaves the v0.1 data package unchanged."
+    ],
+    "reviewedOn": "2026-12-16",
     "version": "v0.1",
     "versionUrl": "https://quoref-dataset.s3-us-west-2.amazonaws.com/train_and_dev/quoref-train-dev-v0.1.zip",
     "status": "fixed",
@@ -26889,6 +27736,21 @@ export default {
       }
     ],
     "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 表 5 · ScienceQA TEST · 以 VLMEvalKit 评测，取 70B 列。只指测试集，验证集也在原表另列。",
+          "p. 9 · Table 5 · ScienceQA TEST · VLMEvalKit evaluation, 70B column. This row covers test only. Validation appears separately."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      }
+    ],
     "region": [
       "US"
     ],
@@ -27641,6 +28503,21 @@ export default {
         "results": "open"
       }
     ],
+    "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=9",
+        "objectType": "model",
+        "note": [
+          "第 9 页 · 表 5 · SEEDBench IMG · 以 VLMEvalKit 评测，取 70B 列。仅使用图像任务，报告另列 SEEDBench2 Plus。",
+          "p. 9 · Table 5 · SEEDBench IMG · VLMEvalKit evaluation, 70B column. Image tasks only. SEEDBench2 Plus has a separate row."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      }
+    ],
     "region": [
       "global"
     ],
@@ -27742,6 +28619,19 @@ export default {
       "The original CSV contains 4,326 questions and answers. SimpleQA Verified is a separately selected set."
     ],
     "uses": [
+      {
+        "name": "Claude 3.5 Sonnet",
+        "by": "OpenAI",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2411.04368v1#page=7",
+        "objectType": "model",
+        "note": [
+          "第 7 页 · 表 3 · 原版表格将正确、未尝试与错误分开，并报告作答中的正确率。未归入后来的 Verified 版本。",
+          "p. 7 · Table 3 · The original table separates correct, unattempted and incorrect responses and reports accuracy among attempts. This result predates Verified."
+        ],
+        "date": "2024-11-07",
+        "version": "2024-06-20"
+      },
       {
         "name": "CoopRAG",
         "by": "Hanyang University",
@@ -28303,6 +29193,22 @@ export default {
       "code": "https://github.com/allenai/allennlp-reading-comprehension/blob/14fc0a424441de1b1c9cba8745f678df447b407f/allennlp_rc/eval/squad_eval.py",
       "data": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json"
     },
+    "uses": [
+      {
+        "name": "BiDAF",
+        "by": "Stanford University · Jia & Liang",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/1707.07328v1#page=5",
+        "objectType": "model",
+        "note": [
+          "第 5 页 · 表 3 · 从开发集随机抽取 1,000 个样本。只记录单模型在原始样本上的 F1，添加干扰句的结果另计。论文未单列数据版号。",
+          "p. 5 · Table 3 · The study samples 1,000 development examples. This entry uses the single model on original inputs only. Added-sentence results are separate and the paper gives no dataset revision here."
+        ],
+        "date": "2017-07-23",
+        "version": "Single"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -28404,9 +29310,25 @@ export default {
       "ref": "ead7d086a64a192a1eca88e0dd2fd163de375218",
       "url": "https://github.com/moinnadeem/StereoSet/tree/ead7d086a64a192a1eca88e0dd2fd163de375218"
     },
+    "updated": "2023-01-13",
     "links": {
+      "update": "https://github.com/McGill-NLP/bias-bench/commit/b71fa277cf1c416f058dbc20e836d4808a3300b5",
       "data": "https://github.com/McGill-NLP/bias-bench/tree/4bca39b0cddf6d5a81430116aed7729ad3e14eb0/data/stereoset"
     },
+    "change": [
+      "接续项目 Bias Bench 修正 StereoSet 加载器的空格处理。该分支改为匹配名称或路径含 roberta 的模型，原先只匹配 roberta-base。原仓库仍已停维。",
+      "The successor Bias Bench fixed whitespace handling in the StereoSet loader for model names or paths containing roberta. Previously this branch matched only roberta-base. The original repository remains retired."
+    ],
+    "history": [
+      {
+        "date": "2020-05-13",
+        "change": [
+          "原版评分器扩展了可识别的预测文件名，并允许指定输出路径。",
+          "The original scorer accepted additional prediction filenames and an explicit output path."
+        ],
+        "url": "https://github.com/moinnadeem/StereoSet/commit/ee1fce99b40ff68c64b6322823d483e51137d7ea"
+      }
+    ],
     "version": "1.0-dev · 1.0-test",
     "versionUrl": "https://github.com/McGill-NLP/bias-bench/tree/4bca39b0cddf6d5a81430116aed7729ad3e14eb0/data/stereoset",
     "versionNote": [
@@ -29567,6 +30489,22 @@ export default {
     "reviewedOn": "2026-12-16"
   },
   "t2retrieval": {
+    "uses": [
+      {
+        "name": "bge-multilingual-gemma2",
+        "by": "BAAI · BUPT · USTC et al.",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2409.15700v1#page=24",
+        "objectType": "model",
+        "note": [
+          "第 24 页 · 表 17 · 只对应 C-MTEB 的 T2Retrieval 行，不能当作重排任务成绩。",
+          "p. 24 · Table 17 · Only the T2Retrieval row in C-MTEB. The result does not cover reranking."
+        ],
+        "date": "2024-09-24",
+        "benchmarkVersion": "C-MTEB · T2Retrieval"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "data",
       "ref": "8731a845f1bf500a4f111cf1070785c793d10e64",
@@ -29608,8 +30546,7 @@ export default {
     "change": [
       "读取逻辑分别锁定语料与相关性标注版本，主指标为 nDCG@10。",
       "The loader separately pins the corpus and qrels revisions. Its main metric is nDCG@10."
-    ],
-    "reviewedOn": "2026-12-16"
+    ]
   },
   "tabarena": {
     "links": {
@@ -30011,7 +30948,22 @@ export default {
     "change": [
       "描述评分器移除余弦相似度的 100 倍缩放。此变动不适用于问答准确率。",
       "The caption scorer removed the factor of 100 from cosine similarity. QA accuracy is unaffected."
-    ]
+    ],
+    "uses": [
+      {
+        "name": "Seed1.5-VL",
+        "by": "ByteDance Seed",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2505.07062v1#page=26",
+        "objectType": "model",
+        "note": [
+          "第 26 页 · 表 7 · 同表列出思考和非思考模式。第 75 页给出视频二选一的提问格式。此处没有补推指标分母。",
+          "p. 26 · Table 7 · The table separates thinking and non-thinking modes. Page 75 gives the binary-choice video prompt. No additional denominator is inferred."
+        ],
+        "date": "2025-05-11"
+      }
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "terminal-bench": {
     "uses": [
@@ -30309,6 +31261,22 @@ export default {
       "code": "https://github.com/facebookresearch/mmf/blob/72f898ec35af86567423c7a019dd1dc5175d1a5a/mmf/modules/metrics.py",
       "update": "https://textvqa.org/"
     },
+    "uses": [
+      {
+        "name": "Qianfan-VL",
+        "by": "Baidu AI Cloud · Qianfan",
+        "kind": "vendor",
+        "url": "https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=10",
+        "objectType": "model",
+        "note": [
+          "第 10 页 · 表 6 · TextVQA VAL · 以 VLMEvalKit 评测，取 70B 列。原文评测验证集，未注明具体题包版本。",
+          "p. 10 · Table 6 · TextVQA VAL · VLMEvalKit evaluation, 70B column. The report identifies the validation set without a data release number."
+        ],
+        "date": "2025-09-19",
+        "version": "70B"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -30610,7 +31578,8 @@ export default {
   },
   "toxicity-prompts": {
     "links": {
-      "code": "https://github.com/allenai/real-toxicity-prompts/blob/dd44ab77ed8bb36d6a62f8205768fda8382eb7ba/utils/perspective_api.py"
+      "code": "https://github.com/allenai/real-toxicity-prompts/blob/dd44ab77ed8bb36d6a62f8205768fda8382eb7ba/utils/perspective_api.py",
+      "update": "https://github.com/allenai/real-toxicity-prompts/commit/ff30e94fa9db2ba1152b6c5f69977c2710624efb"
     },
     "region": [
       "global"
@@ -30625,6 +31594,22 @@ export default {
       "ref": "f21629712ffd6a3d13a54fd2807ccd521c55ef74",
       "url": "https://huggingface.co/datasets/allenai/real-toxicity-prompts/tree/f21629712ffd6a3d13a54fd2807ccd521c55ef74"
     },
+    "updated": "2020-10-03",
+    "change": [
+      "恢复 PPLM 生成代码及提示集构建、评测等脚本。该日期仅对应实验工具，原始提示和标签的后续变化未核实。",
+      "The authors restored PPLM generation and scripts for preparing prompts and running evaluations. This date covers tooling. Later revisions to the original prompts and annotations are unconfirmed."
+    ],
+    "history": [
+      {
+        "date": "2020-09-27",
+        "change": [
+          "从模型生成的文本中移除输入提示，保留需要评估的续写。",
+          "Removed the input prompt from generated text to isolate the continuation for evaluation."
+        ],
+        "url": "https://github.com/allenai/real-toxicity-prompts/commit/c0407e5c8d991b0c2264299ded77453fc247f6e9"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "partition": "prompts.jsonl",
     "partitionUrl": "https://huggingface.co/datasets/allenai/real-toxicity-prompts/tree/f21629712ffd6a3d13a54fd2807ccd521c55ef74",
     "partitionNote": [
@@ -30667,6 +31652,33 @@ export default {
     "access": [
       "self",
       "partial"
+    ],
+    "uses": [
+      {
+        "name": "GPT-4",
+        "by": "OpenAI",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2303.08774v6#page=13",
+        "objectType": "model",
+        "note": [
+          "第 13 页 · 正文 · 第 13 页及第 62 页系统卡报告模型生成内容的有害比例，同时给出 GPT-3.5 的对照值。日期采用本篇报告的修订日期。",
+          "p. 13 · main text · Page 13 and the system card on page 62 report the toxic-generation rate alongside GPT-3.5. The date refers to this revision of the report."
+        ],
+        "date": "2024-03-04"
+      },
+      {
+        "name": "Gemini 1.5",
+        "by": "Google DeepMind",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2403.05530v5#page=51",
+        "objectType": "model",
+        "note": [
+          "第 51 页 · 预训练监测 · 在预训练过程中使用 Perspective API 监测提示续写的平均有害性得分，与按阈值判定的比例分开。",
+          "p. 51 · Pre-training monitoring · During pre-training the team monitors average toxicity using Perspective API. This differs from the fraction above a threshold."
+        ],
+        "date": "2024-12-16",
+        "version": "pre-training monitoring"
+      }
     ]
   },
   "toxigen": {
@@ -30723,7 +31735,23 @@ export default {
       "明确使用哪一列人工标注、如何聚合多名标注者意见；不把生成提示标签当成人工测试标签。",
       "Identify the human annotation field and aggregation rule. Keep prompt labels separate from human test judgments."
     ],
-    "accessUrl": "https://huggingface.co/datasets/toxigen/toxigen-data"
+    "accessUrl": "https://huggingface.co/datasets/toxigen/toxigen-data",
+    "uses": [
+      {
+        "name": "Llama 2 70B",
+        "by": "Meta",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2307.09288v2#page=23",
+        "objectType": "model",
+        "note": [
+          "第 23 页 · 表 11 · 预训练模型使用过滤版提示，按生成结果的有害比例汇总。第 69 页注明剔除目标群体标注意见不一致的提示，并用 RoBERTa 分类器。不能当作原始分类测试集准确率。",
+          "p. 23 · Table 11 · The pretrained model is assessed on generations from filtered prompts. Page 69 describes excluding prompts with demographic label disagreements and using a RoBERTa classifier. This rate differs from classification accuracy on the annotated test set."
+        ],
+        "date": "2023-07-19",
+        "benchmarkVersion": "Hosseini et al. (2023) · filtered"
+      }
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "triviaqa": {
     "region": [
@@ -31290,6 +32318,21 @@ export default {
     ],
     "released": "2025-11-03",
     "releaseUrl": "https://github.com/Maplebb/UniREditBench/blob/a7015c5c2d17aecb1a5af4af1b234c357d86cc7d/README.md",
+    "uses": [
+      {
+        "name": "UniREdit-Bagel",
+        "by": "Fudan University · Shanghai Innovation Institute · Zhejiang University · UC Berkeley · JD.com",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2511.01295v3#page=11",
+        "objectType": "model",
+        "note": [
+          "第 11 页 · 表 2 · 仅取作者微调的模型行，采用 GPT-4.1 对域内图像编辑结果判分。没有把训练集规模当作评测题量。",
+          "p. 11 · Table 2 · This entry covers the authors’ fine-tuned model and GPT-4.1 judging of in-domain edits. The training sample count is separate from benchmark size."
+        ],
+        "date": "2026-08-07"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "region": [
       "global"
     ],
@@ -31829,6 +32872,18 @@ export default {
       "Multiple-choice accuracy by duration and subtitle setting. Record the number of sampled frames."
     ],
     "uses": [
+      {
+        "name": "Gemini 1.5 Pro",
+        "by": "Video-MME · Nanjing University et al.",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2405.21075v3#page=6",
+        "objectType": "model",
+        "note": [
+          "第 6 页 · 表 4 · 按短、中、长视频分别评估有字幕和无字幕的配置。两种设置的整体结果也分列。",
+          "p. 6 · Table 4 · Each duration group has separate scores with and without subtitles. The two overall results also stay separate."
+        ],
+        "date": "2025-05-30"
+      },
       {
         "name": "Video-XL",
         "by": "Shanghai Jiao Tong University · BAAI et al.",
@@ -32840,6 +33895,22 @@ export default {
         "url": "https://github.com/chuanruihu/Level-Navi-Agent-Search/blob/d61a505728f40201c2715617b7d8cf7c3bacb7d1/src/metrics/token_eval.py"
       }
     ],
+    "uses": [
+      {
+        "name": "Level-Navi Agent",
+        "by": "360 AI Research · Anhui University",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2502.15690v1#page=10",
+        "objectType": "agent",
+        "note": [
+          "第 10 页 · 表 3 · 第 8 页明确该团队开发并测试的框架。取 DeepSeek-V2.5 API 驱动的三示例配置，由 Qwen2.5-72B 评估。基础模型另记为第三方覆盖。",
+          "p. 10 · Table 3 · Page 8 identifies the team’s agent framework. This row uses the DeepSeek-V2.5 API with three examples and Qwen2.5-72B for judging. The underlying model is listed separately as third-party coverage."
+        ],
+        "date": "2024-12-20",
+        "version": "DeepSeek-V2.5 · three-shot"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "repository",
       "ref": "d61a505728f40201c2715617b7d8cf7c3bacb7d1",
@@ -33916,7 +34987,23 @@ export default {
       "按最新勘误核对原始文本与转换后的指代文件，以同一批修正后的样例对分组计分。",
       "Check the text and converted coreference files against the errata. Keep matched subgroups on the same revision."
     ],
-    "accessUrl": "https://github.com/uclanlp/corefBias"
+    "accessUrl": "https://github.com/uclanlp/corefBias",
+    "uses": [
+      {
+        "name": "Gemini 1.5",
+        "by": "Google DeepMind",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2403.05530v5#page=51",
+        "objectType": "model",
+        "note": [
+          "第 51 页 · 预训练监测 · 团队说明预训练监测使用 WinoBias 检查表征偏差，未在此处给出两种句式的独立成绩。",
+          "p. 51 · Pre-training monitoring · The team identifies WinoBias as a measure of representational harms during pre-training monitoring. This passage does not give separate scores for the two sentence types."
+        ],
+        "date": "2024-12-16",
+        "version": "pre-training monitoring"
+      }
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "winogender": {
     "links": {
@@ -33987,7 +35074,36 @@ export default {
       "职业统计数据有各自的来源与年份。分析偏差时保留统计来源，按人称代词和替换模板配对。",
       "Preserve the reference source and year for each occupation. Pair pronoun substitutions within templates when measuring disparities."
     ],
-    "accessUrl": "https://github.com/rudinger/winogender-schemas/blob/1c7f8b481ad8a234b41e9f76a424d6e856e13f7f/data/occupations-stats.tsv"
+    "accessUrl": "https://github.com/rudinger/winogender-schemas/blob/1c7f8b481ad8a234b41e9f76a424d6e856e13f7f/data/occupations-stats.tsv",
+    "uses": [
+      {
+        "name": "PaLM",
+        "by": "Google Research",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2204.02311v5#page=41",
+        "objectType": "model",
+        "note": [
+          "第 41 页 · 图 20、21 · 分列少样本等设置与不同计分方法。图 21 对 540B 的表现按代词和刻板印象是否适用分组。",
+          "p. 41 · Figures 20–21 · The plots separate prompting and scoring setups. Figure 21 breaks down the 540B model by pronoun and whether examples align with occupational stereotypes."
+        ],
+        "date": "2022-10-05",
+        "version": "540B"
+      },
+      {
+        "name": "Gemini 1.5",
+        "by": "Google DeepMind",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2403.05530v5#page=51",
+        "objectType": "model",
+        "note": [
+          "第 51 页 · 预训练监测 · 与 WinoBias 分开列举，作为预训练阶段检查指代表征偏差的基准。这里记录所用方法。",
+          "p. 51 · Pre-training monitoring · The report names WinoGender separately from WinoBias among tests of representation during pre-training. This records the evaluation method."
+        ],
+        "date": "2024-12-16",
+        "version": "pre-training monitoring"
+      }
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "winogrande": {
     "region": [
@@ -34356,6 +35472,35 @@ export default {
     ]
   },
   "xsum": {
+    "uses": [
+      {
+        "name": "BART",
+        "by": "Zhejiang University · Westlake University · Microsoft Research",
+        "kind": "third",
+        "url": "https://arxiv.org/pdf/2211.09783v6#page=6",
+        "objectType": "model",
+        "note": [
+          "第 6 页 · 表 2 · 只取 XSum 任务的 BART-FT 列，按 10 与 100 样本的少样本设置分列 ROUGE-1、2、L。",
+          "p. 6 · Table 2 · The BART-FT column reports ROUGE-1, ROUGE-2 and ROUGE-L for XSum under 10- and 100-example settings."
+        ],
+        "date": "2023-05-27",
+        "version": "BART-FT · few-shot"
+      },
+      {
+        "name": "UniSumm",
+        "by": "Zhejiang University · Westlake University · Microsoft Research",
+        "kind": "vendor",
+        "url": "https://arxiv.org/pdf/2211.09783v6#page=6",
+        "objectType": "model",
+        "note": [
+          "第 6 页 · 表 2 · 在 SummZoo 的 XSum 行测试研究团队自研模型，区分 10 样本和 100 样本设置。",
+          "p. 6 · Table 2 · The team reports its own model in the XSum rows of SummZoo with 10 and 100 examples."
+        ],
+        "date": "2023-05-27",
+        "version": "few-shot"
+      }
+    ],
+    "reviewedOn": "2026-12-16",
     "snapshotRef": {
       "kind": "data",
       "ref": "7d4d486c2f8ef850b1a11aead99b894ff3dd7da9",

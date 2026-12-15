@@ -13,7 +13,7 @@ const categories = {
   report: '评测报告 / Evaluation report',
 }
 const roles = {
-  vendor: '厂商公开采用 / Vendor',
+  vendor: '开发方公开采用 / First party',
   third: '第三方评测 / Third party',
   submission: '官方送评 / Official submission',
 }

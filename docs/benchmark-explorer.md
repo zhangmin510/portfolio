@@ -6,17 +6,17 @@
 
 目录共 515 条资源，覆盖 14 个领域。355 个独立基准、60 个套件、13 个单列任务或版本、5 个指数、73 张榜单及 9 个平台分开计数。榜单保留有来源的历史结果。公开站不包含内部资产。
 
-[中国参与项目的厂商评测](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&role=vendor) · [美国参与项目的厂商评测](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&role=vendor) · [待确认的维护状态](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=unresolved) · [仅供参考](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=referenceOnly)
+[中国参与项目的开发方采用记录](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&role=vendor) · [美国参与项目的开发方采用记录](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&role=vendor) · [待确认的维护状态](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=unresolved) · [仅供参考](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=referenceOnly)
 
-| 范围 | 基准 | 有维护结论 | 有实质更新日期 | 有版本标识 | 有厂商披露 | 有第三方评测 |
+| 范围 | 基准 | 有维护结论 | 有实质更新日期 | 有版本标识 | 有开发方披露 | 有第三方评测 |
 |---|---:|---:|---:|---:|---:|---:|
-| 全球 | 355 | 160 | 257 | 159 | 251 | 329 |
-| 中国机构参与 | 118 | 30 | 98 | 29 | 92 | 116 |
-| 美国机构参与 | 179 | 92 | 127 | 89 | 152 | 165 |
-| 最初缺使用条件的项目 | 43 | 17 | 24 | 20 | 24 | 43 |
-| 最初缺维护结论的项目 | 337 | 148 | 244 | 147 | 237 | 315 |
+| 全球 | 355 | 160 | 267 | 159 | 269 | 355 |
+| 中国机构参与 | 118 | 30 | 100 | 29 | 102 | 118 |
+| 美国机构参与 | 179 | 92 | 136 | 89 | 163 | 179 |
+| 最初缺使用条件的项目 | 43 | 17 | 25 | 20 | 29 | 43 |
+| 最初缺维护结论的项目 | 337 | 148 | 253 | 147 | 255 | 337 |
 
-各列为符合条件的基准数量。21 个项目同时有中美机构参与。“厂商披露”涵盖企业和研究团队对自研系统的公开评测。开发方和第三方可以覆盖同一项，未核实的采用不作负面结论。对比两次目录时按项目 ID 匹配，机构署名补录会影响地区分母。下方 12 月 15 日的两次统计保留作历史对照。
+各列为符合条件的基准数量。21 个项目同时有中美机构参与。“开发方披露”涵盖企业和研究团队对自研系统的公开评测。第三方评测包括其他团队公布的对照结果，不能据此认定开发方送评或采用。部分证据只覆盖历史版本或特定子集。开发方和第三方可以覆盖同一项，未核实的采用不作负面结论。对比两次目录时按项目 ID 匹配，机构署名补录会影响地区分母。下方 12 月 15 日的两次统计保留作历史对照。
 
 ### 获取和运行
 
@@ -36,13 +36,15 @@
 
 - 最初的 337 项中，43 项有持续维护依据、78 项有稳定版本、24 项已停止维护或归档、3 项有后继版本。另有 35 项待复核，154 项公开证据不足。维护结论、修订日期、评测报告时间、榜单快照和资料核验日分别保存。
 - 355 个基准及 60 个套件都有版本或分区说明和来源快照。基准中 159 项有版本标识，其中 [21 项标识指向项目、工具或运行环境](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=implementation)，9 项标明具名分区，1 项标明语料版。请核对详情中的来源和适用范围。快照仅用于追溯，缺少官方标识时不推定版本。
-- 355 个基准共有 1,007 条评测证据，其中 574 条是开发方披露、433 条是第三方评测。多次评测或不同配置单列，页面按对象系列去重。原报告未写基准版本的保留“未披露”。例如 [WideSearch](https://zhangmin.name/benchmark-explorer/#item=widesearch) 将同一份报告中的开发方自测和对其他服务的评测分别归类。
+- 355 个基准共有 1,075 条评测证据，其中 617 条是开发方披露、458 条是第三方评测。多次评测或不同配置单列，页面按对象系列去重。原报告未写基准版本的保留“未披露”。例如 [WideSearch](https://zhangmin.name/benchmark-explorer/#item=widesearch) 将同一份报告中的开发方自测和对其他服务的评测分别归类。
 - [WebChallenger 的表 1](https://arxiv.org/pdf/2606.10423v1#page=7) 在 WebArena 使用 Qwen2.5-VL-7B-Instruct，VisualWebArena 改用 Qwen3-VL-4B-Instruct。目录分别记录两种配置。[MimirRAG 的表 10](https://arxiv.org/pdf/2605.25030v1#page=20) 仅覆盖 FinanceBench 的 150 题。
-- 规范化并去掉页内锚点后，共检查 3,651 个不同来源地址。3,650 个取得网页或文件响应，其中 23 个大文件只查了部分内容。[Perplexity 的方法文章](https://www.perplexity.ai/en-GB/hub/blog/rethinking-search-as-code-generation) 对批量请求返回 403，已另行查阅正文。响应成功不保证页面内容、申请资格、许可或送评状态。
+- [COLD 原论文表 5](https://arxiv.org/pdf/2201.06025v2#page=7)中，COLDetector 是作者自研模型，百度接口是对照服务。[BFCL V3 多轮任务的一项研究](https://arxiv.org/pdf/2510.10197v2#page=7)将 800 例等分为训练集和同分布测试集。目录保留测试范围，不把该研究当作全榜成绩。
+- [2019 年 10 月 13 日的同一次代码修订](https://github.com/allenai/allennlp-reading-comprehension/commit/02bc7a41d7a85f55d37b7406e82c762cc3c5225f)对两项任务的影响不同。DROP 调整多参考答案的分类逻辑，Quoref 修正评分脚本的导入路径。
+- 规范化并去掉页内锚点后，共检查 3,692 个不同来源地址。3,691 个取得网页或文件响应，其中 23 个大文件只查了部分内容。[Perplexity 的方法文章](https://www.perplexity.ai/en-GB/hub/blog/rethinking-search-as-code-generation) 对批量请求返回 403，已另行查阅正文。响应成功不保证页面内容、申请资格、许可或送评状态。
 
 ### 验收与复查
 
-56 个有解检索样例均在前五命中，10 个无解样例均正确报空。按既有字段检查，100/355 项完整，约 28.2%，低于建议的 95%。剔除标识属于项目、工具或运行环境的记录后为 84 项。仍有 196 项缺版本标识、195 项缺明确维护结论、98 项缺实质更新日期，缺口有重叠。没有真人试用数据。
+56 个有解检索样例均在前五命中，10 个无解样例均正确报空。按既有字段检查，103/355 项完整，约 29.0%，低于建议的 95%。剔除标识属于项目、工具或运行环境的记录后为 87 项。仍有 196 项缺版本标识、195 项缺明确维护结论、88 项缺实质更新日期，缺口有重叠。没有真人试用数据。
 
 在仓库根目录运行以下命令。第一条输出覆盖统计。第二条在新目录中生成五份 UTF-8 CSV 和统计 JSON。请在公开目录外保存报表，脚本会拒绝覆盖已有的同名文件。
 

@@ -5,6 +5,8 @@ import {
   byId,
   langs,
   evidence,
+  intent,
+  role,
   countUses,
   matches,
   recordKind,
@@ -166,5 +168,46 @@ describe('开发方的评测报告', () => {
     const historical = direct('carla', 'InterFuser')[0]
     expect(historical.benchmarkVersion).toBeUndefined()
     expect(historical.note[0]).toContain('2022')
+  })
+})
+
+describe('公开采用与第三方对照的边界', () => {
+  it('开发方涵盖企业和研究团队，旧检索词和双语筛选仍指向同一类记录', () => {
+    expect(role.vendor).toEqual(['开发方采用', 'First party'])
+    for (const q of ['只看厂商采用', '仅看开发方采用', 'Only first-party reports'])
+      expect(intent(q).hard.role, q).toEqual(['vendor'])
+    for (const q of ['只看第三方评测', 'Only third-party evaluations'])
+      expect(intent(q).hard.role, q).toEqual(['third'])
+  })
+  it('同一篇报告中的自研对象和对照对象分别计数', () => {
+    for (const [id, own, other] of [
+      ['cold', 'COLDetector', 'Baidu Text Censor'],
+      ['crafter', 'DreamerV2', 'Rainbow'],
+      ['dureader-retrieval', 'DE w/ BM25 Neg', 'BM25'],
+    ]) {
+      const r = byId.get(id)
+      expect(evidence(r, { user: [own], role: ['vendor'] }), id).toHaveLength(1)
+      expect(evidence(r, { user: [other], role: ['third'] }), id).toHaveLength(1)
+      expect(countUses(r, { user: [other] }), id).toBe(0)
+      expect(countUses(r, { user: [own] }, 'third'), id).toBe(0)
+    }
+  })
+  it('子集和历史报告不继承当前版本或全榜的协议', () => {
+    const third = (id, name) => evidence(byId.get(id), { role: ['third'], user: [name] })[0]
+    const multi = third('bfcl', 'Qwen2.5-7B-Instruct')
+    expect(multi.benchmarkVersion).toBe('V3 · Multi Turn')
+    expect(multi.note[0]).toContain('400 例同分布测试')
+    expect(byId.get('korquad').version).toBe('2.1')
+    expect(third('korquad', 'KoELECTRA').benchmarkVersion).toBe('2.0 · Dev')
+  })
+  it('同一次修订可有不同的影响，未给出日的变更仅记到月', () => {
+    const drop = byId.get('drop'),
+      quoref = byId.get('quoref')
+    expect(drop.updated).toBe('2019-10-13')
+    expect(quoref.updated).toBe(drop.updated)
+    expect(quoref.links.update).toBe(drop.links.update)
+    expect(drop.change[0]).toContain('分组')
+    expect(quoref.change[0]).toContain('依赖路径')
+    expect(byId.get('ambigqa').updated).toBe('2021-11')
   })
 })

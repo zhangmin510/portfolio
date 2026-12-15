@@ -81,7 +81,7 @@ export const target = {
   robot: ['机器人', 'Robot'],
 }
 export const role = {
-  vendor: ['厂商采用', 'Vendor'],
+  vendor: ['开发方采用', 'First party'],
   third: ['第三方评测', 'Third party'],
   submission: ['官方送评', 'Submitted'],
 }
@@ -598,7 +598,14 @@ export function intent(input) {
   }
   if (/(?:优先|最好|prefer\w*)[^，,。]{0,10}(?:维护|maintain)/i.test(q)) pref.status = ['active', 'fixed']
   if (/(?:优先|最好|prefer\w*)[^，,。]{0,10}(?:采用|adopt)/i.test(q)) pref.role = ['vendor']
-  if (/(?:只看|必须有|仅看)(?:厂商|模型|产品)采用/i.test(q)) hard.role = ['vendor']
+  if (
+    /(?:只看|必须有|仅看)(?:开发方|厂商|模型|产品)(?:公开)?采用|\bonly (?:first[- ]party|vendor) (?:reports?|evaluations?)\b/i.test(
+      q,
+    )
+  )
+    hard.role = ['vendor']
+  if (/(?:只看|必须有|仅看)第三方评测|\bonly third[- ]party (?:reports?|evaluations?)\b/i.test(q))
+    hard.role = ['third']
   if (/中文互联网|中国互联网|Chinese web/i.test(q) && /检索|搜索|search/i.test(q) && !hard.tasks)
     hard.domains = ['search']
   if (/浏览器操作|网页操作|browser (?:use|automation)/i.test(q)) {

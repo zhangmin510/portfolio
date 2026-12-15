@@ -2318,13 +2318,13 @@ export default {
     uses: [
       {
         name: 'COLDetector',
-        kind: 'third',
+        kind: 'vendor',
         date: '2022-10-19',
         by: 'Tsinghua University · CUHK · Huawei Noah’s Ark Lab',
-        url: 'https://arxiv.org/abs/2201.06025',
+        url: 'https://arxiv.org/pdf/2201.06025v2#page=7',
         note: [
-          '原论文 v2 表 5 列出该模型的实验结果。日期对应论文版本。',
-          'The original paper, v2, Table 5, reports results for this model. Date refers to the paper revision.',
+          '第 7 页 · 表 5 · 作者用其开发的 COLDetector 进行中文评论分类，另评外部服务。第 2、5 页说明模型来源与训练方式。',
+          'Page 7, Table 5. The authors evaluated their own COLDetector on Chinese comments. See pages 2 and 5 for its origin and training. External services are listed separately.',
         ],
       },
     ],
@@ -2529,12 +2529,13 @@ export default {
       {
         name: 'DreamerV2',
         by: 'Hafner',
-        kind: 'third',
+        kind: 'vendor',
+        objectType: 'agent',
         date: '2022-02-12',
         url: 'https://arxiv.org/pdf/2109.06780v2#page=6',
         note: [
-          '表 1 · 依照 22 项成就汇总，得分 10.0 ± 1.2%',
-          'Table 1 · Aggregate score across 22 achievements, 10.0 ± 1.2%',
+          '第 6 页 · 表 1 · DreamerV2 的共同开发者 Hafner 报告了该智能体在 22 项成就上的汇总分。Rainbow 单列为对照。',
+          'Page 6, Table 1. DreamerV2 co-developer Hafner reports its aggregate over 22 achievements. Rainbow is a separate baseline.',
         ],
       },
       {
@@ -3084,13 +3085,13 @@ export default {
     uses: [
       {
         name: 'DE w/ BM25 Neg',
-        kind: 'third',
+        kind: 'vendor',
         date: '2022-11-15',
         by: 'Baidu · University of Edinburgh',
-        url: 'https://arxiv.org/abs/2203.10232',
+        url: 'https://arxiv.org/pdf/2203.10232v4#page=6',
         note: [
-          '原论文 v4 表 4 列出该模型的实验结果。日期对应论文版本。',
-          'The original paper, v4, Table 4, reports results for this model. Date refers to the paper revision.',
+          '第 6 页 · 表 4 · 作者在第 5 页说明用 BM25 难负例训练了这个双编码器。结果针对原始测试集，不对应 MTEB 开发分区。',
+          'Page 6, Table 4. The authors trained this dual encoder with hard negatives from BM25, as described on page 5. This is the original test set, separate from the MTEB development partition.',
         ],
       },
     ],
