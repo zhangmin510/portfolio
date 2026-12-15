@@ -1703,3 +1703,32 @@ details.guide {
   background: var(--tone);
   border-color: #ffceb9;
 }
+
+/* The controls stay disabled until the catalog and its evidence have loaded. */
+#submit:disabled {
+  background: #f6d8c9;
+  color: #86553f;
+  cursor: wait;
+}
+#q:disabled {
+  background: transparent;
+  cursor: wait;
+}
+#coverage .reload {
+  color: #a63712;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+#catalog[aria-busy='true'] #rows:empty {
+  height: 252px;
+  opacity: 0.8;
+  background:
+    linear-gradient(#ecedf0, #ecedf0) 0 0 / 32% 14px no-repeat,
+    linear-gradient(#f5f6f7, #f5f6f7) 0 36px / 100% 36px no-repeat,
+    linear-gradient(#ecedf0, #ecedf0) 0 94px / 25% 12px no-repeat,
+    linear-gradient(#f2f3f5, #f2f3f5) 0 118px / 73% 10px no-repeat,
+    linear-gradient(#e8e9eb, #e8e9eb) 0 153px / 100% 1px no-repeat,
+    linear-gradient(#ecedf0, #ecedf0) 0 178px / 29% 12px no-repeat,
+    linear-gradient(#f2f3f5, #f2f3f5) 0 202px / 63% 10px no-repeat;
+}

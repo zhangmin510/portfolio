@@ -43,7 +43,7 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1215r4'
+} from './catalog.js?v=1216r1'
 import { icon, mark } from './icons.js'
 const $ = (s) => document.querySelector(s),
   modal = $('#modal'),
