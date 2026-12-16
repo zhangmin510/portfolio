@@ -18,7 +18,7 @@ const edition = (version, date, zh, en, parts, url = history) => ({
 const part = (name, weight, zh, en, id) => ({
   name,
   ...(id ? { id } : {}),
-  ...(weight ? { weight: weight + '%' } : {}),
+  ...(weight != null ? { weight: weight + '%' } : {}),
   note: [zh, en],
 })
 
@@ -264,8 +264,10 @@ const intelligence = [
 // scorecard columns document the reporting scope, not the scoring weights.
 const sc = (date, zh, en, parts, version = date) =>
   edition(version, date, zh, en, parts, index('superclue-index').links.board)
-const axis = (name, zh) =>
-  part(name, null, zh + '分项，权重未核实。', 'Reported dimension. Weight unverified.')
+const axis = (name, zh) => ({
+  ...part(name, null, zh + '分项，权重未核实。', 'Reported dimension. Weight unverified.'),
+  label: [zh, name],
+})
 const math = axis('Mathematical Reasoning', '数学推理')
 const science = axis('Scientific Reasoning', '科学推理')
 const reliability = axis('Hallucination Control', '幻觉控制')
@@ -276,7 +278,7 @@ const common = [math, reliability, science, instructions]
 const late2025 = [...common, generate]
 const early2026 = [...late2025, planning]
 const scHard = [axis('Hard', 'Hard'), axis('Sciences', '理科'), axis('Humanities', '文科')]
-const scOpen = [axis('OPEN', '多轮对话'), axis('OPT', '客观题')]
+const scOpen = [axis('OPEN', 'OPEN 多轮开放问题'), axis('OPT', 'OPT 客观题')]
 const scAgent = axis('Agent', '智能体')
 const scEarly2025 = [
   math,
@@ -286,12 +288,19 @@ const scEarly2025 = [
   instructions,
   axis('Text Comprehension and Creation', '文本理解与创作'),
 ]
+const currentColumns = {
+  'Agentic Coding': '智能体编程',
+  'Mathematical and Scientific Reasoning': '数理推理',
+  'Hallucination Control': '幻觉控制',
+  'Precise Instruction Following': '精确指令遵循',
+  'Long Context': '超长上下文',
+}
 const superclue = [
   sc(
     '2026-11',
-    '与本站主档一致。中文总榜将数学与科学合为数理推理，列出超长上下文，任务规划不再单列。可在原站中文界面切换期次，分项权重未核实。',
-    'Matches the catalog. The Chinese scorecard combines math and science, lists long context and no longer separates task planning. Select the period in the Chinese view. Weights are unverified.',
-    index('superclue-index').parts,
+    '与本站主档一致。中文总榜列出数理推理和超长上下文，数学、科学与任务规划不再单列。可在原站中文界面切换期次，分项权重未核实。',
+    'Matches the catalog. The Chinese scorecard lists math and science reasoning and long context. Math, science and task planning no longer have separate columns. Select the period in the Chinese view. Weights are unverified.',
+    index('superclue-index').parts.map((p) => ({ ...p, label: [currentColumns[p.name], p.name] })),
   ),
   sc(
     '2026-07',

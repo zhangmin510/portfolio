@@ -1,3 +1,5 @@
+import { editionPair, protocol } from './edition-compare.js'
+
 // Local-only state. Shareable URLs contain public IDs and filters, never a watch list.
 export function snapshot(r, versions = []) {
   return {
@@ -7,11 +9,27 @@ export function snapshot(r, versions = []) {
     composition: JSON.stringify([r.parts, versions.map((v) => v.version)]),
     details: {
       revision: JSON.stringify([
-        r.partition, r.partitionUrl, r.versionUrl,
+        r.partition,
+        r.partitionUrl,
+        r.versionUrl,
         ...(r.maintenanceScope ? [r.maintenanceScope, r.maintenance, r.maintenanceUrl] : []),
         ...(r.toolHistory?.length ? [r.toolHistory] : []),
       ]),
-      access: JSON.stringify([r.requirements, r.partitions, r.availability]),
+      access: JSON.stringify([
+        r.requirements,
+        r.partitions,
+        r.availability,
+        ...(r.paths?.length ? [r.paths.map(({ checked, ...conditions }) => conditions)] : []),
+      ]),
+      // An older edition can acquire corrected coverage or weights without a new version number.
+      composition: JSON.stringify(
+        versions.map((v) => [
+          v.version,
+          v.partial,
+          v.parts?.map((p) => [p.id, p.name, p.weight, p.note]),
+          protocol(r.id, v),
+        ]),
+      ),
       reports: JSON.stringify(r.uses.map((u) => [u.benchmarkVersion, u.by, u.objectType, u.note])),
     },
   }
@@ -20,7 +38,9 @@ export function changed(previous, next) {
   if (!previous) return []
   // Accept watches saved before split-level evidence was tracked, without spurious alerts.
   return Object.keys(changeLabels).filter(
-    (k) => previous[k] !== next[k] || (previous.details && previous.details[k] !== next.details?.[k]),
+    (k) =>
+      previous[k] !== next[k] ||
+      (previous.details && Object.hasOwn(previous.details, k) && previous.details[k] !== next.details?.[k]),
   )
 }
 export const changeLabels = {
@@ -37,18 +57,19 @@ export const roles = {
 }
 export function partsDiff(earlier, later) {
   if (!earlier?.length || !later?.length) return null
-  const key = (p) => p.id || p.name
-  const delta = (a, b) => a.filter((p) => !b.some((x) => key(p) === key(x)))
+  const { rows } = editionPair(
+    [
+      { version: 'A', parts: earlier },
+      { version: 'B', parts: later },
+    ],
+    'A',
+    'B',
+  )
   return {
-    added: delta(later, earlier),
-    removed: delta(earlier, later),
-    changed: later
-      .filter((p) =>
-        earlier.some(
-          (x) => key(p) === key(x) && p.weight != null && x.weight != null && x.weight !== p.weight,
-        ),
-      )
-      .map((p) => ({ ...p, previous: earlier.find((x) => key(p) === key(x)).weight })),
+    added: rows.filter((r) => r.kind === 'right').map((r) => r.right),
+    removed: rows.filter((r) => r.kind === 'left').map((r) => r.left),
+    revised: rows.filter((r) => r.kind === 'revision'),
+    changed: rows.filter((r) => r.delta).map((r) => ({ ...r.right, previous: r.left.weight })),
   }
 }
 export function membership(history, id) {

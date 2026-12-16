@@ -21,7 +21,13 @@ import {
   normal,
 } from '../public/benchmark-explorer/catalog.js'
 import community, { corrections } from '../public/benchmark-explorer/community.js'
-import { resourceTypes, accessLevels, versionScopes, maintenanceScopes } from '../public/benchmark-explorer/facets.js'
+import {
+  resourceTypes,
+  accessLevels,
+  versionScopes,
+  maintenanceScopes,
+} from '../public/benchmark-explorer/facets.js'
+import { conditionOptions, costUnits, currencies } from '../public/benchmark-explorer/conditions.js'
 import { inspectLinks } from './benchmark-editor-links.mjs'
 
 const output = fileURLToPath(new URL('../public/benchmark-explorer/community.js', import.meta.url))
@@ -132,6 +138,7 @@ const allowed = [
   'partitionNote',
   'partitionUrl',
   'availability',
+  'paths',
   'regionNote',
   'regionUrl',
   'versionNote',
@@ -178,6 +185,73 @@ const methods = (xs) =>
   !(xs.includes('online') && xs.includes('offline')) &&
   xs.filter((k) => ['submit', 'paused', 'closed'].includes(k)).length < 2 &&
   (!xs.includes('offline') || xs.includes('self'))
+
+function checkUsage(path, r) {
+  knownKeys(
+    path,
+    ['scope', 'checked', 'langs', 'region', 'access', 'rows', 'task', 'license', 'runtime', 'price'],
+    'paths',
+  )
+  fail(
+    both(path.scope) && date(path.checked) && path.checked.length === 10,
+    '使用条件需要双语范围与完整核验日',
+  )
+  fail(
+    array(path.langs, (l) => r.langs.includes(l), r.langs.length ? 1 : 0),
+    '使用条件与语种不一致',
+  )
+  fail(methods(path.access) && path.access.every((v) => r.access.includes(v)), '使用条件与主档方式不一致')
+  fail(
+    array(path.rows, (i) => Number.isInteger(i) && i >= 0 && !!r.availability?.[i]),
+    '分区材料行号无效',
+  )
+  if ('region' in path)
+    fail(
+      array(path.region, (v) => r.region.includes(v)),
+      '条件地区无效',
+    )
+  if ('task' in path) text(path.task, 'paths.task', 120)
+  fail(path.license || path.runtime || path.price, '至少需要一项条件依据')
+  for (const [k, keys] of [
+    ['license', ['name', 'policy', 'terms']],
+    ['runtime', ['flags']],
+    ['price', ['unit', 'currency', 'op', 'amount', 'historical']],
+  ]) {
+    const claim = path[k]
+    if (!(k in path)) continue
+    knownKeys(claim, ['note', 'url', 'extra', ...keys], 'paths.' + k)
+    fail(both(claim.note), '每个条件需要单独的中英文说明')
+    checkURL(claim.url)
+    if ('extra' in claim) checkURL(claim.extra)
+    if (k === 'license') {
+      text(claim.name, 'paths.license.name')
+      fail(includes(conditionOptions.license, claim.policy), '许可类别无效')
+      if ('terms' in claim || claim.policy === 'commercial') checkURL(claim.terms)
+    } else if (k === 'runtime') {
+      fail(
+        array(claim.flags, (v) => includes(conditionOptions.runtime, v), 1),
+        '运行条件无效',
+      )
+      for (const [a, b] of [
+        ['rules', 'judge'],
+        ['cpu', 'gpu'],
+      ])
+        fail(!(claim.flags.includes(a) && claim.flags.includes(b)), '运行要求冲突，拆分判分协议')
+    } else {
+      fail(
+        includes(costUnits, claim.unit) && ['lt', 'lte', 'eq', 'estimate'].includes(claim.op),
+        '费用单位或类型无效',
+      )
+      fail(Number.isFinite(claim.amount) && claim.amount >= 0, '费用需要非负金额')
+      fail(
+        currencies.includes(claim.currency) ||
+          (claim.currency === 'any' && claim.amount === 0 && claim.op === 'eq'),
+        '币种无效，只有免费可省略币种',
+      )
+      if ('historical' in claim) fail(typeof claim.historical === 'boolean', '历史价格需明确标记')
+    }
+  }
+}
 
 // Record validation is shared by approval, publication and read-only audits.
 export function checkRecord(r, all = byId, strict = false) {
@@ -230,7 +304,10 @@ export function checkRecord(r, all = byId, strict = false) {
   for (const k of ['availability', 'references', 'history', 'toolHistory'])
     if (k in r) fail(Array.isArray(r[k]), k + ' 需为数组')
   if ('maintenanceScope' in r)
-    fail(includes(maintenanceScopes, r.maintenanceScope) && r.maintenanceUrl && both(r.maintenance), '维护范围需要已定义的类别、双语说明和出处')
+    fail(
+      includes(maintenanceScopes, r.maintenanceScope) && r.maintenanceUrl && both(r.maintenance),
+      '维护范围需要已定义的类别、双语说明和出处',
+    )
   for (const item of r.toolHistory || []) {
     knownKeys(item, ['tool', 'date', 'change', 'url'], 'toolHistory')
     text(item.tool, 'tool', 150)
@@ -243,9 +320,11 @@ export function checkRecord(r, all = byId, strict = false) {
     fail(both(row.scope), '资源范围需要中英文')
     if (row.note) fail(both(row.note), '资源说明需要中英文')
     for (const key of kinds) {
-      if (row[key] === 'paused') fail(key === 'submit' && r.access.includes('paused'), '暂停仅适用于已标记暂停的送评渠道')
+      if (row[key] === 'paused')
+        fail(key === 'submit' && r.access.includes('paused'), '暂停仅适用于已标记暂停的送评渠道')
     }
-    if (row.submit === 'open') fail(!r.access.some((x) => ['closed', 'paused'].includes(x)), '暂停或关闭的送评不能标为开放')
+    if (row.submit === 'open')
+      fail(!r.access.some((x) => ['closed', 'paused'].includes(x)), '暂停或关闭的送评不能标为开放')
     checkURL(row.source)
     fail(
       kinds.some((k) => row[k]),
@@ -287,7 +366,8 @@ export function checkRecord(r, all = byId, strict = false) {
     fail(r.nonverbal, '请列出评测语言，非语言任务请标 nonverbal')
   if (strict && r.status !== 'unknown') fail(r.maintenanceUrl, '维护结论需要 maintenance 和 maintenanceUrl')
   if (strict && r.access.length) fail(r.accessUrl, '使用条件需要 accessNote 和 accessUrl')
-  if (r.access.some((s) => ['closed', 'paused'].includes(s))) fail(!r.links.submit, '送评关闭或暂停后请移除 links.submit')
+  if (r.access.some((s) => ['closed', 'paused'].includes(s)))
+    fail(!r.links.submit, '送评关闭或暂停后请移除 links.submit')
   if (strict && r.access.includes('submit')) fail(r.links.submit, '开放送评需要 links.submit')
   const reference = (s) => validId(s) && s !== r.id && all.has(s)
   if ('parent' in r && r.parent != null) fail(reference(r.parent), '无效的 parent')
@@ -306,6 +386,10 @@ export function checkRecord(r, all = byId, strict = false) {
     knownKeys(p, ['lang', 'region', 'access'], 'partitions')
     fail(r.langs.includes(p.lang) && methods(p.access), '语言分区与条目不一致')
     if ('region' in p) fail(array(p.region, region), '分区地区无效')
+  }
+  if ('paths' in r) {
+    fail(Array.isArray(r.paths), 'paths 需要数组')
+    for (const path of r.paths) checkUsage(path, r)
   }
   const evidence = new Set()
   for (const u of r.uses || []) {
@@ -378,6 +462,8 @@ function prepare(draft, all = byId) {
     if (('status' in patch && patch.status !== 'unknown') || 'maintenanceScope' in patch) {
       fail(patch.maintenance && patch.maintenanceUrl, '维护变更需要复核理由和出处')
     }
+    if (old.paths?.length && ('availability' in patch || 'version' in patch || 'partition' in patch))
+      fail('paths' in patch, '修改分区或版本时，请同时复核使用条件与材料行号')
     if ('access' in patch) fail(patch.accessNote && patch.accessUrl, '使用方式变更需要说明和出处')
     if ('updated' in patch || 'change' in patch)
       fail(patch.change && patch.links?.update, '实质更新需要同批提交变更说明和来源')
@@ -504,6 +590,12 @@ export async function audit({ id, links = false, timeout = 10000, limit, baselin
     collect('reviewSource', r.reviewSource)
     collect('previousUpdate.url', r.previousUpdate?.url)
     r.availability?.forEach((row, i) => collect('availability.' + i, row.source))
+    if (Array.isArray(r.paths))
+      r.paths.forEach((path, i) => {
+        for (const k of ['license', 'runtime', 'price'])
+          for (const field of ['url', 'extra', 'terms'])
+            collect(['paths', i, k, field].join('.'), path?.[k]?.[field])
+      })
     editions[r.id]?.forEach((entry) => collect('editions.' + entry.version, entry.url))
     for (const org of organizations) {
       if (Object.values(org.roles).some((ids) => ids.includes(r.id)))

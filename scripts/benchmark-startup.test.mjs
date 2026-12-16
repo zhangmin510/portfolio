@@ -38,6 +38,7 @@ describe('目录启动与恢复', () => {
       read('app.js').match(/from '(.+catalog\.js[^']*)'/)[1],
       './supplement.js',
       './review.js',
+      './paths.js',
     ]) {
       expect(html).toContain('rel="modulepreload" href="' + url + '"')
     }

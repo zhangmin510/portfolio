@@ -1,4 +1,14 @@
+import { actorParser, reportMatch, requiresReport } from './actors.js'
 import splits from './split-access.js'
+import paths from './paths.js'
+import {
+  conditionKeys,
+  isPreference,
+  parseConditions,
+  usageFacets,
+  usageMatches,
+  needsPath,
+} from './conditions.js'
 import availability from './availability.js'
 import reviews from './review.js'
 import supplement from './supplement.js'
@@ -221,6 +231,7 @@ export const normal = (s) =>
     .normalize('NFKC')
     .toLowerCase()
     .replace(/τ/g, 'tau')
+    .replace(/∞/g, 'infinite')
     .replace(/[^\p{L}\p{N}]/gu, '')
 const order = [
   'browsecomp-zh',
@@ -291,9 +302,15 @@ export const records = [
       availability:
         availability[base.id] || splits[base.id]?.map((row) => ({ ...row, source: r.accessUrl })) || [],
       ...r,
+      paths: correction?.paths ?? base.paths ?? paths[r.id] ?? [],
       uses,
     }
-    return { ...entry, ...classify(entry), order: order.includes(r.id) ? order.indexOf(r.id) : 100 }
+    return {
+      ...entry,
+      ...classify(entry),
+      ...usageFacets(entry),
+      order: order.includes(r.id) ? order.indexOf(r.id) : 100,
+    }
   })
   .sort((a, b) => a.order - b.order)
 // These entries remain independently searchable without inflating the project count.
@@ -311,19 +328,14 @@ for (const r of records) {
   for (const code of [...r.country, ...r.region]) regions[code] ??= countryNames.map((n) => n.of(code))
   for (const code of r.langs) langs[code] ??= languageNames.map((n) => n.of(code))
 }
-export function evidence(r, f = {}) {
+export function evidence(r, f = {}, query = {}) {
   return r.uses.filter(
-    (u) =>
-      (!f.role?.length || f.role.includes(u.kind)) &&
-      (!f.user?.length || f.user.includes(u.name)) &&
-      (!f.by?.length || f.by.includes(u.by)) &&
-      (!f.objectType?.length || f.objectType.includes(systemType(u))) &&
-      (!f.recency?.length || f.recency.includes(reportTime(u.date))),
+    (u) => reportMatch(u, f, systemType, reportTime) && reportMatch(u, query, systemType, reportTime),
   )
 }
-export function countUses(r, f = {}, kind = 'vendor') {
+export function countUses(r, f = {}, kind = 'vendor', query = {}) {
   return unique(
-    evidence(r, f)
+    evidence(r, f, query)
       .filter((u) => u.kind === kind)
       .map((u) => {
         const type = systemType(u) || 'other'
@@ -386,6 +398,7 @@ const institutions = [
   ['新加坡国立大学', 'National University of Singapore', 'NUS'],
   ['南洋理工大学', 'Nanyang Technological University', 'NTU'],
 ]
+const parseActors = actorParser(records, institutions, isPreference)
 const searchIndex = new Map(
   records.map((r) => {
     const name = normal(r.name),
@@ -431,6 +444,45 @@ const searchIndex = new Map(
     return [r, { name, id, keys, text }]
   }),
 )
+// Prefer the longest explicit project name. Keep general words like “math”
+// available as scenarios. A query can name an edition and also specify a language.
+const identifiers = records
+  .flatMap((r) =>
+    unique([r.name, r.id]).map((key) => ({ r, key: key.normalize('NFKC').toLowerCase(), slug: normal(key) })),
+  )
+  .filter(({ slug }) => slug.length >= 3)
+  .filter(
+    ({ slug }) =>
+      ![
+        'chart',
+        'search',
+        'codes',
+        'tools',
+        'bias',
+        'health',
+        'science',
+        'speech',
+        'agents',
+        'longcontext',
+        'factuality',
+        'history',
+        'safety',
+        'browser',
+        'general',
+        'audio',
+        'code',
+        'multilingual',
+        'language',
+        'video',
+        'agent',
+        'legal',
+        'finance',
+        'summarization',
+        'knowledge',
+        'multimodal',
+      ].includes(slug),
+  )
+  .sort((a, b) => b.slug.length - a.slug.length)
 const exactNames = new Set(records.flatMap((r) => [r.name, r.id].map(normal)))
 const directTerms = [...new Set([...searchIndex.values()].flatMap((item) => item.keys))]
 const patterns = [
@@ -450,7 +502,7 @@ const patterns = [
   ['tasks', 'translation', /翻译任务|机器翻译|machine translation/i],
   ['tasks', 'proof', /形式化证明|定理证明|theorem proving|formal proof/i],
   ['tasks', 'terminal', /终端操作|命令行|terminal (use|tasks?)/i],
-  ['tasks', 'browser', /浏览器操作|browser (use|tasks?)/i],
+  ['tasks', 'browser', /浏览器操作|\bbrowser(?: (?:use|tasks?))?\b/i],
   ['tasks', 'mobile', /手机操作|移动端操作|安卓操作|mobile (use|tasks?)/i],
   ['tasks', 'law', /法律|司法|法务|legal (reasoning|tasks?|documents?)|^law$/i],
   ['tasks', 'finance', /金融|财报|finance|financial/i],
@@ -471,7 +523,7 @@ const patterns = [
   [
     'tasks',
     'repo',
-    /仓库.{0,12}(修复|补丁|issue)|issue.{0,6}修复|repo(sitory)?.{0,25}(repair|fix|issue)|fix(ing)? .{0,20}(bugs?|issues?)/i,
+    /仓库.{0,12}(修复|补丁|issue)|issue.{0,6}修复|修复\s*(?:GitHub\s*)?issues?|repo(sitory)?.{0,25}(repair|fix|issue)|fix(ing)? .{0,20}(bugs?|issues?)/i,
   ],
   ['tasks', 'function', /函数(补全|生成)|function (completion|synthesis)/i],
   ['tasks', 'rerank', /重排|候选段落|排序列表|rerank|re-rank/i],
@@ -481,14 +533,14 @@ const patterns = [
   ['tasks', 'search-api', /搜索\s*(服务|api)|search (api|provider)/i],
   ['tasks', 'rag', /\brag\b|检索增强/i],
   ['tasks', 'customer', /客服|customer service/i],
-  ['tasks', 'web', /多步查证|网页查证|联网搜索|网上查证|hard.to.find|web.search|联网问答/i],
+  ['tasks', 'web', /多步查证|网页查证|网页搜索|联网搜索|网上查证|hard.to.find|web.search|联网问答/i],
   ['tasks', 'summary', /摘要|summari[sz]/i],
   ['tasks', 'function-call', /函数调用|function call/i],
   ['tasks', 'instruction', /指令遵循|格式约束|instruction following/i],
   ['domains', 'search', /搜索|检索|search|retrieval/i],
   ['domains', 'code', /编程|软件工程|代码|coding|programming/i],
   ['domains', 'context', /长文|长上下文|long.context/i],
-  ['domains', 'math', /数学|科学问答|mathematics|math(?:ematical)? reasoning|^math$|^science$/i],
+  ['domains', 'math', /数学|科学问答|mathematics|math(?:ematical)? reasoning|\bmath\b|^science$/i],
   ['domains', 'vision', /多模态|图表理解|multimodal/i],
   ['domains', 'knowledge', /知识|常识|knowledge/i],
   ['domains', 'agents', /智能体|工具调用|\bagents?\b/i],
@@ -515,20 +567,48 @@ const patterns = [
     /美国(本土|市场|场景|政府|历?史|法案|国会|法律|数学竞赛)|(?:u\.?s\.?|american|united states) (government|history|market|bills?|legal|law|math competition)/i,
   ],
   ['region', 'SEA', /东南亚|southeast asia/i],
-  ['access', 'offline', /离线|offline/i],
+  ['access', 'offline', /离线|offline|本地运行/i],
   ['access', 'self', /自测|自评|self.test/i],
-  ['access', 'online', /(?<!互)联网|live web/i],
+  ['access', 'online', /(?<!互)联网|live web|online required/i],
   ['access', 'translated', /翻译版|中文翻译|translated/i],
 ]
+function consumeNames(q, hard) {
+  // Treat words inside a proper name as a single identifier. Keep the positions
+  // of other terms intact so a stated requirement or preference still applies.
+  let rest = normal(q)
+  for (const { r, slug, key } of identifiers) {
+    if (!rest.includes(slug)) continue
+    if (slug === 'math' && !/\bMATH\b/.test(q)) continue
+    const parts = key.match(/[\p{L}\p{N}∞]+/gu)
+    if (!parts) continue
+    const span = parts.join('[^\\p{L}\\p{N}]*')
+    const re = new RegExp(
+      '(?<![a-z0-9])(?:' + span + (slug.length >= 6 ? '|' + slug : '') + ')(?![a-z0-9])',
+      'igu',
+    )
+    if (!q.match(re)) continue
+    if (!hard.named?.includes(r.id)) (hard.named ??= []).push(r.id)
+    q = q.replace(re, (text) => ' '.repeat(text.length))
+    rest = normal(q)
+    if (!rest) break
+  }
+  return q
+}
 export function intent(input) {
-  const q = input
+  const raw = input
+      .normalize('NFKC')
       .trim()
       .replace(/通义\s*(深度研究|deepresearch)/i, 'Tongyi DeepResearch')
       .replace(/^通义$/, 'Tongyi'),
-    n = normal(q),
+    n = normal(raw),
     hard = {},
     pref = {}
   if (!n) return { hard, pref }
+  if (exactNames.has(n)) return { hard, pref, term: n }
+  const hints = {}
+  const stripped = consumeNames(raw, hard)
+  const q = parseActors(raw, parseConditions(stripped, hard, pref), hard, pref, hints)
+  const specified = q !== raw
   const unscorable =
     /(自有|自己|自己的|my own|own|自备).{0,15}(url|链接|网址)|top\s*10\s*url/i.test(q) ||
     (/(?:url|网址|链接)/i.test(q) &&
@@ -542,14 +622,14 @@ export function intent(input) {
     if (/离线|offline/i.test(q)) hard.access = ['offline']
     return { hard, pref, unscorable }
   }
-  if (institutions.some((group) => group.some((term) => normal(term) === n))) return { hard, pref, term: n }
-  if (exactNames.has(n)) return { hard, pref, term: n }
+  if (!specified && institutions.some((group) => group.some((term) => normal(term) === n)))
+    return { hard, pref, term: n }
   if (/^(?:text.to.)?sql$|自然语言转\s*sql|文本转\s*sql/i.test(q)) hard.tasks = ['sql', 'text-sql']
   const specificLang = Object.keys(langs).find(
     (code) => code !== 'both' && (code === n || langs[code].some((name) => normal(name) === n)),
   )
   if (specificLang) return { hard: { langs: [specificLang] }, pref }
-  const direct = directTerms.some((s) => s.includes(n))
+  const direct = !specified && !hard.named && directTerms.some((s) => s.includes(n))
   const geo = Object.entries(regions).find(([, a]) => a.some((name) => normal(name) === n))
   if (geo && !['global', 'SEA', 'Africa'].includes(geo[0])) return { hard, pref, ambiguous: geo[0] }
   if (geo) return { hard: { region: [geo[0]] }, pref }
@@ -619,11 +699,11 @@ export function intent(input) {
   for (const [key, value, re] of patterns) {
     const m = q.match(re)
     if (!m) continue
-    const soft = /(优先|最好|偏好|preferably|prefer)[^，,。]{0,12}$/i.test(q.slice(0, m.index))
+    const soft = isPreference(raw.slice(0, m.index))
     const f = soft ? pref : hard
     if (key === 'tasks' && f.tasks) continue
     if (key === 'domains' && f.tasks) continue
-    ;(f[key] ??= []).push(value)
+    if (!f[key]?.includes(value)) (f[key] ??= []).push(value)
   }
   if (/(?:优先|最好|prefer\w*)[^，,。]{0,10}(?:维护|maintain)/i.test(q)) pref.status = ['active']
   if (/(?:优先|最好|prefer\w*)[^，,。]{0,10}(?:采用|adopt)/i.test(q)) pref.role = ['vendor']
@@ -646,9 +726,67 @@ export function intent(input) {
     delete hard.domains
   }
   if (hard.tasks?.includes('gaokao')) hard.region = ['CN']
-  if (/中英(文)?(均|都|双)|both (english|chinese)/i.test(q)) hard.langs = ['both']
+  if (/必须有(?:模型)?(?:厂商|开发方)(?:公开)?采用|需要有开发方采用/i.test(q)) hard.role = ['vendor']
+  // Preserve unrecognized explicit demands when other parts of the query would otherwise match.
+  for (const m of q.matchAll(
+    /(?:必须(?:能|要|支持)?|要求(?:能|支持)?|\bmust\s+(?:be\s+|support\s+)?|\brequires?\s+)([^,，;。；!？?]{2,60})/gi,
+  )) {
+    const arg = m[1].trim()
+    if (raw.slice(m.index, m.index + m[0].length) !== m[0]) continue
+    const platform = arg.match(
+      /^([a-zA-Z][a-zA-Z0-9.+_-]{2,})(?=\s*(?:的|和|兼容|库|框架|系统|平台|环境))/,
+    )?.[1]
+    if (platform && !patterns.some(([, , re]) => re.test(platform)) && !exactNames.has(normal(platform))) {
+      ;(hard.pending ??= []).push(platform)
+      continue
+    }
+    if (
+      !arg ||
+      !normal(arg) ||
+      /(?:采用|送评|第三方|有(?:官方|开发方)|排名|排序|候选|中文|英文|中英|中国|美国|开发方|基准|benchmarks?|first.party|third.party)/i.test(
+        arg,
+      ) ||
+      patterns.some(([, , re]) => re.test(arg))
+    )
+      continue
+    if (
+      /^(?:能|可|有|用|在|按|于|支持|使用|小于|低于|不超过|以内|费用|预算|成本|预算在|纯|完成|allow|work|under|with|for|a|the|on|use|run|run on|below|cost|at most|no more than|less than|support|have|fit)$/i.test(
+        arg,
+      )
+    )
+      continue
+    if (hard.named && normal(arg).includes(normal(hard.named[0]))) continue
+    ;(hard.pending ??= []).push(arg)
+  }
+  if (/中英(文)?(均|都|双)|both (english|chinese)|bilingual (?:english|chinese)/i.test(q))
+    hard.langs = ['both']
+  if (hard.named) {
+    // Resolve explicit tasks within a suite. Only linked translations can match
+    // another language. A similarly named independent project never inherits it.
+    const ids = hard.named.filter((id) => !hard.named.some((child) => byId.get(child).parent === id))
+    hard.named = unique(
+      ids.flatMap((id) => {
+        const entry = byId.get(id)
+        if (entry.type !== 'suite') return [id]
+        const members = records.filter(
+          (r) =>
+            r.parent === id &&
+            (hard.tasks?.some((t) => r.tasks.includes(t)) ||
+              hard.region?.some((code) => r.region.includes(code))),
+        )
+        const translations = records.filter(
+          (r) =>
+            r.access.includes('translated') &&
+            r.related?.includes(id) &&
+            (hard.access?.includes('translated') ||
+              hard.langs?.some((lang) => !entry.langs.includes(lang) && r.langs.includes(lang))),
+        )
+        return [id, ...members.map((r) => r.id), ...translations.map((r) => r.id)]
+      }),
+    )
+  }
   const term = Object.keys(hard).length || Object.keys(pref).length ? undefined : n
-  return { hard, pref, term }
+  return { hard, pref, term, ...(Object.keys(hints).length ? { hints } : {}) }
 }
 export function applies(r, key, values) {
   if (!values?.length) return true
@@ -658,23 +796,21 @@ export function applies(r, key, values) {
     return values.every((v) => r.access.includes(v) || r.partitions?.some((p) => p.access.includes(v)))
   if (key === 'available')
     return r.availability?.some((row) => values.every((field) => row[field] === 'open')) || false
-  if (key === 'picked') return values.includes(r.id)
+  if (key === 'picked' || key === 'named') return values.includes(r.id)
+  if (conditionKeys.includes(key)) return usageMatches(r, { [key]: values })
   if (key === 'targetType') return values.includes(recordKind(r))
   const v = r[key]
   return Array.isArray(v) ? values.some((x) => v.includes(x)) : values.includes(v)
 }
 export function matches(r, f) {
-  if (
-    (f.user?.length || f.role?.length || f.by?.length || f.objectType?.length || f.recency?.length) &&
-    !evidence(r, f).length
-  )
-    return false
+  if (requiresReport(f) && !evidence(r, f).length) return false
   if (
     !Object.entries(f).every(
       ([k, v]) => ['user', 'role', 'by', 'objectType', 'recency'].includes(k) || applies(r, k, v),
     )
   )
     return false
+  if (!usageMatches(r, f)) return false
   const languages = f.langs?.includes('both') ? ['zh', 'en'] : f.langs
   const eligible = (p) => applies(p, 'access', f.access) && (!p.region || applies(p, 'region', f.region))
   if (r.partitions && !languages?.length) return r.partitions.some(eligible)
@@ -687,10 +823,12 @@ export function matches(r, f) {
 export function results({ q = '', filters = {}, sort = '', skip = [], tab = 'all', saved = [] } = {}) {
   const spec = intent(q)
   const hard = Object.fromEntries(Object.entries(spec.hard).filter(([k]) => !skip.includes(k)))
+  const access = unique([...(filters.access || []), ...(hard.access || [])])
   const all = records.flatMap((r) => {
     if (tab === 'saved' ? !saved.includes(r.id) : tab !== 'all' && tab !== group(r)) return []
     if (spec.unscorable || !matches(r, filters) || !matches(r, hard)) return []
-    const access = unique([...(filters.access || []), ...(hard.access || [])])
+    if (requiresReport(hard) && requiresReport(filters) && !evidence(r, filters, hard).length) return []
+    if (!usageMatches(r, hard, filters)) return []
     if (
       !matches(r, { langs: filters.langs || hard.langs, access }) ||
       !matches(r, { langs: hard.langs || filters.langs, access })
@@ -719,7 +857,14 @@ export function results({ q = '', filters = {}, sort = '', skip = [], tab = 'all
       if (!score) return []
     }
     for (const [k, v] of Object.entries(spec.pref))
-      if (!skip.includes(k) && matches(r, { [k]: v })) score += 2
+      if (
+        !skip.includes(k) &&
+        matches(r, { [k]: v }) &&
+        (!needsPath({ [k]: v }) || usageMatches(r, hard, filters, { [k]: v })) &&
+        (!requiresReport({ [k]: v }) ||
+          evidence(r, filters, hard).some((u) => reportMatch(u, { [k]: v }, systemType, reportTime)))
+      )
+        score += 2
     if (hard.tasks?.includes('web') && r.tasks.includes('qa')) score++
     if (hard.tasks?.length || filters.tasks?.length) {
       if (r.type === 'bench') score += 0.5
@@ -730,9 +875,11 @@ export function results({ q = '', filters = {}, sort = '', skip = [], tab = 'all
   })
   const compare = (a, b) =>
     sort === 'reportDate'
-      ? (evidence(b.r, filters)[0]?.date || '').localeCompare(evidence(a.r, filters)[0]?.date || '')
+      ? (evidence(b.r, filters, hard)[0]?.date || '').localeCompare(
+          evidence(a.r, filters, hard)[0]?.date || '',
+        )
       : sort === 'adoption'
-        ? countUses(b.r, filters) - countUses(a.r, filters)
+        ? countUses(b.r, filters, 'vendor', hard) - countUses(a.r, filters, 'vendor', hard)
         : sort === 'updated' || sort === 'released' || sort === 'paperDate'
           ? (b.r[sort] || '').localeCompare(a.r[sort] || '')
           : b.score - a.score

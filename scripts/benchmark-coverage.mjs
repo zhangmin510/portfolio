@@ -26,6 +26,7 @@ import {
   accessLevels,
   resourceTypes,
 } from '../public/benchmark-explorer/facets.js'
+import { conditionOptions, costLabel } from '../public/benchmark-explorer/conditions.js'
 import reviewSnapshot from '../public/benchmark-explorer/review.js'
 import { completeness } from './benchmark-acceptance.mjs'
 
@@ -68,7 +69,9 @@ const followUpMaintenance = `
   human36m jaquad jdocqa viquad vinewsqa phoner arabicmmlu hatexplain
   norquad fquad piaf multieurlex mlsum mtg-jamendo mustc tedlium
   uzh-fpv calvin rlbench drive-retina kvasir-seg
-`.trim().split(/\s+/)
+`
+  .trim()
+  .split(/\s+/)
 const rowsFor = (ids) =>
   ids.map((id) => {
     const row = byId.get(id)
@@ -87,11 +90,25 @@ export function reviewCounts(items) {
   return {
     projects: items.length,
     accessGroups: distribution(items, accessGroup),
+    withUsagePath: items.filter((r) => r.paths.length).length,
+    withDataTerms: items.filter((r) => r.license.length).length,
+    withRuntime: items.filter((r) => r.runtime.length).length,
+    withCost: items.filter((r) => r.pricing.length).length,
+    licenseTypes: distribution(
+      items.flatMap((r) => r.license),
+      (x) => x,
+    ),
     offline: items.filter((r) => r.access.includes('offline')).length,
     accessUnconfirmed: items.filter((r) => r.proof.includes('unconfirmed')).length,
     statuses: distribution(items, (r) => r.status),
-    scopedFindings: distribution(items.filter((r) => r.proof.includes('scoped')), (r) => r.maintenanceScope),
-    fixedByScope: distribution(items.filter((r) => r.status === 'fixed'), (r) => r.maintenanceScope || 'unspecified'),
+    scopedFindings: distribution(
+      items.filter((r) => r.proof.includes('scoped')),
+      (r) => r.maintenanceScope,
+    ),
+    fixedByScope: distribution(
+      items.filter((r) => r.status === 'fixed'),
+      (r) => r.maintenanceScope || 'unspecified',
+    ),
     toolsAndServices: items.filter((r) => r.toolHistory?.length).length,
     submissionsPaused: items.filter((r) => r.access.includes('paused')).length,
     withSubmissions: items.filter((r) => has(r, 'submission')).length,
@@ -187,7 +204,9 @@ function projectRow(r) {
     获取依据: sources.join('\n'),
     维护状态: cn(maintenanceLabel(r)),
     结论范围: cn(maintenanceScopes[r.maintenanceScope]) || '见维护说明',
-    工具与服务: (r.toolHistory || []).map((x) => [x.date, x.tool, cn(x.change), x.url].join(' · ')).join('\n'),
+    工具与服务: (r.toolHistory || [])
+      .map((x) => [x.date, x.tool, cn(x.change), x.url].join(' · '))
+      .join('\n'),
     维护说明: cn(r.maintenance),
     维护出处: r.maintenanceUrl,
     补充依据: (r.references || []).map((x) => [cn(x.label), x.url].join(' · ')).join('\n'),
@@ -237,6 +256,37 @@ function reports(r) {
     目录核验日: r.reviewedOn,
   }))
 }
+function usageRows(r) {
+  const urls = (v) => [v?.url, v?.extra, v?.terms].filter(Boolean).join('\n')
+  return r.paths.map((p) => ({
+    ID: r.id,
+    条目: r.name,
+    类型: recordKind(r),
+    发布地: labels(r.country, regions),
+    适用范围: cn(p.scope),
+    Scope: p.scope[1],
+    语言: labels(p.langs, langs),
+    使用方式: labels(p.access, method),
+    分区材料: p.rows.map((j) => cn(r.availability[j].scope)).join('、'),
+    许可类别: cn(conditionOptions.license[p.license?.policy]),
+    许可名称或声明: p.license?.name,
+    许可说明: cn(p.license?.note),
+    Terms: p.license?.note[1],
+    许可依据: urls(p.license),
+    运行条件: labels(p.runtime?.flags || [], conditionOptions.runtime),
+    环境说明: cn(p.runtime?.note),
+    Runtime: p.runtime?.note[1],
+    环境依据: urls(p.runtime),
+    费用: p.price && costLabel(p.price),
+    费用类型:
+      p.price && (p.price.historical ? '历史记录' : p.price.op === 'estimate' ? '估计' : '费用或上限'),
+    费用说明: cn(p.price?.note),
+    Cost: p.price?.note[1],
+    费用依据: urls(p.price),
+    核验日: p.checked,
+    详情: link(r),
+  }))
+}
 function materials(r) {
   return r.availability.map((a) => ({
     ID: r.id,
@@ -269,11 +319,19 @@ function exportCSV(dir, summary) {
     ['维护状态复核', rowsFor(originalGaps).map(projectRow)],
     ['本轮使用条件', rowsFor(followUpAccess).map(projectRow)],
     ['本轮维护复核', rowsFor(followUpMaintenance).map(projectRow)],
-    ['本轮待复核', rowsFor(followUpMaintenance).filter((r) => r.proof.includes('unresolved')).map(projectRow)],
+    [
+      '本轮待复核',
+      rowsFor(followUpMaintenance)
+        .filter((r) => r.proof.includes('unresolved'))
+        .map(projectRow),
+    ],
     ['采用记录', projects.flatMap(reports)],
     ['分区使用条件', projects.flatMap(materials)],
+    ['许可环境与费用', records.flatMap(usageRows)],
   ]
-  const files = jobs.filter(([, rows]) => rows.length).map(([name, rows]) => [join(dir, name + rows.length + '.csv'), csv(rows)])
+  const files = jobs
+    .filter(([, rows]) => rows.length)
+    .map(([name, rows]) => [join(dir, name + rows.length + '.csv'), csv(rows)])
   files.push([join(dir, 'coverage.json'), JSON.stringify(summary, null, 2) + '\n'])
   if (files.some(([f]) => existsSync(f))) throw new Error('输出文件已存在，请使用新目录。')
   mkdirSync(dir, { recursive: true })

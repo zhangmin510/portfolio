@@ -2,6 +2,31 @@
 
 [全球 AI 评测导航](https://zhangmin.name/benchmark-explorer/) 使用 [public/benchmark-explorer](../public/benchmark-explorer/) 中的原生 ES 模块，不依赖后端检索、外部字体或在线模型服务。网站首页和其他页面的导航从 `src/data/sites.json` 生成。
 
+## 2026-12-16 使用条件与指数对比
+
+[中国团队的许可资料](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&documented=license) · [美国团队的运行说明](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&documented=runtime) · [费用依据](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&documented=price) · [AA 版本对比](https://zhangmin.name/benchmark-explorer/#item=aa-intelligence&against=v4.3&edition=v5.0) · [SuperCLUE 期次对比](https://zhangmin.name/benchmark-explorer/#item=superclue-index&against=2024-12&edition=2026-11)
+
+| 按发布机构统计 | 独立基准 | 至少一类使用资料 | 数据许可或声明 | 运行或判分 | 费用依据 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 全球 | 355 | 180 | 102 | 115 | 8 |
+| 中国参与 | 118 | 74 | 50 | 42 | 3 |
+| 美国参与 | 179 | 99 | 47 | 76 | 4 |
+
+各列可以重叠，联合发布项目可以在多个地区出现。计入套件和分项后，共有 215 条资源附 231 条使用说明。每条只适用于注明的任务、语种和分区。“有许可资料”包括有待核对的上游条款和数据卡声明。只有明确列出适用条款及原文的分区才可能满足商业评测条件。请另查外部服务、代码和上游素材。
+
+### 如何核对候选
+
+- 输入“LongBench 美国政府报告摘要”可直接定位 GovReport。输入“HumanEval 仓库修复”显示 0 项。输入明确型号时，目录保留产品、厂商角色和任务要求。可通过“通义 DeepResearch 用过哪些中文评测”检查开发方报告，切换界面、分享和导出会保留证据范围。
+- 从国家专题进入使用资料，或打开“更多筛选”设定许可、运行环境和预算。运行要求须同时满足。只知道评分器可用 CPU 时，保留 CPU 推理为未核实。估算和实测历史仅供参考。8 条费用中 4 条只确认特定数据的零费用获取或申请条件，另 4 条是局部费用估算或历史观测，尚无可用于保证整次评测费用的报价。
+- 预算要求相同的币种、计费单位和边界。零费用需要单独依据。缺少证据时显示完全匹配 0 项，并列出仍需核对的候选。无效的共享筛选值保留为待核对条件。手动移除条件后才能扩大范围。
+- [DeepResearch Bench II 原始任务文件](https://github.com/imlrz/DeepResearch-Bench-II/blob/ca2d511449646318535fd88c00790f4e85f18a7f/tasks_and_rubrics.jsonl)中 129 题标为 CC BY，另有 1 题 CC0、2 题 CC BY-NC。按[项目的排除说明](https://github.com/imlrz/DeepResearch-Bench-II/blob/ca2d511449646318535fd88c00790f4e85f18a7f/README.md)再剔除 112 和 114 后，CC BY 与 CC0 子集共 128 题，中文 66 题、英文 62 题。请单独报告这个子集的成绩。
+
+### 指数与期次
+
+[Artificial Analysis 的历史方法](https://artificialanalysis.ai/methodology/intelligence-benchmarking#version-history)整理成 15 个记录，包括合并披露的 v1.0–1.3。[SuperCLUE](https://www.superclueai.com/generalpage)记录 20 个期次的可见栏目。各自可以任意选两期、交换方向、分享及导出。与权重同时显示适用范围和裁判条件。相同标题不保证题目或协议一致，资料不全时保留待核实状态。只有一份方法记录的指数仅展示已有版本。
+
+本机订阅会比较历史成分、权重和方法记录。只改使用资料的核验日不会引发使用条件提醒。浏览器保存和公开 RSS 分开，站点不收集订阅人身份。
+
 ## 2026-12-16 公开目录第二轮复核
 
 目录共 515 条资源，覆盖 14 个领域。355 个独立基准、60 个套件、13 个单列任务或版本、5 个指数、73 张榜单及 9 个平台分开计数。榜单保留有来源的历史结果。公开站不包含内部资产。
@@ -19,7 +44,9 @@
 | 本轮中国机构参与 | 85 | 74 | 69 | 11 | 83 | 85 |
 | 本轮美国机构参与 | 86 | 68 | 62 | 11 | 84 | 86 |
 
-**“有维护结论”包含有范围限定的判断。** 例如，“固定分区”表示可以核对指定的评测对象和范围，项目后续是否持续维护仍需另查。只关心使用风险时可查看[待复核条目](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=unresolved)。本轮 189 项中有 18 项同时涉及中美机构，按任一国家可找到，全球只计一次。\n\n各列为符合条件的基准数量。21 个项目同时有中美机构参与。“开发方披露”涵盖企业和研究团队对自研系统的公开评测。第三方评测包括其他团队公布的对照结果，不能据此认定开发方送评或采用。部分证据只覆盖历史版本或特定子集。开发方和第三方可以覆盖同一项，未核实的采用不作负面结论。对比两次目录时按项目 ID 匹配，机构署名补录会影响地区分母。下方 12 月 15 日的两次统计保留作历史对照。
+**“有维护结论”包含有范围限定的判断。** 例如，“固定分区”表示可以核对指定的评测对象和范围，项目后续是否持续维护仍需另查。只关心使用风险时可查看[待复核条目](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=unresolved)。本轮 189 项中有 18 项同时涉及中美机构，按任一国家可找到，全球只计一次。
+
+各列为符合条件的基准数量。21 个项目同时有中美机构参与。“开发方披露”涵盖企业和研究团队对自研系统的公开评测。第三方评测包括其他团队公布的对照结果，不能据此认定开发方送评或采用。部分证据只覆盖历史版本或特定子集。开发方和第三方可以覆盖同一项，未核实的采用不作负面结论。对比两次目录时按项目 ID 匹配，机构署名补录会影响地区分母。下方 12 月 15 日的两次统计保留作历史对照。
 
 ### 获取和运行
 
@@ -65,7 +92,7 @@
 
 56 个有解检索样例均在前五命中，10 个无解样例均正确报空。按既有字段检查，123/355 项完整，约 34.6%，低于建议的 95%。剔除标识属于项目、工具或运行环境的记录后为 103 项。仍有 192 项缺版本标识、40 项缺明确维护结论、86 项缺实质更新日期，缺口有重叠。没有真人试用数据。
 
-在仓库根目录运行以下命令。第一条输出覆盖统计。第二条在新目录中生成 UTF-8 CSV 和统计 JSON。此次共八份 CSV，含本轮 2 项使用条件、189 项维护及仍需复核的 34 项。请在公开目录外保存报表，脚本会拒绝覆盖已有的同名文件。
+在仓库根目录运行以下命令。第一条输出覆盖统计。第二条在新目录中生成 UTF-8 CSV 和统计 JSON。当前共九份 CSV，含使用资料明细及本轮 2 项使用条件、189 项维护及仍需复核的 34 项。请在公开目录外保存报表，脚本会拒绝覆盖已有的同名文件。
 
 ```sh
 node scripts/benchmark-coverage.mjs
@@ -81,9 +108,12 @@ node scripts/benchmark-coverage.mjs --out ../benchmark-review-2026-12-16
 ```sh
 python3 scripts/benchmark-sources.py followbench we-math mathqa
 python3 scripts/benchmark-sources.py > ../benchmark-files.json
+python3 scripts/benchmark-sources.py --usage > ../benchmark-usage.json
 ```
 
-完整执行核对 FollowBench、We-Math、IllusionBench、COLD、MathQA、LoCoMo、EntailmentBank、HANS、NorQuAD 和 CaseHOLD。若有文件被移除、服务器不支持部分读取或差异不符合记录，命令返回非零状态。工具会读取这些资源的公开文件，请先了解各项目的使用条款。
+默认逐项核对 DeepResearch Bench II、FollowBench、We-Math、IllusionBench、COLD、MathQA、LoCoMo、EntailmentBank、HANS、NorQuAD 和 CaseHOLD。若有文件被移除、服务器不支持部分读取或差异不符合记录，命令返回非零状态。工具会读取这些资源的公开文件，请先了解各项目的使用条款。
+
+`--usage` 单独执行，需要 Node.js 读取目录。此次 343 条保留片段的引用对应 296 个地址。脚本核对固定提交下 275 份文件的内容和 197 处行号范围，输出 SHA-256。另列 21 个入口供人工核对。链接可访问和行号有效仅表明资料位置可追溯。语义、授权和可运行性仍需逐条判断。
 
 ## 内容维护
 

@@ -2,7 +2,8 @@
 """Check file-level claims against pinned public sources without running models.
 
 Requires Python 3.9+ and curl. Only reads named files and the IllusionBench ZIP
-directory. No evaluation examples or credentials are written into the repo.
+directory. The optional usage check reads public citations discovered with Node.
+No evaluation examples or credentials are written into the repo.
 """
 import argparse
 import csv
@@ -198,24 +199,102 @@ def casehold(read):
     return {"sizes": list(map(len, (train, val, test))), "adjacent_edges_equal": True, "train_test_overlap": 0}
 
 
-CHECKS = {"followbench": followbench, "we-math": wemath, "illusionbench": illu, "cold": cold,
+def deepresearch_licenses(read):
+    root = RAW + "imlrz/DeepResearch-Bench-II/ca2d511449646318535fd88c00790f4e85f18a7f/"
+    tasks = [json.loads(line) for line in read(root + "tasks_and_rubrics.jsonl").splitlines() if line]
+    metadata = {x["idx"]: (x["language"], x["license"]) for x in tasks}
+    require(len(tasks) == len(metadata) == 132, "Task count or IDs changed")
+    counts = Counter(metadata.values())
+    require(counts == {("zh", "CC BY 4.0"): 65, ("en", "CC BY 4.0"): 64,
+                       ("zh", "CC0"): 1, ("en", "CC BY-NC 4.0"): 2}, "License distribution changed")
+    require({k for k, v in metadata.items() if v[1] == "CC BY-NC 4.0"} == {26, 110}, "NC IDs changed")
+    require(metadata[119] == ("zh", "CC0"), "CC0 task changed")
+    require(b"Tasks 112 and 114 are temporarily excluded" in read(root + "README.md"),
+            "Review current leaderboard exclusions")
+    require(all(metadata[k] == ("en", "CC BY 4.0") for k in (112, 114)), "Check scoring exclusions")
+    subset = Counter(lang for k, (lang, license_name) in metadata.items()
+                     if license_name in {"CC BY 4.0", "CC0"} and k not in {112, 114})
+    require(subset == {"zh": 66, "en": 62}, "Check language and license subset")
+    return {"languages_and_licenses": {" / ".join(k): v for k, v in sorted(counts.items())},
+            "by_or_cc0_after_leaderboard_exclusions": dict(subset),
+            "nc_ids": [26, 110], "cc0_ids": [119], "excluded_from_scoring": [112, 114]}
+
+
+CHECKS = {"deepresearch-bench-ii": deepresearch_licenses, "followbench": followbench, "we-math": wemath, "illusionbench": illu, "cold": cold,
           "mathqa": mathqa, "locomo": locomo, "entailmentbank": entailmentbank, "hans": hans,
           "norquad": norquad, "casehold": casehold}
+
+
+def usage_files(read):
+    """Check the target files and line anchors. Interpretation stays with the reviewer."""
+    app = Path(__file__).resolve().parents[1] / 'public' / 'benchmark-explorer'
+    source = """
+        import { records } from './catalog.js'
+        console.log(JSON.stringify(records.filter(r => r.paths.length).map(r=>[r.id,r.paths])))
+    """
+    entries = json.loads(subprocess.check_output(
+        ["node", "--input-type=module", "-e", source], cwd=app))
+    refs = {}
+    for key, paths in entries:
+        for path in paths:
+            for field in ("license", "runtime", "price"):
+                claim = path.get(field, {})
+                for link in ("url", "extra", "terms"):
+                    url = claim.get(link)
+                    if url:
+                        refs.setdefault(url, set()).add(key + "." + field)
+    pinned = {}
+    external = {}
+    for url, labels in sorted(refs.items()):
+        match = re.fullmatch(
+            r"https://(github\.com|huggingface\.co/datasets)/([^/?#]+/[^/?#]+)/blob/"
+            r"([0-9a-f]{40})/([^?#]+)(?:#L([1-9][0-9]*)(?:-L([1-9][0-9]*))?)?", url)
+        if not match:
+            external[url] = sorted(labels)
+            continue
+        host, repo, sha, path, first, last = match.groups()
+        require(".." not in path.split("/"), f"Invalid pinned path in {url}")
+        raw = (RAW + repo + "/" if host == "github.com" else HF + repo + "/raw/") + sha + "/" + path
+        pinned.setdefault(raw, []).append((url, first, last, sorted(labels)))
+    require(pinned, "Expected fixed file references in the public usage records")
+    excerpts = {}
+    for raw, targets in pinned.items():
+        data = read(raw)
+        require(data.strip() and not data.lstrip().lower().startswith(
+            (b"<!doctype html", b"<html", b"404:", b"bad gateway")), f"Bad source file: {raw}")
+        lines = data.splitlines()
+        for url, first, last, labels in targets:
+            if not first:
+                continue
+            a, b = int(first), int(last or first)
+            require(1 <= a <= b <= len(lines), f"Range out of bounds {labels}: {url}")
+            block = b"\n".join(lines[a - 1:b])
+            require(block.strip(), f"Blank range {labels}: {url}")
+            excerpts[url] = {"fields": labels, "sha256": hashlib.sha256(block).hexdigest()}
+    return {
+        "entries": len(entries), "profiles": sum(len(p) for _, p in entries),
+        "links": len(refs), "pinned_files": len(pinned), "line_ranges": len(excerpts),
+        "other_links": len(external), "anchors": excerpts, "review_separately": external,
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, help="Optional local cache, keep outside public site")
+    parser.add_argument("--usage", action="store_true",
+                        help="Check only pinned license, runtime and price citations (requires Node.js)")
     parser.add_argument("checks", nargs="*", help="Choose IDs or run all. " + ", ".join(CHECKS))
     args = parser.parse_args()
-    names = args.checks or list(CHECKS)
+    if args.usage and args.checks:
+        parser.error("Run --usage separately from named dataset checks")
+    names = [] if args.usage else (args.checks or list(CHECKS))
     if not set(names).issubset(CHECKS):
         parser.error("Unknown check. Available IDs: " + ", ".join(CHECKS))
     with tempfile.TemporaryDirectory() as tmp:
         cache = args.cache or Path(tmp)
         cache.mkdir(exist_ok=True, parents=True)
         files = Files(cache)
-        report = {}
+        report = {'usage': usage_files(files.read)} if args.usage else {}
         for name in names:
             report[name] = CHECKS[name](files.read)
         print(json.dumps({"checks": report, "sources": files.sources}, indent=2))

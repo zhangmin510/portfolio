@@ -45,7 +45,18 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1216r2'
+} from './catalog.js?v=1216r3'
+import {
+  conditionLabels,
+  conditionOptions,
+  conditionKeys,
+  costLabel,
+  budgetEntry,
+  eligiblePaths,
+} from './conditions.js'
+import { editionPair, startPair } from './edition-compare.js'
+import { editionView } from './edition-view.js'
+import { usageView } from './conditions-view.js'
 import { icon, mark } from './icons.js'
 const $ = (s) => document.querySelector(s),
   modal = $('#modal'),
@@ -83,6 +94,7 @@ let q = '',
   popup = '',
   focusCountry = '',
   chosenEdition = '',
+  against = '',
   toastTimer
 const t = (zh, eng) => (en ? eng : zh)
 const tr = (a) => (Array.isArray(a) ? a[+en] || a[0] : a)
@@ -102,11 +114,14 @@ const label = {
   role: ['采用证据', 'Evidence'],
   user: ['模型或产品', 'Model or product'],
   by: ['评测方', 'Evaluator'],
+  ...conditionLabels,
+  named: ['指定条目', 'Named resource'],
   ...dimensions,
   org: ['发布机构', 'Publisher'],
 }
 const menus = {
   ...facets,
+  ...conditionOptions,
   targetType: kind,
   domains,
   tasks: topics,
@@ -142,7 +157,17 @@ const linkNames = {
   results: ['结果', 'Results'],
 }
 const val = (k, v) =>
-  h(tr(k === 'picked' ? byId.get(v)?.name : menus[k] && Object.hasOwn(menus[k], v) ? menus[k][v] : v))
+  k === 'budget' && budgetEntry(v)
+    ? h(costLabel(budgetEntry(v), en))
+    : h(
+        tr(
+          k === 'picked' || k === 'named'
+            ? byId.get(v)?.name
+            : menus[k] && Object.hasOwn(menus[k], v)
+              ? menus[k][v]
+              : v,
+        ),
+      )
 const names = (k, vs) => vs.map((x) => val(k, x)).join(en ? ', ' : '、') || unk()
 const btn = (act, v, txt, cls = '', title = '') =>
   `<button type="button" data-a="${act}" data-v="${h(v)}" class="${cls}"${title ? ` aria-label="${h(title)}" title="${h(title)}"` : ''}>${txt}</button>`
@@ -153,13 +178,27 @@ const extLinks = (r) =>
     .filter(([k]) => k !== 'submit' || !r.access.some((s) => ['closed', 'paused'].includes(s)))
     .map(([k, url]) => out(url, tr(linkNames[k] || k), 'outline'))
     .join('')
+const usageUI = usageView({ h, t, tr, out, btn, names, label, icon, results })
+const editionUI = editionView({ h, t, tr, icon, btn, out, byId })
+const selectedPair = () => editionPair(editions[detail], against, chosenEdition)
+const pairButton = (r, version = '') =>
+  editions[r.id]?.length > 1
+    ? btn(
+        'edition-pair',
+        r.id + '|' + version,
+        icon('compare', 15) + t('比较版本', 'Compare editions'),
+        'outline',
+      )
+    : ''
+let selectedUse,
+  reportQuery = {}
 const optionCache = new Map()
 const options = (k) => {
   if (!optionCache.has(k)) optionCache.set(k, valuesFor(k))
   return optionCache.get(k)
 }
 const valuesFor = (k) => {
-  if (k === 'picked') return records.map((r) => r.id)
+  if (k === 'picked' || k === 'named') return records.map((r) => r.id)
   if (k === 'targetType') return Object.keys(kind)
   const vals = unique(
     records.flatMap((r) =>
@@ -206,6 +245,7 @@ function hash() {
     if (v) p.set('v', v)
     const snap = byId.get(detail)?.snapshotRef
     if (snap) p.set('ref', snap.ref)
+    if (popup === 'edition-diff' && selectedPair()) p.set('against', against)
     if (editions[detail]?.some((v) => v.version === chosenEdition)) p.set('edition', chosenEdition)
   }
   return p.size ? '#' + p : ''
@@ -215,16 +255,25 @@ function read() {
   tab = ['bench', 'board', 'index', 'platform', 'saved'].includes(p.get('tab')) ? p.get('tab') : 'all'
   q = (p.get('q') || '').slice(0, 180)
   filters = {}
+  // A stale or malformed shared condition must never broaden the result set.
+  const unavailable = []
+  if (p.get('q')?.length > 180) unavailable.push('q · …' + p.get('q').slice(180, 335))
   for (const k in label) {
-    const selected = unique(p.getAll(k)).filter((v) => options(k).includes(v))
-    if (selected.length) filters[k] = selected
+    for (const v of unique(p.getAll(k))) {
+      const valid =
+        k === 'budget' ? budgetEntry(v) : k === 'pending' ? v && v.length <= 180 : options(k).includes(v)
+      if (valid) (filters[k] ??= []).push(v)
+      else unavailable.push(k + ' · ' + (v || '–').slice(0, 150))
+    }
   }
+  if (unavailable.length) filters.pending = unique([...(filters.pending || []), ...unavailable])
   skip = (p.get('skip') || '').split(',').filter((k) => Object.hasOwn(label, k))
   sort = Object.hasOwn(sortNames, p.get('sort')) ? p.get('sort') : ''
   cards = p.get('view') === 'grid'
   compare = unique((p.get('compare') || '').split(',').filter((x) => byId.has(x))).slice(0, 4)
   detail = byId.has(p.get('item')) ? p.get('item') : ''
   chosenEdition = editions[detail]?.find((x) => x.version === p.get('edition'))?.version || ''
+  against = editionPair(editions[detail], p.get('against'), chosenEdition) ? p.get('against') : ''
   if (organizations.some((o) => o.name === p.get('organization'))) {
     company = p.get('organization')
     roleChoice = Object.hasOwn(roles, p.get('orgRole')) ? p.get('orgRole') : ''
@@ -233,9 +282,11 @@ function read() {
   }
   focusCountry = options('country').includes(p.get('topic')) ? p.get('topic') : ''
   popup = detail
-    ? p.get('panel') === 'boards' && records.some((x) => x.type === 'board' && x.related?.includes(detail))
-      ? 'boards'
-      : 'detail'
+    ? against
+      ? 'edition-diff'
+      : p.get('panel') === 'boards' && records.some((x) => x.type === 'board' && x.related?.includes(detail))
+        ? 'boards'
+        : 'detail'
     : p.get('panel') === 'compare' && compare.length
       ? 'compare'
       : focusCountry
@@ -416,7 +467,7 @@ function resourcePanel(r) {
 }
 function versionPanel(r) {
   const versions = editions[r.id] || []
-  const partTitle = (p) => h(byId.get(p.id)?.name || p.name || p.id)
+  const partTitle = (p) => h(tr(p.label) || p.name || byId.get(p.id)?.name || p.id)
   const rev = membership(editions, r.id).filter(
     ({ index, v }) => index !== 'aa-search' && v.version !== byId.get(index)?.version,
   )
@@ -439,16 +490,19 @@ function versionPanel(r) {
       const names = (a) => a.map(partTitle).join(' · ')
       const changes = delta
         ? [
-            delta.added.length ? t('新增', 'Added') + ' · ' + names(delta.added) : '',
-            delta.removed.length ? t('移除', 'Removed') + ' · ' + names(delta.removed) : '',
+            delta.added.length ? t('本期单列', 'Only in this edition') + ' · ' + names(delta.added) : '',
+            delta.removed.length
+              ? t('仅前一期列出', 'Only in the previous edition') + ' · ' + names(delta.removed)
+              : '',
+            ...delta.revised.map(({ left, right }) => partTitle(left) + ' → ' + partTitle(right)),
             ...delta.changed.map((p) => partTitle(p) + ' · ' + h(p.previous) + ' → ' + h(p.weight)),
           ]
             .filter(Boolean)
             .join('<br>')
         : ''
       return `<details class="guide" data-edition="${h(v.version)}" ${(chosenEdition ? v.version === chosenEdition : i === 0) ? 'open' : ''}><summary>${h(v.version)} ${h(v.date)}</summary>
- <p>${proofNote(v.summary, v.url)}</p><div class="chips">${btn('edition-share', v.version, icon('link', 14) + t('复制此版本链接', 'Copy edition link'), 'outline')}</div>${changes ? `<div class="part"><strong>${t('相比', 'Compared with')} ${h(prev.version)}</strong><p>${changes}</p></div>` : ''}
- ${(v.parts || []).map((p) => `<div class="part"><div>${byId.has(p.id) ? ref(byId.get(p.id)) : partTitle(p)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')}</details>`
+ <p>${proofNote(v.summary, v.url)}</p><div class="chips">${pairButton(r, v.version)}${btn('edition-share', v.version, icon('link', 14) + t('复制此版本链接', 'Copy edition link'), 'outline')}</div>${changes ? `<div class="part"><strong>${t('相比', 'Compared with')} ${h(prev.version)}</strong><p>${changes}</p></div>` : ''}
+ ${(v.parts || []).map((p) => `<div class="part"><div>${byId.has(p.id) ? partRef(p) : partTitle(p)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')}</details>`
     })
     .join('')
   return section(t('版本差异', 'Edition changes'), history) + reverse
@@ -539,6 +593,7 @@ function header() {
       ['美国政府报告摘要', 'U.S. government reports'],
       ['代码仓库修复', 'Repository repair'],
       ['多模态理解', 'Multimodal'],
+      ['可商用网页搜索', 'Web search for commercial use'],
     ]
       .map((a) => btn('sample', tr(a), tr(a)))
       .join('')
@@ -577,7 +632,11 @@ function searchOptions() {
     )
     el.hidden = !!term && !text.includes(term)
   }
-  for (const group of modal.querySelectorAll('.filter-group'))
+  const budget = $('#budget-form')?.closest('.filter-group')
+  if (budget)
+    budget.hidden =
+      !!term && !normal([budget.textContent, ...label.budget, '费用 cost budget'].join(' ')).includes(term)
+  for (const group of modal.querySelectorAll('.filter-group:not(.amount-group)'))
     group.hidden = !group.querySelector('button:not([hidden])')
 }
 document.addEventListener('input', (e) => {
@@ -587,7 +646,9 @@ function filterList(keys) {
   return keys
     .map(
       (k) =>
-        `<section class="filter-group"><h3>${tr(label[k])}</h3><div class="chips">${options(k)
+        `<section class="filter-group"><h3>${tr(label[k])}${k === 'runtime' ? t(' · 同时满足', ' · match all') : ''}</h3><div class="chips">${options(
+          k,
+        )
           .map((v) => btn('filter', k + '|' + v, val(k, v), filters[k]?.includes(v) ? 'on' : ''))
           .join('')}</div></section>`,
     )
@@ -596,15 +657,44 @@ function filterList(keys) {
 function controls(rows) {
   const spec = intent(q),
     cs = []
+  const chipValue = (k, vs, mode = 'hard') => {
+    const hint = spec.hints?.[mode + k]
+    return hint && vs.length > 1 ? h(hint.join(' / ')) : names(k, vs)
+  }
   for (const [k, vs] of Object.entries(filters))
     for (const v of vs)
       cs.push(btn('filter', k + '|' + v, tr(label[k]) + ' · ' + val(k, v) + icon('cross', 14), 'chip'))
   for (const [k, vs] of Object.entries(spec.hard))
     if (!skip.includes(k))
-      cs.push(btn('skip', k, tr(label[k]) + ' · ' + names(k, vs) + icon('cross', 14), 'chip'))
+      cs.push(
+        btn(
+          'skip',
+          k,
+          (filters[k] ? t('查询 · ', 'Query · ') : '') +
+            tr(label[k]) +
+            ' · ' +
+            chipValue(k, vs) +
+            icon('cross', 14),
+          'chip',
+        ),
+      )
   for (const [k, vs] of Object.entries(spec.pref))
     if (!skip.includes(k))
-      cs.push(btn('skip', k, t('优先', 'Prefer') + ' · ' + names(k, vs) + icon('cross', 14), 'chip'))
+      cs.push(
+        btn('skip', k, t('优先', 'Prefer') + ' · ' + chipValue(k, vs, 'pref') + icon('cross', 14), 'chip'),
+      )
+  for (const k of unique(skip)) {
+    const vs = spec.hard[k] || spec.pref[k]
+    if (vs)
+      cs.push(
+        btn(
+          'unskip',
+          k,
+          t('恢复', 'Restore') + ' · ' + chipValue(k, vs, spec.hard[k] ? 'hard' : 'pref'),
+          'chip removed',
+        ),
+      )
+  }
   if (!skip.includes('tasks') && emphasis[spec.hard.tasks?.[0]])
     cs.push(`<span class="reason">${tr(emphasis[spec.hard.tasks[0]])}</span>`)
   const quick = ['country', 'langs', 'region', 'access', 'status']
@@ -644,6 +734,7 @@ function controls(rows) {
    .join('')}
  ${btn('more', '', icon('filter', 16) + t('更多筛选', 'Filters'), 'outline')}</div>
  ${cs.length || q ? `<div class="chips activechips">${cs.join('')}${btn('preset', '', icon('star', 14) + t('保存筛选', 'Save view'), 'bare')}${btn('reset', '', t('清空', 'Clear'), 'bare')}</div>` : ''}
+ ${rows.length ? usageUI.guidance(selectedUse) : ''}
  ${amb ? `<div class="chips branches">${t('你想查找', 'Choose a scope')} ${['country', 'region'].map((k) => btn('scope', k + '|' + amb, val(k, amb) + ' · ' + tr(label[k]), 'outline')).join('')}</div>` : ''}
  ${subtopics.length ? `<div class="chips branches">${(isSearch ? Object.keys(topics).filter((x) => subtopics.includes(x)) : subtopics).map((v) => btn('filter', 'tasks|' + v, val('tasks', v), filters.tasks?.includes(v) ? 'on' : '')).join('')}</div>` : ''}
  ${tab === 'saved' ? `<div class="chips branches">${btn('watchlist', '', t('我的订阅', 'Following') + ' · ' + following().length + (waiting().length ? ' (' + waiting().length + ')' : ''), 'outline')}${btn('coverage', '', t('检查候选覆盖', 'Check coverage'), 'outline')}</div><div class="presets"><b>${t('本机保存的筛选', 'Saved views on this device')}</b>${presets.length ? presets.map((p, i) => `<div>${btn('restore', i, h(p.name))}${btn('forget', i, icon('cross'), 'bare', t('删除', 'Remove'))}</div>`).join('') : t('搜索后可保存当前条件。', 'Save a view after searching.')}</div>` : ''}
@@ -682,12 +773,29 @@ function pickButton(r, full = false) {
     t('对比', 'Compare') + ' ' + r.name,
   )
 }
+const reverseLink = (k, v) => btn('reverse', k + '|' + v, h(v) + icon('arrow', 14), 'reverse')
+function adoptionPanel(r) {
+  if (!r.uses.length) return `<p>${t('未核实采用记录。', 'No adoption evidence verified yet.')}</p>`
+  const matches = evidence(r, filters, reportQuery)
+  const others = r.uses.filter((u) => !matches.includes(u))
+  const renderEvidence = (
+    u,
+  ) => `<div class="evidence"><div><strong>${tr(role[u.kind])}</strong> · ${reverseLink('user', u.name)} ${h(u.version)} </div>
+ <small>${systemType(u) ? val('objectType', systemType(u)) + ' · ' : ''}${h(u.by)} · ${h(reportDate(u))} · ${t('基准版本', 'Benchmark version')} ${h(u.benchmarkVersion || unk())}</small><p>${h(tr(u.note))}</p>${out(u.url, t('原始记录', 'Original record'))}</div>`
+  if (!others.length) return matches.map(renderEvidence).join('')
+  const status = matches.length
+    ? t('符合当前条件的记录', 'Matching reports') + ' · ' + matches.length
+    : t('未核实符合当前条件的记录。', 'No reports verified for these criteria.')
+  return `<p class="matches-summary">${status}</p>${matches.map(renderEvidence).join('')}
+    <details class="guide"><summary>${t('其他公开记录', 'Other published reports')} · ${others.length}</summary>
+    ${others.map(renderEvidence).join('')}</details>`
+}
 function usage(r) {
-  const u = evidence(r, filters)
+  const u = evidence(r, filters, reportQuery)
   if (!u.length) return `<span class="muted">${fallback()}</span>`
   return `<span class="rep">${h(u[0].name)}</span><small>${['vendor', 'third', 'submission']
-    .filter((k) => countUses(r, filters, k))
-    .map((k) => tr(role[k]) + ' ' + countUses(r, filters, k))
+    .filter((k) => countUses(r, filters, k, reportQuery))
+    .map((k) => tr(role[k]) + ' ' + countUses(r, filters, k, reportQuery))
     .join(' · ')}</small>`
 }
 function row(r) {
@@ -703,7 +811,7 @@ function row(r) {
       ? out(r.links.board, t('查看榜单', 'View board'), 'boardlink')
       : ''
   return `<article data-id="${r.id}">
- <div class="identity">${mark(r)}<div><h3>${btn('detail', r.id, h(r.name))}${r.type === 'suite' ? `<em>${tr(kind.suite)}</em>` : recordKind(r) === 'edition' ? `<em>${t('分项', 'Variant')}</em>` : ''}</h3><p>${h(tr(r.desc))}</p>${next}</div></div>
+ <div class="identity">${mark(r)}<div><h3>${btn('detail', r.id, h(r.name))}${r.type === 'suite' ? `<em>${tr(kind.suite)}</em>` : recordKind(r) === 'edition' ? `<em>${t('分项', 'Variant')}</em>` : ''}</h3><p>${h(tr(r.desc))}</p>${usageUI.pathSummary(r, selectedUse)}${next}${editions[r.id]?.length > 1 ? btn('edition-pair', r.id + '|', icon('compare', 13) + t('比较版本', 'Compare editions') + ' · ' + editions[r.id].length, 'boardlink edition-quick') : ''}</div></div>
  <div class="language"><span>${r.langs.length > 3 ? names('langs', r.langs.slice(0, 2)) + '…' : languagesFor(r)}</span><small>${scopedPrefix(r)}${h(r.version || r.partition || (r.country.length > 1 ? r.country.slice(0, 3).join(' · ') : r.country.map((x) => tr(regions[x])).join('')) || unk())}</small></div>
  <div class="badges">${badges(r)}</div>
  <div class="maint" title="${h(tr(r.change))}">${maintenance(r)}</div>
@@ -713,14 +821,25 @@ function row(r) {
 function empty() {
   if (tab === 'saved' && !saved.length)
     return `<div class="empty">${icon('star', 30)}<h3>${t('暂无收藏', 'No saved items yet')}</h3><p>${t('点击条目右侧的书签，即可在这台设备上保存。', 'Bookmark an entry to save it on this device.')}</p>${btn('reset', '', t('浏览目录', 'Explore'), 'solid')}</div>`
-  const url = intent(q).unscorable
-  const alternatives = candidatesMissingOne(state(), intent(q).hard, results).map(
-    ({ type, k, items }) =>
-      `<div class="relax">${btn(type, k, t('移除', 'Remove') + ' ' + tr(label[k]) + ' · ' + items.length, 'outline')}<small>${items
-        .slice(0, 3)
-        .map((r) => h(r.name))
-        .join(' · ')}</small></div>`,
-  )
+  const spec = intent(q),
+    url = spec.unscorable
+  const alternatives = candidatesMissingOne(state(), spec.hard, results)
+    .filter(({ k }) => !selectedUse || conditionKeys.includes(k) || ['tasks', 'named'].includes(k))
+    .map(
+      ({ type, k, items }) =>
+        `<div class="relax">${btn(type, k, t('移除', 'Remove') + ' ' + tr(label[k]) + ' · ' + items.length, 'outline')}<small>${items
+          .slice(0, 3)
+          .map((r) => h(r.name))
+          .join(' · ')}</small></div>`,
+    )
+  if (selectedUse && !url)
+    return `<div class="empty constrained">
+    <h3>${t('完全匹配 0 项', '0 exact matches')}</h3>
+    ${usageUI.guidance(selectedUse, true)}
+    ${usageUI.alternatives(state(), spec)}
+    <div class="chips">${alternatives.join('')}${btn('more', '', icon('filter', 15) + t('调整筛选', 'Adjust filters'), 'outline')}</div>
+    <small>${t('可逐项移除上方条件，或点击“恢复”重新加入。', 'Remove a condition above or choose Restore to add it back.')}</small>
+  </div>`
   return `<div class="empty">${icon('search', 28)}<h3>${t('完全匹配 0 项', '0 exact matches')}</h3>
  <p>${url ? t('评估自有 URL 排序需要查询、候选链接及逐条相关性标注。固定语料重排和在线问答无法直接为这批链接判分。', 'Ranking your own URLs requires queries, candidate links and relevance labels. Fixed-corpus reranking and live QA cannot score those URLs directly.') : t('当前目录没有同时满足这些条件的条目。请核对关键词，或选择要移除的条件。', 'No entry meets all current conditions. Check the keywords or choose a constraint to remove.')}</p>
  <div class="chips">${alternatives.join('')}${url ? btn('alt-task', 'rerank', t('改看固定语料重排', 'Switch to fixed-corpus reranking'), 'outline') : ''}${btn('reset', '', t('重置条件', 'Start over'), 'outline')}</div></div>`
@@ -750,18 +869,23 @@ function section(title, body) {
   return `<section class="block"><h3>${title}</h3>${body}</section>`
 }
 const ref = (r) => btn('detail', r.id, h(r.name) + icon('right', 13), 'outline')
+const partRef = (p) => ref({ id: p.id, name: p.name || byId.get(p.id)?.name })
 const pair = (title, text) => `<div><dt>${title}</dt><dd>${text}</dd></div>`
 const proofNote = (text, url) => (text ? h(tr(text)) + ' ' + out(url, t('查看依据', 'Source')) : '')
 function serviceHistory(r) {
-  return (r.toolHistory || []).map((p) =>
-    `<p>${h(p.date)} · ${h(p.tool)} · ${proofNote(p.change, p.url)}</p>`,
-  ).join('')
+  return (r.toolHistory || [])
+    .map((p) => `<p>${h(p.date)} · ${h(p.tool)} · ${proofNote(p.change, p.url)}</p>`)
+    .join('')
 }
 function maintenanceScopeNote(r) {
   if (!r.maintenanceScope || r.maintenanceScope === 'project') return ''
-  const note = r.status === 'fixed'
-    ? t('可按出处锁定此范围，项目后续是否持续维护仍需另查。', 'This scope can be pinned for comparison. Ongoing project maintenance is not established.')
-    : t('该结论只适用于下述范围。', 'The finding applies only to this scope.')
+  const note =
+    r.status === 'fixed'
+      ? t(
+          '可按出处锁定此范围，项目后续是否持续维护仍需另查。',
+          'This scope can be pinned for comparison. Ongoing project maintenance is not established.',
+        )
+      : t('该结论只适用于下述范围。', 'The finding applies only to this scope.')
   return pair(t('结论范围', 'Scope'), tr(maintenanceScopes[r.maintenanceScope]) + ' · ' + note)
 }
 function detailsOfRevision(r) {
@@ -845,17 +969,17 @@ function detailView(r) {
         x.tasks.some((v) => r.tasks.includes(v) && !['qa', 'multilingual'].includes(v)),
     )
     .slice(0, 3)
-  const reverse = (k, v) => btn('reverse', k + '|' + v, h(v) + icon('arrow', 14), 'reverse')
   const locationParams = new URLSearchParams(location.hash.slice(1))
   const versions = locationParams.get('v')
   const snapRef = locationParams.get('ref')
   return `<div class="hero-detail">${mark(r)}<div><small>${tr(kind[recordKind(r)])} · ${scopedPrefix(r)}${h(r.version || t('版本未披露', 'No version stated'))}</small><h2>${h(r.name)}</h2></div></div>
+ ${(locationParams.has('against') && !selectedPair()) || (locationParams.has('edition') && !chosenEdition) ? `<p class="warn">${t('链接中的版本组合无法核实，请重新选择两版。', 'This edition selection is unavailable. Choose two editions to compare.')}</p>` : ''}
  ${versions && versions !== r.version ? `<p class="warn">${t('链接指定版本未收录，以下为现有版本。', 'The requested version is unavailable. Showing the catalog edition.')}</p>` : ''}
  ${snapRef && snapRef !== r.snapshotRef?.ref ? `<p class="warn">${t('分享链接中的快照与当前资料不同，请核对版本。', 'The shared snapshot differs from the current reference. Check the edition before comparing.')}</p>` : ''}
  <p>${h(tr(r.desc))}</p>
  <div class="chips">${badges(r)}</div>
- <div class="chips links">${extLinks(r)}</div>
- <dl>${pair(t('发布 / 运营', 'Publisher'), reverse('org', r.org) + ' · ' + names('country', r.country))}
+ <div class="chips links">${pairButton(r, chosenEdition)}${extLinks(r)}</div>
+ <dl>${pair(t('发布 / 运营', 'Publisher'), reverseLink('org', r.org) + ' · ' + names('country', r.country))}
  ${pair(tr(label.target), val('target', r.target))}
  ${pair(tr(label.langs), languagesFor(r))}
  ${pair(tr(label.region), names('region', r.region))}
@@ -871,24 +995,13 @@ function detailView(r) {
  ${r.accessNote ? pair(t('获取范围', 'Availability'), proofNote(r.accessNote, r.accessUrl)) : ''}
  ${(r.partitions || []).map((p) => pair(val('langs', p.lang), (p.region?.length ? names('region', p.region) + ' · ' : '') + badges(p))).join('')}
  ${pair(t('使用局限', 'Limitations'), h(tr(r.limit)))}</dl>
+ ${r.paths.length ? section(usageUI.heading(), usageUI.pathPanel(r, selectedUse ? eligiblePaths(r, selectedUse.filters, selectedUse.hard) : [])) : ''}
  ${resourcePanel(r)}
- ${r.parts?.length ? section(t('组成与权重', 'Components and weights'), r.parts.map((p) => `<div class="part"><div>${byId.has(p.id) ? ref(byId.get(p.id)) : h(p.name)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')) : ''}
+ ${r.parts?.length ? section(t('组成与权重', 'Components and weights'), r.parts.map((p) => `<div class="part"><div>${byId.has(p.id) ? partRef(p) : h(p.name)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')) : ''}
  ${section(t('维护与时间线', 'Maintenance and timeline'), `<dl>${pair(tr(label.status), tr(maintenanceLabel(r)))}${maintenanceScopeNote(r)}${r.maintenance ? pair(t('复核依据', 'Review evidence'), proofNote(r.maintenance, r.maintenanceUrl)) : ''}${pair(t('首次发布', 'Released'), r.releaseUrl ? out(r.releaseUrl, r.released) : r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), detailsOfRevision(r))}${r.toolHistory?.length ? pair(t('工具与服务', 'Tools and services'), serviceHistory(r)) : ''}${pair(t('目录核对', 'Catalog review'), (r.reviewedOn || '2026-12-15') + (r.reviewSource ? ' · ' + out(r.reviewSource, t('目录来源', 'Review source')) : ''))}</dl>`)}
  ${
    group(r) === 'bench'
-     ? section(
-         t('采用与第三方评测', 'Adoption and independent evaluation'),
-         r.uses.length
-           ? r.uses
-               .map(
-                 (
-                   u,
-                 ) => `<div class="evidence"><div><strong>${tr(role[u.kind])}</strong> · ${reverse('user', u.name)} ${h(u.version)} </div>
- <small>${systemType(u) ? val('objectType', systemType(u)) + ' · ' : ''}${h(u.by)} · ${h(reportDate(u))} · ${t('基准版本', 'Benchmark version')} ${h(u.benchmarkVersion || unk())}</small><p>${h(tr(u.note))}</p>${out(u.url, t('原始记录', 'Original record'))}</div>`,
-               )
-               .join('')
-           : `<p>${t('未核实采用记录。', 'No adoption evidence verified yet.')}</p>`,
-       )
+     ? section(t('采用与第三方评测', 'Adoption and independent evaluation'), adoptionPanel(r))
      : ''
  }
  ${r.references?.length ? section(t('补充来源', 'Additional sources'), '<div class="chips links">' + r.references.map((x) => out(x.url, tr(x.label))).join('') + '</div>') : ''}
@@ -924,6 +1037,9 @@ function compareView() {
       ? [[t('评测分区', 'Evaluation split'), (r) => (r.partition ? partitionLabel(r) : unk())]]
       : []),
     [t('判分口径', 'Scoring'), (r) => h(tr(r.metric))],
+    ...(entries.some((r) => r.paths.length)
+      ? [[usageUI.heading(), (r) => usageUI.pathPanel(r) || fallback()]]
+      : []),
     ...(entries.some((r) => r.availability?.length)
       ? [
           [
@@ -959,7 +1075,7 @@ function compareView() {
       tr(label.role),
       (r) =>
         usage(r) +
-        evidence(r, filters)
+        evidence(r, filters, reportQuery)
           .slice(0, 3)
           .map(
             (u) =>
@@ -1004,6 +1120,11 @@ function topicView() {
                   t('开发方公开采用', 'First-party reports'),
                   from.filter((r) => recordKind(r) === 'bench' && countUses(r)),
                 ],
+                ...Object.entries(conditionOptions.documented).map(([key, name]) => [
+                  key,
+                  tr(name),
+                  from.filter((r) => recordKind(r) === 'bench' && r.documented.includes(key)),
+                ]),
                 [
                   'independent',
                   t('第三方评测', 'Third-party results'),
@@ -1065,6 +1186,25 @@ function dialog() {
       saveButton(r) +
       pickButton(r, true) +
       btn('share', '', icon('link') + t('复制链接', 'Copy link'), 'solid')
+  } else if (popup === 'edition-diff' && selectedPair()) {
+    title = t('指数版本对比', 'Compare index editions')
+    body = editionUI.pairBody(r, editions[detail], selectedPair())
+    actions =
+      btn('back-edition', '', t('详情', 'Details'), 'bare', t('返回详情', 'Return to details')) +
+      btn(
+        'export-editions',
+        '',
+        t('导出', 'Export') + ' <span class="ed-format">Markdown</span>',
+        'outline',
+        t('导出 Markdown', 'Export Markdown'),
+      ) +
+      btn(
+        'share',
+        '',
+        icon('link', 15) + t('复制链接', 'Copy link'),
+        'solid',
+        t('复制对比链接', 'Copy comparison link'),
+      )
   } else if (popup === 'boards') {
     title = r.name + ' · ' + t('相关榜单', 'Leaderboards')
     body = records
@@ -1087,7 +1227,12 @@ function dialog() {
     title = t('筛选资源', 'Filter catalog')
     body =
       filterSearch() +
-      filterList(popup === 'domains' ? ['domains'] : Object.keys(label).filter((k) => k !== 'picked'))
+      (popup === 'domains'
+        ? filterList(['domains'])
+        : filterList(['documented', 'license', 'runtime', 'pricing']) +
+          usageUI.budgetForm(filters) +
+          filterList(['licenseName']) +
+          filterList(Object.keys(label).filter((k) => !['picked', 'named', ...conditionKeys].includes(k))))
     actions =
       btn('clearfilters', '', t('清空筛选', 'Clear filters'), 'bare') +
       btn('close', '', t('查看结果', 'Show results') + ' · ' + current().length, 'solid')
@@ -1150,6 +1295,14 @@ function dialog() {
           ),
         ],
         [
+          '许可、运行和预算',
+          'Licensing, runtime and budgets',
+          t(
+            '在更多筛选中选取已有资料或设定具体条件。运行要求须同时满足。CPU 判分和 CPU 推理分别核对。数据许可限所列范围。预算分别核对整次评测、判分与数据等费用，估算和历史开销仅供参考。',
+            'Open Filters to find documentation or set requirements. All runtime constraints must hold together. CPU grading alone leaves inference unverified. Data terms apply only to the listed material. Spending limits distinguish full runs, scoring and data fees. Estimates and historical costs are for reference.',
+          ),
+        ],
+        [
           '匹配度',
           'Order',
           t(
@@ -1203,6 +1356,9 @@ function render() {
   const nextView = JSON.stringify([tracked, resultKey, limits, en, cards, saved, compare, presets])
   if (viewKey !== nextView) {
     const rows = current()
+    const spec = intent(q)
+    reportQuery = Object.fromEntries(Object.entries(spec.hard).filter(([k]) => !skip.includes(k)))
+    selectedUse = usageUI.applied(state(), spec)
     $('#side').innerHTML = sidebar()
     $('#tools').innerHTML = controls(rows)
     $('#rows').innerHTML = listing(rows)
@@ -1256,6 +1412,7 @@ function markdownRecord(r) {
     labeled(t('不适用于', 'Limitations'), tr(r.limit)),
     labeled(t('使用条件', 'Requirements'), tr(r.requirements)),
     r.accessNote && cite(tr(r.accessNote), r.accessUrl),
+    ...r.paths.map((p) => usageUI.exportPath(p, cite)),
     ...r.availability.map(resource),
     labeled(
       t('维护', 'Maintenance'),
@@ -1272,7 +1429,7 @@ function markdownRecord(r) {
       labeled(t('工具与服务', 'Tools and services'), cite([p.date, p.tool, tr(p.change)].join(' · '), p.url)),
     ),
     labeled(t('待核实', 'To verify'), barriers(r)),
-    ...r.uses.map(
+    ...evidence(r, filters, reportQuery).map(
       (u) =>
         cite(
           [
@@ -1300,13 +1457,16 @@ function markdownRecord(r) {
 }
 function download() {
   const lines = compare.map((id) => markdownRecord(byId.get(id)))
+  saveMarkdown('benchmark-shortlist.md', `# Benchmark Explorer\n\n${location.href}\n\n` + lines.join('\n\n'))
+}
+function saveMarkdown(filename, content) {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(
-    new Blob([`# Benchmark Explorer\n\n${location.href}\n\n` + lines.join('\n\n')], {
+    new Blob([content], {
       type: 'text/markdown',
     }),
   )
-  a.download = 'benchmark-shortlist.md'
+  a.download = filename
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
@@ -1334,7 +1494,30 @@ input.oncompositionend = () => {
   push(true)
   render()
 }
+document.addEventListener('submit', (e) => {
+  if (e.target.id !== 'budget-form') return
+  e.preventDefault()
+  const { unit, currency, op, amount } = Object.fromEntries(new FormData(e.target))
+  const key = [unit, currency, op, amount].join(':')
+  if (!budgetEntry(key)) return
+  filters.budget = [key]
+  push()
+  render()
+})
 document.onchange = (e) => {
+  if (popup === 'edition-diff' && ['version-A', 'version-B'].includes(e.target.id)) {
+    const id = e.target.id
+    const value = e.target.value
+    const a = id === 'version-A' ? value : against
+    const b = id === 'version-B' ? value : chosenEdition
+    if (!editionPair(editions[detail], a, b)) return
+    against = a
+    chosenEdition = b
+    push()
+    dialog()
+    $('#' + id).focus({ preventScroll: true })
+    return
+  }
   if (e.target.id === 'sort') {
     sort = e.target.value
     push()
@@ -1355,7 +1538,8 @@ document.addEventListener('click', async (e) => {
     return
   }
   const { a, v } = el.dataset,
-    [k, x] = v.split('|')
+    [k, ...parts] = v.split('|'),
+    x = parts.join('|')
   const scroll = ['tab', 'reverse', 'sample', 'scope', 'restore', 'reset'].includes(a)
   switch (a) {
     case 'watch':
@@ -1444,6 +1628,9 @@ document.addEventListener('click', async (e) => {
     case 'view':
       cards = v === 'grid'
       break
+    case 'unskip':
+      skip = skip.filter((k) => k !== v)
+      break
     case 'skip':
       skip.push(v)
       break
@@ -1479,6 +1666,11 @@ document.addEventListener('click', async (e) => {
           tab = 'bench'
           filters.targetType = [k]
         }
+        if (Object.hasOwn(conditionOptions.documented, k)) {
+          tab = 'bench'
+          filters.targetType = ['bench']
+          filters.documented = [k]
+        }
         if (['revisions', 'vendors', 'independent'].includes(k)) {
           tab = 'bench'
           filters.targetType = ['bench']
@@ -1497,13 +1689,44 @@ document.addEventListener('click', async (e) => {
       reset()
       filters[k] = [x]
       break
+    case 'edition-pair': {
+      const pair = startPair(editions[k], x)
+      if (!pair) return
+      detail = k
+      against = pair.from
+      chosenEdition = pair.to
+      popup = 'edition-diff'
+      break
+    }
+    case 'back-edition':
+      against = ''
+      popup = 'detail'
+      break
+    case 'jump-edition': {
+      const target = $('#edition-' + v)
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'start' })
+      return
+    }
+    case 'swap-editions':
+      ;[against, chosenEdition] = [chosenEdition, against]
+      break
+    case 'export-editions': {
+      const r = byId.get(detail)
+      const url = new URL(location.href)
+      url.hash = new URLSearchParams({ item: detail, against, edition: chosenEdition }).toString()
+      saveMarkdown(r.id + '-editions.md', editionUI.exportPair(r, selectedPair(), url.href))
+      return
+    }
     case 'edition':
+      against = ''
       detail = k
       chosenEdition = x
       popup = 'detail'
       break
     case 'boards':
     case 'detail':
+      against = ''
       chosenEdition = ''
       detail = v
       popup = a
@@ -1587,6 +1810,7 @@ document.addEventListener('click', async (e) => {
   }
   push()
   render()
+  if (a === 'swap-editions') $('[data-a="swap-editions"]')?.focus({ preventScroll: true })
   if (scroll) window.scrollTo(0, 0)
 })
 function close() {

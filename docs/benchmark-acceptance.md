@@ -15,6 +15,18 @@ node_modules/.bin/vitest run scripts/benchmark-acceptance.test.mjs
 
 版本字段检查具名标识。 `node scripts/benchmark-coverage.mjs` 另外输出 `versionScope` 统计及不计项目、工具或环境标识的 `excludingImplementation`。两个结果都不验证题目和评分器能否完整复现。详见[目录复核说明](benchmark-explorer.md)。
 
+## 筛选、反查和指数回归
+
+以下自动测试独立于场景命中率和人工试用统计。
+
+```sh
+node_modules/.bin/vitest run scripts/benchmark-conditions.test.mjs scripts/benchmark-actors.test.mjs scripts/benchmark-editions.test.mjs
+```
+
+- 核对名称和任务冲突、明确型号、发布方与评测方、第三方记录及同一证据内的匹配。所有公开名称均与语言条件组合测试。
+- 核对数据许可范围、评分和推理依赖、设备组合、分区授权、费用边界与币种。带预算的无解查询需保留原条件，手动移除后才能计入候选。
+- 在同一指数内遍历 AA 的 15 条和 SuperCLUE 的 20 条记录，验证 295 对组合与 590 个有方向的比较。核对交换、缺失权重、证据及中英文导出。此项只检验目录所记录的差异，不验证官方成绩。
+
 ## 组织人工试用
 
 1. 用 `--tasks` 导出无答案任务单。安排不同地区的参与者使用中英文界面，交叉分配两种查询语言。记录实际使用的界面语言。地区由参与者自报。
