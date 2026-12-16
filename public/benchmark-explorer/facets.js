@@ -27,8 +27,21 @@ export const accessLevels = {
   partial: ['部分可得', 'Partial'],
   apply: ['申请', 'Request'],
   private: ['未公开', 'Not public'],
+  paused: ['已暂停', 'Paused'],
   closed: ['已关闭', 'Closed'],
   unknown: ['待核实', 'Unverified'],
+}
+export const maintenanceScopes = {
+  project: ['整个项目', 'Project'],
+  split: ['指定分区', 'Split'],
+  task: ['指定任务', 'Task'],
+  competition: ['竞赛或榜单测项', 'Challenge or board entry'],
+  data: ['数据文件', 'Data'],
+  method: ['评分协议', 'Protocol'],
+  release: ['指定版本', 'Release'],
+  tool: ['评测工具', 'Tool'],
+  access: ['获取渠道', 'Distribution'],
+  service: ['在线服务', 'Service'],
 }
 export const versionScopes = {
   tool: ['项目或工具版本', 'Project or tool release'],
@@ -47,6 +60,8 @@ export const facets = {
     snapshot: ['有可追溯快照', 'Traceable snapshot'],
     regional: ['有场景依据', 'Task region documented'],
     verified: ['有维护结论', 'Maintenance classified'],
+    scoped: ['结论限特定范围', 'Scope-specific finding'],
+    tools: ['有工具或服务变更记录', 'Tool or service history'],
     unresolved: ['维护未核实或待复核', 'Unresolved maintenance'],
     access: ['有获取条件说明', 'Access notes'],
     unconfirmed: ['获取待确认', 'Access unresolved'],
@@ -173,6 +188,8 @@ export function classify(r) {
       snapshot: r.snapshotRef,
       regional: r.regionNote,
       verified: r.maintenance && !['review', 'unknown'].includes(r.status),
+      scoped: r.maintenanceScope && r.maintenanceScope !== 'project',
+      tools: r.toolHistory?.length,
       unresolved: r.maintenance && ['review', 'unknown'].includes(r.status),
       access:
         r.accessNote ||

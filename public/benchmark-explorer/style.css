@@ -637,6 +637,7 @@ article small,
   background: #e6f1ff;
   color: #2b63af;
 }
+.badge.paused,
 .badge.partial,
 .badge.apply,
 .badge.private {
@@ -657,8 +658,8 @@ article small,
   background: #abb1bb;
   vertical-align: 2px;
 }
-.status.active:before,
-.status.fixed:before {
+.status.fixed:before { background: #537cba; }
+.status.active:before {
   background: #29af7c;
 }
 .status.review:before {
@@ -1661,6 +1662,7 @@ td a {
 .resource-levels .level-open {
   color: #08785f;
 }
+.resource-levels .level-paused,
 .resource-levels .level-closed,
 .resource-levels .level-private {
   color: #a63317;

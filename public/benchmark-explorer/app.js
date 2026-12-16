@@ -15,6 +15,7 @@ import {
   dimensions,
   facets,
   versionScopes,
+  maintenanceScopes,
   systemType,
   resourceTypes,
   accessLevels,
@@ -25,6 +26,7 @@ import {
   organizations,
   editions,
   recordKind,
+  maintenanceLabel,
   byId,
   types,
   kind,
@@ -112,7 +114,7 @@ const menus = {
   langs,
   region: regions,
   access: method,
-  status,
+  status: { ...status, fixed: ['稳定版本或固定范围', 'Stable release or fixed scope'] },
   target,
   role,
 }
@@ -148,7 +150,7 @@ const out = (url, text, cls = '') =>
   `<a class="${cls}" target="_blank" rel="noopener noreferrer" href="${h(url)}">${h(text)} ${icon('ext', 14)}</a>`
 const extLinks = (r) =>
   Object.entries(r.links)
-    .filter(([k]) => k !== 'submit' || !r.access.includes('closed'))
+    .filter(([k]) => k !== 'submit' || !r.access.some((s) => ['closed', 'paused'].includes(s)))
     .map(([k, url]) => out(url, tr(linkNames[k] || k), 'outline'))
     .join('')
 const optionCache = new Map()
@@ -461,6 +463,8 @@ function barriers(r) {
   const list = []
   if (r.proof.includes('unconfirmed')) list.push(t('当前获取方式', 'Current access'))
   if (['unknown', 'review'].includes(r.status)) list.push(t('维护情况', 'Maintenance'))
+  if (r.maintenanceScope && r.maintenanceScope !== 'project' && !['unknown', 'review'].includes(r.status))
+    list.push(t('项目整体维护情况', 'Project-wide maintenance'))
   if (!r.updated) list.push(t('最近实质更新', 'Last revision'))
   if (!r.uses.some((u) => u.kind === 'vendor')) list.push(t('开发方采用记录', 'Developer adoption evidence'))
   if (!r.version) list.push(t('版本号', 'Version'))
@@ -655,7 +659,7 @@ function badges(r) {
   return r.access.map((k) => `<span class="badge ${k}">${val('access', k)}</span>`).join('')
 }
 function maintenance(r) {
-  return `<span class="status ${r.status}" title="${h(tr(r.maintenance) || tr(r.change))}">${tr(status[r.status])}</span><small>${r.updated || t('更新未披露', 'No date disclosed')}</small>${r.updated && r.change ? `<small class="revision-note" title="${h(tr(r.change))}">${h(tr(r.change))}</small>` : ''}`
+  return `<span class="status ${r.status}" title="${h(tr(r.maintenance) || tr(r.change))}">${tr(maintenanceLabel(r))}</span><small>${r.updated || t('更新未披露', 'No date disclosed')}</small>${r.updated && r.change ? `<small class="revision-note" title="${h(tr(r.change))}">${h(tr(r.change))}</small>` : ''}`
 }
 function saveButton(r) {
   const on = saved.includes(r.id)
@@ -748,6 +752,18 @@ function section(title, body) {
 const ref = (r) => btn('detail', r.id, h(r.name) + icon('right', 13), 'outline')
 const pair = (title, text) => `<div><dt>${title}</dt><dd>${text}</dd></div>`
 const proofNote = (text, url) => (text ? h(tr(text)) + ' ' + out(url, t('查看依据', 'Source')) : '')
+function serviceHistory(r) {
+  return (r.toolHistory || []).map((p) =>
+    `<p>${h(p.date)} · ${h(p.tool)} · ${proofNote(p.change, p.url)}</p>`,
+  ).join('')
+}
+function maintenanceScopeNote(r) {
+  if (!r.maintenanceScope || r.maintenanceScope === 'project') return ''
+  const note = r.status === 'fixed'
+    ? t('可按出处锁定此范围，项目后续是否持续维护仍需另查。', 'This scope can be pinned for comparison. Ongoing project maintenance is not established.')
+    : t('该结论只适用于下述范围。', 'The finding applies only to this scope.')
+  return pair(t('结论范围', 'Scope'), tr(maintenanceScopes[r.maintenanceScope]) + ' · ' + note)
+}
 function detailsOfRevision(r) {
   const current = [
     r.updated || unk(),
@@ -857,7 +873,7 @@ function detailView(r) {
  ${pair(t('使用局限', 'Limitations'), h(tr(r.limit)))}</dl>
  ${resourcePanel(r)}
  ${r.parts?.length ? section(t('组成与权重', 'Components and weights'), r.parts.map((p) => `<div class="part"><div>${byId.has(p.id) ? ref(byId.get(p.id)) : h(p.name)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')) : ''}
- ${section(t('维护与时间线', 'Maintenance and timeline'), `<dl>${pair(tr(label.status), tr(status[r.status]))}${r.maintenance ? pair(t('复核依据', 'Review evidence'), proofNote(r.maintenance, r.maintenanceUrl)) : ''}${pair(t('首次发布', 'Released'), r.releaseUrl ? out(r.releaseUrl, r.released) : r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), detailsOfRevision(r))}${pair(t('目录核对', 'Catalog review'), (r.reviewedOn || '2026-12-15') + (r.reviewSource ? ' · ' + out(r.reviewSource, t('目录来源', 'Review source')) : ''))}</dl>`)}
+ ${section(t('维护与时间线', 'Maintenance and timeline'), `<dl>${pair(tr(label.status), tr(maintenanceLabel(r)))}${maintenanceScopeNote(r)}${r.maintenance ? pair(t('复核依据', 'Review evidence'), proofNote(r.maintenance, r.maintenanceUrl)) : ''}${pair(t('首次发布', 'Released'), r.releaseUrl ? out(r.releaseUrl, r.released) : r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), detailsOfRevision(r))}${r.toolHistory?.length ? pair(t('工具与服务', 'Tools and services'), serviceHistory(r)) : ''}${pair(t('目录核对', 'Catalog review'), (r.reviewedOn || '2026-12-15') + (r.reviewSource ? ' · ' + out(r.reviewSource, t('目录来源', 'Review source')) : ''))}</dl>`)}
  ${
    group(r) === 'bench'
      ? section(
@@ -932,11 +948,12 @@ function compareView() {
     [
       t('维护与更新', 'Maintenance'),
       (r) =>
-        tr(status[r.status]) +
+        tr(maintenanceLabel(r)) +
         '<p>' +
         detailsOfRevision(r) +
         '</p>' +
-        proofNote(r.maintenance, r.maintenanceUrl),
+        proofNote(r.maintenance, r.maintenanceUrl) +
+        serviceHistory(r),
     ],
     [
       tr(label.role),
@@ -1242,7 +1259,7 @@ function markdownRecord(r) {
     ...r.availability.map(resource),
     labeled(
       t('维护', 'Maintenance'),
-      [tr(status[r.status]), r.maintenance && cite(tr(r.maintenance), r.maintenanceUrl)]
+      [tr(maintenanceLabel(r)), r.maintenance && cite(tr(r.maintenance), r.maintenanceUrl)]
         .filter(Boolean)
         .join(' · '),
     ),
@@ -1251,6 +1268,9 @@ function markdownRecord(r) {
       r.updated ? cite(r.updated + ' · ' + tr(r.change), r.links.update) : unk(),
     ),
     ...olderRevisions(r).map((p) => cite(p.date + ' · ' + tr(p.change), p.url)),
+    ...(r.toolHistory || []).map((p) =>
+      labeled(t('工具与服务', 'Tools and services'), cite([p.date, p.tool, tr(p.change)].join(' · '), p.url)),
+    ),
     labeled(t('待核实', 'To verify'), barriers(r)),
     ...r.uses.map(
       (u) =>

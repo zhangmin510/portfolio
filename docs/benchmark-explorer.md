@@ -2,7 +2,7 @@
 
 [全球 AI 评测导航](https://zhangmin.name/benchmark-explorer/) 使用 [public/benchmark-explorer](../public/benchmark-explorer/) 中的原生 ES 模块，不依赖后端检索、外部字体或在线模型服务。网站首页和其他页面的导航从 `src/data/sites.json` 生成。
 
-## 2026-12-16 公开目录复核
+## 2026-12-16 公开目录第二轮复核
 
 目录共 515 条资源，覆盖 14 个领域。355 个独立基准、60 个套件、13 个单列任务或版本、5 个指数、73 张榜单及 9 个平台分开计数。榜单保留有来源的历史结果。公开站不包含内部资产。
 
@@ -10,23 +10,28 @@
 
 | 范围 | 基准 | 有维护结论 | 有实质更新日期 | 有版本标识 | 有开发方披露 | 有第三方评测 |
 |---|---:|---:|---:|---:|---:|---:|
-| 全球 | 355 | 160 | 267 | 159 | 269 | 355 |
-| 中国机构参与 | 118 | 30 | 100 | 29 | 102 | 118 |
-| 美国机构参与 | 179 | 92 | 136 | 89 | 163 | 179 |
-| 最初缺使用条件的项目 | 43 | 17 | 25 | 20 | 29 | 43 |
-| 最初缺维护结论的项目 | 337 | 148 | 253 | 147 | 255 | 337 |
+| 全球 | 355 | 315 | 269 | 163 | 310 | 355 |
+| 中国机构参与 | 118 | 104 | 100 | 29 | 112 | 118 |
+| 美国机构参与 | 179 | 160 | 139 | 92 | 171 | 179 |
+| 最初缺使用条件的项目 | 43 | 38 | 25 | 20 | 34 | 43 |
+| 最初缺维护结论的项目 | 337 | 303 | 255 | 151 | 296 | 337 |
+| 本轮核对维护 | 189 | 155 | 138 | 31 | 185 | 189 |
+| 本轮中国机构参与 | 85 | 74 | 69 | 11 | 83 | 85 |
+| 本轮美国机构参与 | 86 | 68 | 62 | 11 | 84 | 86 |
 
-各列为符合条件的基准数量。21 个项目同时有中美机构参与。“开发方披露”涵盖企业和研究团队对自研系统的公开评测。第三方评测包括其他团队公布的对照结果，不能据此认定开发方送评或采用。部分证据只覆盖历史版本或特定子集。开发方和第三方可以覆盖同一项，未核实的采用不作负面结论。对比两次目录时按项目 ID 匹配，机构署名补录会影响地区分母。下方 12 月 15 日的两次统计保留作历史对照。
+**“有维护结论”包含有范围限定的判断。** 例如，“固定分区”表示可以核对指定的评测对象和范围，项目后续是否持续维护仍需另查。只关心使用风险时可查看[待复核条目](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=unresolved)。本轮 189 项中有 18 项同时涉及中美机构，按任一国家可找到，全球只计一次。\n\n各列为符合条件的基准数量。21 个项目同时有中美机构参与。“开发方披露”涵盖企业和研究团队对自研系统的公开评测。第三方评测包括其他团队公布的对照结果，不能据此认定开发方送评或采用。部分证据只覆盖历史版本或特定子集。开发方和第三方可以覆盖同一项，未核实的采用不作负面结论。对比两次目录时按项目 ID 匹配，机构署名补录会影响地区分母。下方 12 月 15 日的两次统计保留作历史对照。
 
 ### 获取和运行
 
-- 355 项均有获取条件、材料清单和出处。按至少一个分区可自测、需申请、仅部分公开、仅供参考的顺序归类，分别为 335、8、7、5 项。其中明确标为可离线的有 157 项。具体分区仍需逐行核对许可、工具、数据、答案及评分器。
-- 原先的 43 项中，35 项有自测途径，3 项需申请，2 项只确认部分资源，3 项限参考。FQuAD 和 MuST-C 仍缺可确认的原始数据获取入口，TED-LIUM 的原语料已撤下。另列的 [FrenchBench 2.0 分区](https://zhangmin.name/benchmark-explorer/#item=fquad2-frenchbench) 保留独立题量和许可。全库另有 PGM 获取路径待核。
+- 355 项均有获取条件、材料清单和出处。按至少一个分区可自测、需申请、仅部分公开、仅供参考的顺序归类，分别为 335、7、7、6 项。其中明确标为可离线的有 158 项。具体分区仍需逐行核对许可、工具、数据、答案及评分器。
+- 原先的 43 项中，35 项有自测途径，3 项需申请，1 项只确认部分资源，4 项限参考。限制原因在各自详情列出。原 43 项里还有 FQuAD 的原始分发待核实，TED-LIUM 和 VoxCeleb 的原语料已经撤下。另列的 [FrenchBench 2.0 分区](https://zhangmin.name/benchmark-explorer/#item=fquad2-frenchbench) 保留独立题量和许可。全库另有 [PGM](https://zhangmin.name/benchmark-explorer/#item=pgm) 获取路径待核，未计入上述 43 项。
+- [FQuAD 论文第 9 页](https://aclanthology.org/2020.findings-emnlp.107.pdf#page=9)记录了 1.0 训练集、1.1 开发集曾公开。[CATIE 发布说明](https://huggingface.co/datasets/CATIE-AQ/frenchQA)明确限制了原题再分发。未确认当下有效的原版公开下载或申请方式。不能以其他评测使用了这些题推断今天仍可下载。
+- [2025 年研究的脚注](https://aclanthology.org/2025.acl-long.157.pdf#page=1)和 [2026 年研究第 5 页](https://aclanthology.org/2026.acl-long.80.pdf#page=5)指出 MuST-C 原语音停止分发，后者说明涉及许可。这个结论只指原分发。独立追加译文是否单独可得、项目是否仍在维护均待核实。
 - 本次核对公开资料及部分数据结构，未代跑模型，也未验证每个送评服务。目录的可自测标记只覆盖注明的分区。请在采用前确认许可、算力和外部服务。
 
 ### 离线条件专项
 
-[中国参与的离线基准](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&access=offline)共 18 项。原先缺使用条件的 43 项中，22 项至少有一个离线分区。离线以事先取得授权数据、模型权重与依赖为前提。登录或下载要求仍列在材料和分区说明中。
+[中国参与的离线基准](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&access=offline)共 18 项。原先缺使用条件的 43 项中，23 项至少有一个离线分区。离线以事先取得授权数据、模型权重与依赖为前提。登录或下载要求仍列在材料和分区说明中。
 
 - [CMRC 2018 v6](https://github.com/ymcui/cmrc2018/blob/c0eb1b6ba219847457e6af3180da722bbeb656af/baseline/cmrc2018_evaluate.py) 在公开开发集上可用本地预测计分。未答题仍进入分母。
 - [HalluQA](https://zhangmin.name/benchmark-explorer/#item=halluqa) 的离线范围仅限选择题。[GAOKAO-Bench](https://zhangmin.name/benchmark-explorer/#item=gaokao-bench) 限客观题。两者均保留其他题型的独立条件。
@@ -34,26 +39,51 @@
 
 ### 维护、版本与采用
 
-- 最初的 337 项中，43 项有持续维护依据、78 项有稳定版本、24 项已停止维护或归档、3 项有后继版本。另有 35 项待复核，154 项公开证据不足。维护结论、修订日期、评测报告时间、榜单快照和资料核验日分别保存。
-- 355 个基准及 60 个套件都有版本或分区说明和来源快照。基准中 159 项有版本标识，其中 [21 项标识指向项目、工具或运行环境](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=implementation)，9 项标明具名分区，1 项标明语料版。请核对详情中的来源和适用范围。快照仅用于追溯，缺少官方标识时不推定版本。
-- 355 个基准共有 1,075 条评测证据，其中 617 条是开发方披露、458 条是第三方评测。多次评测或不同配置单列，页面按对象系列去重。原报告未写基准版本的保留“未披露”。例如 [WideSearch](https://zhangmin.name/benchmark-explorer/#item=widesearch) 将同一份报告中的开发方自测和对其他服务的评测分别归类。
+- 最初的 337 项中，44 项有维护依据、220 项有稳定版本或可锁定的范围、31 项在所述范围内停止维护或归档、8 项有后继版本，另有 34 项待复核。全库有 39 项待复核，1 项证据不足。维护结论、修订日期、评测报告时间、榜单快照和资料核验日分别保存。
+- 355 个基准及 60 个套件都有版本或分区说明和来源快照。基准中 163 项有版本标识，其中 [21 项标识指向项目、工具或运行环境](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=implementation)，9 项标明具名分区，1 项标明语料版。请核对详情中的来源和适用范围。快照仅用于追溯，缺少官方标识时不推定版本。
+- 355 个基准共有 1,167 条评测证据，含开发方披露 698 条、第三方评测 463 条和官方送评 6 条。多次评测或不同配置单列，页面按对象系列去重。原报告未写基准版本的保留“未披露”。例如 [WideSearch](https://zhangmin.name/benchmark-explorer/#item=widesearch) 将同一份报告中的开发方自测和对其他服务的评测分别归类。
 - [WebChallenger 的表 1](https://arxiv.org/pdf/2606.10423v1#page=7) 在 WebArena 使用 Qwen2.5-VL-7B-Instruct，VisualWebArena 改用 Qwen3-VL-4B-Instruct。目录分别记录两种配置。[MimirRAG 的表 10](https://arxiv.org/pdf/2605.25030v1#page=20) 仅覆盖 FinanceBench 的 150 题。
 - [COLD 原论文表 5](https://arxiv.org/pdf/2201.06025v2#page=7)中，COLDetector 是作者自研模型，百度接口是对照服务。[BFCL V3 多轮任务的一项研究](https://arxiv.org/pdf/2510.10197v2#page=7)将 800 例等分为训练集和同分布测试集。目录保留测试范围，不把该研究当作全榜成绩。
 - [2019 年 10 月 13 日的同一次代码修订](https://github.com/allenai/allennlp-reading-comprehension/commit/02bc7a41d7a85f55d37b7406e82c762cc3c5225f)对两项任务的影响不同。DROP 调整多参考答案的分类逻辑，Quoref 修正评分脚本的导入路径。
-- 规范化并去掉页内锚点后，共检查 3,692 个不同来源地址。3,691 个取得网页或文件响应，其中 23 个大文件只查了部分内容。[Perplexity 的方法文章](https://www.perplexity.ai/en-GB/hub/blog/rethinking-search-as-code-generation) 对批量请求返回 403，已另行查阅正文。响应成功不保证页面内容、申请资格、许可或送评状态。
+- 规范化并去掉页内锚点后，共检查 3,978 个不同来源地址。3,977 个取得网页或文件响应，其中 23 个大文件只查了部分内容。[Perplexity 的方法文章](https://www.perplexity.ai/en-GB/hub/blog/rethinking-search-as-code-generation) 对批量请求返回 403，已另行查阅正文。响应成功不保证页面内容、申请资格、许可或送评状态。
+
+### 本轮 189 项的结论怎么用
+
+| 本轮结果 | 项数 | 适用范围 |
+|---|---:|---|
+| 可锁定特定范围 | 142 | 100 个分区、17 个任务、12 个版本、5 套协议、4 份数据、3 组赛题、1 个工具版本。使用时请保存文件、快照与运行配置。 |
+| 归档、入口撤下或服务停止 | 7 | DROP 评分器，VizWiz 在线评测，Oxford5k、Paris6k、VoxCeleb 原分发，DAVIS 独立赛和 TED-LIUM 的 Open ASR 测项。 |
+| 已有后继 | 5 | CC-OCR、Video-MME、VideoVista、We-Math 和 LogiQA 原版。后继项目的成绩不能直接回填。 |
+| 获取渠道有维护 | 1 | [DexArt](https://github.com/Kami-code/dexart-release/commit/d6ab75e1a0b81384d1ac918cbfd4d97b1f230149) 更换失效的模拟资产地址。 |
+| 待复核 | 34 | 证据冲突、数据异常、服务或分发状态仍待核实。详情给出具体限制和出处。 |
+
+- [We-Math 题号修订](https://github.com/We-Math/We-Math/commit/89a15bd19e47a75221eda6b389be2eed77530854)涉及 660 条记录，独立于后续 VLMEvalKit 支持。[MathQA 文件修订](https://github.com/math-QA/math-qa.github.io/commit/11edac12c0f27cf176400732a0b6cfed2f9e2d69)涉及测试题和公式。25 个项目另记[工具与服务时间线](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=tools)。
+- [VizWiz-VQA 公告](https://vizwiz.org/tasks-and-datasets/vqa/)说明评测服务已弃用，并公开了本地评分材料。[MLE-bench 公告](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md#L5-L6)说明暂停榜单收件。已公布的评测仍可查阅。
+- [GeoQA 表 3](https://arxiv.org/pdf/2105.14517v3#page=7)、[UniGeo 表 2](https://arxiv.org/pdf/2212.02746v1#page=7)和 [FinQA 初版表 2](https://arxiv.org/pdf/2109.00122v1#page=7)分别区分开发团队的自研方法与对照模型。[ETH3D 记录 779](https://www.eth3d.net/result_details?id=779)单独列出提交人、创建日期与编辑日期。
 
 ### 验收与复查
 
-56 个有解检索样例均在前五命中，10 个无解样例均正确报空。按既有字段检查，103/355 项完整，约 29.0%，低于建议的 95%。剔除标识属于项目、工具或运行环境的记录后为 87 项。仍有 196 项缺版本标识、195 项缺明确维护结论、88 项缺实质更新日期，缺口有重叠。没有真人试用数据。
+56 个有解检索样例均在前五命中，10 个无解样例均正确报空。按既有字段检查，123/355 项完整，约 34.6%，低于建议的 95%。剔除标识属于项目、工具或运行环境的记录后为 103 项。仍有 192 项缺版本标识、40 项缺明确维护结论、86 项缺实质更新日期，缺口有重叠。没有真人试用数据。
 
-在仓库根目录运行以下命令。第一条输出覆盖统计。第二条在新目录中生成五份 UTF-8 CSV 和统计 JSON。请在公开目录外保存报表，脚本会拒绝覆盖已有的同名文件。
+在仓库根目录运行以下命令。第一条输出覆盖统计。第二条在新目录中生成 UTF-8 CSV 和统计 JSON。此次共八份 CSV，含本轮 2 项使用条件、189 项维护及仍需复核的 34 项。请在公开目录外保存报表，脚本会拒绝覆盖已有的同名文件。
 
 ```sh
 node scripts/benchmark-coverage.mjs
 node scripts/benchmark-coverage.mjs --out ../benchmark-review-2026-12-16
 ```
 
-汇总按独立基准计算，导出明细包含版本适用范围、维护及变更依据、分区材料、报告位置、原始链接和缺失项。两组复核的最初成员固定在脚本及 `review.js`，不会随新增项目扩大。
+汇总按独立基准计算，导出明细包含版本适用范围、维护及变更依据、分区材料、报告位置、原始链接和缺失项。初始及本轮名单固定在脚本及 `review.js`，不会随新增项目扩大。
+
+### 复查原始文件
+
+[文件核验脚本](../scripts/benchmark-sources.py) 使用 Python 3.9 以上版本和 curl，默认只在临时目录读取公开文件。输出是记录数、差异和每个来源的 SHA-256。IllusionBench 只读取图像压缩包的末尾 400,000 字节以核对中央目录，哈希也只覆盖这个字节范围。仅比较文件名，没有检查图像像素。脚本不上传数据，不运行模型。
+
+```sh
+python3 scripts/benchmark-sources.py followbench we-math mathqa
+python3 scripts/benchmark-sources.py > ../benchmark-files.json
+```
+
+完整执行核对 FollowBench、We-Math、IllusionBench、COLD、MathQA、LoCoMo、EntailmentBank、HANS、NorQuAD 和 CaseHOLD。若有文件被移除、服务器不支持部分读取或差异不符合记录，命令返回非零状态。工具会读取这些资源的公开文件，请先了解各项目的使用条款。
 
 ## 内容维护
 

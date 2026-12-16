@@ -21,7 +21,7 @@ import {
   normal,
 } from '../public/benchmark-explorer/catalog.js'
 import community, { corrections } from '../public/benchmark-explorer/community.js'
-import { resourceTypes, accessLevels, versionScopes } from '../public/benchmark-explorer/facets.js'
+import { resourceTypes, accessLevels, versionScopes, maintenanceScopes } from '../public/benchmark-explorer/facets.js'
 import { inspectLinks } from './benchmark-editor-links.mjs'
 
 const output = fileURLToPath(new URL('../public/benchmark-explorer/community.js', import.meta.url))
@@ -140,6 +140,8 @@ const allowed = [
   'releaseUrl',
   'references',
   'history',
+  'toolHistory',
+  'maintenanceScope',
   'snapshotRef',
   'parts',
   'maintenance',
@@ -174,7 +176,7 @@ const array = (xs, test, min = 0) =>
 const methods = (xs) =>
   array(xs, (s) => includes(method, s)) &&
   !(xs.includes('online') && xs.includes('offline')) &&
-  !(xs.includes('submit') && xs.includes('closed')) &&
+  xs.filter((k) => ['submit', 'paused', 'closed'].includes(k)).length < 2 &&
   (!xs.includes('offline') || xs.includes('self'))
 
 // Record validation is shared by approval, publication and read-only audits.
@@ -225,13 +227,25 @@ export function checkRecord(r, all = byId, strict = false) {
     fail(both(r.partitionNote), '分区说明需要中英文')
     checkURL(r.partitionUrl)
   }
-  for (const k of ['availability', 'references', 'history'])
+  for (const k of ['availability', 'references', 'history', 'toolHistory'])
     if (k in r) fail(Array.isArray(r[k]), k + ' 需为数组')
+  if ('maintenanceScope' in r)
+    fail(includes(maintenanceScopes, r.maintenanceScope) && r.maintenanceUrl && both(r.maintenance), '维护范围需要已定义的类别、双语说明和出处')
+  for (const item of r.toolHistory || []) {
+    knownKeys(item, ['tool', 'date', 'change', 'url'], 'toolHistory')
+    text(item.tool, 'tool', 150)
+    fail(date(item.date) && both(item.change), '工具或服务变更需含日期和双语说明')
+    checkURL(item.url)
+  }
   for (const row of r.availability || []) {
     const kinds = Object.keys(resourceTypes)
     knownKeys(row, ['source', 'scope', 'note', ...kinds], 'availability')
     fail(both(row.scope), '资源范围需要中英文')
     if (row.note) fail(both(row.note), '资源说明需要中英文')
+    for (const key of kinds) {
+      if (row[key] === 'paused') fail(key === 'submit' && r.access.includes('paused'), '暂停仅适用于已标记暂停的送评渠道')
+    }
+    if (row.submit === 'open') fail(!r.access.some((x) => ['closed', 'paused'].includes(x)), '暂停或关闭的送评不能标为开放')
     checkURL(row.source)
     fail(
       kinds.some((k) => row[k]),
@@ -273,7 +287,7 @@ export function checkRecord(r, all = byId, strict = false) {
     fail(r.nonverbal, '请列出评测语言，非语言任务请标 nonverbal')
   if (strict && r.status !== 'unknown') fail(r.maintenanceUrl, '维护结论需要 maintenance 和 maintenanceUrl')
   if (strict && r.access.length) fail(r.accessUrl, '使用条件需要 accessNote 和 accessUrl')
-  if (r.access.includes('closed')) fail(!r.links.submit, '送评关闭后请移除 links.submit')
+  if (r.access.some((s) => ['closed', 'paused'].includes(s))) fail(!r.links.submit, '送评关闭或暂停后请移除 links.submit')
   if (strict && r.access.includes('submit')) fail(r.links.submit, '开放送评需要 links.submit')
   const reference = (s) => validId(s) && s !== r.id && all.has(s)
   if ('parent' in r && r.parent != null) fail(reference(r.parent), '无效的 parent')
@@ -361,7 +375,7 @@ function prepare(draft, all = byId) {
   if (old) {
     fail(!('id' in patch), '纠错不允许改动 ID')
     fail(!('type' in patch) || patch.type === old.type, '纠错不允许改动资源类型')
-    if ('status' in patch && patch.status !== 'unknown') {
+    if (('status' in patch && patch.status !== 'unknown') || 'maintenanceScope' in patch) {
       fail(patch.maintenance && patch.maintenanceUrl, '维护变更需要复核理由和出处')
     }
     if ('access' in patch) fail(patch.accessNote && patch.accessUrl, '使用方式变更需要说明和出处')
@@ -461,6 +475,7 @@ export async function audit({ id, links = false, timeout = 10000, limit, baselin
     if (['unknown', 'review'].includes(r.status)) reasons.push('维护状态待核实')
     if (!r.access?.length || r.proof?.includes('unconfirmed')) reasons.push('使用条件待核实')
     if (r.access?.includes('submit')) reasons.push('复查送评是否开放')
+    if (r.access?.includes('paused')) reasons.push('复查送评是否恢复')
     if (r.type === 'bench' && !r.uses?.length) reasons.push('采用证据待核实')
     if (!r.updated) reasons.push('实质更新日期未核实')
     if (reasons.length) followUp.push({ id: r.id, reasons })
@@ -485,6 +500,7 @@ export async function audit({ id, links = false, timeout = 10000, limit, baselin
     collect('snapshotRef', r.snapshotRef?.url)
     r.references?.forEach((item, i) => collect('references.' + i, item.url))
     r.history?.forEach((item, i) => collect('history.' + i, item.url))
+    r.toolHistory?.forEach((item, i) => collect('toolHistory.' + i, item.url))
     collect('reviewSource', r.reviewSource)
     collect('previousUpdate.url', r.previousUpdate?.url)
     r.availability?.forEach((row, i) => collect('availability.' + i, row.source))

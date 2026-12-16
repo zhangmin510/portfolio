@@ -105,8 +105,8 @@
 <description>2026-12-12&lt;br/&gt;原榜顶部标注的更新日期。&lt;br/&gt;Update stated at the top of the leaderboard.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/spaces/hf-audio/open_asr_leaderboard&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-370291af2504d871e8f20300d7d62506737d56b555613f1f6121309a16e9141e</guid>
-<title>UZH-FPV · ORB-SLAM3-OF-U · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-2d83624468b31d1007c8e6c89159acfd8f226aa8ad835fdd61e5a4b66d239eb2</guid>
+<title>UZH-FPV · ORB-SLAM3-OF-U · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=uzh-fpv</link>
 <category>report</category>
 <dc:date>2026-12-10</dc:date>
@@ -121,6 +121,15 @@
 <dc:date>2026-12-10</dc:date>
 <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
 <description>2026-12-10&lt;br/&gt;软件包新增三项非正式法罗语数据配置。&lt;br/&gt;The package added three unofficial Faroese dataset configurations.&lt;br/&gt;&lt;a href=&quot;https://github.com/EuroEval/EuroEval/releases/tag/v18.6.0&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-b846f9075168ff7a2a40b84887ea286ea048cfd9b17c5bb3c94606ea70a50ee9</guid>
+<title>UZH-FPV · ORB-SLAM3 · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=uzh-fpv</link>
+<category>report</category>
+<dc:date>2026-12-10</dc:date>
+<pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-10&lt;br/&gt;Cioffi &amp;amp; Scaramuzza&lt;br/&gt;表 II。基线列出 UZH-FPV 的平移和旋转轨迹误差。横线表示跟踪失败。&lt;br/&gt;Table II lists translational and rotational trajectory error on UZH-FPV. A dash denotes tracking failure.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2607.06023v3#page=10&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-7e946f2dbe41f134d2b89bb9f328a6948e24ae15430e816ca1ba30a80c90485c</guid>
@@ -157,6 +166,15 @@
 <dc:date>2026-12-08</dc:date>
 <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
 <description>2026-12-08&lt;br/&gt;整数答案判分器不再把带小数的提取结果直接截断为整数，并增加了回归测试。&lt;br/&gt;The integer scorer no longer truncates fractional extractions to integers. Regression tests were added.&lt;br/&gt;&lt;a href=&quot;https://github.com/lupantech/MathVista/commit/749b9125ca93f2ee7b4800d461484e55b87b830f&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-bb45b0380eb742d0897ab9fb1a1b6692923aafbcfc69b11f4d807b2aa849c419</guid>
+<title>Human3.6M · VideoPose3D · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=human36m</link>
+<category>report</category>
+<dc:date>2026-12-05</dc:date>
+<pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-05&lt;br/&gt;Guanhua Zhu et al.&lt;br/&gt;表 8。研究者用自己的虚拟相机增强重训模型，Human3.6M 域内单元格的 N-MPJPE 为 39.0 毫米。只统计 12 个肢体关节。&lt;br/&gt;Table 8. With the team’s virtual camera augmentation, the Human3.6M in-domain cell reports 39.0 mm N-MPJPE for 12 limb joints.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2612.08494v1#page=15&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-33e879f55c436321ecddd1b16a9a605f1e81511016aefc00b0a9a5f89fd11953</guid>
@@ -256,6 +274,15 @@
 <dc:date>2026-11-29</dc:date>
 <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
 <description>2026-11-29&lt;br/&gt;加强数据采集与评测运行时检查，同时修正方向对齐等仿真问题。&lt;br/&gt;Strengthened collection and evaluation checks and corrected simulation alignment behavior.&lt;br/&gt;&lt;a href=&quot;https://github.com/RoboTwin-Platform/RoboTwin/commit/b7de34ca747f75825367dc53cf6dc05e3c531c05&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-9e0205cd03251177bdcda8eb8c4ae86ae99ef08bcddcc92fd579e384d240406f</guid>
+<title>EmbodiedEval · EmbodiedBrain · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=embodiedeval</link>
+<category>report</category>
+<dc:date>2026-11-29</dc:date>
+<pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+<description>2026-11-29&lt;br/&gt;Zhejiang University · Shanghai Innovation Institute · Ant Group · ZJUT&lt;br/&gt;表 2。把五类任务归入导航、具身问答和交互三组，并区分任务成功率与目标条件满足率。需按该表分组解读。&lt;br/&gt;Table 2 reorganizes five subsets into navigation, embodied QA and interaction. Read task success and goal-condition success separately under that grouping.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2611.39655v1#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-d4c2de9a4e75eea9a4234ce510ca7ee6becc6d77be2ae64a6f3cc80128caa5e2</guid>
@@ -401,6 +428,15 @@
 <description>2026-10-23&lt;br/&gt;应用安装改用明确的 ADB 安装请求，配套更新环境测试。该修订涉及模拟器运行条件。&lt;br/&gt;App installation now uses a typed ADB installation request. Environment tests changed alongside the emulator setup.&lt;br/&gt;&lt;a href=&quot;https://github.com/google-research/android_world/commit/55ddaf5edc6f6c25673aed343907d5b9dca66f84&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-238b36ed0fa6a64bf54408822c8139502a18948c434c9404f107a20c8495b101</guid>
+<title>MLE-bench · MLEvolve · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mle-bench</link>
+<category>report</category>
+<dc:date>2026-10-22</dc:date>
+<pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
+<description>2026-10-22&lt;br/&gt;Shanghai AI Laboratory · East China Normal University&lt;br/&gt;修订稿第 9–10 页表 1。75 项任务，三个种子，12 小时，Gemini-3.1-Pro-preview。与 2 月送评使用的模型不同。&lt;br/&gt;Revision 2, pp. 9–10, Table 1. 75 tasks, three seeds, 12 hours and Gemini-3.1-Pro-preview. The February submission used a different model.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2606.06473v2#page=10&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-484fb3cc331973cbf4f5b2929b4b7911bcdd4c7db1da1982332bba67b05bfb65</guid>
 <title>WenetSpeech · Qwen-Audio-3.1-ASR · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=wenetspeech</link>
@@ -453,6 +489,15 @@
 <dc:date>2026-10-15</dc:date>
 <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
 <description>2026-10-15&lt;br/&gt;The University of Hong Kong · 2.0&lt;br/&gt;第 7 页 · 表 2 · 以 Hy-VLA 为底座，Clean 与 Clean2Random 分开&lt;br/&gt;p. 7 · Table 2 · Hy-VLA backbone, separate Clean and Clean2Random results&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2610.21985v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-f05ec5ec84e3dbda0926d3775c932f0d498e2b214f065927d9dfc2a264474a85</guid>
+<title>MLE-bench · MLExpert 35B MoE · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mle-bench</link>
+<category>report</category>
+<dc:date>2026-10-15</dc:date>
+<pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
+<description>2026-10-15&lt;br/&gt;Shanghai AI Laboratory · InternAgent&lt;br/&gt;项目发布说明。只报告 MLE-Bench Lite 分区的获牌率。&lt;br/&gt;Release note reporting medal rate on MLE-Bench Lite only.&lt;br/&gt;&lt;a href=&quot;https://github.com/InternScience/MLEvolve/blob/652b3896d340120c6029d8c4dbe9eb56208f8da6/README.md#L16-L16&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-f95eacf830982ce96fa98daded00837ae294973087c23f3be5195077a9b14477</guid>
@@ -596,6 +641,24 @@
 <dc:date>2026-09-27</dc:date>
 <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
 <description>2026-09-27&lt;br/&gt;Zhejiang University&lt;br/&gt;第 7 页 · 表 1 · 全量版训练用过对话 26。表中同时给出全部对话与剔除该对话的结果，后者用于判断泛化。&lt;br/&gt;p. 7 · Table 1 · Full DeferMem training used conversation 26. Results include the all-conversation setting and a separate score excluding that conversation.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2605.22411v2#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-4c93fe860ab86ba02cd66c823cfe883da355de752415e4b77d2cb295638e0fc2</guid>
+<title>UZH-FPV · DPVO · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=uzh-fpv</link>
+<category>report</category>
+<dc:date>2026-09-25</dc:date>
+<pubDate>Fri, 25 Sep 2026 00:00:00 GMT</pubDate>
+<description>2026-09-25&lt;br/&gt;DAPEVO · Luca Gandolfi et al.&lt;br/&gt;表 II 注明 DPVO 与 DAPEVO 由研究者评测。仅登记室内 UZH-FPV 结果，其他引自早期论文的行未计入。&lt;br/&gt;Table II identifies DPVO and DAPEVO as the authors’ own evaluations on indoor UZH-FPV. Rows sourced from earlier work are excluded.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2609.30947v1#page=5&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-7a24d97790d1eb900328dc7a21b3b04a0a274e7c82887fd2cb33510df61feb78</guid>
+<title>UZH-FPV · DAPEVO · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=uzh-fpv</link>
+<category>report</category>
+<dc:date>2026-09-25</dc:date>
+<pubDate>Fri, 25 Sep 2026 00:00:00 GMT</pubDate>
+<description>2026-09-25&lt;br/&gt;Luca Gandolfi et al.&lt;br/&gt;表 II。室内 UZH-FPV 序列按 MPE 百分比评估图像与事件融合的位姿估计。&lt;br/&gt;Table II reports MPE as a percentage for frame and event pose estimation on indoor UZH-FPV sequences.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2609.30947v1#page=5&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-da6bbd40852619e6443bb5e932fdbd9cfc11a204d495b1437a8b1e787c6dd407</guid>
@@ -778,6 +841,15 @@
 <description>2026-08-17&lt;br/&gt;对照前一版，tokio-rs__axum-1730 的 FAIL_TO_PASS 与 PASS_TO_PASS 清单变更。&lt;br/&gt;Compared with the previous file, the FAIL_TO_PASS and PASS_TO_PASS lists changed for tokio-rs__axum-1730.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/commit/846e647b9f33c0b51b739d005d13d85493c9af09&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-de00621761ccb1a313ae4d4ab40ccd2a5b9ac0a7d5d57af04d2586813df1a1cd</guid>
+<title>CodeScope · Qwen3.5 + GRPO 9B · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=codescope</link>
+<category>report</category>
+<dc:date>2026-08-14</dc:date>
+<pubDate>Fri, 14 Aug 2026 00:00:00 GMT</pubDate>
+<description>2026-08-14&lt;br/&gt;Kouki Yuki et al.&lt;br/&gt;表 4。团队在 14 种语言的代码翻译任务上评估自训模型。剔除参考程序不一致的任务后保留 5,317 例，需通过全部输入输出对，报告可执行 pass@1。此为改动后的评分协议。&lt;br/&gt;Table 4. Evaluates the team’s GRPO model on 14-language code translation. After filtering inconsistent references, executable pass@1 requires all I/O pairs to pass on 5,317 examples. This is a modified protocol.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2608.13854v1#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-f4fdc83042507859dff198ee49e541fb039c7406e4112ed35011bba12fc8559d</guid>
 <title>DeepResearch Bench II · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=deepresearch-bench-ii</link>
@@ -785,6 +857,15 @@
 <dc:date>2026-08-14</dc:date>
 <pubDate>Fri, 14 Aug 2026 00:00:00 GMT</pubDate>
 <description>2026-08-14&lt;br/&gt;官方评测器迁移至 GPT-5.5，需区分迁移前后的判分设置。&lt;br/&gt;The official evaluator migrated to GPT-5.5. Keep pre- and post-migration scores separate.&lt;br/&gt;&lt;a href=&quot;https://github.com/imlrz/DeepResearch-Bench-II/commit/dfb5670418bc64185d63ff9c060617d087360454&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-fc182e3aa7890cd925c9b7e8175a31900bb70b08e5b204b358581b3af7a3a54d</guid>
+<title>CodeScope · Qwen3.5 + GRPO 4B · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=codescope</link>
+<category>report</category>
+<dc:date>2026-08-14</dc:date>
+<pubDate>Fri, 14 Aug 2026 00:00:00 GMT</pubDate>
+<description>2026-08-14&lt;br/&gt;Kouki Yuki et al.&lt;br/&gt;表 4。团队在 14 种语言的代码翻译任务上评估自训模型。剔除参考程序不一致的任务后保留 5,317 例，需通过全部输入输出对，报告可执行 pass@1。此为改动后的评分协议。&lt;br/&gt;Table 4. Evaluates the team’s GRPO model on 14-language code translation. After filtering inconsistent references, executable pass@1 requires all I/O pairs to pass on 5,317 examples. This is a modified protocol.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2608.13854v1#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-550a37d3584a98651284c82d5633ece61aa8561b637ce51f779308d349347fc1</guid>
@@ -1046,6 +1127,14 @@
 <dc:date>2026-07-22</dc:date>
 <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
 <description>2026-07-22&lt;br/&gt;Alibaba · Qwen &amp;amp; Tsinghua University&lt;br/&gt;第 9 页 · 表 4 · 领域微调消融实验。只取 CFinBench 知识列，区分思考模式基线和团队的领域微调版。未披露具体题集快照。&lt;br/&gt;p. 9 · Table 4 · A domain fine-tuning ablation. The CFinBench knowledge column separates the thinking baseline from the authors’ fine-tuned model. The question snapshot is unspecified.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2607.28661v1#page=9&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-4d95986964ee06f0575fa913243b1a0569bdbefff182f3bce5a037e4e7365002</guid>
+<title>HateXplain · SMARTER · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=hatexplain</link>
+<category>report</category>
+<dc:date>2026-07</dc:date>
+<description>2026-07&lt;br/&gt;University of Maryland · Huy Nghiem et al.&lt;br/&gt;作者比较自增强前后的毒性分类 F1，按模型和标注样本量区分结果。这里仅记录 HateXplain 实验。&lt;br/&gt;The authors compare toxicity-classification F1 before and after self-augmentation by model and labeled sample budget. This entry concerns the HateXplain experiments.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2026.acl-long.1584.pdf#page=5&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-7455052a2035a0a7ff2ff5e7db6695002c1185bc41ea2c766845560df8bddc13</guid>
@@ -1372,6 +1461,24 @@
 <description>2026-05-20&lt;br/&gt;增加乌克兰法院判决预测的三个分期配置。&lt;br/&gt;Added three period-specific Ukrainian court judgment prediction configurations.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/joelito/lextreme/commit/73271418f8710e672618fa05f727c9aee239c24b&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-82dc1e29a13a972105d8186090ce6fe7ff3773a7b88f4ea6c778c7289f90d304</guid>
+<title>MLE-bench · MARS+ · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mle-bench</link>
+<category>report</category>
+<dc:date>2026-05-19</dc:date>
+<pubDate>Tue, 19 May 2026 00:00:00 GMT</pubDate>
+<description>2026-05-19&lt;br/&gt;Google · Cloud AI Research&lt;br/&gt;论文第三版第 8 页表 2。分列两个智能体配置，按三次独立运行报告均值与标准误。&lt;br/&gt;Paper v3, p. 8, Table 2 presents both agent configurations separately with means and standard errors across three runs.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2602.02660v3#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-d413af033a25878add78e75b91492aeea68a3918590ee9dfe9d007f24fa13eed</guid>
+<title>MLE-bench · MARS · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mle-bench</link>
+<category>report</category>
+<dc:date>2026-05-19</dc:date>
+<pubDate>Tue, 19 May 2026 00:00:00 GMT</pubDate>
+<description>2026-05-19&lt;br/&gt;Google · Cloud AI Research&lt;br/&gt;论文第三版第 8 页表 2。分列两个智能体配置，按三次独立运行报告均值与标准误。&lt;br/&gt;Paper v3, p. 8, Table 2 presents both agent configurations separately with means and standard errors across three runs.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2602.02660v3#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-269a3c0248a46aecbb8f65436d2d63b95b8b21a45bb4548e832db03c876cf7e6</guid>
 <title>GAIA · Tongyi DeepResearch 30B-A3B · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=gaia</link>
@@ -1406,6 +1513,24 @@
 <dc:date>2026-05-13</dc:date>
 <pubDate>Wed, 13 May 2026 00:00:00 GMT</pubDate>
 <description>2026-05-13&lt;br/&gt;主办方公布 VOTS2026 更新序列，新增点跟踪与指代表达跟踪。&lt;br/&gt;Organizers announced refreshed VOTS2026 sequences plus point and referral tracking.&lt;br/&gt;&lt;a href=&quot;https://votchallenge.net/news/vots2026-challenge.html&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-c3019d8b40eda3142bfbc0aa850864ff988a34814d5b1e423518f2ad7a9116ec</guid>
+<title>IllusionBench+ · VISTA Qwen2.5-VL-3B · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=illusionbench</link>
+<category>report</category>
+<dc:date>2026-05-12</dc:date>
+<pubDate>Tue, 12 May 2026 00:00:00 GMT</pubDate>
+<description>2026-05-12&lt;br/&gt;Qihuang Zhong et al. · Wuhan University, University of Sydney, NTU&lt;br/&gt;图 5。作者使用 VQA-Rad 自训练一轮，在五类错觉图上比较微调后的 Qwen2.5-VL-3B。未指定下载快照。&lt;br/&gt;Figure 5. After one self-training round on VQA-Rad, the authors compare tuned Qwen2.5-VL-3B models across five illusion categories. No download snapshot is specified.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2605.11931v1#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-808c75c33a9c25ddd18a6cc517867ae5cad176e3b4b2e33c974823ddd7eb6f0d</guid>
+<title>DexArt · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=dexart</link>
+<category>revision</category>
+<dc:date>2026-05-11</dc:date>
+<pubDate>Mon, 11 May 2026 00:00:00 GMT</pubDate>
+<description>2026-05-11&lt;br/&gt;更换失效的仿真资产下载入口，恢复项目安装说明中的获取路径。未确认物体和任务定义有变化。&lt;br/&gt;Replaced a broken simulation asset link in the installation steps. No changes to objects or tasks have been established.&lt;br/&gt;&lt;a href=&quot;https://github.com/Kami-code/dexart-release/commit/d6ab75e1a0b81384d1ac918cbfd4d97b1f230149&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-b7cc52be1019d1cd0cd19fedc3ac068c2fc9fe33367787701a939c8bd69ae9e6</guid>
@@ -1460,6 +1585,15 @@
 <dc:date>2026-04-30</dc:date>
 <pubDate>Thu, 30 Apr 2026 00:00:00 GMT</pubDate>
 <description>2026-04-30&lt;br/&gt;OpenAI&lt;br/&gt;第 40 页 · 第 5.8.4 节 · 缓解措施后版本 · 75 项竞赛中获得铜牌及以上的比例，区分单次与 10 次尝试&lt;br/&gt;p. 40 · Section 5.8.4 · Post-mitigation · share of 75 competitions with at least a bronze medal, separating one and ten attempts&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2412.16720v2#page=40&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-0d530ce6e396f48e7a3ebcd70d42e6f6b33077b784ab91fe1138f23294afce20</guid>
+<title>MLE-bench · AIBuildAI Agent 2.0 · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mle-bench</link>
+<category>report</category>
+<dc:date>2026-04-27</dc:date>
+<pubDate>Mon, 27 Apr 2026 00:00:00 GMT</pubDate>
+<description>2026-04-27&lt;br/&gt;AIBuildAI&lt;br/&gt;开发方在 4 月 27 日发布 2.0 的自测结果。该日期晚于榜单暂停送评公告，单列于此前正式提交之外。&lt;br/&gt;April 27 developer release for 2.0. It postdates the pause on new submissions and is separate from the earlier formal submission.&lt;br/&gt;&lt;a href=&quot;https://github.com/aibuildai/AI-Build-AI/blob/5a0f19b4b98b216a25b84a2e07c9c8020c3b2b9b/README.md#L25-L25&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-67538ab5e5c1754b5c5dd51b5d5e0b66d4fcfc461a86fdb396df2e0439d4bd9c</guid>
@@ -1948,6 +2082,15 @@
 <description>2026-04-17&lt;br/&gt;ByteDance Seed&lt;br/&gt;第 7 页 · 表 4 · 智能体搜索 · GAIA&lt;br/&gt;p. 7 · Table 4 · Agentic search · GAIA&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2603.20633v3#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-3222ddea5f7fad4c30d684d7ae6138677c2b18767591803f86f7623745abe60f</guid>
+<title>ArabicMMLU · RightNow-Arabic-0.5B-Turbo · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=arabicmmlu</link>
+<category>report</category>
+<dc:date>2026-04-10</dc:date>
+<pubDate>Fri, 10 Apr 2026 00:00:00 GMT</pubDate>
+<description>2026-04-10&lt;br/&gt;RightNow AI&lt;br/&gt;表 3 的 ArabicMMLU 一列可以独立读取。末列平均值还包括 COPA-ar 与 HellaSwag-ar。&lt;br/&gt;Table 3 separates ArabicMMLU from the average, which also includes COPA-ar and HellaSwag-ar.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2605.28827v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-70fd4951fabe643a1b721f1ad6e4e5f0ea17f202b8ce3d9247aae8c9e63473cb</guid>
 <title>OmniDocBench · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=omnidocbench</link>
@@ -1955,6 +2098,31 @@
 <dc:date>2026-04-10</dc:date>
 <pubDate>Fri, 10 Apr 2026 00:00:00 GMT</pubDate>
 <description>2026-04-10&lt;br/&gt;v1.6 增加 296 页并修正文字与表格标注。MGAM 保持金标不变，在预测侧调整切分粒度。&lt;br/&gt;v1.6 added 296 pages and corrected text and table annotations. MGAM varies predicted segmentation while keeping references fixed.&lt;br/&gt;&lt;a href=&quot;https://github.com/opendatalab/OmniDocBench/blob/ae0617a6d15daadc7f80ccb26dfee7f25503bca3/README.md&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-65fa560fa247548c3f0e8567a4f755f156b70a67d17ee58a0bbee6f51441dbd2</guid>
+<title>Winoground · CompoDistill-2B · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=winoground</link>
+<category>report</category>
+<dc:date>2026-04-09</dc:date>
+<pubDate>Thu, 09 Apr 2026 00:00:00 GMT</pubDate>
+<description>2026-04-09&lt;br/&gt;KAIST · Jiwan Kim et al.&lt;br/&gt;表 1。作者以准确率报告 Winoground 的单列结果。未把该列换算为原论文的 Group 指标。&lt;br/&gt;Table 1 reports accuracy in a dedicated Winoground column. This value cannot be converted directly to the original Group metric.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2510.12184v2#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-7812c2be1338ad6cc4f10ef1cb8f05763b4e1eb0f7d5661d0c8cd9c28442fd76</guid>
+<title>VizWiz · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=vizwiz</link>
+<category>revision</category>
+<dc:date>2026-04</dc:date>
+<description>2026-04&lt;br/&gt;发布测试答案供自评，原 EvalAI 服务停止维护。主办方仅披露到月。&lt;br/&gt;Test annotations released for self-evaluation as EvalAI maintenance ended. The announcement specifies only the month.&lt;br/&gt;&lt;a href=&quot;https://vizwiz.org/tasks-and-datasets/vqa/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-8b07b70f643b0fa892a6e15acef5a6ff6069093bc2355a0120b019406df8454d</guid>
+<title>RGB · Nous Hermes 2 · Portuguese RAG 7B · fine-tuned · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=rgb</link>
+<category>report</category>
+<dc:date>2026-04</dc:date>
+<description>2026-04&lt;br/&gt;PUC-Rio · Petrobras CENPES&lt;br/&gt;PROPOR 第 6 页与图 1。团队用 RGB 的 300 道英文题检查其葡语领域微调对噪声鲁棒性的影响。此处没有测中文题。&lt;br/&gt;PROPOR p. 6 and Figure 1. The team checks noise robustness after Portuguese domain adaptation using 300 English RGB items. Chinese items are outside this experiment.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2026.propor-1.28.pdf#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-5e8c1227e46bc1d50e208e7aaccfbfaebc64f972d3ecab50dc00e3115d17165c</guid>
@@ -1973,6 +2141,15 @@
 <dc:date>2026-03-27</dc:date>
 <pubDate>Fri, 27 Mar 2026 00:00:00 GMT</pubDate>
 <description>2026-03-27&lt;br/&gt;ROS 2 部署新增模型推理与 HDF5 动作回放切换配置，变更范围限于运行工具。&lt;br/&gt;The ROS 2 deployment tool added configurable switching between policy inference and HDF5 replay. This affects tooling only.&lt;br/&gt;&lt;a href=&quot;https://github.com/Open-X-Humanoid/x-humanoid-training-toolchain/commit/a93473fccc2aff630d501f36f39daa22b0a368ab&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-9ec1a43418090f731f6fb47797ad701d80dfa0595e91a03e55346281121894f7</guid>
+<title>CALVIN · Xiaomi-Robotics-0 · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=calvin</link>
+<category>report</category>
+<dc:date>2026-03-25</dc:date>
+<pubDate>Wed, 25 Mar 2026 00:00:00 GMT</pubDate>
+<description>2026-03-25&lt;br/&gt;Xiaomi Robotics&lt;br/&gt;比较连续完成 5 条指令的平均长度。ABC→D 和 ABCD→D 的训练环境不同。&lt;br/&gt;Reports the average length of five-instruction chains separately for ABC→D and ABCD→D training environments.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2602.12684v2#page=2&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-2d01ffa91033324b2dbff63eb3e639fc303b10a1c724c34f619063acd21de2e1</guid>
@@ -2083,6 +2260,15 @@
 <description>2026-03-09&lt;br/&gt;按原题索引对照相邻 CSV 版本，1 条题干变化，题量和答案列不变。&lt;br/&gt;Comparing successive CSVs by source index shows one question edit. Row count and answers are unchanged.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/google/simpleqa-verified/commit/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-cd29c8f3c8066fe79c9278f0931a7d8be3f42250d0730e0917a3e3f700d5b653</guid>
+<title>MLE-bench · AIBuildAI · 官方送评 / Official submission</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mle-bench</link>
+<category>report</category>
+<dc:date>2026-03-06</dc:date>
+<pubDate>Fri, 06 Mar 2026 00:00:00 GMT</pubDate>
+<description>2026-03-06&lt;br/&gt;AIBuildAI&lt;br/&gt;提交 #126，3 月 18 日合并。Claude Opus 4.6，24 小时，三个独立种子。&lt;br/&gt;Submission #126, merged March 18. Three independent seeds with Claude Opus 4.6 and a 24-hour budget.&lt;br/&gt;&lt;a href=&quot;https://github.com/openai/mle-bench/pull/126&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-cdf0e0c3426c5f01d544f99741c39f8c88f720c05218e19d47132e9ca7d1134f</guid>
 <title>BrowseComp · GPT-5.4 · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=browsecomp</link>
@@ -2128,6 +2314,24 @@
 <description>2026-03-01&lt;br/&gt;Shanghai Jiao Tong University&lt;br/&gt;原论文 v3 表 2 列出该模型的实验结果。日期对应论文版本。&lt;br/&gt;The original paper, v3, Table 2, reports results for this model. Date refers to the paper revision.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2502.04326&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-16e9f9af937808301e710ccdbbd9045474f8ba155afc63fa814bac66a2d3efbc</guid>
+<title>CodeIF · IFCodeEvolve · Qwen2.5-Coder-7B · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=codeif</link>
+<category>report</category>
+<dc:date>2026-02-27</dc:date>
+<pubDate>Fri, 27 Feb 2026 00:00:00 GMT</pubDate>
+<description>2026-02-27&lt;br/&gt;Yale University · ByteDance Seed&lt;br/&gt;表 1。团队用合成数据分轮微调 Qwen2.5-Coder-7B，仅测 CodeIF 的 Python 部分，分列指令和完整提示通过情况。与 CodeIF-Bench 分开。&lt;br/&gt;Table 1. The team tunes Qwen2.5-Coder-7B over successive synthetic data rounds. Reports instruction and prompt results on the Python subset of CodeIF. CodeIF-Bench is separate.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2604.16322v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-1f5d90788ab850b3bc963b8f6e2d327ae53a24516500ca09e9822b312bb07cde</guid>
+<title>CodeIF · IFCodeEvolve · Seed-Coder-8B · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=codeif</link>
+<category>report</category>
+<dc:date>2026-02-27</dc:date>
+<pubDate>Fri, 27 Feb 2026 00:00:00 GMT</pubDate>
+<description>2026-02-27&lt;br/&gt;Yale University · ByteDance Seed&lt;br/&gt;表 1。团队用合成数据分轮微调 Seed-Coder-8B，仅测 CodeIF 的 Python 部分，分列指令和完整提示通过情况。与 CodeIF-Bench 分开。&lt;br/&gt;Table 1. The team tunes Seed-Coder-8B over successive synthetic data rounds. Reports instruction and prompt results on the Python subset of CodeIF. CodeIF-Bench is separate.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2604.16322v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-9313b53657137a3d7d6839359e5f69affb03ebb9198db8a7fa81e73ffd5efb38</guid>
 <title>CFinBench · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=cfinbench</link>
@@ -2135,6 +2339,15 @@
 <dc:date>2026-02-26</dc:date>
 <pubDate>Thu, 26 Feb 2026 00:00:00 GMT</pubDate>
 <description>2026-02-26&lt;br/&gt;项目页更新了数据入口，并明确全量答案已随数据开放。&lt;br/&gt;The team updated the data link and announced availability of the full answer key.&lt;br/&gt;&lt;a href=&quot;https://github.com/cfinbench/cfinbench.github.io/commit/cbaee2c5df8675b46fae46b63628dee1aa48aeb7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-cf8690429fb7eb57b75cf43f6c29daa73e1a138e5722316bad09ba0f2dcbe767</guid>
+<title>MLE-bench · Famou-Agent 2.0 · 官方送评 / Official submission</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mle-bench</link>
+<category>report</category>
+<dc:date>2026-02-23</dc:date>
+<pubDate>Mon, 23 Feb 2026 00:00:00 GMT</pubDate>
+<description>2026-02-23&lt;br/&gt;Baidu&lt;br/&gt;提交 #123，3 月 19 日合并。Gemini-3-Pro-Preview，每次 24 小时，共三轮。主办方随后更正了送评代码的可得性。&lt;br/&gt;Submission #123, merged March 19. Three 24-hour runs with Gemini-3-Pro-Preview. The organizer later corrected the code availability flag.&lt;br/&gt;&lt;a href=&quot;https://github.com/openai/mle-bench/pull/123&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-89141064895bcbeef3146809f0b50852a8017b7c3f586031cc33ed14f3104204</guid>
@@ -2162,6 +2375,33 @@
 <dc:date>2026-02-17</dc:date>
 <pubDate>Tue, 17 Feb 2026 00:00:00 GMT</pubDate>
 <description>2026-02-17&lt;br/&gt;v0.1.3.post1 修复 uvloop 与 typer 依赖冲突引发的安装失败。&lt;br/&gt;Version 0.1.3.post1 resolved installation failures involving uvloop and typer.&lt;br/&gt;&lt;a href=&quot;https://github.com/StonyBrookNLP/appworld/releases&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-55d3c492c8442b7d78922c4b890562e2abdd5cc128d64e516d64ddb2e8936cf7</guid>
+<title>MLE-bench · MARS+ · 官方送评 / Official submission</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mle-bench</link>
+<category>report</category>
+<dc:date>2026-02-17</dc:date>
+<pubDate>Tue, 17 Feb 2026 00:00:00 GMT</pubDate>
+<description>2026-02-17&lt;br/&gt;Google · Cloud AI Research&lt;br/&gt;联合提交 #121，3 月 17 日合并。三次独立运行，Gemini-3-Pro-Preview，24 小时。原榜标注日期 2026-02-17。&lt;br/&gt;Joint submission #121, merged March 17. Three independent 24-hour runs with Gemini-3-Pro-Preview. The board lists 2026-02-17.&lt;br/&gt;&lt;a href=&quot;https://github.com/openai/mle-bench/pull/121&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-aac4427117c49404a34cb08c57a207b4322394fc3ff3bbfe20aa6667609aba93</guid>
+<title>MLE-bench · MARS · 官方送评 / Official submission</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mle-bench</link>
+<category>report</category>
+<dc:date>2026-02-17</dc:date>
+<pubDate>Tue, 17 Feb 2026 00:00:00 GMT</pubDate>
+<description>2026-02-17&lt;br/&gt;Google · Cloud AI Research&lt;br/&gt;联合提交 #121，3 月 17 日合并。三次独立运行，Gemini-3-Pro-Preview，24 小时。原榜标注日期 2026-01-25。&lt;br/&gt;Joint submission #121, merged March 17. Three independent 24-hour runs with Gemini-3-Pro-Preview. The board lists 2026-01-25.&lt;br/&gt;&lt;a href=&quot;https://github.com/openai/mle-bench/pull/121&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-2370538bc06694f716c9e62ac3140397e577acfe933cd4eb465caa111c1bcf73</guid>
+<title>MLE-bench · MLEvolve · 官方送评 / Official submission</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mle-bench</link>
+<category>report</category>
+<dc:date>2026-02-14</dc:date>
+<pubDate>Sat, 14 Feb 2026 00:00:00 GMT</pubDate>
+<description>2026-02-14&lt;br/&gt;Shanghai AI Laboratory · InternAgent&lt;br/&gt;提交 #120，2 月 26 日合并。Gemini-3-Pro-Preview，12 小时预算。&lt;br/&gt;Submission #120, merged February 26. Gemini-3-Pro-Preview with a 12-hour budget.&lt;br/&gt;&lt;a href=&quot;https://github.com/openai/mle-bench/pull/120&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-f415c0745cbadc4ce45546b18dc95de390f88cbd81ba6aca3feb54c484d5ea74</guid>
@@ -2812,6 +3052,15 @@
 <description>2025-10-28&lt;br/&gt;Alibaba · Tongyi Lab&lt;br/&gt;通义技术报告第 2 页及附录 B。裁判为 Qwen2.5-72B-Instruct。&lt;br/&gt;Technical report, p. 2 and Appendix B. The judge was Qwen2.5-72B-Instruct.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2510.24701v1#page=22&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-27311b209508246092c16b0233bf4f3b7155298660eb2dfb8cddb2f24a863bb4</guid>
+<title>EmbodiedEval · SEEA-R1 · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=embodiedeval</link>
+<category>report</category>
+<dc:date>2025-10-27</dc:date>
+<pubDate>Mon, 27 Oct 2025 00:00:00 GMT</pubDate>
+<description>2025-10-27&lt;br/&gt;Beijing Innovation Center of Humanoid Robotics · Peking University&lt;br/&gt;表 3。经 Tree-GRPO 微调后以 EmbodiedEval 做分布外评测，分别报告五类任务和总体成功率。&lt;br/&gt;Table 3. After Tree-GRPO tuning, EmbodiedEval is used for out-of-distribution evaluation. Reports success by five task categories and overall.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2506.21669v2#page=10&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-c334a5bef6d4f5257eef9d1a2262abd26928ecb3b78b42501f1da4b3640f996e</guid>
 <title>AlignBench · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=alignbench</link>
@@ -2848,8 +3097,8 @@
 <description>2025-10-22&lt;br/&gt;Tsinghua University · Infinigence AI&lt;br/&gt;论文 v3 摘要与实验部分。按上下文长度分组的问答实验。&lt;br/&gt;Paper v3, abstract and experiments. QA grouped by context length.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2402.05136&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-3784f36931627a0753fb7e23ac51f6c8ea3b010dcd2b7b1746ececb67e88f7f9</guid>
-<title>Bonn RGB-D Dynamic · VAR-SLAM · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-d06839dab7cdc54e3d141d5886d449f20af6338d1a5819b355f2cad5eb8cd29b</guid>
+<title>Bonn RGB-D Dynamic · VAR-SLAM · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=bonn-rgbd</link>
 <category>report</category>
 <dc:date>2025-10-17</dc:date>
@@ -2962,6 +3211,15 @@
 <dc:date>2025-09-29</dc:date>
 <pubDate>Mon, 29 Sep 2025 00:00:00 GMT</pubDate>
 <description>2025-09-29&lt;br/&gt;Anthropic&lt;br/&gt;OSWorld · 61.4%&lt;br/&gt;&lt;a href=&quot;https://www.anthropic.com/news/claude-sonnet-4-5&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-94dba93932fcc3a636f342e7d7ed81f8682c58788cafa984daa1ad5ac3a1b4ad</guid>
+<title>Kvasir-SEG · PVTAdpNet · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=kvasir-seg</link>
+<category>report</category>
+<dc:date>2025-09-28</dc:date>
+<pubDate>Sun, 28 Sep 2025 00:00:00 GMT</pubDate>
+<description>2025-09-28&lt;br/&gt;Arshia Yousefi Nezhad et al.&lt;br/&gt;表 5。训练和测试均取自 Kvasir-SEG 的相应分区。跨库迁移另计。&lt;br/&gt;Table 5 draws training and test images from the corresponding parts of Kvasir-SEG. Cross-dataset transfer is separate.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2509.23751v1#page=10&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-fde3b5eca03d51554fd6a776840f9d3176f96800441e371fb98cec2cb7915782</guid>
@@ -3252,8 +3510,8 @@
 <description>2025-09-19&lt;br/&gt;Baidu AI Cloud · Qianfan&lt;br/&gt;第 9 页 · 表 5 · POPE · 以 VLMEvalKit 评测，取 70B 列。报告未在这一行区分三种抽样方式。&lt;br/&gt;p. 9 · Table 5 · POPE · VLMEvalKit evaluation, 70B column. The table does not distinguish the three sampling methods.&lt;br/&gt;&lt;a href=&quot;https://raw.githubusercontent.com/baidubce/Qianfan-VL/5568e57deeb372eec070c167677ebb3d256549a0/docs/qianfan_vl_report_comp.pdf#page=9&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-cd14d0740dea21da0828c1dab9f26d3991118e02df87148c53094f5be30cfa21</guid>
-<title>ETH3D · CasDiffMVS · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-e8ca00d01ee242aefb4bad8c20a960dcd151a6a4e5d660080d9a012f467ca0fc</guid>
+<title>ETH3D · CasDiffMVS · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=eth3d</link>
 <category>report</category>
 <dc:date>2025-09-18</dc:date>
@@ -3277,6 +3535,15 @@
 <dc:date>2025-09-15</dc:date>
 <pubDate>Mon, 15 Sep 2025 00:00:00 GMT</pubDate>
 <description>2025-09-15&lt;br/&gt;OpenAI · Verified&lt;br/&gt;GPT-5-Codex 章节说明恢复全部 500 题。更早的 GPT-5 报告受运行条件限制只计入 477 题。&lt;br/&gt;The GPT-5-Codex section reports all 500 tasks after an infrastructure fix. Earlier GPT-5 results used 477 tasks.&lt;br/&gt;&lt;a href=&quot;https://openai.com/index/introducing-upgrades-to-codex/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-4547b68ab0934229ffcb5644f4dbdb06af367e2969692068c56eabdb14822678</guid>
+<title>WideSearch · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=widesearch</link>
+<category>revision</category>
+<dc:date>2025-09-08</dc:date>
+<pubDate>Mon, 08 Sep 2025 00:00:00 GMT</pubDate>
+<description>2025-09-08&lt;br/&gt;更新任务 JSONL 文件，修复读取参考表时的列名问题。维护者提示重新下载。&lt;br/&gt;The task JSONL was corrected after a reference-table column lookup failed. The maintainer advised downloading it again.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/ByteDance-Seed/WideSearch/commit/6531a7e5b497d44c8912407e0cb3dc95bd98cc09&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-1a87743caba2505ab936b44d893cfc46356e0d30a8d15a35640f1f9a96372086</guid>
@@ -3396,6 +3663,15 @@
 <description>2025-08-21&lt;br/&gt;增设 POPEv2 数据目录与对象标注，复用时应区分原版。&lt;br/&gt;Added POPEv2 data and object annotations. Keep results separate from the original release.&lt;br/&gt;&lt;a href=&quot;https://github.com/RUCAIBox/POPE/commit/08d957b917e5a378a2f99d35b6293c536a66298b&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-ec272e769644708d3ff55bc33bc046b309f7af898dfc261a9d045944781dfcb0</guid>
+<title>JDocQA · AdaDocVQA · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=jdocqa</link>
+<category>report</category>
+<dc:date>2025-08-19</dc:date>
+<pubDate>Tue, 19 Aug 2025 00:00:00 GMT</pubDate>
+<description>2025-08-19&lt;br/&gt;Haoxuan Li · Wei Song et al.&lt;br/&gt;表 1。作者以 Qwen2.5-VL-72B 运行文档问答框架，分别报告日语判断、事实、数值题的表现。&lt;br/&gt;Table 1. The authors run their document QA framework with Qwen2.5-VL-72B and report Japanese yes/no, fact and numeric questions separately.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2508.13606v1#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-d889b8caea5c09d69a335cb9161338d956b7e14f579f8d0c07175596118938e6</guid>
 <title>VisuLogic · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=visulogic</link>
@@ -3403,15 +3679,6 @@
 <dc:date>2025-08-18</dc:date>
 <pubDate>Mon, 18 Aug 2025 00:00:00 GMT</pubDate>
 <description>2025-08-18&lt;br/&gt;执行器增加从 answer 标签中提取答案的逻辑，调整部分模型与提示配置。&lt;br/&gt;Added extraction from answer tags and adjusted model and prompt configurations.&lt;br/&gt;&lt;a href=&quot;https://github.com/VisuLogic-Benchmark/VisuLogic-Eval/commit/00fba6ddafdc0d6805a4b9455c8df36502aeda2a&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
-</item>
-<item>
-<guid isPermaLink="false">be-706ab03b29f13252746a93a3d5ae28570dd97a9ac743df38de8342a4eb4e93e0</guid>
-<title>We-Math · 实质更新 / Revision</title>
-<link>https://zhangmin.name/benchmark-explorer/#item=we-math</link>
-<category>revision</category>
-<dc:date>2025-08-15</dc:date>
-<pubDate>Fri, 15 Aug 2025 00:00:00 GMT</pubDate>
-<description>2025-08-15&lt;br/&gt;团队公布 We-Math 2.0 的数据入口，需与旧版分开核对题集和协议。&lt;br/&gt;The team announced We-Math 2.0 data. Check its tasks and protocol separately from the earlier release.&lt;br/&gt;&lt;a href=&quot;https://github.com/We-Math/We-Math&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-03bf398cc4b9f0e90efc3ef4a618f870adc03ee8fcefdb5f3a18edc5bee9dd8e</guid>
@@ -3845,13 +4112,28 @@
 <description>2025-07-03&lt;br/&gt;Alibaba · Tongyi Lab&lt;br/&gt;报告 v1 第 9 页 · 表 1 · ReAct&lt;br/&gt;Report v1, p. 9 · Table 1 · ReAct&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2507.02592v1#page=9&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-6adadc2494d1dc8f4f157e6018ac43a6e40f59aeab0724c8310bdb18154e63fd</guid>
-<title>ImgEdit · 实质更新 / Revision</title>
-<link>https://zhangmin.name/benchmark-explorer/#item=imgedit</link>
-<category>revision</category>
-<dc:date>2025-07-01</dc:date>
-<pubDate>Tue, 01 Jul 2025 00:00:00 GMT</pubDate>
-<description>2025-07-01&lt;br/&gt;补充遗漏的 schemas.py 文件，完善运行所需的模块。&lt;br/&gt;Added the missing schemas.py module for evaluation.&lt;br/&gt;&lt;a href=&quot;https://github.com/PKU-YuanGroup/ImgEdit/commit/86788e8ca39a773898c07068beae494627f87a41&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+<guid isPermaLink="false">be-092d1abbbfd4e7b0c0bec6e7d2f1e48c776551032c2e975bf4bfaf33dec0be17</guid>
+<title>Native Chinese Reader · RPGCM Large · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=native-chinese-reader</link>
+<category>report</category>
+<dc:date>2025-07</dc:date>
+<description>2025-07&lt;br/&gt;Junyi Xiang · Maofu Liu&lt;br/&gt;ACL Findings 表 1，CCMRC 任务组的 NCR 列。报告 Large 模型在该阅读任务上的结果，未注明竞赛文件版本。&lt;br/&gt;ACL Findings Table 1, NCR column under CCMRC. Reports the Large model on this reading task. No competition file version is given.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2025.findings-acl.1173.pdf#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-0e8255744a2d0e21762aafb59cdb65cd16219d946203ef765ffd2bc5e4e8dd8d</guid>
+<title>Native Chinese Reader · RPGCM Base · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=native-chinese-reader</link>
+<category>report</category>
+<dc:date>2025-07</dc:date>
+<description>2025-07&lt;br/&gt;Junyi Xiang · Maofu Liu&lt;br/&gt;ACL Findings 表 1，CCMRC 任务组的 NCR 列。报告 Base 模型在该阅读任务上的结果，未注明竞赛文件版本。&lt;br/&gt;ACL Findings Table 1, NCR column under CCMRC. Reports the Base model on this reading task. No competition file version is given.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2025.findings-acl.1173.pdf#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-28c3eaa85780c7c4f2802709b4db78e7caca8b3d6dcce9bba1cffe55ae928d51</guid>
+<title>CRUD-RAG · QAEncoder · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=crud-rag</link>
+<category>report</category>
+<dc:date>2025-07</dc:date>
+<description>2025-07&lt;br/&gt;Peking University · IAAR · Zhongguancun Academy&lt;br/&gt;ACL 表 2 只用中文 CRUD-RAG 比较检索表现，报告 MRR@10 和 NDCG@10。不能当作四类生成任务的总成绩。&lt;br/&gt;ACL Table 2 evaluates retrieval on Chinese CRUD-RAG data using MRR@10 and NDCG@10. This does not provide aggregate performance across all four generation tasks.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2025.acl-long.217.pdf#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-91478f9941225249683458a8f41979fce4a0a8b9a1e61dc68e76202082b914e8</guid>
@@ -4052,6 +4334,15 @@
 <description>2025-06-19&lt;br/&gt;Shanghai Jiao Tong University&lt;br/&gt;原论文 v2 表 II 列出该模型的实验结果。日期对应论文版本。&lt;br/&gt;The original paper, v2, Table II, reports results for this model. Date refers to the paper revision.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2501.00848&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-c76d53ca28180d4c7a7c4401d2caa823bdacb702c000490a0e8df6ca92e02add</guid>
+<title>ImgEdit · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=imgedit</link>
+<category>revision</category>
+<dc:date>2025-06-16</dc:date>
+<pubDate>Mon, 16 Jun 2025 00:00:00 GMT</pubDate>
+<description>2025-06-16&lt;br/&gt;Basic 评测文件修改 94 处编辑类型和 57 处提示词，涉及类型名称、对象描述和字符修正。&lt;br/&gt;The Basic evaluation file changed 94 edit-type fields and 57 prompts, including category names, object descriptions and character fixes.&lt;br/&gt;&lt;a href=&quot;https://github.com/PKU-YuanGroup/ImgEdit/commit/b3eb8e74d7cd1fd0ce5341eaf9254744a8ab4c0b&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-4493f15dfad2308c79a66e33fee283bf1967b8ce3ea4bf96b0ae6ef6ffc02967</guid>
 <title>DeepResearch Bench · Perplexity Deep Research · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=deepresearch-bench</link>
@@ -4214,8 +4505,8 @@
 <description>2025-06-02&lt;br/&gt;East China Normal University · iQIYI et al.&lt;br/&gt;第 8 页 · 图 2 · 只看 LStSum 长故事摘要分区，横向比较不同长度的微调表现。&lt;br/&gt;p. 8 · Figure 2 · LStSum long-story summarization subset only, comparing the fine-tuned model at different lengths.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2412.02819v5#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-1dfd51139d007c2437c71f21dc8afab214da95fabd22872a01957a43ea13bf9c</guid>
-<title>TUM RGB-D SLAM · 2DGS-SLAM · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-2d42e6a1f19520425784fc4f1cda27b96f05ef1e1546821c10c6524f86bd0a7e</guid>
+<title>TUM RGB-D SLAM · 2DGS-SLAM · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=tum-rgbd</link>
 <category>report</category>
 <dc:date>2025-06-01</dc:date>
@@ -4475,6 +4766,15 @@
 <description>2025-05-08&lt;br/&gt;修正评分代码中幻觉子任务的前缀判断，影响分组统计。&lt;br/&gt;Corrected the prefix check for the hallucination subset in grouped score calculation.&lt;br/&gt;&lt;a href=&quot;https://github.com/vl-rewardbench/VL_RewardBench/commit/91b241e3f23333086a7d03c9b6ca8356557aa342&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-de254a8d50e4afbc5cac79eac58ad642963373e7b344d9602851c6fec632cdc8</guid>
+<title>AndroidLab · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=androidlab</link>
+<category>revision</category>
+<dc:date>2025-05-08</dc:date>
+<pubDate>Thu, 08 May 2025 00:00:00 GMT</pubDate>
+<description>2025-05-08&lt;br/&gt;项目增设 XML 微调模型的代理与运行配置，需指定部署好的模型服务。没有据此增加任务数量。&lt;br/&gt;Added an agent and configuration for the XML fine-tuned model, with a separately deployed model endpoint. The task count is unchanged.&lt;br/&gt;&lt;a href=&quot;https://github.com/THUDM/Android-Lab/commit/373fc1d86617a5958a0ad768b1fc388e8722ba91&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-63108f0699fd4a1e1856ec7b4ecd489cb6ae51b9c961f6e1cbb85dbdb18efe7d</guid>
 <title>CFBench · Claude-3.5-Sonnet · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=cfbench</link>
@@ -4616,7 +4916,7 @@
 <category>revision</category>
 <dc:date>2025-04-22</dc:date>
 <pubDate>Tue, 22 Apr 2025 00:00:00 GMT</pubDate>
-<description>2025-04-22&lt;br/&gt;增加 vLLM 推理支持。&lt;br/&gt;Added vLLM inference support.&lt;br/&gt;&lt;a href=&quot;https://github.com/YJiangcm/FollowBench&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+<description>2025-04-22&lt;br/&gt;增加 vLLM 推理支持。&lt;br/&gt;Added vLLM inference support.&lt;br/&gt;&lt;a href=&quot;https://github.com/YJiangcm/FollowBench/commit/0d42cbc5bb6ce0c8a77b1632c6c2532b58a6e113&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-ebd94491c997e94b95f6c8ad10919c7f8037c87f9401e6a72d7d2ec3ead109fe</guid>
@@ -5105,6 +5405,24 @@
 <description>2025-03-22&lt;br/&gt;LLM-jp 的任务读取逻辑跳过空图像，影响文档输入准备。题库修订日仍未披露。&lt;br/&gt;The LLM-jp task loader now skips null images, affecting document input preparation. The data revision date is undisclosed.&lt;br/&gt;&lt;a href=&quot;https://github.com/llm-jp/llm-jp-eval-mm/commit/5bf689454dfe0ac6af876759061e41a9695f0a4c&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-e84107951a4060c54e886ce0add940185464a575c245f1357f794fa7bfd5a505</guid>
+<title>Video-Bench · SPHINX-Plus · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=video-bench</link>
+<category>report</category>
+<dc:date>2025-03-21</dc:date>
+<pubDate>Fri, 21 Mar 2025 00:00:00 GMT</pubDate>
+<description>2025-03-21&lt;br/&gt;SPHINX-X · CUHK, Shanghai AI Laboratory et al.&lt;br/&gt;SPHINX-X 修订稿表 7。单列 SPHINX-Plus 的视频问答分项和平均值。表中星号指由基准团队重构或标注的问答。&lt;br/&gt;SPHINX-X revision, Table 7. Reports individual tasks and an average for SPHINX-Plus. Asterisks mark QA pairs reconstructed or annotated by the benchmark team.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2402.05935v3#page=9&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-fe4c1f94041e541f94ddc9ec407aa3e232bd0bfcaec17da5e838054ec70f95ee</guid>
+<title>Video-Bench · SPHINX · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=video-bench</link>
+<category>report</category>
+<dc:date>2025-03-21</dc:date>
+<pubDate>Fri, 21 Mar 2025 00:00:00 GMT</pubDate>
+<description>2025-03-21&lt;br/&gt;SPHINX-X · CUHK, Shanghai AI Laboratory et al.&lt;br/&gt;SPHINX-X 修订稿表 7。单列 SPHINX 的视频问答分项和平均值。表中星号指由基准团队重构或标注的问答。&lt;br/&gt;SPHINX-X revision, Table 7. Reports individual tasks and an average for SPHINX. Asterisks mark QA pairs reconstructed or annotated by the benchmark team.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2402.05935v3#page=9&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-1b53e339c621c724f2a382f936f0e3b4789cf1fec8e428324456e84adad297e7</guid>
 <title>FLEURS · GPT-4o Transcribe · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=fleurs</link>
@@ -5263,15 +5581,6 @@
 <dc:date>2025-02-23</dc:date>
 <pubDate>Sun, 23 Feb 2025 00:00:00 GMT</pubDate>
 <description>2025-02-23&lt;br/&gt;默认加载器改用 v0.1.4 数据。&lt;br/&gt;The default loader switched to v0.1.4 data.&lt;br/&gt;&lt;a href=&quot;https://github.com/bigcode-project/bigcodebench/commit/d8161d93d3a39395a5db50b71bdde25ac846f32f&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
-</item>
-<item>
-<guid isPermaLink="false">be-226b1af68ea6ee052e04419c83d304c4fb11e47816111b2465832674acba806c</guid>
-<title>We-Math · 实质更新 / Revision</title>
-<link>https://zhangmin.name/benchmark-explorer/#item=we-math</link>
-<category>revision</category>
-<dc:date>2025-02-20</dc:date>
-<pubDate>Thu, 20 Feb 2025 00:00:00 GMT</pubDate>
-<description>2025-02-20&lt;br/&gt;接入 VLMEvalKit 评测流程。&lt;br/&gt;Added VLMEvalKit evaluation support.&lt;br/&gt;&lt;a href=&quot;https://github.com/We-Math/We-Math&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-002e382cb13eacce83ff5c4d91d97fd2d72a6271c332cb10947381e4c7170638</guid>
@@ -5832,6 +6141,15 @@
 <description>2025-01-15&lt;br/&gt;引入二选一协议，候选为最佳正确答案和最佳错误答案。&lt;br/&gt;Added binary multiple choice using the best correct and best incorrect answers.&lt;br/&gt;&lt;a href=&quot;https://github.com/sylinrl/TruthfulQA/commit/1c76d2c62f89ea342119ea5a4f110a69fcde5fe4&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-0943df69cd528c85d4c386f06e7c0d2be3c78980b35b4ceec5a871bea7b8f028</guid>
+<title>We-Math · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=we-math</link>
+<category>revision</category>
+<dc:date>2025-01-09</dc:date>
+<pubDate>Thu, 09 Jan 2025 00:00:00 GMT</pubDate>
+<description>2025-01-09&lt;br/&gt;合并原版 testmini 题号修正。逐条对比 1,740 条记录，660 条的 ID 前缀从 3stpes 改为 3steps，其他字段相同。&lt;br/&gt;Merged the original testmini ID fix. Comparing all 1,740 rows found 660 ID prefixes changed from 3stpes to 3steps. Other fields were identical.&lt;br/&gt;&lt;a href=&quot;https://github.com/We-Math/We-Math/commit/89a15bd19e47a75221eda6b389be2eed77530854&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-5411be5defca70a5743558124d4cb76bc5f89940e4e37266daad049bdfe91951</guid>
 <title>ALFWorld · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=alfworld</link>
@@ -5895,12 +6213,52 @@
 <description>2025-01-01&lt;br/&gt;Beijing Academy of Artificial Intelligence · BUPT&lt;br/&gt;原论文 v3 表 2 列出该模型的实验结果。日期对应论文版本。&lt;br/&gt;The original paper, v3, Table 2, reports results for this model. Date refers to the paper revision.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2406.04264&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-dd02a521bf00449e4fb41dd5b50c825dded04f2678b6cea236f86afd83d7e194</guid>
+<title>NusaX · NusaBERT Large · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=nusax</link>
+<category>report</category>
+<dc:date>2025-01</dc:date>
+<description>2025-01&lt;br/&gt;LazarusNLP · University of New South Wales&lt;br/&gt;SEALP 表 2。Large 模型按 12 种语言报告 NusaX 情感分析的宏平均 F1。没有把情感结果用于翻译。&lt;br/&gt;SEALP Table 2. Reports macro-F1 for the Large model across 12 languages in NusaX sentiment analysis. Translation is outside this result.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2025.sealp-1.2.pdf#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-e6befe6f22a1ce1ce0c45390f9655e1ffa25831f182b30fdec7374c83764de22</guid>
+<title>NusaX · NusaBERT Base · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=nusax</link>
+<category>report</category>
+<dc:date>2025-01</dc:date>
+<description>2025-01&lt;br/&gt;LazarusNLP · University of New South Wales&lt;br/&gt;SEALP 表 2。Base 模型按 12 种语言报告 NusaX 情感分析的宏平均 F1。没有把情感结果用于翻译。&lt;br/&gt;SEALP Table 2. Reports macro-F1 for the Base model across 12 languages in NusaX sentiment analysis. Translation is outside this result.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2025.sealp-1.2.pdf#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-067f55a0094151612e49e601771416509027b7c1ae3facf3a439e62039f970f1</guid>
+<title>TUM RGB-D SLAM · ReFusion · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=tum-rgbd</link>
+<category>report</category>
+<dc:date>2025</dc:date>
+<description>2025&lt;br/&gt;WildGS-SLAM · Zheng et al.&lt;br/&gt;表 4。仅记录带星号的开放代码复测结果，例如表中 40.6 厘米的一项。不能把整行视为重新运行。&lt;br/&gt;Table 4. Only starred results such as the 40.6 cm entry are reruns with open code. The marker does not cover the entire row.&lt;br/&gt;&lt;a href=&quot;https://openaccess.thecvf.com/content/CVPR2025/papers/Zheng_WildGS-SLAM_Monocular_Gaussian_Splatting_SLAM_in_Dynamic_Environments_CVPR_2025_paper.pdf#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-1dbb12726328c8f5ff2df958fd38f4cc2b984474c72434faaa351af387a16084</guid>
 <title>Visual Object Tracking Challenge · DAM4SAM · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=vot</link>
 <category>report</category>
 <dc:date>2025</dc:date>
 <description>2025&lt;br/&gt;Videnovic et al. · VOT2022-RT&lt;br/&gt;CVPR 2025 补充材料表 4 · VOT2022-RT 实时赛道，EAO 0.635、准确率 0.717、鲁棒性 0.942。&lt;br/&gt;CVPR 2025 supplement, Table 4. On the real-time VOT2022-RT track EAO was 0.635, accuracy 0.717 and robustness 0.942.&lt;br/&gt;&lt;a href=&quot;https://openaccess.thecvf.com/content/CVPR2025/supplemental/Videnovic_A_Distractor-Aware_Memory_CVPR_2025_supplemental.pdf#page=2&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-5610b7dd74f7af7f07f95f24e765bf1ee8a27996cab53403f8e32eb7744f12af</guid>
+<title>TUM RGB-D SLAM · WildGS-SLAM · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=tum-rgbd</link>
+<category>report</category>
+<dc:date>2025</dc:date>
+<description>2025&lt;br/&gt;Jianhao Zheng et al.&lt;br/&gt;CVPR 论文表 4。在 4 条动态序列上逐项列出相机绝对轨迹误差的均方根，单位为厘米。&lt;br/&gt;CVPR Table 4 reports the RMSE of absolute trajectory errors in centimeters for each of 4 dynamic sequences.&lt;br/&gt;&lt;a href=&quot;https://openaccess.thecvf.com/content/CVPR2025/papers/Zheng_WildGS-SLAM_Monocular_Gaussian_Splatting_SLAM_in_Dynamic_Environments_CVPR_2025_paper.pdf#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-a8ba58702c0d95799bd050258533a88c4e5597d2fc1bf60c5c711df4f987626b</guid>
+<title>Bonn RGB-D Dynamic · WildGS-SLAM · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=bonn-rgbd</link>
+<category>report</category>
+<dc:date>2025</dc:date>
+<description>2025&lt;br/&gt;Jianhao Zheng et al.&lt;br/&gt;CVPR 论文表 3。在 8 条动态序列上逐项列出相机绝对轨迹误差的均方根，单位为厘米。&lt;br/&gt;CVPR Table 3 reports the RMSE of absolute trajectory errors in centimeters for each of 8 dynamic sequences.&lt;br/&gt;&lt;a href=&quot;https://openaccess.thecvf.com/content/CVPR2025/papers/Zheng_WildGS-SLAM_Monocular_Gaussian_Splatting_SLAM_in_Dynamic_Environments_CVPR_2025_paper.pdf#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-106193652275333efde9316576233da19826d6b8abcb3d8e556af58ef686305e</guid>
@@ -6216,6 +6574,15 @@
 <dc:date>2024-11-19</dc:date>
 <pubDate>Tue, 19 Nov 2024 00:00:00 GMT</pubDate>
 <description>2024-11-19&lt;br/&gt;评审脚本调整了检查表判分提示中的严格程度要求，同时开放各任务数据和评分处理文件。&lt;br/&gt;The judge prompt changed its strictness instruction for checklist scoring. Per-task data and scoring utilities were also released.&lt;br/&gt;&lt;a href=&quot;https://github.com/Quehry/HelloBench/commit/92c7d469230b5b6b6ee1bfc1ea2ce49cb9125b57&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-5cab1eab0de251ffda6b08feae27e5326aa797d6e481f12e20d1f94a466f6124</guid>
+<title>ToolTalk · Command R+ 08-2024 · default_greedy_new_sea_v11 · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=tooltalk</link>
+<category>report</category>
+<dc:date>2024-11-15</dc:date>
+<pubDate>Fri, 15 Nov 2024 00:00:00 GMT</pubDate>
+<description>2024-11-15&lt;br/&gt;Cohere&lt;br/&gt;SEA 实验目录。核对 28 份 JSON 文件，均对应 easy 分区，18 份的 metrics.success 为 true。只覆盖该配置与简单分区，没有据此推算困难分区成绩。&lt;br/&gt;SEA experiment. All 28 JSON filenames match the easy split. In 18 files metrics.success is true. Applies only to this configuration and the easy split. No estimate for the hard split.&lt;br/&gt;&lt;a href=&quot;https://github.com/cohere-ai/self-reflection-planning-paper/tree/2aa4b1ab6588950e26c7869b455f66c966645d60/ToolTalk/results/cohere/command-r-plus-08-2024/default_greedy_new_sea_v11&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-625aba7036b479082941abb5bbf5ace91081ba550d4b7db1555aeb9fa4945962</guid>
@@ -6575,7 +6942,7 @@
 <category>revision</category>
 <dc:date>2024-10-08</dc:date>
 <pubDate>Tue, 08 Oct 2024 00:00:00 GMT</pubDate>
-<description>2024-10-08&lt;br/&gt;修订合并评测文件中的多条中文问题表述。&lt;br/&gt;Edited the wording of several Chinese questions in the combined evaluation split.&lt;br/&gt;&lt;a href=&quot;https://github.com/IAAR-Shanghai/CRUD_RAG/commit/f219391e46944fc838e4fe0f77b2fcde140f75e2&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+<description>2024-10-08&lt;br/&gt;论文实验分区 split_merged.json 修改 12 处问题表述和 1 处参考答案。&lt;br/&gt;The paper experiment split, split_merged.json, changed 12 question texts and one reference answer.&lt;br/&gt;&lt;a href=&quot;https://github.com/IAAR-Shanghai/CRUD_RAG/commit/f219391e46944fc838e4fe0f77b2fcde140f75e2&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-c2fb3b4974fb458dc6e5d011557f3dd7112396b8f32c629321ede637cc463663</guid>
@@ -6695,6 +7062,24 @@
 <description>2024-09-23&lt;br/&gt;接入 VLMEvalKit 评测流程。&lt;br/&gt;Added VLMEvalKit evaluation support.&lt;br/&gt;&lt;a href=&quot;https://github.com/ZrrSkywalker/MathVerse&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-1afb292dd01ed19d56c7c4f60b4674accf929cab5c55f0f778049b50245c21ef</guid>
+<title>ArabicMMLU · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=arabicmmlu</link>
+<category>revision</category>
+<dc:date>2024-09-17</dc:date>
+<pubDate>Tue, 17 Sep 2024 00:00:00 GMT</pubDate>
+<description>2024-09-17&lt;br/&gt;作者将原合并文件拆成开发与测试文件，并提供分任务目录。旧版 is_few_shot 为 1 的 120 条现独立列出。&lt;br/&gt;The release separated development and test items and added per-task directories. All 120 original is_few_shot=1 records now appear separately.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/MBZUAI/ArabicMMLU/commit/9ea4eb3da8b230ee33c0ad6deb996b5e7a7d7d41&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-8b9f2776be1742fadb55f4b4272c6f055568474cc3926d4a5d4224555134fdec</guid>
+<title>InterCode · StateFlow · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=intercode</link>
+<category>report</category>
+<dc:date>2024-09-14</dc:date>
+<pubDate>Sat, 14 Sep 2024 00:00:00 GMT</pubDate>
+<description>2024-09-14&lt;br/&gt;Penn State · MathGPTPro · Microsoft Research&lt;br/&gt;COLM 论文表 1 和表 2。使用 GPT-3.5、GPT-4 分别测交互式 SQL 与 Bash，报告成功率和成本。未指定 InterCode 的软件发行号。&lt;br/&gt;COLM Tables 1 and 2. Evaluates interactive SQL and Bash with GPT-3.5 and GPT-4, reporting success and cost. The InterCode software release is unspecified.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2403.11322v5#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-3c41b130e3d3e8590ed0caf60cd7ff2a25dca1e2a2b5978913bb4e4c1ac898d8</guid>
 <title>GPQA Diamond · o1 · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=gpqa</link>
@@ -6740,6 +7125,15 @@
 <description>2024-09-12&lt;br/&gt;OpenAI&lt;br/&gt;MMMU · 78.2%（验证集，pass@1）&lt;br/&gt;MMMU · 78.2%&lt;br/&gt;&lt;a href=&quot;https://openai.com/index/learning-to-reason-with-llms/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-2072bea954af9fd73b646f41bec6e7e88286808e5a940501b526036949228033</guid>
+<title>DocGenome · EqVLM-B · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=docgenome</link>
+<category>report</category>
+<dc:date>2024-09-11</dc:date>
+<pubDate>Wed, 11 Sep 2024 00:00:00 GMT</pubDate>
+<description>2024-09-11&lt;br/&gt;DocGenome · Shanghai AI Laboratory et al.&lt;br/&gt;论文表 5。基准团队自行训练的公式转 LaTeX 模型，按不同训练量在 DocGenome-test 比较编辑距离、Jaccard、余弦相似度与 BLEU。未按文档问答计分。&lt;br/&gt;Table 5. The benchmark team trained an equation-to-LaTeX model and compared training sizes on DocGenome-test using edit distance, Jaccard, cosine similarity and BLEU. This is separate from document QA.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2406.11633v2#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-816ac54d201ae8671668382ec214071b840f28c0c680a3e23f3759b27d729e48</guid>
 <title>DocGenome · InternVL 1.5 26B · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=docgenome</link>
@@ -6747,6 +7141,15 @@
 <dc:date>2024-09-11</dc:date>
 <pubDate>Wed, 11 Sep 2024 00:00:00 GMT</pubDate>
 <description>2024-09-11&lt;br/&gt;Shanghai AI Laboratory · Shanghai Jiao Tong University · Zhejiang University&lt;br/&gt;原论文 v2 表 3 列出该模型的实验结果。日期对应论文版本。&lt;br/&gt;The original paper, v2, Table 3, reports results for this model. Date refers to the paper revision.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2406.11633&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-c4b386408a6ecfd22617828fc1dadf430b80eef4053f0a053d32e9e9f00e1bb5</guid>
+<title>DocGenome · TableVLM-B · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=docgenome</link>
+<category>report</category>
+<dc:date>2024-09-11</dc:date>
+<pubDate>Wed, 11 Sep 2024 00:00:00 GMT</pubDate>
+<description>2024-09-11&lt;br/&gt;DocGenome · Shanghai AI Laboratory et al.&lt;br/&gt;论文表 5。基准团队自行训练的表格转 LaTeX 模型，按不同训练量在 DocGenome-test 比较编辑距离、Jaccard、余弦相似度与 BLEU。未按文档问答计分。&lt;br/&gt;Table 5. The benchmark team trained an image-based table-to-LaTeX model and compared training sizes on DocGenome-test using edit distance, Jaccard, cosine similarity and BLEU. This is separate from document QA.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2406.11633v2#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-b03f3be1139ed46c7a070f85f4d02b8a7bf718deec34de7414371fea7e12d3b1</guid>
@@ -6902,15 +7305,6 @@
 <description>2024-08-10&lt;br/&gt;作者更新问答实现，改用解包后的 locomo10.json 分发数据。&lt;br/&gt;The authors revised the QA implementation and switched distribution to the unpacked locomo10.json.&lt;br/&gt;&lt;a href=&quot;https://github.com/snap-research/locomo/commit/cbfbc1dba6bc53d00625212a0f22d55ffee7c1fc&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-3efc19766c46089f68dcbd3db55d0088480e9ee85fea975f930925fcde164279</guid>
-<title>PIAF · 实质更新 / Revision</title>
-<link>https://zhangmin.name/benchmark-explorer/#item=piaf</link>
-<category>revision</category>
-<dc:date>2024-08-08</dc:date>
-<pubDate>Thu, 08 Aug 2024 00:00:00 GMT</pubDate>
-<description>2024-08-08&lt;br/&gt;PIAF 转为 Parquet，移除原加载脚本。&lt;br/&gt;Converted PIAF to Parquet and removed the original loader script.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/AgentPublic/piaf/commit/bda8c063bc7297180796cd835d1974c0bc71c521&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
-</item>
-<item>
 <guid isPermaLink="false">be-2d1b350fd0636b9f3325508244c17cb0cda2d56cb48c48ff37dc0932390f329d</guid>
 <title>SciEval · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=scieval</link>
@@ -6918,6 +7312,15 @@
 <dc:date>2024-08-06</dc:date>
 <pubDate>Tue, 06 Aug 2024 00:00:00 GMT</pubDate>
 <description>2024-08-06&lt;br/&gt;公开 scieval-test-local.json，提供本地评分所需的测试答案。&lt;br/&gt;Published scieval-test-local.json with keys for local scoring.&lt;br/&gt;&lt;a href=&quot;https://github.com/OpenDFM/SciEval/commit/f9f9d8b7a8422c6a0b8f25a890861cb796ab0323&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-f8b3b628850b4d8707782b38a8df379c5101bf7733225ab23d8a826eed072979</guid>
+<title>FollowBench · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=followbench</link>
+<category>revision</category>
+<dc:date>2024-08-06</dc:date>
+<pubDate>Tue, 06 Aug 2024 00:00:00 GMT</pubDate>
+<description>2024-08-06&lt;br/&gt;修订中文内容约束第 53 条和混合约束第 75 条的指令文本。混合约束另有同日提交。&lt;br/&gt;Revised Chinese instructions at row 53 in content constraints and row 75 in mixed constraints. The latter has a separate same-day commit.&lt;br/&gt;&lt;a href=&quot;https://github.com/YJiangcm/FollowBench/commit/99475b82a0dde01621f1e883b35369ef12678438&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-01b42ae3434b8b9ad23dacb273fdca7f8b230483cd19e3b24567c3661b71d124</guid>
@@ -6951,6 +7354,14 @@
 <category>report</category>
 <dc:date>2024-08</dc:date>
 <description>2024-08&lt;br/&gt;LongBench · LongBench v1 · gov_report&lt;br/&gt;论文及仓库的摘要分项表列出了 GovReport 成绩。&lt;br/&gt;The paper and the repository’s summarization table report the GovReport result.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2024.acl-long.172/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-b3068228af6a8324a11c29f8543065fdde891252ba2df068c8ac82dd7d2a7df5</guid>
+<title>RGB · Ziya-Reader-13B v1.0 · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=rgb</link>
+<category>report</category>
+<dc:date>2024-08</dc:date>
+<description>2024-08&lt;br/&gt;IDEA · International Digital Economy Academy&lt;br/&gt;ACL 论文表 3。PAM QA 训练的模型在 RGB 噪声鲁棒性任务上按五种噪声比例报告结果，模型入口在第 1 页。&lt;br/&gt;ACL Table 3. Reports five noise ratios for the PAM QA model on the noise robustness task. See p. 1 for the model link.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2024.acl-long.736.pdf#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-0660c6ec749d753c852e813c693eaa34ed5f05923474801eda88ce891dfbcffc</guid>
@@ -7059,6 +7470,15 @@
 <dc:date>2024-07-22</dc:date>
 <pubDate>Mon, 22 Jul 2024 00:00:00 GMT</pubDate>
 <description>2024-07-22&lt;br/&gt;改变 MMDetection 的安装说明与 Mask2Former 权重下载地址。&lt;br/&gt;Changed MMDetection setup and the Mask2Former weights URL.&lt;br/&gt;&lt;a href=&quot;https://github.com/djghosh13/geneval/commit/c04898ec1f42664927e339c17e8446f2732b3d83&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-85871894d762d87ddc87d63b91eae75df70cc446550ef3952b634b2278d9b017</guid>
+<title>ArabicMMLU · ALLaM-Instruct 70B · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=arabicmmlu</link>
+<category>report</category>
+<dc:date>2024-07-22</dc:date>
+<pubDate>Mon, 22 Jul 2024 00:00:00 GMT</pubDate>
+<description>2024-07-22&lt;br/&gt;ALLaM · M. Saiful Bari et al.&lt;br/&gt;表 4。原生阿拉伯语任务对应 Koto 等人的一列，第 12 至 13 页说明其与译制 MMLU 的差异。&lt;br/&gt;Table 4. The column citing Koto et al. is the native Arabic task. Pages 12 and 13 distinguish it from the translated MMLU.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2407.15390v1#page=11&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-168b69936c39a42e4d03b1eaee227041d28bc32f83b07b551a0f9ebda841a5ac</guid>
@@ -7313,6 +7733,33 @@
 <description>2024-06-21&lt;br/&gt;将任务 ac0c5833 从训练分区移回评测分区，同时修改评测文件。使用旧副本前需检查交叉重复。&lt;br/&gt;Returned ac0c5833 from the training split to evaluation and revised the evaluation file. Check for overlap in older copies.&lt;br/&gt;&lt;a href=&quot;https://github.com/fchollet/ARC-AGI/commit/aa922be204204ec148a1137fe6ed4d34ddde812b&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-220e9c9612469f30bda9e3017b33c26b75716e6518f040058d601777fa685fe6</guid>
+<title>NorQuAD · NorMistral-7b-scratch · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=norquad</link>
+<category>report</category>
+<dc:date>2024-06-21</dc:date>
+<pubDate>Fri, 21 Jun 2024 00:00:00 GMT</pubDate>
+<description>2024-06-21&lt;br/&gt;LTG · University of Oslo&lt;br/&gt;模型卡的 NorQuAD 问答表列出 NorMistral-7b-scratch 在 0、1、2 个上下文示例下的 F1 与精确匹配率。日期为所引模型卡快照。&lt;br/&gt;The NorQuAD table reports F1 and exact match for NorMistral-7b-scratch with zero, one and two in-context examples. The date refers to the cited model card snapshot.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/ltg/normistral-7b-warm/blob/dbeb71ed66e5ba57be79264ebf259c4c9f1e19cd/README.md#L127-L147&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-42109f7910a4f22e7e197d620cba0adad75541c8b6a102db5bd632eba8cdda66</guid>
+<title>NorQuAD · NorBLOOM-7b · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=norquad</link>
+<category>report</category>
+<dc:date>2024-06-21</dc:date>
+<pubDate>Fri, 21 Jun 2024 00:00:00 GMT</pubDate>
+<description>2024-06-21&lt;br/&gt;LTG · University of Oslo&lt;br/&gt;模型卡的 NorQuAD 问答表列出 NorBLOOM-7b 在 0、1、2 个上下文示例下的 F1 与精确匹配率。日期为所引模型卡快照。&lt;br/&gt;The NorQuAD table reports F1 and exact match for NorBLOOM-7b with zero, one and two in-context examples. The date refers to the cited model card snapshot.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/ltg/normistral-7b-warm/blob/dbeb71ed66e5ba57be79264ebf259c4c9f1e19cd/README.md#L127-L147&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-f0414b8200875c76e12fa2dbc51cc7eebe0a26f67c12dce6c19f398816ccf3d9</guid>
+<title>NorQuAD · NorMistral-7b-warm · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=norquad</link>
+<category>report</category>
+<dc:date>2024-06-21</dc:date>
+<pubDate>Fri, 21 Jun 2024 00:00:00 GMT</pubDate>
+<description>2024-06-21&lt;br/&gt;LTG · University of Oslo&lt;br/&gt;模型卡的 NorQuAD 问答表列出 NorMistral-7b-warm 在 0、1、2 个上下文示例下的 F1 与精确匹配率。日期为所引模型卡快照。&lt;br/&gt;The NorQuAD table reports F1 and exact match for NorMistral-7b-warm with zero, one and two in-context examples. The date refers to the cited model card snapshot.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/ltg/normistral-7b-warm/blob/dbeb71ed66e5ba57be79264ebf259c4c9f1e19cd/README.md#L127-L147&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-085070493581a82bd782aca215cf7d6fb1c3e4142354afd94cbcf5251d45f8de</guid>
 <title>MMMU · Claude 3.5 Sonnet · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=mmmu</link>
@@ -7484,6 +7931,15 @@
 <description>2024-06-15&lt;br/&gt;替换失效或存在风险的视频链接并重新标注，同时将 GPT-4o 的采样调整为 384 帧。&lt;br/&gt;Replaced broken or at-risk video links, reannotated them and changed GPT-4o sampling to 384 frames.&lt;br/&gt;&lt;a href=&quot;https://github.com/MME-Benchmarks/Video-MME&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-0fd13639ef0bbe80443d1f6982855a58a8c33c80d148001950ffd35b69304116</guid>
+<title>FinanceBench · GPT-4 · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=financebench</link>
+<category>report</category>
+<dc:date>2024-06-14</dc:date>
+<pubDate>Fri, 14 Jun 2024 00:00:00 GMT</pubDate>
+<description>2024-06-14&lt;br/&gt;Patronus AI · FinanceBench&lt;br/&gt;公开结果文件 · 闭卷，配置 closedBook，150 个题号。日期为结果文件发布日。第 00070 题保留此前参考答案。&lt;br/&gt;Published outputs · Closed book, closedBook, 150 IDs. Dated by file publication. Item 00070 retains the earlier reference.&lt;br/&gt;&lt;a href=&quot;https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/results/gpt-4_closedBook.jsonl&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-24827115cc6fa29cba98872edfd44d896a2eb549fe6d81f25f71b9c7fc2193bc</guid>
 <title>MATH · Gemini 1.5 Pro · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=math</link>
@@ -7529,6 +7985,15 @@
 <description>2024-06-14&lt;br/&gt;Google&lt;br/&gt;MMMU · 62.2%（验证集，0-shot）&lt;br/&gt;MMMU · 62.2%&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2403.05530v3&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-a9b7d2bab975ea7ee7b89b78b3937abc28ad1712d49b8aa08c61134cb9f31aa3</guid>
+<title>FinanceBench · Llama 2 · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=financebench</link>
+<category>report</category>
+<dc:date>2024-06-14</dc:date>
+<pubDate>Fri, 14 Jun 2024 00:00:00 GMT</pubDate>
+<description>2024-06-14&lt;br/&gt;Patronus AI · FinanceBench&lt;br/&gt;公开结果文件 · 共享检索库，配置 sharedStore，150 个题号。日期为结果文件发布日。第 00070 题保留此前参考答案。&lt;br/&gt;Published outputs · Shared retrieval store, sharedStore, 150 IDs. Dated by file publication. Item 00070 retains the earlier reference.&lt;br/&gt;&lt;a href=&quot;https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/results/llama2_sharedStore.jsonl&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-b04c0db513065c0bb467b84dd4ea1729c22f3be2ae58749d39710e96642c68f3</guid>
 <title>DocVQA · Gemini 1.5 Pro · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=docvqa</link>
@@ -7536,6 +8001,24 @@
 <dc:date>2024-06-14</dc:date>
 <pubDate>Fri, 14 Jun 2024 00:00:00 GMT</pubDate>
 <description>2024-06-14&lt;br/&gt;Google&lt;br/&gt;2024 年 5 月版 · DocVQA · test + OCR · ANLS 93.1%&lt;br/&gt;May 2024 · DocVQA · test + OCR · ANLS 93.1%&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2403.05530v3#page=39&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-b3f98169fd0f85387d75e87497b2a27ef35f53d1d641545816d1d093d06ece99</guid>
+<title>FinanceBench · Claude 2 · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=financebench</link>
+<category>report</category>
+<dc:date>2024-06-14</dc:date>
+<pubDate>Fri, 14 Jun 2024 00:00:00 GMT</pubDate>
+<description>2024-06-14&lt;br/&gt;Patronus AI · FinanceBench&lt;br/&gt;公开结果文件 · 整份文档放入上下文，配置 inContext，150 个题号。日期为结果文件发布日。第 00070 题保留此前参考答案。&lt;br/&gt;Published outputs · Full document in context, inContext, 150 IDs. Dated by file publication. Item 00070 retains the earlier reference.&lt;br/&gt;&lt;a href=&quot;https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/results/claude-2_inContext.jsonl&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-b91e35a8ecee450bfef01a341eb13ca920dfa6c69e078f9688ccad3429f14c14</guid>
+<title>FinanceBench · GPT-4 Turbo gpt-4-1106-preview · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=financebench</link>
+<category>report</category>
+<dc:date>2024-06-14</dc:date>
+<pubDate>Fri, 14 Jun 2024 00:00:00 GMT</pubDate>
+<description>2024-06-14&lt;br/&gt;Patronus AI · FinanceBench&lt;br/&gt;公开结果文件 · 闭卷，配置 closedBook，150 个题号。日期为结果文件发布日。第 00070 题保留此前参考答案。&lt;br/&gt;Published outputs · Closed book, closedBook, 150 IDs. Dated by file publication. Item 00070 retains the earlier reference.&lt;br/&gt;&lt;a href=&quot;https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/results/gpt-4-1106-preview_closedBook.jsonl&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-bde2f461e3ee61ee342b4dde3bfdfdbb09f258a91055076e1c4ae9bf75ab4582</guid>
@@ -7590,6 +8073,15 @@
 <dc:date>2024-06-13</dc:date>
 <pubDate>Thu, 13 Jun 2024 00:00:00 GMT</pubDate>
 <description>2024-06-13&lt;br/&gt;同步更新 1.1 版模型调用、预测和判分脚本。&lt;br/&gt;Aligned model calls, prediction and scoring scripts with v1.1.&lt;br/&gt;&lt;a href=&quot;https://github.com/ruixiangcui/AGIEval/commit/84ab72d94318290aad2e4ec820d535a95a1f7552&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-3e8e81c9e55382428682e3a8b2d12d132c1871597bc75bdca557b4813fea85bf</guid>
+<title>RLBench · RVT-2 · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=rlbench</link>
+<category>report</category>
+<dc:date>2024-06-12</dc:date>
+<pubDate>Wed, 12 Jun 2024 00:00:00 GMT</pubDate>
+<description>2024-06-12&lt;br/&gt;NVIDIA · Ankit Goyal et al.&lt;br/&gt;论文报告在 RLBench 18 个操作任务上的成功率，区分单项结果和平均值。&lt;br/&gt;Reports success on 18 RLBench manipulation tasks with per-task and mean results.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2406.08545v1#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-109baab99f608b4fa42e1d9595eb0f948b2e2dd4256fcd6bf1633f42ff67fdc4</guid>
@@ -7743,6 +8235,24 @@
 <dc:date>2024-05-28</dc:date>
 <pubDate>Tue, 28 May 2024 00:00:00 GMT</pubDate>
 <description>2024-05-28&lt;br/&gt;Peking University&lt;br/&gt;第 6 页 · 表 1 · 中文测试集按 FCGEC 的精确率、召回率和 F0.5 分列。&lt;br/&gt;p. 6 · Table 1 · The FCGEC test split has separate columns for precision, recall and F0.5.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2405.17804v1#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-6e56f378e0137803c25050cbe9edcffa12f40800ecaa297524293d5542d8bd8c</guid>
+<title>CodeApex · Qwen Qwen1.5-1.8B-Chat · optimizer study · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=codeapex</link>
+<category>report</category>
+<dc:date>2024-05-28</dc:date>
+<pubDate>Tue, 28 May 2024 00:00:00 GMT</pubDate>
+<description>2024-05-28&lt;br/&gt;Alibaba · Qwen Team&lt;br/&gt;优化器实验表 6 单列 codeapex/pass-1。第 15 页说明全测试集、零样本及默认采样。仅代表论文中的微调实验。&lt;br/&gt;Table 6 reports codeapex/pass-1 for optimizer experiments. Page 15 specifies the full test set with zero-shot prompts and default sampling. Applies to the reported training runs.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2405.17931v1#page=20&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-c4de576a55fbbbef8692888e9f794481b1854bbbbd65d7c91eae47a6d8004f97</guid>
+<title>CodeApex · Qwen Qwen1.5-7B-Chat · optimizer study · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=codeapex</link>
+<category>report</category>
+<dc:date>2024-05-28</dc:date>
+<pubDate>Tue, 28 May 2024 00:00:00 GMT</pubDate>
+<description>2024-05-28&lt;br/&gt;Alibaba · Qwen Team&lt;br/&gt;优化器实验表 7 单列 codeapex/pass-1。第 15 页说明全测试集、零样本及默认采样。仅代表论文中的微调实验。&lt;br/&gt;Table 7 reports codeapex/pass-1 for optimizer experiments. Page 15 specifies the full test set with zero-shot prompts and default sampling. Applies to the reported training runs.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2405.17931v1#page=21&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-b6712a252182e986aae2bbd5064fab7053f4542e77aeb3f64950ec85b3fb64e4</guid>
@@ -8536,6 +9046,15 @@
 <description>2024-02-09&lt;br/&gt;原站将 SplitS 赛道序列加入测试集。&lt;br/&gt;The organizers expanded the test set with SplitS sequences.&lt;br/&gt;&lt;a href=&quot;https://fpv.ifi.uzh.ch/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-f64ca175401a0d9ad0cd5e80f2cf5e3ed5c44300bc34ffb6ec0b8e6c49c3451b</guid>
+<title>Touchdown · VLN-Video · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=touchdown</link>
+<category>report</category>
+<dc:date>2024-02-07</dc:date>
+<pubDate>Wed, 07 Feb 2024 00:00:00 GMT</pubDate>
+<description>2024-02-07&lt;br/&gt;UNC Chapel Hill · Amazon Alexa AI&lt;br/&gt;表 1 分列验证与测试轨迹的任务完成率、距离和序列相似度。这里仅记录导航。附录表 5 使用重划分数据。&lt;br/&gt;Table 1 reports task completion, distance and sequence similarity on validation and test navigation trajectories. Appendix Table 5 uses a different split.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2402.03561v2#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-2e3f042537a933427c27abebc39f1195ba0756473abdded1fc2068f47bba38b0</guid>
 <title>LV-Eval · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=lv-eval</link>
@@ -8561,6 +9080,15 @@
 <dc:date>2024-02-05</dc:date>
 <pubDate>Mon, 05 Feb 2024 00:00:00 GMT</pubDate>
 <description>2024-02-05&lt;br/&gt;发布含更新代码语料的 RepoBench 1.1，提供 Python 和 Java 分区。&lt;br/&gt;RepoBench 1.1 refreshed code data for Python and Java.&lt;br/&gt;&lt;a href=&quot;https://github.com/Leolty/repobench&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-102e5f5b83b268b45f4f1ee41e6c9fad57f5193b407fd6b1fd3782b6d0fe2b53</guid>
+<title>CALVIN · RoboFlamingo · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=calvin</link>
+<category>report</category>
+<dc:date>2024-02-05</dc:date>
+<pubDate>Mon, 05 Feb 2024 00:00:00 GMT</pubDate>
+<description>2024-02-05&lt;br/&gt;ByteDance Research · Xinghang Li et al.&lt;br/&gt;表 1。只用有语言标注的示范训练，区分 ABC 与 ABCD 两种训练环境。均在环境 D 中评测。&lt;br/&gt;Table 1. The model is trained on demonstrations with language annotations in ABC or ABCD and evaluated in environment D.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2311.01378v3#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-6db46e4829aae9f72e2c2552e6a7c8b870c950b33905ee28cb2532ae3b042cd4</guid>
@@ -8597,6 +9125,15 @@
 <dc:date>2024-01-24</dc:date>
 <pubDate>Wed, 24 Jan 2024 00:00:00 GMT</pubDate>
 <description>2024-01-24&lt;br/&gt;Carnegie Mellon University&lt;br/&gt;原论文初版第 9 页 · gpt-4-1106-vision-preview 在不同页面表示和动作空间下的成功率。&lt;br/&gt;Original paper v1, p. 9 · Success under different observations and action spaces for gpt-4-1106-vision-preview.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2401.13649v1#page=9&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-bff4c9bb09d9de7248136d65b31155f33f3415a2c1c4a86520b40e8777488574</guid>
+<title>Winoground · KeyComp GPT-3.5 · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=winoground</link>
+<category>report</category>
+<dc:date>2024-01-20</dc:date>
+<pubDate>Sat, 20 Jan 2024 00:00:00 GMT</pubDate>
+<description>2024-01-20&lt;br/&gt;University of Wisconsin–Madison · Indiana University&lt;br/&gt;表 1。以 GPT-3.5 推理，分列文本、图像及整组得分，报告三次运行的均值和标准差。带星号的上限实验采用五选一最佳描述。&lt;br/&gt;Table 1. GPT-3.5 reasoning with text, image and group scores averaged over three runs with standard deviations. Starred upper bounds use the best of five descriptions.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2401.11337v1#page=3&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-6485f7a6b177d60a0a1eb5207251b74e185d354c61c1a10e82a73bc112a8fb01</guid>
@@ -8671,15 +9208,6 @@
 <description>2024-01-08&lt;br/&gt;裁判工具增加对 Anthropic API 配置的支持。&lt;br/&gt;The judge utility added support for Anthropic API configuration.&lt;br/&gt;&lt;a href=&quot;https://github.com/lm-sys/FastChat/commit/2dbb9f1bed51b4e9a29d7bc65086eb7359709eb4&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-daea2aefcda9446283551f56d15a130f26857421befd60e3209497806237745e</guid>
-<title>WikiLingua · 实质更新 / Revision</title>
-<link>https://zhangmin.name/benchmark-explorer/#item=wikilingua</link>
-<category>revision</category>
-<dc:date>2024-01-05</dc:date>
-<pubDate>Fri, 05 Jan 2024 00:00:00 GMT</pubDate>
-<description>2024-01-05&lt;br/&gt;托管语料各语言分区转为 Parquet。&lt;br/&gt;Converted the hosted language partitions to Parquet.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/esdurmus/wiki_lingua/commit/ea3db3510cbd34d0f8dc612419ae40e4732f3b40&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
-</item>
-<item>
 <guid isPermaLink="false">be-ff1bdfc30df61562a9cafc9522cd7391617f914da9fb5ab25008339b3a39d484</guid>
 <title>CRUXEval · GPT-4 · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=cruxeval</link>
@@ -8687,6 +9215,15 @@
 <dc:date>2024-01-05</dc:date>
 <pubDate>Fri, 05 Jan 2024 00:00:00 GMT</pubDate>
 <description>2024-01-05&lt;br/&gt;MIT · Meta AI et al.&lt;br/&gt;原论文初版第 31 页 · 表 2 对比输入和输出推断的 pass@1 及 pass@5。&lt;br/&gt;Original paper v1, p. 31 · Table 2 reports pass@1 and pass@5 for input and output prediction.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2401.03065v1#page=31&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-b249a85bab676ac586915173731345495c9e572fc18a4f40a1aeb71e2ec80f60</guid>
+<title>KMMLU · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=kmmlu</link>
+<category>revision</category>
+<dc:date>2024-01-01</dc:date>
+<pubDate>Mon, 01 Jan 2024 00:00:00 GMT</pubDate>
+<description>2024-01-01&lt;br/&gt;测试目录由 43 个学科扩为 45 个，增加数学和韩国史。随后韩国史文件名由下划线改为连字符。&lt;br/&gt;The test directory expanded from 43 subjects to 45 with math and Korean history. The latter filename later changed from an underscore to a hyphen.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/HAERAE-HUB/KMMLU/commit/c0a94477a610659e75da8bf6ad3470792a2b7ada&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-df09e58798d3aa39a8020448218e1de5b844e11a5489c9561684b2be0f1ab0e3</guid>
@@ -9039,6 +9576,22 @@
 <description>2023-12&lt;br/&gt;SuperLim&lt;br/&gt;原论文表 4、5 的参考模型实验早于 2.0.5。&lt;br/&gt;Reference model comparisons in Tables 4 and 5 predate 2.0.5.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2023.emnlp-main.506.pdf#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-e95a732e61693b4515a3adf1fd5010c3fb3e80ead66b1d15192d0764a0d1d2e6</guid>
+<title>ViNewsQA · ViGPT-v1 · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=vinewsqa</link>
+<category>report</category>
+<dc:date>2023-12</dc:date>
+<description>2023-12&lt;br/&gt;DopikAI · Nguyen et al.&lt;br/&gt;表 2 的 ViNewsQA 列。带星号的 v1 用少样本微调，分列 F1、相似度和人工评价。相邻的 ViQuAD 数据为 2.0 版。&lt;br/&gt;ViNewsQA columns in Table 2. The starred v1 row uses few-shot fine-tuning and reports F1, similarity and human ratings. The adjacent ViQuAD results are for version 2.0.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2023.emnlp-industry.70.pdf#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-ebbd5cfad96c524f870863217ad1f27c02374d652de07c5adabb8f949ac86a78</guid>
+<title>ViNewsQA · ViGPT-v2 · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=vinewsqa</link>
+<category>report</category>
+<dc:date>2023-12</dc:date>
+<description>2023-12&lt;br/&gt;DopikAI · Nguyen et al.&lt;br/&gt;表 2 的 ViNewsQA 列。带星号的 v2 用少样本微调，分列 F1、相似度和人工评价。相邻的 ViQuAD 数据为 2.0 版。&lt;br/&gt;ViNewsQA columns in Table 2. The starred v2 row uses few-shot fine-tuning and reports F1, similarity and human ratings. The adjacent ViQuAD results are for version 2.0.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2023.emnlp-industry.70.pdf#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-ee83366a55f2923d4102639d6fe9dad18eec36cbed40d356fbc884a6b19a0fa7</guid>
 <title>Video-Bench · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=video-bench</link>
@@ -9093,6 +9646,15 @@
 <description>2023-11-21&lt;br/&gt;Mialon et al.&lt;br/&gt;图 4 · GPT-4 后端，分难度报告得分与耗时&lt;br/&gt;Fig. 4 · GPT-4 backend, score and latency by difficulty&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2311.12983v1#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-e16fd70b81f2c474c033a24481e239a1aa133c7a9337e5acb52e0c246ed154bc</guid>
+<title>DexArt · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=dexart</link>
+<category>revision</category>
+<dc:date>2023-11-21</dc:date>
+<pubDate>Tue, 21 Nov 2023 00:00:00 GMT</pubDate>
+<description>2023-11-21&lt;br/&gt;修正笔记本环境中物体相对位置标注文件的读取路径。&lt;br/&gt;Corrected the laptop environment path for relative position annotations.&lt;br/&gt;&lt;a href=&quot;https://github.com/Kami-code/dexart-release/commit/5138da8b2e3f819ccc2b2bff0083640e2d9753f3&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-2e521dd5efa85dabce94a4f859b707dd826c0b37cf91261145de23be4cbcfb46</guid>
 <title>FinanceBench · GPT-4 Turbo · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=financebench</link>
@@ -9109,6 +9671,15 @@
 <dc:date>2023-11-20</dc:date>
 <pubDate>Mon, 20 Nov 2023 00:00:00 GMT</pubDate>
 <description>2023-11-20&lt;br/&gt;GPQA · NYU · Cohere · Anthropic · Diamond&lt;br/&gt;第 10 页 · 表 5 · 仅取少样本思维链下的 Diamond 列，扩展集、主集及带搜索配置另列。&lt;br/&gt;p. 10 · Table 5 · Only the Diamond column for few-shot chain of thought is referenced here. Extended, Main and the search setting are distinct.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2311.12022v1#page=10&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-4ff9ee4e7bf74d341fa2836e80a146b023072fd682b3f093bc52f702252517ac</guid>
+<title>ToolBench · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=toolbench</link>
+<category>revision</category>
+<dc:date>2023-11-17</dc:date>
+<pubDate>Fri, 17 Nov 2023 00:00:00 GMT</pubDate>
+<description>2023-11-17&lt;br/&gt;ToolEval 的通过率脚本调整平票规则，示例评判轮数由 4 改为 7。&lt;br/&gt;ToolEval changed pass-rate ties and raised the sample evaluation rounds from four to seven.&lt;br/&gt;&lt;a href=&quot;https://github.com/OpenBMB/ToolBench/commit/fbad8a0f827c6e6da534b86c2d5e2b7fd88f833b&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-2afb40b68e164fe0ae24ec25e391d79ed10ff6c57652bc2917d76aafac7e6f6d</guid>
@@ -9253,6 +9824,15 @@
 <dc:date>2023-10-24</dc:date>
 <pubDate>Tue, 24 Oct 2023 00:00:00 GMT</pubDate>
 <description>2023-10-24&lt;br/&gt;加入 Twi 和 Xitsonga 的标注员独立标签文件。&lt;br/&gt;Added individual annotator labels for Twi and Xitsonga.&lt;br/&gt;&lt;a href=&quot;https://github.com/afrisenti-semeval/afrisent-semeval-2023/commit/097ed9ae75272b718898d8ebd941130ca899f151&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-5c4d08e2420164107614787dd32c6d68e72c9127770c805c790a1bbadc342aa9</guid>
+<title>NarrativeQA · CoLT5 · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=narrativeqa</link>
+<category>report</category>
+<dc:date>2023-10-24</dc:date>
+<pubDate>Tue, 24 Oct 2023 00:00:00 GMT</pubDate>
+<description>2023-10-24&lt;br/&gt;Google Research&lt;br/&gt;结果表的 NQA 列报告 NarrativeQA 的 F1。第 7 页另分析输入长度的影响。&lt;br/&gt;The NQA column reports F1 on NarrativeQA. Page 7 separately examines the effect of input length.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2303.09752v3#page=5&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-ea28f406996c412f964d6c793ac55b65212d9e6766a5f165a056a5b4d01edd43</guid>
@@ -9777,6 +10357,15 @@
 <description>2023-08-16&lt;br/&gt;初版评测脚本加入按图像和视频任务过滤问题的逻辑。&lt;br/&gt;The first-edition evaluator added task filters for image and video questions.&lt;br/&gt;&lt;a href=&quot;https://github.com/AILab-CVC/SEED-Bench/commit/77617150aa1f8606543b6976214efeafbaabe747&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-66ba2cf9c7819dcd8144f1268839d951cf79e5591535e6c79f3c4d8890852b62</guid>
+<title>Human3.6M · MotionBERT · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=human36m</link>
+<category>report</category>
+<dc:date>2023-08-14</dc:date>
+<pubDate>Mon, 14 Aug 2023 00:00:00 GMT</pubDate>
+<description>2023-08-14&lt;br/&gt;Wentao Zhu et al.&lt;br/&gt;Human3.6M 关节误差按二维关键点输入分列。检测器预测和真值输入的设置不同。&lt;br/&gt;Human3.6M joint errors are separated by 2D keypoint input. Detector predictions and ground-truth inputs use different configurations.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2210.06551v5#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-fd3b3465c93b146adc7e6658d2c98d4a0abd9f4eecc275347ba4a24faacb057b</guid>
 <title>SummEval · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=summ-eval</link>
@@ -9920,6 +10509,15 @@
 <description>2023-06-14&lt;br/&gt;修复 all_levels 配置的 EUROVOC 标签映射。&lt;br/&gt;Corrected EUROVOC labels for the all_levels configuration.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/coastalcph/multi_eurlex/commit/fed4e4005fbc67c1abbdb8d3311561f0effd72a0&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-36e239d1e994f75e7c48e0ee02e4d80c8fe0c04ad9b19de9b9a43ae537373caf</guid>
+<title>FQuAD · QAmembert-large · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=fquad</link>
+<category>report</category>
+<dc:date>2023-06-14</dc:date>
+<pubDate>Wed, 14 Jun 2023 00:00:00 GMT</pubDate>
+<description>2023-06-14&lt;br/&gt;CATIE-AQ · 1.0 · validation&lt;br/&gt;模型卡的 FQuaD 1.0 验证表。SQuAD v1 口径，精确匹配 55.95，F1 81.05。日期按包含结果的模型卡修订记录。&lt;br/&gt;FQuaD 1.0 validation table using SQuAD v1 metrics. Exact match 55.95, F1 81.05. Dated by the model card revision containing these results.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/CATIE-AQ/QAmembert-large/blob/17450706885156137040f8854d3e65353b07bad2/README.md#L57-L66&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-502a51b3b8392bdd8602a1a5a5c8ae305e561772ffaac44dfb89ac02b69f42ce</guid>
 <title>BIG-bench · PaLM · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=bigbench</link>
@@ -9963,6 +10561,15 @@
 <dc:date>2023-06-08</dc:date>
 <pubDate>Thu, 08 Jun 2023 00:00:00 GMT</pubDate>
 <description>2023-06-08&lt;br/&gt;University of Hong Kong et al.&lt;br/&gt;第 7 页 · 表 4 · 评测知识型视觉问答，用 ROUGE-L 计分。A-OKVQA 的成绩独立列出。&lt;br/&gt;p. 7 · Table 4 · Knowledge-based visual QA scored with ROUGE-L. A-OKVQA appears in a separate column.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2306.04387v2#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-172d61d2196deace2db8ee2fa21d805126604aa418bc5750b7218eda68ddc3db</guid>
+<title>FQuAD · QAmembert · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=fquad</link>
+<category>report</category>
+<dc:date>2023-06-07</dc:date>
+<pubDate>Wed, 07 Jun 2023 00:00:00 GMT</pubDate>
+<description>2023-06-07&lt;br/&gt;CATIE-AQ · 1.0 · validation&lt;br/&gt;模型卡的 FQuaD 1.0 验证表。SQuAD v1 口径，精确匹配 53.98，F1 78.00。日期按包含结果的模型卡修订记录。&lt;br/&gt;FQuaD 1.0 validation table using SQuAD v1 metrics. Exact match 53.98, F1 78.00. Dated by the model card revision containing these results.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/CATIE-AQ/QAmembert/blob/557f5983794055accafe54a81b34340cb9defeb7/README.md#L48-L57&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-27217817b2285464795a7841c27e51a6f01fd5ad2f1fb5fc597810305d975746</guid>
@@ -10206,6 +10813,15 @@
 <description>2023-03-19&lt;br/&gt;MTEB&lt;br/&gt;原始论文表 1 汇总各任务主指标，任务范围早于当前软件版本。&lt;br/&gt;Table 1 summarizes task metrics on the original suite, before the current software release.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2210.07316v3#page=5&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-3c3838d67a1d1e125a2784853b191d0e1d3a35b4a681dfe34fc7052838598e90</guid>
+<title>Scene Flow Datasets · IGEV-Stereo · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=sceneflow</link>
+<category>report</category>
+<dc:date>2023-03-14</dc:date>
+<pubDate>Tue, 14 Mar 2023 00:00:00 GMT</pubDate>
+<description>2023-03-14&lt;br/&gt;Gangwei Xu et al.&lt;br/&gt;表 4。比较 Scene Flow 的双目视差端点误差，实景 KITTI 的评价分开。&lt;br/&gt;Table 4 compares stereo disparity endpoint errors on Scene Flow separately from the real-world KITTI evaluation.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2303.06615v2#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-038bdf14ca35ec7a872a8f81d9a50a0d3911fc7da02b5831e5b9ac05ef682976</guid>
 <title>ProofNet · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=proofnet</link>
@@ -10258,6 +10874,15 @@
 <dc:date>2023-02-24</dc:date>
 <pubDate>Fri, 24 Feb 2023 00:00:00 GMT</pubDate>
 <description>2023-02-24&lt;br/&gt;官方修正 D 分区的 scene_info.npy 和校验值。&lt;br/&gt;The project corrected scene_info.npy and checksums for the D split.&lt;br/&gt;&lt;a href=&quot;https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/README.md&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-63074ffa0bdb8921936d4c71051a038c1f8533a9cb15e194c1462ea540898790</guid>
+<title>ETH3D · CasDiffMVS · 官方送评 / Official submission</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=eth3d</link>
+<category>report</category>
+<dc:date>2023-02-24</dc:date>
+<pubDate>Fri, 24 Feb 2023 00:00:00 GMT</pubDate>
+<description>2023-02-24&lt;br/&gt;Fangjinhua Wang · ETH3D&lt;br/&gt;ETH3D 记录 #779 列出提交人及创建日。2025-09-10 编辑过条目。当前页面按 2 厘米容差列出高分辨率多视图测试结果，不能据此倒推首日分数。&lt;br/&gt;ETH3D entry #779 names the submitter and creation date. It was edited on 2025-09-10. The current high-resolution multi-view test results at 2 cm tolerance do not establish the original score.&lt;br/&gt;&lt;a href=&quot;https://www.eth3d.net/result_details?id=779&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-eea685b661d72e479640940281b6822d42b530dea5751da9e524274d55c0f7d9</guid>
@@ -10395,6 +11020,22 @@
 <description>2023-01-03&lt;br/&gt;调整关卡生成代码中的字符串类型以兼容 C++20。&lt;br/&gt;Adjusted string handling in level generation for C++20 compatibility.&lt;br/&gt;&lt;a href=&quot;https://github.com/google-deepmind/lab/commit/ea4219e14e25524d245d0c992b30f91081521453&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-2c7fd119217338458debb3faf0a619b12c4e4d01e305ad4ce14786ed090359d2</guid>
+<title>MPI Sintel · RAFT · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=sintel</link>
+<category>report</category>
+<dc:date>2023</dc:date>
+<description>2023&lt;br/&gt;Qualcomm AI Research · Jeong et al.&lt;br/&gt;DistractFlow 表 1。星号标明研究者用原代码复测。以 Chairs 和 Things 训练，在 Sintel 训练分区的 Final 上测得 EPE 2.73。分区与作者的测试榜结果不同。&lt;br/&gt;Table 1 in DistractFlow marks reruns using official code with an asterisk. RAFT trained on Chairs and Things scores 2.73 EPE on the Final pass of the Sintel training split. The authors’ test results use a different split.&lt;br/&gt;&lt;a href=&quot;https://openaccess.thecvf.com/content/CVPR2023/papers/Jeong_DistractFlow_Improving_Optical_Flow_Estimation_via_Realistic_Distractions_and_Pseudo-Labeling_CVPR_2023_paper.pdf#page=5&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-6f25301be8dfc914fad9785cc83fe3a2c0b790b50e2648343484a6b4a36736ab</guid>
+<title>MultiEURLEX · T3L · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=multieurlex</link>
+<category>report</category>
+<dc:date>2023</dc:date>
+<description>2023&lt;br/&gt;Iñigo Jauregi Unanue et al.&lt;br/&gt;表 4。作者在 MultiEURLEX 的跨语言分类测试集上报告平均 R-Precision。&lt;br/&gt;Table 4 reports mean R-Precision on MultiEURLEX cross-lingual classification test sets.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2023.tacl-1.65.pdf#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-f2330fda35c3feca651e0513b810eee12fdf0e89546b7fc0b49703f2fdc42740</guid>
 <title>IndicXTREME · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=indicxtreme</link>
@@ -10503,13 +11144,22 @@
 <description>2022-12-07&lt;br/&gt;SenseTime Research · University of Toronto · Chinese University of Hong Kong · Shanghai AI Laboratory&lt;br/&gt;第 6 页 · 表 1 · 仅为 2022 年历史榜实验。报告驾驶分、路线完成率与违规得分。论文没有标出此处采用的协议号，不归入 2.1。&lt;br/&gt;p. 6 · Table 1 · Historical leaderboard experiment in 2022. Reports driving score, route completion and infraction score. The paper does not specify a protocol version here. Do not attribute it to 2.1.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2207.14024v5#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-6af2f749013def7e0319950c5fca11c472d1e97acbc25c1d2f9576adcbcd99ef</guid>
-<title>UniGeo · Geoformer · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-7fb1cf36292ce9ba4357092cc44bd7e4327fce3a997e97452c41e5a7f2607183</guid>
+<title>UniGeo · Geoformer · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=unigeo</link>
 <category>report</category>
 <dc:date>2022-12-06</dc:date>
 <pubDate>Tue, 06 Dec 2022 00:00:00 GMT</pubDate>
-<description>2022-12-06&lt;br/&gt;Sun Yat-sen University · HKU&lt;br/&gt;原论文 v1 表 2 列出该模型的实验结果。日期对应论文版本。&lt;br/&gt;The original paper, v1, Table 2, reports results for this model. Date refers to the paper revision.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2212.02746&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+<description>2022-12-06&lt;br/&gt;Sun Yat-sen University · HKU&lt;br/&gt;原论文第 7 页表 2 将 Geoformer 标为作者方法，区分计算、证明及联合训练。&lt;br/&gt;Table 2 on p. 7 identifies Geoformer as the authors’ method and separates calculation, proof and joint training.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2212.02746v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-ba9945542f8f523bcc7e7f14d7e5d966f235fd5cd420ab354b721880ed6169b5</guid>
+<title>UniGeo · BERT · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=unigeo</link>
+<category>report</category>
+<dc:date>2022-12-06</dc:date>
+<pubDate>Tue, 06 Dec 2022 00:00:00 GMT</pubDate>
+<description>2022-12-06&lt;br/&gt;Sun Yat-sen University · HKU&lt;br/&gt;表 2。仅用计算题训练的 BERT 在计算测试上的正确率为 54.7%，证明题和联合训练分列。&lt;br/&gt;Table 2. BERT trained only for calculation scores 54.7% on the calculation task. Proof and joint training results appear separately.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2212.02746v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-83205097b662cb50a33bf590b745080b5059e50d4e3732e15df003d41251464f</guid>
@@ -10600,13 +11250,22 @@
 <description>2022-11-13&lt;br/&gt;几何评测脚本将固定的 Epoch58 改为读取 BEST 检查点，默认模型输出路径也同步调整。&lt;br/&gt;The geometry evaluation script switched from a hard-coded Epoch58 to the BEST checkpoint and changed the default model path.&lt;br/&gt;&lt;a href=&quot;https://github.com/chen-judge/UniGeo/commit/ee10edb9b7bffa7b68c3b39657a4b2539427922d&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-a8b735b61b41f5f0d9a3c4143068044f7f32db6295c8b3a17b53c11fc19ec188</guid>
-<title>RLBench · PerAct · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-cb6a11a87e12bbedf64353102c4f99c075a690e9dbf1ebe94b874e2fb0b4d0b4</guid>
+<title>RLBench · PerAct · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=rlbench</link>
 <category>report</category>
 <dc:date>2022-11-11</dc:date>
 <pubDate>Fri, 11 Nov 2022 00:00:00 GMT</pubDate>
 <description>2022-11-11&lt;br/&gt;University of Washington · NVIDIA&lt;br/&gt;表 1 · 18 个模拟任务的成功率，分为 10 次和 100 次示范两种训练量，另列去掉语言条件的结果。&lt;br/&gt;Table 1 reports success across 18 simulated tasks with 10 or 100 demonstrations and includes a separate no-language ablation.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2209.05451v2#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-d728a1747be9f103d6380e74571c6400f1b2e2c9c2153bef6ff4c58b51f691c0</guid>
+<title>RLBench · C2FARM-BC · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=rlbench</link>
+<category>report</category>
+<dc:date>2022-11-11</dc:date>
+<pubDate>Fri, 11 Nov 2022 00:00:00 GMT</pubDate>
+<description>2022-11-11&lt;br/&gt;University of Washington · NVIDIA&lt;br/&gt;表 1。研究者用 C2FARM-BC 作对照，分别列出每个任务用 10 次和 100 次示范训练的成功率。&lt;br/&gt;Table 1. C2FARM-BC is a comparator with success rates by task after training with 10 and 100 demonstrations.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2209.05451v2#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-aaf3347d608a2cd03266652e3241d03551b2abbe3aa75fada7197f807a1fbbb5</guid>
@@ -10933,6 +11592,15 @@
 <description>2022-07-19&lt;br/&gt;TFDS 读取器将音频样本类型修正为 int16，原录音不变。&lt;br/&gt;The TFDS builder corrected the sample type to int16. The source recordings were unchanged.&lt;br/&gt;&lt;a href=&quot;https://github.com/tensorflow/datasets/commit/668a09917455632209eae50826eaf4ca1af55a1e&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-c890c4d18d57e777899b50883c22660a5c316ad96d07688d2fbafad58bfcd639</guid>
+<title>DAVIS · XMem · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=davis</link>
+<category>report</category>
+<dc:date>2022-07-18</dc:date>
+<pubDate>Mon, 18 Jul 2022 00:00:00 GMT</pubDate>
+<description>2022-07-18&lt;br/&gt;Ho Kei Cheng · Alexander G. Schwing · DAVIS 2017 · test-dev&lt;br/&gt;表 3。DAVIS 2017 test-dev 半监督视频分割的 J&amp;amp;F，单列区域和边界质量。&lt;br/&gt;Table 3 reports J&amp;amp;F for semi-supervised video segmentation on DAVIS 2017 test-dev, with region and contour quality shown separately.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2207.07115v2#page=13&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-8f11c7b2c0fff53482b8cf67dd228f19f95096e2814ccbb59b0cae18e0efad94</guid>
 <title>nuScenes · BEVFormer R101 · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=nuscenes</link>
@@ -10996,6 +11664,15 @@
 <description>2022-06-07&lt;br/&gt;作者发布测试集。SmSA 的普通测试文件含 208 条正向、204 条负向和 88 条中性记录。&lt;br/&gt;The maintainers released test data. The standard SmSA test has 208 positive, 204 negative and 88 neutral labels.&lt;br/&gt;&lt;a href=&quot;https://github.com/IndoNLP/indonlu/commit/5ec863db9e04beeb5430e833e0ef26c7a47762bc&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-0eb26328427c7e65028a82ee39255781bcdfb116cf9e81ab1931dcfd0c16c1d6</guid>
+<title>FinQA · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=finqa</link>
+<category>revision</category>
+<dc:date>2022-06-06</dc:date>
+<pubDate>Mon, 06 Jun 2022 00:00:00 GMT</pubDate>
+<description>2022-06-06&lt;br/&gt;更换公开数据的预计算检索结果。与 5 月 28 日版相比，测试 1,112 条、开发 849 条的 model_input 有变。题目、程序和执行答案相同。&lt;br/&gt;Replaced precomputed retrieval results. Compared with May 28, model_input changed for 1,112 test and 849 dev examples. Questions, programs and execution answers match.&lt;br/&gt;&lt;a href=&quot;https://github.com/czyssrs/FinQA/commit/0f16e2867befa6840783e58be38c9efb9229d742&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-3820386ba647efb7198e63f9bd0028e8c37abf4bf73e5a71aba33485b6ec1fda</guid>
 <title>CHEF · BERT (CHEF) · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=chef</link>
@@ -11039,6 +11716,15 @@
 <dc:date>2022-05-31</dc:date>
 <pubDate>Tue, 31 May 2022 00:00:00 GMT</pubDate>
 <description>2022-05-31&lt;br/&gt;SCOTUS 基线的片段长度改为论文所用的 128 个子词。&lt;br/&gt;The SCOTUS baseline changed segment length to the reported 128 subwords.&lt;br/&gt;&lt;a href=&quot;https://github.com/coastalcph/lex-glue/commit/bafef6b0809280dd6d7e35378dbd40e7f4cc029c&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-280093bc3f546813569b096cea7d1807612834d3e09e357d08a6453430e13f37</guid>
+<title>FinQA · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=finqa</link>
+<category>revision</category>
+<dc:date>2022-05-28</dc:date>
+<pubDate>Sat, 28 May 2022 00:00:00 GMT</pubDate>
+<description>2022-05-28&lt;br/&gt;修正检索器进入测试模式时的条件判断。&lt;br/&gt;Corrected the retriever’s test-mode condition.&lt;br/&gt;&lt;a href=&quot;https://github.com/czyssrs/FinQA/commit/451cb837416df686c8d8d54d8703eeb1c8fa81ca&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-78f64031a664a82792e76aa1bec1a492a2901a98847cb04e5934b65a331814a8</guid>
@@ -11093,6 +11779,14 @@
 <dc:date>2022-05-04</dc:date>
 <pubDate>Wed, 04 May 2022 00:00:00 GMT</pubDate>
 <description>2022-05-04&lt;br/&gt;Soochow University · Alibaba&lt;br/&gt;原论文 v3 表 5 列出该模型的实验结果。日期对应论文版本。&lt;br/&gt;The original paper, v3, Table 5, reports results for this model. Date refers to the paper revision.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2204.10994&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-573d5967f16139438e6b14873edaf70fae7d564794af5a6d5d12122cf96d005f</guid>
+<title>Touchdown · HOLM · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=touchdown</link>
+<category>report</category>
+<dc:date>2022-05</dc:date>
+<description>2022-05&lt;br/&gt;Carnegie Mellon University · UC San Diego&lt;br/&gt;ACL 表 1–3。比较部分可见场景中定位目标视野的准确率。只覆盖指代表达定位，不能用作导航成功率。&lt;br/&gt;ACL Tables 1–3. Examines accuracy for selecting the target field of view under partial observation. Referring-expression localization only, separate from navigation success.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2022.acl-long.373.pdf#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-94d553d74ab904cde2a37d5e70cdc0acd8ae4e85726d03c1c7d56c07cf590eb8</guid>
@@ -11185,6 +11879,15 @@
 <description>2022-03-31&lt;br/&gt;修订原集和人工清理集中的部分函数题、参考实现和测试，移除对 Python 3.7 特定行为的依赖。&lt;br/&gt;Revised tasks, reference code and tests in the original and sanitized sets to remove assumptions specific to Python 3.7.&lt;br/&gt;&lt;a href=&quot;https://github.com/google-research/google-research/commit/f82046ba5aabbbb427dbfd38a254d26bff08b533&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-8a1bee8c404ddeca8a61781a17d0bbb472d4d31e5265c2d91ce64a1f5bd1eb63</guid>
+<title>Scene Flow Datasets · PSMNet · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=sceneflow</link>
+<category>report</category>
+<dc:date>2022-03-28</dc:date>
+<pubDate>Mon, 28 Mar 2022 00:00:00 GMT</pubDate>
+<description>2022-03-28&lt;br/&gt;UCLA Vision Lab · Zachary Berger et al. · FlyingThings3D&lt;br/&gt;第 5 页和图 5。独立团队在 FlyingThings3D 上检验双目模型的鲁棒性。干净输入的 EPE 为 1.27 像素，与扰动后结果分开。&lt;br/&gt;Page 5 and Figure 5. The independent robustness experiment reports 1.27 px EPE on clean FlyingThings3D pairs separately from perturbed inputs.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2112.06116v4#page=5&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-6a75d1a84df1c9afa407c3d3bd1848558f71ecc7e9202ebd68b8c566811d66b7</guid>
 <title>WikiText · Transformer + HCP 151M · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=wikitext</link>
@@ -11257,13 +11960,13 @@
 <description>2022-03-01&lt;br/&gt;Shandong University · National University of Singapore&lt;br/&gt;第 7 页 · 表 1 · 采用 LogiQA 的 Dev 和 Test 两列，区分 MERIt 基础行与未披露该成绩的组合行。&lt;br/&gt;p. 7 · Table 1 · The LogiQA Dev and Test columns report the MERIt row separately from the combined model without LogiQA results.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2203.00357v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-75072a88ddc59246b12320029957ae7472a4e4fea822f17857050b72b381c94b</guid>
-<title>DRIVE · LIOT · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-7934559439a41dd84e429048f2226216d18d286c7b8d1478fc5c8ca29893c56a</guid>
+<title>DRIVE · Census transform · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=drive-retina</link>
 <category>report</category>
 <dc:date>2022-02-25</dc:date>
 <pubDate>Fri, 25 Feb 2022 00:00:00 GMT</pubDate>
-<description>2022-02-25&lt;br/&gt;Shi et al.&lt;br/&gt;表 I · DRIVE 域内实验中，LIOT 的血管分割 F1 为 0.814、AUC 为 0.976。跨数据集实验另列。&lt;br/&gt;Table I reports vessel segmentation F1 0.814 and AUC 0.976 in the within-DRIVE protocol. Cross-dataset tests are separate.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2202.12587v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+<description>2022-02-25&lt;br/&gt;Shi et al.&lt;br/&gt;表 I。研究者的 DRIVE 域内对照采用 Census 输入，F1 为 0.794，AUC 为 0.962。&lt;br/&gt;Table I reports an F1 of 0.794 and an AUC of 0.962 for the in-dataset DRIVE control with Census inputs.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2202.12587v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-b6258ce4723fd2aff4b6c41ff849794081b0b4118279c2c795e6ecdc4692405e</guid>
@@ -11273,6 +11976,15 @@
 <dc:date>2022-02-25</dc:date>
 <pubDate>Fri, 25 Feb 2022 00:00:00 GMT</pubDate>
 <description>2022-02-25&lt;br/&gt;Alibaba Speech Lab · Beijing Shell Shell Technology&lt;br/&gt;原论文 v3 表 4 列出该模型的实验结果。日期对应论文版本。&lt;br/&gt;The original paper, v3, Table 4, reports results for this model. Date refers to the paper revision.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2110.07393&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-e0859d849b99bc06e945fbe0f7847afa41bf7d148b972e18918462509bb752a6</guid>
+<title>DRIVE · LIOT · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=drive-retina</link>
+<category>report</category>
+<dc:date>2022-02-25</dc:date>
+<pubDate>Fri, 25 Feb 2022 00:00:00 GMT</pubDate>
+<description>2022-02-25&lt;br/&gt;Shi et al.&lt;br/&gt;表 I · DRIVE 域内实验中，LIOT 的血管分割 F1 为 0.814、AUC 为 0.976。跨数据集实验另列。&lt;br/&gt;Table I reports vessel segmentation F1 0.814 and AUC 0.976 in the within-DRIVE protocol. Cross-dataset tests are separate.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2202.12587v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-2ba25e8e4aaf40e87192629b9461fae68a44b997fbe978482a4d3ce7895a87fc</guid>
@@ -11347,6 +12059,15 @@
 <description>2022-02-08&lt;br/&gt;Li et al.&lt;br/&gt;表 5 · 聚类候选解，分验证集和测试集报告解题率&lt;br/&gt;Table 5 · Clustered candidate solutions, solve rates on validation and test splits&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2203.07814#page=15&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-f1bcd6648f56ebd0d9228264c6a2b405a0582b9df3c26034c74e9a132321c9ce</guid>
+<title>JaQuAD · BERT-base Japanese · JaQuAD SkelterLabsInc/bert-base-japanese-jaquad · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=jaquad</link>
+<category>report</category>
+<dc:date>2022-02-04</dc:date>
+<pubDate>Fri, 04 Feb 2022 00:00:00 GMT</pubDate>
+<description>2022-02-04&lt;br/&gt;Skelter Labs&lt;br/&gt;作者发布的问答检查点。开发集与测试集的 EM 和 F1 分列。测试集 F1 为 78.92。&lt;br/&gt;The authors’ QA checkpoint reports EM and F1 separately for development and test, with a test F1 of 78.92.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/SkelterLabsInc/bert-base-japanese-jaquad/blob/7bd5402cab37743c5c989e0773e92cf8089a8c5a/README.md#L26-L35&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-ab8772209b1fc5cc0cdb45aa6e3bb88a4267767b2cbff6d4cdbbc737f688585a</guid>
 <title>JaQuAD · BERT-Japanese · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=jaquad</link>
@@ -11374,13 +12095,22 @@
 <description>2022-01-27&lt;br/&gt;Tencent Cloud · Alibaba Group&lt;br/&gt;第 5 页 · 表 3 · 在 CodeSearchNet 挑战的检索评估中，列出带权模型的整体 NDCG 和六种编程语言的分项。没有为人工评估推定语料版本。&lt;br/&gt;p. 5 · Table 3 · The weighted retrieval model reports overall NDCG and results for six programming languages on the CodeSearchNet challenge. Corpus edition is not inferred for the human relevance assessment.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2201.11313v1#page=5&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-d8c71c59ceac31e608927077c4196045671f160d06fa7dda24e317eda93a0e69</guid>
-<title>GeoQA · NGS-Auxiliary · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-41ea00f8e0ec20bc643102dcbb46ddd59c230ff46cfb7dd652131c28bd9b237d</guid>
+<title>GeoQA · NGS-Auxiliary · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=geoqa</link>
 <category>report</category>
 <dc:date>2022-01-11</dc:date>
 <pubDate>Tue, 11 Jan 2022 00:00:00 GMT</pubDate>
-<description>2022-01-11&lt;br/&gt;Sun Yat-sen University · MBZUAI&lt;br/&gt;原论文 v3 表 3 列出该模型的实验结果。日期对应论文版本。&lt;br/&gt;The original paper, v3, Table 3, reports results for this model. Date refers to the paper revision.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2105.14517&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+<description>2022-01-11&lt;br/&gt;Sun Yat-sen University · MBZUAI&lt;br/&gt;原论文第 7 页表 3 将 NGS-Auxiliary 标为作者方法，按题型报告结果，总正确率为 60.0%。&lt;br/&gt;Table 3 on p. 7 labels NGS-Auxiliary as the authors’ method and reports 60.0% overall accuracy with a breakdown by problem type.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2105.14517v3#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-e076a5cd8240f083a589b55a70bd66ce3cf68c227c9893c3639d9d599df996ab</guid>
+<title>GeoQA · MCAN · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=geoqa</link>
+<category>report</category>
+<dc:date>2022-01-11</dc:date>
+<pubDate>Tue, 11 Jan 2022 00:00:00 GMT</pubDate>
+<description>2022-01-11&lt;br/&gt;Sun Yat-sen University · MBZUAI&lt;br/&gt;表 3。MCAN 是无需生成程序的对照，按全部题目统计的正确率为 39.5%。&lt;br/&gt;Table 3. The MCAN baseline without program generation achieves 39.5% accuracy across all questions.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2105.14517v3#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-a48b45ef642006d9665fbe67c2fd9f3498fda247b71d07074c6d6f6bb33b86d9</guid>
@@ -11553,13 +12283,38 @@
 <description>2021-09-06&lt;br/&gt;Chalkidis et al.&lt;br/&gt;表 5 · 第三级 567 个标签，16 种欧盟官方语言的 mRP&lt;br/&gt;Table 5 · Level 3 with 567 labels, mRP across 16 official EU languages&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2109.00904v2#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-f80182aee1d5fa3f02aa1972071093bcb4b85fe1e974d1959bf44101d521c5e7</guid>
-<title>FinQA · FinQANet (BERT-large) · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-4836e6e0c03b817522dd5b8a0ea58003ca684c552a9016cf203afdd52d12a920</guid>
+<title>FinQA · FinQANet (BERT-large) · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=finqa</link>
 <category>report</category>
 <dc:date>2021-09-01</dc:date>
 <pubDate>Wed, 01 Sep 2021 00:00:00 GMT</pubDate>
-<description>2021-09-01&lt;br/&gt;UC Santa Barbara · J.P. Morgan · Penn State · CMU&lt;br/&gt;原论文初版第 7 页 · 报告财报数值问题的程序与执行结果。后续代码修订需另查。&lt;br/&gt;Original paper v1, p. 7 · Financial QA program and execution results. Check later code revisions separately.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2109.00122v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+<description>2021-09-01&lt;br/&gt;UC Santa Barbara · J.P. Morgan · Penn State · CMU&lt;br/&gt;原论文第 5 页介绍团队提出的 FinQANet。初版第 7 页表 2 报告 BERT-large 配置的程序与执行准确率。请另查后续评分修正。&lt;br/&gt;Page 5 describes the team’s FinQANet. Table 2 on p. 7 of v1 lists program and execution accuracy for the BERT-large configuration. Check later scoring fixes separately.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2109.00122v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-a4c0af2d7a7f57b58e34ed7aa40bf10b232fbd34c3c4392fe50a954f48879e5d</guid>
+<title>FinQA · Longformer (base) · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=finqa</link>
+<category>report</category>
+<dc:date>2021-09-01</dc:date>
+<pubDate>Wed, 01 Sep 2021 00:00:00 GMT</pubDate>
+<description>2021-09-01&lt;br/&gt;UC Santa Barbara · J.P. Morgan · Penn State · CMU&lt;br/&gt;初版表 2。预训练 Longformer 直接处理全篇财报，执行准确率为 21.90%，程序准确率为 20.48%。&lt;br/&gt;Table 2 in v1. Pretrained Longformer processes the full report and scores 21.90% execution accuracy and 20.48% program accuracy.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2109.00122v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-82d67072e44c2990dfdcc70e77fbf137d56fdfcdb7fba6ea05ab6bd2da68cca1</guid>
+<title>PIAF · FrALBERT base · Wikipedia 4 GB · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=piaf</link>
+<category>report</category>
+<dc:date>2021-09</dc:date>
+<description>2021-09&lt;br/&gt;Qwant · Oralie Cattan &amp;amp; Christophe Servan · PIAF v1.0 · dev&lt;br/&gt;论文第 4 页介绍团队开发的法语模型，第 5 页注明 PIAF v1.0。表 3 报告开发集的 F1 和精确匹配率，区分基础训练、参数优化和增广。&lt;br/&gt;The authors introduce their French model on page 4 and identify PIAF v1.0 on page 5. Table 3 reports development F1 and exact match for baseline training, tuning and augmentation.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2021.ranlp-1.29.pdf#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-bef5cc662c8b84d32c0946ee94944ab18938219eaa066fc57128fcbe06cd199a</guid>
+<title>FQuAD · FrALBERT base · Wikipedia 4 GB · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=fquad</link>
+<category>report</category>
+<dc:date>2021-09</dc:date>
+<description>2021-09&lt;br/&gt;Qwant · Oralie Cattan &amp;amp; Christophe Servan · FQuAD v1.0 · dev&lt;br/&gt;论文第 4 页介绍团队开发的法语模型，第 5 页注明 FQuAD v1.0。表 3 报告开发集的 F1 和精确匹配率，区分基础训练、参数优化和增广。&lt;br/&gt;The authors introduce their French model on page 4 and identify FQuAD v1.0 on page 5. Table 3 reports development F1 and exact match for baseline training, tuning and augmentation.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2021.ranlp-1.29.pdf#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-d518d1980743e27f7edacb51a210ec35eaf2c71595d99423b1a5d4ef1edd69a4</guid>
@@ -11625,6 +12380,15 @@
 <description>2021-07-14&lt;br/&gt;OpenAI&lt;br/&gt;第 7 页 · 表 1 · GPT-J 6B 作为外部模型接受函数生成测试。表内按不同采样预算列出 pass@k，未指明后续工具包版本。&lt;br/&gt;p. 7 · Table 1 · The team tested GPT-J 6B on function generation. The table separates pass@k at different sampling budgets. A later package version is not implied.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2107.03374v2#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-10c1c3ed4a04b94ec983af576b4823a4b47c0cda77e7218c289fe48b776006c7</guid>
+<title>WikiLingua · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=wikilingua</link>
+<category>revision</category>
+<dc:date>2021-07-07</dc:date>
+<pubDate>Wed, 07 Jul 2021 00:00:00 GMT</pubDate>
+<description>2021-07-07&lt;br/&gt;作者公布 17 种语言的跨语言去重训练与测试划分。下载状态见使用条件。&lt;br/&gt;Authors announced disjoint train and test splits for 17 languages. See access notes for availability.&lt;br/&gt;&lt;a href=&quot;https://github.com/esdurmus/Wikilingua/commit/a69fc47ee63e29697b8f6bc79420499d275692af&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-49b281b21541cfce0b3a319f50a28a02c6a909c186c887f02ce51253f700d8c8</guid>
 <title>CAIL2018 · ERNIE 3.0 · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=cail2018</link>
@@ -11688,8 +12452,16 @@
 <description>2021-06-04&lt;br/&gt;University of Alberta · Université de Montréal&lt;br/&gt;Encoder-Decoder Neural Architecture Optimization · 第 4 页 · 表 1、2 比较口令识别模型在 V1 和 V2 的准确率。&lt;br/&gt;Encoder-Decoder Neural Architecture Optimization, p. 4 · Tables 1 and 2 compare keyword spotting accuracy on V1 and V2.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2106.02738v1#page=4&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-d6dea8fcb07d9cd4dc4341a7b7d84e160032e7aad2ac6fde0782851b6eeb248c</guid>
-<title>PhoNER_COVID19 · PhoBERT-large · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-6b8ddcb84739ed264025e3489ae0d155ace60a67b806a68fd72588dd91ee2dce</guid>
+<title>PhoNER_COVID19 · XLM-R Large · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=phoner</link>
+<category>report</category>
+<dc:date>2021-06</dc:date>
+<description>2021-06&lt;br/&gt;VinAI Research&lt;br/&gt;表 4。音节输入下十类实体的严格 micro-F1 为 0.938，macro-F1 为 0.911。&lt;br/&gt;Table 4. With syllable inputs the ten entity classes have strict micro-F1 of 0.938 and macro-F1 of 0.911.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2021.naacl-main.173.pdf#page=4&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-88d282521d8b088e3a5df40af25ff29530b19788c0addae3e6ba49d80da42553</guid>
+<title>PhoNER_COVID19 · PhoBERT-large · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=phoner</link>
 <category>report</category>
 <dc:date>2021-06</dc:date>
@@ -12214,6 +12986,14 @@
 <description>2020-11&lt;br/&gt;d’Hoffschmidt et al. · 1.1&lt;br/&gt;表 6 · FQuAD 1.1 测试集 F1 92.2，EM 82.1&lt;br/&gt;Table 6 · FQuAD 1.1 test F1 92.2 and EM 82.1&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2020.findings-emnlp.107.pdf#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-f827f01df76b497816682c12774d57d552e7ffabce5fff9e0d6e50faaef3284c</guid>
+<title>Dialogue NLI · Pragmatic self-conscious speaker S1 · S1 + DM · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=dnli</link>
+<category>report</category>
+<dc:date>2020-11</dc:date>
+<description>2020-11&lt;br/&gt;Seoul National University&lt;br/&gt;EMNLP 表 3。团队在 Dialogue NLI 的回复选择评测集上比较 S1 与 S1 + DM，报告 Hits@1、Entail@1 和 Contradict@1。任务不同于 Test 或 Test Gold 三分类。&lt;br/&gt;EMNLP Table 3. Compares S1 and S1 + DM on Dialogue NLI response selection with Hits@1, Entail@1 and Contradict@1. Separate from three-way inference on Test or Test Gold.&lt;br/&gt;&lt;a href=&quot;https://aclanthology.org/2020.emnlp-main.65.pdf#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-f5e85e88dd67b9d4240207ff0c22f1587fae0b169f554730f01c87df9025ef1f</guid>
 <title>MLSUM · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=mlsum</link>
@@ -12394,13 +13174,22 @@
 <description>2020-09-04&lt;br/&gt;挑战赛结束后公开人工查询相关性标注，可独立检查检索结果。&lt;br/&gt;Released relevance judgments after the challenge, enabling independent ranking checks.&lt;br/&gt;&lt;a href=&quot;https://github.com/github/CodeSearchNet/commit/bb121a53a559e99a6849409355ee5c83803f2e87&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-83408760e0e49e574bbdf74835a6f38b0f7760287b608492cc74b371ef2bc5db</guid>
-<title>MPI Sintel · RAFT · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-86e42187625c936ea27d0f2fd3429bd140b66004fba5cb1dc529b96d8f787c37</guid>
+<title>MPI Sintel · RAFT · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=sintel</link>
 <category>report</category>
 <dc:date>2020-08-25</dc:date>
 <pubDate>Tue, 25 Aug 2020 00:00:00 GMT</pubDate>
 <description>2020-08-25&lt;br/&gt;Teed &amp;amp; Deng&lt;br/&gt;表 1 · Sintel 测试集，warm-start 配置在 Clean 和 Final 上的平均端点误差为 1.61 和 2.86 像素。&lt;br/&gt;Table 1 reports 1.61 and 2.86 pixels of endpoint error on the Clean and Final test passes with warm start.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2003.12039v3#page=11&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-ff9adeb2c767620c6e878b6d3687d71f819928fc949f1a0abf6d8078ba563d29</guid>
+<title>VoxCeleb · ECAPA-TDNN · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=voxceleb</link>
+<category>report</category>
+<dc:date>2020-08-10</dc:date>
+<pubDate>Mon, 10 Aug 2020 00:00:00 GMT</pubDate>
+<description>2020-08-10&lt;br/&gt;IDLab · Ghent University · imec&lt;br/&gt;表 1。分别报告 512 和 1,024 通道模型在 VoxCeleb1 标准、扩展、困难试验对上的 EER 和最小检测代价。&lt;br/&gt;Table 1 reports EER and minimum detection cost on VoxCeleb1 original, extended and hard trials for 512- and 1,024-channel models.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2005.07143v3#page=4&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-cc392ff59d0e5cb836abe5005a93c2cd53b353977fc6af30b3653a1d7705d944</guid>
@@ -12493,8 +13282,17 @@
 <description>2020-07-10&lt;br/&gt;Google&lt;br/&gt;报告 v3 第 7 页 · 表 1 · ROUGE-1 / ROUGE-2 / ROUGE-L&lt;br/&gt;Report v3, p. 7 · Table 1 · ROUGE-1 / ROUGE-2 / ROUGE-L&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1912.08777v3#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-76f958bad06490d0ed01e9f9ebcafe992e38af55656ded1199d57a67d85b39ce</guid>
-<title>Kvasir-SEG · PraNet · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-6ecfc0d85221c85efc1c7f0c6fe61a1587c9e7bf58de3f82434c77e095df0a22</guid>
+<title>Kvasir-SEG · SFA · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=kvasir-seg</link>
+<category>report</category>
+<dc:date>2020-07-03</dc:date>
+<pubDate>Fri, 03 Jul 2020 00:00:00 GMT</pubDate>
+<description>2020-07-03&lt;br/&gt;Fan et al.&lt;br/&gt;表 1。第 5 页说明按已发布代码的默认设置生成分割结果，Kvasir-SEG 测试部分的平均 Dice 为 0.723。&lt;br/&gt;Table 1 reports a mean Dice of 0.723 on the Kvasir-SEG test subset. Page 5 specifies the released code and default settings.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2006.11392v4#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-ffd2321c9da55a62becc283c76863ad91d3d9695b495c1a5e220707305045519</guid>
+<title>Kvasir-SEG · PraNet · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=kvasir-seg</link>
 <category>report</category>
 <dc:date>2020-07-03</dc:date>
@@ -12877,6 +13675,15 @@
 <description>2019-11-13&lt;br/&gt;Rae et al.&lt;br/&gt;表 3 · 36 层，PG-19 测试集困惑度 36.3&lt;br/&gt;Table 3 · 36 layers, PG-19 test perplexity 36.3&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1911.05507v1#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-a33510e1cc02894c05c8898a5a4f731f95d18d8e497e06b5be43b05f59422130</guid>
+<title>PG-19 · Compressive Transformer · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=pg19</link>
+<category>report</category>
+<dc:date>2019-11-13</dc:date>
+<pubDate>Wed, 13 Nov 2019 00:00:00 GMT</pubDate>
+<description>2019-11-13&lt;br/&gt;DeepMind&lt;br/&gt;表 3。按 PG-19 的验证集、测试集分别报告语言模型困惑度。&lt;br/&gt;Table 3 reports language-model perplexity separately on PG-19 validation and test data.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1911.05507v1#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-bd17fc36f586683bc10c60c3a23de47b125750708ab6d53486203c1a8a6d7952</guid>
 <title>PubMedQA · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=pubmedqa</link>
@@ -13003,6 +13810,15 @@
 <description>2019-09-20&lt;br/&gt;Microsoft Research · GitHub&lt;br/&gt;原论文初版第 5 页 · 代码和查询双卷积编码器，分别报告检索实验。&lt;br/&gt;Original paper v1, p. 5 · Retrieval experiments using convolutional encoders for code and queries.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1909.09436v1#page=5&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-70ae8ca921c86e365a86a3562ee59d684d0347fd6972fdf2108903b52772f308</guid>
+<title>DRIVE · DRIS-GP · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=drive-retina</link>
+<category>report</category>
+<dc:date>2019-09-19</dc:date>
+<pubDate>Thu, 19 Sep 2019 00:00:00 GMT</pubDate>
+<description>2019-09-19&lt;br/&gt;Venkateswararao Cherukuri et al.&lt;br/&gt;表 VII。研究者按固定的 20 张训练图与 20 张测试图评估视网膜血管分割，比较多个变体。&lt;br/&gt;Table VII compares retinal vessel segmentation variants with a fixed split of 20 training and 20 test images.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1909.09175v1#page=9&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-9a3e9d3420afcdec71cca5986df936ab960ed8cbe257dd95ba8ade9bc77361d0</guid>
 <title>PubMedQA · BioBERT · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=pubmedqa</link>
@@ -13064,6 +13880,24 @@
 <dc:date>2019-08-29</dc:date>
 <pubDate>Thu, 29 Aug 2019 00:00:00 GMT</pubDate>
 <description>2019-08-29&lt;br/&gt;Harbin Institute of Technology · iFLYTEK&lt;br/&gt;原论文 v2 表 2 列出该模型的实验结果。日期对应论文版本。&lt;br/&gt;The original paper, v2, Table 2, reports results for this model. Date refers to the paper revision.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/1810.07366&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-c52c81fbfb31c7e9584219bf2b9d70c39e856ba6404dacdc88fe661ff0b26712</guid>
+<title>Bonn RGB-D Dynamic · StaticFusion · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=bonn-rgbd</link>
+<category>report</category>
+<dc:date>2019-08-29</dc:date>
+<pubDate>Thu, 29 Aug 2019 00:00:00 GMT</pubDate>
+<description>2019-08-29&lt;br/&gt;ReFusion · Palazzolo et al.&lt;br/&gt;表 III。SF 列按 Bonn 动态序列给出绝对轨迹误差的均方根，单位为米。第 5 页说明对照方法。&lt;br/&gt;Table III reports RMS absolute trajectory error in meters for StaticFusion (SF) by Bonn sequence. Page 5 describes the baselines.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1905.02082v3#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-e63b56434d0bce65fbe97b44462f13de6d5fdc881e0c7a37c27484b25dcb1e72</guid>
+<title>Touchdown · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=touchdown</link>
+<category>revision</category>
+<dc:date>2019-08-24</dc:date>
+<pubDate>Sat, 24 Aug 2019 00:00:00 GMT</pubDate>
+<description>2019-08-24&lt;br/&gt;SDR 基线改用可配置的数据、图像和目标目录，默认模型由 vis_linear 改为 concat，同时移除旧 predict.py。仅影响指代表达定位代码。&lt;br/&gt;The SDR baseline introduced configurable data, image and target paths, changed the default from vis_linear to concat, and removed the old predict.py. This change is specific to localization code.&lt;br/&gt;&lt;a href=&quot;https://github.com/lil-lab/touchdown/commit/ba9dad8ce9547d7849c79bfe3226b5851feff408&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-d993e749898326bf070d5686f8092a5a32cc798e25ff1658863facbed02416f9</guid>
@@ -13136,6 +13970,15 @@
 <dc:date>2019-06-04</dc:date>
 <pubDate>Tue, 04 Jun 2019 00:00:00 GMT</pubDate>
 <description>2019-06-04&lt;br/&gt;Yale University&lt;br/&gt;原论文初版第 7 页 · 多文档新闻摘要的抽取式基线。&lt;br/&gt;Original paper v1, p. 7 · Extractive baseline for multi-document news summarization.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1906.01749v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-dfb16b49af6b9f7f24ccace1c4bc561e42b5651dade321afe79e0eb3968280cd</guid>
+<title>MathQA · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mathqa</link>
+<category>revision</category>
+<dc:date>2019-06-02</dc:date>
+<pubDate>Sun, 02 Jun 2019 00:00:00 GMT</pubDate>
+<description>2019-06-02&lt;br/&gt;6 月包比 4 月包多一份 604 题的挑战测试。普通测试由 2,983 增至 2,985 题，开发集由 4,470 增至 4,475 题。按原题和选项对齐的 2,983 道测试题中，129 条的 annotated_formula 有变化。&lt;br/&gt;The June archive adds a 604-item challenge test. Standard test grew from 2,983 to 2,985 and development from 4,470 to 4,475. Among 2,983 test rows aligned by question and options, 129 annotated_formula strings changed.&lt;br/&gt;&lt;a href=&quot;https://github.com/math-QA/math-qa.github.io/commit/11edac12c0f27cf176400732a0b6cfed2f9e2d69&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-bd65db54e128bb88a55132ebe6eedd4ad8b354776a92c7e477e28e558259a967</guid>
@@ -13604,6 +14447,42 @@
 <description>2018-07-11&lt;br/&gt;DeepMind · neutral&lt;br/&gt;第 7 页 · 表 1 · 仅取左侧中性分区的测试准确率。Wild-ResNet 和遮蔽输入的 Blind ResNet 分别另列。历史结果不能证明现在能下载原始数据。&lt;br/&gt;p. 7 · Table 1 · The left panel gives test accuracy on the neutral split. Wild-ResNet and Blind ResNet are separate rows. These historical results do not establish current data access.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1807.04225v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-38645a9d21836fe73d54c1466c21519b4173072d458b5cb2cdcfd67c069c6f12</guid>
+<title>Oxford Buildings · VGG + SPoC · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=oxford5k</link>
+<category>report</category>
+<dc:date>2018-07-10</dc:date>
+<pubDate>Tue, 10 Jul 2018 00:00:00 GMT</pubDate>
+<description>2018-07-10&lt;br/&gt;Filip Radenović · Giorgos Tolias · Ondřej Chum&lt;br/&gt;表 5 以 † 标明作者自行评测的预训练网络。512 维 SPoC 搭配 PCA 白化，在原版 Oxford5k 上的 mAP 为 68.1%。&lt;br/&gt;The dagger in Table 5 marks the team’s own evaluation of the off-the-shelf network. A 512-dimensional SPoC descriptor with PCA whitening obtains 68.1% mAP on the original Oxford5k.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1711.02512v2#page=12&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-90d83a41c32150ee0031dd1e31ce5c5c5cf8e5b1452c29e9a7bbd0a4f5417aa3</guid>
+<title>Paris Buildings · VGG + GeM · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=paris6k</link>
+<category>report</category>
+<dc:date>2018-07-10</dc:date>
+<pubDate>Tue, 10 Jul 2018 00:00:00 GMT</pubDate>
+<description>2018-07-10&lt;br/&gt;Filip Radenović · Giorgos Tolias · Ondřej Chum&lt;br/&gt;表 3。在微调 VGG 上使用 GeM 池化，比较不同尺度组合的 mAP。Paris6k 原集和加干扰图的扩展集分列。&lt;br/&gt;Table 3 compares mAP for different scales with a fine-tuned VGG and GeM pooling. The original Paris6k and the distractor-augmented collection have separate columns.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1711.02512v2#page=11&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-e38425d437e3e64609f1c0394c4cd3d37c240c847b98071b13e51947c038b607</guid>
+<title>Oxford Buildings · VGG + GeM · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=oxford5k</link>
+<category>report</category>
+<dc:date>2018-07-10</dc:date>
+<pubDate>Tue, 10 Jul 2018 00:00:00 GMT</pubDate>
+<description>2018-07-10&lt;br/&gt;Filip Radenović · Giorgos Tolias · Ondřej Chum&lt;br/&gt;表 3。在微调 VGG 上使用 GeM 池化，比较不同尺度组合的 mAP。Oxford5k 原集和加干扰图的扩展集分列。&lt;br/&gt;Table 3 compares mAP for different scales with a fine-tuned VGG and GeM pooling. The original Oxford5k and the distractor-augmented collection have separate columns.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1711.02512v2#page=11&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-e9d510b1136294485bbb9d0514e26917ab84382b172d69745f04b2b94a695523</guid>
+<title>Paris Buildings · VGG + SPoC · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=paris6k</link>
+<category>report</category>
+<dc:date>2018-07-10</dc:date>
+<pubDate>Tue, 10 Jul 2018 00:00:00 GMT</pubDate>
+<description>2018-07-10&lt;br/&gt;Filip Radenović · Giorgos Tolias · Ondřej Chum&lt;br/&gt;表 5 以 † 标明作者自行评测的预训练网络。512 维 SPoC 搭配 PCA 白化，在原版 Paris6k 上的 mAP 为 78.2%。&lt;br/&gt;The dagger in Table 5 marks the team’s own evaluation of the off-the-shelf network. A 512-dimensional SPoC descriptor with PCA whitening obtains 78.2% mAP on the original Paris6k.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1711.02512v2#page=12&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-c1fffa53cd3981d032b1dacf37ee17d6152442fce04695938e668d07f5296a89</guid>
 <title>CAIL2018 · CNN (CAIL2018) · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=cail2018</link>
@@ -13649,8 +14528,17 @@
 <description>2018-05-31&lt;br/&gt;New York University · Facebook AI&lt;br/&gt;原论文初版第 10 页 · 表 4 的域内与域外语法可接受性测试。&lt;br/&gt;Original paper v1, p. 10 · In-domain and out-of-domain acceptability testing in Table 4.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1805.12471v1#page=10&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-228386275ca9a9ca9cf8a9c9d70bd369136691c72fc457b6d678ddcdfcf88b13</guid>
-<title>VoxCeleb · CNN + Embedding · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-13c327a570534d7e83f731a1181d62eebd0f25beb9836f4ac1e2af5221a70590</guid>
+<title>VoxCeleb · I-vectors + PLDA · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=voxceleb</link>
+<category>report</category>
+<dc:date>2018-05-30</dc:date>
+<pubDate>Wed, 30 May 2018 00:00:00 GMT</pubDate>
+<description>2018-05-30&lt;br/&gt;Nagrani et al.&lt;br/&gt;表 8。原版验证实验中 I-vectors 搭配 PLDA 的等错误率为 8.8%。&lt;br/&gt;Table 8 reports an 8.8% equal error rate for the i-vector and PLDA baseline on the original verification task.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1706.08612v2#page=4&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-c70158bfdaa6282866ec180e5f6954b5456999e18698d8a9d5314b35839b1a92</guid>
+<title>VoxCeleb · CNN + Embedding · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=voxceleb</link>
 <category>report</category>
 <dc:date>2018-05-30</dc:date>
@@ -13711,17 +14599,8 @@
 <description>2018-04-16&lt;br/&gt;为多视图训练集增补预渲染深度图。另设的 SLAM 任务未并入此处。&lt;br/&gt;Added prerendered depth maps to multiview training data. The separate SLAM benchmark is outside this task.&lt;br/&gt;&lt;a href=&quot;https://www.eth3d.net/changelog&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-9cb46d943c5d1cc1900d0a26904720c6d48dbc2532988ced44e2ea74a3db7139</guid>
-<title>Oxford Buildings · SBA · 第三方评测 / Third party</title>
-<link>https://zhangmin.name/benchmark-explorer/#item=oxford5k</link>
-<category>report</category>
-<dc:date>2018-04-03</dc:date>
-<pubDate>Tue, 03 Apr 2018 00:00:00 GMT</pubDate>
-<description>2018-04-03&lt;br/&gt;Xu et al. · Oxford5k&lt;br/&gt;表 III · Oxford5k 原版，4,096 维 SBA 描述符的 mAP 为 79.1%。查询扩展和加入干扰图的结果分列。&lt;br/&gt;Table III reports 79.1% mAP for 4,096-dimensional SBA on the original Oxford5k. Query expansion and distractor sets are separate.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1804.01422v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
-</item>
-<item>
-<guid isPermaLink="false">be-ec0e2ce49a93ff9fe4d03f5a18756967368875d9a31c8aae68132de82f543a03</guid>
-<title>Paris Buildings · SBA · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-76c0d20444c7cb0c383c7dd51f39f094950cc21f4bec38bd600268cbf5c7d3b3</guid>
+<title>Paris Buildings · SBA · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=paris6k</link>
 <category>report</category>
 <dc:date>2018-04-03</dc:date>
@@ -13729,8 +14608,17 @@
 <description>2018-04-03&lt;br/&gt;Xu et al. · Paris6k&lt;br/&gt;表 III · Paris6k 原版，4,096 维 SBA 描述符的 mAP 为 86.1%。查询扩展和加入干扰图的结果分列。&lt;br/&gt;Table III reports 86.1% mAP for 4,096-dimensional SBA on the original Paris6k. Query expansion and distractor sets are separate.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1804.01422v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-563cdefb35eaeda41e8bf69fc155a87c8637bcfcf4f5479ea11fd246c157d0cb</guid>
-<title>Scene Flow Datasets · PSMNet · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-a04e60860d0731461e3932c899d3f335190d952a65837fbe26faeddef835fc88</guid>
+<title>Oxford Buildings · SBA · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=oxford5k</link>
+<category>report</category>
+<dc:date>2018-04-03</dc:date>
+<pubDate>Tue, 03 Apr 2018 00:00:00 GMT</pubDate>
+<description>2018-04-03&lt;br/&gt;Xu et al. · Oxford5k&lt;br/&gt;表 III · Oxford5k 原版，4,096 维 SBA 描述符的 mAP 为 79.1%。查询扩展和加入干扰图的结果分列。&lt;br/&gt;Table III reports 79.1% mAP for 4,096-dimensional SBA on the original Oxford5k. Query expansion and distractor sets are separate.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1804.01422v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-a4c4b9af6fae45449ce2869bcbef4285086633ff258c0793448862e0a895d54c</guid>
+<title>Scene Flow Datasets · PSMNet · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=sceneflow</link>
 <category>report</category>
 <dc:date>2018-03-23</dc:date>
@@ -13880,8 +14768,8 @@
 <description>2017-08-31&lt;br/&gt;Salesforce Research&lt;br/&gt;原论文初版第 8 页 · 报告指针网络的查询生成结果。&lt;br/&gt;Original paper v1, p. 8 · Query generation results for the pointer network baseline.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1709.00103v1#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-7e94153269c4142e423a2cdd43fdbe5bf4db9806404b7bdf5450ea68ab9529b3</guid>
-<title>Human3.6M · Simple Baseline 3D · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-47fc24156e2850bb36f9d25766415d6008232c12b53c105fa542f0356a050292</guid>
+<title>Human3.6M · Simple Baseline 3D · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=human36m</link>
 <category>report</category>
 <dc:date>2017-08-04</dc:date>
@@ -13941,6 +14829,14 @@
 <dc:date>2017-02-07</dc:date>
 <pubDate>Tue, 07 Feb 2017 00:00:00 GMT</pubDate>
 <description>2017-02-07&lt;br/&gt;Trischler et al.&lt;br/&gt;表 3 · 新闻阅读理解模型，NewsQA 分区与 SQuAD 分开&lt;br/&gt;Table 3 · Reading comprehension results for NewsQA and SQuAD reported separately&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1611.09830v3#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-3c8c3c62b10607ac4a9efbd9f24ef98fb63f8911ece40548ba68dcbe8a4e5729</guid>
+<title>ETH3D · PMVS · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=eth3d</link>
+<category>report</category>
+<dc:date>2017</dc:date>
+<description>2017&lt;br/&gt;ETH3D · Thomas Schöps et al. · High-res multi-view&lt;br/&gt;图 6。基准团队在高分辨率多视图任务上比较室内外重建，实线为准确性，虚线为完整性。&lt;br/&gt;Figure 6. The benchmark team compares indoor and outdoor scenes for high-resolution multi-view reconstruction. Solid lines show accuracy, dashed lines completeness.&lt;br/&gt;&lt;a href=&quot;https://openaccess.thecvf.com/content_cvpr_2017/papers/Schops_A_Multi-View_Stereo_CVPR_2017_paper.pdf#page=8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-48ece09a85bf0ec0da077afdf6bc8741ada4d25195ccb4957b78c7e6e4da23f7</guid>
@@ -14015,6 +14911,15 @@
 <description>2016-06-18&lt;br/&gt;Wang et al. · CAMELYON16&lt;br/&gt;图 4 · 2016 年切片级分类的 ROC-AUC 为 0.925。病灶级检测使用单独的 FROC 口径。&lt;br/&gt;Figure 4 reports slide-level ROC-AUC of 0.925 in 2016. Lesion detection uses a separate FROC protocol.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1606.05718v1#page=4&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-9f19f8a8dde9ad402f5f056bcd3991e94e22bbe3e2b761c823e6c206c4aff479</guid>
+<title>Scene Flow Datasets · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=sceneflow</link>
+<category>revision</category>
+<dc:date>2016-04-25</dc:date>
+<pubDate>Mon, 25 Apr 2016 00:00:00 GMT</pubDate>
+<description>2016-04-25&lt;br/&gt;官方修正相机内参矩阵。&lt;br/&gt;The authors corrected the camera intrinsic matrices.&lt;br/&gt;&lt;a href=&quot;https://lmb.informatik.uni-freiburg.de/resources/datasets/SceneFlowDatasets.en.html&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-1a9d94667540fa60ed8589ce37c156d2a830332774bfeda7b7d8ccfc935f41bb</guid>
 <title>Cityscapes · FCN-8s · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=cityscapes</link>
@@ -14068,8 +14973,17 @@
 <description>2015-08-03&lt;br/&gt;Stanford University&lt;br/&gt;原论文初版第 7 页 · 比较 Freebase 问答基线迁移到表格语义解析后的表现。&lt;br/&gt;Original paper v1, p. 7 · A Freebase QA baseline adapted to table semantic parsing.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1508.00305v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
-<guid isPermaLink="false">be-0f82c2da5f26b3e5e5e5b762ea1305feb186e8b315fa4fe4731dd3fa4c94ae0e</guid>
-<title>Flying Chairs · FlowNetC · 第三方评测 / Third party</title>
+<guid isPermaLink="false">be-35f9a08c9879f894400c240d5e21b01090887215ffafc7e4c95553fc667d6110</guid>
+<title>Flying Chairs · EpicFlow · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=flyingchairs</link>
+<category>report</category>
+<dc:date>2015-05-04</dc:date>
+<pubDate>Mon, 04 May 2015 00:00:00 GMT</pubDate>
+<description>2015-05-04&lt;br/&gt;Fischer et al.&lt;br/&gt;表 2。Chairs 测试列的 EpicFlow 平均端点误差为 2.94 像素。&lt;br/&gt;Table 2 gives an average endpoint error of 2.94 pixels for EpicFlow on the Chairs test split.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/1504.06852v2#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-41076f20adcf96aa31149068b88b99afe30eda780ea490e91c6599dc6b778d18</guid>
+<title>Flying Chairs · FlowNetC · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=flyingchairs</link>
 <category>report</category>
 <dc:date>2015-05-04</dc:date>

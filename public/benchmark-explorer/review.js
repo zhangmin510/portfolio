@@ -3489,12 +3489,12 @@ export default {
       {
         name: 'FinQANet (BERT-large)',
         by: 'UC Santa Barbara · J.P. Morgan · Penn State · CMU',
-        kind: 'third',
+        kind: 'vendor',
         date: '2021-09-01',
         url: 'https://arxiv.org/pdf/2109.00122v1#page=7',
         note: [
-          '原论文初版第 7 页 · 报告财报数值问题的程序与执行结果。后续代码修订需另查。',
-          'Original paper v1, p. 7 · Financial QA program and execution results. Check later code revisions separately.',
+          '原论文第 5 页介绍团队提出的 FinQANet。初版第 7 页表 2 报告 BERT-large 配置的程序与执行准确率。请另查后续评分修正。',
+          'Page 5 describes the team’s FinQANet. Table 2 on p. 7 of v1 lists program and execution accuracy for the BERT-large configuration. Check later scoring fixes separately.',
         ],
       },
     ],
@@ -3790,13 +3790,13 @@ export default {
     uses: [
       {
         name: 'NGS-Auxiliary',
-        kind: 'third',
+        kind: 'vendor',
         date: '2022-01-11',
         by: 'Sun Yat-sen University · MBZUAI',
-        url: 'https://arxiv.org/abs/2105.14517',
+        url: 'https://arxiv.org/pdf/2105.14517v3#page=7',
         note: [
-          '原论文 v3 表 3 列出该模型的实验结果。日期对应论文版本。',
-          'The original paper, v3, Table 3, reports results for this model. Date refers to the paper revision.',
+          '原论文第 7 页表 3 将 NGS-Auxiliary 标为作者方法，按题型报告结果，总正确率为 60.0%。',
+          'Table 3 on p. 7 labels NGS-Auxiliary as the authors’ method and reports 60.0% overall accuracy with a breakdown by problem type.',
         ],
       },
     ],
@@ -8812,13 +8812,13 @@ export default {
     uses: [
       {
         name: 'Geoformer',
-        kind: 'third',
+        kind: 'vendor',
         date: '2022-12-06',
         by: 'Sun Yat-sen University · HKU',
-        url: 'https://arxiv.org/abs/2212.02746',
+        url: 'https://arxiv.org/pdf/2212.02746v1#page=7',
         note: [
-          '原论文 v1 表 2 列出该模型的实验结果。日期对应论文版本。',
-          'The original paper, v1, Table 2, reports results for this model. Date refers to the paper revision.',
+          '原论文第 7 页表 2 将 Geoformer 标为作者方法，区分计算、证明及联合训练。',
+          'Table 2 on p. 7 identifies Geoformer as the authors’ method and separates calculation, proof and joint training.',
         ],
       },
     ],

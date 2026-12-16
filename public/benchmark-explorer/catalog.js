@@ -2,7 +2,7 @@ import splits from './split-access.js'
 import availability from './availability.js'
 import reviews from './review.js'
 import supplement from './supplement.js'
-import { classify, systemType, reportTime } from './facets.js'
+import { classify, systemType, reportTime, maintenanceScopes } from './facets.js'
 import community, { corrections } from './community.js'
 import organizations from './organizations.js'
 import editions from './editions.js'
@@ -60,6 +60,7 @@ export const method = {
   apply: ['需申请', 'By request'],
   reference: ['仅供参考', 'Reference'],
   private: ['含隐藏题', 'Hidden items'],
+  paused: ['暂停送评', 'Submissions paused'],
   closed: ['送评已关闭', 'Submissions closed'],
   translated: ['翻译版', 'Translated'],
 }
@@ -70,6 +71,31 @@ export const status = {
   archived: ['停止维护 / 归档', 'Retired / archived'],
   replaced: ['已被替代', 'Superseded'],
   unknown: ['未核实', 'Unverified'],
+}
+// Qualify what is fixed or retired. A named split does not establish project activity.
+const fixedScope = {
+  release: ['固定版本', 'Fixed release'],
+  competition: ['固定赛题', 'Fixed challenge'],
+  split: ['固定分区', 'Fixed split'],
+  task: ['固定任务', 'Fixed task'],
+  method: ['固定协议', 'Fixed protocol'],
+  data: ['固定数据', 'Fixed dataset'],
+  tool: ['固定工具版本', 'Fixed tool version'],
+}
+export function maintenanceLabel(r) {
+  const scope = r.maintenanceScope
+  if (!scope || scope === 'project') return status[r.status]
+  if (r.status === 'fixed' && fixedScope[scope]) return fixedScope[scope]
+  if (r.status === 'archived') {
+    if (scope === 'access') return ['原分发已撤下', 'Distribution withdrawn']
+    if (scope === 'service') return ['服务已关闭', 'Service retired']
+    if (scope === 'tool') return ['工具已归档', 'Tool archived']
+    if (scope === 'competition') return ['榜单测项已停', 'Board entry retired']
+  }
+  if (r.status === 'active' && scope === 'access') return ['获取渠道有维护', 'Distribution maintained']
+  if (r.status === 'replaced' && scope === 'release') return ['原版已有后继', 'Release superseded']
+  const label = status[r.status]
+  return label.map((s, i) => maintenanceScopes[scope][i] + ' · ' + s)
 }
 export const target = {
   model: ['模型', 'Model'],
@@ -239,7 +265,10 @@ export const records = [
       links: { ...base.links, ...update?.links, ...additions?.links, ...correction?.links },
     }
     for (const [k, v] of Object.entries(r.links)) if (v === null) delete r.links[k]
-    if (base.updated && base.updated !== r.updated && !r.updated?.startsWith(base.updated))
+    // Null removes an inherited claim when its source only documents a tooling change.
+    if (r.updated === null) delete r.updated
+    if (r.change === null) delete r.change
+    if (base.updated && r.updated && base.updated < r.updated && !r.updated?.startsWith(base.updated))
       r.previousUpdate = { date: base.updated, change: base.change, url: base.links.update }
     let uses = [
       ...(base.uses || []),
@@ -596,7 +625,7 @@ export function intent(input) {
     if (key === 'domains' && f.tasks) continue
     ;(f[key] ??= []).push(value)
   }
-  if (/(?:优先|最好|prefer\w*)[^，,。]{0,10}(?:维护|maintain)/i.test(q)) pref.status = ['active', 'fixed']
+  if (/(?:优先|最好|prefer\w*)[^，,。]{0,10}(?:维护|maintain)/i.test(q)) pref.status = ['active']
   if (/(?:优先|最好|prefer\w*)[^，,。]{0,10}(?:采用|adopt)/i.test(q)) pref.role = ['vendor']
   if (
     /(?:只看|必须有|仅看)(?:开发方|厂商|模型|产品)(?:公开)?采用|\bonly (?:first[- ]party|vendor) (?:reports?|evaluations?)\b/i.test(

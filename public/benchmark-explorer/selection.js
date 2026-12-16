@@ -6,7 +6,11 @@ export function snapshot(r, versions = []) {
     reports: JSON.stringify(r.uses.map((u) => [u.kind, u.name, u.version, u.url, u.date])),
     composition: JSON.stringify([r.parts, versions.map((v) => v.version)]),
     details: {
-      revision: JSON.stringify([r.partition, r.partitionUrl, r.versionUrl]),
+      revision: JSON.stringify([
+        r.partition, r.partitionUrl, r.versionUrl,
+        ...(r.maintenanceScope ? [r.maintenanceScope, r.maintenance, r.maintenanceUrl] : []),
+        ...(r.toolHistory?.length ? [r.toolHistory] : []),
+      ]),
       access: JSON.stringify([r.requirements, r.partitions, r.availability]),
       reports: JSON.stringify(r.uses.map((u) => [u.benchmarkVersion, u.by, u.objectType, u.note])),
     },

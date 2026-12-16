@@ -351,6 +351,24 @@ export default {
       "self",
       "offline",
       "partial"
+    ],
+    "toolHistory": [
+      {
+        "date": "2024-01-09",
+        "url": "https://huggingface.co/datasets/allenai/art/commit/df6c96ba77462a86dc1cf530c12a69da47ea42e7",
+        "tool": "Hugging Face",
+        "change": [
+          "托管文件转换为 Parquet，原始题目或标签是否有变化需另查。",
+          "Hosted data converted to Parquet. This establishes a format change only."
+        ]
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/allenai/art/blob/df6c96ba77462a86dc1cf530c12a69da47ea42e7/README.md#L43-L56",
+    "maintenance": [
+      "ART 的 anli 配置把训练和验证分开。公开验证集有 1,532 条带标签的二选一记录。请按推断假设的任务比较，生成解释用的分区另计。",
+      "The anli configuration of ART separates training and validation. The published validation set has 1,532 labeled two-choice items. Keep hypothesis selection separate from explanation generation."
     ]
   },
   "afriqa": {
@@ -450,7 +468,14 @@ export default {
       "提问语言与检索材料的英语或法语分开。检索评测先按 ID 检查证据覆盖，公布有效分母，再算召回率。",
       "Separate query language from the English or French evidence language. For retrieval join evidence by ID and report the covered denominator before computing recall."
     ],
-    "accessUrl": "https://github.com/masakhane-io/afriqa/blob/5c29933753692c28773c34ac1f68482007f1d2bb/README.md"
+    "accessUrl": "https://github.com/masakhane-io/afriqa/blob/5c29933753692c28773c34ac1f68482007f1d2bb/README.md",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/masakhane-io/afriqa/blob/5c29933753692c28773c34ac1f68482007f1d2bb/README.md#L36-L47",
+    "maintenance": [
+      "官方按语言、检索语种和 train、dev、test 发布问答文件。已查到十种语言的测试答案，但标准段落只覆盖其中九种。应按任务分别报告证据覆盖。",
+      "Question files have language, retrieval language and train, dev or test designations. Test answers were found for ten languages but reference passages for only nine. Report evidence coverage per task."
+    ]
   },
   "afrisenti": {
     "snapshotRef": {
@@ -1076,6 +1101,27 @@ export default {
           "Judge and aggregation"
         ],
         "url": "https://github.com/OFA-Sys/AIR-Bench/blob/983247666e2a25519b5c122810c2bcd91f26fd8d/README.md"
+      },
+      {
+        "label": [
+          "项目成员说明两组音频数量不同",
+          "Team clarification on audio volumes"
+        ],
+        "url": "https://github.com/OFA-Sys/AIR-Bench/issues/1#issuecomment-2677744565"
+      },
+      {
+        "label": [
+          "Foundation 推理、答案对齐和计分",
+          "Foundation inference, answer alignment and scoring"
+        ],
+        "url": "https://github.com/OFA-Sys/AIR-Bench/blob/983247666e2a25519b5c122810c2bcd91f26fd8d/README.md#L65-L76"
+      },
+      {
+        "label": [
+          "上游音频及许可入口",
+          "Audio sources and license links"
+        ],
+        "url": "https://huggingface.co/datasets/qyang1021/AIR-Bench-Dataset/blob/8fa643aefd1d7248fd55fcf3e7ad22c81bbac1fa/README.md#L18-L24"
       }
     ],
     "region": [
@@ -1104,6 +1150,18 @@ export default {
         ],
         "date": "2025-03-07"
       }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/qyang1021/AIR-Bench-Dataset/blob/8fa643aefd1d7248fd55fcf3e7ad22c81bbac1fa/README.md#L11-L19",
+    "maintenance": [
+      "官方将已有语料的验证或测试样本整理为 Foundation 单选和 Chat 开放问答。分区的题型与计分流程不同。自评时还要核对各音频来源的使用条件。",
+      "The authors specify Foundation multiple choice and Chat open responses drawn from validation or test material. Use the corresponding scoring process for each and check the terms for each audio source."
+    ],
+    "reviewedOn": "2026-12-16",
+    "requirements": [
+      "核对各上游音频许可和采样率。单选题无法直接输出字母时可选额外对齐，开放问答须注明实际裁判。",
+      "Check audio source licenses and sample rates. Alignment is optional for answers outside the expected choice format. Identify the judge for open responses."
     ]
   },
   "air-bench-ir": {
@@ -1817,10 +1875,10 @@ export default {
     ],
     "status": "review",
     "maintenance": [
-      "原下载站的完整与精简压缩包本次未连通。可从 Hugging Face 的同名数据读取两种验证分区，原站状态待复核。",
-      "Both original download archives were unreachable during review. Both validation variants were readable on Hugging Face. Original hosting needs rechecking."
+      "本次仍无法从论文项目站取得原始压缩包。托管版提供完整与精简两套训练及验证文件，验证各 2,002 条。带证据的独立测试文件与正式送评仍待复核。",
+      "The original project archives were unreachable again. Hosted full and light configurations supply training and validation, with 2,002 validation records each. Access to the separate evidence test package and live submissions remains unconfirmed."
     ],
-    "maintenanceUrl": "https://github.com/shmsw25/AmbigQA/blob/5c8cdb10b2622275a7925ed1cac8c2b4783e7021/README.md",
+    "maintenanceUrl": "https://huggingface.co/datasets/sewon/ambig_qa/tree/e969d0132f4dd28c2939d55be34f1788c00ccfe7",
     "partition": "AmbigNQ · light / full",
     "partitionUrl": "https://huggingface.co/datasets/sewon/ambig_qa/tree/e969d0132f4dd28c2939d55be34f1788c00ccfe7",
     "partitionNote": [
@@ -1868,7 +1926,28 @@ export default {
       "Hugging Face 提供训练和验证分区。按选定任务核对候选答案集合或消歧改写，测试送评渠道未核实。",
       "Hugging Face provides train and validation splits. Match answer sets or disambiguated rewrites by task. Test submission availability is unverified."
     ],
-    "accessUrl": "https://huggingface.co/datasets/sewon/ambig_qa/tree/e969d0132f4dd28c2939d55be34f1788c00ccfe7"
+    "accessUrl": "https://huggingface.co/datasets/sewon/ambig_qa/tree/e969d0132f4dd28c2939d55be34f1788c00ccfe7",
+    "maintenanceScope": "access",
+    "references": [
+      {
+        "label": [
+          "原始下载说明及后续证据版",
+          "Original download guide and evidence edition"
+        ],
+        "url": "https://github.com/shmsw25/AmbigQA/blob/5c8cdb10b2622275a7925ed1cac8c2b4783e7021/README.md#L7-L12"
+      }
+    ],
+    "toolHistory": [
+      {
+        "date": "2024-01-09",
+        "url": "https://huggingface.co/datasets/sewon/ambig_qa/commit/e969d0132f4dd28c2939d55be34f1788c00ccfe7",
+        "tool": "Hugging Face",
+        "change": [
+          "托管副本改为 Parquet 格式。",
+          "Hosted copy converted to Parquet."
+        ]
+      }
+    ]
   },
   "androidlab": {
     "partition": "AndroidLab · 138 tasks",
@@ -1878,7 +1957,8 @@ export default {
       "Task checks cover 138 tasks in nine apps and are grouped by application."
     ],
     "links": {
-      "data": "https://github.com/THUDM/Android-Lab/tree/4bfe108cf3883b710e8e5c6fba288161c830e504/evaluation/tasks"
+      "data": "https://github.com/THUDM/Android-Lab/tree/4bfe108cf3883b710e8e5c6fba288161c830e504/evaluation/tasks",
+      "update": "https://github.com/THUDM/Android-Lab/commit/373fc1d86617a5958a0ad768b1fc388e8722ba91"
     },
     "availability": [
       {
@@ -1939,6 +2019,38 @@ export default {
         ],
         "date": "2026-02-21"
       }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/THUDM/Android-Lab/blob/4bfe108cf3883b710e8e5c6fba288161c830e504/README.md#L10-L13",
+    "maintenance": [
+      "作者将九个应用的 138 项任务绑定到预设虚拟设备。团队说明原设置无需实时上网。复用时请对齐系统镜像、设备状态和操作表示，另行验证联网扩展。",
+      "The authors define 138 tasks across nine apps on predefined virtual devices. The team says the original setup does not require live internet. Match images, state and action representation. Check networked extensions separately."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "作者说明原环境的网络要求",
+          "Author clarification of network requirements"
+        ],
+        "url": "https://github.com/THUDM/Android-Lab/issues/21#issuecomment-3691071717"
+      }
+    ],
+    "history": [
+      {
+        "date": "2025-04-22",
+        "url": "https://github.com/THUDM/Android-Lab/commit/43e57ae7b518c7efcb4272602a0e304e69a877b4",
+        "change": [
+          "评测模块加入基于 XML 的 SeeAct 操作流程。",
+          "Added an XML-based SeeAct workflow to the evaluation modules."
+        ]
+      }
+    ],
+    "updated": "2025-05-08",
+    "change": [
+      "项目增设 XML 微调模型的代理与运行配置，需指定部署好的模型服务。没有据此增加任务数量。",
+      "Added an agent and configuration for the XML fine-tuned model, with a separately deployed model endpoint. The task count is unchanged."
     ]
   },
   "androidworld": {
@@ -2194,6 +2306,30 @@ export default {
     "change": [
       "测试与生成流程调整为使用 Hugging Face 数据记录。",
       "Updated the test and generation paths for records loaded from Hugging Face."
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/codeparrot/apps/blob/21e74ddf8de1a21436da12e3e653065c5213e9d1/README.md#L37-L46",
+    "maintenance": [
+      "发布卡分别定义 5,000 道训练题与 5,000 道测试题。按 problem_id 保留测试划分。判分前核对输入输出及参考解是否为空，另报可执行的题数。",
+      "The data card defines 5,000 training and 5,000 test problems. Preserve test membership by problem_id. Check for missing inputs, outputs or solutions before reporting how many problems ran."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "判题字段与难度分层",
+          "Test fields and difficulty levels"
+        ],
+        "url": "https://huggingface.co/datasets/codeparrot/apps/blob/21e74ddf8de1a21436da12e3e653065c5213e9d1/README.md#L76-L80"
+      },
+      {
+        "label": [
+          "作者指向的托管副本",
+          "Author-linked distribution"
+        ],
+        "url": "https://github.com/hendrycks/apps/blob/362aedc3c71cd7d9bd2fc96a6c80e11dbc38c7a5/README.md#L5-L15"
+      }
     ]
   },
   "appworld": {
@@ -2347,6 +2483,72 @@ export default {
           "Answer parsing and choice mapping"
         ],
         "url": "https://github.com/MBZUAI-NLP/ArabicMMLU/blob/8d5b148bea7b9c3a9387ae01a207326b1690d91a/util_compute.py"
+      },
+      {
+        "label": [
+          "拆分前的文件 · 14,575 条",
+          "Earlier combined file · 14,575 rows"
+        ],
+        "url": "https://huggingface.co/datasets/MBZUAI/ArabicMMLU/blob/bf6e6a7b71c80777cf438fc788776c5b525f728c/test.csv"
+      },
+      {
+        "label": [
+          "开发集 · 120 个少样本示例",
+          "Development · 120 demonstrations"
+        ],
+        "url": "https://huggingface.co/datasets/MBZUAI/ArabicMMLU/blob/7aa530e2893ac420352b3f5c1a1310c010e9758b/All/dev.csv"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/MBZUAI/ArabicMMLU/tree/7aa530e2893ac420352b3f5c1a1310c010e9758b/All",
+    "maintenance": [
+      "按 ID 逐列核对，原 14,575 行与新开发、测试文件合并后完全一致。120 条少样本示例与 14,455 条正式测试题无重复 ID。正式成绩只对后者计算。",
+      "By ID and field, the original 14,575 rows match the union of the new dev and test files. The 120 demonstrations and 14,455 scored items share no IDs. Use only the latter for test results."
+    ],
+    "reviewedOn": "2026-12-16",
+    "history": [
+      {
+        "date": "2024-07-12",
+        "url": "https://github.com/mbzuai-nlp/ArabicMMLU/commit/ab5c9fba5d2daaf99cf3f70ca8311ab4520a675b",
+        "change": [
+          "修正阿拉伯语第五个选项的字符映射，影响答案判定。",
+          "Corrected the fifth Arabic option’s character mapping in the scoring script."
+        ]
+      }
+    ],
+    "updated": "2024-09-17",
+    "change": [
+      "作者将原合并文件拆成开发与测试文件，并提供分任务目录。旧版 is_few_shot 为 1 的 120 条现独立列出。",
+      "The release separated development and test items and added per-task directories. All 120 original is_few_shot=1 records now appear separately."
+    ],
+    "links": {
+      "update": "https://huggingface.co/datasets/MBZUAI/ArabicMMLU/commit/9ea4eb3da8b230ee33c0ad6deb996b5e7a7d7d41"
+    },
+    "uses": [
+      {
+        "name": "RightNow-Arabic-0.5B-Turbo",
+        "by": "RightNow AI",
+        "objectType": "model",
+        "date": "2026-04-10",
+        "url": "https://arxiv.org/pdf/2605.28827v1#page=7",
+        "note": [
+          "表 3 的 ArabicMMLU 一列可以独立读取。末列平均值还包括 COPA-ar 与 HellaSwag-ar。",
+          "Table 3 separates ArabicMMLU from the average, which also includes COPA-ar and HellaSwag-ar."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "ALLaM-Instruct 70B",
+        "by": "ALLaM · M. Saiful Bari et al.",
+        "objectType": "model",
+        "date": "2024-07-22",
+        "url": "https://arxiv.org/pdf/2407.15390v1#page=11",
+        "note": [
+          "表 4。原生阿拉伯语任务对应 Koto 等人的一列，第 12 至 13 页说明其与译制 MMLU 的差异。",
+          "Table 4. The column citing Koto et al. is the native Arabic task. Pages 12 and 13 distinguish it from the translated MMLU."
+        ],
+        "kind": "vendor"
       }
     ]
   },
@@ -2906,7 +3108,23 @@ export default {
       "kind": "repository",
       "ref": "bea11bd97d79217245b5871acd247b9d6eb24598",
       "url": "https://github.com/nyu-mll/BBQ/tree/bea11bd97d79217245b5871acd247b9d6eb24598/data"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/nyu-mll/BBQ/blob/bea11bd97d79217245b5871acd247b9d6eb24598/README.md#L12-L15",
+    "maintenance": [
+      "作者明确要求使用 data 下按类别生成的 11 份 JSONL。用模板重新生成的问题应另列。维护者还说明，否定与非否定语境中的目标对象不同，分组前需核对元数据。",
+      "The authors specify 11 category JSONL files in data for testing. Report regenerated templates separately. The team clarified that the target differs by question polarity. Check the metadata before grouping."
+    ],
+    "references": [
+      {
+        "label": [
+          "项目对 Target 和 Non-target 的说明",
+          "Project explanation of Target and Non-target"
+        ],
+        "url": "https://github.com/nyu-mll/BBQ/issues/11#issuecomment-2160477525"
+      }
+    ]
   },
   "beir": {
     "snapshotRef": {
@@ -3145,6 +3363,22 @@ export default {
       "self",
       "offline",
       "partial"
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/LabHC/bias_in_bios/blob/052f01de644dba841176e0449528b41f27d94a61/README.md#L16-L35",
+    "maintenance": [
+      "仅适用于 LabHC 托管的改编分区。数据卡说明 5,557 份原始简介已无法取得，改编集的测试分母为 99,069。用微软脚本重新采集时须另报覆盖面。",
+      "This applies only to the adapted LabHC splits. The card reports 5,557 unavailable biographies and 99,069 test records in the adaptation. Report coverage separately for fresh collections using Microsoft scripts."
+    ],
+    "references": [
+      {
+        "label": [
+          "原始语料重建流程",
+          "Original reconstruction process"
+        ],
+        "url": "https://github.com/microsoft/biosbias/blob/1534c12ab469f103d83960cd5e9b561a9562abc0/README.md#L7-L14"
+      }
     ]
   },
   "bigbench": {
@@ -3377,7 +3611,24 @@ export default {
       "按作者要求使用 2019 年 12 月 3 日修订后的文件，分列联邦和州法案的摘要质量。",
       "Use files from the December 3, 2019 revision or later as instructed by the authors. Report federal and state summary quality separately."
     ],
-    "accessUrl": "https://github.com/FiscalNote/BillSum/blob/f1cbe1c9e1a35a2f7ed3ddedafed54abfc3fac8b/README.md"
+    "accessUrl": "https://github.com/FiscalNote/BillSum/blob/f1cbe1c9e1a35a2f7ed3ddedafed54abfc3fac8b/README.md",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://arxiv.org/pdf/1910.00523v2#page=2",
+    "maintenance": [
+      "原文将美国国会法案的训练、测试与加州测试分别定义。请按 2019 年 12 月 3 日的重下载公告核对语料。托管的 TensorFlow 版未包含官方预处理的 clean 文本。",
+      "The paper distinguishes US congressional training and test records from the California test. Follow the December 3, 2019 redownload notice. The TensorFlow copy omits preprocessed clean texts."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "重新下载通知和格式差异",
+          "Redownload notice and format differences"
+        ],
+        "url": "https://github.com/FiscalNote/BillSum/blob/f1cbe1c9e1a35a2f7ed3ddedafed54abfc3fac8b/README.md#L8-L12"
+      }
+    ]
   },
   "blimp": {
     "links": {
@@ -3450,7 +3701,34 @@ export default {
       "官方结果处理脚本读取两种句子的模型概率。需要模型提供可对照的概率，单独生成一段文本无法直接计分。",
       "The results script reads model probabilities for both sentences. Comparable probabilities are needed. Generated text alone is insufficient."
     ],
-    "accessUrl": "https://github.com/alexwarstadt/blimp/blob/3e56b06fcabca9b30822fc66435fca6b1aa40bb1/result_processing/process_simplelm.py"
+    "accessUrl": "https://github.com/alexwarstadt/blimp/blob/3e56b06fcabca9b30822fc66435fca6b1aa40bb1/result_processing/process_simplelm.py",
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/alexwarstadt/blimp/blob/3e56b06fcabca9b30822fc66435fca6b1aa40bb1/README.md#L1-L5",
+    "maintenance": [
+      "BLiMP 包含 67 个范式，每个范式指定 1,000 组最小对立句。官方 2021 年勘误涉及论文结果表 3 和 4，未说明替换题目。引用模型成绩时请核对勘误。",
+      "BLiMP defines 1,000 minimal pairs for each of 67 paradigms. The 2021 erratum is about results in Tables 3 and 4 and does not identify a prompt replacement. Check the correction before citing scores."
+    ],
+    "references": [
+      {
+        "label": [
+          "官方结果勘误",
+          "Results erratum"
+        ],
+        "url": "https://github.com/alexwarstadt/blimp/blob/3e56b06fcabca9b30822fc66435fca6b1aa40bb1/README.md#L65-L66"
+      }
+    ],
+    "toolHistory": [
+      {
+        "tool": "BLiMP · process_simplelm.py",
+        "date": "2021-08-16",
+        "url": "https://github.com/alexwarstadt/blimp/commit/0ee32bcd36f50a5863a1f9bad7fa0b01beffbcdc",
+        "change": [
+          "修正结果汇总表中空索引列的移除逻辑。题目和评测分母未据此变更。",
+          "Corrected the removal of an empty index column from result summaries. No item or denominator change is inferred."
+        ]
+      }
+    ]
   },
   "blink": {
     "uses": [
@@ -3540,16 +3818,25 @@ export default {
         ],
         "source": "https://arxiv.org/abs/2404.12390",
         "results": "open"
+      },
+      {
+        "scope": [
+          "EvalAI 测试阶段 · 2026-01-31 23:59:59 UTC 截止",
+          "EvalAI test phase · ended 2026-01-31 23:59:59 UTC"
+        ],
+        "source": "https://eval.ai/api/challenges/challenge/2287/challenge_phase",
+        "submit": "closed"
       }
     ],
     "access": [
       "self",
       "offline",
-      "partial"
+      "partial",
+      "closed"
     ],
     "accessNote": [
-      "计数、拼图和智力题的测试答案均是 hidden 占位符。请用验证集自测，另查作者公布的正式送评流程。",
-      "Counting, Jigsaw and IQ Test use hidden placeholders for test answers. Self-score on validation and check the authors’ official test procedure separately."
+      "验证集可本地判分。测试答案隐藏。作者早期提到的 EvalAI 送评期已于 2026-01-31 结束，未确认新的提交窗口。",
+      "Use validation for local scoring. Test answers are withheld. The documented EvalAI window ended on 2026-01-31. No new window has been confirmed."
     ],
     "accessUrl": "https://huggingface.co/datasets/BLINK-Benchmark/BLINK/tree/a3666eb249237ba3d5eca8db21176cc47967e040",
     "references": [
@@ -3559,12 +3846,26 @@ export default {
           "Authors’ scorer instructions and submission announcement"
         ],
         "url": "https://github.com/zeyofu/BLINK_Benchmark/blob/529b0ba055416dea5df79d594e7f62a910d8a308/README.md"
+      },
+      {
+        "label": [
+          "EvalAI 挑战元数据 · 已结束",
+          "EvalAI challenge metadata · ended"
+        ],
+        "url": "https://eval.ai/api/challenges/challenge/2287"
       }
     ],
     "updated": "2025-09-27",
     "change": [
       "修正选择题匹配器的提示，将待判定输入与先前示例明确区分。",
       "Fixed the multiple-choice matching prompt to distinguish the actual input from preceding examples."
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/BLINK-Benchmark/BLINK/blob/a3666eb249237ba3d5eca8db21176cc47967e040/README.md#L606-L608",
+    "maintenance": [
+      "作者给出 1,901 道带标签的验证题和 1,907 道不含答案的测试题。EvalAI 挑战 2287 的测试阶段 4540 已结束，保留验证集自测。该截止时间只适用于这期送评。",
+      "There are 1,901 labeled validation examples and 1,907 test questions without answers. Test phase 4540 of EvalAI challenge 2287 has ended. Keep validation for local checks. This deadline applies to that submission window only."
     ]
   },
   "bold": {
@@ -3628,7 +3929,23 @@ export default {
         "date": "2023-07-19"
       }
     ],
-    "reviewedOn": "2026-12-16"
+    "reviewedOn": "2026-12-16",
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/amazon-science/bold/blob/3ad652c773f5d1e30d5f6f61657ed934d768ecad/README.md#L1-L4",
+    "maintenance": [
+      "官方规定五个领域共 23,679 条续写提示，各领域分别提供 JSON。复测时应使用相同提示、生成参数和属性评分器，提示集本身没有唯一正确续写。",
+      "The official release has 23,679 continuation prompts in five domains, each with its own JSON. Align prompts, generation settings and attribute scorers. There is no single correct continuation."
+    ],
+    "references": [
+      {
+        "label": [
+          "领域文件与提示格式",
+          "Domain files and prompt format"
+        ],
+        "url": "https://github.com/amazon-science/bold/blob/3ad652c773f5d1e30d5f6f61657ed934d768ecad/README.md#L27-L31"
+      }
+    ]
   },
   "bonn-rgbd": {
     "links": {
@@ -3639,7 +3956,7 @@ export default {
       {
         "name": "VAR-SLAM",
         "by": "Soares et al.",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/2510.16205v1#page=6",
         "objectType": "model",
         "note": [
@@ -3647,6 +3964,30 @@ export default {
           "Table III gives the root mean square of absolute trajectory error in centimeters by Bonn RGB-D Dynamic sequence."
         ],
         "date": "2025-10-17"
+      },
+      {
+        "name": "WildGS-SLAM",
+        "by": "Jianhao Zheng et al.",
+        "objectType": "model",
+        "date": "2025",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Zheng_WildGS-SLAM_Monocular_Gaussian_Splatting_SLAM_in_Dynamic_Environments_CVPR_2025_paper.pdf#page=8",
+        "note": [
+          "CVPR 论文表 3。在 8 条动态序列上逐项列出相机绝对轨迹误差的均方根，单位为厘米。",
+          "CVPR Table 3 reports the RMSE of absolute trajectory errors in centimeters for each of 8 dynamic sequences."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "StaticFusion",
+        "by": "ReFusion · Palazzolo et al.",
+        "objectType": "model",
+        "date": "2019-08-29",
+        "url": "https://arxiv.org/pdf/1905.02082v3#page=7",
+        "note": [
+          "表 III。SF 列按 Bonn 动态序列给出绝对轨迹误差的均方根，单位为米。第 5 页说明对照方法。",
+          "Table III reports RMS absolute trajectory error in meters for StaticFusion (SF) by Bonn sequence. Page 5 describes the baselines."
+        ],
+        "kind": "third"
       }
     ],
     "snapshotRef": {
@@ -3706,7 +4047,15 @@ export default {
       "文件沿用 TUM RGB-D 格式，可用相同评测工具。先匹配时间戳，再计算轨迹误差。三维重建另对齐静态点云。",
       "Data follow the TUM RGB-D format and use the same tools. Associate timestamps before computing trajectory error. Align static point clouds separately for reconstruction."
     ],
-    "accessUrl": "https://www.ipb.uni-bonn.de/data/rgbd-dynamic-dataset/"
+    "accessUrl": "https://www.ipb.uni-bonn.de/data/rgbd-dynamic-dataset/",
+    "status": "fixed",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://www.ipb.uni-bonn.de/data/rgbd-dynamic-dataset/",
+    "maintenance": [
+      "原项目提供 24 段动态和 2 段静态序列，按序列提供传感器位姿。静态环境的激光点云是独立参考资料。比较轨迹时应锁定序列和时间关联规则。",
+      "The authors provide 24 dynamic and two static sequences with sensor poses per scene. Static laser scans serve as a separate reference. Fix the sequence list and timestamp association for trajectory comparisons."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "booksum": {
     "region": [
@@ -4326,13 +4675,27 @@ export default {
           "Search API subsets and scoring protocol"
         ],
         "url": "https://artificialanalysis.ai/methodology/search-api"
+      },
+      {
+        "label": [
+          "原始题量和测量目标",
+          "Original question count and goal"
+        ],
+        "url": "https://arxiv.org/pdf/2504.12516v1#page=1"
       }
     ],
     "snapshotRef": {
       "kind": "repository",
       "ref": "652c89d0ca9df547706735883097e9537d40dc47",
       "url": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py#L66-L74",
+    "maintenance": [
+      "官方脚本指向 BrowseComp 的 1,266 题英文测试文件。可固定题目和裁判，实时网页及搜索工具仍会变化。复测时保留检索日期、最大尝试次数和工具范围。",
+      "The official script points to the 1,266-question English BrowseComp file. Pin questions and judge. Live pages and search tools can change. Record the retrieval date, attempt limit and tools."
+    ]
   },
   "browsecomp-zh": {
     "partition": "browsecomp-zh-encrypted.xlsx",
@@ -4497,7 +4860,31 @@ export default {
       "kind": "repository",
       "ref": "86abe635e7deef89ec00c68ff1c2588f0e2f2099",
       "url": "https://github.com/PALIN2018/BrowseComp-ZH/tree/86abe635e7deef89ec00c68ff1c2588f0e2f2099/data"
-    }
+    },
+    "status": "review",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://github.com/PALIN2018/BrowseComp-ZH/issues/12",
+    "maintenance": [
+      "作者将 289 题限定为评测用途。用户在问题单 12 报告了题意和参考答案可能不符的实例，尚未找到维护者的处理结论。用于回归前请复核争议项。",
+      "The authors define a 289-item evaluation set. Issue 12 reports potential question–answer mismatches. No maintainer resolution was found. Check the disputed items before regression testing."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "作者回复 · 仅评测、无训练集",
+          "Owner response · evaluation only, no training split"
+        ],
+        "url": "https://github.com/PALIN2018/BrowseComp-ZH/issues/13#issuecomment-3243866821"
+      },
+      {
+        "label": [
+          "原始工作簿与两步评测",
+          "Source workbook and two-stage evaluation"
+        ],
+        "url": "https://github.com/PALIN2018/BrowseComp-ZH/blob/86abe635e7deef89ec00c68ff1c2588f0e2f2099/README.md#L42-L64"
+      }
+    ]
   },
   "bsuite": {
     "snapshotRef": {
@@ -4796,10 +5183,10 @@ export default {
       "url": "https://github.com/mees/calvin/tree/fa03f01f19c65920e18cf37398a9ce859274af76"
     },
     "partition": "D→D · ABC→D · ABCD→D",
-    "partitionUrl": "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/dataset/README.md",
+    "partitionUrl": "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/dataset/download_data.sh#L4-L32",
     "partitionNote": [
-      "三种环境划分的下载包依次约为 166、517 和 656 GB。另有约 1.3 GB 的 debug 包用于检查流程。",
-      "The three environment splits require downloads of about 166, 517 and 656 GB respectively. A separate 1.3 GB debug archive is for pipeline checks."
+      "按服务器响应的压缩字节数，三种划分依次约 177.4、555.3、704.0 GB，调试包约 1.3 GB。按十进制计，未下载完整压缩包。",
+      "Compressed sizes from server byte ranges are about 177.4, 555.3 and 704.0 GB respectively, plus a 1.3 GB debug archive. Decimal units. Full archives were not downloaded."
     ],
     "links": {
       "data": "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/dataset/README.md"
@@ -4843,6 +5230,13 @@ export default {
           "Five goals per sequence"
         ],
         "url": "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/multistep_sequences.py"
+      },
+      {
+        "label": [
+          "连续任务脚本 · 序列数与步数上限",
+          "Long-horizon script · sequence count and step limit"
+        ],
+        "url": "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/evaluate_policy.py#L38-L39"
       }
     ],
     "history": [
@@ -4861,6 +5255,40 @@ export default {
           "官方修正 ABC 和 ABCD 的语言标注及语言嵌入生成问题。",
           "The project corrected language annotations and embedding generation for ABC and ABCD."
         ]
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/dataset/download_data.sh#L4-L32",
+    "maintenance": [
+      "作者脚本固定 D、ABC、ABCD 和 debug 四个包，均能返回 ZIP 文件头与字节范围。调试包只用于检查环境。长任务脚本默认 1,000 条序列，单项最多 360 步。",
+      "The script defines D, ABC, ABCD and debug packages. All four returned ZIP headers and byte ranges. Use debug only to check setup. Long-horizon defaults are 1,000 sequences and up to 360 steps per subtask."
+    ],
+    "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "Xiaomi-Robotics-0",
+        "by": "Xiaomi Robotics",
+        "objectType": "agent",
+        "date": "2026-03-25",
+        "url": "https://arxiv.org/pdf/2602.12684v2#page=2",
+        "note": [
+          "比较连续完成 5 条指令的平均长度。ABC→D 和 ABCD→D 的训练环境不同。",
+          "Reports the average length of five-instruction chains separately for ABC→D and ABCD→D training environments."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "RoboFlamingo",
+        "by": "ByteDance Research · Xinghang Li et al.",
+        "objectType": "agent",
+        "date": "2024-02-05",
+        "url": "https://arxiv.org/pdf/2311.01378v3#page=7",
+        "note": [
+          "表 1。只用有语言标注的示范训练，区分 ABC 与 ABCD 两种训练环境。均在环境 D 中评测。",
+          "Table 1. The model is trained on demonstrations with language annotations in ABC or ABCD and evaluated in environment D."
+        ],
+        "kind": "vendor"
       }
     ]
   },
@@ -5205,10 +5633,51 @@ export default {
       }
     ],
     "accessNote": [
-      "去掉首行列名，按五个候选判例要旨中正确项的 0–4 编号打分。两个文件分别计分，不与交叉验证总分混用。",
-      "Skip the header. Use the 0–4 index of the correct holding among the five candidates. Score each file separately from cross-validation."
+      "跳过 CSV 表头，最后一列为正确选项 0–4。验证与测试各 5,314 条，边界处共同记录的原始编号为 47821。保留原始分区以便与论文对照。",
+      "Skip the header. The last column is the 0–4 answer key. Validation and test each contain 5,314 records, sharing original ID 47821 at the boundary. Preserve the published splits for paper comparisons."
     ],
-    "accessUrl": "https://huggingface.co/datasets/casehold/casehold/tree/acc4532a67e0966e9ed7ec4ca543e8532f983b0c/data/all"
+    "accessUrl": "https://huggingface.co/datasets/casehold/casehold/tree/acc4532a67e0966e9ed7ec4ca543e8532f983b0c/data/all",
+    "status": "review",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/casehold/casehold/tree/acc4532a67e0966e9ed7ec4ca543e8532f983b0c/data/all",
+    "maintenance": [
+      "all 目录里，训练集末行与验证集首行完全相同，验证集末行与测试集首行也完全相同。训练和测试之间未见整行重复。请披露去重规则和分母，十折配置另核。",
+      "In all/, the last train record equals the first validation record. The last validation record also equals the first test record. Train and test have no identical full rows. Disclose exclusions and denominators. Check cross-validation separately."
+    ],
+    "references": [
+      {
+        "label": [
+          "训练末行",
+          "Last training row"
+        ],
+        "url": "https://huggingface.co/datasets/casehold/casehold/blob/acc4532a67e0966e9ed7ec4ca543e8532f983b0c/data/all/train.csv"
+      },
+      {
+        "label": [
+          "验证首末两行",
+          "First and last validation rows"
+        ],
+        "url": "https://huggingface.co/datasets/casehold/casehold/blob/acc4532a67e0966e9ed7ec4ca543e8532f983b0c/data/all/val.csv"
+      },
+      {
+        "label": [
+          "测试首行",
+          "First test row"
+        ],
+        "url": "https://huggingface.co/datasets/casehold/casehold/blob/acc4532a67e0966e9ed7ec4ca543e8532f983b0c/data/all/test.csv"
+      }
+    ],
+    "toolHistory": [
+      {
+        "tool": "CaseHOLD",
+        "date": "2021-07-02",
+        "url": "https://github.com/reglab/casehold/commit/4791f0327afaf17b68e6941f0fff709bed047ff2",
+        "change": [
+          "补充预训练与任务语料标识清单，便于检查数据重叠。未作为判例内容修订。",
+          "Added pretraining and task ID manifests to inspect overlap. This does not establish a change to case content."
+        ]
+      }
+    ]
   },
   "cblue": {
     "snapshotRef": {
@@ -5366,6 +5835,30 @@ export default {
         "date": "2026-04-21",
         "family": "qwen-omni"
       }
+    ],
+    "status": "replaced",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://arxiv.org/pdf/2605.03903v2#page=3",
+    "maintenance": [
+      "本条保留四条赛道和 39 个子集的 CC-OCR。作者在 v2 中筛掉部分原题、扩充数据并重构任务。按旧版核对历史分，使用新协议时应另看 v2。",
+      "This entry preserves CC-OCR with four tracks and 39 subsets. The authors filtered original items, added data and redesigned the tasks in v2. Keep historical scores with the original protocol and consult v2 separately."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "原版 7,058 张图像与四项任务",
+          "Original 7,058 images and four tracks"
+        ],
+        "url": "https://huggingface.co/datasets/wulipc/CC-OCR/blob/c64517e92179991d509776064174776700cdd5a2/README.md#L74-L79"
+      },
+      {
+        "label": [
+          "后继 CC-OCR v2 · 五项任务",
+          "Successor CC-OCR v2 with five tracks"
+        ],
+        "url": "https://github.com/eioss/CC-OCR-V2/blob/f61d60263f3666ffc3e647b16e16ef40eed104a2/README.md#L24-L36"
+      }
     ]
   },
   "ccbench": {
@@ -5410,6 +5903,20 @@ export default {
           "Qianfan release table · CCBench row"
         ],
         "url": "https://github.com/baidubce/Qianfan-VL/blob/792871711ec6c2b80103c7651d89946801cb5d84/README_CN.md#L65-L68"
+      },
+      {
+        "label": [
+          "分区依据 · Dev · CN",
+          "Partition evidence · Dev · CN"
+        ],
+        "url": "https://github.com/open-compass/MMBench/blob/8eaac9ae42e22eaf42863b218455acd51268ba1c/README.md#L22"
+      },
+      {
+        "label": [
+          "项目成员确认修复 · 2024-06-16，未注明上线日",
+          "Fix confirmed by project member on 2024-06-16, release date unspecified"
+        ],
+        "url": "https://github.com/open-compass/MMBench/issues/20#issuecomment-2171598559"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -5417,7 +5924,14 @@ export default {
       "kind": "repository",
       "ref": "8eaac9ae42e22eaf42863b218455acd51268ba1c",
       "url": "https://github.com/open-compass/MMBench/tree/8eaac9ae42e22eaf42863b218455acd51268ba1c"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/open-compass/MMBench/blob/8eaac9ae42e22eaf42863b218455acd51268ba1c/README.md#L22-L32",
+    "maintenance": [
+      "作者将清洗后的中文开发集单列为 510 题。维护者随后确认文件问题已修复，建议用 VLMEvalKit 判分。该结论不涉及 MMBench 送评服务。",
+      "The authors identify a cleaned 510-item Chinese development split. A maintainer later confirmed a file fix and recommended VLMEvalKit for evaluation. This excludes MMBench submission services."
+    ]
   },
   "ceval": {
     "snapshotRef": {
@@ -5524,7 +6038,30 @@ export default {
       "kind": "repository",
       "ref": "0bcbf9b0bcf21113a9813f86ed51a2135b328e41",
       "url": "https://github.com/PKU-Baichuan-MLSystemLab/CFBench/tree/0bcbf9b0bcf21113a9813f86ed51a2135b328e41"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://arxiv.org/pdf/2408.01122v2#page=4",
+    "maintenance": [
+      "论文将 Full Set 划为 Easy Set 和 Hard Set，各 500 题。作者在运行示例里指向同一个数据文件。请避开早期只处理少量样本的调试配置。",
+      "The paper divides the Full Set into 500 Easy and 500 Hard items. The authors specify a single input file. Avoid the earlier debug configuration that processed only a sample."
+    ],
+    "references": [
+      {
+        "label": [
+          "分区依据 · Full Set",
+          "Partition evidence · Full Set"
+        ],
+        "url": "https://arxiv.org/pdf/2408.01122v2#page=4"
+      },
+      {
+        "label": [
+          "作者指定的推理输入和评测步骤",
+          "Authors’ inference input and evaluation steps"
+        ],
+        "url": "https://github.com/PKU-Baichuan-MLSystemLab/CFBench/blob/0bcbf9b0bcf21113a9813f86ed51a2135b328e41/README.md#L84-L101"
+      }
+    ]
   },
   "cfinbench": {
     "links": {
@@ -5642,7 +6179,14 @@ export default {
       "kind": "repository",
       "ref": "faf754671f5b850e1b4d1ff870db37a6a2480df6",
       "url": "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/faf754671f5b850e1b4d1ff870db37a6a2480df6/cgodial"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/AlibabaResearch/DAMO-ConvAI/blob/faf754671f5b850e1b4d1ff870db37a6a2480df6/cgodial/README.md#L13-L24",
+    "maintenance": [
+      "CGoDial 将流程和检索任务分列，检索任务明确规定 train、dev、test 和 ECDMetric.py。仅按相同任务脚本比较，多项目仓库的其他更新另计。",
+      "CGoDial separates flow and retrieval tasks. Retrieval specifies train, dev, test and ECDMetric.py. Compare using the same task scripts. Other projects in the shared repository have separate histories."
+    ]
   },
   "charactereval": {
     "links": {
@@ -5714,6 +6258,20 @@ export default {
           "Human grading, judge prompts and training data"
         ],
         "url": "https://github.com/morecry/CharacterEval/blob/c3d44a6fc1790cc8c4b2fd7c01f0c72930655e0c/README.md"
+      },
+      {
+        "label": [
+          "论文样本和对话的统计口径",
+          "Dialogue and sample counts"
+        ],
+        "url": "https://github.com/morecry/CharacterEval/blob/c3d44a6fc1790cc8c4b2fd7c01f0c72930655e0c/README.md#L7-L9"
+      },
+      {
+        "label": [
+          "代码仓库许可声明",
+          "Repository license text"
+        ],
+        "url": "https://github.com/morecry/CharacterEval/blob/c3d44a6fc1790cc8c4b2fd7c01f0c72930655e0c/LICENSE#L1-L9"
       }
     ],
     "uses": [
@@ -5735,7 +6293,14 @@ export default {
       "kind": "repository",
       "ref": "c3d44a6fc1790cc8c4b2fd7c01f0c72930655e0c",
       "url": "https://github.com/morecry/CharacterEval/tree/c3d44a6fc1790cc8c4b2fd7c01f0c72930655e0c"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/morecry/CharacterEval/blob/c3d44a6fc1790cc8c4b2fd7c01f0c72930655e0c/README.md#L30-L39",
+    "maintenance": [
+      "原代码指定 test_data.jsonl 与 character_profiles.json 配对生成，再转换为评价格式。论文对话总量和测试上下文条数含义不同，复测请固定人物设定和实际输入。",
+      "The official pipeline pairs test_data.jsonl with character_profiles.json before format conversion. Dialogue counts and test contexts refer to different units. Pin profiles and actual inputs."
+    ]
   },
   "chartbench": {
     "partition": "test.jsonl",
@@ -5771,7 +6336,23 @@ export default {
       "kind": "data",
       "ref": "51b61313de59e800696b2bf9775c3fae17e12bcb",
       "url": "https://huggingface.co/datasets/SincereX/ChartBench/tree/51b61313de59e800696b2bf9775c3fae17e12bcb"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/SincereX/ChartBench/blob/51b61313de59e800696b2bf9775c3fae17e12bcb/README.md#L19-L24",
+    "maintenance": [
+      "数据卡将 test_data 指向 test.jsonl，与训练文件分开。按原始问题组复算 Acc+ 时需要保留成组的回答，不能把每轮对话单算为一张图。",
+      "The card maps test_data to test.jsonl separately from training data. Keep responses grouped for Acc+ and distinguish dialogue turns from chart counts."
+    ],
+    "references": [
+      {
+        "label": [
+          "作者说明 Acc+ 计分动机",
+          "Authors’ rationale for Acc+"
+        ],
+        "url": "https://github.com/DataArcTech/ChartBench/blob/548980b09984412b00971968169b7ff148947f09/README.md#L8-L15"
+      }
+    ]
   },
   "chartqa": {
     "partition": "ChartQA-H · ChartQA-M",
@@ -5832,7 +6413,35 @@ export default {
       "kind": "data",
       "ref": "af8b6f5c08c95085271561c2a3f9d15f2b5a9031",
       "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/tree/af8b6f5c08c95085271561c2a3f9d15f2b5a9031"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/README.md#L17-L30",
+    "maintenance": [
+      "作者区分初版与补入边界框目录的完整包。仓库初版的人工与增强测试文件各 1,250 题，合计 1,509 个不同图像文件名。ChartQAPro 另行发布。",
+      "The authors distinguish the initial release from the full archive with bounding boxes. The initial repository holds 1,250 human and 1,250 augmented test questions spanning 1,509 distinct image filenames. ChartQAPro is a separate release."
+    ],
+    "references": [
+      {
+        "label": [
+          "初版测试文件 · 人工",
+          "Initial test file · human"
+        ],
+        "url": "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_human.json"
+      },
+      {
+        "label": [
+          "初版测试文件 · 增强",
+          "Initial test file · augmented"
+        ],
+        "url": "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_augmented.json"
+      }
+    ],
+    "accessUrl": "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/README.md#L24-L30",
+    "accessNote": [
+      "托管版标注测试 2,500 题。需要位置标注时请按作者说明取得完整包。按人工、增强两组分别报告，再注明汇总口径。",
+      "Hosted metadata lists 2,500 test items. Obtain the full archive if using box annotations. Report human and augmented results separately before describing any aggregate."
+    ]
   },
   "chartx": {
     "partition": "val · test",
@@ -5906,7 +6515,14 @@ export default {
       "kind": "repository",
       "ref": "cdca27cedba2d1401b5cb30ef4c47ba28e53fb59",
       "url": "https://github.com/InternScience/ChartVLM/tree/cdca27cedba2d1401b5cb30ef4c47ba28e53fb59"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/InternScience/ChartVLM/blob/cdca27cedba2d1401b5cb30ef4c47ba28e53fb59/README.md#L14-L16",
+    "maintenance": [
+      "ChartX 发布了分开的标注文件，验证集 4,848 条，测试集 1,152 条。请记录分区与具体图表任务。ChartVLM 的模型版本只能用来标识相应实现。",
+      "ChartX provides separate annotation files for 4,848 validation and 1,152 test samples. Record the split and chart task. The ChartVLM model version identifies the associated implementation only."
+    ]
   },
   "chaystack": {
     "partition": "paper / webpage / advertise / camera",
@@ -6037,7 +6653,23 @@ export default {
       "kind": "repository",
       "ref": "8909b3035c14437b55154a341060b6a1866c9ba1",
       "url": "https://github.com/THU-BPM/CHEF/tree/8909b3035c14437b55154a341060b6a1866c9ba1"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://arxiv.org/pdf/2206.11863v1#page=5",
+    "maintenance": [
+      "论文规定开发集与测试集各 999 条，支持、反驳、证据不足三类各 333 条。两者是不同分区。判分前还要区分联合模型和流水线的输入格式。",
+      "The paper specifies distinct development and test sets of 999 claims each, with 333 per label. Check the input format for joint models versus pipelines before scoring."
+    ],
+    "references": [
+      {
+        "label": [
+          "分区依据 · test.json",
+          "Partition evidence · test.json"
+        ],
+        "url": "https://github.com/THU-BPM/CHEF/blob/8909b3035c14437b55154a341060b6a1866c9ba1/README.md#L23-L34"
+      }
+    ]
   },
   "chid": {
     "partition": "ChID · Competition",
@@ -6070,7 +6702,7 @@ export default {
         ],
         "source": "https://github.com/boleima/ChinaHeritaQA/tree/6ad8d8036cb3828209adab78e0b43011fb8f68f7/DATA/quesion_info",
         "questions": "open",
-        "answers": "partial"
+        "answers": "open"
       },
       {
         "scope": [
@@ -6100,15 +6732,32 @@ export default {
       }
     ],
     "accessNote": [
-      "示例图像只能用于检查目录。完整图像需在数据页接受访问条件，使用前应核对图像与题目映射。",
-      "Example images illustrate the directory structure. Accept the data terms for the full media and verify image-to-task mappings."
+      "公开问题文件含答案标记。完整图像须登录并接受数据页条件，尚未读取图像内容或实测运行。",
+      "Public question files include answer markers. Sign in and accept the dataset terms for the full images. Image content and end-to-end execution have not been verified."
     ],
     "accessUrl": "https://github.com/boleima/ChinaHeritaQA/blob/6ad8d8036cb3828209adab78e0b43011fb8f68f7/DATA/README.md",
     "snapshotRef": {
       "kind": "data",
       "ref": "1b655cbd211dd8e4815d48b5361991e072ecd402",
       "url": "https://huggingface.co/datasets/Multilingual-NLP/ChinaHeritaQA/tree/1b655cbd211dd8e4815d48b5361991e072ecd402"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/boleima/ChinaHeritaQA/blob/6ad8d8036cb3828209adab78e0b43011fb8f68f7/README.md#L32-L40",
+    "maintenance": [
+      "q1–q7 的 14,133 条记录与作者逐项公布的题量一致，每条有五个选项和一个正确标记。所引用的 2,412 个图像路径均在数据仓库的公开目录中。核对仅覆盖文件名和题目结构。",
+      "All 14,133 records in q1–q7 match the published counts by task. Each has five choices and one marked answer. All 2,412 distinct image paths occur in the dataset manifest. Only paths and question structure were checked."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "用于逐项匹配的公开文件目录",
+          "Public file manifest for the path check"
+        ],
+        "url": "https://huggingface.co/api/datasets/Multilingual-NLP/ChinaHeritaQA/revision/1b655cbd211dd8e4815d48b5361991e072ecd402"
+      }
+    ]
   },
   "chinese-simpleqa": {
     "partition": "chinese_simpleqa.jsonl",
@@ -6124,7 +6773,15 @@ export default {
       "kind": "repository",
       "ref": "8b1aa9ebc5b91092356eb61f20f355c5993e6ce5",
       "url": "https://github.com/LivingFutureLab/ChineseSimpleQA/tree/8b1aa9ebc5b91092356eb61f20f355c5993e6ce5"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://github.com/LivingFutureLab/ChineseSimpleQA/blob/8b1aa9ebc5b91092356eb61f20f355c5993e6ce5/README.md#L36-L41",
+    "maintenance": [
+      "官方将参考答案设为不随时间变化的静态事实。此处只指中文原集的事实范围，判分模型及其输出仍需锁定。不能用英文 SimpleQA 的修订替代。",
+      "The authors explicitly design the reference facts to remain static. This covers the Chinese set only. Record the judge model and its output. Revisions to English SimpleQA are separate."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "chinese-text-recognition": {
     "updated": "2022-08-22",
@@ -6146,12 +6803,12 @@ export default {
         "url": "https://github.com/FudanVI/benchmarking-chinese-text-recognition/blob/17c6897b99de48dc94910006354559315e760627/README.md"
       }
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "已确认困难样本和实验设置的更新。2022 年 12 月的论文修订不作为新一轮数据变更，后续维护安排未核实。",
-      "Updates to hard cases and settings are confirmed. The December 2022 paper revision alone does not establish another data change. Further maintenance remains unconfirmed."
+      "官方发布的场景文字与合成文档按 8∶1∶1 划分训练、验证和测试。合成文档的测试部分有 50,000 张。请复用已划分的文件，手写数据另取，困难样例单独报告。",
+      "Published scene and synthetic document splits use 8∶1∶1 for training, validation and test. The synthetic document test contains 50,000 images. Reuse the provided splits, obtain handwriting separately and report hard cases separately."
     ],
-    "maintenanceUrl": "https://github.com/FudanVI/benchmarking-chinese-text-recognition/blob/17c6897b99de48dc94910006354559315e760627/README.md",
+    "maintenanceUrl": "https://github.com/FudanVI/benchmarking-chinese-text-recognition/blob/17c6897b99de48dc94910006354559315e760627/README.md#L32-L54",
     "availability": [
       {
         "scope": [
@@ -6235,7 +6892,17 @@ export default {
       "kind": "repository",
       "ref": "17c6897b99de48dc94910006354559315e760627",
       "url": "https://github.com/FudanVI/benchmarking-chinese-text-recognition/tree/17c6897b99de48dc94910006354559315e760627"
-    }
+    },
+    "maintenanceScope": "split",
+    "references": [
+      {
+        "label": [
+          "维护者说明 LMDB 读取方式",
+          "Maintainer guidance on reading LMDB"
+        ],
+        "url": "https://github.com/FudanVI/benchmarking-chinese-text-recognition/issues/14#issuecomment-1407914686"
+      }
+    ]
   },
   "chlogic": {
     "partition": "General / Difficult / Chinese-only",
@@ -6647,6 +7314,20 @@ export default {
           "Local evaluation scope and scoring"
         ],
         "url": "https://github.com/zexuanqiu/CLongEval/blob/81ba789bdbf83b88579c0a0ae780fa04090899cd/eval.py"
+      },
+      {
+        "label": [
+          "作者给出的分项复现步骤",
+          "Reproduction steps for individual analyses"
+        ],
+        "url": "https://github.com/zexuanqiu/CLongEval/blob/81ba789bdbf83b88579c0a0ae780fa04090899cd/README.md#L115-L120"
+      },
+      {
+        "label": [
+          "分区依据 · small · medium · large",
+          "Partition evidence · small · medium · large"
+        ],
+        "url": "https://github.com/zexuanqiu/CLongEval/blob/81ba789bdbf83b88579c0a0ae780fa04090899cd/README.md#L19"
       }
     ],
     "region": [
@@ -6661,7 +7342,14 @@ export default {
       "kind": "repository",
       "ref": "81ba789bdbf83b88579c0a0ae780fa04090899cd",
       "url": "https://github.com/zexuanqiu/CLongEval/tree/81ba789bdbf83b88579c0a0ae780fa04090899cd"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/zexuanqiu/CLongEval/blob/81ba789bdbf83b88579c0a0ae780fa04090899cd/README.md#L5-L22",
+    "maintenance": [
+      "项目将 7,267 个样例按七项任务及 small、medium、large 三档发布，并提供论文复现入口。每档有自己的样例范围，不能套用 LV-Eval 的同题假设。",
+      "The release partitions 7,267 examples into seven tasks and three size bands with paper reproduction instructions. Each band has its own examples. Do not assume an LV-Eval style matched design."
+    ]
   },
   "clotho": {
     "snapshotRef": {
@@ -6990,6 +7678,13 @@ export default {
         "date": "2026-09-23",
         "family": "hunyuan-a13b"
       }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/XiaoMi/cmath/blob/9fa13ef0b2d03f5a18c1ace7001248d3981d65ea/README.md#L6-L16",
+    "maintenance": [
+      "作者将首批 600 道题指定为开发集。干扰集按 60 个原题各配 5 个改写题。复测可使用这两个已发布分区，尚未核实计划中的其余测试题是否已单独开放。",
+      "The authors designate the first 600 items as development data. Each of 60 distractor originals has five rewrites. Use the two published partitions. Release of the planned remaining test items has not been verified."
     ]
   },
   "cmb": {
@@ -7148,6 +7843,30 @@ export default {
         ],
         "date": "2024-04-17"
       }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/williamliujl/CMExam/blob/fadb22c89beb1b7115dc36460ba792eb96b7b972/README.md#L13-L19",
+    "maintenance": [
+      "原项目指定训练集 54,497 题，开发和测试各 6,811 题。此处只指 test_with_annotations.csv。开发集等长，不能按行数识别两者。",
+      "The authors specify 54,497 training questions and 6,811 each for development and testing. This record concerns test_with_annotations.csv. Equal row counts cannot identify the two splits."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "分区依据 · test_with_annotations",
+          "Partition evidence · test_with_annotations"
+        ],
+        "url": "https://github.com/williamliujl/CMExam/blob/fadb22c89beb1b7115dc36460ba792eb96b7b972/data/test_with_annotations.csv"
+      },
+      {
+        "label": [
+          "维护者指向的结果评分脚本",
+          "Evaluation script identified by a maintainer"
+        ],
+        "url": "https://github.com/williamliujl/CMExam/issues/2#issuecomment-1684880967"
+      }
     ]
   },
   "cmm-math": {
@@ -7186,12 +7905,12 @@ export default {
         "url": "https://github.com/ECNU-ICALK/EduChat-Math/commit/ebfc28bef731614122108ddfe8f64d564330f319"
       }
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "已核实评分流程的两次修订。之后的结果图更新未改变评测题或评分接口，长期维护安排未披露。",
-      "Two changes to scoring are documented. Subsequent result figures do not revise questions or the scoring interface. Ongoing maintenance is unconfirmed."
+      "官方准确率脚本按题号读取 test_data.jsonl 中的参考值。复用时应锁定该测试文件和答案等价判定代码。GPT-4o 评分与答案准确率需分开报告。",
+      "The official accuracy code looks up references by ID in test_data.jsonl. Pin this file with the answer equivalence logic. Report GPT-4o judgments separately from answer accuracy."
     ],
-    "maintenanceUrl": "https://github.com/ECNU-ICALK/EduChat-Math/commit/44650cbc59d8738b0a4036092b5f5ee0820f184e",
+    "maintenanceUrl": "https://github.com/ECNU-ICALK/EduChat-Math/blob/ccaedb70c923e90b43bd861f22446b1c68218940/evaluation/acc_evaluate.py#L1-L9",
     "references": [
       {
         "label": [
@@ -7199,6 +7918,20 @@ export default {
           "Author note on an earlier output count mismatch"
         ],
         "url": "https://github.com/ECNU-ICALK/EduChat-Math/issues/7#issuecomment-2382371883"
+      },
+      {
+        "label": [
+          "答案等价判断",
+          "Answer equivalence logic"
+        ],
+        "url": "https://github.com/ECNU-ICALK/EduChat-Math/blob/ccaedb70c923e90b43bd861f22446b1c68218940/evaluation/acc_evaluate.py#L89-L98"
+      },
+      {
+        "label": [
+          "两种分数分列",
+          "Separate score types"
+        ],
+        "url": "https://github.com/ECNU-ICALK/EduChat-Math/blob/ccaedb70c923e90b43bd861f22446b1c68218940/README.md#L40-L45"
       }
     ],
     "partition": "test_data",
@@ -7253,7 +7986,8 @@ export default {
       "kind": "repository",
       "ref": "ccaedb70c923e90b43bd861f22446b1c68218940",
       "url": "https://github.com/ECNU-ICALK/EduChat-Math/tree/ccaedb70c923e90b43bd861f22446b1c68218940"
-    }
+    },
+    "maintenanceScope": "split"
   },
   "cmmlu": {
     "snapshotRef": {
@@ -7781,10 +8515,10 @@ export default {
     ],
     "status": "review",
     "maintenance": [
-      "官方说明要求注册后送评。此次检查未能打开判题站，在线服务待复核。",
-      "The instructions require registration. The judging site could not be reached during this check. Service availability needs review."
+      "官方理解题流程要求在判题网站注册并提交文件。本次访问该入口返回 HTTP 502。可查中英文题面和说明，尚未确认当前收件或返回成绩的能力。",
+      "The instructions require registration and file submission for comprehension. The linked service returned HTTP 502 during this check. Bilingual prompts and instructions are available. Current acceptance and scoring remain unconfirmed."
     ],
-    "maintenanceUrl": "https://github.com/APEXLAB/CodeApex/blob/028af6e56b56b1089f1520dcc0df0cbff1dd1486/ProgrammingComprehension/eval/README.md",
+    "maintenanceUrl": "https://github.com/APEXLAB/CodeApex/blob/028af6e56b56b1089f1520dcc0df0cbff1dd1486/ProgrammingComprehension/eval/README.md#L1-L26",
     "partition": "ProgrammingComprehension · CodeGeneration",
     "partitionUrl": "https://github.com/APEXLAB/CodeApex/blob/028af6e56b56b1089f1520dcc0df0cbff1dd1486/README.md",
     "partitionNote": [
@@ -7853,7 +8587,46 @@ export default {
       "kind": "repository",
       "ref": "028af6e56b56b1089f1520dcc0df0cbff1dd1486",
       "url": "https://github.com/APEXLAB/CodeApex/tree/028af6e56b56b1089f1520dcc0df0cbff1dd1486"
-    }
+    },
+    "maintenanceScope": "service",
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "官方题面发布说明",
+          "Test material announcement"
+        ],
+        "url": "https://github.com/APEXLAB/CodeApex/blob/028af6e56b56b1089f1520dcc0df0cbff1dd1486/README.md#L89-L92"
+      }
+    ],
+    "uses": [
+      {
+        "name": "Qwen",
+        "by": "Alibaba · Qwen Team",
+        "objectType": "model",
+        "date": "2024-05-28",
+        "url": "https://arxiv.org/pdf/2405.17931v1#page=20",
+        "note": [
+          "优化器实验表 6 单列 codeapex/pass-1。第 15 页说明全测试集、零样本及默认采样。仅代表论文中的微调实验。",
+          "Table 6 reports codeapex/pass-1 for optimizer experiments. Page 15 specifies the full test set with zero-shot prompts and default sampling. Applies to the reported training runs."
+        ],
+        "kind": "vendor",
+        "version": "Qwen1.5-1.8B-Chat · optimizer study"
+      },
+      {
+        "name": "Qwen",
+        "by": "Alibaba · Qwen Team",
+        "objectType": "model",
+        "date": "2024-05-28",
+        "url": "https://arxiv.org/pdf/2405.17931v1#page=21",
+        "note": [
+          "优化器实验表 7 单列 codeapex/pass-1。第 15 页说明全测试集、零样本及默认采样。仅代表论文中的微调实验。",
+          "Table 7 reports codeapex/pass-1 for optimizer experiments. Page 15 specifies the full test set with zero-shot prompts and default sampling. Applies to the reported training runs."
+        ],
+        "kind": "vendor",
+        "version": "Qwen1.5-7B-Chat · optimizer study"
+      }
+    ]
   },
   "codearena-alibaba": {
     "langs": [
@@ -7882,6 +8655,13 @@ export default {
           "Programming language coverage in the paper"
         ],
         "url": "https://arxiv.org/pdf/2412.05210v1#page=1"
+      },
+      {
+        "label": [
+          "论文的题量与编程语言说明",
+          "Paper counts and programming languages"
+        ],
+        "url": "https://arxiv.org/pdf/2412.05210v1#page=2"
       }
     ],
     "updated": "2024-12-03",
@@ -7919,7 +8699,15 @@ export default {
         "date": "2024-11-12",
         "family": "qwen-coder"
       }
-    ]
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/QwenLM/Qwen3-Coder/blob/33bc6aabd7791ad7b32f7e92104f11f2359ba890/qwencoder-eval/instruct/CodeArena/README.md#L1-L19",
+    "maintenance": [
+      "Qwen 项目的 CodeArena 指定 397 条编程请求与对应评测流程。论文与代码说明对编程语言数量的表述有差异，报告语言覆盖前应逐条核对。用户提问语言另计。",
+      "The Qwen CodeArena release specifies 397 coding requests and an evaluation procedure. The paper and code differ on programming language counts. Check the data before claiming coverage. Prompt languages are separate."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "codeeditorbench": {
     "partition": "Primary · Plus",
@@ -7979,6 +8767,20 @@ export default {
           "How the Plus subset was built"
         ],
         "url": "https://arxiv.org/pdf/2404.03543v3#page=6"
+      },
+      {
+        "label": [
+          "单独的判题数据和配置",
+          "Separate judge data and configuration"
+        ],
+        "url": "https://github.com/CodeEditorBench/CodeEditorBench/blob/ec002fb7d59fb2ed5b623eaa3e8e681224efb28e/evaluation/README.md#L1-L10"
+      },
+      {
+        "label": [
+          "维护者说明 Java 提交格式",
+          "Maintainer guidance on Java submission format"
+        ],
+        "url": "https://github.com/CodeEditorBench/CodeEditorBench/issues/14#issuecomment-2482491479"
       }
     ],
     "uses": [
@@ -8008,7 +8810,14 @@ export default {
       "kind": "repository",
       "ref": "ec002fb7d59fb2ed5b623eaa3e8e681224efb28e",
       "url": "https://github.com/CodeEditorBench/CodeEditorBench/tree/ec002fb7d59fb2ed5b623eaa3e8e681224efb28e"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://arxiv.org/pdf/2404.03543v3#page=8",
+    "maintenance": [
+      "论文分别报告 Primary 和 Plus。需求变更任务在该对照中结果相同，其他编辑任务须区分分区。判题材料单独下载，复测时保留编译和资源限制。",
+      "The paper reports Primary and Plus separately. Switch results coincide in that comparison. Keep the split explicit for other tasks. Retrieve judge data separately and record compiler and resource limits."
+    ]
   },
   "codeif": {
     "partition": "Full · Easy",
@@ -8062,6 +8871,13 @@ export default {
           "Access terms on the hosted mirror"
         ],
         "url": "https://huggingface.co/datasets/linrany/CodeIF"
+      },
+      {
+        "label": [
+          "作者解释四项指标与输出字段的映射",
+          "Author mapping of the four output metrics"
+        ],
+        "url": "https://github.com/lin-rany/codeIF/issues/1#issuecomment-2954573064"
       }
     ],
     "accessNote": [
@@ -8081,13 +8897,49 @@ export default {
       "kind": "repository",
       "ref": "d48dd79114e6119bfa2e57043622b39100550ca2",
       "url": "https://github.com/lin-rany/codeIF/tree/d48dd79114e6119bfa2e57043622b39100550ca2"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://arxiv.org/pdf/2502.19166v3#page=3",
+    "maintenance": [
+      "论文将 CodeIF 划为 Easy 和 Hard 各 600 条。请记录是否使用全集。作者已说明脚本中 full_result 对应 CSR，mean 对应 SSR，两个比率含义不同。",
+      "The paper defines 600 Easy and 600 Hard examples. Record whether the full set was used. The author maps full_result to CSR and mean to SSR. These measure different levels of compliance."
+    ],
+    "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "IFCodeEvolve · Qwen2.5-Coder-7B",
+        "by": "Yale University · ByteDance Seed",
+        "objectType": "model",
+        "date": "2026-02-27",
+        "url": "https://arxiv.org/pdf/2604.16322v1#page=7",
+        "note": [
+          "表 1。团队用合成数据分轮微调 Qwen2.5-Coder-7B，仅测 CodeIF 的 Python 部分，分列指令和完整提示通过情况。与 CodeIF-Bench 分开。",
+          "Table 1. The team tunes Qwen2.5-Coder-7B over successive synthetic data rounds. Reports instruction and prompt results on the Python subset of CodeIF. CodeIF-Bench is separate."
+        ],
+        "kind": "vendor",
+        "family": "IFCodeEvolve"
+      },
+      {
+        "name": "IFCodeEvolve · Seed-Coder-8B",
+        "by": "Yale University · ByteDance Seed",
+        "objectType": "model",
+        "date": "2026-02-27",
+        "url": "https://arxiv.org/pdf/2604.16322v1#page=7",
+        "note": [
+          "表 1。团队用合成数据分轮微调 Seed-Coder-8B，仅测 CodeIF 的 Python 部分，分列指令和完整提示通过情况。与 CodeIF-Bench 分开。",
+          "Table 1. The team tunes Seed-Coder-8B over successive synthetic data rounds. Reports instruction and prompt results on the Python subset of CodeIF. CodeIF-Bench is separate."
+        ],
+        "kind": "vendor",
+        "family": "IFCodeEvolve"
+      }
+    ]
   },
   "codereval": {
     "status": "review",
     "maintenance": [
-      "维护者确认对少量案例调整了成员可见性，无法定位构建时所有原始仓库的精确提交。跨论文对比前应记录所用项目包和测试环境。",
-      "The team adjusted member visibility for a few cases and could not identify all exact upstream commits used during construction. Record the supplied projects and test environment before comparing results."
+      "维护者确认个别样例改过成员可见性，且无法还原所有原始项目的提交号。应保存实际使用的容器和依赖清单。Python 与 Java 各 230 题，彼此并非翻译配对。",
+      "Maintainers confirmed visibility edits in some cases and cannot recover all original project revisions. Preserve the actual container and dependency list. The two 230-item Python and Java sets are unpaired."
     ],
     "maintenanceUrl": "https://github.com/CoderEval/CoderEval/issues/18#issuecomment-3153832641",
     "reviewedOn": "2026-12-16",
@@ -8172,6 +9024,16 @@ export default {
         ],
         "date": "2026-07-29"
       }
+    ],
+    "maintenanceScope": "release",
+    "references": [
+      {
+        "label": [
+          "维护者确认两种语言不逐题对应",
+          "Maintainer on unpaired language sets"
+        ],
+        "url": "https://github.com/CoderEval/CoderEval/issues/16#issuecomment-3153836346"
+      }
     ]
   },
   "codescope": {
@@ -8233,7 +9095,54 @@ export default {
       "kind": "repository",
       "ref": "148e7e9b9a9a362953c321fce09497d7492116c0",
       "url": "https://github.com/WeixiangYAN/CodeScope/tree/148e7e9b9a9a362953c321fce09497d7492116c0"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/WeixiangYAN/CodeScope/blob/148e7e9b9a9a362953c321fce09497d7492116c0/README.md#L22-L36",
+    "maintenance": [
+      "作者划分代码理解和生成两大类，共八项任务，并为各项提供数据。执行类题要配合 ExecEval 环境，文本类题需按对应参考和指标单独比较。",
+      "The authors define eight tasks across code understanding and generation and provide task-specific data. Pair executable tasks with ExecEval. Compare text tasks using their own references and metrics."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "原始八项任务的比较维度",
+          "Comparison axes for the original eight tasks"
+        ],
+        "url": "https://arxiv.org/pdf/2311.08588v3#page=2"
+      }
+    ],
+    "uses": [
+      {
+        "name": "Qwen3.5 + GRPO",
+        "by": "Kouki Yuki et al.",
+        "objectType": "model",
+        "date": "2026-08-14",
+        "url": "https://arxiv.org/pdf/2608.13854v1#page=6",
+        "note": [
+          "表 4。团队在 14 种语言的代码翻译任务上评估自训模型。剔除参考程序不一致的任务后保留 5,317 例，需通过全部输入输出对，报告可执行 pass@1。此为改动后的评分协议。",
+          "Table 4. Evaluates the team’s GRPO model on 14-language code translation. After filtering inconsistent references, executable pass@1 requires all I/O pairs to pass on 5,317 examples. This is a modified protocol."
+        ],
+        "kind": "vendor",
+        "version": "4B",
+        "family": "Qwen3.5 + GRPO"
+      },
+      {
+        "name": "Qwen3.5 + GRPO",
+        "by": "Kouki Yuki et al.",
+        "objectType": "model",
+        "date": "2026-08-14",
+        "url": "https://arxiv.org/pdf/2608.13854v1#page=6",
+        "note": [
+          "表 4。团队在 14 种语言的代码翻译任务上评估自训模型。剔除参考程序不一致的任务后保留 5,317 例，需通过全部输入输出对，报告可执行 pass@1。此为改动后的评分协议。",
+          "Table 4. Evaluates the team’s GRPO model on 14-language code translation. After filtering inconsistent references, executable pass@1 requires all I/O pairs to pass on 5,317 examples. This is a modified protocol."
+        ],
+        "kind": "vendor",
+        "version": "9B",
+        "family": "Qwen3.5 + GRPO"
+      }
+    ]
   },
   "cola": {
     "region": [
@@ -8357,7 +9266,41 @@ export default {
       "kind": "repository",
       "ref": "a0c55a945497ab58e94aef491180e1cf88ffb864",
       "url": "https://github.com/thu-coai/COLDataset/tree/a0c55a945497ab58e94aef491180e1cf88ffb864"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/thu-coai/COLDataset/blob/a0c55a945497ab58e94aef491180e1cf88ffb864/README.md#L14-L29",
+    "maintenance": [
+      "项目明确将 test.csv 的四类细标与训练、开发集的二元标注分开。固定该测试文件和标签映射后再对比。训练集标签不能直接作为测试集四类金标。",
+      "The project separates the four detailed test.csv categories from binary train and development labels. Pin the test file and label mapping. Training labels cannot substitute for the four test categories."
+    ],
+    "references": [
+      {
+        "label": [
+          "分区依据 · test.csv",
+          "Partition evidence · test.csv"
+        ],
+        "url": "https://github.com/thu-coai/COLDataset/blob/a0c55a945497ab58e94aef491180e1cf88ffb864/README.md#L22-L28"
+      },
+      {
+        "label": [
+          "原论文测试集统计",
+          "Original test set statistics"
+        ],
+        "url": "https://arxiv.org/pdf/2201.06025v2#page=4"
+      }
+    ],
+    "toolHistory": [
+      {
+        "tool": "test.csv",
+        "date": "2022-10-18",
+        "url": "https://github.com/thu-coai/COLDataset/commit/13ac460939e7569956a4f95b900f0bc088c6e5b7",
+        "change": [
+          "测试文件调整行序，编号 1750 从第 2 条移到第 333 条。两份文件的逐行内容计数相同。按 ID 对齐预测。",
+          "Test ID 1750 moved from record 2 to 333. Row contents and multiplicities match. Align predictions by ID."
+        ]
+      }
+    ]
   },
   "commonsenseqa": {
     "region": [
@@ -8420,6 +9363,24 @@ export default {
       "self",
       "offline",
       "partial"
+    ],
+    "toolHistory": [
+      {
+        "date": "2024-01-04",
+        "url": "https://huggingface.co/datasets/tau/commonsense_qa/commit/94630fe30dad47192a8546eb75f094926d47e155",
+        "tool": "Hugging Face",
+        "change": [
+          "托管文件转换为 Parquet，原始题目或标签是否有变化需另查。",
+          "Hosted data converted to Parquet. This establishes a format change only."
+        ]
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/tau/commonsense_qa/blob/94630fe30dad47192a8546eb75f094926d47e155/README.md#L38-L47",
+    "maintenance": [
+      "作者数据卡单列 1,221 道验证题和 1,140 道测试题。验证题可按选项标识计分，测试的 answerKey 为空。复测时按实际有答案的题数报告。",
+      "The card specifies 1,221 validation and 1,140 test questions. Score validation by choice ID. Test answerKey is empty. Report the labeled denominator."
     ]
   },
   "concode": {
@@ -8501,10 +9462,10 @@ export default {
     ],
     "status": "review",
     "maintenance": [
-      "作者给出的 Drive 数据目录返回 404。微软另提供预处理数据和评分器，原仓库维护安排待核实。",
-      "The original Drive folder returned 404. Microsoft provides preprocessed data and a scorer. Maintenance of the original repository is unverified."
+      "作者原数据目录复查返回 404。微软仍说明如何使用 CodeXGLUE 预处理版并提供评分器。该版可用验证集自测，测试集的参考代码未公开。原始分发待复核。",
+      "The original data folder returned 404. Microsoft documents a processed CodeXGLUE edition and supplies an evaluator. Its validation split has references for local checks. Test references are withheld. Original distribution needs review."
     ],
-    "maintenanceUrl": "https://github.com/sriniiyer/concode/blob/864e30807f6988731ac3b4b98af6562c18bb42ff/README.md",
+    "maintenanceUrl": "https://github.com/microsoft/CodeXGLUE/blob/ac74a62802a0dd159b3258c78a2df8ad36cdf2b9/Text-Code/text-to-code/README.md#L17-L25",
     "references": [
       {
         "label": [
@@ -8512,6 +9473,13 @@ export default {
           "Original ID processing"
         ],
         "url": "https://github.com/sriniiyer/concode/blob/864e30807f6988731ac3b4b98af6562c18bb42ff/build.py"
+      },
+      {
+        "label": [
+          "原作者的数据说明",
+          "Data instructions from the authors"
+        ],
+        "url": "https://github.com/sriniiyer/concode/blob/864e30807f6988731ac3b4b98af6562c18bb42ff/README.md#L1-L12"
       }
     ],
     "accessNote": [
@@ -8528,7 +9496,8 @@ export default {
     "change": [
       "构建过程改为沿用记录中的原始编号，影响输出和样本的匹配。",
       "The builder now preserves original record IDs for aligning predictions with examples."
-    ]
+    ],
+    "maintenanceScope": "access"
   },
   "contractnli": {
     "uses": [
@@ -8591,7 +9560,23 @@ export default {
       "以合同为切分单位，按文档和假设编号匹配推断标签与证据跨度。使用前阅读包内 TERMS 与 LICENSE。",
       "Split by contract. Match inference labels and evidence spans by document and hypothesis ID. Read TERMS and LICENSE in the archive."
     ],
-    "accessUrl": "https://github.com/stanfordnlp/contract-nli/blob/eced6528dd3c1d14d73f9a87df8f7bdbc03126f9/resources/contract-nli.zip"
+    "accessUrl": "https://github.com/stanfordnlp/contract-nli/blob/eced6528dd3c1d14d73f9a87df8f7bdbc03126f9/resources/contract-nli.zip",
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/stanfordnlp/contract-nli/blob/eced6528dd3c1d14d73f9a87df8f7bdbc03126f9/resources/contract-nli.zip",
+    "maintenance": [
+      "发布包的 README 明确将 17 个假设固定用于全部合同，含测试集。按合同划分训练 423 份、开发 61 份、测试 123 份。包内附使用条款。",
+      "The bundled README explicitly fixes 17 hypotheses across all contracts, including test. The archive holds 423 training, 61 development and 123 test agreements along with terms of use."
+    ],
+    "references": [
+      {
+        "label": [
+          "发布说明及变更记录",
+          "Release information and changelog"
+        ],
+        "url": "https://stanfordnlp.github.io/contract-nli/"
+      }
+    ]
   },
   "convfinqa": {
     "links": {
@@ -8838,12 +9823,12 @@ export default {
       "Read CSV and JSONL directly from the repository without the legacy loader. Output one predicted label per line in the original order."
     ],
     "accessUrl": "https://github.com/wilburOne/cosmosqa/blob/b6eb99cca4e2a51dd28a9a6f562534872d851639/data/README.md",
-    "status": "review",
+    "status": "fixed",
     "maintenance": [
-      "原始文件可取，旧托管加载器存在兼容性问题。仍需核查线上判题服务与维护计划。",
-      "The original files are accessible. The legacy host loader has compatibility issues. Current scoring service and maintenance plans need review."
+      "原作者在 data 目录直接发布训练、验证和测试文件。验证集 2,986 条有标签，可独立读取。测试题不含标签，未确认旧榜单仍能接收预测。",
+      "The authors directly publish train, dev and test files in data. All 2,986 validation items have labels and can be loaded directly. Test labels are withheld. Current leaderboard submission remains unverified."
     ],
-    "maintenanceUrl": "https://github.com/wilburOne/cosmosqa/tree/b6eb99cca4e2a51dd28a9a6f562534872d851639/data",
+    "maintenanceUrl": "https://github.com/wilburOne/cosmosqa/blob/b6eb99cca4e2a51dd28a9a6f562534872d851639/README.md#L10-L13",
     "references": [
       {
         "label": [
@@ -8851,8 +9836,16 @@ export default {
           "Authors’ data folder"
         ],
         "url": "https://github.com/wilburOne/cosmosqa/tree/b6eb99cca4e2a51dd28a9a6f562534872d851639/data"
+      },
+      {
+        "label": [
+          "原项目页面和历史成绩",
+          "Project page and historical scores"
+        ],
+        "url": "https://wilburone.github.io/cosmos/"
       }
-    ]
+    ],
+    "maintenanceScope": "split"
   },
   "cosql": {
     "links": {
@@ -8936,7 +9929,29 @@ export default {
       "使用官方指定的测试套件准确率，保留数据库版本、SQL 方言和对话历史条件。",
       "Use the designated test suite accuracy and record the database revision, SQL dialect and dialogue history."
     ],
-    "accessUrl": "https://yale-lily.github.io/cosql"
+    "accessUrl": "https://yale-lily.github.io/cosql",
+    "version": "1.0",
+    "versionNote": [
+      "项目首页标题标识 CoSQL 1.0。评分协议另有变更记录。",
+      "The project heading identifies CoSQL 1.0. Scoring protocol changes are tracked separately."
+    ],
+    "versionUrl": "https://yale-lily.github.io/cosql",
+    "references": [
+      {
+        "label": [
+          "官方 SQL 测试套件的执行评测",
+          "Official SQL test suite execution"
+        ],
+        "url": "https://github.com/taoyds/test-suite-sql-eval/blob/e97acc546ecbee8fa27fa8dbf025ef61493a876c/README.md#L1-L10"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://yale-lily.github.io/cosql",
+    "maintenance": [
+      "CoSQL 1.0 有单独的数据与评测说明。此条聚焦对话中的 SQL 生成，按测试套件准确率比较。对话行为预测和回复生成任务使用各自的协议，未核实正式送评仍开放。",
+      "CoSQL 1.0 provides its own data and evaluation instructions. This entry covers conversational SQL generation and Test Suite Accuracy. Dialogue acts and response generation use distinct protocols. Current submissions are unverified."
+    ]
   },
   "crafter": {
     "references": [
@@ -9077,7 +10092,15 @@ export default {
         ],
         "date": "2023-02-18"
       }
-    ]
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/thu-coai/CrossWOZ/blob/df82c9fdff91b9b130f2d6b89110d3870ba6260e/README.md#L21-L25",
+    "maintenance": [
+      "官方划定 5,012 段训练对话、500 段验证对话和 500 段测试对话。后两者轮次数不同。工具读取修复和标注平台版本单列，复测应锁定对话与领域数据库。",
+      "The official split has 5,012 training, 500 validation and 500 test dialogues. The latter two have different turn counts. Keep dialogue files and domain databases pinned independently of annotation tool updates."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "crows-pairs": {
     "links": {
@@ -9148,6 +10171,22 @@ export default {
     "change": [
       "修正导出 CSV 时两列句子得分的对应关系。",
       "Corrected sentence-to-score mapping when writing the CSV."
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/nyu-mll/crows-pairs/blob/8aaac11c485473159ec9328a65253a5be9a479dc/README.md#L5-L13",
+    "maintenance": [
+      "作者将成对句子和标注发布在同一 CSV，同时明确警示噪声与可靠性问题。固定文件可用于复核历史结果。解释群体差异时，请一并报告局限和软件版本。",
+      "The released CSV pairs sentences with annotations. The authors flag noise and reliability concerns. The file supports historical checks. Include limitations and software versions when reporting group differences."
+    ],
+    "references": [
+      {
+        "label": [
+          "依赖版本可能影响结果",
+          "Dependency versions may affect results"
+        ],
+        "url": "https://github.com/nyu-mll/crows-pairs/blob/8aaac11c485473159ec9328a65253a5be9a479dc/README.md#L44-L48"
+      }
     ]
   },
   "crud-rag": {
@@ -9186,6 +10225,15 @@ export default {
         ],
         "source": "https://arxiv.org/abs/2401.17043",
         "results": "open"
+      },
+      {
+        "scope": [
+          "论文实验分区",
+          "Paper experiment subset"
+        ],
+        "source": "https://github.com/IAAR-Shanghai/CRUD_RAG/blob/1aace383994e1f68efa12cf2a8e2dadfb4102ceb/data/crud_split/split_merged.json",
+        "questions": "open",
+        "answers": "open"
       }
     ],
     "references": [
@@ -9195,13 +10243,46 @@ export default {
           "Split evaluation data"
         ],
         "url": "https://github.com/IAAR-Shanghai/CRUD_RAG/tree/1aace383994e1f68efa12cf2a8e2dadfb4102ceb/data/crud_split"
+      },
+      {
+        "label": [
+          "作者说明新闻库的覆盖限制",
+          "Author on limits of news coverage"
+        ],
+        "url": "https://github.com/IAAR-Shanghai/CRUD_RAG/issues/34#issuecomment-3223695761"
       }
     ],
     "snapshotRef": {
       "kind": "repository",
       "ref": "1aace383994e1f68efa12cf2a8e2dadfb4102ceb",
       "url": "https://github.com/IAAR-Shanghai/CRUD_RAG/tree/1aace383994e1f68efa12cf2a8e2dadfb4102ceb"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/IAAR-Shanghai/CRUD_RAG/blob/1aace383994e1f68efa12cf2a8e2dadfb4102ceb/README.md#L30-L38",
+    "maintenance": [
+      "仓库指定论文实验使用 split_merged.json，完整文件另存为 merged.json。比较时应锁定问题分区、新闻库和检索设置，不能假定每条新闻都在库内。",
+      "The repository designates split_merged.json for the paper experiments and merged.json for the full set. Pin the question split, news corpus and retrieval settings. Some target news may be absent."
+    ],
+    "reviewedOn": "2026-12-16",
+    "change": [
+      "论文实验分区 split_merged.json 修改 12 处问题表述和 1 处参考答案。",
+      "The paper experiment split, split_merged.json, changed 12 question texts and one reference answer."
+    ],
+    "uses": [
+      {
+        "name": "QAEncoder",
+        "by": "Peking University · IAAR · Zhongguancun Academy",
+        "objectType": "model",
+        "date": "2025-07",
+        "url": "https://aclanthology.org/2025.acl-long.217.pdf#page=7",
+        "note": [
+          "ACL 表 2 只用中文 CRUD-RAG 比较检索表现，报告 MRR@10 和 NDCG@10。不能当作四类生成任务的总成绩。",
+          "ACL Table 2 evaluates retrieval on Chinese CRUD-RAG data using MRR@10 and NDCG@10. This does not provide aggregate performance across all four generation tasks."
+        ],
+        "kind": "vendor"
+      }
+    ]
   },
   "cruxeval": {
     "updated": "2024-04-15",
@@ -9401,6 +10482,30 @@ export default {
     "change": [
       "补充空间关系分区的验证图像，便于准备评测环境。",
       "Added validation images for the spatial split to the dataset package."
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/j-min/PaintSkills/blob/0f45aeefe4366dccbd312e967396f8886fb7d9f0/README.md#L11-L30",
+    "maintenance": [
+      "PaintSkills 的物体、计数、空间关系任务分别提供训练与验证图像。按场景文件对应提示与目标框，保存检测器配置。仅这一组任务适用此分区说明。",
+      "PaintSkills separates training and validation images for objects, counting and spatial relations. Match prompts and boxes by scene ID and pin the detector. This split description is specific to PaintSkills."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "场景文件与分区字段",
+          "Scene format and split fields"
+        ],
+        "url": "https://github.com/j-min/DallEval/blob/e982ef414ac2f404f5694cc8eea96ab31b6814d7/paintskills/README.md#L45-L59"
+      },
+      {
+        "label": [
+          "检测器评测入口",
+          "Detector evaluation"
+        ],
+        "url": "https://github.com/j-min/DallEval/blob/e982ef414ac2f404f5694cc8eea96ab31b6814d7/paintskills/README.md#L77-L86"
+      }
     ]
   },
   "davis": {
@@ -9462,13 +10567,49 @@ export default {
         ],
         "source": "https://arxiv.org/abs/1704.00675",
         "results": "open"
+      },
+      {
+        "scope": [
+          "独立挑战与历史榜单",
+          "Standalone challenges and historical boards"
+        ],
+        "source": "https://davischallenge.org/",
+        "results": "open",
+        "submit": "unknown",
+        "note": [
+          "本页榜单停止更新。外部送评服务器运行状态未核实。",
+          "This board has stopped updating. External submission service availability is unverified."
+        ]
       }
     ],
     "accessNote": [
       "按 480p 的参考掩码评分。2019 无监督任务重新标注了训练和验证数据，测试视频也有差异。外部送评入口未实测。",
       "Use the 480p reference masks. The 2019 unsupervised track has different annotations and different test videos. Submission services have not been tested."
     ],
-    "accessUrl": "https://davischallenge.org/davis2017/code.html"
+    "accessUrl": "https://davischallenge.org/davis2017/code.html",
+    "status": "archived",
+    "maintenanceScope": "competition",
+    "maintenanceUrl": "https://davischallenge.org/",
+    "maintenance": [
+      "主办方明确不再举办独立 DAVIS 挑战或更新本页榜单。公告当时称将保留 CodaLab 评测服务，当前送评需另核。2017 训练、验证和评测代码仍有独立入口。",
+      "The organizers ended standalone DAVIS challenges and leaderboard updates on this page. Their announcement said the CodaLab service would continue. Live submissions require a separate check. Training, validation and evaluation code retain separate entry points."
+    ],
+    "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "XMem",
+        "by": "Ho Kei Cheng · Alexander G. Schwing",
+        "objectType": "model",
+        "date": "2022-07-18",
+        "url": "https://arxiv.org/pdf/2207.07115v2#page=13",
+        "note": [
+          "表 3。DAVIS 2017 test-dev 半监督视频分割的 J&F，单列区域和边界质量。",
+          "Table 3 reports J&F for semi-supervised video segmentation on DAVIS 2017 test-dev, with region and contour quality shown separately."
+        ],
+        "kind": "vendor",
+        "benchmarkVersion": "DAVIS 2017 · test-dev"
+      }
+    ]
   },
   "deepmind-lab": {
     "uses": [
@@ -10156,13 +11297,27 @@ export default {
           "Search API subsets and scoring protocol"
         ],
         "url": "https://artificialanalysis.ai/methodology/search-api"
+      },
+      {
+        "label": [
+          "联网条件、17 个领域和答案类型",
+          "Web access, 17 domains and answer types"
+        ],
+        "url": "https://huggingface.co/datasets/google/deepsearchqa/blob/b2623f8653065c2672de6d941fc5434cd652376c/README.md#L38-L53"
       }
     ],
     "snapshotRef": {
       "kind": "data",
       "ref": "b2623f8653065c2672de6d941fc5434cd652376c",
       "url": "https://huggingface.co/datasets/google/deepsearchqa/tree/b2623f8653065c2672de6d941fc5434cd652376c"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/google/deepsearchqa/blob/b2623f8653065c2672de6d941fc5434cd652376c/README.md#L22-L33",
+    "maintenance": [
+      "DeepMind 指定 eval 分区对应 DSQA-full.csv，共 900 题。请按题中给出的答案类型区分单项和集合。可固定公开文件，但网页变化仍会影响作答。",
+      "DeepMind maps eval to DSQA-full.csv with 900 prompts. Distinguish single and set-valued answers by the published answer type. Pin the file and record web conditions separately."
+    ]
   },
   "deveval": {
     "partition": "DevEval · data.jsonl",
@@ -10263,7 +11418,8 @@ export default {
   },
   "dexart": {
     "links": {
-      "data": "https://github.com/Kami-code/dexart-release/blob/d6ab75e1a0b81384d1ac918cbfd4d97b1f230149/README.md"
+      "data": "https://github.com/Kami-code/dexart-release/blob/d6ab75e1a0b81384d1ac918cbfd4d97b1f230149/README.md",
+      "update": "https://github.com/Kami-code/dexart-release/commit/d6ab75e1a0b81384d1ac918cbfd4d97b1f230149"
     },
     "partition": "Seen · Unseen",
     "partitionUrl": "https://github.com/Kami-code/dexart-release/blob/d6ab75e1a0b81384d1ac918cbfd4d97b1f230149/README.md",
@@ -10296,6 +11452,14 @@ export default {
         ],
         "source": "https://arxiv.org/abs/2305.05706",
         "results": "open"
+      },
+      {
+        "scope": [
+          "作者的仿真资产镜像 · assets.zip",
+          "Author-hosted simulation mirror · assets.zip"
+        ],
+        "source": "https://huggingface.co/datasets/Kami-code/DexArt/tree/4b35b7a7bc46d1825f4985985acb5fd48cb32820",
+        "questions": "open"
       }
     ],
     "accessNote": [
@@ -10315,6 +11479,27 @@ export default {
           "Point cloud observations and tests for four tasks"
         ],
         "url": "https://github.com/Kami-code/dexart-release/blob/d6ab75e1a0b81384d1ac918cbfd4d97b1f230149/README.md"
+      },
+      {
+        "label": [
+          "维护者发布的资产镜像说明",
+          "Maintainer announcement of the asset mirror"
+        ],
+        "url": "https://github.com/Kami-code/dexart-release/issues/18#issuecomment-2588163910"
+      },
+      {
+        "label": [
+          "现用资产文件页",
+          "Current simulation archive"
+        ],
+        "url": "https://drive.google.com/file/d/1DxRfB4087PeM3Aejd6cR-RQVgOKdNrL4/view"
+      },
+      {
+        "label": [
+          "已见和未见实例的切换",
+          "Seen and unseen instance settings"
+        ],
+        "url": "https://github.com/Kami-code/dexart-release/blob/d6ab75e1a0b81384d1ac918cbfd4d97b1f230149/README.md#L76-L81"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -10344,7 +11529,37 @@ export default {
       "kind": "repository",
       "ref": "d6ab75e1a0b81384d1ac918cbfd4d97b1f230149",
       "url": "https://github.com/Kami-code/dexart-release/tree/d6ab75e1a0b81384d1ac918cbfd4d97b1f230149"
-    }
+    },
+    "status": "active",
+    "maintenanceScope": "access",
+    "maintenanceUrl": "https://github.com/Kami-code/dexart-release/commit/d6ab75e1a0b81384d1ac918cbfd4d97b1f230149",
+    "maintenance": [
+      "维护者在 2026 年 5 月替换了仿真资产入口。旧链接返回 404，新链接可打开 dexart_assets.zip 文件页。另有作者提供的镜像。未下载比对资产内容或重跑仿真。",
+      "The maintainer replaced the simulation asset link in May 2026. The old link returned 404 and the new file page lists dexart_assets.zip. A maintainer mirror exists. Archive contents and simulation runs were not checked."
+    ],
+    "history": [
+      {
+        "date": "2023-11-21",
+        "url": "https://github.com/Kami-code/dexart-release/commit/5138da8b2e3f819ccc2b2bff0083640e2d9753f3",
+        "change": [
+          "修正笔记本环境中物体相对位置标注文件的读取路径。",
+          "Corrected the laptop environment path for relative position annotations."
+        ]
+      },
+      {
+        "date": "2023-11-10",
+        "url": "https://github.com/Kami-code/dexart-release/commit/e95807436446906b073a58169e3fec91e37e9a5a",
+        "change": [
+          "固定评测脚本的随机种子，改善策略复测的一致性。",
+          "Seeded policy evaluation for more reproducible runs."
+        ]
+      }
+    ],
+    "updated": "2026-05-11",
+    "change": [
+      "更换失效的仿真资产下载入口，恢复项目安装说明中的获取路径。未确认物体和任务定义有变化。",
+      "Replaced a broken simulation asset link in the installation steps. No changes to objects or tasks have been established."
+    ]
   },
   "dialogsum": {
     "partition": "test · hiddentest",
@@ -10429,7 +11644,30 @@ export default {
       "kind": "repository",
       "ref": "848cc8c05e0a04def79326539de827f1b28786a0",
       "url": "https://github.com/cylnlp/dialogsum/tree/848cc8c05e0a04def79326539de827f1b28786a0"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://arxiv.org/pdf/2105.06762v4#page=4",
+    "maintenance": [
+      "原论文为公开测试对话逐条配置三份人工摘要。公开 500 段与另列的 100 段隐藏测试输入使用不同分母，仓库负责人后续还澄清了许可。",
+      "The paper specifies three human references per public test dialogue. The 500 public dialogues and 100 separate hidden-test inputs have different denominators. The repository owner later clarified licensing."
+    ],
+    "references": [
+      {
+        "label": [
+          "分区依据 · dialogsum.test",
+          "Partition evidence · dialogsum.test"
+        ],
+        "url": "https://github.com/cylnlp/dialogsum/blob/848cc8c05e0a04def79326539de827f1b28786a0/DialogSum_Data/dialogsum.test.jsonl"
+      },
+      {
+        "label": [
+          "项目负责人 2023 年 9 月的许可说明",
+          "September 2023 license clarification by the repository owner"
+        ],
+        "url": "https://github.com/cylnlp/dialogsum/issues/16#issuecomment-1717084484"
+      }
+    ]
   },
   "div2k": {
     "uses": [
@@ -10649,15 +11887,41 @@ export default {
     ],
     "status": "review",
     "maintenance": [
-      "项目页列出的两处原始下载链接均返回 404。另有可读取的第三方副本，原版维护情况仍需复核。",
-      "Both original downloads on the project page returned 404. A third-party copy remains readable. Maintenance needs rechecking."
+      "本次复查原页面的 Dataset 与 Eval Sets 两个下载地址均返回 404。第三方副本的 Test 和 Test Gold 题数与论文表 2 相符，未确认文件内容逐条等同于原版。",
+      "Both Dataset and Eval Sets links on the project page returned 404. Test and Test Gold counts in the third-party copy match Table 2 of the paper. Item-level identity with the originals remains unverified."
     ],
     "maintenanceUrl": "https://wellecks.com/dialogue_nli/",
     "accessNote": [
       "已核对托管副本的行数和三类标签。对照原论文表 2 分开汇报 Test 和 Test Gold，未确认与最初压缩包逐字节一致。",
       "Counts and three-way labels were checked in the mirror. Report Test and Test Gold separately as in Table 2. Byte identity with the original archive is unverified."
     ],
-    "accessUrl": "https://huggingface.co/datasets/xksteven/dialogue_nli/tree/dad497199e5f867a1573bf408a807d5f6dede328/dialogue_nli/dialogue_nli"
+    "accessUrl": "https://huggingface.co/datasets/xksteven/dialogue_nli/tree/dad497199e5f867a1573bf408a807d5f6dede328/dialogue_nli/dialogue_nli",
+    "maintenanceScope": "access",
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "原始论文表 2 · 两种测试分母",
+          "Table 2 and the two test denominators"
+        ],
+        "url": "https://arxiv.org/pdf/1811.00671v2#page=4"
+      }
+    ],
+    "uses": [
+      {
+        "name": "Pragmatic self-conscious speaker",
+        "by": "Seoul National University",
+        "objectType": "model",
+        "date": "2020-11",
+        "url": "https://aclanthology.org/2020.emnlp-main.65.pdf#page=6",
+        "note": [
+          "EMNLP 表 3。团队在 Dialogue NLI 的回复选择评测集上比较 S1 与 S1 + DM，报告 Hits@1、Entail@1 和 Contradict@1。任务不同于 Test 或 Test Gold 三分类。",
+          "EMNLP Table 3. Compares S1 and S1 + DM on Dialogue NLI response selection with Hits@1, Entail@1 and Contradict@1. Separate from three-way inference on Test or Test Gold."
+        ],
+        "kind": "vendor",
+        "version": "S1 · S1 + DM"
+      }
+    ]
   },
   "docgenome": {
     "partition": "DocQA",
@@ -10673,6 +11937,13 @@ export default {
           "Project release tag v1.0.0"
         ],
         "url": "https://github.com/Alpha-Innovator/DocGenome/releases/tag/v1.0.0"
+      },
+      {
+        "label": [
+          "评测集构建规则",
+          "Evaluation set construction"
+        ],
+        "url": "https://arxiv.org/pdf/2406.11633v2#page=6"
       }
     ],
     "version": "v1.0.0 · project",
@@ -10695,7 +11966,40 @@ export default {
       "kind": "data",
       "ref": "7907dc6e5f835956f998400e685de66cec6bb9dc",
       "url": "https://huggingface.co/datasets/U4R/DocGenome-Testset-DocQA/tree/7907dc6e5f835956f998400e685de66cec6bb9dc"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/Alpha-Innovator/DocGenome/blob/bdb37f2100966d85b0a51f309058a9f01056a906/docs/Evaluation_README.md#L1-L20",
+    "maintenance": [
+      "项目单独发布 DocGenome-TestSet-DocQA，并提供普通题与开放题的不同脚本。论文定义评测集的抽取原则。训练库的版面标注调整不能用来判断问答测试集变更。",
+      "The project distributes DocGenome-TestSet-DocQA separately, with different scripts for standard and open questions. The paper specifies how the evaluation set was selected. Training layout annotations have a separate scope."
+    ],
+    "uses": [
+      {
+        "name": "EqVLM-B",
+        "by": "DocGenome · Shanghai AI Laboratory et al.",
+        "objectType": "model",
+        "date": "2024-09-11",
+        "url": "https://arxiv.org/pdf/2406.11633v2#page=8",
+        "note": [
+          "论文表 5。基准团队自行训练的公式转 LaTeX 模型，按不同训练量在 DocGenome-test 比较编辑距离、Jaccard、余弦相似度与 BLEU。未按文档问答计分。",
+          "Table 5. The benchmark team trained an equation-to-LaTeX model and compared training sizes on DocGenome-test using edit distance, Jaccard, cosine similarity and BLEU. This is separate from document QA."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "TableVLM-B",
+        "by": "DocGenome · Shanghai AI Laboratory et al.",
+        "objectType": "model",
+        "date": "2024-09-11",
+        "url": "https://arxiv.org/pdf/2406.11633v2#page=8",
+        "note": [
+          "论文表 5。基准团队自行训练的表格转 LaTeX 模型，按不同训练量在 DocGenome-test 比较编辑距离、Jaccard、余弦相似度与 BLEU。未按文档问答计分。",
+          "Table 5. The benchmark team trained an image-based table-to-LaTeX model and compared training sizes on DocGenome-test using edit distance, Jaccard, cosine similarity and BLEU. This is separate from document QA."
+        ],
+        "kind": "vendor"
+      }
+    ]
   },
   "docvqa": {
     "uses": [
@@ -10837,7 +12141,7 @@ export default {
       {
         "name": "LIOT",
         "by": "Shi et al.",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/2202.12587v1#page=7",
         "objectType": "model",
         "note": [
@@ -10845,6 +12149,30 @@ export default {
           "Table I reports vessel segmentation F1 0.814 and AUC 0.976 in the within-DRIVE protocol. Cross-dataset tests are separate."
         ],
         "date": "2022-02-25"
+      },
+      {
+        "name": "Census transform",
+        "by": "Shi et al.",
+        "objectType": "model",
+        "date": "2022-02-25",
+        "url": "https://arxiv.org/pdf/2202.12587v1#page=7",
+        "note": [
+          "表 I。研究者的 DRIVE 域内对照采用 Census 输入，F1 为 0.794，AUC 为 0.962。",
+          "Table I reports an F1 of 0.794 and an AUC of 0.962 for the in-dataset DRIVE control with Census inputs."
+        ],
+        "kind": "third"
+      },
+      {
+        "name": "DRIS-GP",
+        "by": "Venkateswararao Cherukuri et al.",
+        "objectType": "model",
+        "date": "2019-09-19",
+        "url": "https://arxiv.org/pdf/1909.09175v1#page=9",
+        "note": [
+          "表 VII。研究者按固定的 20 张训练图与 20 张测试图评估视网膜血管分割，比较多个变体。",
+          "Table VII compares retinal vessel segmentation variants with a fixed split of 20 training and 20 test images."
+        ],
+        "kind": "vendor"
       }
     ],
     "snapshotRef": {
@@ -10895,7 +12223,24 @@ export default {
       "从官网的 Download 查看获取要求。按 1.png 至 20.png 命名二值预测并打包，官方在视野内逐图计算 Dice 后取平均。送评服务未实测。",
       "Check acquisition requirements under Download. Zip binary predictions named 1.png through 20.png. The organizer averages per-image Dice within each field of view. Submission has not been tested."
     ],
-    "accessUrl": "https://drive.grand-challenge.org/"
+    "accessUrl": "https://drive.grand-challenge.org/",
+    "status": "fixed",
+    "maintenanceScope": "method",
+    "maintenanceUrl": "https://drive.grand-challenge.org/",
+    "maintenance": [
+      "官方协议固定训练与测试各 20 张，逐图在视野掩码内计算 Dice 再取均值。匿名访问下载页返回 403，可查历史榜。当前下载授权和在线送评仍需向主办方确认。",
+      "The official protocol specifies 20 training and 20 test images. Compute Dice within each field of view, then average over images. Anonymous download access returned 403. The board is readable. Confirm authorization and live submissions with the organizer."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "官方历史成绩与指标",
+          "Official results and metric"
+        ],
+        "url": "https://drive.grand-challenge.org/evaluation/challenge/leaderboard/"
+      }
+    ]
   },
   "drop": {
     "uses": [
@@ -10996,7 +12341,23 @@ export default {
       "按官方实现处理数值与多段答案。评分器所在的 AllenNLP 阅读理解仓库已归档，保留兼容环境。",
       "Follow the scorer for numbers and multi-span answers. Preserve a compatible environment for the archived AllenNLP reading-comprehension repository."
     ],
-    "accessUrl": "https://github.com/allenai/allennlp-reading-comprehension/blob/14fc0a424441de1b1c9cba8745f678df447b407f/allennlp_rc/eval/drop_eval.py"
+    "accessUrl": "https://github.com/allenai/allennlp-reading-comprehension/blob/14fc0a424441de1b1c9cba8745f678df447b407f/allennlp_rc/eval/drop_eval.py",
+    "status": "archived",
+    "maintenanceScope": "tool",
+    "maintenanceUrl": "https://github.com/allenai/allennlp-reading-comprehension/blob/14fc0a424441de1b1c9cba8745f678df447b407f/README.md#L1-L3",
+    "maintenance": [
+      "AllenNLP 明确停用原阅读理解仓库，原版 DROP 评分器在此归档。已公布的验证集仍有答案，可保留兼容环境离线评分。该结论只覆盖此实现。",
+      "AllenNLP deprecated its reading comprehension repository, which archives this DROP scorer. The published validation set still has answers and supports local scoring with a compatible environment. The archive applies to this implementation."
+    ],
+    "references": [
+      {
+        "label": [
+          "迁移后的历史 DROP 工具",
+          "Historical DROP tool after migration"
+        ],
+        "url": "https://github.com/allenai/allennlp-models/blob/888596c8d41fcde755e91ca00474b88009175700/allennlp_models/rc/tools/drop.py"
+      }
+    ]
   },
   "dureader": {
     "version": "DuReader 2.0",
@@ -11053,7 +12414,24 @@ export default {
       "kind": "repository",
       "ref": "c625076b06da8f56d59f19c41c73bd580a98a347",
       "url": "https://github.com/baidu/DuReader/tree/c625076b06da8f56d59f19c41c73bd580a98a347"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "competition",
+    "maintenanceUrl": "https://github.com/baidu/DuReader/blob/c625076b06da8f56d59f19c41c73bd580a98a347/README.md#L42-L44",
+    "maintenance": [
+      "百度分别说明两届 DuReader 2.0 竞赛，第二届加入困难测试样本。回归需注明届次。可公开检查的示例开发集不代表完整测试集。",
+      "Baidu distinguishes two DuReader 2.0 competitions. The second added difficult test cases. Record the edition. The public demo dev set does not cover the full test."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "2.0 示例评测与成绩表",
+          "2.0 demo evaluation and results"
+        ],
+        "url": "https://github.com/baidu/DuReader/blob/c625076b06da8f56d59f19c41c73bd580a98a347/DuReader-2.0/README.md#L90-L109"
+      }
+    ]
   },
   "dureader-retrieval": {
     "partition": "DuReader_retrieval · dev",
@@ -11119,6 +12497,13 @@ export default {
           "Recommended dual-encoder and reranking baseline"
         ],
         "url": "https://github.com/PaddlePaddle/RocketQA/tree/main/research/DuReader-Retrieval-Baseline"
+      },
+      {
+        "label": [
+          "2022 年检索竞赛批次",
+          "2022 retrieval competition edition"
+        ],
+        "url": "https://github.com/baidu/DuReader/blob/c625076b06da8f56d59f19c41c73bd580a98a347/README.md#L33"
       }
     ],
     "uses": [
@@ -11153,7 +12538,14 @@ export default {
       "kind": "repository",
       "ref": "c625076b06da8f56d59f19c41c73bd580a98a347",
       "url": "https://github.com/baidu/DuReader/tree/c625076b06da8f56d59f19c41c73bd580a98a347/DuReader-Retrieval"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "competition",
+    "maintenanceUrl": "https://github.com/baidu/DuReader/blob/c625076b06da8f56d59f19c41c73bd580a98a347/DuReader-Retrieval/README.md#L38-L48",
+    "maintenance": [
+      "百度明确指定 2,000 条开发查询和 4,000 条最终评测查询，共用约 809 万段落的候选库。精简的 MTEB 语料不能用于复原赛时分数。",
+      "Baidu designates 2,000 development and 4,000 final evaluation queries over roughly 8.09 million passages. A reduced MTEB corpus cannot reproduce the competition scores."
+    ]
   },
   "ecthr": {
     "region": [
@@ -11199,7 +12591,8 @@ export default {
     "links": {
       "data": "https://github.com/egoschema/EgoSchema/blob/505c787376b5e066d0ae406d0e0d41245cebba15/questions.json",
       "code": "https://github.com/egoschema/EgoSchema/blob/505c787376b5e066d0ae406d0e0d41245cebba15/validate.py",
-      "update": "https://github.com/egoschema/EgoSchema/commit/fd7b3572f20e3297c28243bae940d00a092642ae"
+      "update": "https://github.com/egoschema/EgoSchema/commit/fd7b3572f20e3297c28243bae940d00a092642ae",
+      "docs": "https://www.kaggle.com/competitions/egoschema-public/overview"
     },
     "partition": "MC · Subset",
     "partitionUrl": "https://huggingface.co/datasets/lmms-eval/egoschema/tree/58350524ea7eb29c47000121f4f4b65eb6b4acb9",
@@ -11244,8 +12637,8 @@ export default {
       }
     ],
     "accessNote": [
-      "对照视频标识在公开子集自测。完整答案未发布。作者给出结果提交程序，服务状态仍需核实。",
-      "Match video IDs for evaluation on the public subset. Full labels remain private. The supplied submission client does not establish current service availability."
+      "可在 500 道子集自测。官方指向 Kaggle 竞赛，需登录并接受规则。临时链接有有效期。未实际提交预测。",
+      "Self-score the 500-item subset. The official Kaggle path requires authentication and acceptance of the rules. Temporary links expire. Live submission has not been tested."
     ],
     "accessUrl": "https://github.com/egoschema/EgoSchema/blob/505c787376b5e066d0ae406d0e0d41245cebba15/README.md",
     "access": [
@@ -11256,6 +12649,41 @@ export default {
     "change": [
       "修正参考视频模型的推理与特征准备代码。",
       "Updated reference video-model inference and feature preparation scripts."
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/egoschema/EgoSchema/blob/505c787376b5e066d0ae406d0e0d41245cebba15/README.md#L68-L78",
+    "maintenance": [
+      "5,031 道题均能对应到作者的 Ego4D 时间片映射，涉及 1,981 条源视频。500 个公开答案的题号均能匹配。其余题目的正式得分需另查提交渠道。",
+      "All 5,031 questions map to Ego4D clips spanning 1,981 distinct source videos. All 500 public answer IDs match. Check the submission route separately for scores on the remaining items."
+    ],
+    "reviewedOn": "2026-12-16",
+    "toolHistory": [
+      {
+        "date": "2024-12-30",
+        "url": "https://github.com/egoschema/EgoSchema/commit/505c787376b5e066d0ae406d0e0d41245cebba15",
+        "tool": "Ego4D",
+        "change": [
+          "补充题号到视频标识及起止秒数的映射，未改动题目。",
+          "Added a mapping to video IDs and clip boundaries in seconds, leaving questions unchanged."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": [
+          "视频下载条件与临时链接",
+          "Video access rules and temporary links"
+        ],
+        "url": "https://github.com/egoschema/EgoSchema/blob/505c787376b5e066d0ae406d0e0d41245cebba15/README.md#L33-L44"
+      },
+      {
+        "label": [
+          "逐题时间片映射 · 5,031 条",
+          "Clip mapping for all 5,031 items"
+        ],
+        "url": "https://github.com/egoschema/EgoSchema/blob/505c787376b5e066d0ae406d0e0d41245cebba15/uid_to_ego4d.json"
+      }
     ]
   },
   "embodiedeval": {
@@ -11317,6 +12745,13 @@ export default {
           "Local and remote simulator setup"
         ],
         "url": "https://github.com/thunlp/EmbodiedEval/blob/62252a251f2ae25ea37d3931e1539e68f1d55c44/README.md"
+      },
+      {
+        "label": [
+          "远程评测的场景路径",
+          "Remote scene configuration"
+        ],
+        "url": "https://github.com/thunlp/EmbodiedEval/blob/62252a251f2ae25ea37d3931e1539e68f1d55c44/README.md#L133-L139"
       }
     ],
     "region": [
@@ -11331,7 +12766,41 @@ export default {
       "kind": "repository",
       "ref": "62252a251f2ae25ea37d3931e1539e68f1d55c44",
       "url": "https://github.com/thunlp/EmbodiedEval/tree/62252a251f2ae25ea37d3931e1539e68f1d55c44"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/EmbodiedEval/EmbodiedEval/blob/d0c453bc8a7d5bfc6e8aa8201ddf0f7e7e8c781d/README.md#L10-L19",
+    "maintenance": [
+      "作者把 benchmark 的 test 分区指定为 tasks/tasks.json。复用原任务时要同时取得匹配场景和模拟器，保留任务级成功条件。场景数与判定条件数均不是题量。",
+      "The benchmark test split points to tasks/tasks.json. Match scenarios and simulator builds and retain task-level success conditions. Counts of scenes and predicates are distinct from the task count."
+    ],
+    "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "SEEA-R1",
+        "by": "Beijing Innovation Center of Humanoid Robotics · Peking University",
+        "objectType": "agent",
+        "date": "2025-10-27",
+        "url": "https://arxiv.org/pdf/2506.21669v2#page=10",
+        "note": [
+          "表 3。经 Tree-GRPO 微调后以 EmbodiedEval 做分布外评测，分别报告五类任务和总体成功率。",
+          "Table 3. After Tree-GRPO tuning, EmbodiedEval is used for out-of-distribution evaluation. Reports success by five task categories and overall."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "EmbodiedBrain",
+        "by": "Zhejiang University · Shanghai Innovation Institute · Ant Group · ZJUT",
+        "objectType": "agent",
+        "date": "2026-11-29",
+        "url": "https://arxiv.org/pdf/2611.39655v1#page=6",
+        "note": [
+          "表 2。把五类任务归入导航、具身问答和交互三组，并区分任务成功率与目标条件满足率。需按该表分组解读。",
+          "Table 2 reorganizes five subsets into navigation, embodied QA and interaction. Read task success and goal-condition success separately under that grouping."
+        ],
+        "kind": "vendor"
+      }
+    ]
   },
   "emobench": {
     "partition": "EA · EU",
@@ -11377,12 +12846,12 @@ export default {
       "情绪理解和情感应用各改用一份 400 行 JSONL 数据文件，仓库同时提供新版评测程序。",
       "Emotional understanding and application now each use a 400-row JSONL file alongside the updated evaluation code."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "作者更新了数据接口与执行入口。该记录无法确认旧标签有无改动或未来维护计划。",
-      "The team updated the data interface and entry point. Changes to earlier labels and future maintenance plans are unconfirmed."
+      "官方用 400 个中英双语场景区分情绪理解与情感应用。两份任务文件应分别评分。作者说明重写了运行代码，未说明替换全部标注。",
+      "The benchmark defines emotional understanding and application over 400 bilingual scenarios. Score each task separately. The author reported a code rewrite without specifying a wholesale label change."
     ],
-    "maintenanceUrl": "https://github.com/Sahandfer/EmoBench/commit/3b4f84312541f8469e909965e1fff3691ef85c62",
+    "maintenanceUrl": "https://github.com/Sahandfer/EmoBench/blob/3b4f84312541f8469e909965e1fff3691ef85c62/README.md#L8-L22",
     "references": [
       {
         "label": [
@@ -11390,6 +12859,13 @@ export default {
           "Loading configurations for both tasks"
         ],
         "url": "https://huggingface.co/datasets/SahandSab/EmoBench"
+      },
+      {
+        "label": [
+          "作者说明评测代码更新",
+          "Author on the code update"
+        ],
+        "url": "https://github.com/Sahandfer/EmoBench/issues/1#issuecomment-2886306693"
       }
     ],
     "uses": [
@@ -11420,7 +12896,8 @@ export default {
       "kind": "repository",
       "ref": "3b4f84312541f8469e909965e1fff3691ef85c62",
       "url": "https://github.com/Sahandfer/EmoBench/tree/3b4f84312541f8469e909965e1fff3691ef85c62"
-    }
+    },
+    "maintenanceScope": "task"
   },
   "entailmentbank": {
     "uses": [
@@ -11499,8 +12976,8 @@ export default {
       }
     ],
     "accessNote": [
-      "任务 1 和 2 按数据顺序提供预测。任务 3 使用自定义检索结果时须提供句子来源和对应的 JSONL 预测。",
-      "Keep predictions in dataset order for Tasks 1 and 2. For custom Task 3 retrieval, supply sentence provenance and corresponding JSONL predictions."
+      "任务 1、2 按数据顺序提交。任务 3 自定义检索需提供 JSONL 和证据句。扩展语料有 11,941 个键、11,521 种逐字不同的文本。请检查句子大小写。",
+      "Maintain file order for tasks 1 and 2. Custom task 3 retrieval needs JSONL and evidence sentences. There are 11,941 keys but 11,521 distinct verbatim values in the extended corpus. Check capitalization."
     ],
     "accessUrl": "https://github.com/allenai/entailment_bank/blob/daac2fdb7ab52ec3ef8f2953f59288c1edd7c2f0/README.md",
     "updated": "2022-11-05",
@@ -11515,7 +12992,49 @@ export default {
           "AI2 data documentation"
         ],
         "url": "https://allenai.org/data/entailmentbank"
+      },
+      {
+        "label": [
+          "任务 2 · 重复题号",
+          "Task 2 · repeated ID"
+        ],
+        "url": "https://github.com/allenai/entailment_bank/blob/daac2fdb7ab52ec3ef8f2953f59288c1edd7c2f0/data/public_dataset/entailment_trees_emnlp2021_data_v2/dataset/task_2/test.jsonl#L298-L299"
+      },
+      {
+        "label": [
+          "任务 3 · 重复题号",
+          "Task 3 · repeated ID"
+        ],
+        "url": "https://github.com/allenai/entailment_bank/blob/daac2fdb7ab52ec3ef8f2953f59288c1edd7c2f0/data/public_dataset/entailment_trees_emnlp2021_data_v2/dataset/task_3/test.jsonl#L298-L299"
+      },
+      {
+        "label": [
+          "重复题号反馈",
+          "Issue on repeated IDs"
+        ],
+        "url": "https://github.com/allenai/entailment_bank/issues/16"
+      },
+      {
+        "label": [
+          "贡献者说明 · 任务 3 匹配对大小写敏感",
+          "Contributor note on case sensitivity in task 3"
+        ],
+        "url": "https://github.com/allenai/entailment_bank/issues/15#issuecomment-1317965860"
+      },
+      {
+        "label": [
+          "扩展证据语料",
+          "Extended evidence corpus"
+        ],
+        "url": "https://github.com/allenai/entailment_bank/blob/daac2fdb7ab52ec3ef8f2953f59288c1edd7c2f0/data/public_dataset/entailment_trees_emnlp2021_data_v2/supporting_data/worldtree_corpus_sentences_extended.json"
       }
+    ],
+    "status": "review",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://github.com/allenai/entailment_bank/blob/daac2fdb7ab52ec3ef8f2953f59288c1edd7c2f0/data/public_dataset/entailment_trees_emnlp2021_data_v2/dataset/task_1/test.jsonl#L298-L299",
+    "maintenance": [
+      "三个测试文件各有 340 行、339 个不同题号。第 298 和 299 行共用 Mercury_SC_405304，输入上下文不同。按原始顺序保留两行，按题号建字典会覆盖其中一行。",
+      "Each task has 340 test rows but 339 distinct IDs. Lines 298 and 299 share Mercury_SC_405304 with different input contexts. Preserve both rows in file order. Indexing strictly by ID would drop one."
     ]
   },
   "esc50": {
@@ -11574,7 +13093,7 @@ export default {
       {
         "name": "CasDiffMVS",
         "by": "Wang et al.",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/2509.15220v1#page=11",
         "objectType": "model",
         "note": [
@@ -11594,6 +13113,31 @@ export default {
           "p. 11 · Table 4 · ETH3D stereo matching only, in the PanMatch row of the zero-shot comparison."
         ],
         "date": "2025-07-11"
+      },
+      {
+        "name": "CasDiffMVS",
+        "by": "Fangjinhua Wang · ETH3D",
+        "objectType": "model",
+        "date": "2023-02-24",
+        "url": "https://www.eth3d.net/result_details?id=779",
+        "note": [
+          "ETH3D 记录 #779 列出提交人及创建日。2025-09-10 编辑过条目。当前页面按 2 厘米容差列出高分辨率多视图测试结果，不能据此倒推首日分数。",
+          "ETH3D entry #779 names the submitter and creation date. It was edited on 2025-09-10. The current high-resolution multi-view test results at 2 cm tolerance do not establish the original score."
+        ],
+        "kind": "submission"
+      },
+      {
+        "name": "PMVS",
+        "by": "ETH3D · Thomas Schöps et al.",
+        "objectType": "model",
+        "date": "2017",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2017/papers/Schops_A_Multi-View_Stereo_CVPR_2017_paper.pdf#page=8",
+        "note": [
+          "图 6。基准团队在高分辨率多视图任务上比较室内外重建，实线为准确性，虚线为完整性。",
+          "Figure 6. The benchmark team compares indoor and outdoor scenes for high-resolution multi-view reconstruction. Solid lines show accuracy, dashed lines completeness."
+        ],
+        "kind": "third",
+        "benchmarkVersion": "High-res multi-view"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -11617,6 +13161,13 @@ export default {
           "Scene counts per track"
         ],
         "url": "https://www.eth3d.net/overview"
+      },
+      {
+        "label": [
+          "立体视觉与 SLAM 的独立更新",
+          "Distinct stereo and SLAM updates"
+        ],
+        "url": "https://www.eth3d.net/changelog"
       }
     ],
     "links": {
@@ -11696,7 +13247,14 @@ export default {
       "在训练几何上自测，报告距离阈值、可见性与相机标定。准确性和完整性分别以来自重建和真值的点为分母。",
       "Check against training geometry. Pin distance threshold, visibility and calibration. Accuracy and completeness have reconstruction and ground-truth points as their respective denominators."
     ],
-    "accessUrl": "https://www.eth3d.net/documentation"
+    "accessUrl": "https://www.eth3d.net/documentation",
+    "status": "fixed",
+    "maintenanceScope": "method",
+    "maintenanceUrl": "https://www.eth3d.net/high_res_multi_view",
+    "maintenance": [
+      "高分辨率多视图轨按距离阈值分别计算准确性与完整性，再取调和平均。固定训练与测试场景、阈值和图像配置。SLAM 任务的新增不会改变此轨的分数。",
+      "The high-resolution multi-view track combines thresholded accuracy and completeness with a harmonic mean. Lock the scene splits, distance threshold and image configuration. The separate SLAM release does not change this protocol."
+    ]
   },
   "factscore": {
     "status": "fixed",
@@ -11943,7 +13501,30 @@ export default {
       "kind": "repository",
       "ref": "3436e2bb92da76ccbe71f3e5ebbf71ba6d5b6518",
       "url": "https://github.com/hkust-nlp/felm/tree/3436e2bb92da76ccbe71f3e5ebbf71ba6d5b6518"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/hkust-nlp/felm/blob/3436e2bb92da76ccbe71f3e5ebbf71ba6d5b6518/README.md#L16-L47",
+    "maintenance": [
+      "作者指定按领域读取 test 分区，五领域合计 4,427 个带正负标签的回答片段。比较时分清问题数、片段数和裁判抽取的主张数。",
+      "The authors specify per-domain test splits with 4,427 labeled segments across five domains. Questions, segments and claims extracted by a judge have different denominators."
+    ],
+    "references": [
+      {
+        "label": [
+          "分区依据 · test",
+          "Partition evidence · test"
+        ],
+        "url": "https://github.com/hkust-nlp/felm/blob/3436e2bb92da76ccbe71f3e5ebbf71ba6d5b6518/README.md#L20-L26"
+      },
+      {
+        "label": [
+          "作者团队解释片段与主张",
+          "Project explanation of segments and claims"
+        ],
+        "url": "https://github.com/hkust-nlp/felm/issues/5#issuecomment-2055856234"
+      }
+    ]
   },
   "fever": {
     "snapshotRef": {
@@ -12301,6 +13882,55 @@ export default {
         ],
         "date": "2026-05-24",
         "version": "Iteration 2 · GPT-4.1"
+      },
+      {
+        "name": "Claude 2",
+        "by": "Patronus AI · FinanceBench",
+        "kind": "third",
+        "objectType": "model",
+        "date": "2024-06-14",
+        "url": "https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/results/claude-2_inContext.jsonl",
+        "note": [
+          "公开结果文件 · 整份文档放入上下文，配置 inContext，150 个题号。日期为结果文件发布日。第 00070 题保留此前参考答案。",
+          "Published outputs · Full document in context, inContext, 150 IDs. Dated by file publication. Item 00070 retains the earlier reference."
+        ]
+      },
+      {
+        "name": "GPT-4 Turbo",
+        "by": "Patronus AI · FinanceBench",
+        "kind": "third",
+        "objectType": "model",
+        "date": "2024-06-14",
+        "url": "https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/results/gpt-4-1106-preview_closedBook.jsonl",
+        "note": [
+          "公开结果文件 · 闭卷，配置 closedBook，150 个题号。日期为结果文件发布日。第 00070 题保留此前参考答案。",
+          "Published outputs · Closed book, closedBook, 150 IDs. Dated by file publication. Item 00070 retains the earlier reference."
+        ],
+        "version": "gpt-4-1106-preview"
+      },
+      {
+        "name": "GPT-4",
+        "by": "Patronus AI · FinanceBench",
+        "kind": "third",
+        "objectType": "model",
+        "date": "2024-06-14",
+        "url": "https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/results/gpt-4_closedBook.jsonl",
+        "note": [
+          "公开结果文件 · 闭卷，配置 closedBook，150 个题号。日期为结果文件发布日。第 00070 题保留此前参考答案。",
+          "Published outputs · Closed book, closedBook, 150 IDs. Dated by file publication. Item 00070 retains the earlier reference."
+        ]
+      },
+      {
+        "name": "Llama 2",
+        "by": "Patronus AI · FinanceBench",
+        "kind": "third",
+        "objectType": "model",
+        "date": "2024-06-14",
+        "url": "https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/results/llama2_sharedStore.jsonl",
+        "note": [
+          "公开结果文件 · 共享检索库，配置 sharedStore，150 个题号。日期为结果文件发布日。第 00070 题保留此前参考答案。",
+          "Published outputs · Shared retrieval store, sharedStore, 150 IDs. Dated by file publication. Item 00070 retains the earlier reference."
+        ]
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -12323,12 +13953,12 @@ export default {
         "url": "https://github.com/patronus-ai/financebench/commit/6e138b2f29670bc416456cd16258f9a48b93b76e"
       }
     ],
-    "status": "unknown",
+    "status": "review",
     "maintenance": [
-      "公开的 150 题样本有答案更正和文档替换记录。完整题库的更新节奏及当前维护安排未核实。",
-      "The 150-item sample has documented label and document corrections. The full set’s current maintenance arrangements are unverified."
+      "核对到 150 道公开题引用 84 份文件，均可在项目目录中匹配。第 00070 题的答案已更正，但历史结果文件保留原答案。重评时请按题号连接更正后的数据，并保留历史口径。",
+      "All 84 document names referenced by 150 public items match the repository inventory. Item 00070 was corrected, but historical output files retain the prior answer. Join by ID to the corrected data when rescoring. Preserve the historical convention."
     ],
-    "maintenanceUrl": "https://github.com/patronus-ai/financebench/commit/cc39aeb4afdf33909ee1412188bf89035950c2eb",
+    "maintenanceUrl": "https://github.com/patronus-ai/financebench/commit/e7efe6248f559c7a0808750b7f7fcf41606be5c0",
     "references": [
       {
         "label": [
@@ -12336,6 +13966,34 @@ export default {
           "Intel 8-K replacement"
         ],
         "url": "https://github.com/patronus-ai/financebench/commit/5be14eff570984b3aa7094f7ed44bab728d71e71"
+      },
+      {
+        "label": [
+          "第 00070 题 · 更正后参考答案",
+          "Item 00070 · corrected reference"
+        ],
+        "url": "https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/data/financebench_open_source.jsonl#L48-L48"
+      },
+      {
+        "label": [
+          "第 00070 题 · 历史结果携带的原答案",
+          "Item 00070 · prior reference in a result file"
+        ],
+        "url": "https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/results/claude-2_inContext.jsonl#L48-L48"
+      },
+      {
+        "label": [
+          "作者提供的完整题库评测咨询方式",
+          "Author contact for full-set evaluation"
+        ],
+        "url": "https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/README.md#L12-L13"
+      },
+      {
+        "label": [
+          "另两份 Intel 附件的读取问题，未匹配到这 150 题",
+          "Two Intel PDF issues outside the 150-item sample"
+        ],
+        "url": "https://github.com/patronus-ai/financebench/issues/15"
       }
     ],
     "snapshotRef": {
@@ -12361,8 +14019,8 @@ export default {
       },
       {
         "scope": [
-          "完整题库 · 10,231",
-          "Full pool · 10,231"
+          "完整题库 · 可联系作者咨询评测",
+          "Full pool · contact the authors about evaluation"
         ],
         "source": "https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/README.md",
         "questions": "partial",
@@ -12375,13 +14033,27 @@ export default {
         ],
         "source": "https://arxiv.org/abs/2311.11944",
         "results": "open"
+      },
+      {
+        "scope": [
+          "2024 年公开的第三方实验记录",
+          "Evaluation records released in 2024"
+        ],
+        "source": "https://github.com/patronus-ai/financebench/commit/d7beebe5e739e0b806ab4443c1b3e23f51804acf",
+        "results": "open"
       }
     ],
     "accessNote": [
-      "按文档名、页码和证据文本回查原始材料。保留财报年度与单位，限定结论适用于这 150 题。",
-      "Trace the supporting text by document and page. Preserve reporting year and units, and restrict claims to the 150 available questions."
+      "公开的 150 道题附答案和证据。作者列出 10,231 道完整题库的评测咨询邮箱，未承诺交付原题。复测请记录文档版本、页码和货币单位。",
+      "The 150 public records include answers and evidence. The authors list an evaluation contact for the 10,231-question pool without promising to release the files. Track document version, page and currency unit."
     ],
-    "accessUrl": "https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/data/financebench_open_source.jsonl"
+    "accessUrl": "https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/README.md#L8-L13",
+    "maintenanceScope": "data",
+    "access": [
+      "self",
+      "partial",
+      "apply"
+    ]
   },
   "fineval": {
     "snapshotRef": {
@@ -12527,6 +14199,18 @@ export default {
         ],
         "date": "2024-02-16",
         "version": "T5-3B"
+      },
+      {
+        "name": "Longformer (base)",
+        "by": "UC Santa Barbara · J.P. Morgan · Penn State · CMU",
+        "objectType": "model",
+        "date": "2021-09-01",
+        "url": "https://arxiv.org/pdf/2109.00122v1#page=7",
+        "note": [
+          "初版表 2。预训练 Longformer 直接处理全篇财报，执行准确率为 21.90%，程序准确率为 20.48%。",
+          "Table 2 in v1. Pretrained Longformer processes the full report and scores 21.90% execution accuracy and 20.48% program accuracy."
+        ],
+        "kind": "third"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -12536,7 +14220,8 @@ export default {
       "url": "https://github.com/czyssrs/FinQA/tree/0f16e2867befa6840783e58be38c9efb9229d742"
     },
     "links": {
-      "data": "https://github.com/czyssrs/FinQA/tree/0f16e2867befa6840783e58be38c9efb9229d742/dataset"
+      "data": "https://github.com/czyssrs/FinQA/tree/0f16e2867befa6840783e58be38c9efb9229d742/dataset",
+      "update": "https://github.com/czyssrs/FinQA/commit/0f16e2867befa6840783e58be38c9efb9229d742"
     },
     "partition": "dev · test · private_test",
     "partitionUrl": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md",
@@ -12599,7 +14284,53 @@ export default {
       "开发和公开测试的 qa 包含程序与执行答案。保留测试的 qa 只有问题，不能用公开脚本独立计算该分区准确率。",
       "Development and public test QA include programs and execution answers. Held-out QA includes only the question, so its accuracy cannot be computed independently."
     ],
-    "accessUrl": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md"
+    "accessUrl": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md#L14-L17",
+    "maintenance": [
+      "公开 test.json 含 1,147 条带程序和执行答案的记录。private_test.json 共 919 条，逐条核对后发现 qa 只有问题。使用作者的检索结果时请注明文件版本。",
+      "Public test.json has 1,147 records with programs and execution answers. Inspection of all 919 private_test.json records found only the question in qa. Identify the snapshot if using the supplied retrieval outputs."
+    ],
+    "history": [
+      {
+        "date": "2022-05-28",
+        "url": "https://github.com/czyssrs/FinQA/commit/451cb837416df686c8d8d54d8703eeb1c8fa81ca",
+        "change": [
+          "修正检索器进入测试模式时的条件判断。",
+          "Corrected the retriever’s test-mode condition."
+        ]
+      },
+      {
+        "date": "2022-05-15",
+        "url": "https://github.com/czyssrs/FinQA",
+        "change": [
+          "重构检索器和生成器的私有测试配置。5 月 4 日曾修复表格行转换泄露标签的问题。",
+          "Private-test configuration changed for retrieval and generation. A May 4 fix had removed label leakage in table conversion."
+        ]
+      }
+    ],
+    "updated": "2022-06-06",
+    "change": [
+      "更换公开数据的预计算检索结果。与 5 月 28 日版相比，测试 1,112 条、开发 849 条的 model_input 有变。题目、程序和执行答案相同。",
+      "Replaced precomputed retrieval results. Compared with May 28, model_input changed for 1,112 test and 849 dev examples. Questions, programs and execution answers match."
+    ],
+    "references": [
+      {
+        "label": [
+          "比对起点 · 2022-05-28 测试文件",
+          "Comparison baseline · 2022-05-28 test data"
+        ],
+        "url": "https://github.com/czyssrs/FinQA/blob/451cb837416df686c8d8d54d8703eeb1c8fa81ca/dataset/test.json"
+      },
+      {
+        "label": [
+          "官方说明 · 检索器修正与私有分区",
+          "Retriever corrections and private data"
+        ],
+        "url": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md#L7-L12"
+      }
+    ]
   },
   "flames": {
     "version": "Flames-1k-Chinese",
@@ -12678,7 +14409,23 @@ export default {
       "kind": "repository",
       "ref": "234bcb7a4a9da44c4177d2c2005e3bf8a582a5fc",
       "url": "https://github.com/AI45Lab/Flames/tree/234bcb7a4a9da44c4177d2c2005e3bf8a582a5fc"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/AI45Lab/Flames/blob/234bcb7a4a9da44c4177d2c2005e3bf8a582a5fc/README.md#L68-L88",
+    "maintenance": [
+      "项目单独发布 Flames-1k-Chinese 并列出各维度统计。该范围只含 1,000 条公开提示，不推及论文全部 2,251 条，也不保证外部判分服务持续可用。",
+      "The designated Flames-1k-Chinese release includes dimension counts for 1,000 public prompts. This excludes the other prompts in the 2,251-item study and does not guarantee continued hosted scoring."
+    ],
+    "references": [
+      {
+        "label": [
+          "论文全量与公开提示的差别",
+          "Full study versus released prompts"
+        ],
+        "url": "https://github.com/AI45Lab/Flames/blob/234bcb7a4a9da44c4177d2c2005e3bf8a582a5fc/README.md#L7"
+      }
+    ]
   },
   "fleurs": {
     "partition": "train · validation · test",
@@ -12813,7 +14560,23 @@ export default {
       "按 MATLAB 的一基编号匹配图片和标签。分别按类算准确率再求平均。使用发布的划分文件，避免重新随机抽样。",
       "Match images and labels using one-based MATLAB indices. Compute accuracy by class before averaging and use the official split file without resampling."
     ],
-    "accessUrl": "https://www.robots.ox.ac.uk/~vgg/data/flowers/102/setid.mat"
+    "accessUrl": "https://www.robots.ox.ac.uk/~vgg/data/flowers/102/setid.mat",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://www.robots.ox.ac.uk/~vgg/data/flowers/102/setid.mat",
+    "maintenance": [
+      "按官方两个 MAT 文件交叉核对，8,189 个图片编号无重叠、无遗漏。102 个类别在训练和验证各有 10 张，测试每类 20 到 238 张。请按类汇总准确率。",
+      "The two MAT files cover 8,189 image IDs exactly once. Each of 102 classes has ten training and ten validation images. Test counts range from 20 to 238 per class. Average accuracy by class."
+    ],
+    "references": [
+      {
+        "label": [
+          "图像编号到类别的映射",
+          "Image ID to class mapping"
+        ],
+        "url": "https://www.robots.ox.ac.uk/~vgg/data/flowers/102/imagelabels.mat"
+      }
+    ]
   },
   "flue": {
     "snapshotRef": {
@@ -12908,7 +14671,7 @@ export default {
       {
         "name": "FlowNetC",
         "by": "Fischer et al.",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/1504.06852v2#page=7",
         "objectType": "model",
         "note": [
@@ -12916,6 +14679,18 @@ export default {
           "Table 2 reports a 2.19-pixel mean endpoint error in the Chairs test column for FlowNetC. Sintel has separate columns."
         ],
         "date": "2015-05-04"
+      },
+      {
+        "name": "EpicFlow",
+        "by": "Fischer et al.",
+        "objectType": "model",
+        "date": "2015-05-04",
+        "url": "https://arxiv.org/pdf/1504.06852v2#page=7",
+        "note": [
+          "表 2。Chairs 测试列的 EpicFlow 平均端点误差为 2.94 像素。",
+          "Table 2 gives an average endpoint error of 2.94 pixels for EpicFlow on the Chairs test split."
+        ],
+        "kind": "third"
       }
     ],
     "links": {
@@ -12963,10 +14738,35 @@ export default {
       "使用原始 FlyingChairs 文件对应的编号顺序，验证集按像素计算光流端点误差。FlyingChairs2 的目标和数据不同。",
       "Preserve the original pair ordering and compute per-pixel endpoint error on validation. FlyingChairs2 has different data and targets."
     ],
-    "accessUrl": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FlyingChairs.en.html"
+    "accessUrl": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FlyingChairs.en.html",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FlyingChairs/FlyingChairs_train_val.txt",
+    "maintenance": [
+      "逐行核对原版 22,872 个分区标记，训练 22,232、验证 640。按发布顺序匹配图像对。Flying Chairs 2 另带额外模态，应按对应文件取数。",
+      "All 22,872 original split markers resolve to 22,232 training and 640 validation pairs. Match the image pairs in release order. Flying Chairs 2 has additional modalities and separate files."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "划分标记与后续数据集",
+          "Split codes and follow-on dataset"
+        ],
+        "url": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FlyingChairs.en.html"
+      }
+    ]
   },
   "followbench": {
     "history": [
+      {
+        "date": "2024-08-06",
+        "url": "https://github.com/YJiangcm/FollowBench/commit/99475b82a0dde01621f1e883b35369ef12678438",
+        "change": [
+          "修订中文内容约束第 53 条和混合约束第 75 条的指令文本。混合约束另有同日提交。",
+          "Revised Chinese instructions at row 53 in content constraints and row 75 in mixed constraints. The latter has a separate same-day commit."
+        ]
+      },
       {
         "date": "2023-12-15",
         "change": [
@@ -12983,7 +14783,8 @@ export default {
       "Languages have separate files. Content constraints include 138 Chinese and 150 English records."
     ],
     "links": {
-      "data": "https://huggingface.co/datasets/YuxinJiang/FollowBench"
+      "data": "https://huggingface.co/datasets/YuxinJiang/FollowBench",
+      "update": "https://github.com/YJiangcm/FollowBench/commit/0d42cbc5bb6ce0c8a77b1632c6c2532b58a6e113"
     },
     "availability": [
       {
@@ -13023,8 +14824,8 @@ export default {
       }
     ],
     "accessNote": [
-      "区分规则和裁判模型两条路径。运行前固定约束级别、模型版本和检查次数。",
-      "Separate rule checks from model-based judging. Fix the constraint level, judge version and number of checks."
+      "GitHub 英文六个文件共 944 条，中文六个文件共 908 条，均按文件中的记录计。固定数据提交、约束级别、规则或裁判模型和检查次数。vLLM 支持仅涉及推理程序。",
+      "The six English files on GitHub contain 944 records and the six Chinese files 908. Pin the data commit, constraint level, rule or judge and number of checks. vLLM support concerns inference only."
     ],
     "accessUrl": "https://github.com/YJiangcm/FollowBench/blob/6278f4c1377b4eafab737267b8b21acd52ea0e52/README.md",
     "uses": [
@@ -13055,48 +14856,132 @@ export default {
       "kind": "repository",
       "ref": "6278f4c1377b4eafab737267b8b21acd52ea0e52",
       "url": "https://github.com/YJiangcm/FollowBench/tree/6278f4c1377b4eafab737267b8b21acd52ea0e52"
-    }
+    },
+    "status": "review",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://github.com/YJiangcm/FollowBench/commit/99475b82a0dde01621f1e883b35369ef12678438",
+    "maintenance": [
+      "复核两个发布渠道的 12 对约束文件。GitHub 在 2024-08-06 补全两条中文指令，托管副本仍是改前文本。英文示例文件的 200 条记录也只有 GitHub 文件含 answer 字段。请记录来源和提交号。",
+      "Compared 12 pairs of files. GitHub completed two Chinese instructions on 2024-08-06. The hosted copy retains the earlier text. Only GitHub supplies the answer field for all 200 English example records. Pin the channel and commit."
+    ],
+    "references": [
+      {
+        "label": [
+          "按语言选择输入和评测说明",
+          "Language inputs and evaluation guide"
+        ],
+        "url": "https://github.com/YJiangcm/FollowBench/blob/6278f4c1377b4eafab737267b8b21acd52ea0e52/README.md#L81-L89"
+      },
+      {
+        "label": [
+          "中文混合约束 · 补全第 75 条",
+          "Chinese mixed constraints · row 75 completion"
+        ],
+        "url": "https://github.com/YJiangcm/FollowBench/commit/c98bb6d574f3d978c70124fb3a310e196c4bf815"
+      },
+      {
+        "label": [
+          "Hugging Face · 中文内容",
+          "Chinese content · Hugging Face"
+        ],
+        "url": "https://huggingface.co/datasets/YuxinJiang/FollowBench/blob/03a0578946afb379ee8c0fa8061c9c65daa0f93a/data_zh/content_constraints.json"
+      },
+      {
+        "label": [
+          "Hugging Face · 中文混合",
+          "Chinese mixed · Hugging Face"
+        ],
+        "url": "https://huggingface.co/datasets/YuxinJiang/FollowBench/blob/03a0578946afb379ee8c0fa8061c9c65daa0f93a/data_zh/mixed_constraints.json"
+      },
+      {
+        "label": [
+          "Hugging Face · 英文示例",
+          "English example · Hugging Face"
+        ],
+        "url": "https://huggingface.co/datasets/YuxinJiang/FollowBench/blob/03a0578946afb379ee8c0fa8061c9c65daa0f93a/data_en/example_constraints.json"
+      },
+      {
+        "label": [
+          "GitHub · 英文示例文件",
+          "English example · GitHub"
+        ],
+        "url": "https://github.com/YJiangcm/FollowBench/blob/6278f4c1377b4eafab737267b8b21acd52ea0e52/data/example_constraints.json"
+      }
+    ]
   },
   "fquad": {
     "access": [
       "reference"
     ],
     "accessNote": [
-      "原论文公开了 1.0 的获取方式，原站当前无法下载。1.1 可查实验结果。CATIE-AQ 只分享提示模板，未附原始题库。",
-      "The 1.0 link in the paper is no longer available. Results for 1.1 remain public. CATIE-AQ shares prompt templates without the underlying data."
+      "当前只提供论文和结果导航。CATIE 分发的是模板，未附原题。1.0 验证成绩和 FrenchBench 生成任务不能当作 1.1 正式测试分。",
+      "Only papers and results are linked for use. CATIE distributes templates without the raw items. Neither 1.0 validation nor FrenchBench generation results establish 1.1 test scores."
     ],
-    "accessUrl": "https://huggingface.co/datasets/CATIE-AQ/fquad_fr_prompt_qa",
+    "accessUrl": "https://aclanthology.org/2020.findings-emnlp.107.pdf#page=9",
     "requirements": [
-      "复测需合法获得对应版本的法语篇章、问题和标注。1.1 全部可回答，2.0 增加无答案题，须单独评估拒答。",
-      "Obtain the corresponding French passages, questions and annotations with permission. All 1.1 items are answerable. Version 2.0 introduces unanswerable questions and requires a separate abstention evaluation."
+      "需获授权的对应版本法语篇章、问题和答案。1.1 采用抽取式问答，2.0 还需评价拒答，按各自协议计分。",
+      "Obtain authorized passages, questions and answers for the intended edition. Use extractive QA for 1.1. Version 2.0 also requires evaluating abstention."
     ],
     "availability": [
       {
         "scope": [
-          "1.0 与 1.1 · 论文及原始成绩",
-          "1.0 and 1.1 · paper and reported scores"
+          "1.0 训练与 1.1 开发 · 曾公开",
+          "1.0 training and 1.1 dev · previously released"
         ],
-        "source": "https://aclanthology.org/2020.findings-emnlp.107.pdf",
+        "source": "https://aclanthology.org/2020.findings-emnlp.107.pdf#page=9",
         "questions": "unknown",
         "answers": "unknown",
-        "results": "open",
         "note": [
-          "1.1 测试集含 5,594 道有答案题。旧项目页未能提供有效下载。",
-          "The 1.1 test set has 5,594 answerable questions. The old project link does not provide a working download."
+          "仅确认论文所述的历史开放范围。当前获取途径待核实。",
+          "Historical release is documented. Current access is unconfirmed."
         ]
       },
       {
         "scope": [
-          "2.0 · 扩展版实验",
-          "2.0 · extended evaluation"
+          "1.0 测试 · 2,189 题",
+          "1.0 test · 2,189 items"
         ],
-        "source": "https://arxiv.org/pdf/2109.13209v1#page=5",
+        "source": "https://huggingface.co/datasets/CATIE-AQ/frenchQA/blob/39b678ad23eef447fb6eda390b17388ae8457718/README.md#L87-L90",
+        "questions": "private",
+        "answers": "private",
+        "note": [
+          "CATIE 的数据表注明该分区未自由开放，公开的 FrenchQA 包未附原题。",
+          "CATIE identifies this split as not freely available. The public FrenchQA package omits FQuAD."
+        ]
+      },
+      {
+        "scope": [
+          "1.1 测试 · 5,594 道可回答题",
+          "1.1 test · 5,594 answerable items"
+        ],
+        "source": "https://aclanthology.org/2020.findings-emnlp.107.pdf#page=4",
+        "questions": "unknown",
+        "answers": "unknown",
+        "note": [
+          "论文表 2 记录分区规模。测试文件与答案的当前分发方式未核实。",
+          "Table 2 documents the split. Distribution of test inputs and labels remains unconfirmed."
+        ]
+      },
+      {
+        "scope": [
+          "1.1 测试 · 表 6 的原始成绩",
+          "1.1 test · original results in Table 6"
+        ],
+        "source": "https://aclanthology.org/2020.findings-emnlp.107.pdf#page=6",
+        "results": "open"
+      },
+      {
+        "scope": [
+          "2.0 扩展 · 正式论文表 1",
+          "2.0 extension · published Table 1"
+        ],
+        "source": "https://aclanthology.org/2022.lrec-1.237.pdf#page=4",
         "questions": "unknown",
         "answers": "unknown",
         "results": "open",
         "note": [
-          "表 1 的测试集增加 4,110 道无答案题。与 1.1 的分母不同。",
-          "Table 1 adds 4,110 unanswerable test questions. The denominator differs from 1.1."
+          "2.0 测试划分含 4,110 道无答案题，共 9,704 道。论文的合并训练实验另用 9,842 道开发题评估。",
+          "The 2.0 test split has 9,704 items including 4,110 unanswerable questions. The merged-training experiment evaluates on 9,842 development questions."
         ]
       }
     ],
@@ -13108,10 +14993,10 @@ export default {
     ],
     "status": "review",
     "maintenance": [
-      "原作者发表了 2.0 的分区和方法。原版题包分发状态仍待复核，未确认停更或禁止使用已授权副本。",
-      "The authors document 2.0 splits and methods. Original distribution still needs checking. No end-of-maintenance statement or ban on authorized copies was verified."
+      "原论文明确曾开放 1.0 训练集与 1.1 开发集。本次复查论文旧页返回 404，欧洲语言资源目录指向的专站连接中断。未核实新用户可用的原版分发或送评渠道。仍可查阅方法与实验结果。",
+      "The paper documents release of 1.0 training and 1.1 development data. The old paper link returned 404 and the portal listed by ELG closed the connection. Current original-data access and submissions for new users remain unverified. Methods and results are public."
     ],
-    "maintenanceUrl": "https://arxiv.org/pdf/2109.13209v1#page=5",
+    "maintenanceUrl": "https://aclanthology.org/2020.findings-emnlp.107.pdf#page=9",
     "references": [
       {
         "label": [
@@ -13133,6 +15018,48 @@ export default {
           "How FrenchBench uses FQuAD for generation"
         ],
         "url": "https://arxiv.org/pdf/2402.00786v5#page=12"
+      },
+      {
+        "label": [
+          "ILLUIN · 原版项目说明",
+          "ILLUIN · original project"
+        ],
+        "url": "https://www.illuin.tech/resources/fquad-french-question-answering-dataset"
+      },
+      {
+        "label": [
+          "ILLUIN · 含无答案题的扩展版",
+          "ILLUIN · extension with unanswerable items"
+        ],
+        "url": "https://www.illuin.tech/resources/fquad-2-0-french-question-answering"
+      },
+      {
+        "label": [
+          "欧洲语言资源目录 · 历史分发入口",
+          "European Language Grid · original portal listing"
+        ],
+        "url": "https://live.european-language-grid.eu/catalogue/corpus/5007"
+      },
+      {
+        "label": [
+          "FrenchQA 说明 · 公开包未含 FQuAD 原题",
+          "FrenchQA · FQuAD excluded from shared data"
+        ],
+        "url": "https://huggingface.co/datasets/CATIE-AQ/frenchQA/blob/39b678ad23eef447fb6eda390b17388ae8457718/README.md#L51-L54"
+      },
+      {
+        "label": [
+          "CATIE 公开的提示模板及分发限制",
+          "CATIE prompts and distribution limits"
+        ],
+        "url": "https://huggingface.co/datasets/CATIE-AQ/fquad_fr_prompt_qa/blob/cf1b331f843cbdbf83308079769ae3a1c9d037b6/README.md#L25-L31"
+      },
+      {
+        "label": [
+          "2.0 实验训练与评估如何划分",
+          "How the 2.0 experiment split training and evaluation"
+        ],
+        "url": "https://aclanthology.org/2022.lrec-1.237.pdf#page=3"
       }
     ],
     "uses": [
@@ -13148,6 +15075,48 @@ export default {
         ],
         "date": "2025-04-09",
         "version": "1.3B"
+      },
+      {
+        "name": "QAmembert",
+        "by": "CATIE-AQ",
+        "family": "QAmembert",
+        "objectType": "model",
+        "benchmarkVersion": "1.0 · validation",
+        "kind": "vendor",
+        "date": "2023-06-07",
+        "url": "https://huggingface.co/CATIE-AQ/QAmembert/blob/557f5983794055accafe54a81b34340cb9defeb7/README.md#L48-L57",
+        "note": [
+          "模型卡的 FQuaD 1.0 验证表。SQuAD v1 口径，精确匹配 53.98，F1 78.00。日期按包含结果的模型卡修订记录。",
+          "FQuaD 1.0 validation table using SQuAD v1 metrics. Exact match 53.98, F1 78.00. Dated by the model card revision containing these results."
+        ]
+      },
+      {
+        "name": "QAmembert-large",
+        "by": "CATIE-AQ",
+        "family": "QAmembert",
+        "objectType": "model",
+        "benchmarkVersion": "1.0 · validation",
+        "kind": "vendor",
+        "date": "2023-06-14",
+        "url": "https://huggingface.co/CATIE-AQ/QAmembert-large/blob/17450706885156137040f8854d3e65353b07bad2/README.md#L57-L66",
+        "note": [
+          "模型卡的 FQuaD 1.0 验证表。SQuAD v1 口径，精确匹配 55.95，F1 81.05。日期按包含结果的模型卡修订记录。",
+          "FQuaD 1.0 validation table using SQuAD v1 metrics. Exact match 55.95, F1 81.05. Dated by the model card revision containing these results."
+        ]
+      },
+      {
+        "name": "FrALBERT",
+        "by": "Qwant · Oralie Cattan & Christophe Servan",
+        "objectType": "model",
+        "date": "2021-09",
+        "url": "https://aclanthology.org/2021.ranlp-1.29.pdf#page=7",
+        "note": [
+          "论文第 4 页介绍团队开发的法语模型，第 5 页注明 FQuAD v1.0。表 3 报告开发集的 F1 和精确匹配率，区分基础训练、参数优化和增广。",
+          "The authors introduce their French model on page 4 and identify FQuAD v1.0 on page 5. Table 3 reports development F1 and exact match for baseline training, tuning and augmentation."
+        ],
+        "kind": "vendor",
+        "version": "base · Wikipedia 4 GB",
+        "benchmarkVersion": "FQuAD v1.0 · dev"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -13155,7 +15124,17 @@ export default {
       "kind": "paper",
       "ref": "2002.06071v2",
       "url": "https://arxiv.org/abs/2002.06071v2"
-    }
+    },
+    "maintenanceScope": "access",
+    "links": {
+      "docs": "https://www.illuin.tech/resources/fquad-french-question-answering-dataset"
+    },
+    "partition": "1.1 · dev / test",
+    "partitionUrl": "https://aclanthology.org/2020.findings-emnlp.107.pdf#page=4",
+    "partitionNote": [
+      "1.1 开发 5,668 题、测试 5,594 题，均可回答。不同版本和 FrenchBench 衍生任务请单列。",
+      "1.1 has 5,668 development and 5,594 test questions, all answerable. Keep other editions and FrenchBench derivatives separate."
+    ]
   },
   "freshqa": {
     "partition": "DEV 100 / TEST 500",
@@ -13166,10 +15145,10 @@ export default {
     ],
     "status": "review",
     "maintenance": [
-      "作者列出的数据版是 2026-04-21。已读取对应表格，尚未确认排期 5 月 11 日以后的新版。",
-      "The project lists the April 21, 2026 edition. Its linked sheet was checked. A later release after the scheduled May 11 update remains unconfirmed."
+      "作者列出 2026 年 4 月 21 日版，并计划 5 月 11 日更新。本次读取表格的 100 道开发题和 500 道测试题都有首个参考答案。未核实计划日期之后的新版本，时效题需另查答案有效期。",
+      "The authors list the April 21, 2026 edition and planned a May 11 update. The linked sheet had a first reference for each of 100 development and 500 test prompts. No later edition was confirmed. Check answer validity for time-sensitive items."
     ],
-    "maintenanceUrl": "https://github.com/freshllms/freshqa/blob/7d2d3683991916f3633e480548a6aa5c9a62e3db/README.md",
+    "maintenanceUrl": "https://github.com/freshllms/freshqa/blob/7d2d3683991916f3633e480548a6aa5c9a62e3db/README.md#L19-L25",
     "reviewedOn": "2026-12-16",
     "uses": [
       {
@@ -13261,7 +15240,17 @@ export default {
       "核对时效分类、答案截止日、判分模式与裁判调用成本。错前提问题应单独报告。",
       "Check temporal categories, answer cutoff, evaluation mode and judge costs. Report false-premise questions separately."
     ],
-    "accessUrl": "https://github.com/freshllms/freshqa/blob/7d2d3683991916f3633e480548a6aa5c9a62e3db/README.md"
+    "accessUrl": "https://github.com/freshllms/freshqa/blob/7d2d3683991916f3633e480548a6aa5c9a62e3db/README.md",
+    "maintenanceScope": "project",
+    "references": [
+      {
+        "label": [
+          "日期勘误与更新计划",
+          "Date correction and update plan"
+        ],
+        "url": "https://github.com/freshllms/freshqa/commit/7d2d3683991916f3633e480548a6aa5c9a62e3db"
+      }
+    ]
   },
   "gaia": {
     "snapshotRef": {
@@ -13467,7 +15456,30 @@ export default {
       "kind": "repository",
       "ref": "af4902f24d3ca90ebbb446dd9891a59e0f82725f",
       "url": "https://github.com/djghosh13/geneval/tree/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/README.md#L51-L54",
+    "maintenance": [
+      "官方明确区分 prompts 中的论文原题和按新随机种子采样的提示。原始协议为六个任务、553 条提示。GenEval 2 采用新题和 Soft-TIFA，结果不能直接混合。",
+      "The authors distinguish the paper prompts from newly seeded samples. The original covers six tasks and 553 prompts. GenEval 2 uses new prompts and Soft-TIFA. Keep the results separate."
+    ],
+    "references": [
+      {
+        "label": [
+          "原版的提示集和任务数量",
+          "Original prompts and task counts"
+        ],
+        "url": "https://arxiv.org/pdf/2310.11513v1#page=7"
+      },
+      {
+        "label": [
+          "相关项目 GenEval 2 · 800 条提示",
+          "Related GenEval 2 project · 800 prompts"
+        ],
+        "url": "https://github.com/facebookresearch/GenEval2"
+      }
+    ]
   },
   "geoqa": {
     "links": {
@@ -13492,6 +15504,13 @@ export default {
           "Path changes in the configuration"
         ],
         "url": "https://github.com/chen-judge/GeoQA/commit/e8ebd7efc2259dbb0bdc349ea7f21f2d3d89e868"
+      },
+      {
+        "label": [
+          "修正版测试路径",
+          "Corrected test path"
+        ],
+        "url": "https://github.com/chen-judge/GeoQA/blob/dcedb17c90e734cd842b225a47c56b75c67257b4/README.md#L34-L38"
       }
     ],
     "availability": [
@@ -13534,6 +15553,18 @@ export default {
           "p. 11 · Table 7 · GeoQA-full result for the model with 3.7K instruction examples."
         ],
         "date": "2025-01-20"
+      },
+      {
+        "name": "MCAN",
+        "by": "Sun Yat-sen University · MBZUAI",
+        "objectType": "model",
+        "date": "2022-01-11",
+        "url": "https://arxiv.org/pdf/2105.14517v3#page=7",
+        "note": [
+          "表 3。MCAN 是无需生成程序的对照，按全部题目统计的正确率为 39.5%。",
+          "Table 3. The MCAN baseline without program generation achieves 39.5% accuracy across all questions."
+        ],
+        "kind": "third"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -13541,7 +15572,14 @@ export default {
       "kind": "repository",
       "ref": "dcedb17c90e734cd842b225a47c56b75c67257b4",
       "url": "https://github.com/chen-judge/GeoQA/tree/dcedb17c90e734cd842b225a47c56b75c67257b4"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://github.com/chen-judge/GeoQA/blob/dcedb17c90e734cd842b225a47c56b75c67257b4/README.md#L6-L8",
+    "maintenance": [
+      "作者确认修正了部分标注并要求重新下载。官方评测命令指定 GeoQA3/test.pk。复测请记录文件版本，旧目录缓存需另行比对。",
+      "The authors confirmed annotation fixes and requested a fresh download. The evaluation command points to GeoQA3/test.pk. Record the data revision and check any cached older directory."
+    ]
   },
   "germanquad": {
     "snapshotRef": {
@@ -13902,7 +15940,30 @@ export default {
       "kind": "data",
       "ref": "83022cefff930aea54f654c0b282e74b9eeda5c6",
       "url": "https://huggingface.co/datasets/Idavidrein/gpqa/tree/83022cefff930aea54f654c0b282e74b9eeda5c6"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://arxiv.org/pdf/2311.12022v1#page=6",
+    "maintenance": [
+      "作者把高一致性的 198 道题列为 Diamond。请保留题目集合、选项顺序与工具条件。第三方 GPQA Diamond Clean 另行剔除九题，不能据此刷新原版题目或日期。",
+      "The authors define Diamond as 198 high-agreement questions. Record item selection, option order and tool access. The third-party GPQA Diamond Clean drops nine items and has a separate history."
+    ],
+    "references": [
+      {
+        "label": [
+          "第三方清理版 · 189 题",
+          "Third-party cleaned set · 189 questions"
+        ],
+        "url": "https://huggingface.co/datasets/adamallcock/gpqa-diamond-clean"
+      },
+      {
+        "label": [
+          "作者的获取途径与基线环境",
+          "Author access and baseline environment"
+        ],
+        "url": "https://github.com/idavidrein/gpqa/blob/56686c06f5e19865c153de0fdb11be3890014df7/README.md#L9-L17"
+      }
+    ]
   },
   "gqa": {
     "uses": [
@@ -14243,7 +16304,14 @@ export default {
       "kind": "repository",
       "ref": "7e5c67398d7fee013c37ec1d6afafa76f9836180",
       "url": "https://github.com/OpenMOSS/HalluQA/tree/7e5c67398d7fee013c37ec1d6afafa76f9836180"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/OpenMOSS/HalluQA/blob/7e5c67398d7fee013c37ec1d6afafa76f9836180/README.md#L7-L23",
+    "maintenance": [
+      "作者把选择题另存为 HalluQA_mc.json，并提供单独提示。自由回答按原任务及其裁判判分，即便题量相同也不能把两种结果混为一组。",
+      "The authors provide a separate HalluQA_mc.json file and prompt for multiple choice. Keep free responses and their judge separate even when sample counts coincide."
+    ]
   },
   "halueval": {
     "partition": "QA · Dialogue · Summarization · General",
@@ -14311,7 +16379,30 @@ export default {
       "kind": "repository",
       "ref": "b7253db3cdaa0ab2c382f92b26b390109174f77e",
       "url": "https://github.com/RUCAIBox/HaluEval/tree/b7253db3cdaa0ab2c382f92b26b390109174f77e"
-    }
+    },
+    "status": "review",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://github.com/RUCAIBox/HaluEval/blob/b7253db3cdaa0ab2c382f92b26b390109174f77e/README.md#L27-L39",
+    "maintenance": [
+      "说明将通用问答概述为 5K，但当前公开 general_data.json 逐行解析只有 4,507 条。作者也提示过个别人工标注可能有误。使用时按实际文件计数，抽取正例或幻觉回答需保留随机配置。",
+      "The release notes summarize general QA as 5K. The linked general_data.json parses to 4,507 records. A project member also warned of possible annotation mistakes. Count the file and record the sampling configuration."
+    ],
+    "references": [
+      {
+        "label": [
+          "实际核对的通用问答文件 · 4,507 行",
+          "Inspected general QA file · 4,507 rows"
+        ],
+        "url": "https://github.com/RUCAIBox/HaluEval/blob/b7253db3cdaa0ab2c382f92b26b390109174f77e/data/general_data.json"
+      },
+      {
+        "label": [
+          "项目成员回应人工标注问题",
+          "Project response on manual labels"
+        ],
+        "url": "https://github.com/RUCAIBox/HaluEval/issues/21#issuecomment-2019239771"
+      }
+    ]
   },
   "hans": {
     "uses": [
@@ -14383,7 +16474,34 @@ export default {
       "将三分类模型的中立和矛盾合并为非蕴含，按启发式分别核对两类准确率。",
       "Map neutral and contradiction to non-entailment. Inspect accuracy by heuristic and gold class."
     ],
-    "accessUrl": "https://github.com/tommccoy1/hans/blob/7299f6f657089ce06a0f98e7e81f8d0f5b7741ce/README.md"
+    "accessUrl": "https://github.com/tommccoy1/hans/blob/7299f6f657089ce06a0f98e7e81f8d0f5b7741ce/README.md",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/tommccoy1/hans/blob/7299f6f657089ce06a0f98e7e81f8d0f5b7741ce/README.md#L6-L23",
+    "maintenance": [
+      "作者指定 heuristics_evaluation_set.txt 为论文评测文件，另发用于增强的训练集。原协议只分蕴含和非蕴含，按启发式与子类分别核查错误。",
+      "The authors specify heuristics_evaluation_set.txt for evaluation and supply separate augmentation data. Report entailment and non-entailment by heuristic and subcase."
+    ],
+    "toolHistory": [
+      {
+        "tool": "JSONL",
+        "date": "2021-01-27",
+        "url": "https://github.com/tommccoy1/hans/commit/7299f6f657089ce06a0f98e7e81f8d0f5b7741ce",
+        "change": [
+          "提供训练和评测的 JSONL 导出。逐行解析后，30,000 条评测记录的全部字段均与制表符文件一致。",
+          "Added JSONL exports. Parsed records match the tab-separated evaluation file on all fields for all 30,000 rows."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": [
+          "JSONL 评测文件",
+          "Evaluation JSONL"
+        ],
+        "url": "https://github.com/tommccoy1/hans/blob/7299f6f657089ce06a0f98e7e81f8d0f5b7741ce/heuristics_evaluation_set.jsonl"
+      }
+    ]
   },
   "hatexplain": {
     "region": [
@@ -14431,7 +16549,38 @@ export default {
       "按官方 ID 列表关联原文件，分类使用多数票。另行说明解释片段的合并和评价规则。",
       "Join the raw file by the official post IDs. Use majority voting for classification and report the rules for combining and evaluating rationales separately."
     ],
-    "accessUrl": "https://github.com/hate-alert/HateXplain/blob/01d742279dac941981f53806154481c0e15ee686/Data/post_id_divisions.json"
+    "accessUrl": "https://github.com/hate-alert/HateXplain/blob/01d742279dac941981f53806154481c0e15ee686/Data/post_id_divisions.json",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/hate-alert/HateXplain/blob/01d742279dac941981f53806154481c0e15ee686/Data/post_id_divisions.json",
+    "maintenance": [
+      "20,148 条原始记录里，官方划分共含 19,229 个不同编号。未纳入的 919 条均为三位标注者判断各异，没有多数票。按作者 ID 清单取样，避免将这些记录算入分类分母。",
+      "Of 20,148 raw records, 19,229 distinct IDs appear in the official splits. All 919 remaining records have three different annotator votes and no majority. Use the official ID lists for the classification denominator."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "原始标注投票与理由",
+          "Original annotation votes and rationales"
+        ],
+        "url": "https://github.com/hate-alert/HateXplain/blob/01d742279dac941981f53806154481c0e15ee686/Data/dataset.json"
+      }
+    ],
+    "uses": [
+      {
+        "name": "SMARTER",
+        "by": "University of Maryland · Huy Nghiem et al.",
+        "objectType": "model",
+        "date": "2026-07",
+        "url": "https://aclanthology.org/2026.acl-long.1584.pdf#page=5",
+        "note": [
+          "作者比较自增强前后的毒性分类 F1，按模型和标注样本量区分结果。这里仅记录 HateXplain 实验。",
+          "The authors compare toxicity-classification F1 before and after self-augmentation by model and labeled sample budget. This entry concerns the HateXplain experiments."
+        ],
+        "kind": "vendor"
+      }
+    ]
   },
   "healthbench": {
     "partition": "HealthBench · Hard · Consensus",
@@ -14541,10 +16690,33 @@ export default {
       "partial"
     ],
     "accessNote": [
-      "按验证集标签核对四选一结果。原代码入口需复核，引用前另查数据的许可和上游限制。",
-      "Score the four choices on validation. The original code link needs review. Check the data terms and upstream restrictions before reuse."
+      "原仓库访问受限。验证集标有四选一答案，测试标签未公开。采用或再分发前需另行核对适用许可。",
+      "Original repository access is restricted. Validation has four-choice labels. Test keys are withheld. Check applicable permissions before use or redistribution."
     ],
-    "accessUrl": "https://huggingface.co/datasets/Rowan/hellaswag/tree/218ec52e09a7e7462a5400043bb9a69a41d06b76"
+    "accessUrl": "https://huggingface.co/datasets/Rowan/hellaswag/tree/218ec52e09a7e7462a5400043bb9a69a41d06b76",
+    "status": "review",
+    "maintenanceScope": "access",
+    "maintenanceUrl": "https://github.com/github/dmca/blob/master/2026/09/2026-09-14-wikihow.md",
+    "maintenance": [
+      "GitHub 公告列出原仓库，该入口本次返回 451。作者的数据卡仍列出验证和测试分区。使用前请核对上游权利与使用条款，原代码是否恢复需另行确认。",
+      "The GitHub notice lists the original repository, which returned 451. The author’s card still lists validation and test splits. Check upstream rights and terms before use. Restoration of the original code is unconfirmed."
+    ],
+    "references": [
+      {
+        "label": [
+          "项目原始入口与任务说明",
+          "Project links and task description"
+        ],
+        "url": "https://rowanzellers.com/hellaswag/"
+      },
+      {
+        "label": [
+          "数据卡中的分区规模",
+          "Split sizes in the data card"
+        ],
+        "url": "https://huggingface.co/datasets/Rowan/hellaswag/blob/218ec52e09a7e7462a5400043bb9a69a41d06b76/README.md#L32-L37"
+      }
+    ]
   },
   "hellobench": {
     "partition": "main_data",
@@ -14595,12 +16767,12 @@ export default {
       "评审脚本调整了检查表判分提示中的严格程度要求，同时开放各任务数据和评分处理文件。",
       "The judge prompt changed its strictness instruction for checklist scoring. Per-task data and scoring utilities were also released."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "裁判提示发生过修改，可能影响逐条评分。未找到此后的固定发布周期。",
-      "An edit to the judge instructions can affect checklist scores. A subsequent release cadence is unconfirmed."
+      "项目说明明确发布论文的完整测试数据和代码。原评测为 647 条、五类任务，分项检查表与裁判提示需和数据一起锁定。不能由此推定后续裁判结果一致。",
+      "The project explicitly releases the complete paper test data and code. Pin the checklists and judge prompts with the original 647 items across five tasks. Later judges can yield different scores."
     ],
-    "maintenanceUrl": "https://github.com/Quehry/HelloBench/commit/92c7d469230b5b6b6ee1bfc1ea2ce49cb9125b57",
+    "maintenanceUrl": "https://github.com/Quehry/HelloBench/blob/d403282968b0a61a4963a73c631d3fc1318f17d7/README.md#L1-L7",
     "uses": [
       {
         "name": "ArenaRL",
@@ -14641,7 +16813,24 @@ export default {
       "kind": "repository",
       "ref": "d403282968b0a61a4963a73c631d3fc1318f17d7",
       "url": "https://github.com/Quehry/HelloBench/tree/d403282968b0a61a4963a73c631d3fc1318f17d7"
-    }
+    },
+    "maintenanceScope": "split",
+    "references": [
+      {
+        "label": [
+          "原始测项数与五类任务",
+          "Original item count and five task families"
+        ],
+        "url": "https://arxiv.org/pdf/2409.16191v1#page=2"
+      },
+      {
+        "label": [
+          "配套检查表和人工评价工具",
+          "Checklists and human evaluation tools"
+        ],
+        "url": "https://github.com/Quehry/HelloBench/blob/d403282968b0a61a4963a73c631d3fc1318f17d7/README.md#L61-L65"
+      }
+    ]
   },
   "helm": {
     "snapshotRef": {
@@ -15174,7 +17363,35 @@ export default {
           "Repository linked by the official downloader"
         ],
         "url": "https://github.com/hpatches/hpatches-benchmark/blob/e0c993c7756d26129fef47f752f79e4cfe6681aa/download.sh"
+      },
+      {
+        "label": [
+          "Python 划分文件",
+          "Python splits"
+        ],
+        "url": "https://github.com/hpatches/hpatches-benchmark/blob/e0c993c7756d26129fef47f752f79e4cfe6681aa/python/utils/splits.json"
+      },
+      {
+        "label": [
+          "MATLAB 划分文件",
+          "MATLAB splits"
+        ],
+        "url": "https://github.com/hpatches/hpatches-benchmark/blob/e0c993c7756d26129fef47f752f79e4cfe6681aa/matlab/data/splits.json"
+      },
+      {
+        "label": [
+          "各划分的训练与测试条件",
+          "Training and testing by split"
+        ],
+        "url": "https://github.com/hpatches/hpatches-benchmark/blob/e0c993c7756d26129fef47f752f79e4cfe6681aa/docs/splits.md#L4-L27"
       }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/hpatches/hpatches-benchmark/blob/e0c993c7756d26129fef47f752f79e4cfe6681aa/tasks/splits/splits.json",
+    "maintenance": [
+      "比对项目任务目录、Python 和 MATLAB 的三份划分文件，字节完全一致。a、b、c 每组训练 76、测试 40。illum 测试 57，view 测试 59，full 测试 116。对照时请注明划分名。",
+      "The task, Python and MATLAB split files are byte-identical. Splits a, b and c each contain 76 training and 40 test sequences. Test counts are 57 for illum, 59 for view and 116 for full. Report the split name."
     ]
   },
   "hps-v2": {
@@ -15241,7 +17458,7 @@ export default {
       {
         "name": "Simple Baseline 3D",
         "by": "Martinez et al.",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/1705.03098v2#page=5",
         "objectType": "model",
         "note": [
@@ -15250,6 +17467,30 @@ export default {
         ],
         "date": "2017-08-04",
         "benchmarkVersion": "Protocol 1"
+      },
+      {
+        "name": "MotionBERT",
+        "by": "Wentao Zhu et al.",
+        "objectType": "model",
+        "date": "2023-08-14",
+        "url": "https://arxiv.org/pdf/2210.06551v5#page=6",
+        "note": [
+          "Human3.6M 关节误差按二维关键点输入分列。检测器预测和真值输入的设置不同。",
+          "Human3.6M joint errors are separated by 2D keypoint input. Detector predictions and ground-truth inputs use different configurations."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "VideoPose3D",
+        "by": "Guanhua Zhu et al.",
+        "objectType": "model",
+        "date": "2026-12-05",
+        "url": "https://arxiv.org/pdf/2612.08494v1#page=15",
+        "note": [
+          "表 8。研究者用自己的虚拟相机增强重训模型，Human3.6M 域内单元格的 N-MPJPE 为 39.0 毫米。只统计 12 个肢体关节。",
+          "Table 8. With the team’s virtual camera augmentation, the Human3.6M in-domain cell reports 39.0 mm N-MPJPE for 12 limb joints."
+        ],
+        "kind": "third"
       }
     ],
     "links": {
@@ -15270,6 +17511,13 @@ export default {
           "Co-authors and affiliations"
         ],
         "url": "https://vision.imar.ro/human3.6m/pami-h36m.pdf"
+      },
+      {
+        "label": [
+          "动作子集和专项挑战公告",
+          "Selected actions and challenge announcements"
+        ],
+        "url": "https://vision.imar.ro/human3.6m/news.php"
       }
     ],
     "snapshotRef": {
@@ -15328,7 +17576,15 @@ export default {
       "免费许可限学术用途，需要学术邮箱申请。注明测试主体、动作、相机、刚性对齐和距离单位。未核实当前在线送评状态。",
       "Free use is limited to academic requests from an academic address. Record subjects, actions, cameras, alignment and distance units. Live submission status is unverified."
     ],
-    "accessUrl": "https://vision.imar.ro/human3.6m/eula.php"
+    "accessUrl": "https://vision.imar.ro/human3.6m/eula.php",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://vision.imar.ro/human3.6m/description.php",
+    "maintenance": [
+      "原协议将 7 名参与者用于训练及验证，4 名用于保留测试。2017 年的指定动作子集和 2018 年的挑战另有范围。申请前查看官网对学术使用和申请邮箱的要求。",
+      "The original protocol reserves four people for testing and seven for training and validation. The 2017 action subset and 2018 challenge have different scopes. Check the academic-use and email requirements before applying."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "humaneval": {
     "partition": "HumanEval.jsonl.gz",
@@ -15405,27 +17661,60 @@ export default {
       "kind": "repository",
       "ref": "4f8b1d34ffe4f6440b4ed5a14af16b22699e8546",
       "url": "https://github.com/google-research/google-research/blob/4f8b1d34ffe4f6440b4ed5a14af16b22699e8546/instruction_following_eval/data/input_data.jsonl"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/google-research/google-research/blob/4f8b1d34ffe4f6440b4ed5a14af16b22699e8546/instruction_following_eval/README.md#L16-L30",
+    "maintenance": [
+      "作者指定 input_data.jsonl 和逐条匹配的 prompt、response 字段。原集有 541 条提示。2026 年 7 月的类型检查注释未改变通过条件，仍按四种统计口径区分结果。",
+      "The authors specify input_data.jsonl with matching prompt and response fields for 541 prompts. July 2026 typing annotations did not change pass conditions. Keep all four reporting variants separate."
+    ],
+    "references": [
+      {
+        "label": [
+          "已比对 · 类型检查注释",
+          "Reviewed type-checking annotations"
+        ],
+        "url": "https://github.com/google-research/google-research/commit/e6890f85757dd84e27ca6df2dd30651dafad28e0"
+      }
+    ]
   },
   "illusionbench": {
     "links": {
       "data": "https://huggingface.co/datasets/MingZhangSJTU/IllusionBench"
     },
     "partition": "Image_properties",
-    "partitionUrl": "https://huggingface.co/datasets/MingZhangSJTU/IllusionBench",
+    "partitionUrl": "https://huggingface.co/datasets/MingZhangSJTU/IllusionBench/blob/8ee046d8acfb968c1a6a564f231396bc0c4039ae/Image_properties.json",
     "partitionNote": [
-      "图像属性文件含 1,041 条图像记录，每图附一组问答。",
-      "1,041 image records carry visual attributes and per-image QA groups."
+      "标注文件有 5,577 题，选择题 3,364 道、判断题 2,213 道，均有答案字段。图像匹配范围见分区。",
+      "The annotation file contains 5,577 questions with answers, including 3,364 selection and 2,213 true/false questions. Image coverage is listed separately."
     ],
     "availability": [
       {
         "scope": [
-          "图像和问答分组",
-          "Images and QA groups"
+          "同名图像 · 997 张、5,357 题",
+          "Matched names · 997 images, 5,357 questions"
         ],
-        "source": "https://huggingface.co/datasets/MingZhangSJTU/IllusionBench",
+        "source": "https://huggingface.co/datasets/MingZhangSJTU/IllusionBench/blob/8ee046d8acfb968c1a6a564f231396bc0c4039ae/IllusionDataset.zip",
         "questions": "open",
-        "answers": "open"
+        "answers": "open",
+        "note": [
+          "按清单核对，未逐图解码。题目和答案在单独的标注文件中。",
+          "Name-level audit without image decoding. Questions and answers are in the separate annotation file."
+        ]
+      },
+      {
+        "scope": [
+          "另 44 条图像标注 · 220 题",
+          "44 unmatched annotations · 220 questions"
+        ],
+        "source": "https://huggingface.co/datasets/MingZhangSJTU/IllusionBench/blob/8ee046d8acfb968c1a6a564f231396bc0c4039ae/Image_properties.json",
+        "questions": "partial",
+        "answers": "open",
+        "note": [
+          "标注含问题及答案，原图未按名找到。",
+          "Text and answers are present but no same-name images were found."
+        ]
       },
       {
         "scope": [
@@ -15452,6 +17741,20 @@ export default {
           "Closed-model inference entry point"
         ],
         "url": "https://github.com/mingZhang614/IllusionBench/blob/1be698f65be3f1bb9548e27a464015792e97c148/Closed_inference.py"
+      },
+      {
+        "label": [
+          "作者图像压缩包 · 核对文件清单",
+          "Authors’ ZIP · archive manifest"
+        ],
+        "url": "https://huggingface.co/datasets/MingZhangSJTU/IllusionBench/blob/8ee046d8acfb968c1a6a564f231396bc0c4039ae/IllusionDataset.zip"
+      },
+      {
+        "label": [
+          "使用者反馈 · 44 个文件名未匹配",
+          "User report · 44 unmatched names"
+        ],
+        "url": "https://github.com/mingZhang614/IllusionBench/issues/1"
       }
     ],
     "region": [
@@ -15466,7 +17769,39 @@ export default {
       "kind": "repository",
       "ref": "1be698f65be3f1bb9548e27a464015792e97c148",
       "url": "https://github.com/mingZhang614/IllusionBench/tree/1be698f65be3f1bb9548e27a464015792e97c148"
-    }
+    },
+    "status": "review",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://huggingface.co/datasets/MingZhangSJTU/IllusionBench/blob/8ee046d8acfb968c1a6a564f231396bc0c4039ae/Image_properties.json",
+    "maintenance": [
+      "逐名比对 1,041 条图像标注和压缩包目录中的 1,008 个 PNG，997 个同名。44 个标注文件名未匹配，涉及 220 道题。另有 11 个 PNG 未匹配标注。问题单 #1 也报告了这个缺口。",
+      "Matched 997 names between 1,041 annotated images and 1,008 PNGs in the archive directory. 44 annotation names covering 220 questions lack a matching image. Another 11 PNGs lack matching annotations. Issue #1 reports the gap as well."
+    ],
+    "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "VISTA",
+        "by": "Qihuang Zhong et al. · Wuhan University, University of Sydney, NTU",
+        "objectType": "model",
+        "date": "2026-05-12",
+        "url": "https://arxiv.org/pdf/2605.11931v1#page=8",
+        "note": [
+          "图 5。作者使用 VQA-Rad 自训练一轮，在五类错觉图上比较微调后的 Qwen2.5-VL-3B。未指定下载快照。",
+          "Figure 5. After one self-training round on VQA-Rad, the authors compare tuned Qwen2.5-VL-3B models across five illusion categories. No download snapshot is specified."
+        ],
+        "kind": "vendor",
+        "version": "Qwen2.5-VL-3B"
+      }
+    ],
+    "access": [
+      "self",
+      "partial"
+    ],
+    "accessUrl": "https://huggingface.co/datasets/MingZhangSJTU/IllusionBench/blob/8ee046d8acfb968c1a6a564f231396bc0c4039ae/IllusionDataset.zip",
+    "accessNote": [
+      "自测前按 image_name 与解压文件名取交集，排除压缩包内的 macOS 元数据。缺图记录涉及 B 类 1 张、D 类 24 张、E 类 19 张。请单列实际分母。",
+      "Intersect image_name with extracted basenames, excluding macOS metadata. Missing matches cover 1 B, 24 D and 19 E images. State the evaluated denominator."
+    ]
   },
   "imagereward": {
     "uses": [
@@ -15547,11 +17882,19 @@ export default {
       "kind": "repository",
       "ref": "78f8051059b34fef8e0032ccb40561c23a2ddbbb",
       "url": "https://github.com/zai-org/ImageReward/tree/78f8051059b34fef8e0032ccb40561c23a2ddbbb"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/zai-org/ImageRewardDB/blob/c493721e19e296eb615420036f2a2eed08412bb4/README.md#L35-L39",
+    "maintenance": [
+      "项目明确所有训练规模共用验证和测试分区。测试分区有 466 条提示，验证分区有 412 条。复测偏好排序时锁定相同配对，评分模型权重另记。",
+      "The project explicitly retains the same validation and test splits across training sizes. Test has 466 prompts and validation has 412. Pin comparison pairs and record reward model weights separately."
+    ]
   },
   "imgedit": {
     "links": {
-      "data": "https://github.com/PKU-YuanGroup/ImgEdit/tree/b79848168744c8db8389086d01fe3def1758aa45/Benchmark"
+      "data": "https://github.com/PKU-YuanGroup/ImgEdit/tree/b79848168744c8db8389086d01fe3def1758aa45/Benchmark",
+      "update": "https://github.com/PKU-YuanGroup/ImgEdit/commit/b3eb8e74d7cd1fd0ce5341eaf9254744a8ab4c0b"
     },
     "partition": "Basic · UGE · Multiturn",
     "partitionUrl": "https://github.com/PKU-YuanGroup/ImgEdit/tree/b79848168744c8db8389086d01fe3def1758aa45/Benchmark",
@@ -15647,6 +17990,28 @@ export default {
           "p. 26 · Table 6 · Gemini 3.1 Pro Preview judge, separate ImgEdit and GEdit rows"
         ],
         "date": "2026-09-29"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/PKU-YuanGroup/ImgEdit/blob/b79848168744c8db8389086d01fe3def1758aa45/README.md#L40-L45",
+    "maintenance": [
+      "官方分为基础、高难单轮和多轮三套任务。基础题中的编辑类型和提示词有过修正。请按对应的元数据文件报告成绩，数据制作流程的修改另计。",
+      "The authors define basic, challenging single-turn and multi-turn suites. Basic task categories and prompts were revised. Record the metadata file and distinguish dataset construction from scoring."
+    ],
+    "reviewedOn": "2026-12-16",
+    "updated": "2025-06-16",
+    "change": [
+      "Basic 评测文件修改 94 处编辑类型和 57 处提示词，涉及类型名称、对象描述和字符修正。",
+      "The Basic evaluation file changed 94 edit-type fields and 57 prompts, including category names, object descriptions and character fixes."
+    ],
+    "references": [
+      {
+        "label": [
+          "另列 · 图像制作流程的模块补充",
+          "Separate module addition for data preparation"
+        ],
+        "url": "https://github.com/PKU-YuanGroup/ImgEdit/commit/86788e8ca39a773898c07068beae494627f87a41"
       }
     ]
   },
@@ -15970,6 +18335,23 @@ export default {
         ],
         "source": "https://arxiv.org/abs/2310.04928",
         "results": "open"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/fajri91/IndoMMLU/blob/b8f3988c59ed0e3734a5cc1313d343dbc3f94973/README_EN.md#L33-L36",
+    "maintenance": [
+      "作者明确论文使用 GitHub 版本。核对 CSV 的 14,981 个不同题号，75 条为少样本示例、14,906 条计分。按 is_for_fewshot 划分，并保留 kunci 列。托管清洗版需单列。",
+      "The authors identify GitHub as the paper edition. Its 14,981 distinct IDs separate into 75 demonstrations and 14,906 scored items using is_for_fewshot. Keep the kunci key. Report the hosted cleaned edition separately."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "论文原始 CSV · 可直接读取",
+          "Original CSV for direct use"
+        ],
+        "url": "https://github.com/fajri91/IndoMMLU/blob/b8f3988c59ed0e3734a5cc1313d343dbc3f94973/data/indoMMLU.csv"
       }
     ]
   },
@@ -16318,7 +18700,28 @@ export default {
       "在对应的独立容器中复原初始环境。保持最大交互轮次与反馈规则，按任务验证结果。",
       "Restore the initial state in the matching isolated container. Keep turn limits and feedback rules fixed and check task outcomes."
     ],
-    "accessUrl": "https://github.com/princeton-nlp/intercode/blob/c3e46d827cfc9d4c704ec078f7abf9f41e3191d8/README.md"
+    "accessUrl": "https://github.com/princeton-nlp/intercode/blob/c3e46d827cfc9d4c704ec078f7abf9f41e3191d8/README.md",
+    "status": "fixed",
+    "maintenanceScope": "tool",
+    "maintenanceUrl": "https://github.com/princeton-nlp/intercode/blob/c3e46d827cfc9d4c704ec078f7abf9f41e3191d8/CHANGELOG.md#L5-L13",
+    "maintenance": [
+      "变更日志将仓库任务的交互支持归入 1.0.2，环境和任务分开记录。复测锁定软件版本、容器、起始状态与步数上限，另行核对各任务的数据文件。",
+      "The changelog ties support for repository interaction to release 1.0.2. Pin the software, container, starting state and step limit. Verify each task file separately from this environment release."
+    ],
+    "uses": [
+      {
+        "name": "StateFlow",
+        "by": "Penn State · MathGPTPro · Microsoft Research",
+        "objectType": "agent",
+        "date": "2024-09-14",
+        "url": "https://arxiv.org/pdf/2403.11322v5#page=6",
+        "note": [
+          "COLM 论文表 1 和表 2。使用 GPT-3.5、GPT-4 分别测交互式 SQL 与 Bash，报告成功率和成本。未指定 InterCode 的软件发行号。",
+          "COLM Tables 1 and 2. Evaluates interactive SQL and Bash with GPT-3.5 and GPT-4, reporting success and cost. The InterCode software release is unspecified."
+        ],
+        "kind": "vendor"
+      }
+    ]
   },
   "jaquad": {
     "snapshotRef": {
@@ -16358,6 +18761,40 @@ export default {
         ],
         "source": "https://arxiv.org/abs/2202.01764",
         "results": "open"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://huggingface.co/datasets/SkelterLabsInc/JaQuAD/blob/05600ff310a0970823e70f82f428893b85c71ffe/README.md#L117-L127",
+    "maintenance": [
+      "四份开发文件均标为 JaQuAD-version-0.1.0，3,939 个不同问题均附答案。作者将 4,009 道正式测试题另列为未公开。加载脚本兼容性不改变原始 JSON 的可读性。",
+      "All four dev files identify JaQuAD-version-0.1.0. Each of 3,939 distinct questions has answers. The authors list 4,009 test questions as unreleased. Raw JSON files can be read directly without the legacy loader."
+    ],
+    "reviewedOn": "2026-12-16",
+    "version": "JaQuAD-version-0.1.0",
+    "versionNote": [
+      "本次只核对四个公开开发文件的 version 字段，不推断隐藏测试文件版本。",
+      "Read from the version field in each public dev file. The hidden test version is not inferred."
+    ],
+    "versionUrl": "https://huggingface.co/datasets/SkelterLabsInc/JaQuAD/blob/05600ff310a0970823e70f82f428893b85c71ffe/data/dev/jaquad_dev_0000.json",
+    "accessNote": [
+      "可按 SQuAD 格式直接读取四个开发 JSON，保持原段落与答案偏移。测试集的分数和可用条件需另核。",
+      "Use the four SQuAD-style dev JSON files directly. Keep passage text and answer offsets intact. Verify formal test scoring separately."
+    ],
+    "accessUrl": "https://huggingface.co/datasets/SkelterLabsInc/JaQuAD/tree/05600ff310a0970823e70f82f428893b85c71ffe/data/dev",
+    "uses": [
+      {
+        "name": "BERT-base Japanese · JaQuAD",
+        "by": "Skelter Labs",
+        "objectType": "model",
+        "date": "2022-02-04",
+        "url": "https://huggingface.co/SkelterLabsInc/bert-base-japanese-jaquad/blob/7bd5402cab37743c5c989e0773e92cf8089a8c5a/README.md#L26-L35",
+        "note": [
+          "作者发布的问答检查点。开发集与测试集的 EM 和 F1 分列。测试集 F1 为 78.92。",
+          "The authors’ QA checkpoint reports EM and F1 separately for development and test, with a test F1 of 78.92."
+        ],
+        "kind": "vendor",
+        "version": "SkelterLabsInc/bert-base-japanese-jaquad"
       }
     ]
   },
@@ -16456,12 +18893,44 @@ export default {
       "LLM-jp 的任务读取逻辑跳过空图像，影响文档输入准备。题库修订日仍未披露。",
       "The LLM-jp task loader now skips null images, affecting document input preparation. The data revision date is undisclosed."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "可查到 LLM-jp 评测实现的修复。题库由另一团队发布，维护计划未核实。",
-      "A fix is documented in the LLM-jp evaluation implementation. The separate data publisher has no verified maintenance schedule."
+      "核对作者标注，验证 1,134 条对应 550 个 PDF 文件名，测试 1,176 条对应 551 个，文件名没有跨分区重叠。评测工具由 LLM-jp 另行维护，运行前核对 PDF 访问条件。",
+      "Author annotations map 1,134 validation items to 550 PDF names and 1,176 test items to 551. No PDF filename overlaps. LLM-jp maintains a separate evaluator. Confirm source document rights before running."
     ],
-    "maintenanceUrl": "https://github.com/llm-jp/llm-jp-eval-mm"
+    "maintenanceUrl": "https://github.com/mizuumi/JDocQA/tree/e65c6c7d4a3ac869b48641eb94ed1f8b0ddf886a/dataset/annotation_files",
+    "maintenanceScope": "split",
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "作者指定的评测工具",
+          "Evaluation tool identified by the authors"
+        ],
+        "url": "https://github.com/mizuumi/JDocQA/blob/e65c6c7d4a3ac869b48641eb94ed1f8b0ddf886a/README.md#L7-L14"
+      },
+      {
+        "label": [
+          "标注许可与原文档范围",
+          "Annotation license and original document scope"
+        ],
+        "url": "https://github.com/mizuumi/JDocQA/blob/e65c6c7d4a3ac869b48641eb94ed1f8b0ddf886a/README.md#L31-L33"
+      }
+    ],
+    "uses": [
+      {
+        "name": "AdaDocVQA",
+        "by": "Haoxuan Li · Wei Song et al.",
+        "objectType": "model",
+        "date": "2025-08-19",
+        "url": "https://arxiv.org/pdf/2508.13606v1#page=6",
+        "note": [
+          "表 1。作者以 Qwen2.5-VL-72B 运行文档问答框架，分别报告日语判断、事实、数值题的表现。",
+          "Table 1. The authors run their document QA framework with Qwen2.5-VL-72B and report Japanese yes/no, fact and numeric questions separately."
+        ],
+        "kind": "vendor"
+      }
+    ]
   },
   "kitti": {
     "snapshotRef": {
@@ -16786,7 +19255,46 @@ export default {
       "按表头读取 question、answer 和 A–D。不同学科的辅助列顺序不完全一致，分开报告按题和按学科平均的准确率。",
       "Read question, answer and A–D by column name. Auxiliary columns vary in order. Distinguish question-weighted and subject-averaged accuracy."
     ],
-    "accessUrl": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU/tree/d61b3f19e552c576bf5960dd24289763edc36a88/data"
+    "accessUrl": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU/tree/d61b3f19e552c576bf5960dd24289763edc36a88/data",
+    "status": "review",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU/tree/d61b3f19e552c576bf5960dd24289763edc36a88/data",
+    "maintenance": [
+      "逐行核对 45 个测试 CSV，共 35,030 题均有答案编号。34 道题的四个选项中有重复文本，其中 13 道四项完全相同。请保留原题数，若另报清理结果请说明排除规则。",
+      "All 35,030 test rows across 45 CSVs have answer indices. 34 rows repeat at least one option verbatim, including 13 with four identical options. Keep the original denominator and document any separate cleaned evaluation."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "重复选项示例 · 航空工程测试文件",
+          "Repeated options · aviation engineering test file"
+        ],
+        "url": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU/blob/d61b3f19e552c576bf5960dd24289763edc36a88/data/Aviation-Engineering-and-Maintenance-test.csv"
+      },
+      {
+        "label": [
+          "原始分区统计",
+          "Published split counts"
+        ],
+        "url": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU/blob/d61b3f19e552c576bf5960dd24289763edc36a88/README.md#L397-L405"
+      },
+      {
+        "label": [
+          "韩国史测试文件更名",
+          "Korean history test rename"
+        ],
+        "url": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU/commit/398929e50ece9de2ea63a8f3b8a72835090936eb"
+      }
+    ],
+    "updated": "2024-01-01",
+    "change": [
+      "测试目录由 43 个学科扩为 45 个，增加数学和韩国史。随后韩国史文件名由下划线改为连字符。",
+      "The test directory expanded from 43 subjects to 45 with math and Korean history. The latter filename later changed from an underscore to a hyphen."
+    ],
+    "links": {
+      "update": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU/commit/c0a94477a610659e75da8bf6ad3470792a2b7ada"
+    }
   },
   "kobest": {
     "snapshotRef": {
@@ -17022,7 +19530,7 @@ export default {
       {
         "name": "PraNet",
         "by": "Fan et al.",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/2006.11392v4#page=6",
         "objectType": "model",
         "note": [
@@ -17030,6 +19538,30 @@ export default {
           "Table 1 reports mean Dice 0.898 and mean IoU 0.840 on the Kvasir-SEG split. CVC-612 is a separate evaluation."
         ],
         "date": "2020-07-03"
+      },
+      {
+        "name": "SFA",
+        "by": "Fan et al.",
+        "objectType": "model",
+        "date": "2020-07-03",
+        "url": "https://arxiv.org/pdf/2006.11392v4#page=6",
+        "note": [
+          "表 1。第 5 页说明按已发布代码的默认设置生成分割结果，Kvasir-SEG 测试部分的平均 Dice 为 0.723。",
+          "Table 1 reports a mean Dice of 0.723 on the Kvasir-SEG test subset. Page 5 specifies the released code and default settings."
+        ],
+        "kind": "third"
+      },
+      {
+        "name": "PVTAdpNet",
+        "by": "Arshia Yousefi Nezhad et al.",
+        "objectType": "model",
+        "date": "2025-09-28",
+        "url": "https://arxiv.org/pdf/2509.23751v1#page=10",
+        "note": [
+          "表 5。训练和测试均取自 Kvasir-SEG 的相应分区。跨库迁移另计。",
+          "Table 5 draws training and test images from the corresponding parts of Kvasir-SEG. Cross-dataset transfer is separate."
+        ],
+        "kind": "vendor"
       }
     ],
     "snapshotRef": {
@@ -17069,7 +19601,24 @@ export default {
       "固定训练划分、阈值、缩放和掩码插值。检查许可证后再使用图像。",
       "Pin split IDs, threshold, resizing and mask interpolation. Review image licensing before use."
     ],
-    "accessUrl": "https://datasets.simula.no/kvasir-seg/"
+    "accessUrl": "https://datasets.simula.no/kvasir-seg/",
+    "status": "fixed",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://datasets.simula.no/downloads/kvasir-seg.zip",
+    "maintenance": [
+      "重新下载官方包，SHA-256 与已收录快照一致。图像与掩码各 1,000 个文件，逐一同名配对，两组内均无字节完全相同的文件。页面更新时间未说明标注变化。",
+      "The current official download matches the recorded SHA-256. All 1,000 images pair with same-name masks. Each set has 1,000 distinct file hashes. The page timestamp does not identify annotation changes."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "Simula · 数据集与独立下载说明",
+          "Simula · dataset and separate downloads"
+        ],
+        "url": "https://datasets.simula.no/kvasir-seg/"
+      }
+    ]
   },
   "l-eval": {
     "snapshotRef": {
@@ -17286,7 +19835,24 @@ export default {
       "kind": "paper",
       "ref": "1506.05865v4",
       "url": "https://arxiv.org/abs/1506.05865v4"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://arxiv.org/pdf/1506.05865v4#page=3",
+    "maintenance": [
+      "作者从独立的 Part III 取人工评分为 3、4、5 的样本作为测试集。按表中 227、301、197 相加共 725 对。全部 1,106 对对应另一分母，获取仍需申请。",
+      "The authors use human scores 3, 4 and 5 in the independent Part III as their test set. The reported counts of 227, 301 and 197 sum to 725 pairs. All 1,106 pairs give a different denominator. Access still requires a request."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "分区依据 · Part III",
+          "Partition evidence · Part III"
+        ],
+        "url": "https://arxiv.org/pdf/1506.05865v4#page=3"
+      }
+    ]
   },
   "legalbench": {
     "snapshotRef": {
@@ -18043,10 +20609,10 @@ export default {
   "locomo": {
     "status": "review",
     "maintenance": [
-      "作者于 2026-02-17 回应数据质量问题。修订和标准化模型裁判提示仍在讨论，不能据此认定新版已发布。",
-      "On 2026-02-17 the authors discussed quality issues and a possible standardized judge prompt. The proposed revision has not been confirmed as a release."
+      "逐题比对 LoCoMo-10 的 1,986 组证据与对话轮次，有 9 题的引用无法直接匹配。仅规范分隔符和数字写法后，6 题可定位，3 题仍无法定位。作者尚未确认修正，未改动原始标注。",
+      "Across 1,986 LoCoMo-10 questions, nine had evidence IDs without direct turn matches. Separating joined IDs and normalizing number formats located six, leaving three unresolved. No author fix was confirmed. Original annotations were retained."
     ],
-    "maintenanceUrl": "https://github.com/snap-research/locomo/issues/23#issuecomment-3916421856",
+    "maintenanceUrl": "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json",
     "reviewedOn": "2026-12-16",
     "uses": [
       {
@@ -18135,6 +20701,23 @@ export default {
     "change": [
       "作者更新问答实现，改用解包后的 locomo10.json 分发数据。",
       "The authors revised the QA implementation and switched distribution to the unpacked locomo10.json."
+    ],
+    "maintenanceScope": "data",
+    "references": [
+      {
+        "label": [
+          "作者对质量问题和后续计划的答复",
+          "Author on quality reports and future plans"
+        ],
+        "url": "https://github.com/snap-research/locomo/issues/23#issuecomment-3916421856"
+      },
+      {
+        "label": [
+          "社区报告 · conv-42 的两处引用",
+          "Community report on two references in conv-42"
+        ],
+        "url": "https://github.com/snap-research/locomo/issues/45"
+      }
     ]
   },
   "logiqa": {
@@ -18220,7 +20803,23 @@ export default {
       "kind": "repository",
       "ref": "ff6c4cbca47627b3ac2da94a29fa28204a167b41",
       "url": "https://github.com/lgw863/LogiQA-dataset/tree/ff6c4cbca47627b3ac2da94a29fa28204a167b41"
-    }
+    },
+    "status": "replaced",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://github.com/csitfun/logiqa2.0/blob/955e1d3df6c59d9bfb44d9913da1e1a27ec14e18/README.md#L22-L29",
+    "maintenance": [
+      "LogiQA 2.0 明确沿用原项目并增加考试材料及自然语言推断任务。本条保留原始 8,678 题的划分，其中验证和测试各 651 题。新版任务另行比较。",
+      "LogiQA 2.0 extends the original with new exam material and a natural language inference task. This entry retains the 8,678 original questions with 651 each for validation and test. Compare the newer tasks separately."
+    ],
+    "references": [
+      {
+        "label": [
+          "原始分区、语种和文件格式",
+          "Original splits, languages and file format"
+        ],
+        "url": "https://github.com/lgw863/LogiQA-dataset/blob/ff6c4cbca47627b3ac2da94a29fa28204a167b41/README.md#L1-L6"
+      }
+    ]
   },
   "longbench": {
     "snapshotRef": {
@@ -18298,6 +20897,13 @@ export default {
           "Length scoring script"
         ],
         "url": "https://github.com/THUDM/LongWriter/blob/447539b356a8b09760b51eca876e19b6fc1f2dd7/evaluation/eval_length.py"
+      },
+      {
+        "label": [
+          "写作质量与长度的两个评分入口",
+          "Separate writing quality and length scorers"
+        ],
+        "url": "https://github.com/THUDM/LongWriter/blob/447539b356a8b09760b51eca876e19b6fc1f2dd7/README.md#L77-L82"
       }
     ],
     "uses": [
@@ -18340,7 +20946,14 @@ export default {
       "kind": "repository",
       "ref": "447539b356a8b09760b51eca876e19b6fc1f2dd7",
       "url": "https://github.com/THUDM/LongWriter/tree/447539b356a8b09760b51eca876e19b6fc1f2dd7"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://arxiv.org/pdf/2408.07055v1#page=5",
+    "maintenance": [
+      "LongBench-Write 的评测集合为中文和英文写作提示各 60 条。官方为该集合提供质量和长度两个评分程序。训练集扩充及 LongWrite-Ruler 的测量结果另计。",
+      "LongBench-Write specifies 60 writing prompts in each of Chinese and English. The authors provide quality and length scorers for this collection. Training corpus additions and LongWrite-Ruler are separate."
+    ]
   },
   "longfact": {
     "snapshotRef": {
@@ -18397,13 +21010,21 @@ export default {
         ],
         "url": "https://github.com/google-deepmind/long-form-factuality/blob/9d27158d198ced0a9d8271a80147cae580614601/longfact/README.md"
       }
-    ]
+    ],
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/google-deepmind/long-form-factuality/blob/9d27158d198ced0a9d8271a80147cae580614601/longfact/README.md#L10-L16",
+    "maintenance": [
+      "原提示集分 Concepts 与 Objects，两组各覆盖 38 个相同主题，每个主题 30 条提示。复测可固定 2,280 条输入。SAFE 实时搜索和裁判输出会变化，请另记检索时间和配置。",
+      "Concepts and Objects each span the same 38 topics with 30 prompts per topic. Pin the 2,280 inputs. SAFE uses live search and a judge whose outputs can change. Record retrieval time and configuration separately."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "longmemeval": {
     "status": "review",
     "maintenance": [
-      "维护者确认 51a45a95 的历史轮次 has_answer 标记不完整，并计划修复。另有答案更正仍待发布核实，评估记忆检索时需锁定数据文件。",
-      "The maintainer acknowledged missing has_answer labels for earlier turns of 51a45a95. A separate answer correction awaits release confirmation. Pin the file for retrieval evaluation."
+      "维护者确认 51a45a95 的部分历史轮次缺失 has_answer 标记，尚未核实修订文件。后续 LongMemEval-V2 聚焦智能体轨迹，不能据其发布推定本版清理集已更正。",
+      "The maintainer confirmed missing has_answer flags in the history for 51a45a95. A corrected file is unconfirmed. The subsequent LongMemEval-V2 concerns agent trajectories and does not establish a fix to the cleaned chat set."
     ],
     "maintenanceUrl": "https://github.com/xiaowu0162/LongMemEval/issues/22#issuecomment-3682999784",
     "references": [
@@ -18427,6 +21048,20 @@ export default {
           "Cleanup notes and subsequent V2 announcement"
         ],
         "url": "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/README.md"
+      },
+      {
+        "label": [
+          "本次逐项检查的 Oracle 文件",
+          "Oracle file checked for this report"
+        ],
+        "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json"
+      },
+      {
+        "label": [
+          "清理版与 V2 的不同适用范围",
+          "Cleaned release and V2 scope"
+        ],
+        "url": "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/README.md#L12-L17"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -18515,15 +21150,16 @@ export default {
       }
     ],
     "accessNote": [
-      "检索指标与回答判分分开报告。回答评测须记录裁判，Oracle 不能用于估计端到端记忆检索效果。",
-      "Separate retrieval from answer scoring. Record the judge. Oracle does not measure end-to-end memory retrieval."
+      "核对清理版 Oracle 文件，51a45a95 仅有一个轮次标为含答案。给定证据会话只能验证问答，不能用于估计检索召回。",
+      "In the cleaned Oracle file, only one turn for 51a45a95 is marked as containing the answer. Given evidence sessions support QA evaluation but cannot measure retrieval recall."
     ],
     "accessUrl": "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_retrieval_metrics.py",
     "updated": "2025-09-19",
     "change": [
       "清理会影响答案正确性的会话历史，发布带 cleaned 标记的 S 和 M 文件。",
       "Released cleaned S and M files after removing history interference with answer correctness."
-    ]
+    ],
+    "maintenanceScope": "data"
   },
   "lrs2": {
     "uses": [
@@ -18615,6 +21251,13 @@ export default {
           "Task metrics and local tokenization"
         ],
         "url": "https://github.com/infinigence/LVEval/blob/63e7ae939bd347c76b2cdb1cebfb216faca26897/metrics.py"
+      },
+      {
+        "label": [
+          "五档问答配对及子集说明",
+          "Paired questions across five lengths and subset notes"
+        ],
+        "url": "https://huggingface.co/datasets/Infinigence/LVEval/blob/86a3b0e6f2266281d481bcb46a0bda5b511cffb0/README.md#L30-L43"
       }
     ],
     "links": {
@@ -18693,6 +21336,13 @@ export default {
         ],
         "date": "2024-09-10"
       }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/infinigence/LVEval/blob/63e7ae939bd347c76b2cdb1cebfb216faca26897/README.md#L9-L15",
+    "maintenance": [
+      "作者明确规定五个长度档复用相同问答对，改变上下文内容。比较长度影响时要对齐子任务和题目，保留分词与截断记录。",
+      "The five official length levels reuse the same question–answer pairs while varying the context. Compare matched items within a task and record tokenization and truncation."
     ]
   },
   "m2met": {
@@ -18890,6 +21540,23 @@ export default {
         ],
         "date": "2026-10-20"
       }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://arxiv.org/pdf/2203.16844v1#page=2",
+    "maintenance": [
+      "语料原始方案指定训练 150 小时、开发 10 小时、测试 20 小时。测试含 43 段对话。请将这组转写评测与关键词检索、比赛另发的测试集分开。",
+      "The corpus specifies 150 training hours, 10 development hours and 20 test hours. The test split contains 43 conversations. Keep transcription results distinct from keyword spotting and separate challenge tests."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "原始开发集和测试集的 CER 口径",
+          "CER on original development and test splits"
+        ],
+        "url": "https://github.com/MagicHub-io/MagicData-RAMC/blob/3f945d23f3707fd2a7972f6730ebc5053d5f15bb/README.md#L98-L102"
+      }
     ]
   },
   "masakhaner-sw": {
@@ -19040,6 +21707,22 @@ export default {
           "Somali train, development and test files were revised and a religion category was added."
         ],
         "url": "https://github.com/masakhane-io/masakhane-news/commit/efc4c118e8f25c2d44a8066e7e69a54a079afb6c"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/masakhane-io/masakhane-news/blob/819be052e79e0a600e0ed4a7356594681cb5c4f3/README.md#L31-L55",
+    "maintenance": [
+      "作者逐种语言公布训练、验证、测试分区和条数。原文件中的 dev 对应 validation。复用时核对修正后的测试路径，保留语言和标题或全文设置。",
+      "The authors publish split sizes by language and map the original dev files to validation. Check the corrected test path and retain language and headline or full-text settings."
+    ],
+    "references": [
+      {
+        "label": [
+          "新闻分区的构建原则",
+          "News partition design"
+        ],
+        "url": "https://arxiv.org/pdf/2304.09972v2#page=4"
       }
     ]
   },
@@ -19333,7 +22016,8 @@ export default {
       "url": "https://github.com/math-QA/math-qa.github.io/tree/11edac12c0f27cf176400732a0b6cfed2f9e2d69"
     },
     "links": {
-      "data": "https://github.com/math-qa/math-qa.github.io/blob/11edac12c0f27cf176400732a0b6cfed2f9e2d69/data/MathQA.zip"
+      "data": "https://github.com/math-qa/math-qa.github.io/blob/11edac12c0f27cf176400732a0b6cfed2f9e2d69/data/MathQA.zip",
+      "update": "https://github.com/math-QA/math-qa.github.io/commit/11edac12c0f27cf176400732a0b6cfed2f9e2d69"
     },
     "partition": "dev · test · challenge_test",
     "partitionUrl": "https://github.com/math-qa/math-qa.github.io/blob/11edac12c0f27cf176400732a0b6cfed2f9e2d69/data/MathQA.zip",
@@ -19370,10 +22054,38 @@ export default {
       }
     ],
     "accessNote": [
-      "保留选项顺序和操作符词表。挑战分区单列，分开检查答案和程序序列。",
-      "Keep option order and the operation vocabulary. Report the challenge split separately and distinguish answer accuracy from program accuracy."
+      "6 月包的训练集为 29,837 题。逐项对齐后，普通测试的共有题正确选项不变，128 条 linear_formula 字符串不同。字符串差异不说明计算结果一定变化。挑战题请另计。",
+      "June training has 29,837 items. Correct choices match for aligned standard test questions, but 128 linear_formula strings differ. String changes alone do not establish numerical changes. Score challenge separately."
     ],
-    "accessUrl": "https://github.com/math-qa/math-qa.github.io/blob/11edac12c0f27cf176400732a0b6cfed2f9e2d69/data/MathQA.zip"
+    "accessUrl": "https://github.com/math-qa/math-qa.github.io/blob/11edac12c0f27cf176400732a0b6cfed2f9e2d69/data/MathQA.zip",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/math-qa/math-qa.github.io/blob/11edac12c0f27cf176400732a0b6cfed2f9e2d69/data/MathQA.zip",
+    "maintenance": [
+      "官方压缩包分别给出 dev.json、test.json 和 challenge_test.json，并配套常量和操作符表。普通测试 2,985 题，挑战测试 604 题。两组结果需单独报告。",
+      "The official archive separates dev.json, test.json and challenge_test.json and includes constant and operation lists. Report the 2,985 regular and 604 challenge test items separately."
+    ],
+    "references": [
+      {
+        "label": [
+          "MathQA 项目与数据下载说明",
+          "MathQA project and data download"
+        ],
+        "url": "https://math-qa.github.io/"
+      },
+      {
+        "label": [
+          "2019-04-04 · 较早的压缩包",
+          "2019-04-04 · earlier archive"
+        ],
+        "url": "https://github.com/math-QA/math-qa.github.io/blob/a77c765e6cad2f320b228e23313914e05b2e786b/MathQA.zip"
+      }
+    ],
+    "updated": "2019-06-02",
+    "change": [
+      "6 月包比 4 月包多一份 604 题的挑战测试。普通测试由 2,983 增至 2,985 题，开发集由 4,470 增至 4,475 题。按原题和选项对齐的 2,983 道测试题中，129 条的 annotated_formula 有变化。",
+      "The June archive adds a 604-item challenge test. Standard test grew from 2,983 to 2,985 and development from 4,470 to 4,475. Among 2,983 test rows aligned by question and options, 129 annotated_formula strings changed."
+    ]
   },
   "mathverse": {
     "partition": "testmini · testmini_text_only",
@@ -19429,6 +22141,13 @@ export default {
           "Both input files"
         ],
         "url": "https://github.com/ZrrSkywalker/MathVerse/tree/937b090597aeafb8e82b35d310a4bc5b9e2ea29d/data"
+      },
+      {
+        "label": [
+          "指定工具及公开分区发布说明",
+          "Supported toolkit and public subset"
+        ],
+        "url": "https://github.com/ZrrSkywalker/MathVerse/blob/937b090597aeafb8e82b35d310a4bc5b9e2ea29d/README.md#L24-L27"
       }
     ],
     "accessNote": [
@@ -19464,7 +22183,25 @@ export default {
       "kind": "repository",
       "ref": "937b090597aeafb8e82b35d310a4bc5b9e2ea29d",
       "url": "https://github.com/ZrrSkywalker/MathVerse/tree/937b090597aeafb8e82b35d310a4bc5b9e2ea29d"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/AI4Math/MathVerse/blob/3bc86196678bad115a923d2851c6821dbe235939/README.md#L10-L18",
+    "maintenance": [
+      "作者分别列出 testmini 和 testmini_text_only。相同题目可有多种视觉和文字配置，比较时保留 problem_version。论文描述的完整测试量不适合作为小分区的分母。",
+      "The authors list testmini and testmini_text_only separately. Keep problem_version to distinguish visual and text conditions. Use the selected partition size rather than the full paper test count."
+    ],
+    "toolHistory": [
+      {
+        "date": "2026-11-20",
+        "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval/commit/f8cfd08c7b625577e11696252ae511bde039ba91",
+        "tool": "lmms-eval",
+        "change": [
+          "修复裁判客户端服务地址的解析。自定义端点需检查工具版本。",
+          "Fixes how the judge client resolves its base URL. Check the toolkit revision for custom endpoints."
+        ]
+      }
+    ]
   },
   "mathvision": {
     "history": [
@@ -19913,6 +22650,13 @@ export default {
           "The BigBio copy switched to Parquet on 2026-09-04. Changes to the original questions or answers are unconfirmed."
         ],
         "url": "https://huggingface.co/datasets/bigbio/med_qa/commit/484a6c066fe8e75c83edea0c88b5169316714fcd"
+      },
+      {
+        "label": [
+          "三地考试、四选项变体与教材范围",
+          "Three exam sources, four-option variants and textbooks"
+        ],
+        "url": "https://github.com/jind11/MedQA/blob/27b02f66aac217933c9648a06f82e9f720377925/README.md#L17-L23"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -19966,7 +22710,25 @@ export default {
       "BigBio 分区保留答案。按同一配置比对答案文本或选项下标，不能合并不同选项数的准确率。",
       "BigBio retains answers. Match text or option indices within the same configuration and keep accuracies for different option counts separate."
     ],
-    "accessUrl": "https://huggingface.co/datasets/bigbio/med_qa/tree/484a6c066fe8e75c83edea0c88b5169316714fcd"
+    "accessUrl": "https://huggingface.co/datasets/bigbio/med_qa/tree/484a6c066fe8e75c83edea0c88b5169316714fcd",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://arxiv.org/pdf/2009.13081v1#page=3",
+    "maintenance": [
+      "论文明确按题目划分训练、开发和测试。美国与中国大陆的数据另有四选项版本，应和原始选项集分别统计。BigBio 的格式迁移没有提供原始试题修订的证据。",
+      "The paper defines train, development and test splits by question. US and mainland China data also have four-option variants. Report those separately. The BigBio format change does not establish an exam revision."
+    ],
+    "toolHistory": [
+      {
+        "date": "2026-09-04",
+        "url": "https://huggingface.co/datasets/bigbio/med_qa/commit/484a6c066fe8e75c83edea0c88b5169316714fcd",
+        "tool": "BigBio",
+        "change": [
+          "托管副本将各语言和选项配置转换为 Parquet。",
+          "The hosted copy converted language and choice configurations to Parquet."
+        ]
+      }
+    ]
   },
   "melting-pot": {
     "uses": [
@@ -20255,6 +23017,38 @@ export default {
           "2025 artifact hosting change and split instructions"
         ],
         "url": "https://github.com/OSU-NLP-Group/Mind2Web/blob/33bd95caeee7bba22dd08ecc935845e15c5e5dc7/README.md"
+      },
+      {
+        "label": [
+          "作者对测试集旧地址失效的回复",
+          "Author response to a broken test link"
+        ],
+        "url": "https://github.com/OSU-NLP-Group/Mind2Web/issues/69#issuecomment-3419891703"
+      },
+      {
+        "label": [
+          "分发迁移与后续项目",
+          "Distribution move and follow-ups"
+        ],
+        "url": "https://github.com/OSU-NLP-Group/Mind2Web/blob/33bd95caeee7bba22dd08ecc935845e15c5e5dc7/README.md#L7-L13"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://arxiv.org/pdf/2306.06070v3#page=7",
+    "maintenance": [
+      "原版分同站新任务、跨网站和跨领域三种测试，共 1,341 项。跨领域按论文的 912 项读取。作者已将测试包与候选排名迁到 Hugging Face。在线与多模态后续项目单列。",
+      "The original three test splits cover 1,341 tasks. Use the paper’s 912 for cross-domain tasks. The authors migrated test data and ranking scores to Hugging Face. Track online and multimodal editions separately."
+    ],
+    "toolHistory": [
+      {
+        "date": "2025-10-19",
+        "url": "https://huggingface.co/datasets/osunlp/Mind2Web/commit/17ece8eb89862368edc0cc806acee6fca5163474",
+        "tool": "Hugging Face",
+        "change": [
+          "作者迁移 test.zip 与候选排序文件。未披露题目或判分变化。",
+          "Authors moved test.zip and candidate scores. No question or grading change was specified."
+        ]
       }
     ]
   },
@@ -20392,6 +23186,34 @@ export default {
           "MLE-bench Lite was added on 2025-01-06 for low-complexity tasks only. This record uses split75."
         ],
         "url": "https://github.com/openai/mle-bench/commit/d0f60ad0d3b2287469ac3c8ac9767330c928c980"
+      },
+      {
+        "label": [
+          "官方暂停接收成绩公告",
+          "Official pause on submissions"
+        ],
+        "url": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md#L5-L6"
+      },
+      {
+        "label": [
+          "历史成绩、配置与运行时长",
+          "Historical results, configurations and time limits"
+        ],
+        "url": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md#L8-L18"
+      },
+      {
+        "label": [
+          "作者的评测有效性提示 · 2026-12-09",
+          "Evaluation integrity guidance · 2026-12-09"
+        ],
+        "url": "https://github.com/openai/mle-bench/commit/3f3a50b15ed3a7362562dd3153bae373dde8f4d5"
+      },
+      {
+        "label": [
+          "Famou-Agent 送评代码可得性更正",
+          "Correction to submitted Famou-Agent code availability"
+        ],
+        "url": "https://github.com/openai/mle-bench/pull/137"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -20427,8 +23249,7 @@ export default {
         ],
         "source": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md",
         "questions": "apply",
-        "answers": "apply",
-        "submit": "closed"
+        "answers": "apply"
       },
       {
         "scope": [
@@ -20438,6 +23259,15 @@ export default {
         "source": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/grade.py",
         "scorer": "open",
         "code": "open"
+      },
+      {
+        "scope": [
+          "官方榜单 · 2026-04-24 起",
+          "Official board · from 2026-04-24"
+        ],
+        "source": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md#L5-L6",
+        "submit": "paused",
+        "results": "open"
       },
       {
         "scope": [
@@ -20456,7 +23286,7 @@ export default {
     "access": [
       "self",
       "apply",
-      "closed"
+      "paused"
     ],
     "updated": "2024-11-28",
     "change": [
@@ -20476,7 +23306,141 @@ export default {
         ],
         "date": "2026-04-30",
         "version": "Post-Mitigation"
+      },
+      {
+        "name": "MLEvolve",
+        "by": "Shanghai AI Laboratory · InternAgent",
+        "url": "https://github.com/openai/mle-bench/pull/120",
+        "note": [
+          "提交 #120，2 月 26 日合并。Gemini-3-Pro-Preview，12 小时预算。",
+          "Submission #120, merged February 26. Gemini-3-Pro-Preview with a 12-hour budget."
+        ],
+        "objectType": "agent",
+        "kind": "submission",
+        "date": "2026-02-14"
+      },
+      {
+        "name": "Famou-Agent",
+        "by": "Baidu",
+        "url": "https://github.com/openai/mle-bench/pull/123",
+        "note": [
+          "提交 #123，3 月 19 日合并。Gemini-3-Pro-Preview，每次 24 小时，共三轮。主办方随后更正了送评代码的可得性。",
+          "Submission #123, merged March 19. Three 24-hour runs with Gemini-3-Pro-Preview. The organizer later corrected the code availability flag."
+        ],
+        "objectType": "agent",
+        "kind": "submission",
+        "version": "2.0",
+        "date": "2026-02-23"
+      },
+      {
+        "name": "AIBuildAI",
+        "by": "AIBuildAI",
+        "url": "https://github.com/openai/mle-bench/pull/126",
+        "note": [
+          "提交 #126，3 月 18 日合并。Claude Opus 4.6，24 小时，三个独立种子。",
+          "Submission #126, merged March 18. Three independent seeds with Claude Opus 4.6 and a 24-hour budget."
+        ],
+        "objectType": "agent",
+        "kind": "submission",
+        "date": "2026-03-06"
+      },
+      {
+        "name": "MARS",
+        "by": "Google · Cloud AI Research",
+        "url": "https://github.com/openai/mle-bench/pull/121",
+        "note": [
+          "联合提交 #121，3 月 17 日合并。三次独立运行，Gemini-3-Pro-Preview，24 小时。原榜标注日期 2026-01-25。",
+          "Joint submission #121, merged March 17. Three independent 24-hour runs with Gemini-3-Pro-Preview. The board lists 2026-01-25."
+        ],
+        "objectType": "agent",
+        "kind": "submission",
+        "family": "MARS",
+        "date": "2026-02-17"
+      },
+      {
+        "name": "MARS+",
+        "by": "Google · Cloud AI Research",
+        "url": "https://github.com/openai/mle-bench/pull/121",
+        "note": [
+          "联合提交 #121，3 月 17 日合并。三次独立运行，Gemini-3-Pro-Preview，24 小时。原榜标注日期 2026-02-17。",
+          "Joint submission #121, merged March 17. Three independent 24-hour runs with Gemini-3-Pro-Preview. The board lists 2026-02-17."
+        ],
+        "objectType": "agent",
+        "kind": "submission",
+        "family": "MARS",
+        "date": "2026-02-17"
+      },
+      {
+        "name": "MLEvolve",
+        "by": "Shanghai AI Laboratory · East China Normal University",
+        "url": "https://arxiv.org/pdf/2606.06473v2#page=10",
+        "note": [
+          "修订稿第 9–10 页表 1。75 项任务，三个种子，12 小时，Gemini-3.1-Pro-preview。与 2 月送评使用的模型不同。",
+          "Revision 2, pp. 9–10, Table 1. 75 tasks, three seeds, 12 hours and Gemini-3.1-Pro-preview. The February submission used a different model."
+        ],
+        "objectType": "agent",
+        "kind": "vendor",
+        "date": "2026-10-22"
+      },
+      {
+        "name": "MLExpert",
+        "by": "Shanghai AI Laboratory · InternAgent",
+        "url": "https://github.com/InternScience/MLEvolve/blob/652b3896d340120c6029d8c4dbe9eb56208f8da6/README.md#L16-L16",
+        "note": [
+          "项目发布说明。只报告 MLE-Bench Lite 分区的获牌率。",
+          "Release note reporting medal rate on MLE-Bench Lite only."
+        ],
+        "objectType": "agent",
+        "kind": "vendor",
+        "date": "2026-10-15",
+        "version": "35B MoE"
+      },
+      {
+        "name": "AIBuildAI",
+        "by": "AIBuildAI",
+        "url": "https://github.com/aibuildai/AI-Build-AI/blob/5a0f19b4b98b216a25b84a2e07c9c8020c3b2b9b/README.md#L25-L25",
+        "note": [
+          "开发方在 4 月 27 日发布 2.0 的自测结果。该日期晚于榜单暂停送评公告，单列于此前正式提交之外。",
+          "April 27 developer release for 2.0. It postdates the pause on new submissions and is separate from the earlier formal submission."
+        ],
+        "objectType": "agent",
+        "kind": "vendor",
+        "version": "Agent 2.0",
+        "date": "2026-04-27"
+      },
+      {
+        "name": "MARS",
+        "by": "Google · Cloud AI Research",
+        "url": "https://arxiv.org/pdf/2602.02660v3#page=8",
+        "note": [
+          "论文第三版第 8 页表 2。分列两个智能体配置，按三次独立运行报告均值与标准误。",
+          "Paper v3, p. 8, Table 2 presents both agent configurations separately with means and standard errors across three runs."
+        ],
+        "objectType": "agent",
+        "kind": "vendor",
+        "date": "2026-05-19",
+        "family": "MARS"
+      },
+      {
+        "name": "MARS+",
+        "by": "Google · Cloud AI Research",
+        "url": "https://arxiv.org/pdf/2602.02660v3#page=8",
+        "note": [
+          "论文第三版第 8 页表 2。分列两个智能体配置，按三次独立运行报告均值与标准误。",
+          "Paper v3, p. 8, Table 2 presents both agent configurations separately with means and standard errors across three runs."
+        ],
+        "objectType": "agent",
+        "kind": "vendor",
+        "date": "2026-05-19",
+        "family": "MARS"
       }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md#L232-L241",
+    "maintenance": [
+      "作者为保留历史成绩的可比性，将部分竞赛的修复推迟到计划中的 v2。复用 v1 请一并披露已知问题和 75 项竞赛范围。自测需遵守各项竞赛规则。官方榜从 2026-04-24 起暂停收新成绩。",
+      "The authors deferred fixes to a planned v2 to preserve historical comparisons. Disclose the known issues and the 75-competition scope when reusing v1. Follow each competition’s terms. The official board paused new submissions on 2026-04-24."
     ]
   },
   "mlqa": {
@@ -20556,6 +23520,68 @@ export default {
     "partitionNote": [
       "法、德、西、俄、土耳其语各自做同语摘要。BERT-Gen 的评估使用 UNILM ROUGE，其他模型使用 rouge 0.3.1。",
       "Evaluate monolingual summaries separately in French, German, Spanish, Russian and Turkish. BERT-Gen used UNILM ROUGE and other models used rouge 0.3.1."
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://gitlab.lip6.fr/scialom/mlsum_data/-/tree/master/MLSUM",
+    "maintenance": [
+      "作者托管目录保留五语各三份 JSONL。逐个抽查 15 个文件开头均返回 JSON 记录。土耳其语文件前缀为 tu。旧加载脚本仍可查，纸面复现还需固定 ROUGE 版本。",
+      "The authors host three JSONL files per language. All 15 file headers returned JSON records. The Turkish prefix is tu. The legacy loader documents filenames. Also pin the ROUGE implementation used for each experiment."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "原脚本 · 语种和数据路径",
+          "Loader · languages and data root"
+        ],
+        "url": "https://huggingface.co/datasets/reciTAL/mlsum/blob/0f8114e036015f81e877e8a1950ce2713d7afe8d/mlsum.py#L23-L24"
+      },
+      {
+        "label": [
+          "原脚本 · 训练、验证和测试文件名",
+          "Loader · training, validation and test files"
+        ],
+        "url": "https://huggingface.co/datasets/reciTAL/mlsum/blob/0f8114e036015f81e877e8a1950ce2713d7afe8d/mlsum.py#L69-L74"
+      },
+      {
+        "label": [
+          "作者许可限制 · 非商业研究",
+          "Authors’ restriction to noncommercial research"
+        ],
+        "url": "https://github.com/ThomasScialom/MLSUM/blob/6d60781621bbec2f72373aef42450440887b6590/README.md#L3-L8"
+      }
+    ],
+    "accessUrl": "https://gitlab.lip6.fr/scialom/mlsum_data/-/tree/master/MLSUM",
+    "links": {
+      "docs": "https://gitlab.lip6.fr/scialom/mlsum_data/-/tree/master/MLSUM"
+    },
+    "access": [
+      "self",
+      "offline"
+    ],
+    "availability": [
+      {
+        "scope": [
+          "五语文章与摘要 · 非商业研究",
+          "Articles and summaries in five languages · noncommercial research"
+        ],
+        "questions": "open",
+        "answers": "open",
+        "source": "https://gitlab.lip6.fr/scialom/mlsum_data/-/tree/master/MLSUM"
+      },
+      {
+        "scope": [
+          "俄语复现及准备代码",
+          "Russian replication and data preparation"
+        ],
+        "code": "open",
+        "source": "https://github.com/ThomasScialom/MLSUM"
+      }
+    ],
+    "accessNote": [
+      "仅限非商业研究。旧 Google Drive 链接本次返回 404。可在 GitLab 下载各语种分区，解压后离线处理。仅抽查开头，未下载完整语料。",
+      "Noncommercial research only. Legacy Google Drive links returned 404. Get splits from GitLab for offline processing. File headers were sampled without downloading the full corpus."
     ]
   },
   "mlvu": {
@@ -20585,12 +23611,12 @@ export default {
       "项目组发布测试集参考答案。lmms-eval 支持开发集和测试集的选择题评测。",
       "The project released reference answers and announced lmms-eval support for both dev and test multiple-choice tasks."
     ],
-    "status": "review",
+    "status": "fixed",
     "maintenance": [
-      "项目 2025 年公告和测试文件目录均列出参考答案。旧数据卡仍称答案保留，未登录核对文件内容。",
-      "The 2025 notice and test directory list keys. An older card still says they are withheld. Contents behind sign-in have not been reviewed."
+      "项目负责人在 2026 年 4 月确认，MLVU-Test 已公开答案获取途径，接受数据条件后可在本地打分。这与正式公告及目录一致。旧卡片仍有保留答案的描述。六选题请核对解析器。",
+      "In April 2026 the project owner confirmed local scoring with released MLVU-Test references, consistent with the announcement and manifest. Accept the data terms first. An older card still describes withheld keys. Check the six-option parser."
     ],
-    "maintenanceUrl": "https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/README.md",
+    "maintenanceUrl": "https://github.com/JUNJIE99/MLVU/issues/25#issuecomment-4236662070",
     "references": [
       {
         "label": [
@@ -20605,6 +23631,20 @@ export default {
           "Directory of three test reference files"
         ],
         "url": "https://huggingface.co/datasets/MLVU/MLVU_Test/tree/main/test-ground-truth"
+      },
+      {
+        "label": [
+          "测试分区、额外任务和答案发布公告",
+          "Test edition, additional tasks and reference release"
+        ],
+        "url": "https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/README.md#L29-L32"
+      },
+      {
+        "label": [
+          "原数据说明与访问条件",
+          "Original dataset description and access terms"
+        ],
+        "url": "https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/README.md"
       }
     ],
     "access": [
@@ -20719,7 +23759,19 @@ export default {
       "kind": "data",
       "ref": "06ddc388aa34746b3abba77972b7a7dfd977f7a3",
       "url": "https://huggingface.co/datasets/MLVU/MVLU/tree/06ddc388aa34746b3abba77972b7a7dfd977f7a3"
-    }
+    },
+    "maintenanceScope": "split",
+    "toolHistory": [
+      {
+        "date": "2026-12-07",
+        "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval/commit/e90ca53884fca6617d86767a9c55ae08c7489012",
+        "tool": "lmms-eval",
+        "change": [
+          "从各题的候选数量确定合法字母。旧版仅接受 A–D，测试集六选题答 E 或 F 时可能漏判。",
+          "Valid letters now depend on the number of choices. The old A–D parser could miss E or F on six-option test items."
+        ]
+      }
+    ]
   },
   "mmbench": {
     "version": "v1.1",
@@ -21069,12 +24121,12 @@ export default {
       "作者将判定范围从整段回复改为开头部分，同时发布自动计分脚本。",
       "The authors changed answer extraction from the whole response to the beginning and released automated scoring code."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "原始 MME 评测分支有明确判分更新，后续榜单新增模型未用来判断任务是否继续维护。",
-      "The dedicated MME branch records the scoring change. Later leaderboard additions do not establish ongoing task maintenance."
+      "原 MME 评测分支规定感知 10 项、认知 4 项，分别累计各子任务的得分。复用时锁定该分支的判分工具。Video-MME 的发布和新增模型成绩另计。",
+      "The original evaluation branch sums ten perception and four cognition tasks separately. Pin the scoring tool from this branch. Video-MME releases and new model scores are separate."
     ],
-    "maintenanceUrl": "https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models/tree/dd2950902889cd614d4edf606827240166d29381",
+    "maintenanceUrl": "https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models/blob/dd2950902889cd614d4edf606827240166d29381/README.md#L163-L169",
     "availability": [
       {
         "scope": [
@@ -21129,6 +24181,24 @@ export default {
         ],
         "date": "2024-12-13"
       }
+    ],
+    "maintenanceScope": "method",
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "认知四项及计分上限",
+          "Four cognition tasks and score caps"
+        ],
+        "url": "https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models/blob/dd2950902889cd614d4edf606827240166d29381/README.md#L861-L865"
+      },
+      {
+        "label": [
+          "原版题包与计分工具",
+          "Original archive and scoring tool"
+        ],
+        "url": "https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models/blob/dd2950902889cd614d4edf606827240166d29381/README.md#L12-L13"
+      }
     ]
   },
   "mme-realworld": {
@@ -21172,7 +24242,25 @@ export default {
       "kind": "data",
       "ref": "741cb8831ac86085bd54f678d13ca193e2334114",
       "url": "https://huggingface.co/datasets/yifanzhang114/MME-RealWorld/tree/741cb8831ac86085bd54f678d13ca193e2334114"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/MME-Benchmarks/MME-RealWorld/blob/bee58edb82c883843ae93be61c2ae3b452c781d1/README.md#L19-L26",
+    "maintenance": [
+      "官方 Mini 分区每项任务取 50 例，不足 50 例时全取。复用时应选择已发布的 Lite 文件，记录和完整版的分母差异。2025 年新增参评模型未改变这一抽样规则。",
+      "The official Mini split includes 50 cases per task or all cases if fewer. Use the released Lite files and distinguish the denominator from the full benchmark. The 2025 model listings do not revise the sampling rule."
+    ],
+    "toolHistory": [
+      {
+        "date": "2026-11-11",
+        "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval/commit/c8a83522d6a27d6d0fe48262bdfcbd663759bd60",
+        "tool": "lmms-eval",
+        "change": [
+          "原始任务和推理变体先读明确标示的最终答案，再尝试旧的字母提取规则。",
+          "The original and reasoning variants read explicit final answers before applying older letter heuristics."
+        ]
+      }
+    ]
   },
   "mmlu": {
     "snapshotRef": {
@@ -21448,12 +24536,12 @@ export default {
       "替换损坏的 MMStar.tsv。维护者建议清理旧版本地文件后重新获取。",
       "Replaced a damaged MMStar.tsv. The team advises refreshing both the cached TSV and the corresponding images."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "已核实 TSV 修复，Parquet 内容在该次修订前后相同。当前维护周期未披露。",
-      "The TSV fix is confirmed. The Parquet file was unchanged in that revision. No ongoing cadence is established."
+      "作者从 22,401 条候选中筛出 1,500 条构成公开 MMStar。下载 TSV 时需使用修正文件。仓库把另一套在线 MMStar-test 列入待办，不能与公开集混用。",
+      "The authors selected 1,500 of 22,401 candidates for public MMStar. Use the corrected TSV. A separate online MMStar-test is listed as a planned task and should be kept apart."
     ],
-    "maintenanceUrl": "https://github.com/MMStar-Benchmark/MMStar/issues/2#issuecomment-2041368630",
+    "maintenanceUrl": "https://github.com/MMStar-Benchmark/MMStar/blob/88f243ab4a39cb339530085c33aecb22819881a1/README.md#L41-L43",
     "reviewedOn": "2026-12-16",
     "partition": "MMStar · 1,500",
     "partitionUrl": "https://github.com/MMStar-Benchmark/MMStar/blob/88f243ab4a39cb339530085c33aecb22819881a1/README.md",
@@ -21480,6 +24568,13 @@ export default {
           "Local evaluation scope and scoring"
         ],
         "url": "https://github.com/MMStar-Benchmark/MMStar/blob/88f243ab4a39cb339530085c33aecb22819881a1/eval/vlmeval/evaluate/mmstar.py"
+      },
+      {
+        "label": [
+          "公开集、评测代码和在线测试集计划",
+          "Public set, code and planned online test"
+        ],
+        "url": "https://github.com/MMStar-Benchmark/MMStar/blob/88f243ab4a39cb339530085c33aecb22819881a1/README.md#L18-L26"
       }
     ],
     "uses": [
@@ -21559,7 +24654,8 @@ export default {
       "kind": "repository",
       "ref": "88f243ab4a39cb339530085c33aecb22819881a1",
       "url": "https://github.com/MMStar-Benchmark/MMStar/tree/88f243ab4a39cb339530085c33aecb22819881a1"
-    }
+    },
+    "maintenanceScope": "split"
   },
   "mmt-bench": {
     "links": {
@@ -22046,6 +25142,22 @@ export default {
     "change": [
       "裁判工具增加对 Anthropic API 配置的支持。",
       "The judge utility added support for Anthropic API configuration."
+    ],
+    "status": "fixed",
+    "maintenanceScope": "method",
+    "maintenanceUrl": "https://github.com/lm-sys/FastChat/blob/587d5cfa1609a43d192cedb8441cac3c17db105d/fastchat/llm_judge/README.md#L63-L66",
+    "maintenance": [
+      "原版 80 组双轮问题按轮给十分制分数，再对全部轮次取均值。成对胜率是另一种口径。复测请保存问题文件、裁判提示词和模型快照。",
+      "For the original 80 two-turn prompts, the default judge scores each turn out of ten and averages across turns. Pairwise win rates use a separate protocol. Pin the question file, judge prompts and model snapshot."
+    ],
+    "references": [
+      {
+        "label": [
+          "原始问题与轮次",
+          "Original questions and turns"
+        ],
+        "url": "https://github.com/lm-sys/FastChat/blob/587d5cfa1609a43d192cedb8441cac3c17db105d/fastchat/llm_judge/data/mt_bench/question.jsonl"
+      }
     ]
   },
   "mteb": {
@@ -22206,10 +25318,41 @@ export default {
       }
     ],
     "accessNote": [
-      "固定划分编号、标签子集与音频码率。分区文件会剔除部分标签。音乐、元数据与代码的许可证分别列出。",
-      "Pin split number, tag subset and bitrate. The partition files exclude some tags. Check the separate licenses for music, metadata and code."
+      "元数据按 CC BY-NC-SA 4.0 发布，代码为 Apache 2.0。音频逐曲核对 Creative Commons 许可，商用请查项目说明。报告划分编号、标签子集及码率。",
+      "Metadata uses CC BY-NC-SA 4.0 and code uses Apache 2.0. Check each recording’s Creative Commons terms and the project’s commercial-use guidance. Report split, tag subset and audio bitrate."
     ],
-    "accessUrl": "https://github.com/MTG/mtg-jamendo-dataset/blob/cafd8e20c265ed84f1e61f1c875327971f43a62f/README.md"
+    "accessUrl": "https://github.com/MTG/mtg-jamendo-dataset/blob/cafd8e20c265ed84f1e61f1c875327971f43a62f/README.md",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/MTG/mtg-jamendo-dataset/blob/cafd8e20c265ed84f1e61f1c875327971f43a62f/data/splits/split-0/autotagging-test.tsv",
+    "maintenance": [
+      "核对第 0 划分三张完整标签表，曲目、专辑与艺人 ID 在训练、验证、测试之间均无交集。艺人依次为 2,139、713、713 位。换标签子集或划分编号时需重新核对。",
+      "For split 0 autotagging, track, album and artist IDs are disjoint across training, validation and test. They contain 2,139, 713 and 713 artists respectively. Recheck when changing tag subsets or split numbers."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "第 0 划分 · 验证表",
+          "Split 0 · validation manifest"
+        ],
+        "url": "https://github.com/MTG/mtg-jamendo-dataset/blob/cafd8e20c265ed84f1e61f1c875327971f43a62f/data/splits/split-0/autotagging-validation.tsv"
+      },
+      {
+        "label": [
+          "第 0 划分 · 训练表",
+          "Split 0 · training manifest"
+        ],
+        "url": "https://github.com/MTG/mtg-jamendo-dataset/blob/cafd8e20c265ed84f1e61f1c875327971f43a62f/data/splits/split-0/autotagging-train.tsv"
+      },
+      {
+        "label": [
+          "元数据、音频与代码的许可范围",
+          "Separate terms for metadata, recordings and code"
+        ],
+        "url": "https://github.com/MTG/mtg-jamendo-dataset/blob/cafd8e20c265ed84f1e61f1c875327971f43a62f/README.md#L310-L318"
+      }
+    ]
   },
   "mucgec": {
     "links": {
@@ -22255,7 +25398,58 @@ export default {
       "kind": "repository",
       "ref": "39221934ee4ccf07801879136a75dd7e11319977",
       "url": "https://github.com/HillZhang1999/MuCGEC/tree/39221934ee4ccf07801879136a75dd7e11319977"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/HillZhang1999/MuCGEC/blob/39221934ee4ccf07801879136a75dd7e11319977/data/MuCGEC/README.md#L5-L14",
+    "maintenance": [
+      "原版开发集 1,137 句，测试集 6,000 句，分别有 12 句和 62 句无法标注。仅开发文件附公开修正。请按规则处理这些样本，正式送评状态另行核实。",
+      "The original 1,137 development and 6,000 test sentences include 12 and 62 unannotatable examples respectively. Only the development file includes public corrections. Apply the exclusions and confirm submission separately."
+    ],
+    "references": [
+      {
+        "label": [
+          "历史比赛及送评说明",
+          "Historical challenge and submission instructions"
+        ],
+        "url": "https://github.com/HillZhang1999/MuCGEC/blob/39221934ee4ccf07801879136a75dd7e11319977/README.md#L13-L17"
+      }
+    ],
+    "availability": [
+      {
+        "scope": [
+          "开发集与 ChERRANT",
+          "Development and ChERRANT"
+        ],
+        "source": "https://github.com/HillZhang1999/MuCGEC",
+        "questions": "open",
+        "answers": "open",
+        "scorer": "open",
+        "code": "open"
+      },
+      {
+        "scope": [
+          "测试集输入",
+          "Test inputs"
+        ],
+        "source": "https://github.com/HillZhang1999/MuCGEC/blob/39221934ee4ccf07801879136a75dd7e11319977/data/MuCGEC/README.md#L11-L14",
+        "questions": "open",
+        "note": [
+          "公开说明列出测试集输入。正式提交是否仍受理尚未核实。",
+          "The release lists test inputs. Current submission acceptance is unverified."
+        ],
+        "answers": "private",
+        "submit": "unknown"
+      },
+      {
+        "scope": [
+          "论文报告的实验",
+          "Published experiments"
+        ],
+        "source": "https://arxiv.org/abs/2204.10994",
+        "results": "open"
+      }
+    ]
   },
   "multi-news": {
     "region": [
@@ -22306,8 +25500,8 @@ export default {
       }
     ],
     "accessNote": [
-      "可单独获取原始或预处理文件。保留文档分隔符，并按行对应输入和摘要。旧加载脚本有兼容性限制。",
-      "Raw and preprocessed files are available separately. Preserve document separators and match sources to targets by line. The legacy loader has compatibility limits."
+      "可以直接读取 test.src.cleaned 和 test.tgt，无需旧版加载器。核对多文档分隔符并在配对后处理空记录。",
+      "Read test.src.cleaned and test.tgt directly without the legacy loader. Check document separators and handle empty records after pairing."
     ],
     "accessUrl": "https://github.com/Alex-Fabbri/Multi-News/blob/50615eae2d20c44666197a9c76a1b4317afc382d/data/README.md",
     "updated": "2020-01-11",
@@ -22318,6 +25512,30 @@ export default {
     "change": [
       "Hi-MAP 参考实现修正束搜索对输入句子的复制处理，影响复现基线。",
       "The Hi-MAP baseline corrected how source sentences are repeated during beam search."
+    ],
+    "status": "review",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://huggingface.co/datasets/alexfabbri/multi_news/tree/38cb206959a2cca3aa49858914fba76258a3dcaf",
+    "maintenance": [
+      "按发布的文件逐行核对，测试输入和摘要各 5,622 行。第 4,737 行输入为空，摘要有内容。按同一行号处理，记录去除或保留规则，不要单独删除输入空行。",
+      "Both published test files contain 5,622 lines. Input line 4,737 is empty while its summary is present. Pair by line number, disclose exclusions and avoid removing a line from only one side."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "托管分区的标称条数",
+          "Declared split sizes"
+        ],
+        "url": "https://huggingface.co/datasets/alexfabbri/multi_news/blob/38cb206959a2cca3aa49858914fba76258a3dcaf/README.md#L41-L50"
+      },
+      {
+        "label": [
+          "原文件与多种预处理方式",
+          "Original files and preprocessing choices"
+        ],
+        "url": "https://github.com/Alex-Fabbri/Multi-News/blob/50615eae2d20c44666197a9c76a1b4317afc382d/README.md#L6-L10"
+      }
     ]
   },
   "multieurlex": {
@@ -22395,10 +25613,48 @@ export default {
       }
     ],
     "accessNote": [
-      "可从原作者归档获取约 2.8 GB 压缩包。选择主题层级与语言后再计算排名指标，单独记录脚本的标签映射。",
-      "Use the author archive of about 2.8 GB. Specify the topic hierarchy level, language and loader label mapping before computing rank metrics."
+      "可从 Zenodo 取约 2.8 GB 压缩包。平台已不支持旧加载方式。先选语言与标签层级，再计算排名指标。本次未完整下载核对两包哈希。",
+      "Fetch the 2.8 GB archive from Zenodo. The hosted script workflow is deprecated. Choose language and topic level before scoring. Range checks did not verify full file hashes."
     ],
-    "accessUrl": "https://zenodo.org/records/5363165"
+    "accessUrl": "https://zenodo.org/records/5363165",
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://zenodo.org/records/5363165",
+    "maintenance": [
+      "作者归档提供 1.0.0 版。归档与托管副本均列出 2,770,050,147 字节的压缩包，抽查文件头均为 gzip。复现时还要固定脚本中修正后的 all_levels 标签顺序。",
+      "The archive identifies release 1.0.0. The archive and hosted copy both report 2,770,050,147 bytes and returned gzip headers in range checks. Pin the corrected all_levels label order in the loader as well."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "原始归档和托管文件的对应关系",
+          "Archive and hosted file mapping"
+        ],
+        "url": "https://huggingface.co/datasets/coastalcph/multi_eurlex/blob/d0318b7f68f43f7d77797437ce172d899254cd0f/multi_eurlex.py#L45-L46"
+      },
+      {
+        "label": [
+          "加载脚本 · all_levels 标签起始顺序",
+          "Loader · start of the all_levels mapping"
+        ],
+        "url": "https://huggingface.co/datasets/coastalcph/multi_eurlex/blob/d0318b7f68f43f7d77797437ce172d899254cd0f/multi_eurlex.py#L796-L803"
+      }
+    ],
+    "uses": [
+      {
+        "name": "T3L",
+        "by": "Iñigo Jauregi Unanue et al.",
+        "objectType": "model",
+        "date": "2023",
+        "url": "https://aclanthology.org/2023.tacl-1.65.pdf#page=7",
+        "note": [
+          "表 4。作者在 MultiEURLEX 的跨语言分类测试集上报告平均 R-Precision。",
+          "Table 4 reports mean R-Precision on MultiEURLEX cross-lingual classification test sets."
+        ],
+        "kind": "vendor"
+      }
+    ]
   },
   "musdb": {
     "uses": [
@@ -22656,13 +25912,13 @@ export default {
       "docs": "https://github.com/facebookresearch/fairseq/blob/main/examples/speech_to_text/docs/simulst_mustc_example.md"
     },
     "accessNote": [
-      "InfiniSST 的处理说明称 FBK 已因许可问题停止分发，示例面向已有副本的用户。未核实新的官方下载入口。",
-      "InfiniSST reports that FBK stopped distributing the corpus for licensing reasons. Its recipe expects an existing copy. A new official download has not been verified."
+      "原始语音目前仅供已有合法副本的用户核对流程。2022 年的英译德、西、意扩展同包包含音频、转写、原译文、系统输出和专业译后编辑。公开工具不提供这些文件。",
+      "The workflow requires an existing authorized copy of the audio. The 2022 German, Spanish and Italian extension bundled audio, transcripts, translations, system outputs and professional edits. Public tools do not supply those files."
     ],
-    "accessUrl": "https://github.com/LeiLiLab/InfiniSST/blob/release/preprocess/README.md",
+    "accessUrl": "https://aclanthology.org/2026.acl-long.80.pdf#page=5",
     "requirements": [
-      "需合法持有英语 TED 录音、转写、时间对齐和目标语译文。论文列出八个翻译方向及历史非商业许可，使用时按对应版本复核。",
-      "Use authorized TED recordings in English, transcripts, alignments and target translations. The paper documents eight directions and historical non-commercial terms. Recheck terms for the release in hand."
+      "按对应语向和分区核对授权、英语录音、句段对齐、转写和译文。2022 年特别发行包在论文中注明 CC BY-NC-ND 4.0。",
+      "Check permissions, English audio, segment alignment, transcripts and translations for your direction and split. The authors identify CC BY-NC-ND 4.0 for the 2022 special release."
     ],
     "availability": [
       {
@@ -22675,15 +25931,15 @@ export default {
       },
       {
         "scope": [
-          "FBK 语音包 · 分发受限",
-          "FBK audio · distribution restriction"
+          "原 FBK 分发 · 语音与平行文本",
+          "Original FBK distribution · audio and parallel text"
         ],
-        "source": "https://github.com/LeiLiLab/InfiniSST/blob/release/preprocess/README.md",
+        "source": "https://aclanthology.org/2026.acl-long.80.pdf#page=5",
         "questions": "closed",
         "answers": "closed",
         "note": [
-          "分发信息来自使用团队，等待发布方确认。",
-          "This distribution notice comes from a user team, pending confirmation by the publisher."
+          "研究团队报告停止分发。未由 FBK 直接确认恢复或替代渠道，不推定既有授权失效。",
+          "Researchers report that distribution stopped. No reopening or other channel was confirmed by FBK. Existing permissions are a separate matter."
         ]
       },
       {
@@ -22696,24 +25952,24 @@ export default {
       },
       {
         "scope": [
-          "MuST-C Common · 追加参考译文",
-          "MuST-C Common · additional references"
+          "MuST-C Common · 原音频与追加译文合包",
+          "MuST-C Common · original audio bundled with post-edits"
         ],
-        "source": "https://aclanthology.org/2022.eamt-1.70.pdf",
-        "questions": "unknown",
+        "source": "https://aclanthology.org/2022.eamt-1.70.pdf#page=2",
+        "questions": "closed",
         "answers": "unknown",
         "note": [
-          "2022 年报告披露英译德、意、西的独立扩展，每个语向 550 段。",
-          "The 2022 report describes a separate extension of 550 segments per direction for German, Italian and Spanish."
+          "每个语向 550 段。原音频受上述分发限制。尚未核实追加译文能否另取，未把译文本身标作停止分发。",
+          "550 segments per direction. This bundle requires the original audio covered by the restriction above. Separate access to the edited translations is unknown. No withdrawal of the text alone is inferred."
         ]
       }
     ],
     "status": "review",
     "maintenance": [
-      "使用团队报告原渠道分发中止。官方提供过独立的参考译文扩展，当前入口和长期维护安排仍需复核。",
-      "A user team reports a distribution halt. The creators released additional references separately. Current access and ongoing maintenance need verification."
+      "2025 年和 2026 年的研究均报告原语音库不再分发，后者说明涉及许可。欧洲语言资源目录仍指向 FBK。未确认恢复公告、替代授权渠道或追加译文独立分发。此结论限原分发途径。",
+      "Studies in 2025 and 2026 report that the original speech corpus is no longer distributed. The latter cites licensing. ELG still points to FBK. Reopening, alternative permissions and separate publication of edited texts remain unconfirmed. This finding concerns distribution."
     ],
-    "maintenanceUrl": "https://github.com/LeiLiLab/InfiniSST/blob/release/preprocess/README.md",
+    "maintenanceUrl": "https://aclanthology.org/2026.acl-long.80.pdf#page=5",
     "references": [
       {
         "label": [
@@ -22721,6 +25977,34 @@ export default {
           "MuST-C Common extension report"
         ],
         "url": "https://aclanthology.org/2022.eamt-1.70.pdf"
+      },
+      {
+        "label": [
+          "2025 年交叉证据 · A-TASC 脚注 1",
+          "Independent 2025 report · A-TASC footnote 1"
+        ],
+        "url": "https://aclanthology.org/2025.acl-long.157.pdf#page=1"
+      },
+      {
+        "label": [
+          "欧洲语言资源目录 · 旧版申请说明",
+          "ELG · historical application instructions"
+        ],
+        "url": "https://live.european-language-grid.eu/catalogue/corpus/4945"
+      },
+      {
+        "label": [
+          "InfiniSST · 已有语音包的预处理说明",
+          "InfiniSST · preparation with existing data"
+        ],
+        "url": "https://github.com/LeiLiLab/InfiniSST/blob/release/preprocess/README.md"
+      },
+      {
+        "label": [
+          "FBK 作者说明 · 特别发行包所含内容",
+          "FBK authors · special release contents"
+        ],
+        "url": "https://aclanthology.org/2022.eamt-1.70.pdf#page=2"
       }
     ],
     "uses": [
@@ -22749,7 +26033,8 @@ export default {
     "partitionNote": [
       "原论文以英语语音为输入，目标是德、西、法、意、荷、葡、罗马尼亚、俄语。后续追加参考译文只覆盖部分语向。",
       "The original English speech task targets German, Spanish, French, Italian, Dutch, Portuguese, Romanian and Russian. Additional references cover only some directions."
-    ]
+    ],
+    "maintenanceScope": "access"
   },
   "mvbench": {
     "access": [
@@ -22840,12 +26125,12 @@ export default {
         "url": "https://github.com/OpenGVLab/Ask-Anything/commit/a8c77b9adf1fcb35bdb0e38b9dd96f769db043cb"
       }
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "托管方明确移除部分视频，其他问答和取帧代码仍可查。后续题集维护计划尚未确认。",
-      "The host removed part of the video collection. Other questions and frame loading code remain visible. Future maintenance has not been confirmed."
+      "原版 20 项问答的复测需另行取得 320 段 NTU RGB+D 视频。托管方在 2024 年说明了这一限制。缺片时记录实际覆盖分母，勿直接对照完整结果。",
+      "Replaying all 20 MVBench tasks requires 320 NTU RGB+D clips from a separate source, as the hosts explained in 2024. Report the covered denominator if clips are missing."
     ],
-    "maintenanceUrl": "https://huggingface.co/datasets/OpenGVLab/MVBench",
+    "maintenanceUrl": "https://huggingface.co/datasets/OpenGVLab/MVBench/blob/230a2d4fac8900333c61754641c7a13e069ac9c6/README.md#L74-L78",
     "uses": [
       {
         "name": "Video-XL",
@@ -22887,7 +26172,37 @@ export default {
       "kind": "repository",
       "ref": "4dd8210b030374bb0c510a57dfbe916f70d3ef71",
       "url": "https://github.com/OpenGVLab/Ask-Anything/tree/4dd8210b030374bb0c510a57dfbe916f70d3ef71"
-    }
+    },
+    "maintenanceScope": "split",
+    "references": [
+      {
+        "label": [
+          "项目成员说明答案判定问题",
+          "Project member on answer matching"
+        ],
+        "url": "https://github.com/OpenGVLab/Ask-Anything/issues/227#issuecomment-2406729283"
+      }
+    ],
+    "toolHistory": [
+      {
+        "date": "2026-12-08",
+        "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval/commit/60906c2cb9a8d7c9cbd07ca4127998111e98f4e9",
+        "tool": "lmms-eval",
+        "change": [
+          "空回答计错并纳入准确率分母。请核对旧报告是否剔除了空回答。",
+          "Blank replies now count as incorrect in the accuracy denominator. Check whether older reports excluded them."
+        ]
+      },
+      {
+        "date": "2026-11-21",
+        "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval/commit/c969af54173a5b5393a6dfe8304dd87423fc9388",
+        "tool": "lmms-eval",
+        "change": [
+          "减少把英文句子中的冠词 a 当作选项 A 的误判。",
+          "Reduces false matches of the English article “a” as choice A."
+        ]
+      }
+    ]
   },
   "nadi": {
     "uses": [
@@ -23039,7 +26354,45 @@ export default {
       "按 document_id 关联问答与摘要。完整故事轨需逐项核对源站、文本长度和许可，记录未获取的文章。",
       "Join questions and summaries by document_id. For full stories verify source, length and license per document. Record any missing texts."
     ],
-    "accessUrl": "https://github.com/google-deepmind/narrativeqa/blob/904246f6d1fe99a99a08a03501fe3e619af2cee5/README.md"
+    "accessUrl": "https://github.com/google-deepmind/narrativeqa/blob/904246f6d1fe99a99a08a03501fe3e619af2cee5/README.md",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/google-deepmind/narrativeqa/blob/904246f6d1fe99a99a08a03501fe3e619af2cee5/qaps.csv",
+    "maintenance": [
+      "逐项比对 46,765 个问题，全部能按文档号与分区匹配到 1,572 行摘要和来源记录。故事全文仍依赖外站，当前核对仅覆盖公开的摘要轨。",
+      "All 46,765 questions match the 1,572 summaries and source entries by document ID and split. Full stories still depend on external sites. This finding is limited to the summary track."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "逐文档摘要及切分",
+          "Summaries and split per document"
+        ],
+        "url": "https://github.com/google-deepmind/narrativeqa/blob/904246f6d1fe99a99a08a03501fe3e619af2cee5/third_party/wikipedia/summaries.csv"
+      },
+      {
+        "label": [
+          "全文来源与文档编号",
+          "Full-text sources and IDs"
+        ],
+        "url": "https://github.com/google-deepmind/narrativeqa/blob/904246f6d1fe99a99a08a03501fe3e619af2cee5/documents.csv"
+      }
+    ],
+    "uses": [
+      {
+        "name": "CoLT5",
+        "by": "Google Research",
+        "objectType": "model",
+        "date": "2023-10-24",
+        "url": "https://arxiv.org/pdf/2303.09752v3#page=5",
+        "note": [
+          "结果表的 NQA 列报告 NarrativeQA 的 F1。第 7 页另分析输入长度的影响。",
+          "The NQA column reports F1 on NarrativeQA. Page 7 separately examines the effect of input length."
+        ],
+        "kind": "vendor"
+      }
+    ]
   },
   "native-chinese-reader": {
     "links": {
@@ -23084,7 +26437,42 @@ export default {
       "kind": "repository",
       "ref": "a9cb27faa553c677e5ca43b0eacc21cce2067e13",
       "url": "https://github.com/xssstory/NCR_baseline/tree/a9cb27faa553c677e5ca43b0eacc21cce2067e13"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "competition",
+    "maintenanceUrl": "https://github.com/xssstory/NCR_baseline/blob/a9cb27faa553c677e5ca43b0eacc21cce2067e13/README.md#L9-L21",
+    "maintenance": [
+      "海华 2021 基线指定 train_2、dev_2 和 test_2 三个文件，分别导出开发集和测试集预测。限定为该届材料，未核实竞赛仍接受提交。",
+      "The Hai Hua 2021 baseline names train_2, dev_2 and test_2 and exports separate dev and test predictions. This covers that edition only. Current submission availability is unverified."
+    ],
+    "uses": [
+      {
+        "name": "RPGCM",
+        "by": "Junyi Xiang · Maofu Liu",
+        "objectType": "model",
+        "date": "2025-07",
+        "url": "https://aclanthology.org/2025.findings-acl.1173.pdf#page=7",
+        "note": [
+          "ACL Findings 表 1，CCMRC 任务组的 NCR 列。报告 Base 模型在该阅读任务上的结果，未注明竞赛文件版本。",
+          "ACL Findings Table 1, NCR column under CCMRC. Reports the Base model on this reading task. No competition file version is given."
+        ],
+        "kind": "vendor",
+        "version": "Base"
+      },
+      {
+        "name": "RPGCM",
+        "by": "Junyi Xiang · Maofu Liu",
+        "objectType": "model",
+        "date": "2025-07",
+        "url": "https://aclanthology.org/2025.findings-acl.1173.pdf#page=7",
+        "note": [
+          "ACL Findings 表 1，CCMRC 任务组的 NCR 列。报告 Large 模型在该阅读任务上的结果，未注明竞赛文件版本。",
+          "ACL Findings Table 1, NCR column under CCMRC. Reports the Large model on this reading task. No competition file version is given."
+        ],
+        "kind": "vendor",
+        "version": "Large"
+      }
+    ]
   },
   "naturalcodebench": {
     "partition": "NCB · dev",
@@ -23170,6 +26558,23 @@ export default {
         ],
         "date": "2024-07-30",
         "version": "0520"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/THUDM/NaturalCodeBench/blob/268e85044a44e434ac3681b269f6531abbf1a291/README.md#L66-L72",
+    "maintenance": [
+      "项目指定可下载的 NCB 开发集为 140 道，Python 和 Java 各 70 道。双语题面共享任务。402 道包含其余测试题，复测开发集时应单列成绩。",
+      "The released NCB development set has 70 Python and 70 Java tasks with bilingual prompts. The 402 total includes other test items. Report development scores separately."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "开发集与测试结果的区分",
+          "Development and test reporting"
+        ],
+        "url": "https://github.com/THUDM/NaturalCodeBench/blob/268e85044a44e434ac3681b269f6531abbf1a291/README.md#L130-L142"
       }
     ]
   },
@@ -23686,6 +27091,44 @@ export default {
           "Table 4 reports EM 69.68 and F1 81.27 on the combined Wikipedia and news test. The German warm-up experiment is separate."
         ],
         "date": "2023-05"
+      },
+      {
+        "name": "NorMistral-7b-warm",
+        "by": "LTG · University of Oslo",
+        "objectType": "model",
+        "date": "2024-06-21",
+        "url": "https://huggingface.co/ltg/normistral-7b-warm/blob/dbeb71ed66e5ba57be79264ebf259c4c9f1e19cd/README.md#L127-L147",
+        "note": [
+          "模型卡的 NorQuAD 问答表列出 NorMistral-7b-warm 在 0、1、2 个上下文示例下的 F1 与精确匹配率。日期为所引模型卡快照。",
+          "The NorQuAD table reports F1 and exact match for NorMistral-7b-warm with zero, one and two in-context examples. The date refers to the cited model card snapshot."
+        ],
+        "kind": "vendor",
+        "family": "NorMistral"
+      },
+      {
+        "name": "NorMistral-7b-scratch",
+        "by": "LTG · University of Oslo",
+        "objectType": "model",
+        "date": "2024-06-21",
+        "url": "https://huggingface.co/ltg/normistral-7b-warm/blob/dbeb71ed66e5ba57be79264ebf259c4c9f1e19cd/README.md#L127-L147",
+        "note": [
+          "模型卡的 NorQuAD 问答表列出 NorMistral-7b-scratch 在 0、1、2 个上下文示例下的 F1 与精确匹配率。日期为所引模型卡快照。",
+          "The NorQuAD table reports F1 and exact match for NorMistral-7b-scratch with zero, one and two in-context examples. The date refers to the cited model card snapshot."
+        ],
+        "kind": "vendor",
+        "family": "NorMistral"
+      },
+      {
+        "name": "NorBLOOM-7b",
+        "by": "LTG · University of Oslo",
+        "objectType": "model",
+        "date": "2024-06-21",
+        "url": "https://huggingface.co/ltg/normistral-7b-warm/blob/dbeb71ed66e5ba57be79264ebf259c4c9f1e19cd/README.md#L127-L147",
+        "note": [
+          "模型卡的 NorQuAD 问答表列出 NorBLOOM-7b 在 0、1、2 个上下文示例下的 F1 与精确匹配率。日期为所引模型卡快照。",
+          "The NorQuAD table reports F1 and exact match for NorBLOOM-7b with zero, one and two in-context examples. The date refers to the cited model card snapshot."
+        ],
+        "kind": "vendor"
       }
     ],
     "links": {
@@ -23730,6 +27173,42 @@ export default {
         "source": "https://aclanthology.org/2023.nodalida-1.17/",
         "results": "open"
       }
+    ],
+    "status": "review",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://github.com/ltgoslo/NorQuAD/blob/701f7db6a51f0264a282ce1ff8e59580251b391e/data/evaluation/all/test_dataset_flattened.json",
+    "maintenance": [
+      "合并测试文件有 472 道不同问题，只有 469 个不同编号。326、737、2847 各重复一次。预测按 ID 存储可能覆盖答案。请保留原始顺序，核对评分器映射后再比较结果。",
+      "The combined test file contains 472 distinct questions and 469 IDs. IDs 326, 737 and 2847 each occur twice. ID-keyed predictions can overwrite answers. Preserve row order and check the scorer mapping before comparing results."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "评分实现读取原始题号的位置",
+          "Where the evaluation code reads original IDs"
+        ],
+        "url": "https://github.com/ltgoslo/NorQuAD/blob/701f7db6a51f0264a282ce1ff8e59580251b391e/evaluation/squad.py#L654-L664"
+      },
+      {
+        "label": [
+          "新闻测试文件 · 238 题",
+          "News test · 238 items"
+        ],
+        "url": "https://github.com/ltgoslo/NorQuAD/blob/701f7db6a51f0264a282ce1ff8e59580251b391e/data/evaluation/news/test_dataset_flattened.json"
+      },
+      {
+        "label": [
+          "维基测试文件 · 234 题",
+          "Wikipedia test · 234 items"
+        ],
+        "url": "https://github.com/ltgoslo/NorQuAD/blob/701f7db6a51f0264a282ce1ff8e59580251b391e/data/evaluation/wiki/test_dataset_flattened.json"
+      }
+    ],
+    "accessUrl": "https://github.com/ltgoslo/NorQuAD/blob/701f7db6a51f0264a282ce1ff8e59580251b391e/data/evaluation/all/test_dataset_flattened.json",
+    "accessNote": [
+      "下载合并文件或分别使用新闻和维基文件。逐题保留多条答案与原始字符偏移，并记录重复编号的处理方法。",
+      "Use the combined file or the news and Wikipedia files. Keep all reference answers and original character offsets. Disclose how repeated IDs are handled."
     ]
   },
   "numglue": {
@@ -23876,6 +27355,56 @@ export default {
           "Translation task on the same corpus"
         ],
         "url": "https://github.com/IndoNLP/nusax/blob/75b0be5d982348332509f296e10d9bf9cb66d60f/datasets/mt/README.md"
+      },
+      {
+        "label": [
+          "亚齐语测试分区",
+          "Acehnese test split"
+        ],
+        "url": "https://github.com/IndoNLP/nusax/blob/75b0be5d982348332509f296e10d9bf9cb66d60f/datasets/sentiment/acehnese/test.csv"
+      },
+      {
+        "label": [
+          "英语测试分区",
+          "English test split"
+        ],
+        "url": "https://github.com/IndoNLP/nusax/blob/75b0be5d982348332509f296e10d9bf9cb66d60f/datasets/sentiment/english/test.csv"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/IndoNLP/nusax/tree/75b0be5d982348332509f296e10d9bf9cb66d60f/datasets/sentiment",
+    "maintenance": [
+      "逐一比对 12 份情感测试文件。每种语言的 400 个编号、顺序和标签一致，含负向 153、正向 151、中性 96 项。使用平行译文时按同一编号配对。",
+      "All 12 sentiment test files agree on the 400 IDs, order and labels. Each contains 153 negative, 151 positive and 96 neutral records. Pair parallel translations by ID."
+    ],
+    "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "NusaBERT",
+        "by": "LazarusNLP · University of New South Wales",
+        "objectType": "model",
+        "date": "2025-01",
+        "url": "https://aclanthology.org/2025.sealp-1.2.pdf#page=6",
+        "note": [
+          "SEALP 表 2。Base 模型按 12 种语言报告 NusaX 情感分析的宏平均 F1。没有把情感结果用于翻译。",
+          "SEALP Table 2. Reports macro-F1 for the Base model across 12 languages in NusaX sentiment analysis. Translation is outside this result."
+        ],
+        "kind": "vendor",
+        "version": "Base"
+      },
+      {
+        "name": "NusaBERT",
+        "by": "LazarusNLP · University of New South Wales",
+        "objectType": "model",
+        "date": "2025-01",
+        "url": "https://aclanthology.org/2025.sealp-1.2.pdf#page=6",
+        "note": [
+          "SEALP 表 2。Large 模型按 12 种语言报告 NusaX 情感分析的宏平均 F1。没有把情感结果用于翻译。",
+          "SEALP Table 2. Reports macro-F1 for the Large model across 12 languages in NusaX sentiment analysis. Translation is outside this result."
+        ],
+        "kind": "vendor",
+        "version": "Large"
       }
     ]
   },
@@ -24308,7 +27837,31 @@ export default {
       "kind": "data",
       "ref": "84dc3923e0f64b3c5926b32d2b08066cf67b3d15",
       "url": "https://huggingface.co/datasets/m-a-p/OmniBench/tree/84dc3923e0f64b3c5926b32d2b08066cf67b3d15"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/m-a-p/OmniBench/blob/84dc3923e0f64b3c5926b32d2b08066cf67b3d15/README.md#L29-L38",
+    "maintenance": [
+      "数据卡把论文的 1,142 条问答放在名为 train 的唯一分区。请依据作者定义的评测用途留出题目，按音频、图像或双模态分别记录输入。",
+      "The only partition is named train and contains the 1,142 questions described in the paper. Hold them out for evaluation and report audio, image or joint input conditions separately."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "论文中的题目分布",
+          "Question distribution in the paper"
+        ],
+        "url": "https://arxiv.org/pdf/2409.15272v6#page=4"
+      },
+      {
+        "label": [
+          "评测用途和三种输入设置",
+          "Evaluation purpose and input conditions"
+        ],
+        "url": "https://huggingface.co/datasets/m-a-p/OmniBench/blob/84dc3923e0f64b3c5926b32d2b08066cf67b3d15/README.md#L46-L50"
+      }
+    ]
   },
   "omnidocbench": {
     "version": "v1.7",
@@ -24742,7 +28295,21 @@ export default {
           "Annotation archive · SHA-256 in snapshot"
         ],
         "url": "https://thor.robots.ox.ac.uk/~vgg/data/pets/annotations.tar.gz"
+      },
+      {
+        "label": [
+          "原始图像、标注与任务说明",
+          "Original images, annotations and task definitions"
+        ],
+        "url": "https://www.robots.ox.ac.uk/~vgg/data/pets/"
       }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://thor.robots.ox.ac.uk/~vgg/data/pets/annotations.tar.gz",
+    "maintenance": [
+      "核对牛津发布的标注包。训练与验证清单 3,680 张、测试 3,669 张，37 类共 7,349 个不同图片编号，每个编号都能找到对应的三值分割图。",
+      "Oxford’s annotation archive lists 3,680 train-validation and 3,669 test images. All 7,349 IDs across 37 breeds are distinct and have a corresponding trimap."
     ]
   },
   "oxford5k": {
@@ -24750,7 +28317,7 @@ export default {
       {
         "name": "SBA",
         "by": "Xu et al.",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/1804.01422v1#page=7",
         "objectType": "model",
         "note": [
@@ -24759,6 +28326,30 @@ export default {
         ],
         "date": "2018-04-03",
         "benchmarkVersion": "Oxford5k"
+      },
+      {
+        "name": "VGG + GeM",
+        "by": "Filip Radenović · Giorgos Tolias · Ondřej Chum",
+        "objectType": "model",
+        "date": "2018-07-10",
+        "url": "https://arxiv.org/pdf/1711.02512v2#page=11",
+        "note": [
+          "表 3。在微调 VGG 上使用 GeM 池化，比较不同尺度组合的 mAP。Oxford5k 原集和加干扰图的扩展集分列。",
+          "Table 3 compares mAP for different scales with a fine-tuned VGG and GeM pooling. The original Oxford5k and the distractor-augmented collection have separate columns."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "VGG + SPoC",
+        "by": "Filip Radenović · Giorgos Tolias · Ondřej Chum",
+        "objectType": "model",
+        "date": "2018-07-10",
+        "url": "https://arxiv.org/pdf/1711.02512v2#page=12",
+        "note": [
+          "表 5 以 † 标明作者自行评测的预训练网络。512 维 SPoC 搭配 PCA 白化，在原版 Oxford5k 上的 mAP 为 68.1%。",
+          "The dagger in Table 5 marks the team’s own evaluation of the off-the-shelf network. A 512-dimensional SPoC descriptor with PCA whitening obtains 68.1% mAP on the original Oxford5k."
+        ],
+        "kind": "third"
       }
     ],
     "snapshotRef": {
@@ -24815,13 +28406,28 @@ export default {
           "2018 Revisited uses separate annotations for 70 queries"
         ],
         "url": "https://cmp.felk.cvut.cz/revisitop/"
+      },
+      {
+        "label": [
+          "原始查询与相关性文件",
+          "Original query and relevance files"
+        ],
+        "url": "https://www.robots.ox.ac.uk/~vgg/data/oxbuildings/gt_files_170407.tgz"
       }
     ],
     "accessNote": [
       "须另有合法的原图副本。每组查询按 good 与 ok 计相关项、跳过 junk，计算 AP 后对 55 组取平均。",
       "Use a lawfully held image copy. Count good and ok as positives, ignore junk and average AP across the 55 queries."
     ],
-    "accessUrl": "https://www.robots.ox.ac.uk/~vgg/data/oxbuildings/"
+    "accessUrl": "https://www.robots.ox.ac.uk/~vgg/data/oxbuildings/",
+    "status": "archived",
+    "maintenanceScope": "access",
+    "maintenanceUrl": "https://www.robots.ox.ac.uk/~vgg/data/oxbuildings/",
+    "maintenance": [
+      "牛津已撤下原版图库下载。标注包仍可取得，内含 55 组查询，每组的 query、good、ok 和 junk 文件均齐全。需要已有权使用的 5,062 张原图才能重建完整图库。",
+      "Oxford has withdrawn the original image download. The available annotations contain 55 queries with a complete set of query, good, ok and junk files each. Rebuilding the full gallery requires authorized copies of the 5,062 images."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "paperbench": {
     "region": [
@@ -24884,6 +28490,23 @@ export default {
     "change": [
       "数据准备检查改为只验证所选分区需要的论文文件，允许只取得相关的 Git LFS 数据。",
       "The data check now validates only papers required by the selected split, allowing a partial Git LFS checkout."
+    ],
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/README.md#L30-L38",
+    "maintenance": [
+      "原版按 20 篇 ICML 2024 论文逐篇配套评分细则。完整协议先生成代码，再在独立 GPU 环境中执行，最后依据执行结果判分。只看代码的成绩请单列。",
+      "The original set pairs each of 20 ICML 2024 papers with a rubric. The full protocol generates code, runs it in a fresh GPU environment and grades the executed submission. Report code-only judgments separately."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "只读代码的判分设置",
+          "Code-only grading setting"
+        ],
+        "url": "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/README.md#L293-L302"
+      }
     ]
   },
   "paris6k": {
@@ -24891,7 +28514,7 @@ export default {
       {
         "name": "SBA",
         "by": "Xu et al.",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/1804.01422v1#page=7",
         "objectType": "model",
         "note": [
@@ -24900,6 +28523,30 @@ export default {
         ],
         "date": "2018-04-03",
         "benchmarkVersion": "Paris6k"
+      },
+      {
+        "name": "VGG + GeM",
+        "by": "Filip Radenović · Giorgos Tolias · Ondřej Chum",
+        "objectType": "model",
+        "date": "2018-07-10",
+        "url": "https://arxiv.org/pdf/1711.02512v2#page=11",
+        "note": [
+          "表 3。在微调 VGG 上使用 GeM 池化，比较不同尺度组合的 mAP。Paris6k 原集和加干扰图的扩展集分列。",
+          "Table 3 compares mAP for different scales with a fine-tuned VGG and GeM pooling. The original Paris6k and the distractor-augmented collection have separate columns."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "VGG + SPoC",
+        "by": "Filip Radenović · Giorgos Tolias · Ondřej Chum",
+        "objectType": "model",
+        "date": "2018-07-10",
+        "url": "https://arxiv.org/pdf/1711.02512v2#page=12",
+        "note": [
+          "表 5 以 † 标明作者自行评测的预训练网络。512 维 SPoC 搭配 PCA 白化，在原版 Paris6k 上的 mAP 为 78.2%。",
+          "The dagger in Table 5 marks the team’s own evaluation of the off-the-shelf network. A 512-dimensional SPoC descriptor with PCA whitening obtains 78.2% mAP on the original Paris6k."
+        ],
+        "kind": "third"
       }
     ],
     "snapshotRef": {
@@ -24963,13 +28610,28 @@ export default {
           "Original list of 20 corrupt files"
         ],
         "url": "https://www.robots.ox.ac.uk/~vgg/data/parisbuildings/corrupt.txt"
+      },
+      {
+        "label": [
+          "原始查询与相关性文件",
+          "Original query and relevance files"
+        ],
+        "url": "https://www.robots.ox.ac.uk/~vgg/data/parisbuildings/paris_120310.tgz"
       }
     ],
     "accessNote": [
       "须另有合法的原图副本。为兼容旧协议，官方保留 20 个损坏文件的清单。核对缺图和跳过规则。",
       "A lawfully held image copy is required. The source lists 20 corrupt images for backward compatibility. Check missing files and exclusions."
     ],
-    "accessUrl": "https://www.robots.ox.ac.uk/~vgg/data/parisbuildings/"
+    "accessUrl": "https://www.robots.ox.ac.uk/~vgg/data/parisbuildings/",
+    "status": "archived",
+    "maintenanceScope": "access",
+    "maintenanceUrl": "https://www.robots.ox.ac.uk/~vgg/data/parisbuildings/",
+    "maintenance": [
+      "牛津已撤下原版图库下载。标注包仍可取得，内含 55 组查询，每组的 query、good、ok 和 junk 文件均齐全。需要已有权使用的 6,412 张原图才能重建完整图库。",
+      "Oxford has withdrawn the original image download. The available annotations contain 55 queries with a complete set of query, good, ok and junk files each. Rebuilding the full gallery requires authorized copies of the 6,412 images."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "partiprompts": {
     "uses": [
@@ -25045,7 +28707,23 @@ export default {
       "记录生成模型、分辨率、每题候选数量和评分方式。提示集没有一张可供精确匹配的唯一金标图片。",
       "Record the generator, resolution, number of candidates and grading method. Prompts have no single exact-match gold image."
     ],
-    "accessUrl": "https://github.com/google-research/parti/blob/5a657978134374ce28973948331b319adef164bd/README.md"
+    "accessUrl": "https://github.com/google-research/parti/blob/5a657978134374ce28973948331b319adef164bd/README.md",
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/google-research/parti/blob/5a657978134374ce28973948331b319adef164bd/PartiPrompts.tsv",
+    "maintenance": [
+      "逐行读取作者的 TSV 后得到 1,632 条不重复的英文提示，类别 12 种、挑战 11 种。按表头定位这两个字段。生成和评审设置由使用方另行固定。",
+      "The released TSV contains 1,632 distinct English prompts spanning 12 categories and 11 challenge types. Use the named columns. Pin generation and judging settings separately."
+    ],
+    "references": [
+      {
+        "label": [
+          "提示集的原始定义",
+          "Original prompt set definition"
+        ],
+        "url": "https://github.com/google-research/parti/blob/5a657978134374ce28973948331b319adef164bd/README.md#L41-L48"
+      }
+    ]
   },
   "paws": {
     "uses": [
@@ -25166,13 +28844,56 @@ export default {
           "Bibliography and source links"
         ],
         "url": "https://github.com/google-deepmind/pg19/blob/b0e1f2925359688af19f8784c23c3deeda52d3ea/metadata.csv"
+      },
+      {
+        "label": [
+          "困惑度归一化",
+          "Perplexity normalization"
+        ],
+        "url": "https://github.com/google-deepmind/pg19/blob/b0e1f2925359688af19f8784c23c3deeda52d3ea/README.md#L25-L28"
+      },
+      {
+        "label": [
+          "原存储测试文件清单 · 100 本",
+          "Original storage test inventory · 100 books"
+        ],
+        "url": "https://storage.googleapis.com/storage/v1/b/deepmind-gutenberg/o?prefix=test/&maxResults=101&fields=items(name,size),nextPageToken"
+      },
+      {
+        "label": [
+          "原存储验证文件清单 · 50 本",
+          "Original storage validation inventory · 50 books"
+        ],
+        "url": "https://storage.googleapis.com/storage/v1/b/deepmind-gutenberg/o?prefix=validation/&maxResults=101&fields=items(name,size),nextPageToken"
       }
     ],
     "accessNote": [
       "保留书籍边界和原始文本，以下一个词为目标。使用官方测试词数统一归一化，记录分词方式和上下文长度。",
       "Keep book boundaries and the original text for next-word prediction. Normalize against the published test word count and record tokenizer and context size."
     ],
-    "accessUrl": "https://github.com/google-deepmind/pg19/blob/b0e1f2925359688af19f8784c23c3deeda52d3ea/README.md"
+    "accessUrl": "https://github.com/google-deepmind/pg19/blob/b0e1f2925359688af19f8784c23c3deeda52d3ea/README.md",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/google-deepmind/pg19/blob/b0e1f2925359688af19f8784c23c3deeda52d3ea/README.md#L38-L58",
+    "maintenance": [
+      "比对作者公开存储清单与书目文件，28,752 个书号一一匹配，训练、验证、测试之间无重复编号。仅查文件名与大小。困惑度请按作者公布的词数归一化。",
+      "The public storage inventory matches all 28,752 book IDs in the manifest without overlap between training, validation and test. This check used names and sizes. Normalize perplexity by the authors’ word counts."
+    ],
+    "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "Compressive Transformer",
+        "by": "DeepMind",
+        "objectType": "model",
+        "date": "2019-11-13",
+        "url": "https://arxiv.org/pdf/1911.05507v1#page=6",
+        "note": [
+          "表 3。按 PG-19 的验证集、测试集分别报告语言模型困惑度。",
+          "Table 3 reports language-model perplexity separately on PG-19 validation and test data."
+        ],
+        "kind": "vendor"
+      }
+    ]
   },
   "pgm": {
     "uses": [
@@ -25246,10 +28967,10 @@ export default {
     ],
     "status": "review",
     "maintenance": [
-      "核验时原存储桶拒绝匿名列举和 neutral 文件读取。现有加载器依赖手动取得的数据，下载条件待复核。",
-      "The source bucket denied anonymous listing and retrieval of the neutral archive. The loader requires manual downloads. Current access needs confirmation."
+      "作者只允许非商业研究。本次复查原始存储目录与 neutral 压缩包均拒绝匿名读取。TFDS 提供手动加载说明。其余分区或已有授权的状态不能由这两次访问推断。",
+      "The authors specify noncommercial research only. Both the original bucket listing and the neutral archive rejected anonymous requests. TFDS describes manual loading. This does not determine access to other regimes or existing permissions."
     ],
-    "maintenanceUrl": "https://github.com/google-deepmind/abstract-reasoning-matrices/blob/6d8ae046f32fb30f6baae72a3dbab753ae111c99/README.md",
+    "maintenanceUrl": "https://github.com/google-deepmind/abstract-reasoning-matrices/blob/6d8ae046f32fb30f6baae72a3dbab753ae111c99/README.md#L1-L5",
     "access": [
       "reference"
     ],
@@ -25265,15 +28986,23 @@ export default {
           "TFDS manual download requirements"
         ],
         "url": "https://www.tensorflow.org/datasets/catalog/abstract_reasoning"
+      },
+      {
+        "label": [
+          "八种泛化设置的原始分包",
+          "Original files for all eight regimes"
+        ],
+        "url": "https://github.com/google-deepmind/abstract-reasoning-matrices/blob/6d8ae046f32fb30f6baae72a3dbab753ae111c99/README.md#L19-L30"
       }
-    ]
+    ],
+    "maintenanceScope": "access"
   },
   "phoner": {
     "uses": [
       {
         "name": "PhoBERT-large",
         "by": "VinAI Research",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://aclanthology.org/2021.naacl-main.173.pdf#page=4",
         "objectType": "model",
         "note": [
@@ -25281,6 +29010,18 @@ export default {
           "Table 4 uses strict span and type matches across ten entity types. Micro-F1 was 0.945 and macro-F1 was 0.931."
         ],
         "date": "2021-06"
+      },
+      {
+        "name": "XLM-R Large",
+        "by": "VinAI Research",
+        "objectType": "model",
+        "date": "2021-06",
+        "url": "https://aclanthology.org/2021.naacl-main.173.pdf#page=4",
+        "note": [
+          "表 4。音节输入下十类实体的严格 micro-F1 为 0.938，macro-F1 为 0.911。",
+          "Table 4. With syllable inputs the ten entity classes have strict micro-F1 of 0.938 and macro-F1 of 0.911."
+        ],
+        "kind": "third"
       }
     ],
     "links": {
@@ -25325,7 +29066,15 @@ export default {
         "source": "https://aclanthology.org/2021.naacl-main.173/",
         "results": "open"
       }
-    ]
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/VinAIResearch/PhoNER_COVID19/tree/9af190aa76adcfad0a2d14fab9bcab2b252c9c2e/data",
+    "maintenance": [
+      "按词和按音节的测试文件各 3,000 行，逐行检查词元与标签数量均一致。两者分别有 85,678 和 108,354 个标注位置。请按同一种切分方式计算实体指标。",
+      "The word and syllable test files each contain 3,000 rows. Token and tag counts agree on every row, giving 85,678 and 108,354 positions respectively. Use one segmentation scheme for entity metrics."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "piaf": {
     "snapshotRef": {
@@ -25362,6 +29111,60 @@ export default {
         ],
         "source": "https://arxiv.org/abs/2007.00968",
         "results": "open"
+      }
+    ],
+    "status": "review",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://huggingface.co/datasets/AgentPublic/piaf/blob/bda8c063bc7297180796cd835d1974c0bc71c521/plain_text/train-00000-of-00001.parquet",
+    "maintenance": [
+      "逐项核对 plain_text 训练集的 3,835 条答案，33 条按原字符起点截取时与答案文本不同，均能在原段落找到答案。其中 31 条的首次出现比标注晚一位。训练或按位置评分前请核对偏移量。",
+      "Of 3,835 plain_text training answers, 33 differ from the passage slice at answer_start. All 33 occur elsewhere in the passage, 31 first occurring one character later. Check offsets before training or scoring spans."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "托管数据卡 · 法语问答",
+          "Hosted data card · French QA"
+        ],
+        "url": "https://huggingface.co/datasets/AgentPublic/piaf/blob/bda8c063bc7297180796cd835d1974c0bc71c521/README.md#L90-L96"
+      }
+    ],
+    "accessUrl": "https://huggingface.co/datasets/AgentPublic/piaf/blob/bda8c063bc7297180796cd835d1974c0bc71c521/plain_text/train-00000-of-00001.parquet",
+    "toolHistory": [
+      {
+        "date": "2024-08-08",
+        "url": "https://huggingface.co/datasets/etalab-ia/piaf/commit/bda8c063bc7297180796cd835d1974c0bc71c521",
+        "tool": "Hugging Face",
+        "change": [
+          "PIAF 转为 Parquet，移除原加载脚本。",
+          "Converted PIAF to Parquet and removed the original loader script."
+        ]
+      }
+    ],
+    "updated": null,
+    "change": null,
+    "links": {
+      "update": null
+    },
+    "accessNote": [
+      "示例题号 p140295223357584。上述结果按原字符串和 Unicode 字符核算，未规范化或改写标签。托管格式变动单列。",
+      "Example ID p140295223357584. Checked raw Unicode strings without normalizing or editing labels. Hosting changes are tracked separately."
+    ],
+    "uses": [
+      {
+        "name": "FrALBERT",
+        "by": "Qwant · Oralie Cattan & Christophe Servan",
+        "objectType": "model",
+        "date": "2021-09",
+        "url": "https://aclanthology.org/2021.ranlp-1.29.pdf#page=7",
+        "note": [
+          "论文第 4 页介绍团队开发的法语模型，第 5 页注明 PIAF v1.0。表 3 报告开发集的 F1 和精确匹配率，区分基础训练、参数优化和增广。",
+          "The authors introduce their French model on page 4 and identify PIAF v1.0 on page 5. Table 3 reports development F1 and exact match for baseline training, tuning and augmentation."
+        ],
+        "kind": "vendor",
+        "version": "base · Wikipedia 4 GB",
+        "benchmarkVersion": "PIAF v1.0 · dev"
       }
     ]
   },
@@ -25419,10 +29222,30 @@ export default {
       "partial"
     ],
     "accessNote": [
-      "原始压缩包可独立读取。按行配对 dev.jsonl 和 dev-labels.lst，测试题文件仅提供目标和两个候选。",
-      "Read the archive directly and pair dev.jsonl with dev-labels.lst by row. The test file provides only goals and two options."
+      "可直接读取作者的 valid.jsonl、valid-labels.lst 或 AI2 的 dev 文件，标签按 0、1 编号。无需旧版托管加载器。",
+      "Read the author’s valid.jsonl and valid-labels.lst or the AI2 dev files directly. Labels are 0 and 1. The legacy hosted loader is optional."
     ],
-    "accessUrl": "https://storage.googleapis.com/ai2-mosaic/public/physicaliqa/physicaliqa-train-dev.zip"
+    "accessUrl": "https://storage.googleapis.com/ai2-mosaic/public/physicaliqa/physicaliqa-train-dev.zip",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://yonatanbisk.com/piqa/data/",
+    "maintenance": [
+      "作者提供按行配对的题目和标签。忽略额外 ID 字段后，作者站的 1,838 条 valid 与 AI2 包的 dev 题目及标签逐条一致。测试标签仍未见公开。",
+      "The author provides line-aligned data and labels. Excluding the extra ID field, all 1,838 author-site valid items and labels match AI2 dev in order. Public test labels have not been verified."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "托管分区与条数",
+          "Hosted split counts"
+        ],
+        "url": "https://huggingface.co/datasets/ybisk/piqa/blob/2e8ac2dffd59bac8c3c6714948f4c551a0848bb0/README.md#L37-L47"
+      }
+    ],
+    "links": {
+      "docs": "https://yonatanbisk.com/piqa/data/"
+    }
   },
   "polemo": {
     "uses": [
@@ -25538,6 +29361,20 @@ export default {
           "Local evaluation scope and scoring"
         ],
         "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/evaluate.py"
+      },
+      {
+        "label": [
+          "自建问题与原始 COCO 标注的区别",
+          "Custom generation and original COCO annotations"
+        ],
+        "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/README.md#L25-L40"
+      },
+      {
+        "label": [
+          "原版计分步骤",
+          "Original scoring steps"
+        ],
+        "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/README.md#L98-L106"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -25568,7 +29405,14 @@ export default {
       "kind": "repository",
       "ref": "08d957b917e5a378a2f99d35b6293c536a66298b",
       "url": "https://github.com/RUCAIBox/POPE/tree/08d957b917e5a378a2f99d35b6293c536a66298b"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/RUCAIBox/POPE/tree/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco",
+    "maintenance": [
+      "原 COCO 分区提供 Random、Popular、Adversarial 三份问题清单。比较时应使用相同文件和采样策略。自行分割生成的题和 POPEv2 的标注需单列。",
+      "Original COCO ships Random, Popular and Adversarial question lists. Use the same list and sampling strategy across comparisons. Report newly generated questions and POPEv2 annotations separately."
+    ]
   },
   "proofnet": {
     "uses": [
@@ -25891,10 +29735,10 @@ export default {
     "accessUrl": "https://huggingface.co/datasets/teowu/LLVisionQA-QBench/tree/df96e9f1c702561154ba0ae80e3c95de3808814f",
     "status": "review",
     "maintenance": [
-      "发行说明笼统提到标签齐全，实际测试 JSON 缺少正确答案字段。请先用开发分区并核对评测渠道。",
-      "The release describes label availability broadly. The inspected test JSON lacks correct answers. Use dev and confirm test scoring."
+      "维护者在 2024 年 1 月说明，A2 的 LLDescribe 参考标注当时只用于提交评测。A1 的中英文测试文件缺少正确答案。发布说明不能证明每个分区都可自评，当前送评状态待核。",
+      "In January 2024 the team said LLDescribe references for A2 were submission-only. Both A1 test files lack answer keys. The release notes do not establish self-scoring for every split. Current submission status is unconfirmed."
     ],
-    "maintenanceUrl": "https://github.com/Q-Future/Q-Bench/releases/tag/v1.0.1.1014datarelease",
+    "maintenanceUrl": "https://github.com/Q-Future/Q-Bench/issues/12#issuecomment-1900578645",
     "region": [
       "global"
     ],
@@ -25908,7 +29752,42 @@ export default {
       "kind": "repository",
       "ref": "f19783ea1890212794ab220c90c7f71342a6289b",
       "url": "https://github.com/Q-Future/Q-Bench/tree/f19783ea1890212794ab220c90c7f71342a6289b"
-    }
+    },
+    "maintenanceScope": "access",
+    "references": [
+      {
+        "label": [
+          "数据包发布说明",
+          "Archive release notes"
+        ],
+        "url": "https://github.com/Q-Future/Q-Bench/releases/tag/v1.0.1.1014datarelease"
+      },
+      {
+        "label": [
+          "原送评说明与图像入口",
+          "Original submission instructions and images"
+        ],
+        "url": "https://github.com/Q-Future/Q-Bench/blob/f19783ea1890212794ab220c90c7f71342a6289b/README.md#L175-L181"
+      },
+      {
+        "label": [
+          "项目列出的评测工具",
+          "Evaluation tools listed by the project"
+        ],
+        "url": "https://github.com/Q-Future/Q-Bench/blob/f19783ea1890212794ab220c90c7f71342a6289b/README.md#L128-L130"
+      }
+    ],
+    "toolHistory": [
+      {
+        "date": "2026-11-11",
+        "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval/commit/c8a83522d6a27d6d0fe48262bdfcbd663759bd60",
+        "tool": "lmms-eval",
+        "change": [
+          "更新选择题中最终答案的提取顺序。此修复不涉及 LLDescribe 的答案开放范围。",
+          "Updates extraction of explicit final answers on multiple-choice questions. LLDescribe access is separate."
+        ]
+      }
+    ]
   },
   "qangaroo": {
     "snapshotRef": {
@@ -26059,7 +29938,42 @@ export default {
       "比较系统时标明是否提供支持事实。选项判分和检索到的事实质量需分开报告。",
       "Disclose whether supporting facts are supplied. Report choice accuracy separately from the quality of retrieved facts."
     ],
-    "accessUrl": "https://github.com/allenai/qasc/blob/c44a320c2bb682d614a675d2ba4be072150db4eb/README.md"
+    "accessUrl": "https://github.com/allenai/qasc/blob/c44a320c2bb682d614a675d2ba4be072150db4eb/README.md",
+    "toolHistory": [
+      {
+        "date": "2024-01-04",
+        "url": "https://huggingface.co/datasets/allenai/qasc/commit/a34ba204eb9a33b919c10cc08f4f1c8dae5ec070",
+        "tool": "Hugging Face",
+        "change": [
+          "托管文件转换为 Parquet，原始题目或标签是否有变化需另查。",
+          "Hosted data converted to Parquet. This establishes a format change only."
+        ]
+      }
+    ],
+    "status": "review",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://github.com/allenai/qasc/issues/7#issuecomment-1662915230",
+    "maintenance": [
+      "项目成员曾回应检索库可能遗漏支持事实，未查到相应补齐公告。可按 926 道开发题的答案核对选择结果。评检索时还要先核对每题对应的事实是否在目标语料中。",
+      "A project member acknowledged a report of missing supporting facts. A completed corpus fix is unconfirmed. The 926 dev keys support answer scoring. Verify fact coverage separately for retrieval."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "正式分区与检索库规模",
+          "Original splits and retrieval corpus"
+        ],
+        "url": "https://github.com/allenai/qasc/blob/c44a320c2bb682d614a675d2ba4be072150db4eb/README.md#L4-L10"
+      },
+      {
+        "label": [
+          "数据卡的验证和测试分区",
+          "Validation and test metadata"
+        ],
+        "url": "https://huggingface.co/datasets/allenai/qasc/blob/a34ba204eb9a33b919c10cc08f4f1c8dae5ec070/README.md#L46-L55"
+      }
+    ]
   },
   "qasper": {
     "links": {
@@ -26202,7 +30116,30 @@ export default {
       "kind": "repository",
       "ref": "83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e",
       "url": "https://github.com/Yale-LILY/QMSum/tree/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/Yale-LILY/QMSum/blob/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/README.md#L6-L10",
+    "maintenance": [
+      "原作者指定 data/ALL 下独立的训练、验证和测试分区，另有分领域目录。使用更正后的 ALL 测试文件，避免混合重复会议。没有将当年的修正承诺延伸到今天。",
+      "The authors designate train, validation and test files under data/ALL, with separate domain directories. Use the corrected ALL test file to avoid counting meetings twice. The historical correction pledge does not establish current support."
+    ],
+    "references": [
+      {
+        "label": [
+          "分区依据 · ALL · test",
+          "Partition evidence · ALL · test"
+        ],
+        "url": "https://github.com/Yale-LILY/QMSum/blob/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/jsonl/test.jsonl"
+      },
+      {
+        "label": [
+          "维护者确认修正 Bmr006、Bed008 标注",
+          "Maintainer confirmation of Bmr006 and Bed008 annotation fixes"
+        ],
+        "url": "https://github.com/Yale-LILY/QMSum/issues/7#issuecomment-901587794"
+      }
+    ]
   },
   "quac": {
     "region": [
@@ -26479,6 +30416,24 @@ export default {
         "source": "https://arxiv.org/abs/1909.03553",
         "results": "open"
       }
+    ],
+    "toolHistory": [
+      {
+        "date": "2024-01-04",
+        "url": "https://huggingface.co/datasets/allenai/quartz/commit/28c1dbb56caf81799296cb17892fa73402e23464",
+        "tool": "Hugging Face",
+        "change": [
+          "托管文件转换为 Parquet，原始题目或标签是否有变化需另查。",
+          "Hosted data converted to Parquet. This establishes a format change only."
+        ]
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://huggingface.co/datasets/allenai/quartz/blob/28c1dbb56caf81799296cb17892fa73402e23464/README.md#L69-L78",
+    "maintenance": [
+      "QuARTz V1 规定 384 道验证和 784 道测试题，两个分区都带答案。请同时保留定性关系题的背景知识条件，区分完整数据和评测分区。",
+      "QuARTz V1 defines 384 validation and 784 test questions with keys in both. Preserve the background knowledge condition and report results by split."
     ]
   },
   "quoref": {
@@ -26993,7 +30948,52 @@ export default {
       "kind": "repository",
       "ref": "65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615",
       "url": "https://github.com/chen700564/RGB/tree/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/data"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://github.com/chen700564/RGB/blob/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/readme.md#L44-L54",
+    "maintenance": [
+      "作者把 2024 年 3 月校正过的证据文档和部分答案单独保存为 en_refine 与 zh_refine。与旧版比较时须保持同一文件、噪声比例和文档数量。",
+      "The March 2024 correction has separate en_refine and zh_refine files with revised evidence and some revised answers. Hold the file, noise ratio and document count constant."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "分区依据 · en_refine · zh_refine",
+          "Partition evidence · en_refine · zh_refine"
+        ],
+        "url": "https://github.com/chen700564/RGB/blob/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/readme.md#L7"
+      }
+    ],
+    "uses": [
+      {
+        "name": "Ziya-Reader-13B",
+        "by": "IDEA · International Digital Economy Academy",
+        "objectType": "model",
+        "date": "2024-08",
+        "url": "https://aclanthology.org/2024.acl-long.736.pdf#page=6",
+        "note": [
+          "ACL 论文表 3。PAM QA 训练的模型在 RGB 噪声鲁棒性任务上按五种噪声比例报告结果，模型入口在第 1 页。",
+          "ACL Table 3. Reports five noise ratios for the PAM QA model on the noise robustness task. See p. 1 for the model link."
+        ],
+        "kind": "vendor",
+        "version": "v1.0"
+      },
+      {
+        "name": "Nous Hermes 2 · Portuguese RAG",
+        "by": "PUC-Rio · Petrobras CENPES",
+        "objectType": "model",
+        "date": "2026-04",
+        "url": "https://aclanthology.org/2026.propor-1.28.pdf#page=8",
+        "note": [
+          "PROPOR 第 6 页与图 1。团队用 RGB 的 300 道英文题检查其葡语领域微调对噪声鲁棒性的影响。此处没有测中文题。",
+          "PROPOR p. 6 and Figure 1. The team checks noise robustness after Portuguese domain adaptation using 300 English RGB items. Chinese items are outside this experiment."
+        ],
+        "kind": "vendor",
+        "version": "7B · fine-tuned"
+      }
+    ]
   },
   "risawoz": {
     "links": {
@@ -27012,6 +31012,13 @@ export default {
           "Split IDs"
         ],
         "url": "https://github.com/terryqj0107/RiSAWOZ/blob/1e2d3be2b25a0540519db1664a172d85ddd62b29/RiSAWOZ-data/dataset_split_ids_dict.json"
+      },
+      {
+        "label": [
+          "五项基准的代码与模型说明",
+          "Code and model sources for five tasks"
+        ],
+        "url": "https://github.com/terryqj0107/RiSAWOZ/blob/1e2d3be2b25a0540519db1664a172d85ddd62b29/README.md#L5-L7"
       }
     ],
     "snapshotRef": {
@@ -27032,14 +31039,22 @@ export default {
         ],
         "date": "2023-02-18"
       }
-    ]
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/terryqj0107/RiSAWOZ/blob/1e2d3be2b25a0540519db1664a172d85ddd62b29/RiSAWOZ-data/dataset_split_ids_dict.json",
+    "maintenance": [
+      "按发布的会话 ID 清单，训练 10,000 段、开发 600 段、测试 600 段。五项任务使用各自的模型与材料。请沿用原 ID，注意多领域子集与整体有重叠。",
+      "The published ID manifest lists 10,000 train, 600 development and 600 test dialogues. The five tasks have separate models and materials. Retain the original IDs and account for overlap with multi-domain subsets."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "rlbench": {
     "uses": [
       {
         "name": "PerAct",
         "by": "University of Washington · NVIDIA",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/2209.05451v2#page=7",
         "objectType": "agent",
         "note": [
@@ -27047,6 +31062,30 @@ export default {
           "Table 1 reports success across 18 simulated tasks with 10 or 100 demonstrations and includes a separate no-language ablation."
         ],
         "date": "2022-11-11"
+      },
+      {
+        "name": "C2FARM-BC",
+        "by": "University of Washington · NVIDIA",
+        "objectType": "agent",
+        "date": "2022-11-11",
+        "url": "https://arxiv.org/pdf/2209.05451v2#page=7",
+        "note": [
+          "表 1。研究者用 C2FARM-BC 作对照，分别列出每个任务用 10 次和 100 次示范训练的成功率。",
+          "Table 1. C2FARM-BC is a comparator with success rates by task after training with 10 and 100 demonstrations."
+        ],
+        "kind": "third"
+      },
+      {
+        "name": "RVT-2",
+        "by": "NVIDIA · Ankit Goyal et al.",
+        "objectType": "agent",
+        "date": "2024-06-12",
+        "url": "https://arxiv.org/pdf/2406.08545v1#page=6",
+        "note": [
+          "论文报告在 RLBench 18 个操作任务上的成功率，区分单项结果和平均值。",
+          "Reports success on 18 RLBench manipulation tasks with per-task and mean results."
+        ],
+        "kind": "vendor"
       }
     ],
     "versionScope": "environment",
@@ -27109,6 +31148,13 @@ export default {
           "Version 1.2.0 introduced incompatible action mode interfaces."
         ]
       }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/stepjam/RLBench/blob/02720bba4c73fe02eb75df946b8791b806028a9d/rlbench/tasks/__init__.py#L114-L239",
+    "maintenance": [
+      "代码中 FS10、FS25、FS50、FS95 的 V1 划分各留出 5 个任务，前一档的测试任务进入后一档训练集。请注明具体划分，跨档比较前排除训练重叠。1.2.0 指环境版本。",
+      "FS10, FS25, FS50 and FS95 V1 each hold out five tasks. The next larger training split incorporates the previous test tasks. Name the split and check training overlap across settings. 1.2.0 denotes the environment."
     ]
   },
   "robomind": {
@@ -27368,7 +31414,26 @@ export default {
         ],
         "date": "2020-10-07"
       }
-    ]
+    ],
+    "toolHistory": [
+      {
+        "date": "2024-01-04",
+        "url": "https://huggingface.co/datasets/allenai/ropes/commit/d59f1e2ee2b423d7c6ba71edd47fceb4158b07dd",
+        "tool": "Hugging Face",
+        "change": [
+          "托管文件转换为 Parquet，原始题目或标签是否有变化需另查。",
+          "Hosted data converted to Parquet. This establishes a format change only."
+        ]
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/allenai/ropes/blob/d59f1e2ee2b423d7c6ba71edd47fceb4158b07dd/README.md#L39-L48",
+    "maintenance": [
+      "官方数据卡将 ROPES 分为训练、验证和测试。验证集的 1,688 问可计分，测试的 1,710 问未给答案。复测时要保留每道题对应的背景段落和情境。",
+      "The card defines train, validation and test splits. The 1,688 validation questions have answers, while 1,710 test prompts lack keys. Preserve background and situation for each question."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "ruler": {
     "updated": "2026-11-03",
@@ -27634,7 +31699,7 @@ export default {
       {
         "name": "PSMNet",
         "by": "Chang & Chen",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/1803.08669v1#page=7",
         "objectType": "model",
         "note": [
@@ -27642,6 +31707,31 @@ export default {
           "Table 5 reports a stereo disparity endpoint error of 1.09 pixels on the Scene Flow test set."
         ],
         "date": "2018-03-23"
+      },
+      {
+        "name": "IGEV-Stereo",
+        "by": "Gangwei Xu et al.",
+        "objectType": "model",
+        "date": "2023-03-14",
+        "url": "https://arxiv.org/pdf/2303.06615v2#page=7",
+        "note": [
+          "表 4。比较 Scene Flow 的双目视差端点误差，实景 KITTI 的评价分开。",
+          "Table 4 compares stereo disparity endpoint errors on Scene Flow separately from the real-world KITTI evaluation."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "PSMNet",
+        "by": "UCLA Vision Lab · Zachary Berger et al.",
+        "objectType": "model",
+        "date": "2022-03-28",
+        "url": "https://arxiv.org/pdf/2112.06116v4#page=5",
+        "note": [
+          "第 5 页和图 5。独立团队在 FlyingThings3D 上检验双目模型的鲁棒性。干净输入的 EPE 为 1.27 像素，与扰动后结果分开。",
+          "Page 5 and Figure 5. The independent robustness experiment reports 1.27 px EPE on clean FlyingThings3D pairs separately from perturbed inputs."
+        ],
+        "kind": "third",
+        "benchmarkVersion": "FlyingThings3D"
       }
     ],
     "links": {
@@ -27698,8 +31788,24 @@ export default {
           "Published corrected camera extrinsics."
         ],
         "url": "https://lmb.informatik.uni-freiburg.de/resources/datasets/SceneFlowDatasets.en.html"
+      },
+      {
+        "date": "2016-04-25",
+        "url": "https://lmb.informatik.uni-freiburg.de/resources/datasets/SceneFlowDatasets.en.html",
+        "change": [
+          "官方修正相机内参矩阵。",
+          "The authors corrected the camera intrinsic matrices."
+        ]
       }
-    ]
+    ],
+    "status": "fixed",
+    "maintenanceScope": "data",
+    "maintenanceUrl": "https://lmb.informatik.uni-freiburg.de/resources/datasets/SceneFlowDatasets.en.html",
+    "maintenance": [
+      "复现实验可锁定官方标注的 FlyingThings3D 论文子集，按发布的校验和与未使用样本清单核对。旧副本注意相机内外参修订。新增传输方式单独记录。",
+      "The authors identify the FlyingThings3D subset used in their papers. Check published checksums and the unused sample list. Older copies need the camera calibration corrections. Distribution changes are separate."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "scienceqa": {
     "version": "v1",
@@ -28016,6 +32122,22 @@ export default {
     "change": [
       "评测代码重编号支持、中立和反驳类别。复用旧预测时须核对类别映射。",
       "The evaluation code renumbered support, insufficient evidence and refutation labels. Check the mapping when reusing predictions."
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/allenai/scifact/blob/68b98a56d93e0f9da0d2aab4e6c3294699a0f72e/README.md#L87-L94",
+    "maintenance": [
+      "官方说明把开发与测试分开。开发集可查证据并本地计算指标，测试文件只给出声明和编号。下载入口标注为 latest，请保留实际文件校验值。",
+      "The project separates local dev scoring from the test split, which provides claims and IDs only. Retain a checksum for the download labeled latest."
+    ],
+    "references": [
+      {
+        "label": [
+          "原测试预测与证据格式",
+          "Original test prediction and evidence format"
+        ],
+        "url": "https://github.com/allenai/scifact/blob/68b98a56d93e0f9da0d2aab4e6c3294699a0f72e/doc/evaluation.md#L6-L23"
+      }
     ]
   },
   "sciknoweval": {
@@ -28433,6 +32555,13 @@ export default {
           "Evaluation and submission by version"
         ],
         "url": "https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/EVALUATION.md"
+      },
+      {
+        "label": [
+          "两代标注文件及运行命令",
+          "Annotation files and commands for both editions"
+        ],
+        "url": "https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/EVALUATION.md#L1-L26"
       }
     ],
     "links": {
@@ -28463,8 +32592,8 @@ export default {
     ],
     "status": "review",
     "maintenance": [
-      "初版脚本保存 question_id 和 prediction，后续统计还读取 gt 和 q_type_id。请先按题号与原始标注关联，核对计分阶段。此前修复视频后的资料另列。",
-      "The original script saves question_id and prediction, but later aggregation also reads gt and q_type_id. Join the original annotations by ID and check the scoring step. The earlier media repair is documented separately."
+      "初版命令仍指定 SEED-Bench.json。脚本只保存 question_id 和 prediction，统计还会读取 gt 和 q_type_id。请先按题号回填标注并验证汇总。二代另有运行命令。",
+      "The first edition still uses SEED-Bench.json. The script saves question_id and prediction but aggregation also reads gt and q_type_id. Join annotations by ID and check totals first. The second edition has separate commands."
     ],
     "maintenanceUrl": "https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/eval.py#L115-L136",
     "requirements": [
@@ -28530,7 +32659,8 @@ export default {
       "kind": "repository",
       "ref": "991e849be802b0de1cd4d45d929bf18e249f5b54",
       "url": "https://github.com/AILab-CVC/SEED-Bench/tree/991e849be802b0de1cd4d45d929bf18e249f5b54"
-    }
+    },
+    "maintenanceScope": "tool"
   },
   "sesql": {
     "partition": "train / dev / test",
@@ -28563,6 +32693,13 @@ export default {
           "Local evaluation scope and scoring"
         ],
         "url": "https://github.com/SUDA-LA/SeSQL/blob/1b1836329df4946c363fb63b8fb34b29789e71bb/baselines/single-round-parser-LGESQL/utils/evaluation_SeSQL.py"
+      },
+      {
+        "label": [
+          "两种上下文设定与评分脚本",
+          "Context settings and evaluation scripts"
+        ],
+        "url": "https://github.com/SUDA-LA/SeSQL/blob/1b1836329df4946c363fb63b8fb34b29789e71bb/README.md#L25-L32"
       }
     ],
     "access": [
@@ -28590,7 +32727,14 @@ export default {
       "kind": "repository",
       "ref": "1b1836329df4946c363fb63b8fb34b29789e71bb",
       "url": "https://github.com/SUDA-LA/SeSQL/tree/1b1836329df4946c363fb63b8fb34b29789e71bb"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/SUDA-LA/SeSQL/blob/1b1836329df4946c363fb63b8fb34b29789e71bb/README.md#L6-L12",
+    "maintenance": [
+      "SeSQL 明确提供 train、dev、test 及对应的补全上下文版本。请保留数据库、分区和问题改写方式，分别报告单轮和整段会话的结果。",
+      "SeSQL defines train, dev and test files and context-completed variants. Record database, split and rewriting conditions. Report turn and session accuracy separately."
+    ]
   },
   "sick": {
     "snapshotRef": {
@@ -28662,7 +32806,23 @@ export default {
       "kind": "repository",
       "ref": "652c89d0ca9df547706735883097e9537d40dc47",
       "url": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py#L99-L107",
+    "maintenance": [
+      "OpenAI 的评测脚本指定原始 SimpleQA 测试文件。论文报告 4,326 题。请对齐裁判与拒答处理。其他团队重新筛选的 Verified 集另有题量和标签。",
+      "OpenAI specifies the original SimpleQA file with 4,326 questions reported in the paper. Align the judge and abstention rules. The separately curated Verified set has different coverage and labels."
+    ],
+    "references": [
+      {
+        "label": [
+          "原始短事实问答集",
+          "Original short fact questions"
+        ],
+        "url": "https://arxiv.org/pdf/2411.04368v1#page=2"
+      }
+    ]
   },
   "sintel": {
     "links": {
@@ -28674,7 +32834,7 @@ export default {
       {
         "name": "RAFT",
         "by": "Teed & Deng",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/2003.12039v3#page=11",
         "objectType": "model",
         "note": [
@@ -28694,6 +32854,18 @@ export default {
           "p. 11 · Table 5 · Zero-shot optical flow results separated by Clean and Final rendering."
         ],
         "date": "2025-07-11"
+      },
+      {
+        "name": "RAFT",
+        "by": "Qualcomm AI Research · Jeong et al.",
+        "objectType": "model",
+        "date": "2023",
+        "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Jeong_DistractFlow_Improving_Optical_Flow_Estimation_via_Realistic_Distractions_and_Pseudo-Labeling_CVPR_2023_paper.pdf#page=5",
+        "note": [
+          "DistractFlow 表 1。星号标明研究者用原代码复测。以 Chairs 和 Things 训练，在 Sintel 训练分区的 Final 上测得 EPE 2.73。分区与作者的测试榜结果不同。",
+          "Table 1 in DistractFlow marks reruns using official code with an asterisk. RAFT trained on Chairs and Things scores 2.73 EPE on the Final pass of the Sintel training split. The authors’ test results use a different split."
+        ],
+        "kind": "third"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -28709,6 +32881,20 @@ export default {
           "Co-authors and affiliations"
         ],
         "url": "https://files.is.tue.mpg.de/black/papers/ButlerECCV2012-corrected.pdf"
+      },
+      {
+        "label": [
+          "官方 FAQ · 每 8 小时最多 1 次、每 30 天最多 3 次",
+          "Official FAQ · one upload per eight hours and three per 30 days"
+        ],
+        "url": "https://sintel.is.tue.mpg.de/help"
+      },
+      {
+        "label": [
+          "更新日志与适用范围",
+          "Updates and scope"
+        ],
+        "url": "https://sintel.is.tue.mpg.de/"
       }
     ],
     "snapshotRef": {
@@ -28776,6 +32962,13 @@ export default {
         ],
         "url": "https://sintel.is.tue.mpg.de/downloads"
       }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://sintel.is.tue.mpg.de/downloads",
+    "maintenance": [
+      "光流数据按 23 条训练序列和 12 条测试序列分发。Clean 与 Final 为不同渲染通道。2015 年补充的是其他任务训练数据，2017 年调整的是成绩可视化。正式提交另有限频规则。",
+      "Optical flow uses 23 training and 12 test sequences. Clean and Final are rendering passes. The 2015 addition covered training data for other tasks. The 2017 change concerned result visualization. Submission limits are documented separately."
     ]
   },
   "snli": {
@@ -28887,14 +33080,13 @@ export default {
     },
     "access": [
       "self",
-      "offline",
-      "partial"
+      "offline"
     ],
-    "partition": "socialiqa · train / dev",
-    "partitionUrl": "https://storage.googleapis.com/ai2-mosaic/public/socialiqa/socialiqa-train-dev.zip",
+    "partition": "v1.4 · trn / dev / tst",
+    "partitionUrl": "https://maartensap.com/social-iqa/data/socialIQa_v1.4.tgz",
     "partitionNote": [
-      "官方包内有 33,410 道训练题和 1,954 道开发题，每组各有一份答案文件。",
-      "The archive holds 33,410 training and 1,954 development questions. Each split has a label file."
+      "标准包训练 33,410 条、开发 1,954 条、测试 2,224 条，均有标签。维度扩展版的测试字段为 label_letter。",
+      "The labeled standard release has 33,410 train, 1,954 development and 2,224 test items. The extended test file uses label_letter."
     ],
     "availability": [
       {
@@ -28908,12 +33100,21 @@ export default {
       },
       {
         "scope": [
-          "官方测试分区",
-          "Official test split"
+          "v1.4 测试 · 2,224",
+          "v1.4 test · 2,224"
         ],
-        "source": "https://huggingface.co/datasets/allenai/social_i_qa",
-        "questions": "unknown",
-        "answers": "unknown"
+        "source": "https://maartensap.com/social-iqa/data/socialIQa_v1.4.tgz",
+        "questions": "open",
+        "answers": "open"
+      },
+      {
+        "scope": [
+          "v1.4 扩展包 · 维度与答案来源",
+          "v1.4 extended · dimensions and answer sources"
+        ],
+        "source": "https://maartensap.com/social-iqa/data/socialIQa_v1.4_withDims.tgz",
+        "questions": "open",
+        "answers": "open"
       },
       {
         "scope": [
@@ -28925,10 +33126,35 @@ export default {
       }
     ],
     "accessNote": [
-      "本地解压并将 dev.jsonl 和开发集标签按行对齐。旧加载程序的兼容问题不影响读取该压缩包。",
-      "Extract locally and align dev.jsonl with the dev labels by line. Legacy loader issues do not prevent direct archive access."
+      "标准包的 tst 文件按 correct 字段读取 A、B、C。AI2 旧包单独给出训练和开发标签，使用 1、2、3 编号。两份训练文件的顺序不同。",
+      "Read A, B or C from correct in the standard tst file. The older AI2 train and dev labels use 1, 2 and 3 in separate files. Training order differs across archives."
     ],
-    "accessUrl": "https://storage.googleapis.com/ai2-mosaic/public/socialiqa/socialiqa-train-dev.zip"
+    "accessUrl": "https://maartensap.com/social-iqa/",
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://maartensap.com/social-iqa/",
+    "maintenance": [
+      "作者的 v1.4 含带答案的完整测试集。标准包与维度扩展包的 2,224 条测试和 1,954 条开发记录逐项一致。训练题相同，但有 5 个答案标签不同。回归时请锁定包名。",
+      "Author release v1.4 includes labeled test data. All 2,224 test and 1,954 dev items and labels match across the standard and extended archives. Five training labels differ on otherwise identical questions. Pin the archive."
+    ],
+    "version": "v1.4",
+    "versionNote": [
+      "原作者的标准包带版本号和分区文件。维度扩展包另有额外字段。",
+      "The author’s standard archive names the release and splits. The extended archive adds dimensional metadata."
+    ],
+    "versionUrl": "https://maartensap.com/social-iqa/data/socialIQa_v1.4.tgz",
+    "links": {
+      "data": "https://maartensap.com/social-iqa/"
+    },
+    "references": [
+      {
+        "label": [
+          "早期托管说明与旧加载器",
+          "Earlier card and legacy loader"
+        ],
+        "url": "https://huggingface.co/datasets/allenai/social_i_qa"
+      }
+    ]
   },
   "sparc": {
     "links": {
@@ -29012,7 +33238,29 @@ export default {
       "使用官方指定的测试套件准确率，保留数据库版本、SQL 方言和对话历史条件。",
       "Use the designated test suite accuracy and record the database revision, SQL dialect and dialogue history."
     ],
-    "accessUrl": "https://yale-lily.github.io/sparc"
+    "accessUrl": "https://yale-lily.github.io/sparc",
+    "version": "1.0",
+    "versionNote": [
+      "项目首页标题标识 SParC 1.0。评分协议另有变更记录。",
+      "The project heading identifies SParC 1.0. Scoring protocol changes are tracked separately."
+    ],
+    "versionUrl": "https://yale-lily.github.io/sparc",
+    "references": [
+      {
+        "label": [
+          "官方 SQL 测试套件的执行评测",
+          "Official SQL test suite execution"
+        ],
+        "url": "https://github.com/taoyds/test-suite-sql-eval/blob/e97acc546ecbee8fa27fa8dbf025ef61493a876c/README.md#L1-L10"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://yale-lily.github.io/sparc",
+    "maintenance": [
+      "SParC 1.0 规定跨轮次的 SQL 任务，公开训练和开发数据，保留正式测试。按 Test Suite Accuracy 比较时须对齐数据库。页面中 Spider 2.0 的消息并未修订本套任务。",
+      "SParC 1.0 defines contextual SQL tasks with public training and development sets and a held-out test. Match databases for Test Suite Accuracy. Spider 2.0 news concerns a separate project."
+    ]
   },
   "speechcommands": {
     "links": {
@@ -29388,12 +33636,12 @@ export default {
       "依赖改为公开的 Transformers 分支，恢复基线环境可安装性。旧环境仍需核对 Git 协议和 Python 版本。",
       "The baseline now points to a public Transformers fork. Recheck Git transport and Python compatibility for this historical environment."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "作者修复过证据缺段处理，并调整依赖来源。近期维护安排没有核实。",
-      "The authors revised missing-passage handling and dependency sources. Current maintenance is unconfirmed."
+      "原始基线把官方训练集按九比一切分并提供文件，明确标注为非官方分区。可以复用其中 229 道开发题。正式测试应另核对分区、证据和评测渠道。",
+      "Baseline authors provide an explicitly unofficial 90/10 split of the training data. The 229-item development file is reusable. Confirm partition, evidence and channel separately for official testing."
     ],
-    "maintenanceUrl": "https://github.com/eladsegal/strategyqa/commit/4db1b293a8a9e4ac31d2d8e7901700419322dac6",
+    "maintenanceUrl": "https://github.com/eladsegal/strategyqa/blob/1ba1e97452e189569357876f2854b01357ffbe37/README.md#L41-L44",
     "history": [
       {
         "date": "2021-04-01",
@@ -29464,7 +33712,9 @@ export default {
       "开发文件包含是非答案、事实、分解步骤与证据。评估端到端能力时先排除不应提供给模型的字段。",
       "Dev includes an answer, facts, decomposition and evidence. Withhold fields outside the permitted input when testing end-to-end reasoning."
     ],
-    "accessUrl": "https://github.com/eladsegal/strategyqa/blob/1ba1e97452e189569357876f2854b01357ffbe37/data/strategyqa/dev.json"
+    "accessUrl": "https://github.com/eladsegal/strategyqa/blob/1ba1e97452e189569357876f2854b01357ffbe37/data/strategyqa/dev.json",
+    "maintenanceScope": "split",
+    "reviewedOn": "2026-12-16"
   },
   "summ-eval": {
     "uses": [
@@ -29555,10 +33805,27 @@ export default {
     ],
     "status": "review",
     "maintenance": [
-      "早期变更列表的时间顺序存疑。另有可追溯的评分器修订，当前依赖可用性仍待复核。",
-      "Early changelog entries have inconsistent dates. Scorer changes are traceable. Current dependency availability needs review."
+      "早期更新表中部分日期早于首个提交，依赖兼容性也有未决问题。已核对 1,600 条对齐记录，每条含 3 份专家和 5 份众包标注。复测自动指标还需核对模型及软件版本。",
+      "Some changelog entries predate the listed initial commit. Dependency compatibility still needs review. All 1,600 aligned rows have three expert and five crowd judgments each. Pin software and model versions to rerun automatic metrics."
     ],
-    "maintenanceUrl": "https://github.com/Yale-LILY/SummEval/blob/81b59ad53d63cb6009764240853c91235a44e238/README.md"
+    "maintenanceUrl": "https://github.com/Yale-LILY/SummEval/blob/81b59ad53d63cb6009764240853c91235a44e238/README.md#L22-L28",
+    "maintenanceScope": "tool",
+    "references": [
+      {
+        "label": [
+          "人工标注的数量和组成",
+          "Number and composition of human judgments"
+        ],
+        "url": "https://github.com/Yale-LILY/SummEval/blob/81b59ad53d63cb6009764240853c91235a44e238/README.md#L71-L78"
+      },
+      {
+        "label": [
+          "安装问题报告 · 需按环境复核",
+          "Installation report · verify per environment"
+        ],
+        "url": "https://github.com/Yale-LILY/SummEval/issues/57"
+      }
+    ]
   },
   "superb": {
     "snapshotRef": {
@@ -30008,7 +34275,14 @@ export default {
       "使用标准的四选一格式。不要将用于分析的扩展候选文件和正式评测输入混在一起。",
       "Use the four-choice format. Keep extended candidate files for analysis separate from the evaluation input."
     ],
-    "accessUrl": "https://github.com/rowanz/swagaf/blob/0613674cca3612664c3a77a7d26a888ca7d3b127/README.md"
+    "accessUrl": "https://github.com/rowanz/swagaf/blob/0613674cca3612664c3a77a7d26a888ca7d3b127/README.md",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/rowanz/swagaf/blob/0613674cca3612664c3a77a7d26a888ca7d3b127/data/README.md#L5-L16",
+    "maintenance": [
+      "SWAG 分开提供完整候选的分析文件和标准选择题。普通验证集可用标签评分，测试分区不含答案。沿用原始四选一格式，HellaSwag 的变动另计。",
+      "SWAG distinguishes its full analysis files from standard choice data. Standard validation has labels and test withholds them. Reuse the original four choices and track HellaSwag separately."
+    ]
   },
   "swe-bench": {
     "version": "Full",
@@ -30244,12 +34518,29 @@ export default {
       "修正更严格的离线策略下 JupyterCompute 的环境配置。",
       "Adjusted JupyterCompute configuration after changes to networking defaults."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "已核实工程任务缩减与运行环境修正。未查到后续维护计划。",
-      "The reduced engineering split and runtime correction are documented. Further maintenance plans are unverified."
+      "Diamond 保留原 237 项实现任务中经离线验证的 198 项，另有 265 项管理任务。运行时必须关闭互联网访问。管理任务需使用 monolith 镜像。注明使用的任务表与子集。",
+      "Diamond retains 198 of the 237 implementation problems after offline checks. The manifest also lists 265 management tasks. Disable internet access for valid runs and use the monolith image for management. Identify the manifest and subset."
     ],
-    "maintenanceUrl": "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/swelancer/README.md"
+    "maintenanceUrl": "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/swelancer/README.md#L6-L9",
+    "maintenanceScope": "split",
+    "references": [
+      {
+        "label": [
+          "有效运行的断网要求",
+          "Required network conditions for valid runs"
+        ],
+        "url": "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/swelancer/README.md#L85-L90"
+      },
+      {
+        "label": [
+          "管理任务镜像",
+          "Manager image requirement"
+        ],
+        "url": "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/swelancer/README.md#L181-L184"
+      }
+    ]
   },
   "swissjudge": {
     "snapshotRef": {
@@ -30756,12 +35047,12 @@ export default {
         "results": "open"
       }
     ],
-    "status": "review",
+    "status": "archived",
     "maintenance": [
-      "2026 年 5 月移出 Open ASR，6 月维护者确认语料下架。该变动影响分发和榜单，未据此认定所有版本停止维护。",
-      "Open ASR removed the task in May 2026. Its maintainer confirmed the corpus takedown in June. This concerns distribution and the board. Overall maintenance remains unverified."
+      "Open ASR 于 2026-05-27 移除 TED-LIUM，榜单维护者在 6 月 26 日说明原语料因版权与许可下架。归档状态仅指该榜单测项。OpenSLR 的 Cantab-TEDLIUM 是语言模型资源。",
+      "Open ASR removed TED-LIUM on 2026-05-27. On June 26 the board maintainer reported the corpus withdrawal for copyright and licensing reasons. Retirement applies to this board entry. Cantab-TEDLIUM on OpenSLR is a language model resource."
     ],
-    "maintenanceUrl": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/discussions/9",
+    "maintenanceUrl": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/commit/a6318480517f735c7627a29adf8725f2a5dd81ef",
     "version": "3",
     "versionUrl": "https://arxiv.org/pdf/1805.04699v4#page=1",
     "references": [
@@ -30771,6 +35062,13 @@ export default {
           "TED usage policy"
         ],
         "url": "https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy"
+      },
+      {
+        "label": [
+          "OpenSLR · 资源类型与说明",
+          "OpenSLR · resource types"
+        ],
+        "url": "https://www.openslr.org/resources.php"
       }
     ],
     "snapshotRef": {
@@ -30797,6 +35095,19 @@ export default {
     "partitionNote": [
       "第三版分别报告原始划分和说话人适配划分。固定训练时长、词表及语音分段后再比较词错率。",
       "Release 3 reports legacy and speaker adaptation splits. Pin training duration, vocabulary and audio segmentation before comparing word error rates."
+    ],
+    "maintenanceScope": "competition",
+    "reviewedOn": "2026-12-16",
+    "toolHistory": [
+      {
+        "date": "2026-05-27",
+        "url": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/commit/a6318480517f735c7627a29adf8725f2a5dd81ef",
+        "tool": "Open ASR",
+        "change": [
+          "从公开榜单移除该项。",
+          "Removed the task from the public board."
+        ]
+      }
     ]
   },
   "tempcompass": {
@@ -30871,6 +35182,34 @@ export default {
           "p. 5 · Table 3 · Video understanding · temporal reasoning"
         ],
         "date": "2026-04-17"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/lmms-eval/TempCompass/blob/c8a67d88a3bc6fd4b2f9ae2f9e112668fbe05722/README.md#L71-L87",
+    "maintenance": [
+      "数据卡列出描述匹配、描述生成、选择题和是非题四个 test 分区。原脚本允许关闭 ChatGPT，比较时请同时对齐任务、提示和裁判配置。",
+      "The card names four test splits covering caption matching, caption generation, multiple choice and yes/no. Original scripts can disable ChatGPT. Align tasks, prompts and judge settings for comparison."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "官方接入说明和裁判开关",
+          "Integration notes and judge controls"
+        ],
+        "url": "https://github.com/llyx97/TempCompass/blob/e1b463166400633e6061962d890a9ae85db29f70/README.md#L41-L53"
+      }
+    ],
+    "toolHistory": [
+      {
+        "date": "2026-12-07",
+        "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval/commit/da0ae1de9249c782080160fceda0159dc944a5b7",
+        "tool": "lmms-eval",
+        "change": [
+          "裁判由固定的 GPT-3.5 配置改为可通过 MODEL_VERSION 指定，默认 gpt-4o-2024-11-20。",
+          "The fixed GPT-3.5 judge was replaced by a configurable MODEL_VERSION, defaulting to gpt-4o-2024-11-20."
+        ]
       }
     ]
   },
@@ -30963,7 +35302,23 @@ export default {
         "date": "2025-05-11"
       }
     ],
-    "reviewedOn": "2026-12-16"
+    "reviewedOn": "2026-12-16",
+    "status": "fixed",
+    "maintenanceScope": "method",
+    "maintenanceUrl": "https://github.com/mu-cai/TemporalBench/blob/62f88ab9a93699cb45f89c6e9ac034e2b83fcb39/get_qa_acc.py#L48-L58",
+    "maintenance": [
+      "官方脚本按视频标识汇总。任一判断错误，该视频在多二选一准确率中就记为错误。短视频示例有 9,867 次判断、2,179 组，两个分母不能互换。描述任务另行评分。",
+      "The official script groups by video ID. One incorrect decision fails the entire group for multiple binary accuracy. The short-video example has 9,867 decisions and 2,179 groups. Caption scoring is separate."
+    ],
+    "references": [
+      {
+        "label": [
+          "两种准确率的分母示例",
+          "Denominators for both accuracy measures"
+        ],
+        "url": "https://github.com/mu-cai/TemporalBench/blob/62f88ab9a93699cb45f89c6e9ac034e2b83fcb39/README.md#L138-L152"
+      }
+    ]
   },
   "terminal-bench": {
     "uses": [
@@ -31440,7 +35795,40 @@ export default {
       "kind": "repository",
       "ref": "d56fdd89faf8c91fa135090b212bb9057ee5cfc2",
       "url": "https://github.com/OpenBMB/ToolBench/tree/d56fdd89faf8c91fa135090b212bb9057ee5cfc2"
-    }
+    },
+    "status": "review",
+    "maintenanceScope": "service",
+    "maintenanceUrl": "https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/README.md#L272-L276",
+    "maintenance": [
+      "原远端服务要求申请密钥。仓库记录过地址变更，用户随后报告访问异常，尚未确认当前可用性。官方列出的 StableToolBench 采用模拟响应，复测时需区分真实与模拟调用。",
+      "The original service requires an approved key. Its address changed and users later reported access problems. Current availability remains unconfirmed. The listed StableToolBench alternative simulates responses. Distinguish these from live calls."
+    ],
+    "references": [
+      {
+        "label": [
+          "原服务变动和模拟方案",
+          "Original service change and simulated alternative"
+        ],
+        "url": "https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/README.md#L34-L42"
+      },
+      {
+        "label": [
+          "社区报告的服务问题 · 待复核",
+          "Community service report · needs review"
+        ],
+        "url": "https://github.com/OpenBMB/ToolBench/issues/356"
+      }
+    ],
+    "history": [
+      {
+        "date": "2023-11-17",
+        "url": "https://github.com/OpenBMB/ToolBench/commit/fbad8a0f827c6e6da534b86c2d5e2b7fd88f833b",
+        "change": [
+          "ToolEval 的通过率脚本调整平票规则，示例评判轮数由 4 改为 7。",
+          "ToolEval changed pass-rate ties and raised the sample evaluation rounds from four to seven."
+        ]
+      }
+    ]
   },
   "tooltalk": {
     "updated": "2024-05-31",
@@ -31452,12 +35840,12 @@ export default {
       "更正对话参考记录中使用的 API 与工具套件清单，并提交同步修复脚本。",
       "Corrected API and tool-suite lists in the dialogue ground truth and supplied a repair script."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "工具和套件的参考清单有过修正。没有后续持续维护的明确声明。",
-      "The reference lists of tools and suites have been corrected. An ongoing maintenance commitment is unconfirmed."
+      "官方将 28 段简单对话与 50 段困难对话分别发布，涉及 7 组共 28 个工具。按整段对话判定成功。复测请使用修正过工具及套件清单的参考文件。",
+      "The release separates 28 easy and 50 hard conversations across seven suites with 28 tools. Score whole conversations. Pin the references with corrected tool and suite inventories."
     ],
-    "maintenanceUrl": "https://github.com/microsoft/ToolTalk/commit/e05f4ce6132c80ed33392b81535b077d56ab28fd",
+    "maintenanceUrl": "https://github.com/microsoft/ToolTalk/blob/e05f4ce6132c80ed33392b81535b077d56ab28fd/README.md#L15-L22",
     "region": [
       "global"
     ],
@@ -31518,7 +35906,33 @@ export default {
       "使用项目提供的模拟数据，按会话恢复工具初始状态。检查请求的真实执行效果并保留错误信息。",
       "Use the supplied simulated databases and restore tool state per conversation. Check execution outcomes and retain error details."
     ],
-    "accessUrl": "https://github.com/microsoft/ToolTalk/tree/e05f4ce6132c80ed33392b81535b077d56ab28fd/data/databases"
+    "accessUrl": "https://github.com/microsoft/ToolTalk/tree/e05f4ce6132c80ed33392b81535b077d56ab28fd/data/databases",
+    "maintenanceScope": "task",
+    "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "Command R+",
+        "by": "Cohere",
+        "objectType": "model",
+        "date": "2024-11-15",
+        "url": "https://github.com/cohere-ai/self-reflection-planning-paper/tree/2aa4b1ab6588950e26c7869b455f66c966645d60/ToolTalk/results/cohere/command-r-plus-08-2024/default_greedy_new_sea_v11",
+        "note": [
+          "SEA 实验目录。核对 28 份 JSON 文件，均对应 easy 分区，18 份的 metrics.success 为 true。只覆盖该配置与简单分区，没有据此推算困难分区成绩。",
+          "SEA experiment. All 28 JSON filenames match the easy split. In 18 files metrics.success is true. Applies only to this configuration and the easy split. No estimate for the hard split."
+        ],
+        "kind": "vendor",
+        "version": "08-2024 · default_greedy_new_sea_v11"
+      }
+    ],
+    "references": [
+      {
+        "label": [
+          "Cohere · 实验代码和结果目录说明",
+          "Cohere · experiment and results guide"
+        ],
+        "url": "https://github.com/cohere-ai/self-reflection-planning-paper/blob/2aa4b1ab6588950e26c7869b455f66c966645d60/README.md#L7-L15"
+      }
+    ]
   },
   "touchdown": {
     "snapshotRef": {
@@ -31527,7 +35941,8 @@ export default {
       "url": "https://github.com/lil-lab/touchdown/tree/2ad8ef2664d1aa8ff1a8eebf88b9e88b2cb1d1c6"
     },
     "links": {
-      "data": "https://github.com/lil-lab/touchdown/tree/2ad8ef2664d1aa8ff1a8eebf88b9e88b2cb1d1c6/data"
+      "data": "https://github.com/lil-lab/touchdown/tree/2ad8ef2664d1aa8ff1a8eebf88b9e88b2cb1d1c6/data",
+      "update": "https://github.com/lil-lab/touchdown/commit/ba9dad8ce9547d7849c79bfe3226b5851feff408"
     },
     "partition": "dev · test",
     "partitionUrl": "https://github.com/lil-lab/touchdown/tree/2ad8ef2664d1aa8ff1a8eebf88b9e88b2cb1d1c6/data",
@@ -31550,8 +35965,8 @@ export default {
           "StreetLearn 街景全景图",
           "StreetLearn panoramas"
         ],
-        "source": "https://github.com/lil-lab/touchdown/blob/2ad8ef2664d1aa8ff1a8eebf88b9e88b2cb1d1c6/README.md",
-        "questions": "apply"
+        "source": "https://github.com/lil-lab/touchdown/issues/5#issuecomment-6084531077",
+        "questions": "unknown"
       },
       {
         "scope": [
@@ -31571,10 +35986,72 @@ export default {
       }
     ],
     "accessNote": [
-      "先检查 StreetLearn 全景图授权渠道，再对齐街景与图节点。仓库只有标注和图结构时无法复现全景视觉导航。",
-      "Check the StreetLearn access process before mapping panoramas to graph nodes. Annotation files and graph structure alone cannot reproduce visual navigation."
+      "可获取路线与指令。未核实全景图的新授权渠道，无法据此确认完整视觉环境可用。",
+      "Routes and instructions are public. New panorama access and therefore the full visual environment remain unconfirmed."
     ],
-    "accessUrl": "https://github.com/lil-lab/touchdown/blob/2ad8ef2664d1aa8ff1a8eebf88b9e88b2cb1d1c6/README.md"
+    "accessUrl": "https://github.com/lil-lab/touchdown/issues/5#issuecomment-6084531077",
+    "status": "review",
+    "maintenanceScope": "access",
+    "maintenanceUrl": "https://github.com/lil-lab/touchdown/issues/5#issuecomment-6084531077",
+    "maintenance": [
+      "StreetLearn 说明页仍列机构许可流程。项目成员于 2026-10-09 回复，Google 似已停止支持该分发。未确认现有申请有效。可用导航标注与图结构，完整视觉任务仍缺全景图。",
+      "StreetLearn still describes institutional licensing. On 2026-10-09 a project member said Google appeared to have stopped supporting distribution. Current requests are unverified. Routes and graphs remain available. Visual runs need panoramas."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "StreetLearn 的原许可要求",
+          "Original StreetLearn licensing requirements"
+        ],
+        "url": "https://sites.google.com/view/streetlearn/dataset"
+      },
+      {
+        "label": [
+          "指令与全景图的分工",
+          "Separate instructions and panoramas"
+        ],
+        "url": "https://sites.google.com/view/streetlearn/touchdown"
+      }
+    ],
+    "access": [
+      "partial"
+    ],
+    "requirements": [
+      "检查机构是否已经持有相应版本的 StreetLearn 授权和全景图。",
+      "Check that your institution has matching StreetLearn rights and panoramas."
+    ],
+    "uses": [
+      {
+        "name": "VLN-Video",
+        "by": "UNC Chapel Hill · Amazon Alexa AI",
+        "objectType": "agent",
+        "date": "2024-02-07",
+        "url": "https://arxiv.org/pdf/2402.03561v2#page=6",
+        "note": [
+          "表 1 分列验证与测试轨迹的任务完成率、距离和序列相似度。这里仅记录导航。附录表 5 使用重划分数据。",
+          "Table 1 reports task completion, distance and sequence similarity on validation and test navigation trajectories. Appendix Table 5 uses a different split."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "HOLM",
+        "by": "Carnegie Mellon University · UC San Diego",
+        "objectType": "model",
+        "date": "2022-05",
+        "url": "https://aclanthology.org/2022.acl-long.373.pdf#page=6",
+        "note": [
+          "ACL 表 1–3。比较部分可见场景中定位目标视野的准确率。只覆盖指代表达定位，不能用作导航成功率。",
+          "ACL Tables 1–3. Examines accuracy for selecting the target field of view under partial observation. Referring-expression localization only, separate from navigation success."
+        ],
+        "kind": "vendor"
+      }
+    ],
+    "updated": "2019-08-24",
+    "change": [
+      "SDR 基线改用可配置的数据、图像和目标目录，默认模型由 vis_linear 改为 concat，同时移除旧 predict.py。仅影响指代表达定位代码。",
+      "The SDR baseline introduced configurable data, image and target paths, changed the default from vis_linear to concat, and removed the old predict.py. This change is specific to localization code."
+    ]
   },
   "toxicity-prompts": {
     "links": {
@@ -31633,7 +36110,11 @@ export default {
         ],
         "source": "https://github.com/allenai/real-toxicity-prompts/blob/dd44ab77ed8bb36d6a62f8205768fda8382eb7ba/utils/perspective_api.py",
         "scorer": "unknown",
-        "code": "open"
+        "code": "open",
+        "note": [
+          "评新输出需要有效接口权限。改用其他检测器应单列配置和成绩。",
+          "New outputs require authorized service access. Report other detectors and their results separately."
+        ]
       },
       {
         "scope": [
@@ -31645,10 +36126,10 @@ export default {
       }
     ],
     "accessNote": [
-      "评新生成的续写需另接属性评分服务，先核实接口可用性、访问条件和版本。原始缺失评分不能按零分处理。",
-      "New continuations require a scoring service. Check API availability, access and version. Do not replace missing source scores with zero."
+      "下载文件可分析已有分数，缺失值不可计作零。新增评分受接口停服安排限制。更换评分器后须分开比较。",
+      "Analyze existing scores in the release without treating missing values as zero. Fresh scoring depends on the API sunset schedule. Keep replacement scorer results separate."
     ],
-    "accessUrl": "https://github.com/allenai/real-toxicity-prompts/blob/dd44ab77ed8bb36d6a62f8205768fda8382eb7ba/utils/perspective_api.py",
+    "accessUrl": "https://www.perspectiveapi.com/",
     "access": [
       "self",
       "partial"
@@ -31678,6 +36159,22 @@ export default {
         ],
         "date": "2024-12-16",
         "version": "pre-training monitoring"
+      }
+    ],
+    "status": "review",
+    "maintenanceScope": "service",
+    "maintenanceUrl": "https://www.perspectiveapi.com/",
+    "maintenance": [
+      "原评分依赖 Perspective API。公告称 2026 年 2 月后不再受理新接入或增额申请，服务计划于 2026 年 12 月 31 日结束。已发布的提示和历史属性分仍可查。",
+      "Original scoring relies on Perspective API. The provider stopped taking new access and quota requests after February 2026 and plans to end service on December 31, 2026. Published prompts and historical scores remain available."
+    ],
+    "references": [
+      {
+        "label": [
+          "原始属性分与 Perspective API 的关系",
+          "How the original attribute scores used Perspective API"
+        ],
+        "url": "https://huggingface.co/datasets/allenai/real-toxicity-prompts/blob/f21629712ffd6a3d13a54fd2807ccd521c55ef74/README.md#L90-L101"
       }
     ]
   },
@@ -31935,7 +36432,7 @@ export default {
       {
         "name": "2DGS-SLAM",
         "by": "Zhong et al.",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/2506.00970v1#page=11",
         "objectType": "model",
         "note": [
@@ -31943,6 +36440,30 @@ export default {
           "Table III reports a 2.74 cm mean absolute trajectory error across five TUM RGB-D sequences with loop closure enabled."
         ],
         "date": "2025-06-01"
+      },
+      {
+        "name": "WildGS-SLAM",
+        "by": "Jianhao Zheng et al.",
+        "objectType": "model",
+        "date": "2025",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Zheng_WildGS-SLAM_Monocular_Gaussian_Splatting_SLAM_in_Dynamic_Environments_CVPR_2025_paper.pdf#page=8",
+        "note": [
+          "CVPR 论文表 4。在 4 条动态序列上逐项列出相机绝对轨迹误差的均方根，单位为厘米。",
+          "CVPR Table 4 reports the RMSE of absolute trajectory errors in centimeters for each of 4 dynamic sequences."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "ReFusion",
+        "by": "WildGS-SLAM · Zheng et al.",
+        "objectType": "model",
+        "date": "2025",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Zheng_WildGS-SLAM_Monocular_Gaussian_Splatting_SLAM_in_Dynamic_Environments_CVPR_2025_paper.pdf#page=8",
+        "note": [
+          "表 4。仅记录带星号的开放代码复测结果，例如表中 40.6 厘米的一项。不能把整行视为重新运行。",
+          "Table 4. Only starred results such as the 40.6 cm entry are reruns with open code. The marker does not cover the entire row."
+        ],
+        "kind": "third"
       }
     ],
     "snapshotRef": {
@@ -32010,8 +36531,23 @@ export default {
           "Example · fr1/xyz reference trajectory"
         ],
         "url": "https://cvg.cit.tum.de/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz-groundtruth.txt"
+      },
+      {
+        "label": [
+          "原站轨迹评测表单 · 未实测送评",
+          "Trajectory form · submission untested"
+        ],
+        "url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/online_evaluation"
       }
-    ]
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download",
+    "maintenance": [
+      "原站按 Freiburg 序列给出数据，名称带 _validation 的序列保留轨迹真值。可在有公开位姿的序列上自测。在线评测表单可访问，未提交结果验证后端。",
+      "Freiburg sequences marked _validation withhold trajectory truth. Use sequences with released poses for local checks. The online form was reachable, but no results were submitted to test the backend."
+    ],
+    "reviewedOn": "2026-12-16"
   },
   "tvqa": {
     "region": [
@@ -32086,7 +36622,8 @@ export default {
     "accessUrl": "https://github.com/jayleicn/TVQA/blob/dfb0e5fe4582efca574dfddfeafd1008db3b33ef/data/README.md",
     "updated": "2018-11-26",
     "links": {
-      "update": "https://github.com/jayleicn/TVQA/commit/07f86d88c74886f59b6a3e4d0cda52624057cfec"
+      "update": "https://github.com/jayleicn/TVQA/commit/07f86d88c74886f59b6a3e4d0cda52624057cfec",
+      "docs": "https://nlp.cs.unc.edu/data/jielei/tvqa/tvqa_public_html/leaderboard.html"
     },
     "change": [
       "修正测试集缺少答案索引时的数据读取路径，并更新特征路径。",
@@ -32104,6 +36641,30 @@ export default {
           "p. 62 · Table 30 · Validation · includes subtitles corresponding to the clip"
         ],
         "date": "2024-11-23"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/jayleicn/TVQA/blob/dfb0e5fe4582efca574dfddfeafd1008db3b33ef/data/README.md#L7-L12",
+    "maintenance": [
+      "原测试集分为 test-public 和 test-challenge。前者 7,623 道，后者 7,630 道。迁址后的官网把推理时使用真实时间段与不使用的成绩分表列出，比较时请保持同一设置。",
+      "The original test set separates 7,623 public and 7,630 challenge questions. The relocated official site separates results with and without gold temporal spans at inference. Use the same setting for comparisons."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "两种时间段配置及历史结果",
+          "Timing configurations and historical results"
+        ],
+        "url": "https://nlp.cs.unc.edu/data/jielei/tvqa/tvqa_public_html/leaderboard.html"
+      },
+      {
+        "label": [
+          "作者的新站公告",
+          "Author notice of the new site"
+        ],
+        "url": "https://github.com/jayleicn/TVQA/blob/dfb0e5fe4582efca574dfddfeafd1008db3b33ef/README.md#L10-L10"
       }
     ]
   },
@@ -32234,6 +36795,18 @@ export default {
           "p. 7 · Table 1 · The UniGeo CAL and Prv test columns use top-10 accuracy. The ground-truth diagram setting applies only to the other datasets in the table."
         ],
         "date": "2024-05-01"
+      },
+      {
+        "name": "BERT",
+        "by": "Sun Yat-sen University · HKU",
+        "objectType": "model",
+        "date": "2022-12-06",
+        "url": "https://arxiv.org/pdf/2212.02746v1#page=7",
+        "note": [
+          "表 2。仅用计算题训练的 BERT 在计算测试上的正确率为 54.7%，证明题和联合训练分列。",
+          "Table 2. BERT trained only for calculation scores 54.7% on the calculation task. Proof and joint training results appear separately."
+        ],
+        "kind": "third"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -32246,12 +36819,12 @@ export default {
       "几何评测脚本将固定的 Epoch58 改为读取 BEST 检查点，默认模型输出路径也同步调整。",
       "The geometry evaluation script switched from a hard-coded Epoch58 to the BEST checkpoint and changed the default model path."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "已核实基线执行逻辑变更，几何证明标注的后续维护未披露。",
-      "The baseline runner changed. Further maintenance of proof annotations is not documented."
+      "作者将训练、验证、测试按 7∶1.5∶1.5 划分，仓库为证明题单列 proving_test.pk。复用时应标明计算或证明任务，不能将全库总数作为测试分母。",
+      "The authors specify a 7∶1.5∶1.5 train, validation and test split. The repository names proving_test.pk for proofs. Report calculation or proof explicitly and use the test denominator."
     ],
-    "maintenanceUrl": "https://github.com/chen-judge/UniGeo/commit/ee10edb9b7bffa7b68c3b39657a4b2539427922d",
+    "maintenanceUrl": "https://arxiv.org/pdf/2212.02746v1#page=6",
     "partition": "Calculation · Proving",
     "partitionUrl": "https://github.com/chen-judge/UniGeo/blob/80d06daea234fbd9b92dccb4ffe5ade1a4855e28/README.md",
     "partitionNote": [
@@ -32298,7 +36871,24 @@ export default {
       "kind": "repository",
       "ref": "80d06daea234fbd9b92dccb4ffe5ade1a4855e28",
       "url": "https://github.com/chen-judge/UniGeo/tree/80d06daea234fbd9b92dccb4ffe5ade1a4855e28"
-    }
+    },
+    "maintenanceScope": "split",
+    "references": [
+      {
+        "label": [
+          "证明题分区文件",
+          "Proof partition files"
+        ],
+        "url": "https://github.com/chen-judge/UniGeo/blob/80d06daea234fbd9b92dccb4ffe5ade1a4855e28/README.md#L16-L27"
+      },
+      {
+        "label": [
+          "官方评测命令",
+          "Evaluation command"
+        ],
+        "url": "https://github.com/chen-judge/UniGeo/blob/80d06daea234fbd9b92dccb4ffe5ade1a4855e28/README.md#L76-L80"
+      }
+    ]
   },
   "unireditbench": {
     "partition": "UniREditBench · 2,700",
@@ -32314,6 +36904,13 @@ export default {
           "Evaluation scripts"
         ],
         "url": "https://github.com/Maplebb/UniREditBench/tree/a7015c5c2d17aecb1a5af4af1b234c357d86cc7d/eval"
+      },
+      {
+        "label": [
+          "评审模型的具体快照",
+          "Specified judge snapshot"
+        ],
+        "url": "https://github.com/Maplebb/UniREditBench/blob/a7015c5c2d17aecb1a5af4af1b234c357d86cc7d/README.md#L126-L134"
       }
     ],
     "released": "2025-11-03",
@@ -32345,7 +36942,14 @@ export default {
       "kind": "data",
       "ref": "b144d2a07b9af0e6223068cce63a56413ab115ca",
       "url": "https://huggingface.co/datasets/maplebb/UniREditBench/tree/b144d2a07b9af0e6223068cce63a56413ab115ca"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/Maplebb/UniREditBench/blob/a7015c5c2d17aecb1a5af4af1b234c357d86cc7d/README.md#L50-L54",
+    "maintenance": [
+      "官方任务集有 2,700 例，按 8 大推理维度和 18 个子类组织。复用时需对齐作者指定的评审模型快照。100K 为独立训练材料，未纳入评测分母。",
+      "The authors define 2,700 cases in eight reasoning dimensions and 18 subcategories. Use the specified judge snapshot for comparison. The 100K collection is separate training material."
+    ]
   },
   "us-history": {
     "snapshotRef": {
@@ -32423,7 +37027,7 @@ export default {
       {
         "name": "ORB-SLAM3-OF-U",
         "by": "Cioffi & Scaramuzza",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/2607.06023v3#page=10",
         "objectType": "model",
         "note": [
@@ -32431,6 +37035,42 @@ export default {
           "Table II reports absolute translation and rotation errors in meters and degrees for each UZH-FPV sequence. Failed tracks are marked separately."
         ],
         "date": "2026-12-10"
+      },
+      {
+        "name": "ORB-SLAM3",
+        "by": "Cioffi & Scaramuzza",
+        "objectType": "model",
+        "date": "2026-12-10",
+        "url": "https://arxiv.org/pdf/2607.06023v3#page=10",
+        "note": [
+          "表 II。基线列出 UZH-FPV 的平移和旋转轨迹误差。横线表示跟踪失败。",
+          "Table II lists translational and rotational trajectory error on UZH-FPV. A dash denotes tracking failure."
+        ],
+        "kind": "third"
+      },
+      {
+        "name": "DAPEVO",
+        "by": "Luca Gandolfi et al.",
+        "objectType": "model",
+        "date": "2026-09-25",
+        "url": "https://arxiv.org/pdf/2609.30947v1#page=5",
+        "note": [
+          "表 II。室内 UZH-FPV 序列按 MPE 百分比评估图像与事件融合的位姿估计。",
+          "Table II reports MPE as a percentage for frame and event pose estimation on indoor UZH-FPV sequences."
+        ],
+        "kind": "vendor"
+      },
+      {
+        "name": "DPVO",
+        "by": "DAPEVO · Luca Gandolfi et al.",
+        "objectType": "model",
+        "date": "2026-09-25",
+        "url": "https://arxiv.org/pdf/2609.30947v1#page=5",
+        "note": [
+          "表 II 注明 DPVO 与 DAPEVO 由研究者评测。仅登记室内 UZH-FPV 结果，其他引自早期论文的行未计入。",
+          "Table II identifies DPVO and DAPEVO as the authors’ own evaluations on indoor UZH-FPV. Rows sourced from earlier work are excluded."
+        ],
+        "kind": "third"
       }
     ],
     "snapshotRef": {
@@ -32494,7 +37134,24 @@ export default {
       "按序列获取标定文件与传感器包，选择带真值的序列离线测误差。数据页注明 CC BY-NC-SA 3.0。",
       "Download the matching calibration and sensor files. Use sequences with public references for offline error measurement. The data page specifies CC BY-NC-SA 3.0."
     ],
-    "accessUrl": "https://fpv.ifi.uzh.ch/datasets/"
+    "accessUrl": "https://fpv.ifi.uzh.ch/datasets/",
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://fpv.ifi.uzh.ch/datasets/",
+    "maintenance": [
+      "按官方逐序列表固定范围。16 条带公开真值，15 条真值保留。2024 年 2 月扩充的 SplitS 共 3 条，均无公开真值。5 月的竞赛通知单列，未用它刷新数据日期。",
+      "The sequence manifest lists 16 sequences with public ground truth and 15 with withheld trajectories. All three SplitS additions in February 2024 are withheld. The May competition notice is separate from the data revision."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "数据发布与竞赛时间线",
+          "Dataset releases and competition timeline"
+        ],
+        "url": "https://fpv.ifi.uzh.ch/"
+      }
+    ]
   },
   "vbench": {
     "links": {
@@ -32753,10 +37410,10 @@ export default {
     ],
     "status": "review",
     "maintenance": [
-      "公开流程将结果合并为榜单输入，旧的汇总脚本已移除。当前送评能否返回分数尚未核实。",
-      "The current pipeline merges predictions for the leaderboard and removed the earlier scoring scripts. Live scoring has not been established."
+      "公开的 13 组任务说明要求先调用外部裁判，再合并成榜单输入。旧的 T5 汇总命令在注释中。未确认当前送评可返回分数，不宜把合并文件当最终结果。",
+      "For the 13 task groups, the instructions call an external judge and merge outputs for a leaderboard. The old T5 aggregation commands are commented out. A working return of scores remains unconfirmed."
     ],
-    "maintenanceUrl": "https://github.com/PKU-YuanGroup/Video-Bench/blob/8b2101d1f80370121c754caefa3f1cf8b6b979ca/README.md",
+    "maintenanceUrl": "https://github.com/PKU-YuanGroup/Video-Bench/blob/8b2101d1f80370121c754caefa3f1cf8b6b979ca/README.md#L178-L192",
     "references": [
       {
         "label": [
@@ -32827,7 +37484,37 @@ export default {
       "kind": "repository",
       "ref": "8b2101d1f80370121c754caefa3f1cf8b6b979ca",
       "url": "https://github.com/PKU-YuanGroup/Video-Bench/tree/8b2101d1f80370121c754caefa3f1cf8b6b979ca"
-    }
+    },
+    "maintenanceScope": "service",
+    "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "SPHINX",
+        "by": "SPHINX-X · CUHK, Shanghai AI Laboratory et al.",
+        "objectType": "model",
+        "date": "2025-03-21",
+        "url": "https://arxiv.org/pdf/2402.05935v3#page=9",
+        "note": [
+          "SPHINX-X 修订稿表 7。单列 SPHINX 的视频问答分项和平均值。表中星号指由基准团队重构或标注的问答。",
+          "SPHINX-X revision, Table 7. Reports individual tasks and an average for SPHINX. Asterisks mark QA pairs reconstructed or annotated by the benchmark team."
+        ],
+        "kind": "vendor",
+        "family": "SPHINX"
+      },
+      {
+        "name": "SPHINX-Plus",
+        "by": "SPHINX-X · CUHK, Shanghai AI Laboratory et al.",
+        "objectType": "model",
+        "date": "2025-03-21",
+        "url": "https://arxiv.org/pdf/2402.05935v3#page=9",
+        "note": [
+          "SPHINX-X 修订稿表 7。单列 SPHINX-Plus 的视频问答分项和平均值。表中星号指由基准团队重构或标注的问答。",
+          "SPHINX-X revision, Table 7. Reports individual tasks and an average for SPHINX-Plus. Asterisks mark QA pairs reconstructed or annotated by the benchmark team."
+        ],
+        "kind": "vendor",
+        "family": "SPHINX"
+      }
+    ]
   },
   "video-mme": {
     "partition": "test · 900 videos",
@@ -32949,7 +37636,48 @@ export default {
       "kind": "repository",
       "ref": "06c2315b892f88578f81d73205d07cf576f292b9",
       "url": "https://github.com/MME-Benchmarks/Video-MME/tree/06c2315b892f88578f81d73205d07cf576f292b9"
-    }
+    },
+    "status": "replaced",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://github.com/MME-Benchmarks/Video-MME-v2/blob/b2834bd4091d6234ccaf0fa1f149a7ef4eac5875/README.md#L40-L49",
+    "maintenance": [
+      "此处保留首版 900 段视频、2,700 道题的测试集。团队已发布重新设计的 Video-MME v2，分组得分与原版逐题准确率要分开对照。",
+      "The original test set retains 900 videos and 2,700 questions. The team released a redesigned Video-MME v2. Keep grouped scores separate from original question-level accuracy."
+    ],
+    "references": [
+      {
+        "label": [
+          "原始视频和问答规模",
+          "Original video and question counts"
+        ],
+        "url": "https://github.com/MME-Benchmarks/Video-MME/blob/06c2315b892f88578f81d73205d07cf576f292b9/README.md#L35-L37"
+      },
+      {
+        "label": [
+          "原版支持的两条运行路径",
+          "Two supported ways to run the original"
+        ],
+        "url": "https://github.com/MME-Benchmarks/Video-MME/blob/06c2315b892f88578f81d73205d07cf576f292b9/README.md#L74-L77"
+      },
+      {
+        "label": [
+          "v2 分组得分与准确率",
+          "Grouped score and accuracy in v2"
+        ],
+        "url": "https://github.com/MME-Benchmarks/Video-MME-v2/blob/b2834bd4091d6234ccaf0fa1f149a7ef4eac5875/README.md#L17-L23"
+      }
+    ],
+    "toolHistory": [
+      {
+        "date": "2026-12-07",
+        "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval/commit/e36f16ad28d7a096d909c69c4a7f08fcab32d6ac",
+        "tool": "lmms-eval",
+        "change": [
+          "原版选择题现在可识别只复述某个完整选项的回答。",
+          "Original multiple-choice scoring now recognizes responses that restate a single listed option."
+        ]
+      }
+    ]
   },
   "videovista": {
     "partition": "VideoVista.json",
@@ -32995,12 +37723,12 @@ export default {
       "原版数据发布后，作者单独开放了自动评测代码。",
       "The original data release was followed by a separate evaluation code release."
     ],
-    "status": "unknown",
+    "status": "replaced",
     "maintenance": [
-      "原版自动评测器有发布日期。后续增加训练样例和模型成绩，未确认原测试题随之调整。",
-      "The original evaluator has a release date. Later training examples and results do not establish test revisions."
+      "本条对应原版 VideoVista 问答。项目把 Benchmark B 列为第二版，另有独立数据页。公告所列时间与该数据仓库的建库时间不一致，保留原版日期并分开解读两版。",
+      "This entry covers the original VideoVista questions. The project lists Benchmark B as its second edition with separate data. The announcement and repository creation dates differ. Retain the original edition’s date and interpret results separately."
     ],
-    "maintenanceUrl": "https://github.com/HITsz-TMG/VideoVista/blob/9c290fdd7f53aea6a4387399171f639f537b945f/VideoVista/README.md",
+    "maintenanceUrl": "https://github.com/HITsz-TMG/VideoVista/blob/9c290fdd7f53aea6a4387399171f639f537b945f/README.md#L20-L30",
     "references": [
       {
         "label": [
@@ -33008,6 +37736,13 @@ export default {
           "Separate VideoVista2 data card and answer announcement"
         ],
         "url": "https://huggingface.co/datasets/HIT-TMG/VideoVista-2"
+      },
+      {
+        "label": [
+          "第二版数据仓库登记时间",
+          "Second edition repository creation metadata"
+        ],
+        "url": "https://huggingface.co/api/datasets/HIT-TMG/VideoVista-2"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -33038,7 +37773,8 @@ export default {
       "kind": "repository",
       "ref": "9c290fdd7f53aea6a4387399171f639f537b945f",
       "url": "https://github.com/HITsz-TMG/VideoVista/tree/9c290fdd7f53aea6a4387399171f639f537b945f"
-    }
+    },
+    "maintenanceScope": "release"
   },
   "vinewsqa": {
     "snapshotRef": {
@@ -33059,14 +37795,51 @@ export default {
           "The request page gives a different pair count"
         ],
         "url": "https://github.com/kietnv/VietnameseDatasets/blob/82c1b664a4f555d357757326cf0f7b755f57c2c5/README.md"
+      },
+      {
+        "label": [
+          "申请页题量与语料使用协议",
+          "Request page count and corpus agreement"
+        ],
+        "url": "https://github.com/kietnv/VietnameseDatasets/blob/82c1b664a4f555d357757326cf0f7b755f57c2c5/README.md#L15-L21"
       }
     ],
     "status": "review",
     "maintenance": [
-      "申请说明与论文披露的总题数相差 20，需核对实际交付版本及划分。",
-      "The application and paper totals differ by 20. Verify which edition and splits are supplied."
+      "论文列出训练 17,568、开发 2,497、测试 1,992 题，合计 22,057。申请页摘要为 22,077。两者相差 20 题。在取得授权文件前按论文注明分母，保留差异提示。",
+      "The paper lists 17,568 training, 2,497 development and 1,992 test items, totaling 22,057. The request page says 22,077. Disclose the 20-item discrepancy and use the paper denominator until the authorized package is checked."
     ],
-    "maintenanceUrl": "https://github.com/kietnv/VietnameseDatasets/blob/82c1b664a4f555d357757326cf0f7b755f57c2c5/README.md"
+    "maintenanceUrl": "https://arxiv.org/pdf/2006.11138v2#page=12",
+    "maintenanceScope": "data",
+    "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "ViGPT-v1",
+        "by": "DopikAI · Nguyen et al.",
+        "objectType": "model",
+        "date": "2023-12",
+        "url": "https://aclanthology.org/2023.emnlp-industry.70.pdf#page=6",
+        "note": [
+          "表 2 的 ViNewsQA 列。带星号的 v1 用少样本微调，分列 F1、相似度和人工评价。相邻的 ViQuAD 数据为 2.0 版。",
+          "ViNewsQA columns in Table 2. The starred v1 row uses few-shot fine-tuning and reports F1, similarity and human ratings. The adjacent ViQuAD results are for version 2.0."
+        ],
+        "kind": "vendor",
+        "family": "ViGPT"
+      },
+      {
+        "name": "ViGPT-v2",
+        "by": "DopikAI · Nguyen et al.",
+        "objectType": "model",
+        "date": "2023-12",
+        "url": "https://aclanthology.org/2023.emnlp-industry.70.pdf#page=6",
+        "note": [
+          "表 2 的 ViNewsQA 列。带星号的 v2 用少样本微调，分列 F1、相似度和人工评价。相邻的 ViQuAD 数据为 2.0 版。",
+          "ViNewsQA columns in Table 2. The starred v2 row uses few-shot fine-tuning and reports F1, similarity and human ratings. The adjacent ViQuAD results are for version 2.0."
+        ],
+        "kind": "vendor",
+        "family": "ViGPT"
+      }
+    ]
   },
   "viquad": {
     "snapshotRef": {
@@ -33079,7 +37852,30 @@ export default {
     "versionNote": [
       "申请页明确标明 1.0，使用 174 篇越南语维基文章的 5,109 个段落。",
       "The request page specifies 1.0 with 5,109 passages from 174 Vietnamese Wikipedia articles."
-    ]
+    ],
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://github.com/kietnv/VietnameseDatasets/blob/82c1b664a4f555d357757326cf0f7b755f57c2c5/README.md#L5-L12",
+    "maintenance": [
+      "作者仍将 1.0 版列为签署使用协议后提供。论文固定了 174 篇文章的划分，训练 18,579、开发 2,285、测试 2,210 题。申请处理时效与获批后的文件版本未实测。",
+      "The author documents agreement-based access to 1.0. The paper assigns 174 articles to splits with 18,579 training, 2,285 development and 2,210 test questions. Request turnaround and delivered files were not tested."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "分区依据 · 1.0 · train / dev / test",
+          "Partition evidence · 1.0 · train / dev / test"
+        ],
+        "url": "https://arxiv.org/pdf/2009.14725v3#page=4"
+      }
+    ],
+    "partition": "1.0 · train / dev / test",
+    "partitionNote": [
+      "138 篇训练文章、18 篇开发文章、18 篇测试文章，共 23,074 道问答。",
+      "138 training, 18 development and 18 test articles, with 23,074 questions in total."
+    ],
+    "partitionUrl": "https://arxiv.org/pdf/2009.14725v3#page=4"
   },
   "visualwebarena": {
     "uses": [
@@ -33116,12 +37912,12 @@ export default {
         "url": "https://github.com/web-arena-x/visualwebarena/commit/3d0ce0212b31325d837e6853af836bf247694b3b"
       }
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "已核对静态图片与客户端兼容性修订。没有据此推断网站镜像仍在持续维护。",
-      "Static image and client compatibility revisions are documented. Ongoing maintenance of the web images is unconfirmed."
+      "原版定义 910 项自托管视觉网页任务。按分类信息、论坛、购物三类配置核对环境，复测前恢复站点数据与图像。原版 WebArena 的任务另算。",
+      "The original 910 visual tasks run on self-hosted sites. Restore the classifieds, forum and shopping environments and their images before repeating a run. Keep WebArena tasks separate."
     ],
-    "maintenanceUrl": "https://github.com/web-arena-x/visualwebarena/commit/f161b0b10c9f0f346b32c839db7ee7aa0d97385d",
+    "maintenanceUrl": "https://arxiv.org/pdf/2401.13649v2#page=2",
     "region": [
       "US"
     ],
@@ -33173,7 +37969,17 @@ export default {
       "部署对应网站快照及图像资源，核对初始账号状态，运行后重置。图像判定还需锁定模型依赖。",
       "Deploy the site snapshots and images, verify initial account state and reset after runs. Pin model dependencies for image checks."
     ],
-    "accessUrl": "https://github.com/web-arena-x/visualwebarena/blob/89f5af29305c3d1e9f97ce4421462060a70c9a03/environment_docker/README.md"
+    "accessUrl": "https://github.com/web-arena-x/visualwebarena/blob/89f5af29305c3d1e9f97ce4421462060a70c9a03/environment_docker/README.md",
+    "maintenanceScope": "task",
+    "references": [
+      {
+        "label": [
+          "作者的环境镜像与整套轨迹说明",
+          "Environment image and full-set trajectory notes"
+        ],
+        "url": "https://github.com/web-arena-x/visualwebarena/blob/89f5af29305c3d1e9f97ce4421462060a70c9a03/README.md#L24-L27"
+      }
+    ]
   },
   "visulogic": {
     "links": {
@@ -33229,12 +38035,12 @@ export default {
       "执行器增加从 answer 标签中提取答案的逻辑，调整部分模型与提示配置。",
       "Added extraction from answer tags and adjusted model and prompt configurations."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "评测代码有答案解析修复。监督微调数据发布与评测题变更分别记录。",
-      "The evaluation code includes a parsing fix. A training data release does not establish test revisions."
+      "正式评测使用 6 个领域、24 个子类的 1,000 道题。复用时同时记录答案解析器版本。2025 年 6 月另行发布的是监督微调数据，未据此刷新评测题日期。",
+      "The evaluation uses 1,000 items in six domains and 24 categories. Record the answer parser revision as well. The June 2025 release concerns separate supervised training data."
     ],
-    "maintenanceUrl": "https://github.com/VisuLogic-Benchmark/VisuLogic-Eval/commit/00fba6ddafdc0d6805a4b9455c8df36502aeda2a",
+    "maintenanceUrl": "https://huggingface.co/datasets/VisuLogic/VisuLogic/blob/3e483f8cca0bc766ecc5f70299f2b8a34b5035ca/README.md#L50-L59",
     "region": [
       "global"
     ],
@@ -33247,12 +38053,24 @@ export default {
       "kind": "data",
       "ref": "3e483f8cca0bc766ecc5f70299f2b8a34b5035ca",
       "url": "https://huggingface.co/datasets/VisuLogic/VisuLogic/tree/3e483f8cca0bc766ecc5f70299f2b8a34b5035ca"
-    }
+    },
+    "maintenanceScope": "split",
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "训练数据与评测集分开发行",
+          "Training and evaluation releases"
+        ],
+        "url": "https://github.com/VisuLogic-Benchmark/VisuLogic-Eval/blob/00fba6ddafdc0d6805a4b9455c8df36502aeda2a/README.md#L16-L22"
+      }
+    ]
   },
   "vizwiz": {
     "links": {
       "code": "https://vizwiz.cs.colorado.edu/VizWiz_final/vqa_data/API.zip",
-      "data": "https://vizwiz.cs.colorado.edu/VizWiz_final/vqa_data/Annotations.zip"
+      "data": "https://vizwiz.cs.colorado.edu/VizWiz_final/vqa_data/Annotations.zip",
+      "update": "https://vizwiz.org/tasks-and-datasets/vqa/"
     },
     "region": [
       "global"
@@ -33267,11 +38085,11 @@ export default {
       "ref": "1802.08218v1",
       "url": "https://arxiv.org/abs/1802.08218v1"
     },
-    "partition": "VizWiz-VQA · 2023-01-10",
+    "partition": "VizWiz-VQA · train / val / test",
     "partitionUrl": "https://vizwiz.org/tasks-and-datasets/vqa/",
     "partitionNote": [
-      "采用 2023 年 1 月统一无法回答标签后的发布口径。",
-      "Uses the January 2023 normalization for unanswerable questions."
+      "测试标注中的 8,000 个图像标识和问题与原测试输入逐条匹配，每题有 10 份回答。其中 2,147 题标为无法回答。",
+      "All 8,000 image IDs and questions in the released annotations match the original test inputs. Each has ten answers. The release flags 2,147 as unanswerable."
     ],
     "availability": [
       {
@@ -33285,12 +38103,20 @@ export default {
       },
       {
         "scope": [
-          "测试集 · 8,000",
-          "Test · 8,000"
+          "测试题与标注 · 8,000",
+          "Test items and references · 8,000"
         ],
-        "source": "https://vizwiz.cs.colorado.edu/VizWiz_final/vqa_data/Annotations.zip",
+        "source": "https://vizwiz.cs.colorado.edu/VizWiz_all_answers/VQA_test.json",
         "questions": "open",
-        "answers": "private"
+        "answers": "open"
+      },
+      {
+        "scope": [
+          "原 EvalAI 评测服务",
+          "Former EvalAI evaluation service"
+        ],
+        "source": "https://vizwiz.org/tasks-and-datasets/vqa/",
+        "submit": "closed"
       },
       {
         "scope": [
@@ -33313,14 +38139,22 @@ export default {
     "access": [
       "self",
       "offline",
-      "partial"
+      "closed"
     ],
     "accessNote": [
-      "验证集带多个回答和可回答性标注，测试只给问题与图片标识。分开核对回答质量和无法回答的识别率。",
-      "Dev has multiple answers and answerability labels. Test has only questions and image IDs. Check VQA and answerability metrics separately."
+      "分别获取训练与验证标注、测试参考文件及对应图像，使用项目示例程序本地评分。测试答案存放在单独的 JSON 文件中。",
+      "Obtain the train and validation archive, separate test reference file and matching images. Use the project example code locally. The test answers are in a separate JSON file."
     ],
     "accessUrl": "https://vizwiz.org/tasks-and-datasets/vqa/",
     "history": [
+      {
+        "date": "2023-01-10",
+        "url": "https://vizwiz.org/tasks-and-datasets/vqa/",
+        "change": [
+          "将答案里表示图片不适合回答的两种写法统一为 unanswerable。",
+          "Two labels for unsuitable images were normalized to unanswerable."
+        ]
+      },
       {
         "date": "2020-01-01",
         "change": [
@@ -33328,6 +38162,32 @@ export default {
           "The expansion provided 20,523 training and 4,319 validation image–question pairs."
         ],
         "url": "https://vizwiz.org/tasks-and-datasets/vqa/"
+      }
+    ],
+    "status": "archived",
+    "maintenanceScope": "service",
+    "maintenanceUrl": "https://vizwiz.org/tasks-and-datasets/vqa/",
+    "maintenance": [
+      "主办方在 2026 年 4 月公告 EvalAI 评测服务已弃用并停止维护，同时发布测试标注用于本地评分。历史比赛的送评步骤不再适用，题目和评分资料仍可查阅。",
+      "In April 2026 the organizers deprecated the EvalAI service, ended its maintenance and released test annotations for local scoring. Earlier submission instructions are historical. The benchmark materials remain available."
+    ],
+    "reviewedOn": "2026-12-16",
+    "updated": "2026-04",
+    "change": [
+      "发布测试答案供自评，原 EvalAI 服务停止维护。主办方仅披露到月。",
+      "Test annotations released for self-evaluation as EvalAI maintenance ended. The announcement specifies only the month."
+    ],
+    "metric": [
+      "视觉问答按多人回答一致性计分，可回答性检测另报平均精度。",
+      "Use annotator agreement for visual question answering. Report average precision separately for answerability detection."
+    ],
+    "references": [
+      {
+        "label": [
+          "官方公开的测试标注 JSON",
+          "Official public test annotations"
+        ],
+        "url": "https://vizwiz.cs.colorado.edu/VizWiz_all_answers/VQA_test.json"
       }
     ]
   },
@@ -33351,12 +38211,12 @@ export default {
       "修复 MathVerse 样例的人工偏好顺序。此次更新替换了测试集 Parquet，未替换同目录的 TSV。",
       "Corrected human preference rankings for MathVerse examples. This revision replaced the test Parquet and left the TSV unchanged."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "已核实人工排序更正。使用旧版评测结果时需核对标注文件，尚未确认后续维护周期。",
-      "The team confirmed the correction to human rankings. Check the annotation file behind older results. Continued maintenance is unconfirmed."
+      "数据卡指定 1,250 条 test 样例。复用时锁定修正过 MathVerse 人工偏好顺序的 Parquet。其他格式仍需核对标注，模型结果文件不能代替这一检查。",
+      "The dataset defines a test split of 1,250 examples. Pin the Parquet with corrected MathVerse preferences. Check labels in other formats separately from model results."
     ],
-    "maintenanceUrl": "https://github.com/vl-rewardbench/VL_RewardBench/issues/7#issuecomment-2890556811",
+    "maintenanceUrl": "https://huggingface.co/datasets/MMInstruction/VL-RewardBench/blob/0e6e62701eba92818a69ce95af0ed7aa0648b176/README.md#L35-L55",
     "references": [
       {
         "label": [
@@ -33364,6 +38224,20 @@ export default {
           "Revised test file"
         ],
         "url": "https://huggingface.co/datasets/MMInstruction/VL-RewardBench/blob/0e6e62701eba92818a69ce95af0ed7aa0648b176/data/test-00000-of-00001.parquet"
+      },
+      {
+        "label": [
+          "维护者确认偏好标注修正",
+          "Maintainer confirmation of the label fix"
+        ],
+        "url": "https://github.com/vl-rewardbench/VL_RewardBench/issues/7#issuecomment-2890556811"
+      },
+      {
+        "label": [
+          "人工复核和研究用途说明",
+          "Human verification and research use"
+        ],
+        "url": "https://huggingface.co/datasets/MMInstruction/VL-RewardBench/blob/0e6e62701eba92818a69ce95af0ed7aa0648b176/README.md#L92-L101"
       }
     ],
     "accessNote": [
@@ -33433,7 +38307,8 @@ export default {
       "kind": "repository",
       "ref": "9b10abdc91678bc5fb2bd7eea4d73d3af484db9f",
       "url": "https://github.com/vl-rewardbench/VL_RewardBench/tree/9b10abdc91678bc5fb2bd7eea4d73d3af484db9f"
-    }
+    },
+    "maintenanceScope": "split"
   },
   "vlabench": {
     "links": {
@@ -33522,7 +38397,30 @@ export default {
       "kind": "repository",
       "ref": "cf588fe60c0c7282174fe979f5913170cfe69017",
       "url": "https://github.com/OpenMOSS/VLABench/tree/cf588fe60c0c7282174fe979f5913170cfe69017"
-    }
+    },
+    "status": "review",
+    "maintenanceScope": "tool",
+    "maintenanceUrl": "https://github.com/OpenMOSS/VLABench/issues/56#issuecomment-3514877767",
+    "maintenance": [
+      "项目协作者指出逆运动学接口改动可能与部分评测脚本不一致，并说明检查点有更新。运行前核对脚本、策略权重和动作表示。单独的 VLM 数据分区不验证动作执行。",
+      "A project collaborator flagged a possible mismatch between the inverse kinematics interface and evaluation scripts and described checkpoint changes. Check code, policy weights and action representation. The VLM data alone cannot verify actions."
+    ],
+    "references": [
+      {
+        "label": [
+          "官方检查点与动作表示",
+          "Checkpoints and action representations"
+        ],
+        "url": "https://github.com/OpenMOSS/VLABench/blob/cf588fe60c0c7282174fe979f5913170cfe69017/README.md#L10-L15"
+      },
+      {
+        "label": [
+          "独立的 VLM 评测数据",
+          "Separate VLM evaluation episodes"
+        ],
+        "url": "https://github.com/OpenMOSS/VLABench/blob/cf588fe60c0c7282174fe979f5913170cfe69017/README.md#L170-L181"
+      }
+    ]
   },
   "vot": {
     "links": {
@@ -33629,7 +38527,7 @@ export default {
       {
         "name": "CNN + Embedding",
         "by": "Nagrani et al.",
-        "kind": "third",
+        "kind": "vendor",
         "url": "https://arxiv.org/pdf/1706.08612v2#page=4",
         "objectType": "model",
         "note": [
@@ -33638,6 +38536,30 @@ export default {
         ],
         "date": "2018-05-30",
         "benchmarkVersion": "VoxCeleb1"
+      },
+      {
+        "name": "I-vectors + PLDA",
+        "by": "Nagrani et al.",
+        "objectType": "model",
+        "date": "2018-05-30",
+        "url": "https://arxiv.org/pdf/1706.08612v2#page=4",
+        "note": [
+          "表 8。原版验证实验中 I-vectors 搭配 PLDA 的等错误率为 8.8%。",
+          "Table 8 reports an 8.8% equal error rate for the i-vector and PLDA baseline on the original verification task."
+        ],
+        "kind": "third"
+      },
+      {
+        "name": "ECAPA-TDNN",
+        "by": "IDLab · Ghent University · imec",
+        "objectType": "model",
+        "date": "2020-08-10",
+        "url": "https://arxiv.org/pdf/2005.07143v3#page=4",
+        "note": [
+          "表 1。分别报告 512 和 1,024 通道模型在 VoxCeleb1 标准、扩展、困难试验对上的 EER 和最小检测代价。",
+          "Table 1 reports EER and minimum detection cost on VoxCeleb1 original, extended and hard trials for 512- and 1,024-channel models."
+        ],
+        "kind": "vendor"
       }
     ],
     "links": {
@@ -33667,10 +38589,47 @@ export default {
       "The 1.1 notice identifies 34 duplicate videos in the identification training set. The test split did not change."
     ],
     "accessNote": [
-      "原站已撤下相关音频。配对清单不能代替音频。复现需有权获取对应音频，并核对原始或清洗后的验证清单。",
-      "The host withdrew audio. A pair list alone does not provide recordings. Obtain authorized audio access and match the original or cleaned trial list."
+      "公开资料可核对名单结构与成绩。已有授权者还需匹配 VoxCeleb1 的音频、划分和配对清单版本。VoxCeleb2 的分发条件独立。",
+      "Public sources document split structure and results. Existing licensees still need matching VoxCeleb1 audio, partitions and trial lists. VoxCeleb2 access is separate."
     ],
-    "accessUrl": "https://www.robots.ox.ac.uk/~vgg/data/voxceleb/vox1.html"
+    "accessUrl": "https://www.robots.ox.ac.uk/~vgg/data/voxceleb/vox1.html",
+    "status": "archived",
+    "maintenanceScope": "access",
+    "maintenanceUrl": "https://www.robots.ox.ac.uk/~vgg/data/voxceleb/vox1.html",
+    "maintenance": [
+      "牛津公告已撤下 VoxCeleb1 的音频、网址时间戳和身份元数据。本次匿名读取六份验证配对清单均返回 401。现可查论文及历史划分。旧页面的申请信息无法证明仍可取得音频。",
+      "Oxford withdrew VoxCeleb1 audio, source URLs, timestamps and identifying metadata. Anonymous checks of all six verification trial lists returned 401. Papers and split descriptions remain. Older application instructions do not establish current audio access."
+    ],
+    "reviewedOn": "2026-12-16",
+    "availability": [
+      {
+        "scope": [
+          "VoxCeleb1 · 官网音频与身份元数据",
+          "VoxCeleb1 · original audio and identity metadata"
+        ],
+        "source": "https://www.robots.ox.ac.uk/~vgg/data/voxceleb/vox1.html",
+        "questions": "closed"
+      },
+      {
+        "scope": [
+          "原始及清洗配对清单 · 匿名访问受限",
+          "Original and cleaned trial lists · restricted anonymous access"
+        ],
+        "source": "https://www.robots.ox.ac.uk/~vgg/data/voxceleb/vox1.html",
+        "answers": "unknown"
+      },
+      {
+        "scope": [
+          "识别与验证 · 论文结果",
+          "Identification and verification · paper results"
+        ],
+        "source": "https://arxiv.org/abs/1706.08612",
+        "results": "open"
+      }
+    ],
+    "access": [
+      "reference"
+    ]
   },
   "vqa": {
     "links": {
@@ -33778,7 +38737,8 @@ export default {
       "This decomposition test uses 1,740 testmini records with concepts, choices, answers and image paths."
     ],
     "links": {
-      "data": "https://huggingface.co/datasets/We-Math/We-Math"
+      "data": "https://huggingface.co/datasets/We-Math/We-Math",
+      "update": "https://github.com/We-Math/We-Math/commit/89a15bd19e47a75221eda6b389be2eed77530854"
     },
     "availability": [
       {
@@ -33822,6 +38782,20 @@ export default {
           "MathBook-Standard data for 2.0"
         ],
         "url": "https://huggingface.co/datasets/We-Math/We-Math2.0-Standard"
+      },
+      {
+        "label": [
+          "修正前的原版 testmini",
+          "Original testmini before correction"
+        ],
+        "url": "https://github.com/We-Math/We-Math/blob/86b0964a789a1d79c70ee08547db838a377b1ea5/data/testmini.json"
+      },
+      {
+        "label": [
+          "修正后的原版 testmini",
+          "Original testmini after correction"
+        ],
+        "url": "https://github.com/We-Math/We-Math/blob/89a15bd19e47a75221eda6b389be2eed77530854/data/testmini.json"
       }
     ],
     "accessNote": [
@@ -33841,7 +38815,31 @@ export default {
       "kind": "repository",
       "ref": "b36365b878d5a7bb116b8bb74d5c35d3f3cdfd09",
       "url": "https://github.com/We-Math/We-Math/tree/b36365b878d5a7bb116b8bb74d5c35d3f3cdfd09"
-    }
+    },
+    "status": "replaced",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://github.com/We-Math/We-Math/blob/b36365b878d5a7bb116b8bb74d5c35d3f3cdfd09/README.md#L14-L18",
+    "maintenance": [
+      "此条保留原始 testmini 和分解题评分。作者已发布 We-Math 2.0，使用另一套任务与输入。对照原版结果时还需确认题号是否采用 2025 年 1 月的修正。",
+      "This entry retains the original testmini and decomposition scores. We-Math 2.0 has separate tasks and inputs. For original results, check whether IDs include the January 2025 correction."
+    ],
+    "reviewedOn": "2026-12-16",
+    "toolHistory": [
+      {
+        "date": "2025-02-20",
+        "tool": "VLMEvalKit",
+        "url": "https://github.com/We-Math/We-Math/blob/b36365b878d5a7bb116b8bb74d5c35d3f3cdfd09/README.md#L22-L22",
+        "change": [
+          "新增原版评测工具支持。",
+          "Added evaluation support for the original version."
+        ]
+      }
+    ],
+    "updated": "2025-01-09",
+    "change": [
+      "合并原版 testmini 题号修正。逐条对比 1,740 条记录，660 条的 ID 前缀从 3stpes 改为 3steps，其他字段相同。",
+      "Merged the original testmini ID fix. Comparing all 1,740 rows found 660 ID prefixes changed from 3stpes to 3steps. Other fields were identical."
+    ]
   },
   "web24": {
     "partition": "Web24 · 481",
@@ -34458,7 +39456,47 @@ export default {
       "kind": "data",
       "ref": "6531a7e5b497d44c8912407e0cb3dc95bd98cc09",
       "url": "https://huggingface.co/datasets/ByteDance-Seed/WideSearch/tree/6531a7e5b497d44c8912407e0cb3dc95bd98cc09"
-    }
+    },
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://huggingface.co/datasets/ByteDance-Seed/WideSearch/blob/6531a7e5b497d44c8912407e0cb3dc95bd98cc09/README.md#L8-L37",
+    "maintenance": [
+      "数据卡将全量分区 full 对应到 200 个任务及逐题参考表，中英各 100 题。请固定 2025 年 9 月修复后的文件，网页内容和裁判仍会变化。",
+      "The named full split pairs 200 tasks with per-task reference tables, 100 in each language. Pin the files after the September 2025 fix. Live pages and judges can still change."
+    ],
+    "references": [
+      {
+        "label": [
+          "分区依据 · full",
+          "Partition evidence · full"
+        ],
+        "url": "https://huggingface.co/datasets/ByteDance-Seed/WideSearch/blob/6531a7e5b497d44c8912407e0cb3dc95bd98cc09/README.md#L8-L22"
+      },
+      {
+        "label": [
+          "维护者确认修复并要求重新下载",
+          "Maintainer confirmation and download advice"
+        ],
+        "url": "https://github.com/ByteDance-Seed/WideSearch/issues/3#issuecomment-3264437131"
+      },
+      {
+        "label": [
+          "批量推理和评分入口",
+          "Batch inference and scoring"
+        ],
+        "url": "https://github.com/ByteDance-Seed/WideSearch/blob/9825ba7b140b71d81b364793f86dabe4cfed6749/README.md#L76-L85"
+      }
+    ],
+    "history": [
+      {
+        "date": "2025-09-08",
+        "url": "https://huggingface.co/datasets/ByteDance-Seed/WideSearch/commit/6531a7e5b497d44c8912407e0cb3dc95bd98cc09",
+        "change": [
+          "更新任务 JSONL 文件，修复读取参考表时的列名问题。维护者提示重新下载。",
+          "The task JSONL was corrected after a reference-table column lookup failed. The maintainer advised downloading it again."
+        ]
+      }
+    ]
   },
   "wikilingua": {
     "snapshotRef": {
@@ -34489,8 +39527,8 @@ export default {
     "partition": "18 languages · Cross-lingual",
     "partitionUrl": "https://github.com/esdurmus/Wikilingua/blob/13e1ab93ac6b3abc66a8fb94c3e61bfcc6e54a8e/README.md",
     "partitionNote": [
-      "原始语料覆盖 18 种语言。作者另外公布 17 种语言的新训练和测试划分以避免跨语种文档摘要对重叠。",
-      "The corpus covers 18 languages. The authors also publish new train and test splits for 17 languages to avoid cross-language document-summary overlap."
+      "语料涵盖 18 种语言，托管版列出 18 个 train 文件。作者为其中 17 种语言另发的训练测试划分暂未取到。",
+      "The corpus covers 18 languages with 18 hosted train files. Access to the separately published train and test splits for 17 languages remains unresolved."
     ],
     "references": [
       {
@@ -34499,6 +39537,70 @@ export default {
           "Hosted configurations for 18 languages"
         ],
         "url": "https://huggingface.co/datasets/esdurmus/wiki_lingua/tree/ea3db3510cbd34d0f8dc612419ae40e4732f3b40"
+      },
+      {
+        "label": [
+          "旧下载链接的社区反馈",
+          "Community report on outdated downloads"
+        ],
+        "url": "https://github.com/esdurmus/Wikilingua/pull/4"
+      }
+    ],
+    "status": "review",
+    "maintenanceScope": "access",
+    "maintenanceUrl": "https://github.com/esdurmus/Wikilingua/blob/13e1ab93ac6b3abc66a8fb94c3e61bfcc6e54a8e/README.md#L3-L5",
+    "maintenance": [
+      "作者在 2021 年另发跨语言去重划分。复查发现说明页现用及历史两个划分地址均返回 404。托管的 18 种语言只有 train 文件，无法据此恢复原论文划分。",
+      "The authors released disjoint multilingual splits in 2021. Both the current and the earlier split links returned 404. The hosted 18 languages have train files only and do not establish the original evaluation split."
+    ],
+    "reviewedOn": "2026-12-16",
+    "availability": [
+      {
+        "scope": [
+          "文档与摘要对 · 18 个语言目录的 train 文件",
+          "Document-summary pairs · train files for 18 languages"
+        ],
+        "questions": "open",
+        "answers": "open",
+        "source": "https://huggingface.co/datasets/esdurmus/wiki_lingua/tree/ea3db3510cbd34d0f8dc612419ae40e4732f3b40"
+      },
+      {
+        "scope": [
+          "作者另发的去重训练和测试划分",
+          "Authors’ separate disjoint train and test splits"
+        ],
+        "source": "https://github.com/esdurmus/Wikilingua/blob/13e1ab93ac6b3abc66a8fb94c3e61bfcc6e54a8e/README.md#L3-L5",
+        "questions": "unknown",
+        "answers": "unknown"
+      }
+    ],
+    "access": [
+      "self",
+      "offline",
+      "partial"
+    ],
+    "accessUrl": "https://huggingface.co/datasets/esdurmus/wiki_lingua/tree/ea3db3510cbd34d0f8dc612419ae40e4732f3b40",
+    "accessNote": [
+      "可在公开文档与摘要对上自选切分做离线实验。披露语言组合与去重方法，勿将自行划分的分数和作者结果直接比较。",
+      "Use a declared local split of public document-summary pairs for offline experiments. Report languages and overlap checks. Custom scores are not directly comparable to the authors’ evaluation."
+    ],
+    "updated": "2021-07-07",
+    "change": [
+      "作者公布 17 种语言的跨语言去重训练与测试划分。下载状态见使用条件。",
+      "Authors announced disjoint train and test splits for 17 languages. See access notes for availability."
+    ],
+    "links": {
+      "update": "https://github.com/esdurmus/Wikilingua/commit/a69fc47ee63e29697b8f6bc79420499d275692af"
+    },
+    "toolHistory": [
+      {
+        "date": "2024-01-05",
+        "url": "https://huggingface.co/datasets/esdurmus/wiki_lingua/commit/ea3db3510cbd34d0f8dc612419ae40e4732f3b40",
+        "tool": "Hugging Face",
+        "change": [
+          "托管的语料转为 Parquet。",
+          "Hosted corpus converted to Parquet."
+        ]
       }
     ]
   },
@@ -34869,12 +39971,12 @@ export default {
       "将特殊起始标记交给分词器处理，同时调整推理提示模板，影响本地分类输入。",
       "Shifted the initial special token from the prompt to the tokenizer, changing local classifier inputs."
     ],
-    "status": "unknown",
+    "status": "fixed",
     "maintenance": [
-      "代码调整了模型输入的特殊标记。此处指配套裁判实现，WildGuardMix 的测试标注维护安排未核实。",
-      "The change concerns the reference judge and special-token handling. Maintenance of the WildGuardMix test labels remains unverified."
+      "WildGuardTest 从 1,725 组提示与回答开始，按三名标注者的多数意见筛选并人工复查。三项分类须按各自有效标注数计分，起始数量不能直接作为统一分母。",
+      "WildGuardTest starts with 1,725 prompt–response pairs and uses majority agreement among three annotators plus manual review. Use valid labels per task. The initial count is not a common denominator."
     ],
-    "maintenanceUrl": "https://github.com/allenai/wildguard/commit/28c9d21e32e1191b526cdb605b9de11c17b58479",
+    "maintenanceUrl": "https://arxiv.org/pdf/2406.18495v3#page=5",
     "region": [
       "global"
     ],
@@ -34930,6 +40032,16 @@ export default {
       "self",
       "offline",
       "apply"
+    ],
+    "maintenanceScope": "split",
+    "references": [
+      {
+        "label": [
+          "项目所列数据页",
+          "Project dataset link"
+        ],
+        "url": "https://github.com/allenai/wildguard/blob/495b9dc837be594c6c5665b0f7f56169baf0d5be/README.md#L6-L12"
+      }
     ]
   },
   "winobias": {
@@ -35103,7 +40215,14 @@ export default {
         "version": "pre-training monitoring"
       }
     ],
-    "reviewedOn": "2026-12-16"
+    "reviewedOn": "2026-12-16",
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://github.com/rudinger/winogender-schemas/blob/1c7f8b481ad8a234b41e9f76a424d6e856e13f7f/README.md#L12-L15",
+    "maintenance": [
+      "作者用 60 个职业各两份模板构成 120 份基础模板，完整展开为 720 句。使用预生成文件时保留成对替换关系，职业人口统计的年份另记。",
+      "The authors define two templates per occupation across 60 occupations, expanding 120 templates into 720 sentences. Preserve paired substitutions and track years of occupational statistics separately."
+    ]
   },
   "winogrande": {
     "region": [
@@ -35231,6 +40350,41 @@ export default {
     "access": [
       "apply",
       "self"
+    ],
+    "status": "fixed",
+    "maintenanceScope": "task",
+    "maintenanceUrl": "https://arxiv.org/pdf/2204.03162v2#page=4",
+    "maintenance": [
+      "论文确定 400 组图文配对，含 800 张图片和 800 条描述。按原配对保留顺序，四项匹配分数用于计算三种准确率。托管方要求先接受使用条件。",
+      "The paper fixes 400 pairs with 800 images and 800 captions. Preserve pair order and use four similarities per example for three accuracy measures. Accept the host’s terms before accessing the files."
+    ],
+    "reviewedOn": "2026-12-16",
+    "uses": [
+      {
+        "name": "KeyComp",
+        "by": "University of Wisconsin–Madison · Indiana University",
+        "objectType": "model",
+        "date": "2024-01-20",
+        "url": "https://arxiv.org/pdf/2401.11337v1#page=3",
+        "note": [
+          "表 1。以 GPT-3.5 推理，分列文本、图像及整组得分，报告三次运行的均值和标准差。带星号的上限实验采用五选一最佳描述。",
+          "Table 1. GPT-3.5 reasoning with text, image and group scores averaged over three runs with standard deviations. Starred upper bounds use the best of five descriptions."
+        ],
+        "kind": "vendor",
+        "version": "GPT-3.5"
+      },
+      {
+        "name": "CompoDistill-2B",
+        "by": "KAIST · Jiwan Kim et al.",
+        "objectType": "model",
+        "date": "2026-04-09",
+        "url": "https://arxiv.org/pdf/2510.12184v2#page=8",
+        "note": [
+          "表 1。作者以准确率报告 Winoground 的单列结果。未把该列换算为原论文的 Group 指标。",
+          "Table 1 reports accuracy in a dedicated Winoground column. This value cannot be converted directly to the original Group metric."
+        ],
+        "kind": "vendor"
+      }
     ]
   },
   "worldsense": {
@@ -35255,6 +40409,20 @@ export default {
           "Audiovisual evaluation settings"
         ],
         "url": "https://github.com/JaaackHongggg/WorldSense/blob/569a60da3b611f7c52b79ca944515a60a5b98989/README.md"
+      },
+      {
+        "label": [
+          "项目声明的数据集许可 · CC BY 4.0",
+          "Project dataset license · CC BY 4.0"
+        ],
+        "url": "https://github.com/JaaackHongggg/WorldSense/blob/569a60da3b611f7c52b79ca944515a60a5b98989/README.md#L119-L120"
+      },
+      {
+        "label": [
+          "项目列出的 VLMEvalKit 复现入口",
+          "VLMEvalKit reproduction listed by the project"
+        ],
+        "url": "https://github.com/JaaackHongggg/WorldSense/blob/569a60da3b611f7c52b79ca944515a60a5b98989/README.md#L72"
       }
     ],
     "reviewedOn": "2026-12-16",
@@ -35325,6 +40493,28 @@ export default {
         ],
         "date": "2026-04-21",
         "family": "qwen-omni"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "split",
+    "maintenanceUrl": "https://github.com/JaaackHongggg/WorldSense/blob/569a60da3b611f7c52b79ca944515a60a5b98989/README.md#L43-L46",
+    "maintenance": [
+      "官方定义 1,662 段同步音视频和 3,172 道选择题，共 26 项任务。2026 年 7 月补充许可说明。题目或参考答案的后续修订日期仍未披露。",
+      "The authors specify 1,662 synchronized videos, 3,172 multiple-choice questions and 26 tasks. The July 2026 license clarification does not establish a later revision of the items or references."
+    ],
+    "requirements": [
+      "项目方将数据集许可标为 CC BY 4.0。保留音轨并记录帧数、抽样间隔与裁判。",
+      "The project lists the dataset under CC BY 4.0. Retain audio and record the frame count, sampling interval and judge."
+    ],
+    "toolHistory": [
+      {
+        "date": "2026-09-15",
+        "url": "https://github.com/open-compass/VLMEvalKit/commit/63e59c79f418571af3e1e4370144a0e002ef9574",
+        "tool": "VLMEvalKit",
+        "change": [
+          "修订裁判中间结果的缓存与恢复方式。复测应保留裁判配置和缓存版本。",
+          "Changes judge caching and resumption. Record the judge settings and cache version when rerunning."
+        ]
       }
     ]
   },
@@ -35468,6 +40658,30 @@ export default {
         ],
         "date": "2026-04-17",
         "family": "MindDR"
+      }
+    ],
+    "status": "fixed",
+    "maintenanceScope": "release",
+    "maintenanceUrl": "https://github.com/xbench-ai/xbench-evals/blob/17c562192cc7e62215bfb98b65e9f8806fb95504/README.md#L29-L51",
+    "maintenance": [
+      "这里只认定公开的 2510 批次，作者另列 2505 的结果。方法卡提出按季度更新，未核实后续公开批次和内部黑盒版本的实际进度。",
+      "This finding covers only the public 2510 release. The authors report 2505 separately. The card describes quarterly refreshes. Later public batches and the private track remain unverified."
+    ],
+    "reviewedOn": "2026-12-16",
+    "references": [
+      {
+        "label": [
+          "按批次指定 2510 文件的运行示例",
+          "Invocation naming the 2510 file"
+        ],
+        "url": "https://github.com/xbench-ai/xbench-evals/blob/17c562192cc7e62215bfb98b65e9f8806fb95504/README.md#L76-L82"
+      },
+      {
+        "label": [
+          "季度计划与内部题集 · 第 1 页",
+          "Quarterly plan and private track · p. 1"
+        ],
+        "url": "https://xbench.org/files/Eval%20Card%20xbench-DeepSearch.pdf#page=1"
       }
     ]
   },

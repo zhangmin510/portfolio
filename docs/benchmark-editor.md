@@ -8,6 +8,9 @@
 
 - `versionUrl` 指向版本依据。可通过双语 `versionNote` 限定来源的适用范围。`versionScope` 可填 `tool`、`environment`、`split` 或 `corpus`，分别表示项目或工具、运行环境、命名分区和语料。填写范围时也要给出版本及链接。
 - `partition`、`partitionUrl` 和双语 `partitionNote` 说明具体分区。`snapshotRef` 保存资料类型、来源地址、快照或提交标识，可另列快照日期。保留 `updated` 专用于影响结果或可运行性的变更。
+- 结论只涉及单一范围时，用 `maintenanceScope` 标出 `split`、`task`、`competition`、`data`、`method`、`release`、`tool`、`access` 或 `service`。对整个项目的判断用 `project`。维护结论需附 `maintenance` 双语说明和 `maintenanceUrl`。固定文件不能据此断定项目持续维护。
+- `toolHistory` 的每条记录包含 `tool`、`date`、双语 `change` 和 `url`。兼容工具、打包和渠道变化单列。题目、评分或运行条件的实质变化才写入相应的 `updated`。
+- 暂停收件在 `access` 标记 `paused`，相关材料行使用 `submit: 'paused'`。暂停或永久关闭均移除 `links.submit`，保留历史报告和公告地址。恢复须有新出处。
 - `availability` 按分区逐行记录题目、答案、评分器、代码、送评和结果状态，每行保留 `scope` 与 `source`。未披露的字段留空或标为 `unknown`。仅在同一行全部满足时才可命中多项开放条件。
 - `uses` 中明确区分 `vendor` 与 `third`。`benchmarkVersion` 只写评测报告明确使用的版本。`objectType`、`by`、`date` 和双语 `note` 记录对象类别、报告方、时间、报告位置及配置。证据原文链接写入 `url`。开发方采用只计入公司或研究团队对自研系统的公开评测。同一报告中的其他团队系统归入第三方评测。仅有第三方结果时，保留开发方采用未核实。
 - 运行 `node scripts/benchmark-coverage.mjs` 查看覆盖情况，导出方法见[目录说明](benchmark-explorer.md)。巡检只生成需要核查的线索，不能据此自动更改维护状态。

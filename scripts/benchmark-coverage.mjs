@@ -12,7 +12,7 @@ import {
   countUses,
   method,
   role,
-  status,
+  maintenanceLabel,
   langs,
   regions,
   domains,
@@ -21,6 +21,7 @@ import {
   catalogDate,
   systemType,
   versionScopes,
+  maintenanceScopes,
   facets,
   accessLevels,
   resourceTypes,
@@ -40,6 +41,34 @@ const alreadyClassified = new Set(
   ),
 )
 const originalGaps = Object.keys(reviewSnapshot).filter((id) => !alreadyClassified.has(id))
+// Second pass on 2026-12-16. Freeze IDs before applying revisions or reclassifying evidence.
+const followUpAccess = ['fquad', 'mustc']
+const followUpMaintenance = `
+  browsecomp-zh widesearch xbench-deepsearch rgb ccbench native-chinese-reader dureader dureader-retrieval
+  followbench cfbench hellobench longbench-write lv-eval clongeval qmsum dialogsum
+  lcsts chinese-simpleqa halueval felm halluqa chef flames cold
+  cmexam mme seed-bench mmstar mme-realworld pope q-bench visulogic
+  illusionbench vl-rewardbench chinaheritaqa chinese-text-recognition cc-ocr docgenome chartx chartbench
+  video-mme mlvu mvbench tempcompass video-bench videovista worldsense omnibench
+  air-bench magicdata-ramc cmath geoqa unigeo mathverse we-math cmm-math
+  codereval codeapex codescope codeeditorbench naturalcodebench codeif codearena-alibaba sesql
+  toolbench androidlab crud-rag vlabench embodiedeval dexart imagereward imgedit
+  unireditbench crosswoz risawoz cgodial charactereval emobench logiqa mucgec
+  drop vizwiz medqa afriqa masakhanews gpqa browsecomp deepsearchqa
+  ifeval simpleqa bbq geneval hellaswag piqa socialiqa cosmosqa
+  strategyqa commonsenseqa quartz qasc ropes abduction winogender sparc
+  cosql scifact freshqa locomo longmemeval summ-eval multi-news billsum
+  hans dnli swag blimp toxicity-prompts bold crows-pairs biasbios
+  wildguard mathqa mt-bench apps concode intercode swe-lancer paperbench
+  mle-bench visualwebarena mind2web tooltalk touchdown winoground blink egoschema
+  temporalbench tvqa dalle-eval partiprompts casehold contractnli finqa financebench
+  entailmentbank ambigqa longfact sintel eth3d kmmlu indommlu nusax
+  wikilingua chartqa narrativeqa pg19 pgm oxford-pets flowers102 oxford5k
+  paris6k voxceleb davis hpatches tum-rgbd flyingchairs sceneflow bonn-rgbd
+  human36m jaquad jdocqa viquad vinewsqa phoner arabicmmlu hatexplain
+  norquad fquad piaf multieurlex mlsum mtg-jamendo mustc tedlium
+  uzh-fpv calvin rlbench drive-retina kvasir-seg
+`.trim().split(/\s+/)
 const rowsFor = (ids) =>
   ids.map((id) => {
     const row = byId.get(id)
@@ -61,6 +90,11 @@ export function reviewCounts(items) {
     offline: items.filter((r) => r.access.includes('offline')).length,
     accessUnconfirmed: items.filter((r) => r.proof.includes('unconfirmed')).length,
     statuses: distribution(items, (r) => r.status),
+    scopedFindings: distribution(items.filter((r) => r.proof.includes('scoped')), (r) => r.maintenanceScope),
+    fixedByScope: distribution(items.filter((r) => r.status === 'fixed'), (r) => r.maintenanceScope || 'unspecified'),
+    toolsAndServices: items.filter((r) => r.toolHistory?.length).length,
+    submissionsPaused: items.filter((r) => r.access.includes('paused')).length,
+    withSubmissions: items.filter((r) => has(r, 'submission')).length,
     withStatus: items.filter((r) => r.proof.includes('verified')).length,
     withRevision: present(items, 'updated'),
     withVersion: present(items, 'version'),
@@ -88,8 +122,14 @@ export function coverage() {
     all: projects,
     initialAccess: rowsFor(accessGaps),
     initialMaintenance: rowsFor(originalGaps),
+    followUpAccess: rowsFor(followUpAccess),
+    followUpMaintenance: rowsFor(followUpMaintenance),
   }
-  for (const code of regionsOfInterest) cohorts[code] = projects.filter((r) => r.country.includes(code))
+  for (const code of regionsOfInterest) {
+    const publishedHere = (r) => r.country.includes(code)
+    cohorts[code] = projects.filter(publishedHere)
+    cohorts['followUp' + code] = cohorts.followUpMaintenance.filter(publishedHere)
+  }
   return {
     asOf: catalogDate,
     resources: distribution(records, recordKind),
@@ -145,9 +185,12 @@ function projectRow(r) {
     运行条件: cn(r.requirements),
     获取待核实: r.proof.includes('unconfirmed') ? '是' : '否',
     获取依据: sources.join('\n'),
-    维护状态: cn(status[r.status]),
+    维护状态: cn(maintenanceLabel(r)),
+    结论范围: cn(maintenanceScopes[r.maintenanceScope]) || '见维护说明',
+    工具与服务: (r.toolHistory || []).map((x) => [x.date, x.tool, cn(x.change), x.url].join(' · ')).join('\n'),
     维护说明: cn(r.maintenance),
     维护出处: r.maintenanceUrl,
+    补充依据: (r.references || []).map((x) => [cn(x.label), x.url].join(' · ')).join('\n'),
     实质更新: r.updated || '未披露',
     变更内容: cn(r.change),
     变更出处: r.links.update,
@@ -164,6 +207,8 @@ function projectRow(r) {
     开发方披露对象: namesFor(r, 'vendor'),
     第三方覆盖数: countUses(r, {}, 'third'),
     第三方评测对象: namesFor(r, 'third'),
+    送评对象数: countUses(r, {}, 'submission'),
+    送评对象: namesFor(r, 'submission'),
     数据: r.links.data,
     代码: r.links.code,
     论文: r.links.paper,
@@ -222,10 +267,13 @@ function exportCSV(dir, summary) {
     ['基准证据', projects.map(projectRow)],
     ['使用条件复核', rowsFor(accessGaps).map(projectRow)],
     ['维护状态复核', rowsFor(originalGaps).map(projectRow)],
+    ['本轮使用条件', rowsFor(followUpAccess).map(projectRow)],
+    ['本轮维护复核', rowsFor(followUpMaintenance).map(projectRow)],
+    ['本轮待复核', rowsFor(followUpMaintenance).filter((r) => r.proof.includes('unresolved')).map(projectRow)],
     ['采用记录', projects.flatMap(reports)],
     ['分区使用条件', projects.flatMap(materials)],
   ]
-  const files = jobs.map(([name, rows]) => [join(dir, name + rows.length + '.csv'), csv(rows)])
+  const files = jobs.filter(([, rows]) => rows.length).map(([name, rows]) => [join(dir, name + rows.length + '.csv'), csv(rows)])
   files.push([join(dir, 'coverage.json'), JSON.stringify(summary, null, 2) + '\n'])
   if (files.some(([f]) => existsSync(f))) throw new Error('输出文件已存在，请使用新目录。')
   mkdirSync(dir, { recursive: true })
