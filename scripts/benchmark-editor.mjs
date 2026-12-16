@@ -27,7 +27,14 @@ import {
   versionScopes,
   maintenanceScopes,
 } from '../public/benchmark-explorer/facets.js'
-import { conditionOptions, costUnits, currencies } from '../public/benchmark-explorer/conditions.js'
+import {
+  conditionOptions,
+  costUnits,
+  currencies,
+  evidenceFields,
+  workloadUnits,
+  inspectionKinds,
+} from '../public/benchmark-explorer/conditions.js'
 import { inspectLinks } from './benchmark-editor-links.mjs'
 
 const output = fileURLToPath(new URL('../public/benchmark-explorer/community.js', import.meta.url))
@@ -149,6 +156,7 @@ const allowed = [
   'history',
   'toolHistory',
   'maintenanceScope',
+  'inspection',
   'snapshotRef',
   'parts',
   'maintenance',
@@ -189,7 +197,7 @@ const methods = (xs) =>
 function checkUsage(path, r) {
   knownKeys(
     path,
-    ['scope', 'checked', 'langs', 'region', 'access', 'rows', 'task', 'license', 'runtime', 'price'],
+    ['scope', 'checked', 'langs', 'region', 'access', 'rows', 'task', ...evidenceFields],
     'paths',
   )
   fail(
@@ -211,11 +219,16 @@ function checkUsage(path, r) {
       '条件地区无效',
     )
   if ('task' in path) text(path.task, 'paths.task', 120)
-  fail(path.license || path.runtime || path.price, '至少需要一项条件依据')
+  fail(
+    evidenceFields.some((field) => path[field]),
+    '至少需要一项条件依据',
+  )
   for (const [k, keys] of [
     ['license', ['name', 'policy', 'terms']],
     ['runtime', ['flags']],
-    ['price', ['unit', 'currency', 'op', 'amount', 'historical']],
+    ['repository', ['name', 'repo']],
+    ['volume', ['count', 'unit']],
+    ['price', ['unit', 'currency', 'op', 'amount', 'historical', 'high']],
   ]) {
     const claim = path[k]
     if (!(k in path)) continue
@@ -227,6 +240,24 @@ function checkUsage(path, r) {
       text(claim.name, 'paths.license.name')
       fail(includes(conditionOptions.license, claim.policy), '许可类别无效')
       if ('terms' in claim || claim.policy === 'commercial') checkURL(claim.terms)
+    } else if (k === 'volume') {
+      fail(includes(workloadUnits, claim.unit), '工作量单位无效')
+      fail(
+        Number.isFinite(claim.count) &&
+          claim.count > 0 &&
+          claim.count <= 1e12 &&
+          (claim.unit === 'hour' || Number.isSafeInteger(claim.count)),
+        '工作量应为正数，只有小时可含小数',
+      )
+    } else if (k === 'repository') {
+      text(claim.name, 'paths.repository.name')
+      text(claim.repo, 'paths.repository.repo')
+      fail(
+        /^[-a-z0-9_.]+\/[-a-z0-9_.]+$/i.test(claim.repo) &&
+          new URL(claim.url).hostname === 'github.com' &&
+          new URL(claim.url).pathname.startsWith('/' + claim.repo + '/blob/'),
+        '仓库许可需对应项目文件',
+      )
     } else if (k === 'runtime') {
       fail(
         array(claim.flags, (v) => includes(conditionOptions.runtime, v), 1),
@@ -239,8 +270,15 @@ function checkUsage(path, r) {
         fail(!(claim.flags.includes(a) && claim.flags.includes(b)), '运行要求冲突，拆分判分协议')
     } else {
       fail(
-        includes(costUnits, claim.unit) && ['lt', 'lte', 'eq', 'estimate'].includes(claim.op),
+        (includes(costUnits, claim.unit) || (claim.unit === 'unspecified' && claim.historical)) &&
+          ['lt', 'lte', 'eq', 'estimate', 'range'].includes(claim.op),
         '费用单位或类型无效',
+      )
+      fail(
+        claim.op === 'range'
+          ? claim.historical && Number.isFinite(claim.high) && claim.high > claim.amount
+          : !('high' in claim),
+        '费用区间需有历史依据及较高上限',
       )
       fail(Number.isFinite(claim.amount) && claim.amount >= 0, '费用需要非负金额')
       fail(
@@ -303,6 +341,16 @@ export function checkRecord(r, all = byId, strict = false) {
   }
   for (const k of ['availability', 'references', 'history', 'toolHistory'])
     if (k in r) fail(Array.isArray(r[k]), k + ' 需为数组')
+  if ('inspection' in r) {
+    const v = r.inspection
+    knownKeys(v, ['kind', 'note', 'url', 'extra', 'checked'], 'inspection')
+    fail(
+      includes(inspectionKinds, v.kind) && both(v.note) && date(v.checked) && v.checked.length === 10,
+      '专项复核需双语说明、类型和日期',
+    )
+    checkURL(v.url)
+    if ('extra' in v) checkURL(v.extra)
+  }
   if ('maintenanceScope' in r)
     fail(
       includes(maintenanceScopes, r.maintenanceScope) && r.maintenanceUrl && both(r.maintenance),
@@ -581,6 +629,7 @@ export async function audit({ id, links = false, timeout = 10000, limit, baselin
     }
     for (const [key, url] of Object.entries(r.links || {})) collect('links.' + key, url)
     collect('maintenanceUrl', r.maintenanceUrl)
+    for (const k of ['url', 'extra']) collect('inspection.' + k, r.inspection?.[k])
     collect('accessUrl', r.accessUrl)
     for (const key of ['regionUrl', 'versionUrl', 'partitionUrl', 'releaseUrl']) collect(key, r[key])
     collect('snapshotRef', r.snapshotRef?.url)
@@ -592,7 +641,7 @@ export async function audit({ id, links = false, timeout = 10000, limit, baselin
     r.availability?.forEach((row, i) => collect('availability.' + i, row.source))
     if (Array.isArray(r.paths))
       r.paths.forEach((path, i) => {
-        for (const k of ['license', 'runtime', 'price'])
+        for (const k of evidenceFields)
           for (const field of ['url', 'extra', 'terms'])
             collect(['paths', i, k, field].join('.'), path?.[k]?.[field])
       })

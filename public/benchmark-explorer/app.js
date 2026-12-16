@@ -1,3 +1,4 @@
+import { steps as guideSteps, examples as guideExamples } from './guide.js'
 import {
   changeLabels,
   changed,
@@ -45,8 +46,9 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1216r3'
+} from './catalog.js?v=1216r4'
 import {
+  inspectionKinds,
   conditionLabels,
   conditionOptions,
   conditionKeys,
@@ -57,6 +59,7 @@ import {
 import { editionPair, startPair } from './edition-compare.js'
 import { editionView } from './edition-view.js'
 import { usageView } from './conditions-view.js'
+import { updateEstimate } from './planner.js'
 import { icon, mark } from './icons.js'
 const $ = (s) => document.querySelector(s),
   modal = $('#modal'),
@@ -550,6 +553,8 @@ document.addEventListener('submit', (e) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 })
 
+const helpDoc = (cls = '', id = '', text = t('使用帮助', 'User guide')) =>
+  `<a class="${cls}" data-help-doc href="./help.html${id ? '#' + id : ''}">${icon('knowledge', 16)} ${h(text)}</a>`
 function header() {
   document.documentElement.lang = en ? 'en' : 'zh-CN'
   const title = t('全球 AI 评测导航', 'Explore AI benchmarks')
@@ -557,7 +562,7 @@ function header() {
   $('#bar').innerHTML =
     `<a class="brand" href="./"><img src="./logo.svg" width="33" height="33" alt="">Benchmark Explorer</a>
  <nav>${['all', 'bench', 'index', 'board', 'platform', 'topic'].map((k) => btn('tab', k, tr(types[k]), k === tab ? 'on' : '')).join('')}</nav>
- <div class="bar-tools">${btn('language', '', icon('globe', 16) + t('English', '中文'), 'lang') + btn('tab', 'saved', icon('star', 17) + `<span>${tr(types.saved)}</span>${waiting().length ? '<i class="unread"></i>' : ''}${saved.length ? `<b>${saved.length}</b>` : ''}`, 'saves ' + (tab === 'saved' ? 'on' : ''), tr(types.saved)) + btn('menu', '', icon('menu', 21), 'hamb', t('导航', 'Menu'))}</div>`
+ <div class="bar-tools">${btn('quickstart', '', icon('help', 18) + '<span>' + t('使用指引', 'Guide') + '</span>', 'guide-open', t('使用指引', 'Quick guide')) + btn('language', '', icon('globe', 16) + t('English', '中文'), 'lang') + btn('tab', 'saved', icon('star', 17) + `<span>${tr(types.saved)}</span>${waiting().length ? '<i class="unread"></i>' : ''}${saved.length ? `<b>${saved.length}</b>` : ''}`, 'saves ' + (tab === 'saved' ? 'on' : ''), tr(types.saved)) + btn('menu', '', icon('menu', 21), 'hamb', t('导航', 'Menu'))}</div>`
   $('#title').textContent = title
   $('#coverage').innerHTML =
     '<div>' +
@@ -598,7 +603,7 @@ function header() {
       .map((a) => btn('sample', tr(a), tr(a)))
       .join('')
   $('#foot').innerHTML =
-    `<a href="/">← ZhangMin.name</a>${btn('watchlist', '', t('变更订阅', 'Following') + (waiting().length ? ' · ' + waiting().length : ''))}${btn('about', '', t('收录与排序说明', 'About the catalog'))}${btn('feedback', '', t('纠错与推荐', 'Corrections & suggestions'))}<span>${t('目录快照', 'Snapshot')} · ${catalogDate}</span>`
+    `<a href="/">← ZhangMin.name</a>${helpDoc()}${btn('watchlist', '', t('变更订阅', 'Following') + (waiting().length ? ' · ' + waiting().length : ''))}${btn('about', '', t('收录与排序说明', 'About the catalog'))}${btn('feedback', '', t('纠错与推荐', 'Corrections & suggestions'))}<span>${t('目录快照', 'Snapshot')} · ${catalogDate}</span>`
 }
 function sidebar() {
   const base = { ...filters }
@@ -877,6 +882,12 @@ function serviceHistory(r) {
     .map((p) => `<p>${h(p.date)} · ${h(p.tool)} · ${proofNote(p.change, p.url)}</p>`)
     .join('')
 }
+function inspectionNote(r) {
+  const v = r.inspection
+  if (!v) return ''
+  return `<div class="inspection"><strong>${h(tr(inspectionKinds[v.kind]))}</strong><small>${v.checked}</small>
+    <p>${h(tr(v.note))}</p>${out(v.url, t('复核来源', 'Review source'))}${v.extra ? ' · ' + out(v.extra, t('交叉核对', 'Cross-check')) : ''}</div>`
+}
 function maintenanceScopeNote(r) {
   if (!r.maintenanceScope || r.maintenanceScope === 'project') return ''
   const note =
@@ -995,10 +1006,10 @@ function detailView(r) {
  ${r.accessNote ? pair(t('获取范围', 'Availability'), proofNote(r.accessNote, r.accessUrl)) : ''}
  ${(r.partitions || []).map((p) => pair(val('langs', p.lang), (p.region?.length ? names('region', p.region) + ' · ' : '') + badges(p))).join('')}
  ${pair(t('使用局限', 'Limitations'), h(tr(r.limit)))}</dl>
- ${r.paths.length ? section(usageUI.heading(), usageUI.pathPanel(r, selectedUse ? eligiblePaths(r, selectedUse.filters, selectedUse.hard) : [])) : ''}
+ ${r.paths.length ? section(usageUI.heading(), usageUI.pathPanel(r, selectedUse ? eligiblePaths(r, selectedUse.filters, selectedUse.hard) : [], true) + `<div class="usage-guides">${helpDoc('', 'licenses', t('如何核对许可', 'Check licenses'))}${helpDoc('', 'cost', t('如何估算开销', 'Estimate costs'))}</div>`) : ''}
  ${resourcePanel(r)}
  ${r.parts?.length ? section(t('组成与权重', 'Components and weights'), r.parts.map((p) => `<div class="part"><div>${byId.has(p.id) ? partRef(p) : h(p.name)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')) : ''}
- ${section(t('维护与时间线', 'Maintenance and timeline'), `<dl>${pair(tr(label.status), tr(maintenanceLabel(r)))}${maintenanceScopeNote(r)}${r.maintenance ? pair(t('复核依据', 'Review evidence'), proofNote(r.maintenance, r.maintenanceUrl)) : ''}${pair(t('首次发布', 'Released'), r.releaseUrl ? out(r.releaseUrl, r.released) : r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), detailsOfRevision(r))}${r.toolHistory?.length ? pair(t('工具与服务', 'Tools and services'), serviceHistory(r)) : ''}${pair(t('目录核对', 'Catalog review'), (r.reviewedOn || '2026-12-15') + (r.reviewSource ? ' · ' + out(r.reviewSource, t('目录来源', 'Review source')) : ''))}</dl>`)}
+ ${section(t('维护与时间线', 'Maintenance and timeline'), `${inspectionNote(r)}<dl>${pair(tr(label.status), tr(maintenanceLabel(r)))}${maintenanceScopeNote(r)}${r.maintenance ? pair(t('复核依据', 'Review evidence'), proofNote(r.maintenance, r.maintenanceUrl)) : ''}${pair(t('首次发布', 'Released'), r.releaseUrl ? out(r.releaseUrl, r.released) : r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), detailsOfRevision(r))}${r.toolHistory?.length ? pair(t('工具与服务', 'Tools and services'), serviceHistory(r)) : ''}${pair(t('目录核对', 'Catalog review'), (r.reviewedOn || '2026-12-15') + (r.reviewSource ? ' · ' + out(r.reviewSource, t('目录来源', 'Review source')) : ''))}</dl>`)}
  ${
    group(r) === 'bench'
      ? section(t('采用与第三方评测', 'Adoption and independent evaluation'), adoptionPanel(r))
@@ -1069,6 +1080,7 @@ function compareView() {
         detailsOfRevision(r) +
         '</p>' +
         proofNote(r.maintenance, r.maintenanceUrl) +
+        inspectionNote(r) +
         serviceHistory(r),
     ],
     [
@@ -1258,6 +1270,16 @@ function dialog() {
     body = ['all', 'bench', 'index', 'board', 'platform', 'topic', 'saved']
       .map((k) => btn('tab', k, tr(types[k]) + icon('right'), 'org'))
       .join('')
+    body += btn('quickstart', '', t('使用指引', 'Quick guide') + icon('right'), 'org') + helpDoc('org')
+  } else if (popup === 'quickstart') {
+    title = t('使用指引', 'Quick guide')
+    body = `<ol class="guide-steps">${guideSteps.map(([label, description]) => `<li><strong>${h(tr(label))}</strong><p>${h(tr(description))}</p></li>`).join('')}</ol>
+     <h3>${t('试一条查询', 'Try a search')}</h3>
+     <p class="info">${t('示例会替换当前查询和筛选。可用浏览器返回。', 'Examples replace the current search and filters. Use Back to restore them.')}</p>
+     <div class="guide-examples">${guideExamples.map(({ q, hint }) => btn('sample', tr(q), icon('search', 17) + '<span>' + h(tr(q)) + '<small>' + h(tr(hint)) + '</small></span>' + icon('right', 16))).join('')}</div>`
+    actions =
+      helpDoc('outline') +
+      btn('focus-search', '', t('开始检索', 'Start searching') + icon('right', 16), 'solid')
   } else if (popup === 'feedback') {
     title = t('纠错与推荐', 'Corrections and suggestions')
     const url = new URL('https://github.com/zhangmin510/portfolio/issues/new')
@@ -1424,6 +1446,12 @@ function markdownRecord(r) {
       t('最近实质更新', 'Last revision'),
       r.updated ? cite(r.updated + ' · ' + tr(r.change), r.links.update) : unk(),
     ),
+    r.inspection &&
+      labeled(
+        tr(inspectionKinds[r.inspection.kind]) + ' · ' + r.inspection.checked,
+        cite(tr(r.inspection.note), r.inspection.url) +
+          (r.inspection.extra ? ' · ' + cite(t('交叉核对', 'Cross-check'), r.inspection.extra) : ''),
+      ),
     ...olderRevisions(r).map((p) => cite(p.date + ' · ' + tr(p.change), p.url)),
     ...(r.toolHistory || []).map((p) =>
       labeled(t('工具与服务', 'Tools and services'), cite([p.date, p.tool, tr(p.change)].join(' · '), p.url)),
@@ -1495,6 +1523,11 @@ input.oncompositionend = () => {
   render()
 }
 document.addEventListener('submit', (e) => {
+  if (e.target.matches('form.workload')) {
+    e.preventDefault()
+    updateEstimate(e.target, en)
+    return
+  }
   if (e.target.id !== 'budget-form') return
   e.preventDefault()
   const { unit, currency, op, amount } = Object.fromEntries(new FormData(e.target))
@@ -1503,6 +1536,13 @@ document.addEventListener('submit', (e) => {
   filters.budget = [key]
   push()
   render()
+})
+document.addEventListener('input', (e) => {
+  const form = e.target.closest('form.workload')
+  if (form) updateEstimate(form, en, e.target.name)
+})
+document.addEventListener('reset', (e) => {
+  if (e.target.matches('form.workload')) queueMicrotask(() => updateEstimate(e.target, en))
 })
 document.onchange = (e) => {
   if (popup === 'edition-diff' && ['version-A', 'version-B'].includes(e.target.id)) {
@@ -1525,10 +1565,15 @@ document.onchange = (e) => {
   }
 }
 document.addEventListener('click', async (e) => {
+  if (e.target.closest('a[data-help-doc]') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    try {
+      sessionStorage.setItem('be-help-from', location.hash)
+    } catch {}
+  }
   if (e.target.closest('a')) return
   const el = e.target.closest('[data-a]') || e.target.closest('article')?.querySelector('[data-a=detail]')
   document.querySelectorAll('details[open]').forEach((d) => {
-    if (!d.contains(e.target) && !d.classList.contains('guide')) d.open = false
+    if (!d.contains(e.target) && !d.matches('.guide, .planner')) d.open = false
   })
   if (!el) {
     if (e.target === modal) {
@@ -1590,6 +1635,11 @@ document.addEventListener('click', async (e) => {
     case 'org-role':
       roleChoice = roleChoice === v ? '' : v
       break
+    case 'focus-search':
+      close()
+      input.focus()
+      input.select()
+      return
     case 'feedback':
       popup = 'feedback'
       localFeedback = undefined
@@ -1835,7 +1885,19 @@ window.onpopstate = () => {
 }
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') document.querySelectorAll('details[open]').forEach((d) => (d.open = false))
-  if (e.key === '/' && !modal.open && e.target !== input) {
+  if (
+    e.key === '?' &&
+    !e.altKey &&
+    !e.metaKey &&
+    !e.ctrlKey &&
+    !modal.open &&
+    !e.target.matches('input, textarea, select, [contenteditable]')
+  ) {
+    e.preventDefault()
+    popup = 'quickstart'
+    dialog()
+  }
+  if (e.key === '/' && !modal.open && !e.target.matches('input, textarea, select, [contenteditable]')) {
     e.preventDefault()
     input.focus()
   }

@@ -23,7 +23,9 @@ describe('有来源的使用条件', () => {
       for (const doc of ['license', 'runtime', 'price']) {
         const filters = { country: [code], targetType: ['bench'], documented: [doc] }
         const candidates = ids('', { filters: { country: [code], targetType: ['bench'] } })
-        const documented = candidates.filter((k) => byId.get(k).paths.some((p) => p[doc]))
+        const documented = candidates.filter((k) =>
+          byId.get(k).paths.some((p) => p[doc] && (doc !== 'license' || p.license.policy !== 'unverified')),
+        )
         expect(ids('', { filters })).toEqual(documented)
       }
     expect(hard('中国团队有运行或判分说明')).toEqual({ country: ['CN'], documented: ['runtime'] })

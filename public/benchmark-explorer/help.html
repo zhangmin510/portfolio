@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Benchmark Explorer 使用帮助。按任务找到基准、核对分区和许可、估算费用并分享候选。Learn how to choose and compare benchmarks."
+    />
+    <title>使用帮助 · Benchmark Explorer</title>
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./help.css?v=1216r4" />
+    <script type="module" src="./help.js?v=1216r4"></script>
+  </head>
+  <body>
+    <a id="skip" href="#articles">跳到正文</a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="./"
+          ><img src="./logo.svg" alt="" width="31" height="31" />Benchmark Explorer</a
+        >
+        <div class="tools">
+          <a class="back" href="./">返回目录</a><button id="lang" type="button">English</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <h1 id="title">使用帮助</h1>
+          <p id="intro"></p>
+        </div>
+        <div class="doc-tools">
+          <button id="save" type="button"></button><button id="print" type="button"></button>
+        </div>
+      </section>
+      <div class="layout">
+        <div class="sidebar">
+          <label class="search"
+            ><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+              <circle cx="10" cy="10" r="7" />
+              <path d="M15 15l6 6" /></svg
+            ><input id="filter" type="search" maxlength="75" autocomplete="off" placeholder="搜索帮助"
+          /></label>
+          <nav id="toc"></nav>
+        </div>
+        <div id="articles" tabindex="-1">
+          <noscript
+            >请启用 JavaScript 查看交互目录和帮助。Enable JavaScript to read the interactive guide.</noscript
+          >
+          <div id="matches" role="status"></div>
+          <div id="first"></div>
+          <div id="content"></div>
+          <div class="end"><a class="back" href="./"></a><a href="#title" id="top"></a></div>
+        </div>
+      </div>
+    </main>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

@@ -13,6 +13,7 @@ export function snapshot(r, versions = []) {
         r.partitionUrl,
         r.versionUrl,
         ...(r.maintenanceScope ? [r.maintenanceScope, r.maintenance, r.maintenanceUrl] : []),
+        ...(r.inspection ? [r.inspection.kind, r.inspection.note, r.inspection.url, r.inspection.extra] : []),
         ...(r.toolHistory?.length ? [r.toolHistory] : []),
       ]),
       access: JSON.stringify([

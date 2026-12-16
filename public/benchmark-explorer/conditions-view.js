@@ -1,4 +1,6 @@
 import {
+  evidenceFields,
+  volumeLabel,
   conditionKeys,
   conditionOptions,
   needsPath,
@@ -9,6 +11,7 @@ import {
   currencies,
   relatedConditions,
 } from './conditions.js'
+import { planner } from './planner.js'
 
 export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
   const source = (u) => out(u, t('依据', 'Source'))
@@ -22,15 +25,57 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
   const rights = (v) => tr(conditionOptions.license[v.policy]) + ' · ' + v.name
   const describe = (p, key) => {
     if (key === 'license') return rights(p.license)
+    if (key === 'volume') return volumeLabel(p.volume, t(false, true))
+    if (key === 'repository') return p.repository.repo + ' · ' + p.repository.name
     if (key === 'price') return cost(p.price)
     return p.runtime.flags.map((k) => tr(conditionOptions.runtime[k])).join(' · ')
   }
-  const evidenceKeys = (p) => ['license', 'runtime', 'price'].filter((k) => p[k])
-  const labelFor = (k) => tr(label[k === 'price' ? 'pricing' : k])
-  function pathPanel(r, matching = []) {
+  const evidenceKeys = (p) => evidenceFields.filter((k) => p[k])
+  const labelFor = (k) =>
+    k === 'volume'
+      ? t('工作量依据', 'Workload')
+      : k === 'repository'
+        ? t('仓库许可', 'Repository license')
+        : tr(label[k === 'price' ? 'pricing' : k])
+  function pathPanel(r, matching = [], interactive = false) {
+    const firstRuntime = r.paths.findIndex((p) => p.runtime && !p.price?.historical)
+    const missingTerms = !r.paths.some((p) => p.license)
+    const setup = r.paths.some((p) => p.price?.unit === 'dataset')
+    const quoted = r.paths.some(
+      (p) =>
+        p.price &&
+        !p.price.historical &&
+        p.price.unit !== 'dataset' &&
+        ['lt', 'lte', 'eq'].includes(p.price.op),
+    )
+    const gaps = []
+    if (missingTerms)
+      gaps.push(
+        t(
+          '题集许可未核实。下载或使用前请向发布方确认适用条款。',
+          'Dataset terms are unverified. Check the intended use with the publisher before downloading or using the material.',
+        ),
+      )
+    if (!quoted)
+      gaps.push(
+        setup
+          ? t(
+              '数据获取条件已列出。运行、算力和判分费用需另核。',
+              'Data access is documented. Check execution, compute and grading charges separately.',
+            )
+          : r.paths.some((p) => p.price)
+            ? t(
+                '下列费用仅供参考，当前运行报价未核实。',
+                'The cost examples are for reference. Current execution rates are unverified.',
+              )
+            : t(
+                '公开运行费用未核实。可使用自己的单价估算。',
+                'Public execution rates are unverified. You can estimate using your own rates.',
+              ),
+      )
     return r.paths
       .map(
-        (p) => `<div class="usage-path ${matching.includes(p) ? 'path-match' : ''}">
+        (p, index) => `<div class="usage-path ${matching.includes(p) ? 'path-match' : ''}">
       <div class="path-head"><b>${h(tr(p.scope))}</b><small>${matching.includes(p) ? t('符合所选条件 · ', 'Matches · ') : ''}${t('核对', 'Checked')} ${h(p.checked)}</small></div>
       ${evidenceKeys(p)
         .map(
@@ -38,6 +83,8 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
       <div><strong>${h(describe(p, k))}</strong><p>${note(p[k])}</p></div></div>`,
         )
         .join('')}
+      ${index === firstRuntime && gaps.length ? `<p class="no-quote">${gaps.join(' ')}</p>` : ''}
+      ${interactive && (p.volume || (index === 0 && !r.paths.some((v) => v.volume))) ? planner({ h, t, tr }, p) : ''}
     </div>`,
       )
       .join('')

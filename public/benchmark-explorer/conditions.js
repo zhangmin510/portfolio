@@ -14,6 +14,8 @@ export const conditionOptions = {
     license: ['有许可资料', 'Data terms listed'],
     runtime: ['有运行或判分说明', 'Runtime or grading notes'],
     price: ['有费用依据', 'Charges or estimates'],
+    volume: ['有工作量依据', 'Workload documented'],
+    repository: ['有仓库许可', 'Repository terms listed'],
   },
   license: {
     commercial: ['允许商业评测（有条件）', 'Commercial evaluation with terms'],
@@ -22,9 +24,13 @@ export const conditionOptions = {
     mixed: ['分项授权或条款有差异', 'Mixed terms or exclusions'],
     declared: ['仅有数据卡标注', 'Data card declaration only'],
     upstream: ['需另查上游许可', 'Upstream terms to check'],
+    unverified: ['数据许可未核实', 'Dataset terms unverified'],
   },
   runtime: {
     rules: ['无需模型裁判', 'No model judge needed'],
+    api: ['外部 API 使用说明', 'External API instructions'],
+    simulation: ['仿真环境', 'Simulation'],
+    format: ['输入输出格式', 'Input or output format'],
     judge: ['模型裁判', 'Model judge'],
     cpuScore: ['评分器可用 CPU', 'Scorer runs on CPU'],
     cpu: ['有纯 CPU 评测流程', 'CPU-only evaluation route'],
@@ -39,7 +45,8 @@ export const conditionOptions = {
   },
   pricing: {
     limit: ['有明确费用或上限', 'Published charge or ceiling'],
-    estimate: ['示例或估算', 'Example or estimate'],
+    estimate: ['历史样例或估算', 'Historical examples or estimates'],
+    historical: ['仅历史记录', 'Historical records'],
   },
 }
 export const costUnits = {
@@ -50,12 +57,75 @@ export const costUnits = {
   request: ['每次请求', 'Per request'],
   sentences: ['每 100 句', 'Per 100 sentences'],
   submission: ['每次送评', 'Per submission'],
+  rollout: ['每篇论文的单次复现', 'Per paper attempt'],
+  model: ['每个被测模型', 'Per model'],
+  paper: ['每份论文复现判分', 'Per paper graded'],
+  report: ['每份报告判分', 'Per report graded'],
+  example: ['每个任务样例', 'Per example'],
+  conversation: ['每轮对话任务', 'Per conversation'],
+  attempt: ['每次尝试', 'Per attempt'],
+  sample: ['整批抽样', 'Sample batch'],
+}
+export const workloadUnits = {
+  item: ['条', 'items'],
+  dialogue: ['组对话', 'dialogues'],
+  episode: ['回合', 'episodes'],
+  hour: ['小时', 'hours'],
+  image: ['张图像', 'images'],
+  document: ['篇文档', 'documents'],
+  pair: ['对', 'pairs'],
+  group: ['组', 'groups'],
+  sequence: ['条序列', 'sequences'],
+  scene: ['个场景', 'scenes'],
+  route: ['条路线', 'routes'],
+  dataset: ['个数据集', 'datasets'],
+  subject: ['名参与者', 'participants'],
+  entity: ['个实体', 'entities'],
+  template: ['个模板', 'templates'],
+  step: ['步交互', 'interaction steps'],
+  trial: ['次试验', 'trials'],
+  stereo: ['组双目帧', 'stereo frames'],
+  category: ['个类别', 'classes'],
+  clip: ['段音视频', 'clips'],
+  talk: ['场演讲', 'talks'],
+  track: ['首曲目', 'tracks'],
+  file: ['个文件', 'files'],
+  task: ['个任务', 'tasks'],
+  page: ['页', 'pages'],
+  model: ['个模型', 'models'],
+  token: ['个词元', 'tokens'],
+  paper: ['篇论文', 'papers'],
+  language: ['种语言', 'languages'],
+  report: ['篇报告', 'reports'],
+  request: ['次请求', 'requests'],
+}
+export const inspectionKinds = {
+  files: ['文件核对', 'Files checked'],
+  conflict: ['数据或程序差异', 'Data or code mismatch'],
+  access: ['分发渠道核对', 'Distribution checked'],
+  service: ['在线服务核对', 'Service checked'],
+  time: ['时效提醒', 'Time-sensitive'],
+  errata: ['勘误与争议', 'Errata and disputes'],
+}
+export const evidenceFields = ['license', 'repository', 'runtime', 'volume', 'price']
+export const hasEvidence = (p, key) =>
+  Object.hasOwn(conditionOptions.documented, key) &&
+  Boolean(p[key]) &&
+  !(key === 'license' && p.license.policy === 'unverified')
+export function volumeLabel(volume, en = false) {
+  return (
+    volume.count.toLocaleString(en ? 'en-US' : 'zh-CN', { maximumFractionDigits: 4 }) +
+    ' ' +
+    workloadUnits[volume.unit][+en]
+  )
 }
 const comparators = { lt: '<', lte: '≤', eq: '=', estimate: '≈' }
 const licenseNames = [
   'CC0 1.0',
   'MIT',
   'Apache 2.0',
+  'BSD-3-Clause',
+  'CC BY-NC-SA 3.0',
   'GPL 3.0',
   'GPL-2.0',
   'CC BY 4.0',
@@ -85,10 +155,16 @@ const normalizeLicense = (s) => {
         .replace(/(?<=\d)0$/, '') === key,
   )
 }
-const licenseName = (p) => p.license && normalizeLicense(p.license.name)
+const licenseName = (p) => hasEvidence(p, 'license') && normalizeLicense(p.license.name)
 export const conditionKeys = Object.keys(conditionLabels)
-export function costLabel({ unit, currency, amount, op }, en = false) {
-  return [costUnits[unit][+en], comparators[op], currency === 'any' ? '' : currency, amount]
+export function costLabel({ unit, currency, amount, op, high }, en = false) {
+  const name = unit === 'unspecified' ? (en ? 'Unit undisclosed' : '计费单位未披露') : costUnits[unit][+en]
+  return [
+    name,
+    op === 'range' ? '≈' : comparators[op],
+    currency === 'any' ? '' : currency,
+    op === 'range' ? amount + '–' + high : amount,
+  ]
     .filter((x) => x !== '')
     .join(' ')
 }
@@ -118,15 +194,20 @@ export function fitsBudget(price, token) {
   if (cap.currency !== price.currency && !(price.amount === 0 && price.currency === 'any')) return false
   return price.amount < cap.amount || (price.amount === cap.amount && (cap.op === 'lte' || price.op === 'lt'))
 }
-const pricingType = (price) => (price.historical || price.op === 'estimate' ? 'estimate' : 'limit')
+const pricingTypes = (price) =>
+  price.historical
+    ? ['estimate', 'historical']
+    : ['estimate', 'range'].includes(price.op)
+      ? ['estimate']
+      : ['limit']
 export function usageFacets(r) {
   const values = (fn) => [...new Set((r.paths || []).flatMap(fn).filter(Boolean))]
   return {
-    documented: values((p) => Object.keys(conditionOptions.documented).filter((k) => p[k])),
+    documented: values((p) => Object.keys(conditionOptions.documented).filter((k) => hasEvidence(p, k))),
     license: values((p) => p.license?.policy),
     licenseName: values(licenseName),
     runtime: values((p) => p.runtime?.flags || []),
-    pricing: values((p) => p.price && pricingType(p.price)),
+    pricing: values((p) => p.price && pricingTypes(p.price)),
   }
 }
 export function needsPath(f) {
@@ -134,15 +215,12 @@ export function needsPath(f) {
 }
 function pathMatch(r, p, f) {
   if (f.pending?.length) return false
-  if (
-    f.documented?.length &&
-    !f.documented.some((k) => Object.hasOwn(conditionOptions.documented, k) && p[k])
-  )
-    return false
+  if (f.documented?.length && !f.documented.some((k) => hasEvidence(p, k))) return false
   if (f.licenseName?.length && !f.licenseName.includes(licenseName(p))) return false
   if (f.license?.length && !f.license.includes(p.license?.policy)) return false
   if (f.runtime?.some((flag) => !p.runtime?.flags.includes(flag))) return false
-  if (f.pricing?.length && (!p.price || !f.pricing.includes(pricingType(p.price)))) return false
+  if (f.pricing?.length && (!p.price || !pricingTypes(p.price).some((k) => f.pricing.includes(k))))
+    return false
   if (f.budget?.some((token) => !fitsBudget(p.price, token))) return false
   if (f.access?.some((k) => !p.access.includes(k))) return false
   if (f.available?.length && !p.rows.some((i) => f.available.every((k) => r.availability[i]?.[k] === 'open')))
@@ -267,6 +345,27 @@ export function parseConditions(input, hard, pref) {
     },
   )
   consume(
+    /(?:题集|数据集?)?(?:许可|授权)(?:尚未|未|待)(?:核实|确认|复核|明确|核对)|\b(?:unverified|unconfirmed|unclear) (?:data(?:set)? )?(?:licen[cs]es?|terms)\b|\b(?:data(?:set)? )?(?:licen[cs]es?|terms) (?:unverified|unconfirmed|unclear)\b/gi,
+    'license',
+    'unverified',
+  )
+  consume(
+    /(?:历史|过往)(?:开销|成本|费用)(?:样例|示例|记录|估算)?|\bhistorical (?:costs?|prices?|pricing)\b/gi,
+    'pricing',
+    'historical',
+  )
+  consume(/费用(?:示例|样例)|\b(?:cost examples?|cost estimates?)\b/gi, 'pricing', 'estimate')
+  consume(
+    /(?:有|已披露|已公开|提供)(?:评测)?工作量(?:说明|依据|资料|数据)?|(?:documented|published) workload\b/gi,
+    'documented',
+    'volume',
+  )
+  consume(
+    /(?:有|已披露|已公开|提供)(?:代码|仓库)许可(?:说明|资料|依据)?|(?:documented|published) (?:repository|code) licen[cs]es?\b/gi,
+    'documented',
+    'repository',
+  )
+  consume(
     /(?:有|已披露|已公开|提供)(?:数据)?(?:许可|授权)(?:说明|信息|条款|资料|依据)|(?:documented|published) (?:data )?(?:licen[cs]es?|terms)\b/gi,
     'documented',
     'license',
@@ -277,12 +376,12 @@ export function parseConditions(input, hard, pref) {
     'runtime',
   )
   consume(
-    /(?:有|已披露|提供)(?:费用|价格|成本)(?:说明|信息|资料|依据|估算)|(?:documented|published) (?:costs?|prices?|charges?|pricing)\b/gi,
+    /(?:有|已披露|提供)(?:评测|运行)?(?:费用|价格|成本)(?:说明|信息|资料|依据|估算)|(?:documented|published) (?:costs?|prices?|charges?|pricing)\b/gi,
     'documented',
     'price',
   )
   consume(
-    /(?:CC[ -]?BY(?:[ -]?(?:NC|ND|SA)){0,2}[ -]?[34](?:\.0)?|CC[ -]?0(?:[ -]?1\.0)?|(?:Apache|GPL)[ -]?v?[23](?:\.0)?|ODC-BY|C-UDA|OpenRAIL|(?<![a-z0-9])MIT(?![a-z0-9]| university| team| researchers?))/gi,
+    /(?:CC[ -]?BY(?:[ -]?(?:NC|ND|SA)){0,2}[ -]?[34](?:\.0)?|CC[ -]?0(?:[ -]?1\.0)?|(?:Apache|GPL)[ -]?v?[23](?:\.0)?|BSD[ -]?3[ -]?Clause|ODC-BY|C-UDA|OpenRAIL|(?<![a-z0-9])MIT(?![a-z0-9]| university| team| researchers?))/gi,
     'licenseName',
     (s) => normalizeLicense(s) || s,
   )

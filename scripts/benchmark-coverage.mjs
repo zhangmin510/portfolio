@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Report the current catalogue and two frozen review cohorts. Only reads public metadata.
+// Report the current catalogue and frozen review cohorts. Only reads public metadata.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join, resolve } from 'node:path'
@@ -26,7 +26,13 @@ import {
   accessLevels,
   resourceTypes,
 } from '../public/benchmark-explorer/facets.js'
-import { conditionOptions, costLabel } from '../public/benchmark-explorer/conditions.js'
+import {
+  conditionOptions,
+  costLabel,
+  inspectionKinds,
+  volumeLabel,
+  hasEvidence,
+} from '../public/benchmark-explorer/conditions.js'
 import reviewSnapshot from '../public/benchmark-explorer/review.js'
 import { completeness } from './benchmark-acceptance.mjs'
 
@@ -72,6 +78,42 @@ const followUpMaintenance = `
 `
   .trim()
   .split(/\s+/)
+// Freeze the remaining 175 usage gaps and the 40 open maintenance cases before the latest round.
+const usageCohort = `
+  ccbench native-chinese-reader chid cmrc2018 dureader-retrieval qmsum dialogsum chinese-simpleqa
+  halueval chef flames cold c-safeqa cfinbench mmstar illusionbench
+  omnibench wenetspeech geoqa unigeo codereval codeapex codeif sesql
+  toolbench crud-rag chaystack vlabench dexart robomind t2i-compbench hps-v2
+  imgedit crosswoz cgodial charactereval logiqa chlogic mucgec fcgec
+  vizwiz medqa afriqa masakhanews tau2-bench ragtruth bbq bfcl
+  hellaswag piqa winogrande socialiqa quarel abduction winogender boolq
+  coqa quac qasper spider sparc cosql scifact freshqa
+  quality locomo booksum summ-eval billsum paws swag cola
+  toxigen bold crows-pairs winobias wildguard minif2f proofnet mathqa
+  mbpp tooltalk touchdown clevr gqa nlvr2 nocaps winoground
+  egoschema tvqa partiprompts speechcommands pubmedqa medmentions casehold contractnli
+  convfinqa financebench taskmaster arc-prize terminal-bench proofwriter entailmentbank codah
+  holisticbias gaia truthfulqa fgvc-aircraft sintel eth3d nusax masakhapos
+  carla tabarena germanquad narrativeqa pg19 deepmind-mathematics deepmind-lab alchemy
+  melting-pot clrs docvqa infographicvqa oxford-pets flowers102 oxford5k paris6k
+  voxceleb vggsound lrs2 cifar10 cityscapes davis vot mpii-pose
+  motchallenge tum-rgbd flyingchairs sceneflow bonn-rgbd div2k korquad jdocqa
+  viquad vinewsqa phoner nadi hatexplain afrisenti norquad polemo
+  fquad assin ecthr webnlg sick xsum newsqa fever
+  feverous lambada clotho musdb mustc tedlium uzh-fpv calvin
+  babyai ale fashion-mnist gtsrb drive-retina camelyon kvasir-seg
+`
+  .trim()
+  .split(/\s+/)
+const inspectionCohort = `
+  browsecomp-zh mmbench webwalkerqa followbench halueval seed-bench q-bench illusionbench
+  video-bench wenetspeech codereval codeapex toolbench vlabench hellaswag qasc
+  freshqa locomo longmemeval summ-eval multi-news dnli toxicity-prompts math
+  concode touchdown casehold financebench entailmentbank ambigqa kmmlu wikilingua
+  germanquad pgm vggsound vinewsqa norquad fquad piaf mustc
+`
+  .trim()
+  .split(/\s+/)
 const rowsFor = (ids) =>
   ids.map((id) => {
     const row = byId.get(id)
@@ -91,9 +133,30 @@ export function reviewCounts(items) {
     projects: items.length,
     accessGroups: distribution(items, accessGroup),
     withUsagePath: items.filter((r) => r.paths.length).length,
-    withDataTerms: items.filter((r) => r.license.length).length,
+    withDataTerms: items.filter((r) => r.documented.includes('license')).length,
+    withTermsReview: items.filter((r) => r.paths.some((p) => p.license)).length,
+    unconfirmedTerms: items.filter(
+      (r) => r.license.includes('unverified') && !r.documented.includes('license'),
+    ).length,
+    withRepositoryTerms: items.filter((r) => r.documented.includes('repository')).length,
+    withAnyTerms: items.filter((r) => r.documented.some((k) => ['license', 'repository'].includes(k))).length,
+    withWorkload: items.filter((r) => r.documented.includes('volume')).length,
+    withInspection: items.filter((r) => r.inspection).length,
+    inspectionTypes: distribution(
+      items.filter((r) => r.inspection),
+      (r) => r.inspection.kind,
+    ),
     withRuntime: items.filter((r) => r.runtime.length).length,
     withCost: items.filter((r) => r.pricing.length).length,
+    withCurrentChargeOrLimit: items.filter((r) => r.pricing.includes('limit')).length,
+    withEstimatedOrHistoricalCost: items.filter((r) => r.pricing.includes('estimate')).length,
+    withHistoricalCost: items.filter((r) => r.paths.some((p) => p.price?.historical)).length,
+    withFreeDataAccess: items.filter((r) =>
+      r.paths.some(
+        (p) =>
+          p.price?.unit === 'dataset' && !p.price.historical && p.price.op === 'eq' && p.price.amount === 0,
+      ),
+    ).length,
     licenseTypes: distribution(
       items.flatMap((r) => r.license),
       (x) => x,
@@ -139,12 +202,16 @@ export function coverage() {
     all: projects,
     initialAccess: rowsFor(accessGaps),
     initialMaintenance: rowsFor(originalGaps),
+    usageAudit: rowsFor(usageCohort),
+    maintenanceAudit: rowsFor(inspectionCohort),
     followUpAccess: rowsFor(followUpAccess),
     followUpMaintenance: rowsFor(followUpMaintenance),
   }
   for (const code of regionsOfInterest) {
     const publishedHere = (r) => r.country.includes(code)
     cohorts[code] = projects.filter(publishedHere)
+    cohorts['usageAudit' + code] = cohorts.usageAudit.filter(publishedHere)
+    cohorts['maintenanceAudit' + code] = cohorts.maintenanceAudit.filter(publishedHere)
     cohorts['followUp' + code] = cohorts.followUpMaintenance.filter(publishedHere)
   }
   return {
@@ -209,6 +276,59 @@ function projectRow(r) {
       .join('\n'),
     维护说明: cn(r.maintenance),
     维护出处: r.maintenanceUrl,
+    专项复核: cn(inspectionKinds[r.inspection?.kind]),
+    复核说明: cn(r.inspection?.note),
+    Inspection: r.inspection?.note[1],
+    复核来源: r.inspection?.url,
+    交叉核对: r.inspection?.extra,
+    专项复核日: r.inspection?.checked,
+    使用资料: labels(r.documented, conditionOptions.documented),
+    数据条款或声明可查: r.documented.includes('license') ? '是' : '否',
+    数据许可说明: r.paths
+      .filter((p) => p.license)
+      .map((p) =>
+        [
+          cn(p.scope),
+          cn(conditionOptions.license[p.license.policy]),
+          p.license.name,
+          cn(p.license.note),
+          p.license.url,
+          p.license.extra,
+          p.license.terms,
+        ]
+          .filter(Boolean)
+          .join(' · '),
+      )
+      .join('\n'),
+    仓库条款: r.paths
+      .filter((p) => p.repository)
+      .map((p) => p.repository.repo + ' · ' + p.repository.name + ' · ' + p.repository.url)
+      .join('\n'),
+    运行与判分依据: r.paths
+      .filter((p) => p.runtime)
+      .map((p) => cn(p.scope) + ' · ' + cn(p.runtime.note) + ' · ' + p.runtime.url)
+      .join('\n'),
+    工作量与来源: r.paths
+      .filter((p) => p.volume)
+      .map(
+        (p) => cn(p.scope) + ' · ' + volumeLabel(p.volume) + ' · ' + cn(p.volume.note) + ' · ' + p.volume.url,
+      )
+      .join('\n'),
+    费用与来源:
+      r.paths
+        .filter((p) => p.price)
+        .map(
+          (p) =>
+            cn(p.scope) +
+            ' · ' +
+            (p.price.historical ? '历史记录 · ' : '') +
+            costLabel(p.price) +
+            ' · ' +
+            cn(p.price.note) +
+            ' · ' +
+            p.price.url,
+        )
+        .join('\n') || '未核实',
     补充依据: (r.references || []).map((x) => [cn(x.label), x.url].join(' · ')).join('\n'),
     实质更新: r.updated || '未披露',
     变更内容: cn(r.change),
@@ -273,6 +393,17 @@ function usageRows(r) {
     许可说明: cn(p.license?.note),
     Terms: p.license?.note[1],
     许可依据: urls(p.license),
+    许可资料已披露: hasEvidence(p, 'license') ? '是' : '否',
+    仓库: p.repository?.repo,
+    仓库许可: p.repository?.name,
+    仓库说明: cn(p.repository?.note),
+    Repository: p.repository?.note[1],
+    仓库依据: urls(p.repository),
+    工作量: p.volume?.count,
+    工作量单位: p.volume?.unit,
+    工作量说明: cn(p.volume?.note),
+    Workload: p.volume?.note[1],
+    工作量依据: urls(p.volume),
     运行条件: labels(p.runtime?.flags || [], conditionOptions.runtime),
     环境说明: cn(p.runtime?.note),
     Runtime: p.runtime?.note[1],
@@ -315,12 +446,22 @@ function csv(rows) {
 function exportCSV(dir, summary) {
   const jobs = [
     ['基准证据', projects.map(projectRow)],
+    ['使用资料补录', rowsFor(usageCohort).map(projectRow)],
+    ['题集许可待核实', projects.filter((r) => !r.documented.includes('license')).map(projectRow)],
+    ['费用依据', projects.filter((r) => r.documented.includes('price')).map(projectRow)],
+    ['维护专项复核', rowsFor(inspectionCohort).map(projectRow)],
+    [
+      '专项未决',
+      rowsFor(inspectionCohort)
+        .filter((r) => r.proof.includes('unresolved'))
+        .map(projectRow),
+    ],
     ['使用条件复核', rowsFor(accessGaps).map(projectRow)],
     ['维护状态复核', rowsFor(originalGaps).map(projectRow)],
-    ['本轮使用条件', rowsFor(followUpAccess).map(projectRow)],
-    ['本轮维护复核', rowsFor(followUpMaintenance).map(projectRow)],
+    ['前轮使用条件', rowsFor(followUpAccess).map(projectRow)],
+    ['前轮维护复核', rowsFor(followUpMaintenance).map(projectRow)],
     [
-      '本轮待复核',
+      '前轮189项中待复核',
       rowsFor(followUpMaintenance)
         .filter((r) => r.proof.includes('unresolved'))
         .map(projectRow),

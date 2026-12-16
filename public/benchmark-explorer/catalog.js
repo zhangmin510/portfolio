@@ -1,6 +1,7 @@
 import { actorParser, reportMatch, requiresReport } from './actors.js'
 import splits from './split-access.js'
 import paths from './paths.js'
+import inspections from './inspections.js'
 import {
   conditionKeys,
   isPreference,
@@ -272,6 +273,7 @@ export const records = [
       ...update,
       ...(update ? { reviewedOn: '2026-12-15' } : {}),
       ...additions,
+      ...inspections[base.id],
       ...correction,
       links: { ...base.links, ...update?.links, ...additions?.links, ...correction?.links },
     }

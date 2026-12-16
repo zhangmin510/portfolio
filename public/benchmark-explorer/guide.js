@@ -1,0 +1,257 @@
+// Single source for the quick guide, standalone help and downloadable handbook.
+export const steps = [
+  [
+    ['描述要评分的输出', 'Describe what you will score'],
+    [
+      '输入任务、语言和必须满足的条件。检查搜索框下方的标签，点掉识别有误的条件。',
+      'Enter a task, language and requirements. Check the chips under the search bar and remove incorrect conditions.',
+    ],
+  ],
+  [
+    ['打开条目，核对分区和门槛', 'Check the split and requirements'],
+    [
+      '先看输入、输出与局限，再核对答案、许可、运行方式和费用。点来源可查看原文。',
+      'Review inputs, outputs and limitations. Check labels, licenses, setup and costs. Follow source links to verify details.',
+    ],
+  ],
+  [
+    ['留下能解释的候选清单', 'Keep a shortlist you can explain'],
+    [
+      '加入 2–4 项对比，核对维护与采用证据。可分享链接，或导出带出处的 Markdown。',
+      'Compare 2–4 entries, including maintenance and reported use. Share a link or export Markdown with sources.',
+    ],
+  ],
+]
+export const examples = [
+  {
+    q: ['中文离线重排', 'Offline Chinese reranking'],
+    id: 't2reranking',
+    hint: ['核对 T2Reranking 的输入与离线条件', 'Check T2Reranking inputs and offline use'],
+  },
+  {
+    q: ['美国政府报告摘要', 'Summarizing U.S. government reports'],
+    id: 'govreport',
+    hint: ['找到 LongBench 中的 GovReport', 'Find GovReport in LongBench'],
+  },
+  {
+    q: ['通义 DeepResearch', 'Tongyi DeepResearch'],
+    id: 'browsecomp-zh',
+    hint: ['从采用方反查评测记录', 'Find reported use by a model team'],
+  },
+]
+const part = (id, title, paragraphs, links = []) => ({ id, title, paragraphs, links })
+export const topics = [
+  part(
+    'start',
+    ['用一次检索完成选型', 'Make your first selection'],
+    [
+      [
+        '先写清手上有什么、希望系统交付什么。已有一批候选段落，想比较排序器，试搜“中文离线重排”。打开 T2Reranking，确认能准备候选和相关性标注。',
+        'Start with your inputs and desired output. If you already have candidate passages, try “Offline Chinese reranking”. Open T2Reranking and confirm you can supply candidates and relevance labels.',
+      ],
+      [
+        '如果只有自有查询和前十个 URL，先准备相关性标注，或确认能接受另一套固定语料。联网回答的正确率无法直接说明排序质量。',
+        'For your own queries and top ten URLs, gather relevance judgments or decide if a fixed corpus works. Answer accuracy alone cannot establish ranking quality.',
+      ],
+      [
+        '需要多步查证时，试用 BrowseComp-ZH。若要从多个来源汇总名单，打开 WideSearch，确认要比整张表还是单元格。打开条目后可直接前往数据、代码、论文或原榜。',
+        'For multi-step fact finding, try BrowseComp-ZH. For lists assembled from many sources, inspect WideSearch and choose whole-table or cell scoring. Follow links from each entry to the data, code, paper or board.',
+      ],
+    ],
+    [
+      ['item=t2reranking', 'T2Reranking', 'T2Reranking'],
+      ['item=browsecomp-zh', 'BrowseComp-ZH', 'BrowseComp-ZH'],
+      ['item=widesearch', 'WideSearch', 'WideSearch'],
+    ],
+  ),
+  part(
+    'filters',
+    ['区分发布地区、语言和场景', 'Separate publisher, language and setting'],
+    [
+      [
+        '发布地区看署名团队。评测语言看任务用什么语言。场景地区看任务依赖哪里的知识、制度或互联网。切换 English 或中文后，当前查询和候选仍保留。',
+        'Publisher region follows the credited team. Language describes the task. Task region records the local knowledge, institutions or web in scope. Changing the interface language keeps your query and candidates.',
+      ],
+      [
+        '要找美国政府报告摘要，按场景或主题搜索。GovReport 采用美国材料，收录它的 LongBench 套件由中国团队发布。若同时限定美国发布方，就可能排除它。',
+        'For U.S. government report summarization, search by setting or task. GovReport uses U.S. material. Its LongBench suite was published by a team in China. Requiring a U.S. publisher can exclude this match.',
+      ],
+      [
+        '同组选中多个地区或语言通常满足其一即可。不同筛选组需要同时满足。“中英均有”单独要求两种分区。多项使用方式、运行限制和材料要求需要一并满足，核对具体条件时查看同一条使用路径。',
+        'Multiple regions or languages in one group normally match any selected value. Different groups must all match. “Both” requires Chinese and English splits. Selected access, runtime and material requirements must hold together. Inspect the matching usage path.',
+      ],
+      [
+        '从“专题”浏览中国、美国及其他地区。按“/”可定位搜索框。按“?”打开快速指引，按 Esc 关闭弹窗。手机上可以从右上角菜单进入。',
+        'Use Topics to browse China, the U.S. and other regions. Press / to focus search, ? for the quick guide and Esc to close a dialog. On mobile, use the top-right menu.',
+      ],
+    ],
+    [
+      ['topic=CN', '中国专题', 'China'],
+      ['topic=US', '美国专题', 'United States'],
+      ['item=govreport', 'GovReport', 'GovReport'],
+    ],
+  ),
+  part(
+    'access',
+    ['确定能否自测或离线运行', 'Check self-evaluation and offline access'],
+    [
+      [
+        '打开“更多筛选”，查找使用资料、运行与判分、许可或预算。在条目内逐行核对题目、参考答案、判分程序、送评和结果。验证集有答案时可以自评，隐藏答案的测试集仍可能需要官方送评。',
+        'Open Filters to find documentation, runtime, grading, licensing and budget options. Check questions, references, scoring code, submissions and results by split. A labeled validation set can support self-evaluation while a hidden test still requires official scoring.',
+      ],
+      [
+        '可自测的流程也可能依赖联网工具、模型裁判、容器或特定硬件。CPU 能运行判分器时，还要单独核对生成模型的算力。数据、代码和权重准备阶段也可能需要联网。',
+        'Self-evaluation can require web tools, model judges, containers or specific hardware. If a scorer runs on CPU, still check inference hardware. Setup may require downloading data, code or weights.',
+      ],
+      [
+        '只需正式分数时，优先查看送评状态与对应版本。MMBench 的官方在线评测已关闭，历史榜和本地分区仍可分别查阅。本站提供导航与资料核对，不接收模型或代跑评测。',
+        'For official scores, check submission status and the matching version first. MMBench closed online scoring. Historical results and local splits have separate entries. This directory offers guidance and links without accepting models or running evaluations.',
+      ],
+    ],
+    [
+      ['item=ceval', 'C-Eval 分区', 'C-Eval splits'],
+      ['item=mmbench', 'MMBench 在线与本地', 'MMBench online and local'],
+    ],
+  ),
+  part(
+    'licenses',
+    ['逐项核对许可', 'Check licensing by component'],
+    [
+      [
+        '数据许可适用于所列版本或分区。仓库许可仅描述对应仓库文件。另查原始文章、图片、音频、模型权重和外部服务条款。可下载、免费注册或使用开源代码都不能单独证明数据允许商用。',
+        'Data terms apply to the stated release or split. Repository terms describe the linked repository files. Check source media, weights and external services separately. Downloads, free registration or open-source code alone do not establish commercial rights to data.',
+      ],
+      [
+        '例如 SciFact 的原仓库分别说明声明标注、摘要库和代码的许可，托管数据卡另有标注。先确定实际使用的文件来源。看到“分项授权”或“数据许可未核实”时，打开所列出处，向权利人确认尚不明确的部分。',
+        'SciFact lists separate terms for claim annotations, abstracts and code, while a hosted card has a different declaration. Identify your files first. For mixed or unknown terms, open the source and confirm permission with the rights holder.',
+      ],
+      [
+        '“允许商业评测（有条件）”仍需履行署名、保留许可等义务。仅有数据卡标注、版本冲突或缺少证明的记录无法满足这个硬条件。',
+        'Conditional commercial use can carry attribution and notice obligations. A card tag alone, conflicting versions or missing evidence cannot satisfy this filter.',
+      ],
+    ],
+    [
+      ['item=scifact', 'SciFact 许可差异', 'SciFact terms'],
+      ['documented=repository', '有仓库许可的条目', 'Repository terms'],
+      ['tab=bench&targetType=bench&license=unverified', '许可待核实的基准', 'Unverified data terms'],
+    ],
+  ),
+  part(
+    'cost',
+    ['读懂费用和估算工作量', 'Read cost evidence and plan a run'],
+    [
+      [
+        '“工作量依据”注明题目数、图片数、对话回合或时长等单位。全库、测试分区与抽样规模有不同分母。只有来源明确披露收费、免费条件或费用样例时，才会出现费用记录。',
+        'Workload records give counts such as questions, images, episodes or hours. The full corpus, test split and sample can differ. A price appears only when a source documents a charge, a free condition or a cost example.',
+      ],
+      [
+        '在“数据许可、环境与费用”中展开“估算我的评测开销”。核对计量单位，选择币种，填写数量、重复次数与运行单价。改变单位后请重新填入数量和单价。判分费按同一单位填，一次性开销只加一次。选填项留空按零算。',
+        'Expand “Estimate my evaluation cost” under licensing, runtime and costs. Check the unit and currency, then enter quantity, repetitions and rates. Re-enter quantity and rates after changing units. Enter grading in the same unit. The one-time cost is added once, regardless of repetition count. Blank optional amounts count as zero.',
+      ],
+      [
+        '假设试跑 100 题，每题运行 0.02 美元、判分 0.01 美元，重复 3 次，另加 5 美元环境开销，合计 14 美元。这是计算示例。单价由你提供，关闭详情或切换界面可能清空输入。',
+        'For example, 100 questions × 3 repetitions × (USD 0.02 to run + USD 0.01 to grade) + USD 5 setup totals USD 14. These are illustrative rates. Closing details or changing the interface can clear your inputs.',
+      ],
+      [
+        '例如 GAOKAO-Bench 的人民币样例只包含第三方抽取的 143 条原始请求。费用按该行模型和请求数计算。核对计量单位、样本与模型后，再决定是否适合用来估算自己的任务。',
+        'For example, the GAOKAO-Bench cost in CNY covers 143 original requests sampled by a third party. Check the model, units and sample before applying a rate to your workload.',
+      ],
+      [
+        '预算上限只匹配币种与单位一致的已披露费用或明确上限。免费获取数据仅适用于“数据获取”。历史实验、估算、计费单位未披露和用户输入均不参与硬预算筛选，也不会自动换汇。',
+        'Spending limits require a documented charge or ceiling in the same unit and currency. Free data applies to access alone. Historical runs, estimates, unspecified units and user entries do not qualify. There is no exchange-rate conversion.',
+      ],
+    ],
+    [
+      ['item=deepresearch-bench', '查看报告判分示例', 'Report grading example'],
+      ['documented=volume', '查看工作量依据', 'Documented workload'],
+      ['documented=price', '查看公开费用依据', 'Cost sources'],
+      ['item=gaokao-bench', '查看人民币计费样例', 'See a CNY example'],
+    ],
+  ),
+  part(
+    'maintenance',
+    ['判断维护和采用证据', 'Interpret maintenance and reported use'],
+    [
+      [
+        '“固定分区”说明可以按给出的资料定位该分区。“待复核”可能涉及冲突、失效入口或过期计划。先看结论范围，再看专项复核日期与来源。原分发撤下或服务关闭只针对说明中的部分。',
+        'A fixed split can be pinned from the linked material. Review flags can indicate conflicts, broken links or overdue plans. Check the scope, inspection date and sources. Distribution withdrawal or service retirement applies only to the stated component.',
+      ],
+      [
+        '实质更新指影响题目、标注、评分协议或可运行性的变更。目录核对、模型报告和榜单上新有各自的日期。没有明确日期时显示未披露。',
+        'A revision changes questions, annotations, the protocol or runnability. Catalog checks, model reports and board updates carry separate dates. Missing dates remain undisclosed.',
+      ],
+      [
+        '输入模型、产品或机构名称，或在“更多筛选”中选择采用证据。厂商公开采用、第三方测过和正式送评分列。进入报告查看日期、版本和配置。单次公开报告不能证明长期使用，未核实也不等于没有人用过。',
+        'Search for a model, product or organization, or use the Evidence filter. Vendor evaluations, third-party coverage and submissions are distinct. Open the report for its date, version and setup. One report does not establish continued use. Missing evidence leaves use unknown.',
+      ],
+    ],
+    [
+      ['tab=bench&targetType=bench&status=review', '待复核的基准', 'Pending review'],
+      ['item=math', 'MATH 镜像核对', 'MATH mirrors'],
+      ['item=halueval', 'HaluEval 标注差异', 'HaluEval labels'],
+    ],
+  ),
+  part(
+    'compare',
+    ['保存、对比和分享', 'Save, compare and share'],
+    [
+      [
+        '点击书签收藏条目，或在有查询条件时点“保存筛选”。在“我的收藏”找回。收藏和筛选保存在当前浏览器，不会自动同步到其他设备。清理网站数据可能删除这些记录。',
+        'Bookmark an entry or choose Save view with a query or filters applied. Reopen it in Saved. Bookmarks and views are local to this browser. Clearing site data can remove them.',
+      ],
+      [
+        '在详情点“加入对比”。选 2–4 项后打开底部对比栏，逐列看任务、局限、许可、成本、来源与采用证据。用“分享候选”复制链接，或用“导出 Markdown”下载独立文档。',
+        'Choose Compare in details. With 2–4 entries, open the bottom tray to inspect tasks, limits, terms, costs, sources and evidence. Use Share list to copy a link or Export Markdown to download a standalone document.',
+      ],
+      [
+        '链接可携带公开查询、筛选、版本提示和候选编号。接收者使用自己的界面语言，目录更新后请再次核对版本。一旦分享，收件者就能读到链接中的查询文字。请勿填写私密内容。',
+        'Links can include public query text, filters, version references and candidate IDs. Recipients use their own interface language. Check versions after catalog updates. Anyone with the link can read the query text, so omit sensitive details.',
+      ],
+      [
+        '“变更订阅”在下次打开目录时比对当前浏览器记录，还可以通过全站 RSS 关注变更。要跨设备保留选型依据，建议另存导出文件。',
+        'Following checks local snapshots when you reopen the catalog. The catalog RSS feed covers published changes. Save an export to preserve your selection rationale across devices.',
+      ],
+    ],
+    [
+      [
+        'compare=browsecomp-zh,widesearch&panel=compare',
+        '对比查证与多源搜集',
+        'Compare fact finding and list building',
+      ],
+      ['tab=saved', '我的收藏', 'Saved'],
+    ],
+  ),
+  part(
+    'scores',
+    ['理解指数、榜单与平台', 'Understand indexes, boards and platforms'],
+    [
+      [
+        '基准定义任务和计分方法，套件收集多项任务。指数按特定方法汇总子项，榜单展示某种配置下的成绩。平台可以维护或托管这些内容。',
+        'A benchmark defines a task and scoring method. A suite groups tasks. An index aggregates components using a defined method. A board shows results under a specific setup. A platform may host or maintain any of them.',
+      ],
+      [
+        '在指数详情查看组成、权重、版本和复现缺口。支持版本对比的条目可以选两期检查变化。原始榜单请核对分母、裁判、采样次数和工具预算。WideSearch 的整表成功率与单元格 F1 衡量不同结果。',
+        'Inspect components, weights, versions and reproduction gaps on the index page. Where available, compare two editions. Check denominators, judges, trials and tool budgets on source boards. WideSearch whole-table success and cell F1 measure different outcomes.',
+      ],
+    ],
+    [
+      ['item=aa-search', 'AA Search Index', 'AA Search Index'],
+      ['item=widesearch&panel=boards', 'WideSearch 相关榜单', 'WideSearch boards'],
+    ],
+  ),
+  part(
+    'trouble',
+    ['零结果、链接故障与纠错', 'No matches, broken links and corrections'],
+    [
+      [
+        '完全匹配为零时，先看系统识别的条件。核对拼写和所选类型，尝试一次只移除一个可协商条件。推荐的相近项会说明缺口。若硬条件不能放宽，保留零结果。',
+        'When there are no exact matches, check the interpreted chips, spelling and selected type. Remove one negotiable condition at a time. Nearby entries explain gaps. Keep the empty result when requirements cannot change.',
+      ],
+      [
+        '外部站点可能要求登录、申请或特定网络条件。遇到失效链接时，先查其他来源。点击条目内的纠错入口，填写版本、问题和一手出处。下载 JSON 只会保存到本机，需自行在 GitHub 核对并提交。请勿上传题库或凭证。',
+        'External resources can require sign-in, approval or network access. Check alternative sources if a link fails. Open Corrections, state the version and problem and add a primary source. Downloading JSON only saves it locally. Review and submit it on GitHub yourself. Omit datasets and credentials.',
+      ],
+    ],
+    [['tab=bench', '浏览基准与套件', 'Explore benchmarks']],
+  ),
+]

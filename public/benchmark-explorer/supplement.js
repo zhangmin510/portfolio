@@ -32592,8 +32592,8 @@ export default {
     ],
     "status": "review",
     "maintenance": [
-      "初版命令仍指定 SEED-Bench.json。脚本只保存 question_id 和 prediction，统计还会读取 gt 和 q_type_id。请先按题号回填标注并验证汇总。二代另有运行命令。",
-      "The first edition still uses SEED-Bench.json. The script saves question_id and prediction but aggregation also reads gt and q_type_id. Join annotations by ID and check totals first. The second edition has separate commands."
+      "初版命令仍指定 SEED-Bench.json。脚本只保存 question_id 和 prediction，统计还会读取 gt 和 q_type_id。回填标注须保留题型和原始行序，题号存在重复。二代另有运行命令。",
+      "The first edition still uses SEED-Bench.json. The script saves question_id and prediction but aggregation also reads gt and q_type_id. Retain type and row order when matching labels because IDs repeat. The second edition has separate commands."
     ],
     "maintenanceUrl": "https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/eval.py#L115-L136",
     "requirements": [

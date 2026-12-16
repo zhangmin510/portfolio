@@ -2,17 +2,26 @@
 
 [全球 AI 评测导航](https://zhangmin.name/benchmark-explorer/) 使用 [public/benchmark-explorer](../public/benchmark-explorer/) 中的原生 ES 模块，不依赖后端检索、外部字体或在线模型服务。网站首页和其他页面的导航从 `src/data/sites.json` 生成。
 
-## 2026-12-16 使用条件与指数对比
+## 从使用指引开始
 
-[中国团队的许可资料](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&documented=license) · [美国团队的运行说明](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&documented=runtime) · [费用依据](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&documented=price) · [AA 版本对比](https://zhangmin.name/benchmark-explorer/#item=aa-intelligence&against=v4.3&edition=v5.0) · [SuperCLUE 期次对比](https://zhangmin.name/benchmark-explorer/#item=superclue-index&against=2024-12&edition=2026-11)
+[打开帮助页](https://zhangmin.name/benchmark-explorer/help.html) · [中英文使用手册](benchmark-help.md) · [中国费用样例](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&documented=price) · [美国运行说明](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&documented=runtime)
 
-| 按发布机构统计 | 独立基准 | 至少一类使用资料 | 数据许可或声明 | 运行或判分 | 费用依据 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 全球 | 355 | 180 | 102 | 115 | 8 |
-| 中国参与 | 118 | 74 | 50 | 42 | 3 |
-| 美国参与 | 179 | 99 | 47 | 76 | 4 |
+首页点“使用指引”或按 `?`，可试用中文离线重排、美国政府报告摘要和按采用方反查。完整帮助支持搜索、切换语言、复制章节链接、下载 Markdown 和打印为 PDF。从详情进入许可或费用章节后，可以返回原来的筛选和候选。费用估算器仅在当前页面计算，不保存单价。
 
-各列可以重叠，联合发布项目可以在多个地区出现。计入套件和分项后，共有 215 条资源附 231 条使用说明。每条只适用于注明的任务、语种和分区。“有许可资料”包括有待核对的上游条款和数据卡声明。只有明确列出适用条款及原文的分区才可能满足商业评测条件。请另查外部服务、代码和上游素材。
+## 2026-12-16 使用资料与维护复核
+
+| 按发布机构统计 | 独立基准 | 数据条款或来源方声明 | 数据许可待核实 | 仓库许可 | 运行与工作量均有依据 | 费用依据 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 全球 | 355 | 263 | 92 | 218 | 355 | 37 |
+| 中国参与 | 118 | 85 | 33 | 77 | 118 | 13 |
+| 美国参与 | 179 | 140 | 39 | 121 | 179 | 23 |
+| 此次补录名单 | 175 | 116 | 59 | 96 | 175 | 9 |
+
+- 上一轮有 180 个独立基准附使用资料。此次补充其余 175 项，并回查旧记录。含套件和单列任务后共有 392 条资源、462 条分区或配置说明。21 个中美联合项目在两行中都会出现，全球仅计一次。
+- 263 项包括数据卡标注、分项限制和需核对的上游权利。[92 项待核实记录](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=unverified)列出查阅位置和要进一步确认的内容。可按[仓库许可](https://zhangmin.name/benchmark-explorer/#documented=repository)另查软件的使用条件。数据与仓库任一类有资料的主档共 327 项。例如 [AppWorld 受保护部分](https://github.com/StonyBrookNLP/appworld/blob/42b5bcf3cd334fee33f0c37c02070a9f5807add5/README.md#L1604-L1618)对公开再分发有加密要求。
+- [37 项费用依据](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&documented=price)中，29 项含历史记录，2 项为项目估算，6 项仅明确数据可免费取得。其余 318 项缺少可归属到计价单位与币种的公开金额。这些条目可以用题量、任务数或 GPU 小时自填单价。判分、重复次数、环境和一次性费用须按所用配置计算。
+- [40 项维护复核](../public/benchmark-explorer/inspections.js)均有双语说明、日期与证据。可锁定的范围包括 [WebWalkerQA 的 main 文件](https://huggingface.co/datasets/callanwu/WebWalkerQA/blob/c7ab3329a2a4a35ca569fdca369b61a3d1787e5b/data/main-00000-of-00001.jsonl)、[MATH 的指定镜像分区](https://huggingface.co/datasets/EleutherAI/hendrycks_math/tree/21a5633873b6a120296cce3e2df9d5550074f4a3)和 [FinanceBench 的 150 题公开快照](https://github.com/patronus-ai/financebench/blob/cc39aeb4afdf33909ee1412188bf89035950c2eb/data/financebench_open_source.jsonl)。[MMBench](https://mmbench.opencompass.org.cn/leaderboard)仅在线评测与对应榜单关闭，[VGGSound](https://www.robots.ox.ac.uk/~vgg/data/vggsound/)仅原下载渠道撤下。另 [35 项仍待复核](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&status=review)，其中中国参与 12 项、美国参与 17 项。
+- 复核日期仅描述此次检查。网页内容变动、文件差异、引用和榜单更新各自记录。原来源未明确实质更新时保留未披露。
 
 ### 如何核对候选
 
@@ -27,7 +36,7 @@
 
 本机订阅会比较历史成分、权重和方法记录。只改使用资料的核验日不会引发使用条件提醒。浏览器保存和公开 RSS 分开，站点不收集订阅人身份。
 
-## 2026-12-16 公开目录第二轮复核
+## 2026-12-16 公开目录累计复核
 
 目录共 515 条资源，覆盖 14 个领域。355 个独立基准、60 个套件、13 个单列任务或版本、5 个指数、73 张榜单及 9 个平台分开计数。榜单保留有来源的历史结果。公开站不包含内部资产。
 
@@ -35,16 +44,16 @@
 
 | 范围 | 基准 | 有维护结论 | 有实质更新日期 | 有版本标识 | 有开发方披露 | 有第三方评测 |
 |---|---:|---:|---:|---:|---:|---:|
-| 全球 | 355 | 315 | 269 | 163 | 310 | 355 |
-| 中国机构参与 | 118 | 104 | 100 | 29 | 112 | 118 |
-| 美国机构参与 | 179 | 160 | 139 | 92 | 171 | 179 |
-| 最初缺使用条件的项目 | 43 | 38 | 25 | 20 | 34 | 43 |
-| 最初缺维护结论的项目 | 337 | 303 | 255 | 151 | 296 | 337 |
-| 本轮核对维护 | 189 | 155 | 138 | 31 | 185 | 189 |
-| 本轮中国机构参与 | 85 | 74 | 69 | 11 | 83 | 85 |
-| 本轮美国机构参与 | 86 | 68 | 62 | 11 | 84 | 86 |
+| 全球 | 355 | 320 | 269 | 163 | 310 | 355 |
+| 中国机构参与 | 118 | 106 | 100 | 29 | 112 | 118 |
+| 美国机构参与 | 179 | 162 | 139 | 92 | 171 | 179 |
+| 最初缺使用条件的项目 | 43 | 39 | 25 | 20 | 34 | 43 |
+| 最初缺维护结论的项目 | 337 | 304 | 255 | 151 | 296 | 337 |
+| 前轮维护名单 | 189 | 156 | 138 | 31 | 185 | 189 |
+| 前轮中国机构参与 | 85 | 74 | 69 | 11 | 83 | 85 |
+| 前轮美国机构参与 | 86 | 69 | 62 | 11 | 84 | 86 |
 
-**“有维护结论”包含有范围限定的判断。** 例如，“固定分区”表示可以核对指定的评测对象和范围，项目后续是否持续维护仍需另查。只关心使用风险时可查看[待复核条目](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=unresolved)。本轮 189 项中有 18 项同时涉及中美机构，按任一国家可找到，全球只计一次。
+**“有维护结论”包含有范围限定的判断。** 例如，“固定分区”表示可以核对指定的评测对象和范围，项目后续是否持续维护仍需另查。只关心使用风险时可查看[待复核条目](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=unresolved)。前轮 189 项中有 18 项同时涉及中美机构，按任一国家可找到，全球只计一次。
 
 各列为符合条件的基准数量。21 个项目同时有中美机构参与。“开发方披露”涵盖企业和研究团队对自研系统的公开评测。第三方评测包括其他团队公布的对照结果，不能据此认定开发方送评或采用。部分证据只覆盖历史版本或特定子集。开发方和第三方可以覆盖同一项，未核实的采用不作负面结论。对比两次目录时按项目 ID 匹配，机构署名补录会影响地区分母。下方 12 月 15 日的两次统计保留作历史对照。
 
@@ -66,7 +75,7 @@
 
 ### 维护、版本与采用
 
-- 最初的 337 项中，44 项有维护依据、220 项有稳定版本或可锁定的范围、31 项在所述范围内停止维护或归档、8 项有后继版本，另有 34 项待复核。全库有 39 项待复核，1 项证据不足。维护结论、修订日期、评测报告时间、榜单快照和资料核验日分别保存。
+- 最初的 337 项中，44 项有维护依据、221 项有稳定版本或可锁定的范围、31 项在所述范围内停止维护或归档、8 项有后继版本，另有 33 项待复核。全库共 35 项待复核。维护结论、修订日期、评测报告时间、榜单快照和资料核验日分别保存。
 - 355 个基准及 60 个套件都有版本或分区说明和来源快照。基准中 163 项有版本标识，其中 [21 项标识指向项目、工具或运行环境](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=implementation)，9 项标明具名分区，1 项标明语料版。请核对详情中的来源和适用范围。快照仅用于追溯，缺少官方标识时不推定版本。
 - 355 个基准共有 1,167 条评测证据，含开发方披露 698 条、第三方评测 463 条和官方送评 6 条。多次评测或不同配置单列，页面按对象系列去重。原报告未写基准版本的保留“未披露”。例如 [WideSearch](https://zhangmin.name/benchmark-explorer/#item=widesearch) 将同一份报告中的开发方自测和对其他服务的评测分别归类。
 - [WebChallenger 的表 1](https://arxiv.org/pdf/2606.10423v1#page=7) 在 WebArena 使用 Qwen2.5-VL-7B-Instruct，VisualWebArena 改用 Qwen3-VL-4B-Instruct。目录分别记录两种配置。[MimirRAG 的表 10](https://arxiv.org/pdf/2605.25030v1#page=20) 仅覆盖 FinanceBench 的 150 题。
@@ -74,15 +83,15 @@
 - [2019 年 10 月 13 日的同一次代码修订](https://github.com/allenai/allennlp-reading-comprehension/commit/02bc7a41d7a85f55d37b7406e82c762cc3c5225f)对两项任务的影响不同。DROP 调整多参考答案的分类逻辑，Quoref 修正评分脚本的导入路径。
 - 规范化并去掉页内锚点后，共检查 3,978 个不同来源地址。3,977 个取得网页或文件响应，其中 23 个大文件只查了部分内容。[Perplexity 的方法文章](https://www.perplexity.ai/en-GB/hub/blog/rethinking-search-as-code-generation) 对批量请求返回 403，已另行查阅正文。响应成功不保证页面内容、申请资格、许可或送评状态。
 
-### 本轮 189 项的结论怎么用
+### 前轮 189 项的最新判断
 
-| 本轮结果 | 项数 | 适用范围 |
+| 当前结果 | 项数 | 适用范围 |
 |---|---:|---|
-| 可锁定特定范围 | 142 | 100 个分区、17 个任务、12 个版本、5 套协议、4 份数据、3 组赛题、1 个工具版本。使用时请保存文件、快照与运行配置。 |
+| 可锁定特定范围 | 143 | 100 个分区、17 个任务、12 个版本、5 套协议、5 份数据、3 组赛题、1 个工具版本。使用时请保存文件、快照与运行配置。 |
 | 归档、入口撤下或服务停止 | 7 | DROP 评分器，VizWiz 在线评测，Oxford5k、Paris6k、VoxCeleb 原分发，DAVIS 独立赛和 TED-LIUM 的 Open ASR 测项。 |
 | 已有后继 | 5 | CC-OCR、Video-MME、VideoVista、We-Math 和 LogiQA 原版。后继项目的成绩不能直接回填。 |
 | 获取渠道有维护 | 1 | [DexArt](https://github.com/Kami-code/dexart-release/commit/d6ab75e1a0b81384d1ac918cbfd4d97b1f230149) 更换失效的模拟资产地址。 |
-| 待复核 | 34 | 证据冲突、数据异常、服务或分发状态仍待核实。详情给出具体限制和出处。 |
+| 待复核 | 33 | 证据冲突、数据异常、服务或分发状态仍待核实。详情给出具体限制和出处。 |
 
 - [We-Math 题号修订](https://github.com/We-Math/We-Math/commit/89a15bd19e47a75221eda6b389be2eed77530854)涉及 660 条记录，独立于后续 VLMEvalKit 支持。[MathQA 文件修订](https://github.com/math-QA/math-qa.github.io/commit/11edac12c0f27cf176400732a0b6cfed2f9e2d69)涉及测试题和公式。25 个项目另记[工具与服务时间线](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&proof=tools)。
 - [VizWiz-VQA 公告](https://vizwiz.org/tasks-and-datasets/vqa/)说明评测服务已弃用，并公开了本地评分材料。[MLE-bench 公告](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md#L5-L6)说明暂停榜单收件。已公布的评测仍可查阅。
@@ -90,9 +99,9 @@
 
 ### 验收与复查
 
-56 个有解检索样例均在前五命中，10 个无解样例均正确报空。按既有字段检查，123/355 项完整，约 34.6%，低于建议的 95%。剔除标识属于项目、工具或运行环境的记录后为 103 项。仍有 192 项缺版本标识、40 项缺明确维护结论、86 项缺实质更新日期，缺口有重叠。没有真人试用数据。
+56 个有解检索样例均在前五命中，10 个无解样例均正确报空。按既有字段检查，124/355 项完整，约 34.9%，低于建议的 95%。剔除标识属于项目、工具或运行环境的记录后为 104 项。仍有 192 项缺版本标识、35 项缺明确维护结论、86 项缺实质更新日期，缺口有重叠。没有真人试用数据。
 
-在仓库根目录运行以下命令。第一条输出覆盖统计。第二条在新目录中生成 UTF-8 CSV 和统计 JSON。当前共九份 CSV，含使用资料明细及本轮 2 项使用条件、189 项维护及仍需复核的 34 项。请在公开目录外保存报表，脚本会拒绝覆盖已有的同名文件。
+在仓库根目录运行以下命令。第一条输出覆盖统计。第二条在新目录中生成 UTF-8 CSV 和统计 JSON。当前共 14 份 CSV，含此次 175 项补录、40 项维护复核、35 项未决、92 项许可待核实、37 项费用依据与前两轮固定名单。请在公开目录外保存报表，脚本会拒绝覆盖已有的同名文件。
 
 ```sh
 node scripts/benchmark-coverage.mjs
@@ -111,9 +120,27 @@ python3 scripts/benchmark-sources.py > ../benchmark-files.json
 python3 scripts/benchmark-sources.py --usage > ../benchmark-usage.json
 ```
 
-默认逐项核对 DeepResearch Bench II、FollowBench、We-Math、IllusionBench、COLD、MathQA、LoCoMo、EntailmentBank、HANS、NorQuAD 和 CaseHOLD。若有文件被移除、服务器不支持部分读取或差异不符合记录，命令返回非零状态。工具会读取这些资源的公开文件，请先了解各项目的使用条款。
+默认检查 21 组文件事实，涉及 63 个文件或字节范围，包括 HaluEval 重号、SEED-Bench 复合键、FinanceBench 跨来源答案、PIAF 版本分布及 SWE-bench 逐实例费用。数据、文件结构或传输方式改变时，先查看失败位置，复查来源后再更新断言。
 
-`--usage` 单独执行，需要 Node.js 读取目录。此次 343 条保留片段的引用对应 296 个地址。脚本核对固定提交下 275 份文件的内容和 197 处行号范围，输出 SHA-256。另列 21 个入口供人工核对。链接可访问和行号有效仅表明资料位置可追溯。语义、授权和可运行性仍需逐条判断。
+`--usage` 单独执行，需要 Node.js。1,695 条去重引用中有一部分指向同一文件的不同段落。脚本检查 910 份固定版本文件和 521 个行号范围，并输出对应哈希。未采用固定文件格式的链接另列。LFS 指针只校验文件标识，另下载原件完成内容检查。链接通畅和语义核实分开记录。此次复核中 5 个 Zenodo 原页面返回 403，相关记录另附 DataCite DOI 元数据。元数据能确认条目和权利声明，不能证明文件此刻可下载。
+
+### 独立复算工作量与费用
+
+以下为可选的较大文件核对。使用独立 Python 环境安装 `pyarrow`。按各原站条款获取所需文件并存放在网站仓库以外。不需要运行模型。
+
+- `--parquet` 仅读取 RepoBench Python 和 Java 共 10 个分片的末尾元数据，分别为 23,561 行与 26,123 行。
+- `--mmt-dir` 使用 [MMT-Bench 验证文件](https://huggingface.co/datasets/OpenGVLab/MMT-Bench/tree/2255d3a7b250ae6d87383dbb9ab0d6416432ece7)中的 `MMT-Bench_VAL.tsv` 和 `MMT-Bench_VAL_MI.tsv`。按 TSV 引号规则读取多行字段。两者的 3,127 个题号及答案相同，460 个问题文本有差异。
+- `--chinese-costs` 使用 [RobustRouteBench 的中文测试文件](https://huggingface.co/datasets/SinapisAI/RobustRouteBench/blob/dfcbd4a7959d8b6d2b244cd991af958f2d5c7d9a/data/chinese/test-00000-of-00001.parquet)。从 5,900 条中限定 3,900 条原始标准请求，按模型 ID 对齐 [cost_cny](https://huggingface.co/datasets/SinapisAI/RobustRouteBench/blob/dfcbd4a7959d8b6d2b244cd991af958f2d5c7d9a/README.md#L85-L106)。核对 16 个与本站资源对应的来源组，只保留 DeepSeek V4 Flash 的汇总金额和分母。未纳入改写请求、缺少任务对应关系的英文大类，以及使用固定代理价的多模态部分。
+- `--routerbench` 对 [RouterBench 历史文件](https://huggingface.co/datasets/withmartian/routerbench/blob/784021482c3f320c6619ed4b3bb3b41a21424fcb/routerbench_0shot.pkl)先校验固定大小和 SHA-256，再用 `pickletools.genops` 静态读取任务标识与价格列。绝不反序列化第三方对象。按 `gpt-3.5-turbo-1106|total_cost` 复算 6 组记录。金额是[论文附录的估算口径](https://arxiv.org/pdf/2403.12031v2#page=13)，配置和样本仅指该文件。
+
+```sh
+python3 scripts/benchmark-sources.py --parquet
+python3 scripts/benchmark-sources.py --mmt-dir ../evidence/mmt
+python3 scripts/benchmark-sources.py --chinese-costs ../evidence/chinese/test-00000-of-00001.parquet
+python3 scripts/benchmark-sources.py --routerbench ../evidence/routerbench_0shot.pkl
+```
+
+更新帮助时编辑 `guide.js`，运行 `node scripts/benchmark-help.mjs` 生成中英手册，再用 `node scripts/benchmark-help.mjs --check` 检查一致性。
 
 ## 内容维护
 
