@@ -1,4 +1,5 @@
 import { inVehicle } from './scenarios.js'
+import { hasSubject } from './selection.js'
 
 // Keep documented usage paths separate. A price covers one cost unit and a license
 // covers the specified data only. We never infer either from a public code link.
@@ -965,6 +966,9 @@ export function parseConditions(input, hard, pref) {
 
 // Explain why a nearby item is absent without altering any applied filters.
 export function relatedConditions(state, hard, find) {
+  // Do not call unrelated records "near matches" when the only
+  // recognized part of the request was an environment or price.
+  if (!hasSubject(state, hard)) return []
   const relevant = conditionKeys.filter(
     (k) => state.filters[k]?.length || (hard[k]?.length && !state.skip.includes(k)),
   )

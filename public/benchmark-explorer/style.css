@@ -1718,9 +1718,19 @@ tr:first-child th {
   margin: 14px 0;
 }
 .relax {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   display: grid;
   gap: 5px;
   text-align: left;
+}
+.relax button {
+  height: auto;
+  min-height: 34px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-block: 6px;
 }
 .relax small {
   color: var(--muted);

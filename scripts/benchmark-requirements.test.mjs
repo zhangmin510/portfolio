@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { byId, intent, preferenceKey, results } from '../public/benchmark-explorer/catalog.js'
-import { hasEvidence, openMaterials, usageMatches } from '../public/benchmark-explorer/conditions.js'
+import { candidatesMissingOne } from '../public/benchmark-explorer/selection.js'
+import {
+  hasEvidence,
+  openMaterials,
+  relatedConditions,
+  usageMatches,
+} from '../public/benchmark-explorer/conditions.js'
 import { revisionWindows } from '../public/benchmark-explorer/facets.js'
 import { checkRecord } from './benchmark-editor.mjs'
 import { requests, situations } from './benchmark-search-fixtures.mjs'
@@ -87,6 +93,54 @@ describe('分开核实用户要求的证据', () => {
     expect(intent('我需要代码仓库修复的评测').hard).toEqual({ tasks: ['repo'] })
     expect(ids('网页解析，必须提供代码仓库')).toContain('webmainbench')
     expect(ids('车窗能不能关，不能是模拟器')).toEqual([])
+  })
+})
+
+describe('空结果保留目标任务', () => {
+  function suggest(q, filters = {}, skip = []) {
+    const state = { q, filters, skip, tab: 'bench' }
+    const before = JSON.stringify(state)
+    const { hard } = intent(q)
+    expect(results(state), q).toEqual([])
+    const options = candidatesMissingOne(state, hard, results)
+    const near = relatedConditions(state, hard, results).map(({ r }) => r.id)
+    expect(JSON.stringify(state)).toBe(before)
+    return { options, near }
+  }
+  it('只预览仍符合目标任务的记录，不建议删掉任务、领域或指定条目', () => {
+    for (const [q, task, first] of [
+      ['想用印尼语评测美国史', 'us-history', 'us-history'],
+      ['必须离线测 Web Fetch 成功率', 'page-fetch', 'trace-fetch'],
+      ['Benchmark live Web Fetch, offline only', 'page-fetch', 'trace-fetch'],
+      ['我想用中文测美国法多轮咨询', 'consultation', 'dlawbench'],
+      ['I need US law consultations in Chinese', 'consultation', 'dlawbench'],
+      ['把同一个中文网页的表格公式代码都抽出来', 'page-tfc-same', 'webmainbench'],
+      ['想测车机在实车里能不能把空调打开', 'car-control', 'car-bench'],
+    ]) {
+      const { options, near } = suggest(q)
+      expect(options.length, q).toBeGreaterThan(0)
+      expect(options[0].items[0].id, q).toBe(first)
+      for (const { k, items } of options) {
+        expect(['tasks', 'domains', 'named', 'picked']).not.toContain(k)
+        expect(
+          items.every((r) => r.tasks.includes(task)),
+          q,
+        ).toBe(true)
+      }
+      expect(
+        near.every((id) => byId.get(id).tasks.includes(task)),
+        q,
+      ).toBe(true)
+    }
+  })
+  it('手选与输入的任务共用规则，未识别的任务不以其余条件推断候选', () => {
+    const { options } = suggest('', { tasks: ['page-fetch'], access: ['offline'] })
+    expect(options.map(({ type, k }) => [type, k])).toEqual([['drop', 'access']])
+    for (const q of ['量子退火，必须离线', 'Benchmark quantum annealing, must work offline'])
+      expect(suggest(q), q).toEqual({ options: [], near: [] })
+    const named = suggest('BrowseComp，必须离线')
+    expect(named.options.map(({ k }) => k)).not.toContain('named')
+    expect(named.options.every(({ items }) => items.every((r) => r.id === 'browsecomp'))).toBe(true)
   })
 })
 

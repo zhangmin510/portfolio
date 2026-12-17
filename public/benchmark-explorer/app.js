@@ -48,7 +48,7 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1217r3'
+} from './catalog.js?v=1217r4'
 import {
   inspectionKinds,
   conditionLabels,
@@ -991,15 +991,16 @@ function empty() {
     </div>`
   }
   const help = noMatchHint(spec, state())
-  const alternatives = candidatesMissingOne(state(), spec.hard, results)
-    .filter(({ k }) => !selectedUse || conditionKeys.includes(k) || ['tasks', 'named'].includes(k))
-    .map(
-      ({ type, k, items }) =>
-        `<div class="relax">${btn(type, k, t('移除', 'Remove') + ' ' + tr(label[k]) + ' · ' + items.length, 'outline')}<small>${items
-          .slice(0, 3)
-          .map((r) => h(r.name))
-          .join(' · ')}</small></div>`,
-    )
+  const alternatives = candidatesMissingOne(state(), spec.hard, results).map(({ type, k, items }) => {
+    const vs = type === 'drop' ? filters[k] : spec.hard[k]
+    const scope = k === 'exclude' ? tr(label[k]) : tr(label[k]) + ' · ' + names(k, vs)
+    const action = t('移除', 'Remove') + ' ' + scope
+    const preview = items
+      .slice(0, 3)
+      .map((r) => h(r.name))
+      .join(' · ')
+    return `<div class="relax">${btn(type, k, action, 'outline')}<small>${t('可查看 ' + items.length + ' 项', items.length + (items.length === 1 ? ' result' : ' results'))} · ${preview}</small></div>`
+  })
   if (selectedUse)
     return `<div class="empty constrained">
     <h3>${t('完全匹配 0 项', '0 exact matches')}</h3>

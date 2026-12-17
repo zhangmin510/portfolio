@@ -256,6 +256,16 @@ export const collections = [
     ],
   },
 ]
+// A suggestion to remove the evaluation task can turn an empty search
+// into hundreds of unrelated hits. Keep the task and the selected scope
+// intact here. They remain editable in the normal filter controls.
+const subjectKeys = ['tasks', 'domains', 'named', 'picked']
+export function hasSubject(state, hard) {
+  return (
+    state.alternative === 'rerank' ||
+    subjectKeys.some((key) => state.filters[key]?.length || (hard[key]?.length && !state.skip.includes(key)))
+  )
+}
 export function candidatesMissingOne(state, hard, find) {
   const options = []
   for (const [type, f] of [
@@ -264,6 +274,7 @@ export function candidatesMissingOne(state, hard, find) {
   ]) {
     for (const k of Object.keys(f)) {
       if (type === 'skip' && state.skip.includes(k)) continue
+      if (subjectKeys.includes(k) || (k === 'pending' && !hasSubject(state, hard))) continue
       const next = { ...state, filters: { ...state.filters } }
       if (type === 'drop') delete next.filters[k]
       else next.skip = state.skip.concat(k)
