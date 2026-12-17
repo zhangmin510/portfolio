@@ -501,7 +501,7 @@ export function parseConditions(input, hard, pref) {
     /(?:不要求|不必|无需|不用|不需(?:要)?|不强制)(?:可|能|支持)?离线|\boffline (?:is )?(?:optional|not required)\b/gi,
   )
   consume(
-    /(?:不(?:需(?:要)?|用|依赖|可|允许|要|能|得|可用)?|无需|无须|禁止|禁用|拒绝|断开|无)\s*(?:连接|接入|访问|使用|用|连)?(?:外网|互联网|联网|连网|网络|网(?!页|址|站))|用不了外网|断网|离网|\b(?:no|without|does(?:n't| not) require|do(?:n't| not) need) (?:an? )?(?:external |public )?(?:network|internet|online)(?: access| connection)?\b|\b(?:internet|network) (?:access )?not (?:required|needed)\b/gi,
+    /(?:不(?:需(?:要)?|用|依赖|可|允许|要|能|得|可用)?|无需|无须|禁止|禁用|拒绝|断开|无)\s*(?:连接|接入|访问|使用|用|连)?(?:外网|互联网|联网|连网|网络|网(?!页|址|站))|用不了外网|(?:不能|无法|禁止|不允许|不需要|无需)上网|断网|离网|\bair[ -]?gapped\b|\b(?:no|without|does(?:n't| not) require|do(?:n't| not) need) (?:an? )?(?:external |public )?(?:network|internet|online)(?: access| connection)?\b|\b(?:internet|network) (?:access )?not (?:required|needed)\b/gi,
     'access',
     'offline',
   )

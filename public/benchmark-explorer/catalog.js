@@ -1,5 +1,6 @@
 import { actorParser, reportMatch, requiresReport } from './actors.js'
 import splits from './split-access.js'
+import { rankingBlock, repositoryRepair } from './task-intent.js'
 import paths from './paths.js'
 import inspections from './inspections.js'
 import {
@@ -522,13 +523,9 @@ const patterns = [
   ['tasks', 'desktop', /电脑操作|桌面操作|computer use|desktop automation/i],
   ['tasks', 'gov-report', /政府报告|government reports?|gao reports?/i],
   ['tasks', 'us-history', /美国(本土)?历?史|(?:u\.?s\.?|american|united states) history/i],
-  [
-    'tasks',
-    'repo',
-    /仓库.{0,12}(修复|补丁|issue)|issue.{0,6}修复|修复\s*(?:GitHub\s*)?issues?|repo(sitory)?.{0,25}(repair|fix|issue)|fix(ing)? .{0,20}(bugs?|issues?)/i,
-  ],
+  ['tasks', 'repo', repositoryRepair],
   ['tasks', 'function', /函数(补全|生成)|function (completion|synthesis)/i],
-  ['tasks', 'rerank', /重排|候选段落|排序列表|rerank|re-rank/i],
+  ['tasks', 'rerank', /重排|候选段落|排序列表|(?:段落|文档).{0,16}排序器|re[ -]?rank/i],
   ['tasks', 'retrieval', /召回|固定语料检索|document retrieval/i],
   ['tasks', 'wide', /搜全|搜齐|找齐|广度搜索|wide search/i],
   ['tasks', 'report', /研究报告|深度研究|research reports?|deep research benchmark/i],
@@ -574,6 +571,8 @@ const patterns = [
   ['access', 'online', /(?<!互)联网|live web|online required/i],
   ['access', 'translated', /翻译版|中文翻译|translated/i],
 ]
+const matchRule = (pattern, text) => (typeof pattern === 'function' ? pattern(text) : text.match(pattern))
+
 function consumeNames(q, hard) {
   // Treat words inside a proper name as a single identifier. Keep the positions
   // of other terms intact so a stated requirement or preference still applies.
@@ -581,6 +580,9 @@ function consumeNames(q, hard) {
   for (const { r, slug, key } of identifiers) {
     if (!rest.includes(slug)) continue
     if (slug === 'math' && !/\bMATH\b/.test(q)) continue
+    // Ordinary “quality” in a sentence is not the reading-comprehension benchmark.
+    if (slug === 'quality' && !/\b(?:QuALITY|QUALITY)\b/.test(q) && (repositoryRepair(q) || rankingBlock(q)))
+      continue
     const parts = key.match(/[\p{L}\p{N}∞]+/gu)
     if (!parts) continue
     const span = parts.join('[^\\p{L}\\p{N}]*')
@@ -611,19 +613,10 @@ export function intent(input) {
   const stripped = consumeNames(raw, hard)
   const q = parseActors(raw, parseConditions(stripped, hard, pref), hard, pref, hints)
   const specified = q !== raw
-  const unscorable =
-    /(自有|自己|自己的|my own|own|自备).{0,15}(url|链接|网址)|top\s*10\s*url/i.test(q) ||
-    (/(?:url|网址|链接)/i.test(q) &&
-      /(?:无标注|没(?:有)?(?:相关性)?标注|缺少标注|未标注|没有金标|unlabel[l]?ed|without (?:relevance )?(?:labels|annotations|judgments)|no (?:relevance )?labels)/i.test(
-        q,
-      ) &&
-      /(?:排序|打分|重排|排名|rank|scor)/i.test(q))
-  if (unscorable) {
-    if (/中文|chinese/i.test(q)) hard.langs = ['zh']
-    if (/英文|english/i.test(q)) hard.langs = ['en']
-    if (/离线|offline/i.test(q)) hard.access = ['offline']
-    return { hard, pref, unscorable }
-  }
+  // Keep parsing the complete set of constraints even when the user's own
+  // search results cannot be evaluated directly. Use the unmasked context for
+  // phrases like "without internet access or relevance judgments".
+  const blocked = rankingBlock(stripped)
   if (!specified && institutions.some((group) => group.some((term) => normal(term) === n)))
     return { hard, pref, term: n }
   if (/^(?:text.to.)?sql$|自然语言转\s*sql|文本转\s*sql/i.test(q)) hard.tasks = ['sql', 'text-sql']
@@ -699,7 +692,7 @@ export function intent(input) {
   )
     return { hard, pref, term: n }
   for (const [key, value, re] of patterns) {
-    const m = q.match(re)
+    const m = matchRule(re, q)
     if (!m) continue
     const soft = isPreference(raw.slice(0, m.index))
     const f = soft ? pref : hard
@@ -738,7 +731,11 @@ export function intent(input) {
     const platform = arg.match(
       /^([a-zA-Z][a-zA-Z0-9.+_-]{2,})(?=\s*(?:的|和|兼容|库|框架|系统|平台|环境))/,
     )?.[1]
-    if (platform && !patterns.some(([, , re]) => re.test(platform)) && !exactNames.has(normal(platform))) {
+    if (
+      platform &&
+      !patterns.some(([, , re]) => matchRule(re, platform)) &&
+      !exactNames.has(normal(platform))
+    ) {
       ;(hard.pending ??= []).push(platform)
       continue
     }
@@ -748,7 +745,7 @@ export function intent(input) {
       /(?:采用|送评|第三方|有(?:官方|开发方)|排名|排序|候选|中文|英文|中英|中国|美国|开发方|基准|benchmarks?|first.party|third.party)/i.test(
         arg,
       ) ||
-      patterns.some(([, , re]) => re.test(arg))
+      patterns.some(([, , re]) => matchRule(re, arg))
     )
       continue
     if (
@@ -787,6 +784,11 @@ export function intent(input) {
       }),
     )
   }
+  if (blocked) {
+    // Do not label a custom list as a supported web QA or passage task.
+    if (['web', 'search-api', 'retrieval', 'rerank'].includes(hard.tasks?.[0])) delete hard.tasks
+    return { hard, pref, unscorable: true, rankingBlock: blocked }
+  }
   const term = Object.keys(hard).length || Object.keys(pref).length ? undefined : n
   return { hard, pref, term, ...(Object.keys(hints).length ? { hints } : {}) }
 }
@@ -822,13 +824,26 @@ export function matches(r, f) {
   }
   return true
 }
-export function results({ q = '', filters = {}, sort = '', skip = [], tab = 'all', saved = [] } = {}) {
+export function results({
+  q = '',
+  filters = {},
+  sort = '',
+  skip = [],
+  tab = 'all',
+  saved = [],
+  alternative,
+} = {}) {
   const spec = intent(q)
   const hard = Object.fromEntries(Object.entries(spec.hard).filter(([k]) => !skip.includes(k)))
+  if (spec.unscorable) {
+    if (alternative !== 'rerank') return []
+    // Keep text requirements and manual filters as separate intersections.
+    hard.tasks = ['rerank']
+  }
   const access = unique([...(filters.access || []), ...(hard.access || [])])
   const all = records.flatMap((r) => {
     if (tab === 'saved' ? !saved.includes(r.id) : tab !== 'all' && tab !== group(r)) return []
-    if (spec.unscorable || !matches(r, filters) || !matches(r, hard)) return []
+    if (!matches(r, filters) || !matches(r, hard)) return []
     if (requiresReport(hard) && requiresReport(filters) && !evidence(r, filters, hard).length) return []
     if (!usageMatches(r, hard, filters)) return []
     if (

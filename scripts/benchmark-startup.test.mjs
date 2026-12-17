@@ -39,6 +39,7 @@ describe('目录启动与恢复', () => {
       './supplement.js',
       './review.js',
       './paths.js',
+      './task-intent.js',
     ]) {
       expect(html).toContain('rel="modulepreload" href="' + url + '"')
     }

@@ -46,7 +46,7 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1216r4'
+} from './catalog.js?v=1217r1'
 import {
   inspectionKinds,
   conditionLabels,
@@ -93,6 +93,7 @@ let q = '',
   cards = false,
   compare = [],
   skip = [],
+  alternative = '',
   detail = '',
   popup = '',
   focusCountry = '',
@@ -229,6 +230,7 @@ function notify(msg) {
 function hash() {
   const p = new URLSearchParams()
   if (q) p.set('q', q)
+  if (alternative) p.set('alternative', alternative)
   if (tab !== 'all') p.set('tab', tab)
   for (const [k, vs] of Object.entries(filters)) for (const v of vs) p.append(k, v)
   if (skip.length) p.set('skip', skip.join(','))
@@ -257,6 +259,7 @@ function read() {
   const p = new URLSearchParams(location.hash.slice(1))
   tab = ['bench', 'board', 'index', 'platform', 'saved'].includes(p.get('tab')) ? p.get('tab') : 'all'
   q = (p.get('q') || '').slice(0, 180)
+  alternative = p.get('alternative') === 'rerank' && intent(q).unscorable ? 'rerank' : ''
   filters = {}
   // A stale or malformed shared condition must never broaden the result set.
   const unavailable = []
@@ -303,6 +306,7 @@ function push(replace = false) {
 }
 function reset() {
   q = ''
+  alternative = ''
   filters = {}
   skip = []
   sort = ''
@@ -317,7 +321,7 @@ function change(key, v) {
   if (arr.length) filters[key] = arr
   else delete filters[key]
 }
-const state = () => ({ filters, q, sort, skip, saved, tab })
+const state = () => ({ filters, q, sort, skip, saved, tab, alternative })
 const current = () => results(state())
 const counts = Object.fromEntries(
   Object.keys(kind).map((k) => [k, records.filter((r) => recordKind(r) === k).length]),
@@ -704,7 +708,7 @@ function controls(rows) {
     cs.push(`<span class="reason">${tr(emphasis[spec.hard.tasks[0]])}</span>`)
   const quick = ['country', 'langs', 'region', 'access', 'status']
   const isSearch = (spec.hard.domains || filters.domains || []).includes('search')
-  const selected = filters.domains || spec.hard.domains
+  const selected = spec.unscorable ? undefined : filters.domains || spec.hard.domains
   const subtopics = selected?.length
     ? unique(
         records.filter((r) => r.domains.some((d) => selected.includes(d))).flatMap((r) => r.tasks),
@@ -739,6 +743,15 @@ function controls(rows) {
    .join('')}
  ${btn('more', '', icon('filter', 16) + t('更多筛选', 'Filters'), 'outline')}</div>
  ${cs.length || q ? `<div class="chips activechips">${cs.join('')}${btn('preset', '', icon('star', 14) + t('保存筛选', 'Save view'), 'bare')}${btn('reset', '', t('清空', 'Clear'), 'bare')}</div>` : ''}
+ ${
+   alternative
+     ? `<div class="fixed-alternative" role="status">
+   <div><strong>${t('替代方案 · 固定语料重排', 'Alternative · Fixed-corpus reranking')}</strong>
+   <p>${t('使用基准提供的候选与标注，无法直接为你的列表打分。', 'These tasks use their own labeled candidates and cannot score your list directly.')}</p></div>
+   ${btn('original-task', '', t('返回原需求', 'Back to original request'), 'outline')}
+ </div>`
+     : ''
+ }
  ${rows.length ? usageUI.guidance(selectedUse) : ''}
  ${amb ? `<div class="chips branches">${t('你想查找', 'Choose a scope')} ${['country', 'region'].map((k) => btn('scope', k + '|' + amb, val(k, amb) + ' · ' + tr(label[k]), 'outline')).join('')}</div>` : ''}
  ${subtopics.length ? `<div class="chips branches">${(isSearch ? Object.keys(topics).filter((x) => subtopics.includes(x)) : subtopics).map((v) => btn('filter', 'tasks|' + v, val('tasks', v), filters.tasks?.includes(v) ? 'on' : '')).join('')}</div>` : ''}
@@ -826,8 +839,28 @@ function row(r) {
 function empty() {
   if (tab === 'saved' && !saved.length)
     return `<div class="empty">${icon('star', 30)}<h3>${t('暂无收藏', 'No saved items yet')}</h3><p>${t('点击条目右侧的书签，即可在这台设备上保存。', 'Bookmark an entry to save it on this device.')}</p>${btn('reset', '', t('浏览目录', 'Explore'), 'solid')}</div>`
-  const spec = intent(q),
-    url = spec.unscorable
+  const spec = intent(q)
+  if (spec.unscorable && !alternative) {
+    const explanation =
+      spec.rankingBlock === 'labels'
+        ? t(
+            '缺少相关性标注。请先标出每个候选结果与查询的相关程度，再用同一份标注比较排序。问答正确率无法衡量排序质量。',
+            'Relevance labels are missing. Judge each candidate against its query, then compare rankings with the same labels. Answer accuracy cannot measure ranking quality.',
+          )
+        : t(
+            '目录中的任务无法直接给自有 URL 排序打分。请核对每个查询的候选网址和相关性标注，再用同一份标注比较排序。',
+            'No task here directly scores your own URL rankings. Check the candidate URLs and relevance labels for each query, then compare rankings using the same labels.',
+          )
+    return `<div class="empty ranking-block" role="status">
+      ${icon('search', 28)}<h3>${t('完全匹配 0 项', '0 exact matches')}</h3>
+      <p>${explanation}</p>
+      <p>${t('也可换用基准提供的候选和标注，保留其他筛选条件。', 'You can use a benchmark’s labeled candidates instead and keep your other filters.')}</p>
+      <div class="chips">
+        ${btn('alt-task', 'rerank', t('改看固定语料重排', 'Try fixed-corpus reranking'), 'outline')}
+        ${btn('reset', '', t('重置条件', 'Start over'), 'outline')}
+      </div>
+    </div>`
+  }
   const alternatives = candidatesMissingOne(state(), spec.hard, results)
     .filter(({ k }) => !selectedUse || conditionKeys.includes(k) || ['tasks', 'named'].includes(k))
     .map(
@@ -837,7 +870,7 @@ function empty() {
           .map((r) => h(r.name))
           .join(' · ')}</small></div>`,
     )
-  if (selectedUse && !url)
+  if (selectedUse)
     return `<div class="empty constrained">
     <h3>${t('完全匹配 0 项', '0 exact matches')}</h3>
     ${usageUI.guidance(selectedUse, true)}
@@ -846,8 +879,8 @@ function empty() {
     <small>${t('可逐项移除上方条件，或点击“恢复”重新加入。', 'Remove a condition above or choose Restore to add it back.')}</small>
   </div>`
   return `<div class="empty">${icon('search', 28)}<h3>${t('完全匹配 0 项', '0 exact matches')}</h3>
- <p>${url ? t('评估自有 URL 排序需要查询、候选链接及逐条相关性标注。固定语料重排和在线问答无法直接为这批链接判分。', 'Ranking your own URLs requires queries, candidate links and relevance labels. Fixed-corpus reranking and live QA cannot score those URLs directly.') : t('当前目录没有同时满足这些条件的条目。请核对关键词，或选择要移除的条件。', 'No entry meets all current conditions. Check the keywords or choose a constraint to remove.')}</p>
- <div class="chips">${alternatives.join('')}${url ? btn('alt-task', 'rerank', t('改看固定语料重排', 'Switch to fixed-corpus reranking'), 'outline') : ''}${btn('reset', '', t('重置条件', 'Start over'), 'outline')}</div></div>`
+ <p>${t('当前目录没有同时满足这些条件的条目。请核对关键词，或选择要移除的条件。', 'No entry meets all current conditions. Check the keywords or choose a constraint to remove.')}</p>
+ <div class="chips">${alternatives.join('')}${btn('reset', '', t('重置条件', 'Start over'), 'outline')}</div></div>`
 }
 const pageSize = 24
 let viewKey,
@@ -1372,7 +1405,7 @@ function dialog() {
 }
 function render() {
   header()
-  const nextResult = JSON.stringify([q, filters, skip, sort, tab, tab === 'saved' ? saved : []])
+  const nextResult = JSON.stringify([q, filters, skip, alternative, sort, tab, tab === 'saved' ? saved : []])
   if (nextResult !== resultKey) limits = {}
   resultKey = nextResult
   const nextView = JSON.stringify([tracked, resultKey, limits, en, cards, saved, compare, presets])
@@ -1500,6 +1533,7 @@ function saveMarkdown(filename, content) {
 }
 function query(value) {
   q = value
+  alternative = ''
   skip = []
   if (tab === 'saved') tab = 'all'
 }
@@ -1613,12 +1647,10 @@ document.addEventListener('click', async (e) => {
       filters[k] = [x]
       break
     case 'alt-task':
-      for (const [facet, values] of Object.entries(intent(q).hard))
-        if (!skip.includes(facet)) filters[facet] = unique([...(filters[facet] || []), ...values])
-      q = ''
-      skip = []
-      filters.tasks = [v]
-      tab = 'bench'
+      alternative = 'rerank'
+      break
+    case 'original-task':
+      alternative = ''
       break
     case 'language-scope':
       reset()

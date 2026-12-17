@@ -736,6 +736,41 @@ article small,
 .empty .chips {
   justify-content: center;
 }
+.fixed-alternative {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 13px 16px;
+  margin: 0 0 16px;
+  border-radius: 9px;
+  background: var(--pale);
+  font-size: 13px;
+}
+.fixed-alternative p {
+  margin-top: 3px;
+  color: #51545c;
+}
+.fixed-alternative .outline {
+  background: white;
+}
+.ranking-block p {
+  color: #51545c;
+}
+@media (max-width: 600px) {
+  .ranking-block {
+    padding: 20px 14px;
+  }
+  .ranking-block p {
+    margin: 10px auto 14px;
+  }
+  .ranking-block .outline,
+  .fixed-alternative .outline {
+    min-height: 40px;
+    white-space: normal;
+  }
+}
 .presets {
   display: grid;
   gap: 6px;

@@ -50,8 +50,12 @@ export const topics = [
         'Start with your inputs and desired output. If you already have candidate passages, try “Offline Chinese reranking”. Open T2Reranking and confirm you can supply candidates and relevance labels.',
       ],
       [
-        '如果只有自有查询和前十个 URL，先准备相关性标注，或确认能接受另一套固定语料。联网回答的正确率无法直接说明排序质量。',
-        'For your own queries and top ten URLs, gather relevance judgments or decide if a fixed corpus works. Answer accuracy alone cannot establish ranking quality.',
+        '如果只有搜索词和前十个网址，请先标注每个结果与查询的相关程度。点击“改看固定语料重排”会换用基准自己的候选与标注，保留原句和其他条件。点击“返回原需求”可重新查看缺少的条件。',
+        'If you only have queries and the top ten links, label each result for relevance first. “Try fixed-corpus reranking” uses the benchmark’s own labeled candidates and keeps your query and other filters. Choose “Back to original request” to review what is missing.',
+      ],
+      [
+        '也可以直接说“我想看 AI 能不能修复已有仓库里的 bug”。查看仓库快照、问题描述、补丁和回归测试，确认运行环境。单个函数的补全成绩无法说明能否修好整个项目。',
+        'Try “Can AI fix a bug in an existing repo?” Check the repository snapshot, issue, patch, regression tests and environment. Function completion scores alone cannot tell you whether a model can repair a project.',
       ],
       [
         '需要多步查证时，试用 BrowseComp-ZH。若要从多个来源汇总名单，打开 WideSearch，确认要比整张表还是单元格。打开条目后可直接前往数据、代码、论文或原榜。',

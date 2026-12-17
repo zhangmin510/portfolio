@@ -15,6 +15,14 @@ node_modules/.bin/vitest run scripts/benchmark-acceptance.test.mjs
 
 版本字段检查具名标识。 `node scripts/benchmark-coverage.mjs` 另外输出 `versionScope` 统计及不计项目、工具或环境标识的 `excludingImplementation`。两个结果都不验证题目和评分器能否完整复现。详见[目录复核说明](benchmark-explorer.md)。
 
+## 中英文自然语言检索
+
+2026-12-17 在原有 66 条样例后新增两组中英文任务，保留原来各题的候选集合与判定标准。当前固定样例有解 58 条，无解 12 条。单独运行 `node_modules/.bin/vitest run scripts/benchmark-language.test.mjs` 检查不同词序、表达、任务冲突和替代路径。
+
+- `repo-natural` 检查修复已有仓库里的 bug。优先核对能否定位真实仓库、故障描述及测试补丁。代码补全、故障报告摘要、缺陷检测是不同任务。
+- `links-natural` 使用缺少相关性标注的中文查询和前十个网址。即使有固定语料，也应保留原条件并显示完全匹配 0 项。只在用户主动选择后展示固定语料，并保留查询、筛选和排序。分享链接中的 `alternative=rerank` 仅用于这类明确选择的替代视图。
+- 两组例子都应在中英文界面交叉输入。测试切换语言、手机布局、刷新、分享和返回原需求。更换查询会退出替代视图。人工试用时请参与者自行表述，保留第一次输入。
+
 ## 筛选、反查和指数回归
 
 以下自动测试独立于场景命中率和人工试用统计。

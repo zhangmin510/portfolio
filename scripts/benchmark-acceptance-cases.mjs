@@ -284,6 +284,28 @@ const pairs = [
     '想用印尼语评测美国史',
     'Which tests cover U.S. history in Indonesian?',
   ],
+  [
+    'repo-natural',
+    'code',
+    'any',
+    'any',
+    'any',
+    'any',
+    'swe-bench-verified swe-bench swe-bench-multilingual swe-lancer',
+    '我想看 AI 能不能修复已有仓库里的 bug',
+    'Could an assistant resolve a reported issue in an existing codebase?',
+  ],
+  [
+    'links-natural',
+    'search',
+    'zh',
+    'any',
+    'any',
+    'offline',
+    '',
+    '只有中文查询和前十个网址，没打过相关性分，想断网比较搜索排序。',
+    'I have Chinese queries and top ten links with no labels. Can I compare rankings offline?',
+  ],
 ]
 export const cases = pairs.flatMap(
   ([id, domain, taskLanguage, publisherRegion, scenarioRegion, access, accepted, zh, en]) =>
