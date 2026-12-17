@@ -431,7 +431,7 @@ summary::-webkit-details-marker {
 summary svg {
   color: #838792;
 }
-details {
+details[data-key] {
   position: relative;
   display: flex;
 }
@@ -1038,27 +1038,27 @@ table {
   text-align: left;
   line-height: 1.6;
 }
-th,
-td {
+.compare-grid th,
+.compare-grid td {
   padding: 14px 15px;
   vertical-align: top;
   border-bottom: 1px solid var(--line);
   min-width: 210px;
 }
-th {
+.compare-grid th {
   background: #fafbfc;
   width: 120px;
   min-width: 100px;
   position: sticky;
   left: 0;
 }
-tr:first-child td {
+.compare-grid tr:first-child td {
   position: sticky;
   top: -24px;
   background: #fff;
   z-index: 1;
 }
-tr:first-child th {
+.compare-grid tr:first-child th {
   z-index: 2;
 }
 @media (max-width: 1250px) {
@@ -1422,13 +1422,13 @@ tr:first-child th {
   #tray span {
     flex: 1;
   }
-  th,
-  td {
+  .compare-grid th,
+  .compare-grid td {
     padding: 10px;
     min-width: 185px;
     font-size: 13px;
   }
-  th {
+  .compare-grid th {
     min-width: 73px;
   }
 }
@@ -2665,4 +2665,166 @@ details.planner {
 .usage-guides a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.case-index {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+}
+.case-index > summary,
+.other-paths > summary,
+.sub-path > summary {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.case-index > summary::after,
+.other-paths > summary::after,
+.sub-path > summary::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.case-index[open] > summary::after,
+.other-paths[open] > summary::after,
+.sub-path[open] > summary::after {
+  transform: rotate(225deg);
+  margin: 4px 4px 0;
+}
+.case-files {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 6px 16px;
+  margin-bottom: 12px;
+}
+.case-index .mini-search {
+  position: static;
+  margin: 6px 0;
+  box-shadow: none;
+  font-size: 16px;
+}
+.case-index a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.sub-path {
+  border-top: 1px solid var(--line);
+}
+.sub-path > summary {
+  padding: 12px 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.case-index label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+.case-index ol {
+  list-style: none;
+  padding: 0 8px 0 0;
+  margin-block: 8px;
+  max-height: min(24rem, 48vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.case-index li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.case-index li div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.case-index output,
+.case-index small,
+.case-index code {
+  font-size: 12px;
+  color: #59616e;
+}
+.case-index code {
+  display: block;
+  white-space: normal;
+  user-select: all;
+}
+.case-index label.case-changes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  cursor: pointer;
+  line-height: 1.45;
+}
+.case-index .case-changes input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--hot);
+  margin: 0;
+}
+
+.loader-trials {
+  padding: 12px 14px;
+  background: var(--pale);
+  border-radius: 10px;
+}
+.loader-trials table {
+  font-size: 13px;
+  width: 100%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+.loader-trials th {
+  font-weight: 550;
+}
+.loader-trials th,
+.loader-trials td {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+.loader-trials th + th,
+.loader-trials td {
+  padding-left: 6px;
+}
+.loader-trials caption,
+.loader-trials th:first-child {
+  text-align: left;
+}
+.loader-trials caption {
+  padding-bottom: 6px;
+  font-weight: 600;
+}
+.loader-trials p {
+  font-size: 13px;
+  color: #505866;
+}
+.loader-trials .links {
+  margin: 0;
+  gap: 8px 18px;
+}
+.loader-trials .links a {
+  line-height: 1.55;
+  max-width: 100%;
+  white-space: normal;
 }

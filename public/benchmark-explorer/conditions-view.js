@@ -20,7 +20,8 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
     ' ' +
     source(v.url) +
     (v.extra ? ' · ' + out(v.extra, t('补充依据', 'Also see')) : '') +
-    (v.terms ? ' · ' + out(v.terms, t('许可原文', 'License text')) : '')
+    (v.terms ? ' · ' + out(v.terms, t('许可原文', 'License text')) : '') +
+    (v.checked ? ' · ' + t('许可核对 ', 'Terms checked ') + h(v.checked) : '')
   const cost = (p) => costLabel(p, t(false, true)) + (p.historical ? t('（历史记录）', ' (historical)') : '')
   const rights = (v) => tr(conditionOptions.license[v.policy]) + ' · ' + v.name
   const describe = (p, key) => {
@@ -80,6 +81,7 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
     const rows = order.map(
       (p, index) => `<div class="usage-path ${matching.includes(p) ? 'path-match' : ''}">
       <div class="path-head"><b>${h(tr(p.scope))}</b><small>${matching.includes(p) ? t('符合所选条件 · ', 'Matches · ') : ''}${t('核对', 'Checked')} ${h(p.checked)}</small></div>
+      ${p.languageEvidence ? `<p>${out(p.languageEvidence, t('目标语种未标注 · 原始清单', 'Target language untagged · Manifest'))}</p>` : ''}
       ${evidenceKeys(p)
         .map(
           (k) => `<div class="path-claim"><b>${labelFor(k)}</b>
@@ -91,11 +93,20 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
     </div>`,
     )
     if (rows.length <= 4) return rows.join('')
-    const visible = matching.length && matching.length < rows.length ? matching.length : 1
+    const visible = matching.length && matching.length < rows.length ? Math.min(3, matching.length) : 1
     const hidden = rows.length - visible
+    const extras = rows
+      .slice(visible)
+      .map((body, i) => {
+        if (hidden <= 4) return body
+        const p = order[visible + i]
+        const count = p.volume ? ' · ' + h(volumeLabel(p.volume, t(false, true))) : ''
+        return `<details class="sub-path"><summary>${h(tr(p.scope))}${count}</summary>${body}</details>`
+      })
+      .join('')
     return (
       rows.slice(0, visible).join('') +
-      `<details class="other-paths"><summary>${t('查看其他分区与配置', 'Other splits and configurations')} (${hidden})</summary>${rows.slice(visible).join('')}</details>`
+      `<details class="other-paths"><summary>${t('查看其他分区与配置', 'Other splits and configurations')} (${hidden})</summary>${extras}</details>`
     )
   }
   function pathSummary(r, selection) {
@@ -103,7 +114,13 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
     const { hard, filters } = selection
     const entries = eligiblePaths(r, filters, hard)
     if (!entries.length) return ''
+    const extra = entries.length - 3
+    const more =
+      extra > 0
+        ? `<small>${t('另有 ' + extra + ' 条路径，详见分区', extra + ' more in split details')}</small>`
+        : ''
     return `<div class="hit-path">${entries
+      .slice(0, 3)
       .map((p) => {
         const claims = evidenceKeys(p).filter(
           (k) =>
@@ -113,13 +130,16 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
               ? hard.budget || filters.budget || filters.pricing || hard.pricing
               : hard[k] || filters[k] || (k === 'license' && (hard.licenseName || filters.licenseName))),
         )
-        return `<small>${h(tr(p.scope))} · ${claims.map((k) => h(describe(p, k))).join(' · ')}</small>`
+        return `<small>${[h(tr(p.scope)), ...claims.map((k) => h(describe(p, k)))].join(' · ')}</small>`
       })
-      .join('')}</div>`
+      .join('')}${more}</div>`
   }
   function exportPath(p, cite) {
     return [
       '**' + tr(p.scope) + '** · ' + t('核对', 'Checked') + ' ' + p.checked,
+      ...(p.languageEvidence
+        ? [cite(t('目标语种未标注', 'Target language untagged'), p.languageEvidence)]
+        : []),
       ...evidenceKeys(p).map((k) =>
         [
           labelFor(k),
@@ -127,6 +147,7 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
           tr(p[k].note),
           p[k].extra && cite(t('补充依据', 'Additional source'), p[k].extra),
           p[k].terms && cite(t('许可原文', 'License text'), p[k].terms),
+          p[k].checked && t('许可核对 ', 'Terms checked ') + p[k].checked,
         ]
           .filter(Boolean)
           .join(' · '),
@@ -141,7 +162,22 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
   function guidance(selection, empty = false) {
     if (!selection) return ''
     const on = (k) => selection.hard[k] || selection.filters[k]
+    const tasks = on('tasks') || []
+    const car = tasks.some((k) => k.startsWith('car-') || k === 'cockpit')
+    const web = tasks.some((k) => k.startsWith('js-') || k.startsWith('page-'))
     const hints = [
+      empty &&
+        car &&
+        t(
+          '请分开选择语音识别、界面延迟和实际执行。现有车窗与空调规程无法证明执行器位移、总线信号或实际降温。',
+          'Separate speech recognition, display latency and physical execution. The listed window and AC protocols cannot establish actuator travel, bus signals or measured cooling.',
+        ),
+      empty &&
+        web &&
+        t(
+          '请区分首次加载、滚动后的内容与工具自主操作。虚拟列表仅核对初始行，合成站的公共浏览器负责点击和滚动。',
+          'Distinguish the initial view from loaded content and autonomous actions. Virtualized lists check initial rows. A shared browser handles clicks and scrolling on synthetic sites.',
+        ),
       on('documented') &&
         t(
           '按资料覆盖范围筛选。请打开详情核对分区、许可和适用条件。',
@@ -163,6 +199,8 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
           'Licenses cover the specified data. Check code, upstream content and services separately.',
         ),
       on('runtime') &&
+        !car &&
+        !web &&
         t(
           '仅按同一流程的公开说明匹配。CPU 评分不保证可用 CPU 推理，示例硬件不代表最低要求。',
           'Match documented routes. CPU scoring alone cannot establish CPU inference. Example hardware may exceed the minimum.',

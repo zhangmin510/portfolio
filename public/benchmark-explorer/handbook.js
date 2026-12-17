@@ -27,7 +27,12 @@ export function helpMarkdown(en, base) {
       ...topics.flatMap((s) =>
         ['## ' + t(s.title), ...s.paragraphs]
           .map((x) => (typeof x === 'string' ? x : t(x)))
-          .concat(s.links.map(([hash, zh, eng]) => link(en ? eng : zh, hash)).join(' · ')),
+          .concat(
+            [
+              ...s.files.map(([name, zh, eng]) => '[' + (en ? eng : zh) + '](' + base + name + ')'),
+              ...s.links.map(([hash, zh, eng]) => link(en ? eng : zh, hash)),
+            ].join(' · '),
+          ),
       ),
     ].join('\n\n') + '\n'
   )

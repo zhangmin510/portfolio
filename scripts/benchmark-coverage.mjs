@@ -291,6 +291,7 @@ function projectRow(r) {
           cn(p.scope),
           cn(conditionOptions.license[p.license.policy]),
           p.license.name,
+          p.license.checked || p.checked,
           cn(p.license.note),
           p.license.url,
           p.license.extra,
@@ -390,6 +391,7 @@ function usageRows(r) {
     分区材料: p.rows.map((j) => cn(r.availability[j].scope)).join('、'),
     许可类别: cn(conditionOptions.license[p.license?.policy]),
     许可名称或声明: p.license?.name,
+    许可核对日: p.license && (p.license.checked || p.checked),
     许可说明: cn(p.license?.note),
     Terms: p.license?.note[1],
     许可依据: urls(p.license),
@@ -435,7 +437,7 @@ export function cell(v) {
   const s = String(v ?? '')
   return '"' + (/^\s*[=\-+@]/.test(s) ? "'" : '') + s.replaceAll('"', '""') + '"'
 }
-function csv(rows) {
+export function csv(rows) {
   const keys = Object.keys(rows[0])
   return (
     '\ufeff' +
@@ -448,6 +450,7 @@ function exportCSV(dir, summary) {
     ['基准证据', projects.map(projectRow)],
     ['使用资料补录', rowsFor(usageCohort).map(projectRow)],
     ['题集许可待核实', projects.filter((r) => !r.documented.includes('license')).map(projectRow)],
+    ['当前维护待复核', projects.filter((r) => r.status === 'review').map(projectRow)],
     ['费用依据', projects.filter((r) => r.documented.includes('price')).map(projectRow)],
     ['维护专项复核', rowsFor(inspectionCohort).map(projectRow)],
     [

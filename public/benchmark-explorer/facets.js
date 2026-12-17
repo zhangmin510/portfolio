@@ -264,10 +264,23 @@ export function classify(r) {
       picture:
         has('image-qa', 'chart', 'ocr', 'segmentation', 'detection') ||
         /图片|图像|扫描件/.test(r.io[0].split('→')[0]),
-      audio: has('speech', 'audio-qa') || /音频|录音/.test(r.io[0].split('→')[0]),
+      audio:
+        has('speech', 'audio-qa', 'car-voice-act', 'car-wake', 'car-protection') ||
+        /音频|录音/.test(r.io[0].split('→')[0]),
       video: has('video-qa') || /视频/.test(r.io[0].split('→')[0]),
       code: has('repo', 'code-edit', 'code-reasoning'),
-      interactive: has('desktop', 'manipulation', 'mobile', 'terminal', 'browser', 'customer', 'car-control'),
+      interactive: has(
+        'desktop',
+        'manipulation',
+        'mobile',
+        'terminal',
+        'browser',
+        'customer',
+        'car-control',
+        'car-protection',
+        'js-shadow',
+        'js-nested-action',
+      ),
     }),
     output: marked({
       rank: has('rerank', 'retrieval') && /排[序名]|有序|检索结果|相关文档/.test(r.io[0]),
@@ -276,7 +289,17 @@ export function classify(r) {
       content: has('page-body', 'page-markdown'),
       report: has('report', 'summary', 'gov-report', 'bill'),
       code: has('repo', 'function', 'code-edit', 'text-sql', 'sql'),
-      action: has('desktop', 'mobile', 'manipulation', 'browser', 'customer', 'car-control'),
+      action: has(
+        'desktop',
+        'mobile',
+        'manipulation',
+        'browser',
+        'customer',
+        'car-control',
+        'car-protection',
+        'js-shadow',
+        'js-nested-action',
+      ),
       media: has('text-image', 'text-video'),
     }),
     scoring: marked({

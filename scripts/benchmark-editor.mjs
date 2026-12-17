@@ -140,6 +140,7 @@ const allowed = [
   'nonverbal',
   'bilingual',
   'uses',
+  'adoptionReview',
   'partitions',
   'partition',
   'partitionNote',
@@ -201,15 +202,21 @@ const methods = (xs) =>
 function checkUsage(path, r) {
   knownKeys(
     path,
-    ['scope', 'checked', 'langs', 'region', 'access', 'rows', 'task', ...evidenceFields],
+    ['scope', 'checked', 'langs', 'languageEvidence', 'region', 'access', 'rows', 'task', ...evidenceFields],
     'paths',
   )
   fail(
     both(path.scope) && date(path.checked) && path.checked.length === 10,
     '使用条件需要双语范围与完整核验日',
   )
+  // A language-specific project can include a subset whose language is
+  // untagged. Require its source and never infer a language from the host.
+  if ('languageEvidence' in path) {
+    checkURL(path.languageEvidence)
+    fail(path.langs?.length === 0 && !!path.task && !!r.langs.length, '未标语种的子任务需要空语言列表')
+  }
   fail(
-    array(path.langs, (l) => r.langs.includes(l), r.langs.length ? 1 : 0),
+    array(path.langs, (l) => r.langs.includes(l), r.langs.length && !path.languageEvidence ? 1 : 0),
     '使用条件与语种不一致',
   )
   fail(methods(path.access) && path.access.every((v) => r.access.includes(v)), '使用条件与主档方式不一致')
@@ -228,7 +235,7 @@ function checkUsage(path, r) {
     '至少需要一项条件依据',
   )
   for (const [k, keys] of [
-    ['license', ['name', 'policy', 'terms']],
+    ['license', ['name', 'policy', 'terms', 'checked']],
     ['runtime', ['flags']],
     ['repository', ['name', 'repo']],
     ['volume', ['count', 'unit']],
@@ -242,6 +249,7 @@ function checkUsage(path, r) {
     if ('extra' in claim) checkURL(claim.extra)
     if (k === 'license') {
       text(claim.name, 'paths.license.name')
+      if ('checked' in claim) fail(date(claim.checked) && claim.checked.length === 10, '数据许可核对日期无效')
       fail(includes(conditionOptions.license, claim.policy), '许可类别无效')
       if ('terms' in claim || claim.policy === 'commercial') checkURL(claim.terms)
     } else if (k === 'volume') {
@@ -351,6 +359,15 @@ export function checkRecord(r, all = byId, strict = false) {
   }
   for (const k of ['availability', 'references', 'history', 'toolHistory'])
     if (k in r) fail(Array.isArray(r[k]), k + ' 需为数组')
+  if ('adoptionReview' in r) {
+    const review = r.adoptionReview
+    knownKeys(review, ['checked', 'url', 'note'], 'adoptionReview')
+    fail(
+      both(review.note) && date(review.checked) && review.checked.length === 10,
+      '采用证据复核需要双语结论和完整日期',
+    )
+    checkURL(review.url)
+  }
   if ('inspection' in r) {
     const v = r.inspection
     knownKeys(v, ['kind', 'note', 'url', 'extra', 'checked'], 'inspection')
@@ -642,6 +659,7 @@ export async function audit({ id, links = false, timeout = 10000, limit, baselin
     }
     for (const [key, url] of Object.entries(r.links || {})) collect('links.' + key, url)
     collect('maintenanceUrl', r.maintenanceUrl)
+    collect('adoptionReview.url', r.adoptionReview?.url)
     for (const k of ['url', 'extra']) collect('inspection.' + k, r.inspection?.[k])
     collect('accessUrl', r.accessUrl)
     for (const key of ['regionUrl', 'versionUrl', 'partitionUrl', 'releaseUrl', 'countryUrl', 'languageUrl'])

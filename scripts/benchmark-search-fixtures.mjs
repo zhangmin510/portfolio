@@ -79,7 +79,7 @@ export const follow = [
     'How well does it transcribe multiple speakers inside a noisy car?',
   ],
   [
-    'car-control',
+    'car-tools',
     '车机说把副驾车窗摇下来，参数能填对吗',
     'Can my in-car agent roll down the passenger window with the right arguments?',
   ],
@@ -683,7 +683,7 @@ export const situations = [
     'Can ASR handle the driver and passenger talking at once?',
   ],
   [
-    { tasks: ['car-control'], runtime: ['vehicle'] },
+    { tasks: ['car-window'], runtime: ['vehicle'], exclude: ['tasks:car-remote'] },
     {},
     '我想测试汽车座舱开车窗，不能是模拟器',
     'Can my in-car assistant open a window? No simulation please.',
@@ -799,10 +799,10 @@ export const situations = [
     'I need legal consultation on Chinese law',
   ],
   [
-    { tasks: ['car-control'], runtime: ['vehicle'] },
+    { tasks: ['car-window'], runtime: ['vehicle'] },
     {},
     '我想测车窗，不能是模拟器',
-    'No simulation for this in-car window control test',
+    'No simulation for this car window control test',
   ],
   [
     { tasks: ['page-table-code'] },

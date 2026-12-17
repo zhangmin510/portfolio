@@ -1,5 +1,13 @@
 import { steps as guideSteps, examples as guideExamples } from './guide.js'
 import {
+  matchingCases,
+  lexManifest,
+  lexDraft,
+  lexViewer,
+  loadingReview,
+  loadingSource,
+} from './dynamic-pages.js'
+import {
   changeLabels,
   changed,
   snapshot,
@@ -48,7 +56,7 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1217r4'
+} from './catalog.js?v=1217r5'
 import {
   inspectionKinds,
   conditionLabels,
@@ -57,6 +65,7 @@ import {
   costLabel,
   budgetEntry,
   eligiblePaths,
+  specifiesPath,
 } from './conditions.js'
 import { editionPair, startPair } from './edition-compare.js'
 import { editionView } from './edition-view.js'
@@ -249,6 +258,11 @@ function hash() {
   if (compare.length) p.set('compare', compare.join(','))
   if (detail) {
     p.set('item', detail)
+    if (popup === 'detail' && detail === 'lexbench-web-fetch' && modal.open) {
+      const needle = $('#case-filter')?.value?.slice(0, 160)
+      if (needle) p.set('caseQ', needle)
+      if ($('#case-changes')?.checked) p.set('changed', '1')
+    }
     const v = byId.get(detail)?.version
     if (v) p.set('v', v)
     const snap = byId.get(detail)?.snapshotRef
@@ -652,8 +666,26 @@ function searchOptions() {
   for (const group of modal.querySelectorAll('.filter-group:not(.amount-group)'))
     group.hidden = !group.querySelector('button:not([hidden])')
 }
+function filterCases(box) {
+  const needle = normal(box.querySelector('#case-filter').value)
+  const changed = box.querySelector('#case-changes')?.checked
+  let visible = 0
+  for (const row of box.querySelectorAll('li')) {
+    row.hidden =
+      (changed && !row.dataset.changed) ||
+      (!!needle && !normal(row.textContent + ' ' + row.dataset.tags).includes(needle))
+    if (!row.hidden) visible++
+  }
+  box.querySelector('output').textContent = visible
+    ? t('显示 ' + visible + ' 项', visible + ' shown')
+    : t('当前分区无此任务', 'No matches in this selection')
+}
 document.addEventListener('input', (e) => {
   if (e.target.id === 'miniSearch') searchOptions()
+  if (e.target.id === 'case-filter' || e.target.id === 'case-changes') {
+    filterCases(e.target.closest('.case-index'))
+    push(true)
+  }
 })
 function filterList(keys) {
   return keys
@@ -864,6 +896,10 @@ function pickButton(r, full = false) {
 }
 const reverseLink = (k, v) => btn('reverse', k + '|' + v, h(v) + icon('arrow', 14), 'reverse')
 function adoptionPanel(r) {
+  if (!r.uses.length && r.adoptionReview) {
+    const { checked, url, note } = r.adoptionReview
+    return `<p>${t('采用未核实', 'Adoption unverified')} · ${h(checked)}</p><p>${proofNote(note, url)}</p>`
+  }
   if (!r.uses.length) return `<p>${t('未核实采用记录。', 'No adoption evidence verified yet.')}</p>`
   const matches = evidence(r, filters, reportQuery)
   const others = r.uses.filter((u) => !matches.includes(u))
@@ -918,8 +954,21 @@ function noMatchHint({ hard }, { filters, skip }) {
     return (
       '<p>' +
       t(
-        'IVISTA 有实车语音唤醒规程。CAR-bench 只验证模拟动作和澄清，无法证明实车已执行车控指令。',
-        'IVISTA specifies physical vehicle wake-word trials. CAR-bench evaluates simulated actions and clarification. Physical control remains unverified.',
+        'IVISTA 和 C-ICAP 可查实车试验规程，分别核对车内语音、手机远控及指令防护。未核实通用自测包、执行器日志或车窗位移精度。CAR-bench 仅测模拟工具调用。',
+        'IVISTA and C-ICAP specify vehicle tests for voice, phone control and safeguards. A self-test kit, actuator logs and window travel tolerances are unverified. CAR-bench covers simulation.',
+      ) +
+      '</p>'
+    )
+  if (
+    tasks.some((task) => task.startsWith('js-')) ||
+    values('runtime').includes('dynamic') ||
+    values('pending').some((v) => /动态|javascript|iframe|shadow|dynamic/i.test(v))
+  )
+    return (
+      '<p>' +
+      t(
+        'LexBench 核对网页首次自动加载的指定内容。web-extraction-eval 用公共浏览器操作本地合成站。Stagehand 单独检查框架与点击后的文字。没有证据时，不能由这些任务推断真实网站上的自主翻页或整页保真度。',
+        'LexBench checks specified content on initial loads. A shared browser drives local sites in web-extraction-eval. Stagehand checks frames and post-click text. These tasks alone cannot establish autonomous live pagination or full-page fidelity.',
       ) +
       '</p>'
     )
@@ -1125,11 +1174,101 @@ function snapshotDetail(r) {
     out(snap.url, refName(snap)) + (snap.date ? ' · ' + h(snap.date) : '') + '<br>' + warning,
   )
 }
+function caseIndex() {
+  const params = new URLSearchParams(location.hash.slice(1))
+  const needle = (params.get('caseQ') || '').slice(0, 160)
+  const delta = params.get('changed') === '1'
+  const cases = matchingCases(filters, reportQuery)
+  const title = t('动态网页任务索引', 'Dynamic page cases')
+  const schemas = {
+    body_text: ['正文', 'Body text'],
+    table_row: ['表格行', 'Table rows'],
+    named_link: ['具名链接', 'Named links'],
+    api_operation: ['接口操作', 'API operations'],
+    taxonomy_family: ['分类名称', 'Family names'],
+    quote: ['引语', 'Quotes'],
+    review: ['评论', 'Reviews'],
+    name_description: ['名称与描述', 'Names and descriptions'],
+    earthquake: ['地震记录', 'Earthquake records'],
+    product: ['商品', 'Products'],
+    catalog_product: ['商品目录', 'Catalog items'],
+  }
+  const hostAliases = {
+    'www.feishu.cn': '飞书',
+    's.weibo.com': '微博 新浪微博',
+    'sspai.com': '少数派',
+    'juejin.cn': '掘金 稀土掘金',
+    'www.bilibili.com': '哔哩哔哩 B站',
+    'arco.design': '字节跳动',
+    'nutui.jd.com': '京东',
+    'procomponents.ant.design': '蚂蚁设计',
+    'tdesign.tencent.com': '腾讯',
+  }
+  const changed = cases.filter((x) => x.changedScopes.length).length
+  const items = cases
+    .map((x) => {
+      const tag = schemas[x.schema]
+      const label = tag ? tr(tag) : x.category.replaceAll('_', ' ')
+      const min = x.minimum ? ' · ' + t('至少 ' + x.minimum + ' 条', x.minimum + ' records minimum') : ''
+      const language = x.lang === 'und' ? t('语种未标', 'Language unspecified') : val('langs', x.lang)
+      const tags = [
+        x.schema,
+        x.category,
+        x.lang,
+        x.region,
+        hostAliases[x.host],
+        ...(langs[x.lang] || []),
+        ...(regions[x.region] || []),
+        ...(tag || []),
+      ].join(' ')
+      const revision = x.changedScopes.length
+        ? `<small>${t('v5 范围修订', 'v5 change')} · ${x.changedScopes.join(' + ')}</small>`
+        : ''
+      return `<li data-changed="${x.changedScopes.join(' ')}" data-tags="${h(tags)}"><div>${out(lexViewer(x.line), x.host)}<small>${t('第 ' + x.line + ' 行', 'Line ' + x.line)} · ${language}${x.region ? ' · ' + val('region', x.region) : ''}</small></div>
+   <div>${h(label + min)}</div><code>${h(x.id)}</code>${revision}</li>`
+    })
+    .join('')
+  return section(
+    title,
+    `<details class="case-index" ${needle || delta || (cases.length && cases.length <= 5) ? 'open' : ''}><summary>${t('查阅当前条件下的任务', 'Inspect cases under current filters')} · ${cases.length} / 100</summary>
+  <p>${t('按 v5 的目标语种、地区和最低记录数查找。点击域名打开发布方当前行，核对任务 ID。固定版本可按下列文件的行号查证。', 'Check v5 target language, region and required minimums. Host links open the current viewer. Check the ID and use the line number for the fixed files.')}</p>
+  <div class="case-files">${out(lexManifest, t('v5 清单 · JSONL', 'v5 manifest · JSONL'))}${out(lexDraft, t('修订前草稿 · JSONL', 'Draft · JSONL'))}</div>
+  <label for="case-filter">${t('按站点、语种、地区或任务 ID 查找', 'Filter by host, language, market or case ID')}</label>
+  <input id="case-filter" maxlength="160" value="${h(needle)}" class="mini-search" type="search" placeholder="${t('例如 微博、weibo.com、表格行', 'Try table rows, Japan or weibo.com')}">
+  ${changed ? `<label class="case-changes"><input id="case-changes" type="checkbox" ${delta ? 'checked' : ''}>${t('只看 v5 调整验收范围的任务', 'Show only cases with changed v5 scopes')} (${changed})</label>` : ''}
+  <output aria-live="polite" for="case-filter">${t('显示 ' + cases.length + ' 项', cases.length + ' shown')}</output>
+  <ol>${items}</ol>
+  <small>${t('任务元数据节选自', 'Task metadata adapted from')} ${out('lex-notice.txt', 'LexBench Web Fetch · © 2026 LexMount · Apache 2.0')}</small>
+ </details>`,
+  )
+}
+function loadingPanel() {
+  const percent = (x) => (x * 100).toFixed(x === 0 || x === 1 ? 0 : 2) + '%'
+  const intro = t('本站复跑 · 2026-12-17', 'Local rerun · 2026-12-17')
+  const labels = t(
+    '同一手写提取器在本地合成站的记录覆盖率',
+    'Record coverage of one handwritten extractor on local synthetic sites',
+  )
+  const note = t(
+    '每行取商品和招聘两类站点、各 5 个种子的平均值。浏览器负责滚动和点击。两种方式都可跟随下一页链接。结果只反映这些页面，不衡量自主操作能力。',
+    'Each mean covers five seeds for each of two sites, shopping and jobs. The browser scrolls and clicks. Both modes follow next links. These fixtures measure extraction after loading. Autonomous actions were outside scope.',
+  )
+  const rows = loadingReview
+    .map(
+      ([code, name, http, browser]) =>
+        `<tr data-variant="${code}"><th scope="row">${tr(name)}</th><td>${percent(http)}</td><td>${percent(browser)}</td></tr>`,
+    )
+    .join('')
+  return section(
+    intro,
+    `<div class="loader-trials">
+ <table><caption>${labels}</caption><thead><tr><th scope="col">${t('加载方式', 'Loading')}</th><th scope="col">HTTP</th><th scope="col">${t('浏览器', 'Browser')}</th></tr></thead><tbody>${rows}</tbody></table>
+ <p>${note}</p><div class="chips links"><a download href="./extraction-20261217.csv">${t('下载 40 组对照 · CSV', 'Download 40 pairs · CSV')}</a>${out(loadingSource, t('加载器源码', 'Fetcher source'))}</div></div>`,
+  )
+}
 function detailView(r) {
   // A typed subtask can select one path even without any runtime filters.
-  const pathIsSelected =
-    selectedUse ||
-    r.paths.some((p) => p.task && (filters.tasks?.includes(p.task) || reportQuery.tasks?.includes(p.task)))
+  const pathIsSelected = selectedUse || specifiesPath(r, filters) || specifiesPath(r, reportQuery)
   const matchingPaths = pathIsSelected ? eligiblePaths(r, filters, reportQuery) : []
   const linked = records.filter(
     (x) =>
@@ -1161,6 +1300,8 @@ function detailView(r) {
  <p>${h(tr(r.desc))}</p>
  <div class="chips">${badges(r)}</div>
  <div class="chips links">${pairButton(r, chosenEdition)}${extLinks(r)}</div>
+ ${r.id === 'lexbench-web-fetch' ? caseIndex() : ''}
+ ${r.id === 'web-extraction-eval' ? loadingPanel() : ''}
  <dl>${pair(t('发布 / 运营', 'Publisher'), reverseLink('org', r.org) + ' · ' + names('country', r.country))}
  ${pair(tr(label.target), val('target', r.target))}
  ${pair(tr(label.langs), languagesFor(r))}
@@ -1179,7 +1320,7 @@ function detailView(r) {
  ${r.accessNote ? pair(t('获取范围', 'Availability'), proofNote(r.accessNote, r.accessUrl)) : ''}
  ${(r.partitions || []).map((p) => pair(val('langs', p.lang), (p.region?.length ? names('region', p.region) + ' · ' : '') + badges(p))).join('')}
  ${pair(t('使用局限', 'Limitations'), h(tr(r.limit)))}</dl>
- ${r.paths.length ? section(usageUI.heading(), usageUI.pathPanel(r, matchingPaths, true) + `<div class="usage-guides">${helpDoc('', 'licenses', t('如何核对许可', 'Check licenses'))}${helpDoc('', 'cost', t('如何估算开销', 'Estimate costs'))}</div>`) : ''}
+ ${r.paths.length ? section(usageUI.heading(), usageUI.pathPanel(r, matchingPaths, true) + `<div class="usage-guides">${helpDoc('', 'licenses', t('如何核对许可', 'Check licenses'))}${r.tasks.some((x) => x.startsWith('car-') || x.startsWith('js-')) ? helpDoc('', 'fieldtests', t('查看场景说明和复跑记录', 'View protocols and reruns')) : ''}${helpDoc('', 'recheck', t('下载复核清单', 'Download review files'))}${helpDoc('', 'cost', t('如何估算开销', 'Estimate costs'))}</div>`) : ''}
  ${resourcePanel(r)}
  ${r.parts?.length ? section(t('组成与权重', 'Components and weights'), r.parts.map((p) => `<div class="part"><div>${byId.has(p.id) ? partRef(p) : h(p.name)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')) : ''}
  ${section(t('维护与时间线', 'Maintenance and timeline'), `${inspectionNote(r)}<dl>${pair(tr(label.status), tr(maintenanceLabel(r)))}${maintenanceScopeNote(r)}${r.maintenance ? pair(t('复核依据', 'Review evidence'), proofNote(r.maintenance, r.maintenanceUrl)) : ''}${pair(t('首次发布', 'Released'), r.releaseUrl ? out(r.releaseUrl, r.released) : r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), detailsOfRevision(r))}${r.toolHistory?.length ? pair(t('工具与服务', 'Tools and services'), serviceHistory(r)) : ''}${pair(t('目录核对', 'Catalog review'), (r.reviewedOn || '2026-12-15') + (r.reviewSource ? ' · ' + out(r.reviewSource, t('目录来源', 'Review source')) : ''))}</dl>`)}
@@ -1194,7 +1335,7 @@ function detailView(r) {
  ${linked.length ? section(t('相关基准、套件与榜单', 'Related entries'), `<div class="chips">${linked.map(ref).join('')}</div>`) : ''}
  ${alternatives.length ? section(t('同类任务', 'Similar tasks'), alternatives.map((x) => `<div class="part">${ref(x)}<p>${h(tr(x.desc))}</p></div>`).join('')) : ''}
  ${peers.length ? section(t('同一发布方', 'Same publisher'), `<div class="chips">${peers.map(ref).join('')}</div>`) : ''}
- <p class="note">${t('用途与方法为本站双语整理。可用性依据公开文档，未代跑评测。许可、费用及送评状态以原站为准。', 'Editorial summaries based on source documentation. No runs performed. Confirm licenses, costs and submission status at the source.')}</p>
+ <p class="note">${t('用途与方法为本站双语整理。可用性默认依据公开资料。局部验证另行标明。许可、费用及送评状态以原站为准。', 'Editorial summaries based on source documentation. Limited checks are labeled separately. Confirm licenses, costs and submission status at the source.')}</p>
  <div class="chips">${watchButton(r)}${btn('feedback', r.id, t('反馈条目信息', 'Suggest a correction'), 'bare')}</div>`
 }
 function compareView() {
@@ -1278,7 +1419,7 @@ function compareView() {
     [t('待核实', 'To verify'), barriers],
     [t('下一步', 'Next step'), extLinks],
   ]
-  return `<table><tbody>${lines.map(([title, fn]) => `<tr><th>${title}</th>${entries.map((r) => `<td>${fn(r)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+  return `<table class="compare-grid"><tbody>${lines.map(([title, fn]) => `<tr><th>${title}</th>${entries.map((r) => `<td>${fn(r)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
 }
 function topicView() {
   const codes = focusCountry ? [focusCountry] : options('country')
@@ -1535,6 +1676,8 @@ function dialog() {
   modal.dataset.view = popup + detail + focusCountry + (popup === 'organizations' ? company : '')
   modal.className = popup
   modal.innerHTML = `<div class="cap"><b id="dialogTitle">${title}</b>${btn('language', '', icon('globe', 15) + t('English', '中文'), 'lang')}${btn('close', '', icon('cross', 22), 'bare', t('关闭', 'Close'))}</div><div class="scroll">${body}</div>${actions ? `<div class="dialog-actions">${actions}</div>` : ''}`
+  const caseList = modal.querySelector('.case-index')
+  if (caseList) filterCases(caseList)
   if (oldSearch && $('#miniSearch')) {
     $('#miniSearch').value = oldSearch
     searchOptions()
@@ -1644,6 +1787,12 @@ function markdownRecord(r) {
       labeled(t('工具与服务', 'Tools and services'), cite([p.date, p.tool, tr(p.change)].join(' · '), p.url)),
     ),
     labeled(t('待核实', 'To verify'), barriers(r)),
+    !r.uses.length &&
+      r.adoptionReview &&
+      labeled(
+        t('采用未核实', 'Adoption unverified'),
+        cite(r.adoptionReview.checked + ' · ' + tr(r.adoptionReview.note), r.adoptionReview.url),
+      ),
     ...evidence(r, filters, reportQuery).map(
       (u) =>
         cite(

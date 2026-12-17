@@ -29,7 +29,16 @@ describe('公开目录的证据、版本和分区', () => {
       expect(r.proof.includes('split'), r.id).toBe(Boolean(r.partition))
       expect(r.proof.includes('unresolved'), r.id).toBe(['unknown', 'review'].includes(r.status))
       expect(r.maintenanceUrl, r.id).toMatch(/^https:\/\//)
-      expect(r.uses.length, r.id).toBeGreaterThan(0)
+      if (!r.uses.length) {
+        // An operator's dated review of an incompatible release is not usage.
+        expect(r.adoptionReview?.checked, r.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+        expect(r.adoptionReview?.url, r.id).toMatch(/^https:\/\//)
+        expect(r.adoptionReview?.note, r.id).toHaveLength(2)
+        for (const role of ['vendor', 'third', 'submission']) {
+          expect(countUses(r, {}, role), r.id).toBe(0)
+          expect(matches(r, { role: [role] }), r.id).toBe(false)
+        }
+      }
       for (const code of r.langs) expect(langs[code], r.id).not.toContain(code)
     }
   })

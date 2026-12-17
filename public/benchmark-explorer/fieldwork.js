@@ -270,15 +270,6 @@ const fat = source('FatigueView/fatigueview', '2c7ddbf3bf9627ca7ab1b1088fa45c988
 const fatPaper =
   'https://pure.hw.ac.uk/ws/portalfiles/portal/67344144/FatigueView_A_Multi_Camera_Video_Dataset_for_Vision_Based_Drowsiness_Detection.pdf'
 const fatGuide = fat.file('dataset/README.md')
-const sourceTerms = (url) => ({
-  name: 'Upstream data',
-  policy: 'unverified',
-  ...details(
-    url,
-    '尚未核实数据的再使用许可，需向项目和上游来源核对。',
-    'Dataset reuse terms are unverified. Check with the project and its underlying data sources.',
-  ),
-})
 const reglab = source('reglab/legal_hallucinations', '620734a1ccb84efc6827635ac76a2fb6504b2f64')
 const legalCard = hf + 'reglab/legal_hallucinations'
 const legalFiles = legalCard + '/tree/c1d87c069a3b49a564dc82323d93b276a34cb568'
@@ -424,7 +415,16 @@ export default [
     region: [],
     langs: ['en'],
     domains: ['industry', 'agents'],
-    tasks: ['cockpit', 'car-control', 'function-call', 'dialogue'],
+    tasks: [
+      'cockpit',
+      'car-control',
+      'car-window',
+      'car-ac',
+      'car-window-ac',
+      'car-tools',
+      'function-call',
+      'dialogue',
+    ],
     target: 'agent',
     access: ['self', 'online'],
     paperDate: '2026-01-29',
@@ -594,15 +594,36 @@ export default [
       ),
     },
     license: {
-      policy: 'unverified',
-      name: 'IntelliCockpitBench',
-      ...details(
-        ico.tree('Evaluation/data'),
-        '尚未核实整套图片和问题的独立授权。',
-        'Separate terms for all images and questions remain unverified.',
-      ),
+      policy: 'upstream',
+      name: 'Source videos · academic research',
+      url: 'https://aclanthology.org/2025.findings-acl.798.pdf#page=4',
+      note: [
+        '论文第 4 页把视频平台素材下载限定在学术研究语境。未找到对全部视频帧、驾驶员问题及双语派生问答的统一再发布许可。',
+        'Page 4 describes academic-only downloading of video-platform material. Rights to redistribute all frames, driver questions and derived bilingual QA remain unconfirmed.',
+      ],
+      extra:
+        'https://github.com/Lane315/IntelliCockpitBench/tree/e58972e7807f70685cb160c795b82917dd1d8e9c/Evaluation/data',
+      checked: '2026-12-17',
     },
     related: ['drive-act', 'superclue-auto'],
+
+    references: [
+      {
+        label: ['英文样例文件', 'English example file'],
+        url: 'https://github.com/Lane315/IntelliCockpitBench/blob/e58972e7807f70685cb160c795b82917dd1d8e9c/Evaluation/data/jsonl/english_test.jsonl',
+      },
+    ],
+
+    inspection: {
+      kind: 'access',
+      note: [
+        'Evaluation/data 中有 7 条英文 JSONL 记录、7 份图片文件和一份评分表。问题单 #1 的两条评论均为用户询问。未确认 16,154 条任务的完整分发路径。',
+        'Evaluation/data contains seven English JSONL records, seven image files and a grading workbook. Both replies to issue 1 are user inquiries. Distribution of all 16,154 queries remains unconfirmed.',
+      ],
+      checked: '2026-12-17',
+      url: 'https://github.com/Lane315/IntelliCockpitBench/tree/e58972e7807f70685cb160c795b82917dd1d8e9c/Evaluation/data',
+      extra: 'https://github.com/Lane315/IntelliCockpitBench/issues/1',
+    },
   }),
   entry(auto, {
     id: 'superclue-auto',
@@ -683,13 +704,15 @@ export default [
       ),
     },
     license: {
-      name: 'SuperCLUE-Auto',
       policy: 'unverified',
-      ...details(
-        auto.readme,
-        '样例与成绩公开，整套题目许可待核实。',
-        'Examples and results are public. Full question licensing is unverified.',
-      ),
+      name: 'SuperCLUE-Auto',
+      url: 'https://github.com/CLUEbenchmark/SuperCLUE-Auto/blob/b1b2e41064cecab61afa852d33665a6fe7589107/README.md#L84-L124',
+      note: [
+        '项目展示四类题的样例与评测报告。当前公开目录未列出完整题库授权。需要转发样题、复用评分材料或商用时，请向发布方确认。',
+        'The project shows examples from four categories and an evaluation report. No full-bank reuse terms were found in this release. Confirm rights for samples, grading materials and commercial use with the publisher.',
+      ],
+      extra: 'https://github.com/CLUEbenchmark/SuperCLUE-Auto/tree/b1b2e41064cecab61afa852d33665a6fe7589107',
+      checked: '2026-12-17',
     },
     related: ['mac-slu', 'intellicockpitbench'],
   }),
@@ -1855,8 +1878,8 @@ export default [
     partition: 'Finance Agent v1.1 · public.txt',
     partitionUrl: agent.file('data/public.txt'),
     partitionNote: [
-      '官方方法页描述 537 问。公开仓库的 50 行为样题，未确认逐题对应 v1.1 完整评测。',
-      'The method describes 537 questions. The 50 public examples are not verified as an exact subset of the full v1.1 run.',
+      'v1.1 共 537 题，官方成绩仅基于 337 道私有测试题。v1 的 50 行 CSV 含答案及评分细则，v2.1 又改了问题和判分。请按版本取数。',
+      'v1.1 has 537 questions. Only 337 private tests underpin published results. The 50-row v1 CSV includes answers and rubrics. v2.1 revises questions and scoring. Keep releases separate.',
     ],
     maintenanceScope: 'method',
     maintenanceUrl: agentSite,
@@ -1881,6 +1904,18 @@ export default [
       {
         label: ['平台机构资料', 'Platform operator'],
         url: 'https://www.platform.vals.ai/privacy/Product_Privacy_Statement.pdf#page=1',
+      },
+      {
+        label: ['旧版 v1 的 50 行 CSV', 'Legacy v1 CSV with 50 rows'],
+        url: 'https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/blob/e032439e317c0b312fa1d3da89c18dd1b9efb624/finance_agent_benchmark.csv',
+      },
+      {
+        label: ['后续 v2.1 修订说明', 'Later v2.1 revision notes'],
+        url: 'https://huggingface.co/datasets/vals-ai/finance_agent/blob/5cb3b88c7fdc51d7320a96dd0ec81ea0cb0ff91c/README.md#L17-L31',
+      },
+      {
+        label: ['v2.1 的分区与方法', 'v2.1 splits and methodology'],
+        url: 'https://www.vals.ai/benchmarks/fabv2-1#methodology',
       },
     ],
     uses: [
@@ -1916,13 +1951,16 @@ export default [
       ),
     },
     license: {
-      name: 'Vals AI · Finance Agent',
-      policy: 'unverified',
-      ...details(
-        agentSite,
-        '未核实完整题库的再利用许可。代码公开不授予完整数据访问权。',
-        'Full dataset reuse terms remain unverified. Public code does not grant full data access.',
-      ),
+      policy: 'mixed',
+      name: 'Vals AI · v1.1',
+      url: 'https://www.vals.ai/benchmarks/finance_agent',
+      note: [
+        'v1.1 含公开验证 50、可联系授权的私有验证 150 和永久私有测试 337。旧版 v1 数据卡的 CC BY 4.0 只记在旧包。两个公开清单按空白归一后仅 42 个题干一致，不能跨版套用。',
+        'v1.1 has 50 public and 150 licensable private validation items plus 337 permanently private tests. CC BY 4.0 is listed for legacy v1. Only 42 prompts match across the two public lists after whitespace normalization. Do not transfer the declaration across releases.',
+      ],
+      extra:
+        'https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/blob/e032439e317c0b312fa1d3da89c18dd1b9efb624/README.md#L1-L9',
+      checked: '2026-12-17',
     },
     paths: (p) => [
       {
@@ -2257,15 +2295,28 @@ export default [
       ),
     },
     license: {
-      name: 'ProvData',
-      policy: 'unverified',
-      ...details(
-        provPaper,
-        '原始合同和衍生标注许可均待确认。',
-        'Reuse terms for contracts and derived annotations remain unverified.',
-      ),
+      policy: 'upstream',
+      name: 'ProvData · contract sources',
+      url: 'https://aclanthology.org/2025.acl-long.312.pdf#page=3',
+      note: [
+        '原文来自网上合同和市场监管总局合同示范文本库等来源。另有人工标注及扩写。论文未给出涵盖这批原文和派生条款的统一再发布许可。',
+        'Sources include web contracts and the market regulator’s model contract library. Clauses were also labeled and expanded. The paper does not establish a blanket right to republish all source and derived clauses.',
+      ],
+      extra: 'https://aclanthology.org/2025.acl-long.312.pdf#page=4',
+      checked: '2026-12-17',
     },
     related: ['cuad', 'lawbench', 'lecard-v2'],
+
+    inspection: {
+      kind: 'access',
+      note: [
+        '论文首页脚注 1 指向 labpaper/ProvBench。项目页和仓库元数据查询均返回 404。论文仍可查到分区说明和 448 条测试条款，暂无可核实的公开题包。',
+        'Footnote 1 points to labpaper/ProvBench. Both the project URL and repository metadata returned 404. The paper still documents 448 test clauses. No public task archive was verified.',
+      ],
+      checked: '2026-12-17',
+      url: 'https://aclanthology.org/2025.acl-long.312.pdf#page=1',
+      extra: 'https://aclanthology.org/2025.acl-long.312/',
+    },
   }),
   entry(cfqa, {
     regionNote: [
@@ -2484,7 +2535,20 @@ export default [
         '40 tasks per provider. Repeated prompts are not extra tasks.',
       ),
     },
-    license: sourceTerms(scrbench.readme),
+    license: {
+      policy: 'commercial',
+      name: 'MIT',
+      url: 'https://github.com/opencoredev/scraping-bench/blob/e4cf4c47755d3141d07dfc1567b5a83f0ba65a2a/README.md#L111-L113',
+      note: [
+        '项目明确允许按 MIT 复用任务、评分器、运行框架与结果行。保留版权和许可文本。另核实时访问各站点、转发网页内容和调用付费服务的条件。',
+        'The project explicitly covers tasks, grader, harness and result rows under MIT. Retain copyright and license notices. Check live target access, page redistribution and paid service terms separately.',
+      ],
+      extra:
+        'https://github.com/opencoredev/scraping-bench/blob/e4cf4c47755d3141d07dfc1567b5a83f0ba65a2a/results/wb-v2-corrected/tasks/scrape.json',
+      terms:
+        'https://github.com/opencoredev/scraping-bench/blob/e4cf4c47755d3141d07dfc1567b5a83f0ba65a2a/LICENSE',
+      checked: '2026-12-17',
+    },
     related: ['trace-fetch', 'scrapiq-bench', 'webmainbench'],
   }),
   entry(fat, {
@@ -2568,8 +2632,31 @@ export default [
         'Test footage in the study. Current downloadable duration is unverified.',
       ),
     },
-    license: sourceTerms(fatGuide),
+    license: {
+      policy: 'unverified',
+      name: 'FatigueView',
+      url: 'https://github.com/FatigueView/fatigueview/blob/2c7ddbf3bf9627ca7ab1b1088fa45c988c30ff8e/README.md#L1-L4',
+      note: [
+        '维护者明确说后续标注将随许可审批陆续发布。当前列出视频与打哈欠标注。未找到允许转发人脸视频、其他标注或进行商业评测的统一数据许可。',
+        'The authors tie further annotations to license approvals. Videos and yawning labels are listed. No blanket permission for sharing facial video, other labels or commercial evaluation was verified.',
+      ],
+      extra:
+        'https://github.com/FatigueView/fatigueview/blob/2c7ddbf3bf9627ca7ab1b1088fa45c988c30ff8e/dataset/README.md#L1-L10',
+      checked: '2026-12-17',
+    },
     related: ['drive-act', 'intellicockpitbench'],
+
+    inspection: {
+      kind: 'access',
+      note: [
+        '按目录核对，打哈欠标注在训练和测试目录各有 10 个 JSON。发布清单中眨眼标注仍未勾选。没有据此确认全部视频和其他特征都可取得。',
+        'The yawning folders list 10 JSON files each for training and testing. Blinking remains unchecked in the release list. Availability of all videos and remaining features is unconfirmed.',
+      ],
+      checked: '2026-12-17',
+      url: 'https://github.com/FatigueView/fatigueview/tree/2c7ddbf3bf9627ca7ab1b1088fa45c988c30ff8e/dataset/yawning',
+      extra:
+        'https://github.com/FatigueView/fatigueview/blob/2c7ddbf3bf9627ca7ab1b1088fa45c988c30ff8e/dataset/README.md#L1-L10',
+    },
   }),
   entry(zhi, {
     regionNote: [
@@ -2825,7 +2912,18 @@ export default [
         'One step per trading day for one configuration. Each step can involve multiple model calls.',
       ),
     },
-    license: sourceTerms(stock.readme),
+    license: {
+      policy: 'research',
+      name: 'Academic and noncommercial research',
+      url: 'https://arxiv.org/pdf/2510.02209v1#page=13',
+      note: [
+        '论文明确将 StockBench 限定为学术和非商业研究，并交代行情、基本面与新闻来源。仓库的 Apache 2.0 声明不能代替这些数据的使用条件。',
+        'The paper expressly limits StockBench to academic and noncommercial research and identifies the sources of prices, fundamentals and news. The repository’s Apache 2.0 notice does not override those data terms.',
+      ],
+      extra:
+        'https://github.com/ChenYXxxx/stockbench/blob/ce8b2b3483590646ad3b650ac8221f43f76fd091/README.md#L130-L132',
+      checked: '2026-12-17',
+    },
     related: ['backtestbench', 'finance-agent', 'finqa'],
   }),
   entry(backtest, {
@@ -2888,13 +2986,14 @@ export default [
     ],
     inspection: {
       kind: 'conflict',
-      checked,
-      url: backtest.file('run.sh'),
-      extra: backtest.tree('AutoBacktest'),
       note: [
-        '入口脚本与仓库目录不同，未验证端到端运行。',
-        'Runner and directory paths differ. End-to-end operation unverified.',
+        'v1.0 和当前提交的差异仅在 README。启动脚本仍从 AutoQuant 进入首个阶段，三个程序实际都在 AutoBacktest 下。先检查工作路径及数据库，未实跑。',
+        'Only README differs between v1.0 and this revision. The script starts in AutoQuant while all three programs live under AutoBacktest. Check working paths and database setup. No run was performed.',
       ],
+      checked: '2026-12-17',
+      url: 'https://github.com/jensenw1/BacktestBench/blob/4bacdfbe83b39616ebcecbbd0027b01a146a2f22/run.sh#L21-L34',
+      extra:
+        'https://github.com/jensenw1/BacktestBench/tree/4bacdfbe83b39616ebcecbbd0027b01a146a2f22/AutoBacktest',
     },
     accessUrl: backtest.readme,
     availability: [
@@ -2934,8 +3033,25 @@ export default [
         backPaper + '#page=6',
       ),
     },
-    license: sourceTerms(backtest.readme),
+    license: {
+      policy: 'upstream',
+      name: 'Elmleaf · market data',
+      url: 'https://arxiv.org/pdf/2605.17937v1#page=2',
+      note: [
+        '论文 §2.1 将行情归于 Elmleaf。请分别核对原始行情、导入表及派生策略题的使用条件。公开的 test.json 未附整库商业转授权。',
+        'Section 2.1 credits Elmleaf for market data. Check rights for market feeds, imported tables and derived strategy questions separately. Public test.json carries no blanket commercial grant.',
+      ],
+      extra: 'https://github.com/jensenw1/BacktestBench/tree/4bacdfbe83b39616ebcecbbd0027b01a146a2f22/tables',
+      checked: '2026-12-17',
+    },
     related: ['stockbench', 'tat-qa', 'finqa'],
+
+    references: [
+      {
+        label: ['v1.0 至核对提交的差异', 'Changes since v1.0'],
+        url: 'https://github.com/jensenw1/BacktestBench/compare/v1.0...4bacdfbe83b39616ebcecbbd0027b01a146a2f22',
+      },
+    ],
   }),
   entry(faith, {
     id: 'faith-finance',
@@ -3039,8 +3155,27 @@ export default [
         faith.readme,
       ),
     },
-    license: sourceTerms(faith.readme + '#license'),
+    license: {
+      policy: 'mixed',
+      name: 'FAITH · Apache 2.0 / 10-K',
+      url: 'https://github.com/ZHANG-MENGAO/FAITH/blob/8ee6f4f271759839a83afb5dda09d75c904a6c9f/README.md#L228-L230',
+      note: [
+        '数据集 README 指向 Apache 2.0。main.json 含公司 10-K 报告的表格与句子，另有模型标注。转发原文和标签前分别核实。#1 针对 pilot.json 的许可询问尚无答复。',
+        'The dataset README points to Apache 2.0. main.json includes tables and sentences from 10-K filings as well as model labels. Check rights to excerpts and labels separately. Issue 1 on pilot.json remains unanswered.',
+      ],
+      extra:
+        'https://github.com/ZHANG-MENGAO/FAITH/blob/8ee6f4f271759839a83afb5dda09d75c904a6c9f/README.md#L1-L10',
+      terms: 'https://github.com/ZHANG-MENGAO/FAITH/blob/8ee6f4f271759839a83afb5dda09d75c904a6c9f/LICENSE',
+      checked: '2026-12-17',
+    },
     related: ['finqa', 'tat-qa', 'financebench'],
+
+    references: [
+      {
+        label: ['先导文件 pilot.json 的许可询问', 'License question about pilot.json'],
+        url: 'https://github.com/ZHANG-MENGAO/FAITH/issues/1',
+      },
+    ],
   }),
   entry(reglab, {
     id: 'legal-hallucinations',
@@ -3180,7 +3315,7 @@ export default [
     target: 'model',
     access: ['self', 'offline'],
     version: 'questions.json v1.4',
-    status: 'review',
+    status: 'active',
     updated: '2026-09-08',
     change: [
       '在题库中增加三道条文级陷阱题，涉及条号、数字和失效法律。',
@@ -3216,14 +3351,15 @@ export default [
     partition: 'questions.json · v1.4',
     partitionUrl: citeQ,
     partitionNote: [
-      '文件声明 v1.4，实数 29 题。原仓库报告只列 Q01 至 Q23。',
-      'The file specifies v1.4 and contains 29 questions. The published results matrix only goes through Q23.',
+      '当前 v1.4 有 29 题。原报告提交时为 v1.2，逐题矩阵仅列 Q01 至 Q23。',
+      'v1.4 has 29 questions. The report was committed with v1.2. Its question matrix goes only from Q01 to Q23.',
     ],
-    maintenanceScope: 'split',
-    maintenanceUrl: citeHistory,
+    maintenanceScope: 'data',
+    maintenanceUrl:
+      'https://github.com/vickywu97/legal-hallucination-bench/blob/e27576041e6d6308c3c3f801ed8f1cebb7e2f42c/CHANGELOG.md#L8-L21',
     maintenance: [
-      '题库与逐题矩阵范围不一致。历史引注结果需结合当时知识库与题目查看。',
-      'The question file and result matrix differ in scope. Check the original question set and knowledge base for historical comparisons.',
+      '维护方在 2026-09-06 和 09-08 两次扩题，v1.4 新增条号、数字及失效法三种陷阱。维护证据限题库，公开成绩仍是旧版。',
+      'The maintainer expanded the task set on 2026-09-06 and 2026-09-08. v1.4 adds article number, value and repealed law traps. This maintenance evidence applies to questions only. The published results are historical.',
     ],
     accessUrl: citeCheck.readme + '#L119-L163',
     availability: [
@@ -3266,8 +3402,50 @@ export default [
         'Counts questions in the supplied file. The number of citations depends on model responses.',
       ),
     },
-    license: sourceTerms(citeCheck.readme),
+    license: {
+      policy: 'research',
+      name: 'Research and education',
+      url: 'https://github.com/vickywu97/legal-hallucination-bench/blob/e27576041e6d6308c3c3f801ed8f1cebb7e2f42c/README.md#L13',
+      note: [
+        '项目声明基准仅供研究与教育。MIT 文件针对软件。配套知识库另有 CC BY-SA 4.0 数据声明，不能据此推定 29 道题及模型报告也可按该许可转发。',
+        'The project limits the benchmark to research and education. MIT addresses software. A separate CC BY-SA 4.0 data notice for the companion knowledge base does not establish the same rights for the 29 prompts or model reports.',
+      ],
+      extra:
+        'https://github.com/vickywu97/legal-hallucination-bench/blob/e27576041e6d6308c3c3f801ed8f1cebb7e2f42c/LICENSE',
+      checked: '2026-12-17',
+    },
     related: ['legal-hallucinations', 'lawbench', 'provbench'],
+
+    references: [
+      {
+        label: ['成绩对应的 v1.2 原题', 'v1.2 questions at the report commit'],
+        url: 'https://github.com/vickywu97/legal-hallucination-bench/blob/2d6155dde4635ea0f1f67f517eef945562347c66/questions.json',
+      },
+      {
+        label: ['2026-08-07 的公开报告快照', 'Public report snapshot from 2026-08-07'],
+        url: 'https://github.com/vickywu97/legal-hallucination-bench/blob/2d6155dde4635ea0f1f67f517eef945562347c66/benchmark/reports/leaderboard.md',
+      },
+      {
+        label: ['过渡版 v1.3 的 26 题', '26 questions in intermediate v1.3'],
+        url: 'https://github.com/vickywu97/legal-hallucination-bench/blob/e6e61696a708483e48a6e77ff82e3be375e2f61f/questions.json',
+      },
+      {
+        label: ['配套知识库数据许可', 'Companion knowledge base data license'],
+        url: 'https://github.com/vickywu97/verified-chinese-law-kb/blob/ac90882260881fead2dcf7a0f7862b841d4fd4e4/LICENSE-DATA',
+      },
+    ],
+
+    inspection: {
+      kind: 'files',
+      note: [
+        '追溯报告提交，当时的 v1.2 为 23 题，203 条引注涉及 23 个题号。v1.3 扩至 26 题，v1.4 为 29 题。当前仓库的旧榜和引注明细均未随之重跑，不能作为 29 题成绩。',
+        'At the report commit, v1.2 had 23 questions and 203 citations covering 23 IDs. v1.3 expanded to 26 questions and v1.4 to 29. The stored chart and citations remain unchanged. They do not establish results for 29 questions.',
+      ],
+      checked: '2026-12-17',
+      url: 'https://github.com/vickywu97/legal-hallucination-bench/blob/e27576041e6d6308c3c3f801ed8f1cebb7e2f42c/CHANGELOG.md#L8-L21',
+      extra:
+        'https://github.com/vickywu97/legal-hallucination-bench/blob/e27576041e6d6308c3c3f801ed8f1cebb7e2f42c/benchmark/reports/verifications.jsonl',
+    },
   }),
   entry(null, {
     id: 'readerlm-eval',
@@ -3368,13 +3546,15 @@ export default [
       ),
     },
     license: {
-      name: 'Jina AI · evaluation data',
       policy: 'unverified',
-      ...details(
-        reader,
-        '模型权重的条款不能用于判断测试页面和参考答案的许可。',
-        'Check test pages and reference material separately from weight licensing.',
-      ),
+      name: 'ReaderLM-v2 · Structured Data Extraction',
+      url: 'https://jina.ai/news/readerlm-v2-frontier-small-language-model-for-html-to-markdown-and-json/',
+      note: [
+        '发布文章说明三项量化任务和另行检查的十个网页来源。模型的 CC BY-NC 4.0 未说明覆盖评测 HTML、转换参考和字段标注，尚未找到单独题库授权。',
+        'The article describes three quantitative tasks and a separate review of ten sources. The model’s CC BY-NC 4.0 does not establish terms for evaluation HTML, reference conversions or field labels. A dataset grant is unconfirmed.',
+      ],
+      extra: 'https://huggingface.co/jinaai/ReaderLM-v2',
+      checked: '2026-12-17',
     },
     related: ['webmainbench', 'page2ai', 'scraping-bench'],
   }),
@@ -3483,6 +3663,7 @@ export default [
   }),
   entry(null, {
     id: 'ivista-wake',
+    parent: 'ivista-cabin',
     name: 'IVISTA · 语音交互唤醒试验',
     alias: '中国智能汽车指数 智能交互 语音触屏 唤醒率 唤醒时间 IVISTA Voice and Touch-Screen Wake Word Tests',
     org: '中国汽车工程研究院股份有限公司 · CAERI',
@@ -3574,7 +3755,17 @@ export default [
         '100 trials for wake rate and 20 for response time. The total is a workload count only.',
       ),
     },
-    license: sourceTerms(ivTest),
+    license: {
+      policy: 'upstream',
+      name: 'Manufacturer wake words',
+      url: 'https://autoindex.org.cn/upload/default/20250402/e9ccd172dcb69a78481ed0e538d3a6b7.pdf#page=3',
+      note: [
+        '规程规定唤醒词集由车辆生产商提供。自录音频、厂商词表和试验记录的许可需分别核对。公开规程未随附通用录音授权。',
+        'The protocol assigns the wake-word set to the vehicle manufacturer. Check permissions for vocabulary, recordings and trial logs separately. It supplies no general recording license.',
+      ],
+      extra: 'https://autoindex.org.cn/upload/default/20250402/e9ccd172dcb69a78481ed0e538d3a6b7.pdf#page=11',
+      checked: '2026-12-17',
+    },
     related: ['aishell-5', 'mac-slu', 'car-bench'],
   }),
   entry(flores, {
@@ -4110,7 +4301,18 @@ export default [
         'The three files total 2,948 rows. For a single split use its own row count. Scoring demand also depends on sentence and citation counts.',
       ),
     },
-    license: sourceTerms(alceData),
+    license: {
+      policy: 'upstream',
+      name: 'ASQA · QAMPARI · ELI5',
+      url: 'https://arxiv.org/pdf/2305.14627#page=2',
+      note: [
+        '表 1 列出三组题源。ASQA 与 QAMPARI 使用 Wikipedia，ELI5 检索 Sphere。下载包还含检索段落。转发时需分别核对原题、回答与网页摘录的授权。',
+        'Table 1 pairs ASQA and QAMPARI with Wikipedia, and ELI5 with Sphere. The bundle includes retrieved passages. Check rights for questions, answers and web excerpts separately before sharing.',
+      ],
+      extra:
+        'https://github.com/princeton-nlp/ALCE/blob/246c476a4edfc564266b7346b6e29ef4861ae937/README.md#L43-L46',
+      checked: '2026-12-17',
+    },
     related: ['ragtruth', 'deepresearch-bench'],
   }),
 ]

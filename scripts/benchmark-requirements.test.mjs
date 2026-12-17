@@ -67,17 +67,22 @@ describe('分开核实用户要求的证据', () => {
     expect(ids('中文测美国法多轮咨询')).toEqual([])
     expect(ids('英语测美国法多轮咨询')).toEqual(['dlawbench'])
   })
-  it('网页动态字段不代表正文、Markdown 或公式保真度', () => {
+  it('动态正文已有对应分项，仍不能证明 Markdown 或公式保真度', () => {
     for (const q of [
       '能抓取网页正文，也能处理 JavaScript 吗',
       'Fetch the main content of a JavaScript-rendered site',
-      'ReadPage 能把动态网页转成 Markdown 吗',
-      'Extract formulas from a dynamic web page',
-    ]) {
+    ])
+      expect(ids(q), q).toEqual(['lexbench-web-fetch'])
+    for (const q of ['ReadPage 能把动态网页转成 Markdown 吗', 'Extract formulas from a dynamic web page']) {
       expect(intent(q).hard.pending, q).toBeDefined()
       expect(ids(q), q).toEqual([])
     }
-    expect(ids('测动态网页的字段抽取')).toEqual(['scraping-bench'])
+    expect(ids('测动态网页的字段抽取')).toEqual([
+      'lexbench-web-fetch',
+      'scraping-bench',
+      'stagehand-frames',
+      'web-extraction-eval',
+    ])
     expect(ids('ReadPage 解析正文，不要求执行 JavaScript')).toEqual(ids('网页正文抽取'))
   })
   it('区分评测仓库、单个下载地址和代码库修复任务', () => {
@@ -92,7 +97,8 @@ describe('分开核实用户要求的证据', () => {
     expect(hasEvidence({ rows: [1] }, 'codeRepo', row(source))).toBe(false)
     expect(intent('我需要代码仓库修复的评测').hard).toEqual({ tasks: ['repo'] })
     expect(ids('网页解析，必须提供代码仓库')).toContain('webmainbench')
-    expect(ids('车窗能不能关，不能是模拟器')).toEqual([])
+    expect(ids('车窗能不能关，不能是模拟器')).toEqual(['cicap-remote', 'ivista-voice-control'])
+    expect(ids('车窗能不能关，不能是模拟器，必须有CAN总线记录')).toEqual([])
   })
 })
 
@@ -115,7 +121,7 @@ describe('空结果保留目标任务', () => {
       ['我想用中文测美国法多轮咨询', 'consultation', 'dlawbench'],
       ['I need US law consultations in Chinese', 'consultation', 'dlawbench'],
       ['把同一个中文网页的表格公式代码都抽出来', 'page-tfc-same', 'webmainbench'],
-      ['想测车机在实车里能不能把空调打开', 'car-control', 'car-bench'],
+      ['想测车机在实车里能不能把空调打开，必须要有 CAN 总线记录', 'car-ac', 'ivista-voice-control'],
     ]) {
       const { options, near } = suggest(q)
       expect(options.length, q).toBeGreaterThan(0)
@@ -235,7 +241,15 @@ describe('资料与许可不能跨分区推断', () => {
       '网页读取，必须提供题目、答案和评分脚本',
       'I need web page parsing with questions, answers and a grading script',
     ]) {
-      const expected = ['article-extraction', 'page2ai', 'scraping-bench', 'webmainbench']
+      const expected = [
+        'article-extraction',
+        'lexbench-web-fetch',
+        'page2ai',
+        'scraping-bench',
+        'stagehand-frames',
+        'web-extraction-eval',
+        'webmainbench',
+      ]
       expect(intent(q).hard.available, q).toEqual(['questions', 'answers', 'scorer'])
       expect(ids(q)).toEqual(expected)
       expect(ids('网页解析，必须提供题目', { filters: { available: ['answers', 'scorer'] } })).toEqual(
@@ -306,9 +320,10 @@ describe('口语表达中的测量边界', () => {
       'I want to see if the windows are rolling down in a real car',
       'Can I test on-board air conditioning in an actual vehicle?',
     ]) {
-      expect(intent(q).hard, q).toEqual({ runtime: ['vehicle'], tasks: ['car-control'] })
-      expect(ids(q), q).toEqual([])
-      expect(ids(q, { skip: ['runtime'] })).toEqual(['car-bench'])
+      expect(intent(q).hard.runtime, q).toContain('vehicle')
+      expect(ids(q), q).toContain('ivista-voice-control')
+      expect(ids(q), q).not.toContain('car-bench')
+      expect(ids(q, { skip: ['runtime'] }), q).toContain('car-bench')
     }
     for (const q of ['不用真车，测车载空调', 'Simulated car control is fine, real car not required'])
       expect(ids(q), q).toEqual(['car-bench'])
@@ -408,6 +423,12 @@ describe('短句与真实使用条件', () => {
       expect(ids(q).length, q).toBeGreaterThan(0)
     }
   })
+  it('实车触控响应可核对空调页面计时，触控精度仍无直接依据', () => {
+    for (const q of ['想评测车机屏幕的触控延迟，需要中国本土场景', 'In-car touchscreen response time']) {
+      expect(intent(q).hard.tasks, q).toEqual(['car-touch-time'])
+      expect(ids(q), q).toEqual(['cicap-touch-ac'])
+    }
+  })
   it('未知任务或没有资料支持的子任务不回退到宽领域或只应用语言条件', () => {
     for (const q of [
       '量子退火，必须离线',
@@ -416,8 +437,8 @@ describe('短句与真实使用条件', () => {
       'Any benchmarks in English for RNA folding?',
       '区块链智能合约审计，必须中文',
       'Smart contract reviews, English only',
-      '想评测车机屏幕的触控延迟，需要中国本土场景',
-      'In-car touchscreen response time',
+      '想评测车机屏幕的触控精度，需要中国本土场景',
+      'In-car touch accuracy',
       'Web Fetch retry success rate',
       '想看网页抓取被限流时的重试成功率',
       '在安卓手机上调用 ReadPage 解析网页，不要联网',

@@ -29,6 +29,8 @@ import search from './search.js'
 import globalData from './global.js'
 import fields from './fields.js'
 import fieldwork from './fieldwork.js'
+import vehicleProtocols from './vehicle-protocols.js'
+import dynamicPages from './dynamic-pages.js'
 import { subtopics, assignedTasks, scenario, requiresOnePage } from './scenarios.js'
 import { evidenceRules, localLawNames, localeRules, taskPhrase, unknownSubject } from './qualifiers.js'
 import ecosystem from './ecosystem.js'
@@ -272,6 +274,8 @@ export const records = [
   ...boards,
   ...community,
   ...fieldwork,
+  ...vehicleProtocols,
+  ...dynamicPages,
 ]
   .map((base) => {
     const update = reviews[base.id]
@@ -645,6 +649,57 @@ const ordinaryNames = new Set(
     ' ',
   ),
 )
+// Protocol aliases refer to an entire family. A date next to the family
+// denotes its edition. It is unrelated to the date of a vehicle review.
+const protocolNames = [
+  ['ivista-cabin', /(?<![a-z])IVISTA(?![a-z])|中国汽研(?:标准指数中心)?|中国汽车工程研究院/i],
+  ['cicap-cabin', /(?<![a-z])C[ -]?ICAP(?![a-z])|中汽测评/i],
+  ['lexbench-web-fetch', /(?<![a-z])LexBench(?:[ _-]*Web[ _-]*Fetch)?(?![a-z])/i],
+  ['stagehand-frames', /(?<![a-z])Stagehand(?![a-z])/i],
+  ['web-extraction-eval', /(?<![a-z])WXEval(?![a-z])/i],
+]
+function protocolRequest(input, hard, pref) {
+  let q = input,
+    vehicle = false
+  const requested = new Map()
+  for (const [id, matcher] of protocolNames) {
+    const m = q.match(matcher)
+    if (!m) continue
+    const cabin = id.endsWith('-cabin')
+    vehicle ||= cabin
+    const prefix = q.slice(0, m.index)
+    const suffix = q.slice(m.index + m[0].length)
+    const edition = cabin
+      ? suffix.match(/^[\s·-]*((?:20\d\d)(?:\s*A\d)?|A\d)(?:\s*年?版)?(?!\d)/i) ||
+        prefix.match(/(20\d\d)(?:\s*年?版)?\s*$/)
+      : id === 'lexbench-web-fetch'
+        ? suffix.match(/^[\s-]*(v\d+(?:\.\d+){0,2})(?![\d.])/i)
+        : null
+    const key = edition?.[1].trim()
+    const tokens = key?.toLowerCase().match(/20\d\d|a\d+|v\d+(?:\.\d+)*/g)
+    const supported = (r) => {
+      const tags = r.version?.toLowerCase().split(/[^a-z0-9.]+/) || []
+      if (!key) return true
+      return tokens?.every((part) =>
+        tags.some((tag) => tag === part || (part.startsWith('v') && tag.startsWith(part + '.'))),
+      )
+    }
+    const family = records.filter((r) => (r.id === id || r.parent === id) && supported(r))
+    const target = isPreference(prefix, suffix) ? pref : hard
+    if (!family.length) (target.pending ??= []).push(m[0] + ' ' + key)
+    else if (target === pref) (target.named ??= []).push(...family.map((r) => r.id))
+    else {
+      requested.set(id, family)
+      if (!hard.named?.includes(id)) (hard.named ??= []).push(id)
+    }
+    q = q.replace(matcher, withoutSpan)
+    if (edition) {
+      const offset = edition.input === suffix ? m.index + m[0].length : edition.index
+      q = q.slice(0, offset) + withoutSpan(edition[0]) + q.slice(offset + edition[0].length)
+    }
+  }
+  return { q, vehicle, requested }
+}
 function consumeNames(q, hard) {
   // Treat words inside a proper name as a single identifier. Keep the positions
   // of other terms intact so a stated requirement or preference still applies.
@@ -739,7 +794,8 @@ export function intent(input) {
   if (exactNames.has(n)) return { hard, pref, term: n }
   const hints = {}
   const framed = taskPhrase(raw, findLabel)
-  const stripped = framed ? raw : consumeNames(raw, hard)
+  const namedProtocol = protocolRequest(framed ? raw : consumeNames(raw, hard), hard, pref)
+  const stripped = namedProtocol.q
   const q = excludeDemands(parseActors(raw, parseConditions(stripped, hard, pref), hard, pref, hints), hard)
   const picked = framed || (!hard.named && taskPhrase(q, findLabel))
   const specified = q !== raw || !!picked
@@ -752,16 +808,22 @@ export function intent(input) {
       /真车|实车|physical (?:car|vehicle)|real (?:car|vehicle|in-car)/i.test(x),
     )
   const vehicleHint =
-    !hard.exclude?.includes('tasks:cockpit') && (physical || /实车|真车|车机实测/.test(stripped))
+    !hard.exclude?.includes('tasks:cockpit') &&
+    (physical || (namedProtocol.vehicle && !!normal(stripped)) || /实车|真车|车机实测/.test(stripped))
   const wake =
     /车里|车载|车机|舱内|车内|座舱|实车|真车|\b(?:vehicle|car|cockpit)\b/i.test(raw) &&
     /误唤醒|误触发|accidental (?:activation|trigger)|false (?:wake|alarm)/i.test(raw)
   const control =
     physical &&
-    /实车控制|真实车控|physical (?:car |vehicle )?(?:window movement|actuation|controls?)/i.test(raw)
+    /实车控制|真实车控|实际执行|真实执行|实际动作|真实动作|physical (?:car |vehicle )?(?:window movement|actuation|controls?)/i.test(
+      raw,
+    )
   const scene = picked
     ? undefined
-    : scenario(q + (vehicleHint ? ' 车载' : '') + (wake ? ' 车载唤醒' : '') + (control ? ' 车控' : ''))
+    : scenario(
+        q + (vehicleHint ? ' 车载' : '') + (wake ? ' 车载唤醒' : '') + (control ? ' 车控' : ''),
+        stripped,
+      )
   // Keep parsing the complete set of constraints even when the user's own
   // search results cannot be evaluated directly. Use the unmasked context for
   // phrases like "without internet access or relevance judgments".
@@ -868,6 +930,13 @@ export function intent(input) {
     return { hard, pref, term: n }
   if (picked) hard[picked.key] = [picked.id]
   if (scene) hard.tasks = scene.tasks || [scene.task]
+  for (const [key, value, match] of scene?.specs || []) {
+    const target = isPreference(raw.slice(0, match.index), raw.slice(match.index + match[0].length))
+      ? pref
+      : hard
+    if (key === 'exclude' && value === 'tasks:js-complex' && hard.access?.includes('offline')) continue
+    if (!target[key]?.includes(value)) (target[key] ??= []).push(value)
+  }
   if (scene?.rendering) {
     const m = scene.rendering
     const target = isPreference(raw.slice(0, m.index), raw.slice(m.index + m[0].length)) ? pref : hard
@@ -875,7 +944,7 @@ export function intent(input) {
   }
   // "Fetch a live URL and strip ads" keeps both the live and extraction
   // constraints. A static corpus alone cannot establish a live result.
-  if (scene?.task?.startsWith('page-') || ['js-page', 'code-blocks', 'live-markdown'].includes(scene?.task)) {
+  if (/^(?:js-|page-)/.test(scene?.task) || ['code-blocks', 'live-markdown'].includes(scene?.task)) {
     // Keep "Web Fetch + ReadPage" as a broad catalog query. When a
     // user explicitly asks to fetch AND extract, require live access.
     const extraction = !['page-read', 'page-fetch'].includes(scene.task)
@@ -885,9 +954,16 @@ export function intent(input) {
           /web[ _.:-]?fetch|(?:抓取|抓到|加载|打开|访问|爬取)\s*(?:目标|指定|给定的?)?\s*(?:网址|网站|网页|url)|(?:url|网址|网站).{0,24}(?:能打开|加载|成功访问|抓取|爬取|be loaded|be fetched)|(?:fetch|load|visit|open)(?:ing|es|s)? (?:a |the )?(?:web ?page|website|url)s?\b/i,
         )) ||
       q.match(
-        /(?:必须|需要|要求|一定要|得|只看)?(?:实时|在线)(?:从|抓|爬|解析|读|访问|获取|加载|网|打开|提取)|\blive (?:urls?|scraping|pages?|web ?(?:pages?|sites?)|web|fetching|fetch)\b/i,
+        /(?:必须|需要|要求|一定要|得|只看)?(?:实时|在线)(?:从|抓|爬|解析|读|访问|获取|加载|网|打开|提取)|\blive (?:urls?|sites?|scraping|pages?|web ?(?:pages?|sites?)|web|fetching|fetch)\b/i,
       )
-    if (live) {
+    if (
+      live &&
+      !(
+        /web[ _.:-]?fetch/i.test(live[0]) &&
+        /read[ _.:-]?page/i.test(q) &&
+        !/实时|在线|live |external /i.test(q)
+      )
+    ) {
       const f = isPreference(raw.slice(0, live.index), raw.slice(live.index + live[0].length)) ? pref : hard
       if (!f.access?.includes('online')) (f.access ??= []).push('online')
     }
@@ -969,13 +1045,19 @@ export function intent(input) {
         arg,
       ) ||
       scenario(arg) ||
+      (scene &&
+        /^(?:js-|page-)/.test(scene.task) &&
+        /^(?:(?:处理|支持|执行|加载|渲染|运行)\s*)?(?:javascript|js)(?:\s*(?:动态|渲染|处理|执行|rendering))?$/i.test(
+          arg,
+        )) ||
       (scene?.rendering &&
         /^(?:处理|执行|加载|渲染|运行)$/.test(arg) &&
         /(?:javascript|js)\s*$/i.test(q.slice(0, m.index))) ||
       (scene?.task?.endsWith('-same') && requiresOnePage(arg)) ||
       (scene &&
-        /^(?:page-|js-page|code-blocks|live-markdown)/.test(scene.task) &&
+        /^(?:page-|js-|code-blocks|live-markdown)/.test(scene.task) &&
         scenario('网页 ' + arg)?.task === scene.task) ||
+      (scene?.task?.startsWith('car-') && scenario('车载 ' + arg)?.task === scene.task) ||
       patterns.some(([, , re]) => matchRule(re, arg))
     )
       continue
@@ -1007,6 +1089,11 @@ export function intent(input) {
     hard.named = unique(
       ids.flatMap((id) => {
         const entry = byId.get(id)
+        if (namedProtocol.requested.has(id)) {
+          const family = namedProtocol.requested.get(id)
+          const specific = family.filter((r) => hard.tasks?.some((task) => r.tasks.includes(task)))
+          return (specific.length ? specific : family).map((r) => r.id)
+        }
         if (entry.type !== 'suite') return [id]
         const members = records.filter(
           (r) =>
@@ -1151,6 +1238,10 @@ export function results({
     const task = hard.tasks?.[0]
     if (task === 'web' && r.tasks.includes('qa')) score++
     if (['law', 'finance'].includes(task) && r.type === 'suite') score++
+    if (['js-page', 'js-complex'].includes(task)) {
+      if (r.tasks.includes('js-complex')) score += 0.3
+      if (r.tasks.includes('page-fetch')) score += 0.2
+    }
     if (task === 'page-read' && r.tasks.includes('page-body')) score++
     if (task === 'page-read' && r.tasks.includes('page-markdown')) score += 0.3
     if (task === 'page-read' && /web[ _.:-]?fetch/i.test(q) && r.tasks.includes('page-fetch')) score++

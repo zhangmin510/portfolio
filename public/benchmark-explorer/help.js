@@ -37,6 +37,7 @@ const corpus = (s) =>
     s.title,
     s.paragraphs,
     s.links,
+    s.files,
     ...(s.id === 'start' ? [steps, examples.flatMap((x) => [x.q, x.hint])] : []),
   ]
     .flat(Infinity)
@@ -97,7 +98,7 @@ function render() {
     <div class="heading"><span>${number(i)}</span><h2>${escape(tr(s.title))}</h2>
       <button type="button" class="copy" data-id="${s.id}" aria-label="${t('复制章节链接', 'Copy section link')} · ${escape(tr(s.title))}" title="${t('复制章节链接', 'Copy section link')}">${icon('link', 17)}</button></div>
     ${s.paragraphs.map((p) => `<p>${escape(tr(p))}</p>`).join('')}
-    <div class="links">${s.links.map(([hash, zh, eng]) => `<a href="./#${escape(hash)}">${escape(t(zh, eng))} ${icon('right', 14)}</a>`).join('')}</div>
+    <div class="links">${s.files.map(([name, zh, eng]) => `<a href="./${escape(name)}" download>${icon('context', 14)} ${escape(t(zh, eng))}</a>`).join('')}${s.links.map(([hash, zh, eng]) => `<a href="./#${escape(hash)}">${escape(t(zh, eng))} ${icon('right', 14)}</a>`).join('')}</div>
     </section>`,
     )
     .join('')

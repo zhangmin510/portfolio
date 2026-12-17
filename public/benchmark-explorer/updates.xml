@@ -6,6 +6,15 @@
 <atom:link href="https://zhangmin.name/benchmark-explorer/updates.xml" rel="self" type="application/rss+xml"/>
 <description>实质更新、榜单成绩与评测报告。Benchmark revisions, board results and evaluation reports.</description>
 <item>
+<guid isPermaLink="false">be-14d56cc47f401c092dd0f9e686a0f10211c4b711b6fa165d0b1f59d27390d075</guid>
+<title>LexBench Web Fetch · Dynamic · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=lexbench-web-fetch</link>
+<category>revision</category>
+<dc:date>2026-12-17</dc:date>
+<pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-17&lt;br/&gt;逐题对比 v5 与未打标签的 847bc590 草稿。在相同的 532 个编号中，动态分区有 17 个页面调整了 19 个正文范围设置。两次取数使用相同任务 ID。&lt;br/&gt;Compared with the untagged 847bc590 draft, v5 adjusts 19 main or full content scopes across 17 dynamic cases. All 532 IDs align between the two files.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch/commit/e1102cc958d388372ec662d639c6b5fd14001e09&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-3b8d18ff58f27594d9a18dab559c023ee7047304f4eca6faad8a94d542779ffe</guid>
 <title>MMMU · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=mmmu</link>
@@ -393,6 +402,15 @@
 <description>2026-11-20&lt;br/&gt;官方评测榜新增模型成绩。&lt;br/&gt;The official leaderboard added a model result.&lt;br/&gt;&lt;a href=&quot;https://rank.opencompass.org.cn/leaderboard/llm&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-496071cba1ec994e592932ea3c85ee95241dc79cb814e24b8513711b7cd03fa0</guid>
+<title>web-extraction-eval · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=web-extraction-eval</link>
+<category>revision</category>
+<dc:date>2026-11-17</dc:date>
+<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+<description>2026-11-17&lt;br/&gt;修正本地分页缓存命中后下一页绝对地址的端口，并在 Crawl4AI 模型适配器缓存中区分页面 URL。相同内容的不同页可能有不同的下一页地址。&lt;br/&gt;Rebind cached next links to the local server port. The Crawl4AI model adapter also distinguishes URLs in its cache because identical bodies may point to different next pages.&lt;br/&gt;&lt;a href=&quot;https://github.com/rabiayrk/web-extraction-eval/commit/864660940be50c482839fc6f8d9307e36f0b9092&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-6f3d10f9a2e54cbe2843b435b815f8f7636f1d79a564bd215e69f4415ad877d4</guid>
 <title>BigCodeBench · Claude 3 Opus · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=bigcodebench</link>
@@ -597,6 +615,15 @@
 <dc:date>2026-10-09</dc:date>
 <pubDate>Fri, 09 Oct 2026 00:00:00 GMT</pubDate>
 <description>2026-10-09&lt;br/&gt;ZenGen Team&lt;br/&gt;第 34 页 · 表 6 · 将情绪理解和原因推理拆分提问，共 1,200 题。查看中英设置及第二阶段的结果。&lt;br/&gt;p. 34 · Table 6 · 1,200 questions after separating emotion understanding from cause reasoning. Bilingual setup on p. 33, Stage 2 results here.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2607.23740v3#page=34&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-9f345c872b05705a5ca68a6a610f56cf56e0d2e1ee99faf44e7f33d97a620741</guid>
+<title>Stagehand Evals · iframe &amp; Shadow DOM · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=stagehand-frames</link>
+<category>revision</category>
+<dc:date>2026-10-08</dc:date>
+<pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
+<description>2026-10-08&lt;br/&gt;三个任务脚本都将测试目标从 GitHub Pages 改到 Vercel。跨站框架仍需加载另一域的内容。11 月清理注释未改变判定。&lt;br/&gt;All three tasks moved their evaluation pages from GitHub Pages to Vercel. The cross-site case still loads another origin. November comment cleanup left the checks unchanged.&lt;br/&gt;&lt;a href=&quot;https://github.com/browserbase/stagehand/commit/0f3d0df1b028b50564bf56ff47070ddfd9fdf823&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-d0677c6e9bf1510646e3007d01a7edec861be3b303478c365472763916ea7679</guid>

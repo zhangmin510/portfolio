@@ -44,7 +44,7 @@
 
 先写清要交付的结果，再加条件。比如“把中文网页清洗成正文，必须离线，最好有代码”。离线是硬条件，代码是偏好。点标签可以移除或恢复，选不到时先检查识别结果。
 
-汽车座舱可以按听写、语音意图、车控或驾驶员监测细分。“车内录音转写”看 AISHELL-5，“一句话下好几个指令”看 MAC-SLU。CAR-bench 检查模拟车控。IVISTA 有实车唤醒试验规程，测唤醒率和唤醒时间。若要确认车窗实际升降，还需实车动作记录。
+汽车座舱可以按听写、语音意图、车控或驾驶员监测细分。“车内录音转写”看 AISHELL-5，“一句话下好几个指令”看 MAC-SLU。CAR-bench 检查模拟车控。要确认车窗能否实际升降，搜“实车语音开窗”或“手机远程关窗”。IVISTA 另有实车唤醒试验，单独测唤醒率和唤醒时间。
 
 网页解析先看输入。“Web Fetch 成功率”用实时网址，“ReadPage 去广告保留正文”可用已有 HTML。要测公式、表格或代码块，检查精标分项的语言。WebMainBench 精标中，表格、公式和独立代码块在同一页出现的只有 3 页，均为英文。搜“中文同页表格与公式”可查看对应交集。scraping-bench 核心集有两题检查动态字段。
 
@@ -57,6 +57,24 @@
 目录在浏览器里用词表和规则识别需求。没有识别出的细节请用筛选器复核，尤其要核对同一分区的许可、运行环境和预算。页面中的示例与回归检查只用来验证检索逻辑。
 
 [座舱语音指令](https://zhangmin.name/benchmark-explorer/#item=mac-slu) · [实车语音唤醒](https://zhangmin.name/benchmark-explorer/#item=ivista-wake) · [网页精标](https://zhangmin.name/benchmark-explorer/#item=webmainbench) · [动态字段](https://zhangmin.name/benchmark-explorer/#item=scraping-bench) · [中文合同审查](https://zhangmin.name/benchmark-explorer/#item=zhifa-bench) · [量化策略回测](https://zhangmin.name/benchmark-explorer/#item=backtestbench)
+
+## 选择实车车控和动态网页任务
+
+实车动作要指定渠道。IVISTA 车内语音试验按座位记录开窗结果，弱信号下的手机试验检查门锁与空调。C-ICAP 手机远控分别统计车窗和空调各 30 次，检查实车响应和 App 反馈。车外误触发、行车限制与正常执行分别计分。请核对试验规程的版本与适用车型。本站未做实车试验。
+
+搜“手机远程解闭锁”可比较两套规程。C-ICAP 把解锁和闭锁算一组，IVISTA 把它们分开记录。“手机钥匙无感解锁距离”看不同来向的波动。若只测界面响应，可分别查语音结束到画面变化、触屏打开空调面板的时长。
+
+用“动态网页表格行”查 LexBench Web Fetch，展开动态网页任务索引，按语言、站点或 ID 查找原始规则。V5 有 100 个动态任务，其中 19 个核对表格行，1 个标注中文。站点可能变化，复测时请保存采集时间和页面状态。
+
+试搜“微博热搜链接”“B 站全站排行榜”或“USGS 地震地图列表”，可定位到原始清单的行号。虚拟列表只标首屏行数。在索引中可勾选仅看 v5 改过验收范围的 17 项，分别对照草稿与正式版的 main、full。复制链接会保留索引内的搜索和修订筛选。
+
+“离线测无限滚动”可看 Web Extraction Eval。浏览器统一完成滚动和点击，适合测加载后字段是否抽全。本站对两个合成站、四种加载方式和五个种子重跑了 handwritten 基线。40 次的记录数、覆盖率、字段 F1 等七项均与原始记录相符。
+
+搜“纯 HTTP 和浏览器对照”。同一手写提取器在同一批页面上，纯 HTTP 的平均记录覆盖率分别为客户端渲染 0%、无限滚动与加载更多各 22.34%、仅下一页链接 100%。浏览器四组均为 100%。每组 10 个站点实例等权平均，只代表本次本地对照。CSV 的 published_browser 列是原作者的浏览器结果。
+
+“跨域 iframe 提取标题”可看 Stagehand。另两个例子检查 Shadow DOM 点击反馈和嵌套框架按钮。本站用浏览器检查了三个页面的目标与反馈，未运行完整模型或 Agent。
+
+[下载 40 组加载对照 · CSV](https://zhangmin.name/benchmark-explorer/extraction-20261217.csv) · [车内语音控车](https://zhangmin.name/benchmark-explorer/#item=ivista-voice-control) · [弱信号远控](https://zhangmin.name/benchmark-explorer/#item=ivista-remote) · [手机远控](https://zhangmin.name/benchmark-explorer/#item=cicap-remote) · [门锁与回执](https://zhangmin.name/benchmark-explorer/#item=cicap-lock) · [无感解锁距离](https://zhangmin.name/benchmark-explorer/#item=cicap-key) · [语音分区识别](https://zhangmin.name/benchmark-explorer/#item=ivista-zone-2026) · [语音响应计时](https://zhangmin.name/benchmark-explorer/#item=ivista-ui-time) · [触控界面计时](https://zhangmin.name/benchmark-explorer/#item=cicap-touch-ac) · [动态网页索引](https://zhangmin.name/benchmark-explorer/#item=lexbench-web-fetch) · [合成站抽取](https://zhangmin.name/benchmark-explorer/#item=web-extraction-eval) · [框架和 Shadow DOM](https://zhangmin.name/benchmark-explorer/#item=stagehand-frames)
 
 ## 确定能否自测或离线运行
 
@@ -74,9 +92,21 @@
 
 例如 SciFact 的原仓库分别说明声明标注、摘要库和代码的许可，托管数据卡另有标注。先确定实际使用的文件来源。看到“分项授权”或“数据许可未核实”时，打开所列出处，向权利人确认尚不明确的部分。
 
-“允许商业评测（有条件）”仍需履行署名、保留许可等义务。仅有数据卡标注、版本冲突或缺少证明的记录无法满足这个硬条件。
+“有许可或上游资料”包含需要另查的原始材料。“允许商业评测（有条件）”要求有覆盖该分区的授权依据，仍须遵守署名等条件。仅有发布方标注、条款冲突或授权不明的条目无法通过商业评测筛选。
 
-[SciFact 许可差异](https://zhangmin.name/benchmark-explorer/#item=scifact) · [有仓库许可的条目](https://zhangmin.name/benchmark-explorer/#documented=repository) · [许可待核实的基准](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=unverified)
+“许可核对”是目录查阅出处的日期。以 Social IQA 为例，下载 v1.4 压缩包可查看 LICENCE-CC-BY-4.txt。HateXplain 的同一数据卡列出两种不同条款，应在复用前核实。
+
+[SciFact 许可差异](https://zhangmin.name/benchmark-explorer/#item=scifact) · [Social IQA 版本许可](https://zhangmin.name/benchmark-explorer/#item=socialiqa) · [HateXplain 许可冲突](https://zhangmin.name/benchmark-explorer/#item=hatexplain) · [需另查上游的基准](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=upstream) · [有仓库许可的条目](https://zhangmin.name/benchmark-explorer/#documented=repository) · [许可待核实的基准](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=unverified)
+
+## 下载维护和许可复核清单
+
+2026-12-17 复核 131 个基准，按原目录编号去重。其中 100 个有中国或美国团队参与。40 个维护项和 105 个许可项有 14 个重叠。按编号可回到当前详情，下载表保留本次结论和中英文说明。
+
+维护方面，Q-Bench 只确认 A1 开发分区，WenetSpeech 有官方勘误，legal-hallucination-bench 更新了题集，旧成绩仅适用于当时版本。其余 37 项保留待复核状态。核对日期和最近实质更新分列，空白表示未核实日期。
+
+许可表按 115 条使用路径列出。按基准去重后，49 个需核对上游，17 个分项授权或条款有差异，8 个限研究或非商业使用，6 个仅有许可标注，2 个有支持有条件商业评测的依据，23 个仍未核实数据许可。没有明示授权时，应先向权利方确认。
+
+[下载维护复核 · 40 行 CSV](https://zhangmin.name/benchmark-explorer/maintenance-20261217.csv) · [下载数据许可 · 115 行 CSV](https://zhangmin.name/benchmark-explorer/licenses-20261217.csv) · [Q-Bench · A1](https://zhangmin.name/benchmark-explorer/#item=q-bench) · [WenetSpeech 勘误](https://zhangmin.name/benchmark-explorer/#item=wenetspeech) · [法律引注题集版本](https://zhangmin.name/benchmark-explorer/#item=law-citation-cn) · [中国团队 · 维护待复核](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&status=review) · [美国团队 · 维护待复核](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&status=review) · [中国团队 · 数据许可未核实](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&license=unverified) · [美国团队 · 数据许可未核实](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&license=unverified)
 
 ## 读懂费用和估算工作量
 
@@ -178,7 +208,7 @@ Use Topics to browse China, the U.S. and other regions. Press / to focus search,
 
 Start with the output, then add constraints. Try “Extract article text from Chinese web pages. Must work offline, preferably with public code.” Offline limits the results. Code changes their order. Remove or restore chips to correct an interpretation.
 
-For a cockpit, choose transcription, voice intent, control or driver monitoring. Try AISHELL-5 for in-car speech, MAC-SLU for multiple commands, and CAR-bench for simulated actions. IVISTA measures wake rate and time in a physical vehicle. To verify actual window movement, look for physical actuation records.
+For a cockpit, choose transcription, voice intent, control or driver monitoring. Try AISHELL-5 for in-car speech, MAC-SLU for multiple commands, and CAR-bench for simulated actions. For window movement, try “open a real car window by voice” or “close windows from a phone”. IVISTA separately tests wake rate and time.
 
 For web pages, start with the input. Try “Web Fetch success rate” for live URLs or “ReadPage remove ads and keep the article” for saved HTML. Check annotation languages for formulas, tables and code blocks. Only three annotated WebMainBench pages contain tables, formulas and separate code blocks together. All three are English. Try “tables and formulas on the same Chinese page”. Two tasks in the scraping-bench core set check dynamic fields.
 
@@ -191,6 +221,24 @@ Try “no US teams” to exclude a publisher region. “Offline if possible” a
 The browser matches phrases and rules locally. Check the filter chips for missed details, especially terms, runtime and budgets for the same split. Examples and regression checks evaluate catalog search only.
 
 [Cockpit speech](https://zhangmin.name/benchmark-explorer/#item=mac-slu) · [Vehicle wake-word tests](https://zhangmin.name/benchmark-explorer/#item=ivista-wake) · [HTML annotations](https://zhangmin.name/benchmark-explorer/#item=webmainbench) · [Dynamic fields](https://zhangmin.name/benchmark-explorer/#item=scraping-bench) · [Chinese contracts](https://zhangmin.name/benchmark-explorer/#item=zhifa-bench) · [Backtesting](https://zhangmin.name/benchmark-explorer/#item=backtestbench)
+
+## Choose vehicle control and dynamic page tests
+
+Specify the control channel. IVISTA checks voice requests by seat and tests phone control of locks and AC under weak signal. C-ICAP checks physical response and app feedback over 30 trials each for windows and AC. Keep normal execution separate from outside triggers and restricted actions. Check the applicable edition and vehicle type. We did not conduct vehicle trials.
+
+Search for “remote car lock” to compare two protocols. C-ICAP counts unlock and lock as one cycle. IVISTA counts individual actions. “Passive entry distance” checks variation across approaches. Screen timing is separate for spoken requests and taps on the climate panel.
+
+Search for “dynamic table rows” and open the case index in LexBench Web Fetch. Filter by language, host or ID to find the source rule. Of 100 dynamic cases in v5, 19 check table rows and one of these specifies Chinese. Record retrieval times and page states when testing live sites.
+
+Search “Weibo trending links”, “Bilibili site ranking” or “USGS earthquake list” for links to the relevant lines. Virtualized lists cover the initial viewport. In the index, filter for the 17 cases whose scope changed in v5 and compare main and full against the draft. Copy link keeps your index query and revision filter.
+
+For “offline infinite scroll”, try Web Extraction Eval. Its shared browser handles scrolling and clicks. Evaluate the resulting fields. We reran the handwritten baseline across two generated sites, four loading variants and five seeds. All seven measures, including counts, coverage and field F1, matched the published log in all 40 runs.
+
+Search “HTTP and browser comparison”. With the same handwritten extractor, plain HTTP covered 0% for client rendering, 22.34% each for infinite scroll and Load more, and 100% for next-only links. The browser reached 100% in all four. These local results average ten site instances per group equally. The published_browser columns refer to the upstream browser run.
+
+For “extract a title from a cross-origin iframe”, open Stagehand. Separate cases check Shadow DOM feedback and a nested-frame button. We checked the three targets and responses in a browser without running a model or the full agent.
+
+[Download 40 paired runs · CSV](https://zhangmin.name/benchmark-explorer/extraction-20261217.csv) · [In-cabin voice control](https://zhangmin.name/benchmark-explorer/#item=ivista-voice-control) · [Weak-signal control](https://zhangmin.name/benchmark-explorer/#item=ivista-remote) · [App control](https://zhangmin.name/benchmark-explorer/#item=cicap-remote) · [Locks and app feedback](https://zhangmin.name/benchmark-explorer/#item=cicap-lock) · [Passive entry distance](https://zhangmin.name/benchmark-explorer/#item=cicap-key) · [Voice zones](https://zhangmin.name/benchmark-explorer/#item=ivista-zone-2026) · [Speech response timing](https://zhangmin.name/benchmark-explorer/#item=ivista-ui-time) · [Touch response timing](https://zhangmin.name/benchmark-explorer/#item=cicap-touch-ac) · [Dynamic page index](https://zhangmin.name/benchmark-explorer/#item=lexbench-web-fetch) · [Generated-site extraction](https://zhangmin.name/benchmark-explorer/#item=web-extraction-eval) · [Frames and Shadow DOM](https://zhangmin.name/benchmark-explorer/#item=stagehand-frames)
 
 ## Check self-evaluation and offline access
 
@@ -208,9 +256,21 @@ Data terms apply to the stated release or split. Repository terms describe the l
 
 SciFact lists separate terms for claim annotations, abstracts and code, while a hosted card has a different declaration. Identify your files first. For mixed or unknown terms, open the source and confirm permission with the rights holder.
 
-Conditional commercial use can carry attribution and notice obligations. A card tag alone, conflicting versions or missing evidence cannot satisfy this filter.
+License or upstream details can include material that still needs clearance. The commercial filter requires evidence for the stated split. Attribution or other obligations may apply. A label alone, a conflict or unclear scope does not qualify.
 
-[SciFact terms](https://zhangmin.name/benchmark-explorer/#item=scifact) · [Repository terms](https://zhangmin.name/benchmark-explorer/#documented=repository) · [Unverified data terms](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=unverified)
+Terms checked records when the directory reviewed the source. The Social IQA v1.4 archive includes LICENCE-CC-BY-4.txt. The HateXplain card lists two different licenses. Resolve that discrepancy before reuse.
+
+[SciFact terms](https://zhangmin.name/benchmark-explorer/#item=scifact) · [Social IQA release terms](https://zhangmin.name/benchmark-explorer/#item=socialiqa) · [HateXplain licensing conflict](https://zhangmin.name/benchmark-explorer/#item=hatexplain) · [Upstream rights to check](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=upstream) · [Repository terms](https://zhangmin.name/benchmark-explorer/#documented=repository) · [Unverified data terms](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=unverified)
+
+## Download maintenance and license reviews
+
+The 2026-12-17 review covers 131 original IDs, including 100 involving teams from China or the US. Fourteen IDs occur in both the 40 maintenance and 105 licensing checks. The extracts preserve the bilingual findings. Catalog links open current details.
+
+The Q-Bench finding applies to A1 development data only. WenetSpeech published corrections. The legal-hallucination-bench questions changed and prior results apply to the earlier version. Another 37 records retain review flags. Check dates and material changes are separate. A blank date means unconfirmed.
+
+The licensing file lists 115 usage paths. By distinct project, 49 need upstream checks, 17 have mixed terms, 8 restrict use to research or noncommercial purposes, 6 have labels only, 2 have evidence for conditional commercial evaluation, and 23 lack confirmed data terms. Seek clarification from rights holders where necessary.
+
+[Download maintenance findings · 40-row CSV](https://zhangmin.name/benchmark-explorer/maintenance-20261217.csv) · [Download data terms · 115-row CSV](https://zhangmin.name/benchmark-explorer/licenses-20261217.csv) · [Q-Bench · A1](https://zhangmin.name/benchmark-explorer/#item=q-bench) · [WenetSpeech corrections](https://zhangmin.name/benchmark-explorer/#item=wenetspeech) · [Legal citation versions](https://zhangmin.name/benchmark-explorer/#item=law-citation-cn) · [China · pending maintenance](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&status=review) · [US · pending maintenance](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&status=review) · [China · unverified data terms](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&license=unverified) · [US · unverified data terms](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&license=unverified)
 
 ## Read cost evidence and plan a run
 

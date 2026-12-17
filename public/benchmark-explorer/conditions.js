@@ -1,4 +1,6 @@
+import { unavailableVehicle } from './protocol-intent.js'
 import { inVehicle } from './scenarios.js'
+import { matchingCases, isCaseSubset } from './dynamic-pages.js'
 import { hasSubject } from './selection.js'
 
 // Keep documented usage paths separate. A price covers one cost unit and a license
@@ -14,7 +16,7 @@ export const conditionLabels = {
 }
 export const conditionOptions = {
   documented: {
-    license: ['有许可资料', 'Data terms listed'],
+    license: ['有许可或上游资料', 'License or upstream details'],
     runtime: ['有运行或判分说明', 'Runtime or grading notes'],
     price: ['有费用依据', 'Charges or estimates'],
     volume: ['有工作量依据', 'Workload documented'],
@@ -27,7 +29,7 @@ export const conditionOptions = {
     research: ['限研究或非商业用途', 'Research or noncommercial only'],
     approval: ['商用需另获许可', 'Separate commercial permission'],
     mixed: ['分项授权或条款有差异', 'Mixed terms or exclusions'],
-    declared: ['仅有数据卡标注', 'Data card declaration only'],
+    declared: ['仅有发布方或数据卡标注', 'Publisher or data card declaration only'],
     upstream: ['需另查上游许可', 'Upstream terms to check'],
     unverified: ['数据许可未核实', 'Dataset terms unverified'],
   },
@@ -36,6 +38,11 @@ export const conditionOptions = {
     api: ['外部 API 使用说明', 'External API instructions'],
     simulation: ['仿真环境', 'Simulation'],
     vehicle: ['实车试验规程', 'Physical vehicle test protocol'],
+    voiceCommand: ['车内语音指令执行', 'In-cabin voice execution'],
+    remoteControl: ['手机远控试验', 'Remote app test'],
+    weakSignal: ['车辆弱信号试验', 'Weak vehicle signal'],
+    dynamic: ['动态内容读取', 'Dynamic content retrieval'],
+    httpComparison: ['HTTP 与浏览器对照', 'HTTP and browser comparison'],
     format: ['输入输出格式', 'Input or output format'],
     judge: ['模型裁判', 'Model judge'],
     cpuScore: ['评分器可用 CPU', 'Scorer runs on CPU'],
@@ -240,10 +247,13 @@ export function needsPath(f) {
 }
 // Only constrain a task if all matching task choices have explicit paths.
 // Selecting a parent topic such as page reading still allows all its paths.
-function scoped(r, f) {
+function taskOfPath(r, p, task) {
+  return p.task === task || (r.id === 'stagehand-frames' && task === 'js-xframe' && p.task === 'js-frame')
+}
+export function specifiesPath(r, f) {
   if (!r.paths?.length || !f.tasks?.length || !r.paths.some((p) => p.task)) return false
   const requested = f.tasks.filter((task) => r.tasks.includes(task))
-  return requested.length > 0 && requested.every((task) => r.paths.some((p) => p.task === task))
+  return requested.length > 0 && requested.every((task) => r.paths.some((p) => taskOfPath(r, p, task)))
 }
 // A shared tool can have its own evidence row. Questions and labels must
 // still be published together, and only rows for this path are eligible.
@@ -258,8 +268,12 @@ export function openMaterials(r, keys, rows) {
     keys.every((k) => evidence.some((row) => row[k] === 'open'))
   )
 }
-function pathMatch(r, p, f) {
-  if (scoped(r, f) && !f.tasks.includes(p.task)) return false
+function pathMatch(r, p, f, nested) {
+  if (
+    specifiesPath(r, f) &&
+    !f.tasks.some((task) => taskOfPath(r, p, task) || (nested && isCaseSubset(p.task, task)))
+  )
+    return false
   if (f.pending?.length) return false
   if (f.documented?.length && !f.documented.some((k) => hasEvidence(p, k, r))) return false
   if (f.licenseName?.length && !f.licenseName.includes(licenseName(p))) return false
@@ -279,13 +293,22 @@ export function eligiblePaths(r, ...sets) {
   // parts of a material list come from the picker and from the query.
   const needs = sets.filter((f) => f.available?.length)
   const together = needs.length > 1 ? [...new Set(needs.flatMap((f) => f.available))] : null
-  return (r.paths || []).filter(
-    (p) => sets.every((f) => pathMatch(r, p, f)) && (!together || openMaterials(r, together, p.rows)),
+  const nested = r.id === 'lexbench-web-fetch' && sets.filter((f) => specifiesPath(r, f)).length > 1
+  const paths = (r.paths || []).filter(
+    (p) => sets.every((f) => pathMatch(r, p, f, nested)) && (!together || openMaterials(r, together, p.rows)),
   )
+  // A language and a target market must refer to the same actual case.
+  if (r.id !== 'lexbench-web-fetch' || !sets.some((f) => f.langs?.length || f.region?.length)) return paths
+  const both = sets.some((f) => f.langs?.includes('both'))
+  return paths.filter((p) => {
+    const cases = matchingCases(...sets, p.task ? { tasks: [p.task] } : {})
+    return both ? ['zh', 'en'].every((lang) => cases.some((x) => x.lang === lang)) : cases.length > 0
+  })
 }
 export function usageMatches(r, ...sets) {
   const resources = r.paths?.length && sets.some((f) => f.available?.length)
-  if (!resources && !sets.some(needsPath) && !sets.some((f) => scoped(r, f))) return true
+  const checkCase = r.id === 'lexbench-web-fetch' && sets.some((f) => f.langs?.length || f.region?.length)
+  if (!resources && !checkCase && !sets.some(needsPath) && !sets.some((f) => specifiesPath(r, f))) return true
   if (!r.paths?.length) return false
   const paths = eligiblePaths(r, ...sets)
   if (!paths.length) return false
@@ -442,6 +465,11 @@ export function parseConditions(input, hard, pref) {
       return blanks(s)
     })
   }
+  consume(
+    /(?:不能|禁止|不允许|不要|无法|不许|不准|不可以|不用|无需|拒绝)(?:实时|在线|直接|实际|对外|再次)(?:联[网机]|出网|上网|连网|访问外网)|\b(?:no|without|cannot use|can't use) (?:a )?(?:live|real[ -]time) (?:internet|network) (?:connection|access)\b/gi,
+    'access',
+    'offline',
+  )
   // "No need to go offline" is permission to connect. Handle it
   // before "no internet" and "断网" are consumed as hard requirements.
   consume(
@@ -482,6 +510,7 @@ export function parseConditions(input, hard, pref) {
   )
   // A real test vehicle can be required by a protocol, even when the
   // workload cannot be downloaded. Recorded speech alone is insufficient.
+  consume(new RegExp(unavailableVehicle.source, 'gi'))
   consume(
     /(?:不用|无需|不需要|不要求|不一定要|不必|不要非得)(?:在|有|用)?(?:真车|实车)(?:测试|实测|环境|验证)?|(?:no (?:real |physical )?(?:car|vehicle) (?:needed|required)|(?:real|physical) (?:car|vehicle) (?:tests? )?(?:is |are )?(?:optional|not required))/gi,
   )
@@ -492,6 +521,45 @@ export function parseConditions(input, hard, pref) {
     /(?:不用|不必|不要求|无需|不需要)(?:同时|在|出现在|都在|出现在同)?(?:同一页(?:面)?|同页|同一个页面)|(?:do not|don't|need not|don't have to) (?:have to )?(?:appear |be )?on (?:the )?same page/gi,
   )
   const wantsVehicle = inVehicle(input)
+  if (wantsVehicle) {
+    consume(
+      /(?:不想|不考虑|不要|不测|排除)(?:测|测试|看)?(?:车控|控车)(?:执行)?|(?:车控|控车)(?:执行)?(?:不考虑|排除|不测|不要)|\b(?:without|no|excluding) (?:car|vehicle) controls?\b/gi,
+      'exclude',
+      'tasks:car-control',
+    )
+    consume(
+      /(?:排除|不要|不测|别给|不考虑)(?:车机|车载)?(?:语音)?唤醒(?:词|率|时间)?|(?:语音)?唤醒(?:词|率|时间)?(?:不要|不考虑)|\b(?:without|excluding|no) wake[ -]words?\b/gi,
+      'exclude',
+      'tasks:car-wake',
+    )
+    consume(
+      /(?:不需要|不要求|无需|不必)(?:测|测评|评估|验证|有|用|支持)?(?:车机|车内|车载)?(?:语音|声控)(?:指令|控车|控制)?|\b(?:voice|speech) (?:commands?|input|control) (?:is |are )?(?:optional|not required)\b/gi,
+    )
+    consume(
+      /(?:不要|排除|不接受|不想看|不考虑|别给)(?:通过|用)?(?:车机|车内|车载)?(?:语音|声控)(?:指令|控车|控制)?|(?:车机|车内|车载)?(?:语音|声控)(?:指令|控车|控制)?(?:不考虑|排除|不要|不接受)|\b(?:no|without|exclude|excluding) (?:in[ -]car )?(?:spoken|voice) (?:commands?|control)\b|\b(?:spoken|voice) (?:commands?|control) (?:excluded|unwanted)\b/gi,
+      'exclude',
+      ['tasks:car-voice-act', 'tasks:car-gesture', 'tasks:car-voice'],
+    )
+    // Mask alternatives before imposing either runtime.
+    consume(
+      /(?:实车|真车)(?:车控|试验|评测)?(?:和|或者?|还是|、)(?:模拟器?|仿真车?)(?:的)?(?:都|均)?(?:行|可以|可|接受)|(?:模拟器?|仿真)(?:也行|也可以|也能接受)|\b(?:real (?:cars?|vehicles?) or (?:a )?simulat(?:ion|ors?)|simulat(?:ion|ors?) or (?:a )?real (?:cars?|vehicles?))\b/gi,
+    )
+    consume(
+      /(?:不要|不想|别|排除|不接受|不考虑|不用)(?:使用|通过|用|给我|看|测|给)?(?:手机|移动端)|(?:手机|移动端)(?:操作|控制|远程控制|远程操作)?(?:不考虑|不要|不接受)|\b(?:no|without|exclude|excluding) (?:using |via )?(?:a |the )?(?:phone|mobile|smartphone)\b/gi,
+      'exclude',
+      ['tasks:car-remote', 'tasks:car-key'],
+    )
+    consume(
+      /(?:不要|不想|别|排除|不接受|不考虑|不用)(?:使用|通过|用|给我|看|测|给)?(?:App|远程)(?:端|控车|远控|远程)?|\b(?:no|without|exclude|excluding) (?:a |the )?(?:remote control|remote app|apps?)(?: apps?)?\b/gi,
+      'exclude',
+      'tasks:car-remote',
+    )
+    consume(
+      /(?:实际|真实)(?=车窗|车门|车辆动作|车辆执行)|(?:必须|需要|得)?(?:有|看)?(?:真实动作|实际动作|实际执行|真实执行|真的动了|真的有动作|实际有动作)|(?:真[的]?|实际)(?=升降|打开车窗|开了车窗)|(?:不想看|不看|排除)(?:模拟(?:器|的)?(?:或(?:者)?仿真)?|仿真(?:或(?:者)?模拟器?)?)|(?:仿真|模拟器?)(?:不要|不行|不接受)|\b(?:real (?:window|vehicle) movement|actual (?:physical )?(?:window movement|actuation)|no simulated (?:cars?|vehicles?|controls?))\b/gi,
+      'runtime',
+      'vehicle',
+    )
+  }
   // A utility bill has its own source material. The legislative and
   // general summarization sets do not establish invoice coverage.
   if (/摘要|概括|总结|提炼|summari[sz]|summar(?:ies|y)|sum up|recap|condens/i.test(input)) {
@@ -513,6 +581,13 @@ export function parseConditions(input, hard, pref) {
       input,
     )
   if (webPage) {
+    // This catalog documents paired HTTP/browser runs. It does not
+    // certify that their full harness runs on a browser-free host.
+    consume(
+      /(?:不能|不允许|禁止|不准|不要|无法)(?:启动|打开|装|运行|使用|依赖)(?:无头)?浏览器|\b(?:without (?:using|starting|running|launching|installing)|cannot (?:use|launch)|can['’]t (?:use|launch)) (?:a |the )?(?:headless )?browser\b/gi,
+      'pending',
+      (s) => s.trim(),
+    )
     consume(
       /(?:限流|重试|登录态|验证码|反爬|登录后|付费墙)(?:恢复|成功率|成功|策略|机制|后)?|\b(?:rate[ -]limit(?:ing|ed|s)?|retries|retry(?:ing)?|captchas?|paywalls?|authenticated pages?)\b/gi,
       'pending',
@@ -526,7 +601,12 @@ export function parseConditions(input, hard, pref) {
   }
   if (wantsVehicle) {
     consume(
-      /触控(?:响应|延迟|精度|迟滞|反应时间)?|触屏(?:反应|响应|延迟|精度)|屏幕(?:延迟|点击|卡顿)|车机(?:冷启动|开机时间)|\b(?:touch ?screens?|touch (?:latency|response|delay)|boot time)\b/gi,
+      /(?:别拿|别用|不光是|不只是|不要只给|不想只看|不只测|不想要)(?:仿真|模拟器?|模拟车)|\breal (?:in-car|vehicle) actions?\b/gi,
+      'runtime',
+      'vehicle',
+    )
+    consume(
+      /触控(?:采样率|精度|坐标)|触屏(?:采样率|精度)|屏幕(?:卡顿|坏点)|车机(?:冷启动|开机时间)|\b(?:touch (?:accuracy|precision|sample rate|coordinates?)|boot time)\b/gi,
       'pending',
       (s) => s.trim(),
     )
@@ -535,7 +615,7 @@ export function parseConditions(input, hard, pref) {
       'runtime',
       'vehicle',
     )
-    consume(/(?:真车|实车)(?:上|里|中)?(?!实测|测试|试验|验证|控制|环境)/gi, 'runtime', 'vehicle')
+    consume(/(?<!仿)(?:真车|实车)(?:上|里|中)?(?!实测|测试|试验|验证|控制|环境)/gi, 'runtime', 'vehicle')
     consume(
       /(?:分心(?:驾驶)?(?:和|跟|、|与|及)疲劳|疲劳(?:驾驶)?(?:和|跟|、|与|及)分心)(?:驾驶)?(?=.{0,10}(?:两项|同时|都(?:要|得|需要|必须|覆盖)|全都))|\bboth (?:driver )?(?:drowsiness|fatigue|distraction) and (?:drowsiness|fatigue|distraction)\b/gi,
       'pending',
@@ -553,12 +633,12 @@ export function parseConditions(input, hard, pref) {
     )
   }
   consume(
-    /(?:不能|不要|拒绝|不接受|不允许|不准|不用)(?:只测|用)?(?:模拟器?|仿真)(?:测试)?|\b(?:real (?:in-car|vehicle) actions?|(?:no|without|not (?:using )?a) (?:simulator|simulation))\b/gi,
+    /(?:不能|不要|拒绝|不接受|不允许|不准|不用)(?:只测|用)?(?:模拟器?|仿真)(?:测试)?|\b(?:(?:no|without|not (?:using )?a) (?:simulator|simulation))\b/gi,
     'pending',
     (s) => s.trim(),
   )
   consume(
-    /(?:必须|要求|只考虑|要在|支持|仅限|需要|得有)?(?:真车环境|实车环境|真车实测|车机实测|实车实测|实车验证|真实车辆测试|实车测试|实车试验|真实车控|实车控制|实车上(?:测|运行)|真车上(?:测试?|运行))|(?:需要|要用|要求|必须|得在)(?:上|用|是|在)?(?:真车|实车)|(?:physical (?:car |vehicle )?(?:window movement|actuation|controls?)|(?:(?:on|in|using|with|test(?:ing)? (?:on|in)) (?:an? )?)?(?:real|physical|actual) (?:car|vehicle))\b/gi,
+    /(?:必须|要求|只考虑|要在|支持|仅限|需要|得有)?(?:真实车辆上|真实车辆环境|真车环境|实车环境|真车实测|车机实测|实车实测|实车验证|真实车辆测试|实车测试|实车试验|真实车控|实车控制|实车上(?:测|运行)|真车上(?:测试?|运行))|(?:需要|要用|要求|必须|得在)(?:上|用|是|在)?(?:真车|实车)|(?:physical (?:car |vehicle )?(?:window movement|actuation|controls?)|(?:(?:on|in|using|with|test(?:ing)? (?:on|in)) (?:an? )?)?(?:real|physical|actual) (?:car|vehicle))\b/gi,
     'runtime',
     'vehicle',
   )

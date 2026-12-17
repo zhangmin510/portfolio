@@ -1,3 +1,6 @@
+import { dynamicGoal, vehicleGoal, vehicleContext } from './protocol-intent.js'
+import { caseTopics } from './dynamic-pages.js'
+
 // A narrower task must be supported by the record itself. Use the same labels
 // for typed search, the task picker and the selected-condition chips.
 const tasks = [
@@ -10,7 +13,27 @@ const tasks = [
   ['law-citations', '法条引注核验', 'Statutory citation checks'],
   ['financial-hallucination', '财报数值幻觉', 'Financial table hallucinations'],
   ['car-voice', '车载语音意图', 'In-car speech understanding'],
-  ['car-control', '模拟车控与澄清', 'Vehicle tools and clarification'],
+  ['car-control', '车控执行', 'Vehicle control execution'],
+  ['car-tools', '模拟车控与澄清', 'Vehicle tools and clarification'],
+  ['car-voice-act', '语音指令与车控执行', 'Spoken vehicle control'],
+  ['car-window', '车窗开闭', 'Window actuation'],
+  ['car-ac', '车载空调', 'In-car climate control'],
+  ['car-zone', '实车语音分区识别', 'Vehicle voice zones'],
+  ['car-window-zone', '分区车窗控制', 'Seat-specific window control'],
+  ['car-window-ac', '车窗与空调控制', 'Window and climate control'],
+  ['car-voice-time', '语音到界面响应延迟', 'Speech to display latency'],
+  ['car-touch-time', '触控空调界面计时', 'Climate panel touch response'],
+  ['car-unlock-time', '正常信号解锁响应时间', 'Unlock time with good reception'],
+  ['car-gesture', '多模态车控', 'Multimodal vehicle commands'],
+  ['car-remote', '手机远程控车', 'Remote vehicle control'],
+  ['car-lock', '远程解闭锁', 'Remote vehicle locks'],
+  ['car-lock-ac', '远程门锁与空调启动', 'Remote locking and AC start'],
+  ['car-key', '无感解锁距离稳定性', 'Passive entry distance stability'],
+  ['car-weak', '弱网远控', 'Weak-signal remote control'],
+  ['car-feedback', '车窗与空调状态反馈', 'Window and AC feedback'],
+  ['car-protection', '车控指令防护', 'Vehicle command safeguards'],
+  ['car-safety', '行车语音控车安全', 'Voice safety while driving'],
+  ['car-outside', '车外唤醒防御', 'Outside wake protection'],
   ['car-dialog', '座舱交互问答', 'Cockpit dialogue quality'],
   ['car-vqa', '座舱视觉问答', 'Cockpit visual QA'],
   ['dms', '驾驶员监测', 'Driver monitoring'],
@@ -19,6 +42,36 @@ const tasks = [
   ['page-read', '网页解析与读取', 'Web page reading'],
   ['page-fetch', '实时网页抓取', 'Live page fetching'],
   ['js-page', '动态网页字段读取', 'JavaScript-rendered fields'],
+  ['js-complex', '复杂动态网页解析', 'Complex dynamic web pages'],
+  ...caseTopics.map(([id, zh, en]) => [id, zh, en]),
+  ['js-rows', '动态表格行提取', 'Dynamic table rows'],
+  ['js-links', '动态列表链接提取', 'Dynamic list links'],
+  ['js-async', '异步与延迟加载', 'Async and delayed loading'],
+  ['js-virtual-rows', '虚拟列表首屏记录', 'Initial virtualized rows'],
+  ['js-vue-rows', 'Vue 组件初始表格行', 'Initial Vue component rows'],
+  ['js-vue-body', 'Vue 组件文档正文', 'Vue documentation text'],
+  ['js-react-rows', 'React 组件初始表格行', 'Initial React component rows'],
+  ['js-angular-rows', 'Angular 初始表格行', 'Initial Angular table rows'],
+  ['js-csr-body', '客户端渲染的正文', 'Client-rendered body text'],
+  ['js-products', '动态商品记录', 'Dynamic product records'],
+  ['js-operations', '动态 API 文档', 'Rendered API docs'],
+  ['js-reviews', '动态评论记录', 'Dynamic review records'],
+  ['js-react', 'React 商品页', 'React product page'],
+  ['js-angular', 'Angular 路由页面', 'Angular client routing'],
+  ['js-delayed', '延迟渲染', 'Delayed rendering'],
+  ['js-ajax', '异步接口返回内容', 'Asynchronous API content'],
+  ['js-ajax-products', '异步商品列表', 'Asynchronous product list'],
+  ['js-spa', 'React 与 Angular 页面', 'React and Angular pages'],
+  ['js-graphql', 'GraphQL 页面提取', 'GraphQL page extraction'],
+  ['js-records', '合成站点记录抽取', 'Synthetic site records'],
+  ['js-scroll', '无限滚动后提取', 'Extraction after infinite scroll'],
+  ['js-more', '加载更多后提取', 'Extraction after Load more'],
+  ['js-next', '仅下一页链接', 'Next-only pagination'],
+  ['js-csr', '客户端渲染后提取', 'Extraction after client rendering'],
+  ['js-frame', 'iframe 内容提取', 'Iframe extraction'],
+  ['js-xframe', '跨站 iframe 标题', 'Cross-site iframe titles'],
+  ['js-shadow', 'Shadow DOM 点击后读取', 'Shadow DOM readback'],
+  ['js-nested-action', '双层框架点击', 'Nested iframe click'],
   ['page-coverage', '网页内容覆盖率', 'Page content coverage'],
   ['page-body', '网页正文抽取', 'Main content extraction'],
   ['page-markdown', '网页转 Markdown', 'HTML to Markdown'],
@@ -141,7 +194,7 @@ export const assignedTasks = (id) => assignments.get(id) || []
 // A rule is [topic, required cue, optional additional required cues...].
 const vehicle =
   /座舱|座仓|司机|车机|车载|车舱|舱内|汽车中控|汽车.{0,6}语音|车里|车内|车厢|车控|车窗|车上|汽车助手|驾驶员|副驾|驾驶位|\b(?:cars?|cockpits?|in[- ]?vehicle|automotive|vehicle|cabin|driver)\b/i
-export const inVehicle = (query) => vehicle.test(query) || /实车|真车/i.test(query)
+export const inVehicle = (query) => vehicle.test(query) || vehicleContext(query)
 const page =
   /网页|页面|网站|网址链接|抓站|爬虫|网址|读页|(?:web[ _.:-]?fetch|read[ _.:-]?page|fetch[ _-]?url)|\b(?:html\w*|web[ -]?pages?|pages?|websites?|sites?|urls?|fetchers?|scrap(?:er|ing|e)s?)\b/i
 const articleText =
@@ -196,7 +249,7 @@ const specialtyRules = [
   ],
   [
     'drowsiness',
-    /(?:检测|识别|监测|看出|辨别)(?:司机|驾驶员|人是否)?疲劳|疲劳驾驶|驾驶疲劳|打哈欠|困倦|打瞌睡|犯困|疲劳.{0,5}(?:检测|监测|识别)|\b(?:drows\w*|yawns?|yawning|driver fatigue|falling asleep|sleepy drivers?)\b/i,
+    /(?:检测|识别|监测|看出|辨别)(?:司机|驾驶员|人是否)?疲劳|疲劳驾驶|驾驶员?疲劳|打哈欠|困倦|打瞌睡|犯困|疲劳.{0,5}(?:检测|监测|识别)|\b(?:drows\w*|yawns?|yawning|driver fatigue|falling asleep|sleepy drivers?)\b/i,
   ],
   [
     'driver-activity',
@@ -423,7 +476,7 @@ const pageRules = [
   ['page-fetch', page, fetching],
   [
     'page-read',
-    /(?:保存好?的?|存下来的?|本地|缓存的?)\s*html|(?:cached|saved|stored|local) html|read[ _.:-]?page|web[ _.:-]?reader|page[ _-]?reader|网页(?:解析|提取|读取|内容|抽取|阅读)|网页的?(?:parser|reader)|(?:web[ -]?)?page[ -]?(?:parse|read)(?:r|ing)?|(?:读[取懂]?|解析|提取|抽取|清洗)(?:一[个张篇]?)?\s*(?:网页|网站|HTML)|html\s*解析|\b(?:parse|read|extract)\w*.{0,18}\b(?:web[ -]?pages?|html|websites?)\b|\b(?:html|(?:web[ -]?)?pages?|websites?|web) (?:pars\w*|extraction|reading)\b/i,
+    /(?:保存好?的?|存下来的?|本地|缓存的?)\s*html|(?:cached|saved|stored|local) html|read[ _.:-]?page|web[ _.:-]?reader|page[ _-]?reader|网页(?:解析|提取|读取|内容|抽取|阅读)|网页的?(?:parser|reader)|(?:web[ -]?)?page[ -]?(?:parse|read)(?:r|ing)?|(?:读[取懂]?|解析|提取|抽取|清洗)(?:一[个张篇]?)?\s*(?:网页|网站|HTML)|html\s*解析|\b(?:parse|read|extract)\w*.{0,18}\b(?:web[ -]?pages?|html|websites?)\b|\b(?:html|(?:web[ -]?)?pages?|websites?|web) (?:pars\w*|(?:content |data )?extraction|reading)\b/i,
   ],
 ]
 
@@ -435,7 +488,44 @@ const outputRules = pageRules.filter(
     ['code-blocks', 'live-markdown'].includes(task),
 )
 function pageGoal(q) {
+  // Saved markup is an input, not a browser-vs-HTTP comparison. Keep
+  // explicit rendering/interaction requests in the dynamic branch.
+  const snapshot = q.match(
+    /(?:保存好?的?|存下来的?|本地|缓存的?|静态的?)\s*(?:html|网页)|\b(?:cached|saved|stored|local|static) (?:html|web[ -]?pages?)\b/i,
+  )
+  if (
+    snapshot &&
+    !/动态|渲染|实时|无限滚动|加载更多|异步|dynamic|render\w*|live urls?|infinite scroll|load more|iframe|shadow[ -]dom/i.test(
+      q,
+    )
+  ) {
+    const output = identify(q, outputRules)
+    if (output?.task === 'page-body') return { ...output, specs: [['exclude', 'tasks:js-complex', snapshot]] }
+    return {
+      ...(output || { task: 'page-read' }),
+      specs: [
+        ['exclude', 'tasks:js-page', snapshot],
+        ['exclude', 'tasks:page-fetch', snapshot],
+      ],
+    }
+  }
+  const detailed = dynamicGoal(q)
+  if (detailed?.task || detailed?.tasks) return detailed
+  if (detailed?.requireRenderedOutput) {
+    const output = identify(q, outputRules)
+    return { ...(output || { task: 'js-page' }), ...detailed }
+  }
   const goal = identify(q, pageRules)
+  if (
+    goal?.task === 'page-body' &&
+    /广告|正文去噪|页眉|页脚|去噪|菜单|去除导航|去掉导航|boilerplate|strip ads|remove ads/i.test(q)
+  ) {
+    // Body-region recall alone cannot establish noise removal.
+    return {
+      ...goal,
+      specs: [['exclude', 'tasks:js-complex', q.match(/广告|去噪|页眉|页脚|菜单|导航|boilerplate|ads/i)]],
+    }
+  }
   if (!goal || ['browser', 'wide'].includes(goal.task)) return goal
   const rendering = q.match(renderRule[2])
   if (!rendering || !identify(q, [renderRule])) return goal
@@ -824,7 +914,9 @@ function legislativeSummary(q) {
   if (/政府(?:工作)?报告|government reports?/i.test(q)) return { tasks: ['bill', 'gov-report'] }
   return { task: 'bill' }
 }
-export function scenario(q) {
+export function scenario(q, raw = q) {
+  const control = vehicleGoal(q, raw)
+  if (control) return control
   const summary = legislativeSummary(q)
   if (summary) return summary
   if (

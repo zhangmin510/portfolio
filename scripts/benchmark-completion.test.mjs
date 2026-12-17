@@ -66,9 +66,15 @@ describe('使用资料和维护专项复核', () => {
         key,
       ).toEqual(genuine)
     }
+    const unknown = inspect('alfred')
+    expect(positive(unknown, 'repository')).toBe(true)
+    expect(positive(unknown, 'license')).toBe(false)
     const m = inspect('mmbench')
     expect(positive(m, 'repository')).toBe(true)
-    expect(positive(m, 'license')).toBe(false)
+    expect(positive(m, 'license')).toBe(true)
+    expect(m.license).toEqual(['upstream'])
+    expect(m.licenseName).toEqual([])
+    expect(results({ q: 'MMBench 必须能商用' }).map((r) => r.id)).not.toContain('mmbench')
     expect(hasEvidence({ license: { policy: 'unverified' } }, 'license')).toBe(false)
     expect(hasEvidence({}, 'constructor')).toBe(false)
     expect(find('license').length).toBe(stats.all.withDataTerms)
