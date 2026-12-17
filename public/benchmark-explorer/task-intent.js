@@ -1,11 +1,11 @@
 // Use independent cues so a request can name the project, defect and action
 // in any order. Return a match with its original offset for preference parsing.
 const repository =
-  /仓库|代码库|开源项目|软件(?:工程)?项目|(?:真实|已有|现有)项目|\b(?:repos?|repositories|repository|code[ -]?bases?|git(?:hub|lab)|(?:existing|real|open[ -]source|software) projects?)\b/i
+  /仓库|代码库|开源项目|软件(?:工程)?项目|(?:整个|真实|已有|现有)(?:项目|工程)|\b(?:repos?|repositories|repository|code[ -]?bases?|git(?:hub|lab)|(?:existing|real|open[ -]source|software) projects?)\b/i
 const defect =
   /缺陷|故障|报的?错|工单|问题|错误|\b(?:bugs?|issues?|defects?|faults?|regressions?|tickets?)\b/i
 const change =
-  /修复|修好|修正|修补|修掉|改好|改掉|解决|打补丁|提交补丁|\b(?:fix(?:es|ing|ed)?|resolv(?:e[ds]?|ing)|resolution|repair(?:s|ing|ed)?|patch(?:es|ing|ed)?|debug(?:s|ging|ged)?)\b/i
+  /修复|修好|修了|修正|修补|修掉|改好|改掉|解决|打补丁|提交补丁|\b(?:fix(?:es|ing|ed)?|resolv(?:e[ds]?|ing)|resolution|repair(?:s|ing|ed)?|patch(?:es|ing|ed)?|debug(?:s|ging|ged)?)\b/i
 const shortRepair =
   /(?:修|改|解决|处理)\s*(?:个|一个)?\s*(?:GitHub\s*)?(?:bugs?|issues?)\b|\b(?:bug[ -]?fix(?:es|ing)?|issue resolution)\b/i
 const regression =
@@ -50,11 +50,12 @@ const personal =
 const requestCorpus =
   /(?:想找|找个|寻找|换用|改用|改看|只看).{0,20}(?:固定语料|自带标注|带标注的(?:公开)?(?:语料|数据集))|\b(?:find|need|looking for|switch to|want|use)\b.{0,25}\b(?:fixed[ -]corpus|labeled (?:corpus|dataset))\b/i
 const differentOutput =
-  /引用|引文|研究报告|问答|答案|摘要|\b(?:citations?|research reports?|answers?|answering|summari[sz]\w*|summaries|summary)\b/i
+  /引用|引文|研究报告|问答|答案|摘要|网页解析|抓取|正文|读网页|网页读取|网页加载|网页提取|web[ _-]?fetch|read[ _-]?page|\b(?:fetch\w*|extract\w*|parsing|scrap(?:e|ing)|markdown|page access|load time)\b|\b(?:citations?|research reports?|answers?|answering|summari[sz]\w*|summaries|summary)\b/i
 
 const noLabels = [
   /(?:没(?:有)?|未|无|缺(?:乏|少)?|不带|不含|尚未)\s*(?:任何|人(?:工)?|做过?|打过?|标过?|给过?|评过?|标注过?){0,3}\s*(?:相关性|相关度|标注|标签|金标|qrels?)/i,
   /(?:没人|没有人|无人|未|没(?:有)?)(?:打过?分|评过?分|标过|标注过|判断?过?.{0,12}(?:相关|匹配))/,
+  /(?:没|未|还没)(?:做|打|标|给|评)(?:过|了)?(?:相关性|分数)/,
   /(?:标注|标签|相关性分数?|qrels?)\s*(?:缺失|未提供|不可用|都?没有)/i,
   /\b(?:unlabelled|unlabeled|unannotated|unjudged)\b/i,
   /\b(?:no|without|missing|lack(?:s|ing)?|do(?:n['’]t| not) have)\s+(?:(?:internet|network)(?: access)? (?:or|and) )?(?:any |human |manual |gold )?(?:relevance |relevancy )?(?:labels?|annotations?|scores?|ratings?|judg[e]?ments?|ground[ -]?truth|qrels?)\b/i,

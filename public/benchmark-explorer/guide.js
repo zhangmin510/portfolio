@@ -96,6 +96,48 @@ export const topics = [
     ],
   ),
   part(
+    'scenarios',
+    ['用口语找具体评测任务', 'Find a task in your own words'],
+    [
+      [
+        '先写清要交付的结果，再加条件。比如“把中文网页清洗成正文，必须离线，最好有代码”。离线是硬条件，代码是偏好。点标签可以移除或恢复，选不到时先检查识别结果。',
+        'Start with the output, then add constraints. Try “Extract article text from Chinese web pages. Must work offline, preferably with public code.” Offline limits the results. Code changes their order. Remove or restore chips to correct an interpretation.',
+      ],
+      [
+        '汽车座舱可以按听写、语音意图、车控或驾驶员监测细分。“车内录音转写”看 AISHELL-5，“一句话下好几个指令”看 MAC-SLU。CAR-bench 检查模拟车控。IVISTA 有实车唤醒试验规程，测唤醒率和唤醒时间。若要确认车窗实际升降，还需实车动作记录。',
+        'For a cockpit, choose transcription, voice intent, control or driver monitoring. Try AISHELL-5 for in-car speech, MAC-SLU for multiple commands, and CAR-bench for simulated actions. IVISTA measures wake rate and time in a physical vehicle. To verify actual window movement, look for physical actuation records.',
+      ],
+      [
+        '网页解析先看输入。“Web Fetch 成功率”用实时网址，“ReadPage 去广告保留正文”可用已有 HTML。要测公式、表格或代码块，检查精标分项的语言。WebMainBench 精标中，表格、公式和独立代码块在同一页出现的只有 3 页，均为英文。搜“中文同页表格与公式”可查看对应交集。scraping-bench 核心集有两题检查动态字段。',
+        'For web pages, start with the input. Try “Web Fetch success rate” for live URLs or “ReadPage remove ads and keep the article” for saved HTML. Check annotation languages for formulas, tables and code blocks. Only three annotated WebMainBench pages contain tables, formulas and separate code blocks together. All three are English. Try “tables and formulas on the same Chinese page”. Two tasks in the scraping-bench core set check dynamic fields.',
+      ],
+      [
+        '法律任务先选法域和语言。可以搜“中文合同风险检测”“多轮美国法律咨询”。合同纠错、风险检测和修订建议使用不同判分方法。金融任务还要区分财报证据、同比计算、历史回测和模拟交易。',
+        'For law, specify jurisdiction and language. Try “Chinese contract risk detection” or “multi-turn US legal consultations”. Clause correction and risk review use different grading methods. In finance, separate filing evidence, growth calculations, backtesting and simulated trades.',
+      ],
+      [
+        '搜“不要美国团队”可排除相应发布方。用“最好能离线”调整排序，改成“必须离线”只保留确有离线路径的候选。遇到待核对条件时，先看证据和限制，再决定是否移除该条件。',
+        'Try “no US teams” to exclude a publisher region. “Offline if possible” affects the order. “Must run offline” requires a documented path. For unverified requirements, read the evidence before relaxing a constraint.',
+      ],
+      [
+        '“公开代码”检查代码是否可获取。“开源代码”还要求有可核对的仓库许可，目前识别 MIT、Apache 2.0、BSD 2 或 3 条款、GPL 2.0 或 3.0。使用数据、分发结果或商用前，请单独核实相应条款。',
+        '“Public code” checks availability. “Open-source code” also checks the repository license against MIT, Apache 2.0, BSD 2- or 3-Clause and GPL 2.0 or 3.0. Check data terms, redistribution rights and commercial permissions separately.',
+      ],
+      [
+        '目录在浏览器里用词表和规则识别需求。没有识别出的细节请用筛选器复核，尤其要核对同一分区的许可、运行环境和预算。页面中的示例与回归检查只用来验证检索逻辑。',
+        'The browser matches phrases and rules locally. Check the filter chips for missed details, especially terms, runtime and budgets for the same split. Examples and regression checks evaluate catalog search only.',
+      ],
+    ],
+    [
+      ['item=mac-slu', '座舱语音指令', 'Cockpit speech'],
+      ['item=ivista-wake', '实车语音唤醒', 'Vehicle wake-word tests'],
+      ['item=webmainbench', '网页精标', 'HTML annotations'],
+      ['item=scraping-bench', '动态字段', 'Dynamic fields'],
+      ['item=zhifa-bench', '中文合同审查', 'Chinese contracts'],
+      ['item=backtestbench', '量化策略回测', 'Backtesting'],
+    ],
+  ),
+  part(
     'access',
     ['确定能否自测或离线运行', 'Check self-evaluation and offline access'],
     [
@@ -181,8 +223,8 @@ export const topics = [
         'A fixed split can be pinned from the linked material. Review flags can indicate conflicts, broken links or overdue plans. Check the scope, inspection date and sources. Distribution withdrawal or service retirement applies only to the stated component.',
       ],
       [
-        '实质更新指影响题目、标注、评分协议或可运行性的变更。目录核对、模型报告和榜单上新有各自的日期。没有明确日期时显示未披露。',
-        'A revision changes questions, annotations, the protocol or runnability. Catalog checks, model reports and board updates carry separate dates. Missing dates remain undisclosed.',
+        '实质更新指影响题目、标注、评分协议或可运行性的变更。目录核对、模型报告和榜单上新有各自的日期。没有明确日期时显示未披露。试搜“近一年有实质更新”或“近一年采用记录”。“近期更新”按目录核对日往前一年计算，无法确认是否落在边界内的记录不计入。',
+        'A revision changes questions, annotations, the protocol or runnability. Try “updated in the past year” or “evaluation reports from the past year”. Recent revisions use a one-year window ending at the catalog date. Imprecise dates that could straddle the boundary are excluded. Catalog checks, model reports and board updates carry separate dates. Missing dates remain undisclosed.',
       ],
       [
         '输入模型、产品或机构名称，或在“更多筛选”中选择采用证据。厂商公开采用、第三方测过和正式送评分列。进入报告查看日期、版本和配置。单次公开报告不能证明长期使用，未核实也不等于没有人用过。',

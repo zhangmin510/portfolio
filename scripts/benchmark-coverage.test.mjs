@@ -27,7 +27,11 @@ describe('复核清单', () => {
   })
   it('区分自然语言、网格、控制与形式化语法', () => {
     for (const r of projects) {
-      expect(Boolean(r.langs.length), r.id).toBe(!r.nonverbal)
+      if (!r.langs.length && !r.nonverbal) {
+        expect(r.languageNote, r.id).toHaveLength(2)
+        expect(r.languageUrl, r.id).toMatch(/^https:/)
+        expect(matches(r, { langs: ['en', 'zh'] }), r.id).toBe(false)
+      } else expect(Boolean(r.langs.length), r.id).toBe(!r.nonverbal)
     }
     for (const id of ['minif2f', 'arc-prize', 'dexart']) expect(byId.get(id).nonverbal).toBe(true)
     for (const id of ['robotwin', 'robomind']) {

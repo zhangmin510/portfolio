@@ -10,6 +10,7 @@ import {
   usageFacets,
   usageMatches,
   needsPath,
+  openMaterials,
 } from './conditions.js'
 import availability from './availability.js'
 import reviews from './review.js'
@@ -27,6 +28,9 @@ import boards from './boards.js'
 import search from './search.js'
 import globalData from './global.js'
 import fields from './fields.js'
+import fieldwork from './fieldwork.js'
+import { subtopics, assignedTasks, scenario, requiresOnePage } from './scenarios.js'
+import { evidenceRules, localeRules, taskPhrase, unknownSubject } from './qualifiers.js'
 import ecosystem from './ecosystem.js'
 import adoption from './adoption.js'
 
@@ -202,7 +206,18 @@ export const topics = {
   tagging: ['标注', 'Tagging'],
   separation: ['音源分离', 'Source separation'],
   translation: ['翻译', 'Translation'],
+  ...subtopics,
   catalog: ['目录', 'Directory'],
+}
+// Keep word boundaries in labels. "Wide search" is a task, "WideSearch"
+// names a particular project. A query copied from the picker must round-trip.
+const pickerLabels = new Map()
+const findLabel = (s) => pickerLabels.get(labelKey(s))
+const labelKey = (s) => s.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ')
+for (const [key, options] of Object.entries({ domains, tasks: topics })) {
+  for (const [id, labels] of Object.entries(options)) {
+    for (const label of labels) pickerLabels.set(labelKey(label), { key, id })
+  }
 }
 export const regions = {
   global: ['全球通用', 'Global'],
@@ -211,16 +226,8 @@ export const regions = {
   Africa: ['非洲', 'Africa'],
   Europe: ['欧洲', 'Europe'],
 }
-// ISO 639-3 names missing from some browser and Node ICU dictionaries.
-export const languageOverrides = {
-  arq: ['阿尔及利亚阿拉伯语', 'Algerian Arabic'],
-  ary: ['摩洛哥阿拉伯语', 'Moroccan Arabic'],
-  bbj: ['戈马拉语', 'Ghomala'],
-  xh: ['科萨语', 'Xhosa'],
-  nij: ['恩加朱语', 'Ngaju'],
-  bjn: ['班贾尔语', 'Banjar'],
-  bbc: ['托巴巴塔克语', 'Batak Toba'],
-}
+import { languageOverrides } from './language-labels.js'
+export { languageOverrides }
 export const langs = {
   ...languageOverrides,
   both: ['中英均有', 'Both EN and ZH'],
@@ -264,6 +271,7 @@ export const records = [
   ...world,
   ...boards,
   ...community,
+  ...fieldwork,
 ]
   .map((base) => {
     const update = reviews[base.id]
@@ -305,6 +313,7 @@ export const records = [
       availability:
         availability[base.id] || splits[base.id]?.map((row) => ({ ...row, source: r.accessUrl })) || [],
       ...r,
+      tasks: [...r.tasks, ...assignedTasks(r.id)],
       paths: correction?.paths ?? base.paths ?? paths[r.id] ?? [],
       uses,
     }
@@ -418,6 +427,9 @@ const searchIndex = new Map(
     const orgAliases = organizations
       .filter((o) => Object.values(o.roles).some((ids) => ids.includes(r.id)))
       .flatMap((o) => [o.name, ...(o.alias || [])])
+    // Keep normalized names per report so a manual role or time filter
+    // still has to match the exact observation that supplied the term.
+    const systems = r.uses.map((u) => ({ u, terms: systemTerms(u).map(normal) }))
     const keys = [
       ...orgAliases,
       r.name,
@@ -426,8 +438,9 @@ const searchIndex = new Map(
       ...(r.partition ? [r.name + ' ' + r.partition] : []),
       ...(r.version ? [r.name + ' ' + r.version] : []),
       ...orgNames,
-      ...r.uses.flatMap(systemTerms),
-    ].map(normal)
+    ]
+      .map(normal)
+      .concat(systems.flatMap((group) => group.terms))
     const text = [
       r.id,
       r.alias,
@@ -444,7 +457,7 @@ const searchIndex = new Map(
       ...r.domains.flatMap((x) => domains[x] || []),
       ...(r.type === 'board' ? (r.related || []).map((k) => byId.get(k)?.name) : []),
     ].map(normal)
-    return [r, { name, id, keys, text }]
+    return [r, { name, id, keys, text, systems }]
   }),
 )
 // Prefer the longest explicit project name. Keep general words like “math”
@@ -536,7 +549,12 @@ const patterns = [
   ['tasks', 'summary', /摘要|summari[sz]/i],
   ['tasks', 'function-call', /函数调用|function call/i],
   ['tasks', 'instruction', /指令遵循|格式约束|instruction following/i],
-  ['domains', 'search', /搜索|检索|search|retrieval/i],
+  [
+    'tasks',
+    'qa',
+    /(?<!联网|查证|法律|视频|视觉|图像|图表|看图|医疗|音频)问答|\b(?:question answering|qa benchmarks?)\b/i,
+  ],
+  ['domains', 'search', /搜索|检索|\bsearch(?:ing|es)?\b|retrieval/i],
   ['domains', 'code', /编程|软件工程|代码|coding|programming/i],
   ['domains', 'context', /长文|长上下文|long.context/i],
   ['domains', 'math', /数学|科学问答|mathematics|math(?:ematical)? reasoning|\bmath\b|^science$/i],
@@ -544,44 +562,96 @@ const patterns = [
   ['domains', 'knowledge', /知识|常识|knowledge/i],
   ['domains', 'agents', /智能体|工具调用|\bagents?\b/i],
   ['domains', 'audio', /语音|audio|speech/i],
-  ['domains', 'industry', /医疗|专业能力|health care|healthcare/i],
-  ['domains', 'robotics', /机器人|具身|robotic/i],
+  [
+    'domains',
+    'industry',
+    /(?:别的|其他|其它|其余)行业|行业评测|行业基准|专业领域|医疗|专业能力|health care|healthcare/i,
+  ],
+  ['domains', 'robotics', /机器人|具身|robotic|embodied/i],
   ['domains', 'safety', /安全|偏见|safety|bias/i],
-  ['domains', 'factual', /幻觉|事实性|hallucination/i],
-  ['domains', 'creative', /文生图|图像生成|text.to.image/i],
-  ['langs', 'zh', /中文|汉语|chinese(?! (web|internet|team|market))/i],
+  ['domains', 'factual', /幻觉|事实性|可信度|hallucination|factuality/i],
+  ['domains', 'creative', /文生图|图像生成|创作|创意生成|text.to.image|creative generation/i],
+  [
+    'domains',
+    'language',
+    /语言能力|语言理解|语言与指令|自然语言处理|language (?:skills?|understanding|tasks?)|natural language processing|\bnlp\b/i,
+  ],
+  [
+    'langs',
+    'zh',
+    /中文|汉语|普通话|\bmandarin\b|\bchinese\b(?! (?:web(?! pages?)|internet|groups?|teams?|market|law|legal|stocks|a[ -]shares|financial markets?|companies|institutions?|publishers?|researchers?|universit|labs?))/i,
+  ],
   ['langs', 'en', /英文|英语|\benglish\b/i],
-  ['langs', 'id', /印尼语|印度尼西亚语|indonesian/i],
-  ['country', 'CN', /中国(的)?(团队|机构|发布|出品)|chinese team|from china/i],
-  ['country', 'US', /美国(的)?(团队|机构|发布|出品)|(?:u\.?s\.?|american) team/i],
-  ['langs', 'ja', /日语|日文|japanese language/i],
-  ['langs', 'de', /德语|德文|german language/i],
-  ['country', 'JP', /日本(机构|发布|团队)|japanese team/i],
-  ['country', 'DE', /德国(机构|发布|团队)|german team/i],
-  ['country', 'SG', /新加坡|singapore/i],
-  ['region', 'CN', /中国(本土|互联网|网络|网站|市场|场景|高考|法律|历史)|chinese (web|internet|market)/i],
+  [
+    'country',
+    'CN',
+    /中国(?:的)?(?:团队|机构|发布|出品|高校|实验室|厂商|研究人员)|\bchinese (?:teams?|groups?|researchers?|institutions?|labs?|publishers?|universit)|\bfrom china\b|\bchina[ -]based\b/i,
+  ],
+  [
+    'country',
+    'US',
+    /美国(?:的)?(?:团队|机构|发布|出品|高校|实验室|厂商|研究人员)|\b(?:u\.?s\.?a?\.?|american|united states) (?:teams?|groups?|institutions?|researchers?|labs?|publishers?|universit)|\bfrom (?:the )?(?:u\.?s\.?a?\.?|united states)\b|\b(?:u\.?s\.?a?\.?|united states)[ -]based\b/i,
+  ],
+  ...localeRules(langs, regions),
+  ...evidenceRules,
+  [
+    'region',
+    'CN',
+    /中国(?:的)?(?:案[件例]|法院|判例|法条|法规|行业标准)|\b(?:chinese|china) (?:court|case|legal|law|precedent|statute)s?\b/i,
+  ],
   [
     'region',
     'US',
-    /美国(本土|市场|场景|政府|历?史|法案|国会|法律|数学竞赛)|(?:u\.?s\.?|american|united states) (government|history|market|bills?|legal|law|math competition)/i,
+    /美国(?:的)?(?:案[件例]|法院|判例|法条|法规|行业标准)|\b(?:american|u\.?s\.?|united states) (?:court|case|legal|law|precedent|statute)s?\b/i,
+  ],
+  ['country', 'CN', /中国(?:的)?(?:产(?!品)|团队做的)|出题方在中国|国内团队/],
+  ['country', 'US', /美国(?:的)?(?:产(?!品)|团队做的)|出题方在美国/],
+  [
+    'region',
+    'CN',
+    /(?:A\s*股|沪深|境内上市|大陆(?:市场|法律|场景|本土|司法|互联网|金融|业务)|中国(?:的)?(?:刑事|司法|合同|本土|互联网|网络|网站|市场|场景|高考|法律?|历史|境内|国内|文化|上市公司|财报|年报|金融|会计))|chinese (?:web(?! pages?)|internet|market|law|legal|financial markets?|stocks|a[ -]shares)|(?:in|for) (?:mainland )?china\b/i,
+  ],
+  [
+    'region',
+    'US',
+    /美股|美国(刑事|司法|合同|本土|市场|场景|政府|历?史|法案|国会|法律|数学竞赛|财报|年报|上市公司|金融|公司|判例)|(?:u\.?s\.?|american|united states) (government|history|market|bills?|legal|law|math competition|stock|filings?|annual reports?|companies|financial|earnings)/i,
   ],
   ['region', 'SEA', /东南亚|southeast asia/i],
-  ['access', 'offline', /离线|offline|本地运行/i],
-  ['access', 'self', /自测|自评|self.test/i],
+  ['access', 'offline', /离线|offline|本地(?:运行|跑|部署|执行)|本机(?:运行|跑)/i],
+  [
+    'access',
+    'self',
+    /自测|自评|自己(?:来|动手|本地|在本地)?(?:跑|试跑|评测|打分|测|评估)|自行(?:跑|评测|测试)|self[ -]?(?:test(?:ing)?|evaluat(?:ion|e|ing)|grad(?:e|ing))|(?:run|test|score|evaluate).{0,15}(?:myself|ourselves|on (?:my|our) own)/i,
+  ],
   ['access', 'online', /(?<!互)联网|live web|online required/i],
-  ['access', 'translated', /翻译版|中文翻译|translated/i],
+  [
+    'access',
+    'translated',
+    /翻译版|中文翻译(?!成|为|到|质量)|译本|translated (?:version|benchmarks?|datasets?|assessment|test|edition)/i,
+  ],
 ]
 const matchRule = (pattern, text) => (typeof pattern === 'function' ? pattern(text) : text.match(pattern))
 
+const ordinaryNames = new Set(
+  'apps faith quality drop ruler glue cold bold ropes fever sick clue chef hellaswag blink helm squad arc paws swag ale'.split(
+    ' ',
+  ),
+)
 function consumeNames(q, hard) {
   // Treat words inside a proper name as a single identifier. Keep the positions
   // of other terms intact so a stated requirement or preference still applies.
   let rest = normal(q)
   for (const { r, slug, key } of identifiers) {
     if (!rest.includes(slug)) continue
+    if (slug === 'widesearch' && /\bwide search\b/i.test(q)) continue
     if (slug === 'math' && !/\bMATH\b/.test(q)) continue
-    // Ordinary “quality” in a sentence is not the reading-comprehension benchmark.
-    if (slug === 'quality' && !/\b(?:QuALITY|QUALITY)\b/.test(q) && (repositoryRepair(q) || rankingBlock(q)))
+    // A number of projects take their names from ordinary words. For a
+    // sentence, require distinctive casing or an explicit project marker.
+    if (
+      ordinaryNames.has(slug) &&
+      !q.includes(r.name) &&
+      !new RegExp('(?:^|\\\\b)' + slug + ' +(?:dataset|benchmark|评测集|基准)', 'i').test(q)
+    )
       continue
     const parts = key.match(/[\p{L}\p{N}∞]+/gu)
     if (!parts) continue
@@ -598,6 +668,53 @@ function consumeNames(q, hard) {
   }
   return q
 }
+// Disallow explicit exclusions in matching. Keep offsets in the original query
+// for later clauses. Ordinary "not required" phrases were already masked.
+const excludedPhrase =
+  /(?:排除|不包括|不考虑|不要(?:再)?(?:推荐|给我|测评|测)?|不想(?:要|看|测)|不测|不看|不能是|(?<!是)不是(?:要测)?|而非|别给我?|除去|\b(?:no (?=(?:chinese|american|u\.?s\.?|japanese|german|singaporean|english|french|spanish|archived|retired|legal|financial)\b)|not (?!required|need|require|necessarily|sure|a must)|excluding |exclude |leave out |skip |except |instead of |rather than ))\s*([^,，;；。!！?？]{1,70}?)(?=[,，;；。!！?？]|而是|只(?:想|看|要|测)|想(?:要|看|测)|(?:改为|改成|而要|\s要|要测)|优先|但是?|\b(?:but|instead|please|only)\b|$)/gi
+const withoutSpan = (s) => ' '.repeat(s.length)
+function excludeDemands(q, hard) {
+  q = q.replace(
+    /(?:法律|金融|法务|财经)\s*(?:(?:和|或|跟|与|、)(?:法律|金融|法务|财经))?(?:都)?(?:不要|除外|以外|之外|不看|不考虑)/g,
+    (span) => {
+      const negative = []
+      if (/法律|法务/.test(span)) negative.push('tasks:law')
+      if (/金融|财经/.test(span)) negative.push('tasks:finance')
+      hard.exclude = unique([...(hard.exclude || []), ...negative])
+      return withoutSpan(span)
+    },
+  )
+  return q.replace(excludedPhrase, (span, arg) => {
+    const negative = []
+    for (const [key, value, pattern] of patterns) {
+      if (!['langs', 'country', 'region', 'status'].includes(key)) continue
+      if (matchRule(pattern, arg)) negative.push(key + ':' + value)
+    }
+    if (/^(?:美法|美国法|美国法律|中国法|中国法律)(?:的)?$/.test(arg.trim()))
+      negative.push('region:' + (arg.trim().startsWith('中') ? 'CN' : 'US'))
+    if (/中美(?:两国)?(?:团队|机构)/.test(arg)) negative.push('country:CN', 'country:US')
+    // “Leave out US law” excludes the jurisdiction, not every law task.
+    if (
+      negative.some((token) => token.startsWith('region:')) &&
+      /(?:法|法律)(?:的)?$|\b(?:law|jurisdiction)\b/i.test(arg.trim())
+    ) {
+      hard.exclude = unique([...(hard.exclude || []), ...negative])
+      return withoutSpan(span)
+    }
+    const picked = findLabel(arg.replace(/的$/, ''))
+    const task = scenario(arg)
+    if (picked) negative.push(picked.key + ':' + picked.id)
+    else if (task?.tasks) negative.push(...task.tasks.map((k) => 'tasks:' + k))
+    else if (task?.task) negative.push('tasks:' + task.task)
+    else if (!negative.length) {
+      const m = patterns.find(([k, , re]) => ['domains', 'tasks'].includes(k) && matchRule(re, arg))
+      if (m) negative.push(m[0] + ':' + m[1])
+    }
+    if (!negative.length) return span
+    hard.exclude = unique([...(hard.exclude || []), ...negative])
+    return withoutSpan(span)
+  })
+}
 export function intent(input) {
   const raw = input
       .normalize('NFKC')
@@ -608,11 +725,34 @@ export function intent(input) {
     hard = {},
     pref = {}
   if (!n) return { hard, pref }
+  const label = findLabel(raw)
+  if (label) return { hard: { [label.key]: [label.id] }, pref }
   if (exactNames.has(n)) return { hard, pref, term: n }
   const hints = {}
-  const stripped = consumeNames(raw, hard)
-  const q = parseActors(raw, parseConditions(stripped, hard, pref), hard, pref, hints)
-  const specified = q !== raw
+  const framed = taskPhrase(raw, findLabel)
+  const stripped = framed ? raw : consumeNames(raw, hard)
+  const q = excludeDemands(parseActors(raw, parseConditions(stripped, hard, pref), hard, pref, hints), hard)
+  const picked = framed || (!hard.named && taskPhrase(q, findLabel))
+  const specified = q !== raw || !!picked
+  // Keep the task even when its only vehicle cue is in a masked demand
+  // such as "on a real car". Removing that demand must retain the action.
+  const physical =
+    hard.runtime?.includes('vehicle') ||
+    pref.runtime?.includes('vehicle') ||
+    [...(hard.pending || []), ...(pref.pending || [])].some((x) =>
+      /真车|实车|physical (?:car|vehicle)|real (?:car|vehicle|in-car)/i.test(x),
+    )
+  const vehicleHint =
+    !hard.exclude?.includes('tasks:cockpit') && (physical || /实车|真车|车机实测/.test(stripped))
+  const wake =
+    /车里|车载|车机|舱内|车内|座舱|实车|真车|\b(?:vehicle|car|cockpit)\b/i.test(raw) &&
+    /误唤醒|误触发|accidental (?:activation|trigger)|false (?:wake|alarm)/i.test(raw)
+  const control =
+    physical &&
+    /实车控制|真实车控|physical (?:car |vehicle )?(?:window movement|actuation|controls?)/i.test(raw)
+  const scene = picked
+    ? undefined
+    : scenario(q + (vehicleHint ? ' 车载' : '') + (wake ? ' 车载唤醒' : '') + (control ? ' 车控' : ''))
   // Keep parsing the complete set of constraints even when the user's own
   // search results cannot be evaluated directly. Use the unmasked context for
   // phrases like "without internet access or relevance judgments".
@@ -621,7 +761,32 @@ export function intent(input) {
     return { hard, pref, term: n }
   if (/^(?:text.to.)?sql$|自然语言转\s*sql|文本转\s*sql/i.test(q)) hard.tasks = ['sql', 'text-sql']
   const specificLang = Object.keys(langs).find(
-    (code) => code !== 'both' && (code === n || langs[code].some((name) => normal(name) === n)),
+    (code) =>
+      code !== 'both' &&
+      ((code === n &&
+        ![
+          'bug',
+          'ban',
+          'ace',
+          'mad',
+          'min',
+          'war',
+          'sat',
+          'fur',
+          'pag',
+          'din',
+          'vec',
+          'tum',
+          'mag',
+          'as',
+          'or',
+          'is',
+          'am',
+          'so',
+          'no',
+          'it',
+        ].includes(code)) ||
+        langs[code].some((name) => normal(name) === n)),
   )
   if (specificLang) return { hard: { langs: [specificLang] }, pref }
   const direct = !specified && !hard.named && directTerms.some((s) => s.includes(n))
@@ -648,6 +813,7 @@ export function intent(input) {
     }
   if (
     (direct &&
+      !scene &&
       n !== 'search' &&
       n !== 'retrieval' &&
       ![
@@ -691,13 +857,29 @@ export function intent(input) {
     (/^aa|^人工智能综合指数|^晓天衡宇/.test(n) && records.some((r) => normal(r.alias).includes(n)))
   )
     return { hard, pref, term: n }
+  if (picked) hard[picked.key] = [picked.id]
+  if (scene) hard.tasks = scene.tasks || [scene.task]
+  // "Fetch a live URL and strip ads" keeps both the live and extraction
+  // constraints. A static corpus alone cannot establish a live result.
+  if (scene?.task?.startsWith('page-') || ['js-page', 'code-blocks', 'live-markdown'].includes(scene?.task)) {
+    const live = q.match(
+      /(?:必须|需要|要求|一定要|得|只看)?(?:实时|在线)(?:从|抓|爬|解析|读|访问|获取|加载|网|打开|提取)|\blive (?:urls?|scraping|pages?|web ?(?:pages?|sites?)|web|fetching|fetch)\b/i,
+    )
+    if (live) {
+      const f = isPreference(raw.slice(0, live.index), raw.slice(live.index + live[0].length)) ? pref : hard
+      if (!f.access?.includes('online')) (f.access ??= []).push('online')
+    }
+  }
+  const matchedParts = []
   for (const [key, value, re] of patterns) {
     const m = matchRule(re, q)
     if (!m) continue
-    const soft = isPreference(raw.slice(0, m.index))
+    matchedParts.push(m)
+    const soft = isPreference(raw.slice(0, m.index), raw.slice(m.index + m[0].length))
     const f = soft ? pref : hard
-    if (key === 'tasks' && f.tasks) continue
-    if (key === 'domains' && f.tasks) continue
+    if (picked && (key === 'tasks' || key === 'domains')) continue
+    if (key === 'tasks' && (scene || f.tasks)) continue
+    if (key === 'domains' && (scene || f.tasks)) continue
     if (!f[key]?.includes(value)) (f[key] ??= []).push(value)
   }
   if (/(?:优先|最好|prefer\w*)[^，,。]{0,10}(?:维护|maintain)/i.test(q)) pref.status = ['active']
@@ -712,19 +894,26 @@ export function intent(input) {
     hard.role = ['third']
   if (/中文互联网|中国互联网|Chinese web/i.test(q) && /检索|搜索|search/i.test(q) && !hard.tasks)
     hard.domains = ['search']
-  if (/浏览器操作|网页操作|browser (?:use|automation)/i.test(q)) {
+  if (!picked && !scene && /浏览器操作|网页操作|browser (?:use|automation)/i.test(q)) {
     hard.tasks = ['browser']
     delete hard.domains
   }
-  if (/候选.{0,6}(段落|文档)|rank (?:candidate )?passages/i.test(q)) {
+  if (!picked && !scene && /候选.{0,6}(段落|文档)|rank (?:candidate )?passages/i.test(q)) {
     hard.tasks = ['rerank']
     delete hard.domains
   }
   if (hard.tasks?.includes('gaokao')) hard.region = ['CN']
+  if (
+    hard.tasks?.some((t) => ['translation', 'text-translation', 'speech-translation'].includes(t)) &&
+    /中英(?:翻译|互译|口译)|中译英|英译中|(?:英文|英语|中文|汉语|普通话).{0,9}(?:译成|翻成|转成|到|译为|译至|译).{0,4}(?:中文|汉语|英语|英文)|\b(?:english|chinese|mandarin)\b.{0,60}\btranslat\w*.{0,20}\b(?:in)?to (?:chinese|english|mandarin)\b|\b(?:english|chinese|mandarin)[ -]+(?:in)?to[ -]+(?:english|chinese|mandarin)\b/i.test(
+      q,
+    )
+  )
+    hard.langs = ['both']
   if (/必须有(?:模型)?(?:厂商|开发方)(?:公开)?采用|需要有开发方采用/i.test(q)) hard.role = ['vendor']
   // Preserve unrecognized explicit demands when other parts of the query would otherwise match.
   for (const m of q.matchAll(
-    /(?:必须(?:能|要|支持)?|要求(?:能|支持)?|\bmust\s+(?:be\s+|support\s+)?|\brequires?\s+)([^,，;。；!？?]{2,60})/gi,
+    /(?:必须(?:能|要|支持)?|(?<!按|不)要求(?:能|支持)?|\bmust\s+(?:be\s+|support\s+)?|\brequires?\s+)([^,，;。；!？?]{2,60})/gi,
   )) {
     const arg = m[1].trim()
     if (raw.slice(m.index, m.index + m[0].length) !== m[0]) continue
@@ -745,6 +934,11 @@ export function intent(input) {
       /(?:采用|送评|第三方|有(?:官方|开发方)|排名|排序|候选|中文|英文|中英|中国|美国|开发方|基准|benchmarks?|first.party|third.party)/i.test(
         arg,
       ) ||
+      scenario(arg) ||
+      (scene?.task?.endsWith('-same') && requiresOnePage(arg)) ||
+      (scene &&
+        /^(?:page-|js-page|code-blocks|live-markdown)/.test(scene.task) &&
+        scenario('网页 ' + arg)?.task === scene.task) ||
       patterns.some(([, , re]) => matchRule(re, arg))
     )
       continue
@@ -757,8 +951,18 @@ export function intent(input) {
     if (hard.named && normal(arg).includes(normal(hard.named[0]))) continue
     ;(hard.pending ??= []).push(arg)
   }
-  if (/中英(文)?(均|都|双)|both (english|chinese)|bilingual (?:english|chinese)/i.test(q))
-    hard.langs = ['both']
+  if (hard.langs?.includes('both')) hard.langs = ['both']
+  // A fallback language belongs to the accepted set, while the preferred
+  // language still contributes to ranking.
+  if (
+    pref.langs?.length &&
+    hard.langs?.length &&
+    !hard.langs.includes('both') &&
+    /(?:中文|英文|汉语|英语)(?:也|都)(?:行|可|能接受|接受)|\b(?:chinese|english) (?:is |would be )?(?:also )?(?:fine|ok(?:ay)?|acceptable|works?)\b/i.test(
+      q,
+    )
+  )
+    hard.langs = unique([...hard.langs, ...pref.langs])
   if (hard.named) {
     // Resolve explicit tasks within a suite. Only linked translations can match
     // another language. A similarly named independent project never inherits it.
@@ -789,17 +993,25 @@ export function intent(input) {
     if (['web', 'search-api', 'retrieval', 'rerank'].includes(hard.tasks?.[0])) delete hard.tasks
     return { hard, pref, unscorable: true, rankingBlock: blocked }
   }
-  const term = Object.keys(hard).length || Object.keys(pref).length ? undefined : n
+  const unresolved = unknownSubject(q, hard, pref, matchedParts)
+  if (unresolved) hard.pending = [unresolved]
+  const term = Object.keys(hard).length || Object.keys(pref).length || !normal(q) ? undefined : n
   return { hard, pref, term, ...(Object.keys(hints).length ? { hints } : {}) }
 }
 export function applies(r, key, values) {
   if (!values?.length) return true
+  if (key === 'exclude')
+    return values.every((token) => {
+      const [field, id] = token.split(':')
+      if (!['tasks', 'domains', 'country', 'langs', 'region', 'status'].includes(field)) return false
+      const known = Array.isArray(r[field]) ? r[field].length : r[field] && r[field] !== 'unknown'
+      return known && !applies(r, field, [id])
+    })
   if (key === 'langs' && values.includes('both'))
     return r.langs.includes('zh') && r.langs.includes('en') && r.bilingual !== false
   if (key === 'access')
     return values.every((v) => r.access.includes(v) || r.partitions?.some((p) => p.access.includes(v)))
-  if (key === 'available')
-    return r.availability?.some((row) => values.every((field) => row[field] === 'open')) || false
+  if (key === 'available') return openMaterials(r, values)
   if (key === 'picked' || key === 'named') return values.includes(r.id)
   if (conditionKeys.includes(key)) return usageMatches(r, { [key]: values })
   if (key === 'targetType') return values.includes(recordKind(r))
@@ -824,6 +1036,11 @@ export function matches(r, f) {
   }
   return true
 }
+// A preference can share a dimension with a requirement. Keep previously
+// shared URLs compatible when there is only one chip in that dimension.
+export function preferenceKey(spec, key) {
+  return spec.hard[key] ? 'pref-' + key : key
+}
 export function results({
   q = '',
   filters = {},
@@ -841,48 +1058,68 @@ export function results({
     hard.tasks = ['rerank']
   }
   const access = unique([...(filters.access || []), ...(hard.access || [])])
+  const available = unique([...(filters.available || []), ...(hard.available || [])])
+  const hasManual = Object.keys(filters).length > 0
+  const hasQuery = Object.keys(hard).length > 0
+  const preferences = Object.entries(spec.pref).filter(([key]) => !skip.includes(preferenceKey(spec, key)))
   const all = records.flatMap((r) => {
     if (tab === 'saved' ? !saved.includes(r.id) : tab !== 'all' && tab !== group(r)) return []
-    if (!matches(r, filters) || !matches(r, hard)) return []
-    if (requiresReport(hard) && requiresReport(filters) && !evidence(r, filters, hard).length) return []
-    if (!usageMatches(r, hard, filters)) return []
-    if (
-      !matches(r, { langs: filters.langs || hard.langs, access }) ||
-      !matches(r, { langs: hard.langs || filters.langs, access })
-    )
-      return []
-    if (
-      r.partitions &&
-      (!matches(r, { langs: filters.langs, region: hard.region, access }) ||
-        !matches(r, { langs: hard.langs, region: filters.region, access }))
-    )
-      return []
+    if ((hasManual && !matches(r, filters)) || (hasQuery && !matches(r, hard))) return []
+    // matches() has already validated each side, including language splits.
+    // Only requests with two sets of conditions need an intersection check.
+    if (hasManual && hasQuery) {
+      if (filters.available?.length && hard.available?.length && !applies(r, 'available', available))
+        return []
+      if (requiresReport(hard) && requiresReport(filters) && !evidence(r, filters, hard).length) return []
+      if (!usageMatches(r, hard, filters)) return []
+      if (
+        !matches(r, { langs: filters.langs || hard.langs, access }) ||
+        !matches(r, { langs: hard.langs || filters.langs, access })
+      )
+        return []
+      if (
+        r.partitions &&
+        (!matches(r, { langs: filters.langs, region: hard.region, access }) ||
+          !matches(r, { langs: hard.langs, region: filters.region, access }))
+      )
+        return []
+    }
     if (spec.ambiguous && ![...r.country, ...r.region].includes(spec.ambiguous)) return []
     const s = spec.term
     let score = 0
     if (s) {
-      const { name, id, text } = searchIndex.get(r)
+      const { name, id, text, systems } = searchIndex.get(r)
       score =
         name === s || id === s
           ? 8
           : name.includes(s)
             ? 6
             : text.some((x) => x.includes(s)) ||
-                evidence(r, filters).some((u) => systemTerms(u).some((x) => normal(x).includes(s)))
+                systems.some(
+                  ({ u, terms }) =>
+                    terms.some((x) => x.includes(s)) && reportMatch(u, filters, systemType, reportTime),
+                )
               ? 3
               : 0
       if (!score) return []
     }
-    for (const [k, v] of Object.entries(spec.pref))
+    for (const [k, v] of preferences)
       if (
-        !skip.includes(k) &&
         matches(r, { [k]: v }) &&
         (!needsPath({ [k]: v }) || usageMatches(r, hard, filters, { [k]: v })) &&
         (!requiresReport({ [k]: v }) ||
           evidence(r, filters, hard).some((u) => reportMatch(u, { [k]: v }, systemType, reportTime)))
       )
         score += 2
-    if (hard.tasks?.includes('web') && r.tasks.includes('qa')) score++
+    const task = hard.tasks?.[0]
+    if (task === 'web' && r.tasks.includes('qa')) score++
+    if (['law', 'finance'].includes(task) && r.type === 'suite') score++
+    if (task === 'page-read' && r.tasks.includes('page-body')) score++
+    if (task === 'page-read' && r.tasks.includes('page-markdown')) score += 0.3
+    if (task === 'page-read' && /web[ _.:-]?fetch/i.test(q) && r.tasks.includes('page-fetch')) score++
+    if (task === 'citation-support' && r.tasks.includes('qa')) score++
+    if (task === 'page-fetch' && r.id === 'trace-fetch') score++
+    if (task === 'common-sense' && r.tasks.includes('reasoning')) score += 0.1
     if (hard.tasks?.length || filters.tasks?.length) {
       if (r.type === 'bench') score += 0.5
       if (r.access.includes('self')) score += 0.25

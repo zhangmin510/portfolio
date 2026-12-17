@@ -38,7 +38,11 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
         ? t('仓库许可', 'Repository license')
         : tr(label[k === 'price' ? 'pricing' : k])
   function pathPanel(r, matching = [], interactive = false) {
-    const firstRuntime = r.paths.findIndex((p) => p.runtime && !p.price?.historical)
+    const order =
+      matching.length && matching.length < r.paths.length
+        ? [...matching, ...r.paths.filter((p) => !matching.includes(p))]
+        : r.paths
+    const firstRuntime = order.findIndex((p) => p.runtime && !p.price?.historical)
     const missingTerms = !r.paths.some((p) => p.license)
     const setup = r.paths.some((p) => p.price?.unit === 'dataset')
     const quoted = r.paths.some(
@@ -73,9 +77,8 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
                 'Public execution rates are unverified. You can estimate using your own rates.',
               ),
       )
-    return r.paths
-      .map(
-        (p, index) => `<div class="usage-path ${matching.includes(p) ? 'path-match' : ''}">
+    const rows = order.map(
+      (p, index) => `<div class="usage-path ${matching.includes(p) ? 'path-match' : ''}">
       <div class="path-head"><b>${h(tr(p.scope))}</b><small>${matching.includes(p) ? t('符合所选条件 · ', 'Matches · ') : ''}${t('核对', 'Checked')} ${h(p.checked)}</small></div>
       ${evidenceKeys(p)
         .map(
@@ -86,8 +89,14 @@ export function usageView({ h, t, tr, out, btn, names, label, icon, results }) {
       ${index === firstRuntime && gaps.length ? `<p class="no-quote">${gaps.join(' ')}</p>` : ''}
       ${interactive && (p.volume || (index === 0 && !r.paths.some((v) => v.volume))) ? planner({ h, t, tr }, p) : ''}
     </div>`,
-      )
-      .join('')
+    )
+    if (rows.length <= 4) return rows.join('')
+    const visible = matching.length && matching.length < rows.length ? matching.length : 1
+    const hidden = rows.length - visible
+    return (
+      rows.slice(0, visible).join('') +
+      `<details class="other-paths"><summary>${t('查看其他分区与配置', 'Other splits and configurations')} (${hidden})</summary>${rows.slice(visible).join('')}</details>`
+    )
   }
   function pathSummary(r, selection) {
     if (!selection || !r.paths.length) return ''

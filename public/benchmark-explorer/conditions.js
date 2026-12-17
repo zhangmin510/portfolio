@@ -16,6 +16,7 @@ export const conditionOptions = {
     price: ['有费用依据', 'Charges or estimates'],
     volume: ['有工作量依据', 'Workload documented'],
     repository: ['有仓库许可', 'Repository terms listed'],
+    openCode: ['公开代码及开源许可', 'Code with open-source license'],
   },
   license: {
     commercial: ['允许商业评测（有条件）', 'Commercial evaluation with terms'],
@@ -30,6 +31,7 @@ export const conditionOptions = {
     rules: ['无需模型裁判', 'No model judge needed'],
     api: ['外部 API 使用说明', 'External API instructions'],
     simulation: ['仿真环境', 'Simulation'],
+    vehicle: ['实车试验规程', 'Physical vehicle test protocol'],
     format: ['输入输出格式', 'Input or output format'],
     judge: ['模型裁判', 'Model judge'],
     cpuScore: ['评分器可用 CPU', 'Scorer runs on CPU'],
@@ -108,10 +110,16 @@ export const inspectionKinds = {
   errata: ['勘误与争议', 'Errata and disputes'],
 }
 export const evidenceFields = ['license', 'repository', 'runtime', 'volume', 'price']
-export const hasEvidence = (p, key) =>
-  Object.hasOwn(conditionOptions.documented, key) &&
-  Boolean(p[key]) &&
-  !(key === 'license' && p.license.policy === 'unverified')
+// Deliberately conservative. A repository label is not a data license.
+// Only accept a known code license together with public code on this path.
+const codeTerms = /^(?:MIT|Apache 2\.0|BSD-[23]-Clause|GPL[ -][23]\.0)$/
+export const hasEvidence = (p, key, r) =>
+  key === 'openCode'
+    ? codeTerms.test(p.repository?.name) &&
+      Boolean(p.repository?.url && p.rows?.some((i) => r?.availability[i]?.code === 'open'))
+    : Object.hasOwn(conditionOptions.documented, key) &&
+      Boolean(p[key]) &&
+      !(key === 'license' && p.license.policy === 'unverified')
 export function volumeLabel(volume, en = false) {
   return (
     volume.count.toLocaleString(en ? 'en-US' : 'zh-CN', { maximumFractionDigits: 4 }) +
@@ -203,7 +211,7 @@ const pricingTypes = (price) =>
 export function usageFacets(r) {
   const values = (fn) => [...new Set((r.paths || []).flatMap(fn).filter(Boolean))]
   return {
-    documented: values((p) => Object.keys(conditionOptions.documented).filter((k) => hasEvidence(p, k))),
+    documented: values((p) => Object.keys(conditionOptions.documented).filter((k) => hasEvidence(p, k, r))),
     license: values((p) => p.license?.policy),
     licenseName: values(licenseName),
     runtime: values((p) => p.runtime?.flags || []),
@@ -213,9 +221,30 @@ export function usageFacets(r) {
 export function needsPath(f) {
   return conditionKeys.some((k) => f[k]?.length)
 }
+// Only constrain a task if all matching task choices have explicit paths.
+// Selecting a parent topic such as page reading still allows all its paths.
+function scoped(r, f) {
+  if (!r.paths?.length || !f.tasks?.length || !r.paths.some((p) => p.task)) return false
+  const requested = f.tasks.filter((task) => r.tasks.includes(task))
+  return requested.length > 0 && requested.every((task) => r.paths.some((p) => p.task === task))
+}
+// A shared tool can have its own evidence row. Questions and labels must
+// still be published together, and only rows for this path are eligible.
+export function openMaterials(r, keys, rows) {
+  if (!keys?.length) return true
+  const evidence = rows ? rows.map((i) => r.availability?.[i]).filter(Boolean) : r.availability || []
+  if (evidence.some((row) => keys.every((k) => row[k] === 'open'))) return true
+  if (!rows) return r.paths?.some((p) => p.rows && openMaterials(r, keys, p.rows)) || false
+  const data = keys.filter((k) => k === 'questions' || k === 'answers')
+  return (
+    evidence.some((row) => data.every((k) => row[k] === 'open')) &&
+    keys.every((k) => evidence.some((row) => row[k] === 'open'))
+  )
+}
 function pathMatch(r, p, f) {
+  if (scoped(r, f) && !f.tasks.includes(p.task)) return false
   if (f.pending?.length) return false
-  if (f.documented?.length && !f.documented.some((k) => hasEvidence(p, k))) return false
+  if (f.documented?.length && !f.documented.some((k) => hasEvidence(p, k, r))) return false
   if (f.licenseName?.length && !f.licenseName.includes(licenseName(p))) return false
   if (f.license?.length && !f.license.includes(p.license?.policy)) return false
   if (f.runtime?.some((flag) => !p.runtime?.flags.includes(flag))) return false
@@ -223,17 +252,23 @@ function pathMatch(r, p, f) {
     return false
   if (f.budget?.some((token) => !fitsBudget(p.price, token))) return false
   if (f.access?.some((k) => !p.access.includes(k))) return false
-  if (f.available?.length && !p.rows.some((i) => f.available.every((k) => r.availability[i]?.[k] === 'open')))
-    return false
+  if (!openMaterials(r, f.available, p.rows)) return false
   if (f.langs?.length && !f.langs.includes('both') && !p.langs.some((l) => f.langs.includes(l))) return false
   if (f.region?.length && p.region && !p.region.some((code) => f.region.includes(code))) return false
   return true
 }
 export function eligiblePaths(r, ...sets) {
-  return (r.paths || []).filter((p) => sets.every((f) => pathMatch(r, p, f)))
+  // Search, the list and the detail panel must agree when different
+  // parts of a material list come from the picker and from the query.
+  const needs = sets.filter((f) => f.available?.length)
+  const together = needs.length > 1 ? [...new Set(needs.flatMap((f) => f.available))] : null
+  return (r.paths || []).filter(
+    (p) => sets.every((f) => pathMatch(r, p, f)) && (!together || openMaterials(r, together, p.rows)),
+  )
 }
 export function usageMatches(r, ...sets) {
-  if (!sets.some(needsPath)) return true
+  const resources = r.paths?.length && sets.some((f) => f.available?.length)
+  if (!resources && !sets.some(needsPath) && !sets.some((f) => scoped(r, f))) return true
   if (!r.paths?.length) return false
   const paths = eligiblePaths(r, ...sets)
   if (!paths.length) return false
@@ -246,11 +281,31 @@ export function usageMatches(r, ...sets) {
   )
 }
 
-export function isPreference(prefix) {
+export function isPreference(prefix, suffix = '') {
+  // “Offline if possible” is a preference. An explicit “must” on
+  // the same condition wins over polite sentence endings.
+  if (
+    /^\s*(?:,?\s*if (?:possible|available|feasible)|would be (?:really )?(?:great|good|helpful|useful)|(?:能)?(?:优先考虑|更合适)|[,，]?\s*但(?:是)?不强求)/i.test(
+      suffix,
+    ) &&
+    !/(?:必须|限定|仅限|只要|强制|要求|mandatory|must|only|have to|need to)\s*(?:能|可|be|run|work)?\s*$/i.test(
+      prefix,
+    )
+  )
+    return true
+  if (
+    /^\s*(?:(?:运行|评测|自测|可用|跑|团队|发布|的)?(?:优先(?![一-龥])|为佳|(?:就)?更好了?|最好(?=[，,、。\s；;!?？]|$)|更佳|加分)|(?:is |would be |would be a |is a )?(?:preferred|preferable|nice(?: to have)?|ideal|plus|bonus|a plus)\b)/i.test(
+      suffix,
+    ) &&
+    !/(?:必须|限定|仅限|只要|强制|要求|mandatory|must|only)\s*(?:能|可|be)?\s*$/i.test(prefix)
+  )
+    return true
   const clause = prefix
-    .split(/[，。；,;!?]|\b(?:but|and must)\b|但是?|必须|只(?:要|看)|仅限|需要|\brequir(?:e|ed)\b/iu)
+    .split(
+      /[，。；,;!?]|\b(?:but|however|must|only|need|require[sd]?|mandatory|have to|has to|cannot|can't)\b|但是?|必须|强制|要求|只(?:要|看|能|能用)|仅限|需要|不得|不能|禁止|得能/iu,
+    )
     .at(-1)
-  return /(?:优先|最好|首选|尽量|偏好|倾向|prefer(?:ably|red)?|ideally|nice to have)[^，,。]{0,26}$/i.test(
+  return /(?:优先|最好|首选|尽量|偏好|希望能有|偏向|倾向|如果可以|更希望|prefer(?:ably|red|ring)?|preference for|ideally|nice to have|bonus (?:if|for)|would prefer|(?:would|it'd) be (?:really )?(?:great|nice|helpful) if|if possible)[^，,。]{0,26}$/i.test(
     clause,
   )
 }
@@ -304,13 +359,59 @@ function parseCost(phrase, currency, amount) {
 const money =
   /(?:(US\s*\$|HK\$|S\$|CN¥|USD|CNY|RMB|JPY|HKD|SGD|EUR|GBP|人民币|[€£¥$])\s*(\d+(?:,\d{3})*(?:\.\d+)?)|(\d+(?:,\d{3})*(?:\.\d+)?)\s*(US\s*\$|USD|CNY|RMB|JPY|HKD|SGD|EUR|GBP|(?:US )?dollars?\b|yuan\b|euros?\b|pounds?\b|yen\b|人民币元?|元|美元|美金|欧元|英镑|日[元圆]|新加坡元|新币|港[币元]))/gi
 const blanks = (s) => ' '.repeat(s.length)
+// Read a whole list before the individual resource patterns can consume a
+// prefix, e.g. "questions, reference answers and a scoring script".
+const materials = [
+  ['questions', /(?:原题|题目|试题|测试题|评测题|语料)|\b(?:test )?(?:questions?|items?|corpus)\b/i],
+  [
+    'answers',
+    /(?:参考|标准|正确)?(?:答案|标注)|\b(?:reference |gold |expected |ground[ -]truth )?(?:answers?|labels?|references?)\b/i,
+  ],
+  [
+    'scorer',
+    /(?:评测|评分|判分|打分)(?:脚本|程序|器)|\b(?:scorers?|graders?|(?:grading|scoring|evaluation) scripts?)\b/i,
+  ],
+  ['code', /(?:评测|评估|源)?代码(?!库|理解|修复|片段|生成)|\b(?:evaluation |source |benchmark )?code\b/i],
+]
+const materialTerm = '(?:' + materials.map(([, re]) => re.source).join('|') + ')'
+const materialJoin =
+  /(?:\s*(?:、|，|,|\+|以及|和|与|及|跟|&|\band\b|\bplus\b)\s*(?:and )?(?:a |the |公开的?|开源的?|官方)?)/
+    .source
+const materialList = new RegExp(materialTerm + '(?:' + materialJoin + materialTerm + '){1,3}', 'gi')
+function parseMaterials(q, input, put) {
+  const suffixes = []
+  const result = q.replace(materialList, (span, index) => {
+    const a = input.slice(0, index),
+      b = input.slice(index + span.length)
+    const asksFor =
+      /(?:提供|必须|需要|要求|得有|要有|要|有|带|含|附|开放|公开|开源|下载)(?:的|官方|开源的?|完整的?|公开的?)?\s*$|\b(?:with|include|includes|provide|provides|need|needs|require|requires|have|want|public|open|open[ -]source|downloadable)(?: the| public| original| access to)?\s*$/i.test(
+        a,
+      )
+    const publicSet =
+      /^\s*(?:(?:都|全|均|必须|要|得|需|可|能|应|全部|同时)*(?:公开|开放|提供|下载|可得|有)|(?:(?:should|must|have to|need to) )?(?:all )?(?:be |are )?(?:available|open|public|downloadable|required))/i.test(
+        b,
+      )
+    // “Open-source code” can start the list at “source code”.
+    const openList = /\bopen-$/i.test(a) && /^source code\b/i.test(span)
+    if (!asksFor && !publicSet && !openList) return span
+    const passive = b.match(
+      /^\s*(?:must|should|have to|need to) (?:all )?be (?:available|open|public(?:ly available)?|downloadable)\b/i,
+    )
+    if (passive) suffixes.push([index + span.length, passive[0]])
+    for (const [field, re] of materials) if (re.test(span)) put('available', field, index, span.length)
+    return blanks(span)
+  })
+  return suffixes.reduce((s, [i, span]) => s.slice(0, i) + blanks(span) + s.slice(i + span.length), result)
+}
 
 // Return the remaining query with consumed spans masked. Named resources and
 // qualifiers can coexist without matching "commercial" in "noncommercial".
 export function parseConditions(input, hard, pref) {
+  // Keep offsets stable for preferences. “arm” and “windows” can also
+  // denote physical parts of a robot or vehicle, not hardware constraints.
   let q = input
-  const put = (key, value, index) => {
-    const spec = isPreference(input.slice(0, index)) ? pref : hard
+  const put = (key, value, index, length = 0) => {
+    const spec = isPreference(input.slice(0, index), length ? input.slice(index + length) : '') ? pref : hard
     const values = (spec[key] ??= [])
     if (!values.includes(value)) values.push(value)
   }
@@ -318,11 +419,122 @@ export function parseConditions(input, hard, pref) {
     q = q.replace(re, (s, ...args) => {
       if (key) {
         const parsed = typeof value === 'function' ? value(s) : value
-        for (const v of Array.isArray(parsed) ? parsed : [parsed]) put(key, v, args.at(-2))
+        if (parsed === null) return s
+        for (const v of Array.isArray(parsed) ? parsed : [parsed]) put(key, v, args.at(-2), s.length)
       }
       return blanks(s)
     })
   }
+  // Mask optional requests before any positive recognizer runs, including
+  // the language and task fallbacks in the catalog.
+  consume(
+    /(?:不要求|不强制|不必|不用|不一定要|无需)(?:必须|能)?(?:免费|零成本|开源|有代码|本地跑)|\b(?:free|open source|public code) (?:is )?(?:optional|not required|not necessary)\b/gi,
+  )
+  consume(
+    /(?:不(?:用|必|要|需(?:要)?|要求)非(?:得|要)|不(?:强求|要求))(?:(?:必须|一定)是?)?(?:在|出自|由)?(?:中国|美国|日本|德国)(?:团队|机构)(?:发布|出品)?(?:的)?|(?:chinese|u\.?s\.?|american) (?:publishers?|teams?) (?:are |is )?(?:optional|not required)/gi,
+  )
+  consume(
+    /(?:不是要求|不一定得是|没有要求|不限于)(?:用|是|使用)?(?:中文|英文|英语|汉语)|(?:不要求|不必|不强制|不需(?:要)?|不一定要|不用非得|无须|无需)(?:必须|一定要)?(?:是|可|能|支持)?(?:离线(?:运行|跑)?|商用|中文|英文|自测|自己跑|自行评测)|(?:offline|self[ -]?testing|commercial use|english|chinese) (?:is )?(?:optional|not (?:required|necessary|needed)|not a must)\b/gi,
+  )
+  consume(
+    /(?:同时(?:提供|支持|包含|有)|(?:中英|双语)两个版本(?:都有)?)?(?:中英文(?!字)|中英两种(?:语言)?|英中(?:文)?双语|(?:中文|汉语)\s*(?:、|和|与|及|跟)?\s*(?:英文|英语)(?:都|均|两种|双语)|(?:英文|英语)\s*(?:、|和|与|及|跟)?\s*(?:中文|汉语)(?:都|均|两种|双语))|(?:同时(?:包含|支持|有|提供)|(?:必须|需要)提供)(?:中文英文|英文中文)/gi,
+    'langs',
+    'both',
+  )
+  consume(
+    /(?:中英(?:文|语)?(?:均|都|双|两种|都要)|中英双语|(?:中文|英文|英语|汉语)\s*(?:和|与|及|、|跟|以及)\s*(?:英文|英语|中文|汉语)(?:两种)?(?:都|均|同时|一起|必须)|(?:同时支持|同时有|兼顾|要同时有|(?:必须|需要|要求|一定要|得|要)要?支持|两种都要)\s*(?:中文|英文|英语|汉语)(?:和|与|及|、|跟|以及)(?:英文|英语|中文|汉语)|\b(?:both|bilingual(?: in)?|support both)\s+(?:english (?:and|&) (?:chinese|mandarin)|(?:chinese|mandarin) (?:and|&) english)|\b(?:english (?:and|&) chinese|chinese (?:and|&) english)\s+(?:(?:are |must )?both|bilingual|together))/gi,
+    'langs',
+    'both',
+  )
+  if (/中文.{0,4}英文|英文.{0,4}中文|中英/.test(input))
+    consume(
+      /(?:必须|需要|得)(?:在)?(?:同一个版本|同一版|同版本)(?:同时|都)?(?:支持|有)这?两种语言/gi,
+      'langs',
+      'both',
+    )
+  // A required pair of languages can be phrased without the word “both”.
+  consume(
+    /(?:必须|要求|需要|一定要|要|得)(?:能|有|用|提供|测试?|评估|支持|覆盖|包含)?(?:到|有)?\s*(?:中文(?:和|与|及)英文|英文(?:和|与|及)中文)|\b(?:(?:must|should|need to|have to|has to|needs to) (?:work in|run in|support|cover|include|have|offer|be (?:available )?in)|require|requires|need|needs|looking for|support for) (?:chinese (?:and|&) english|english (?:and|&) chinese)\b(?! (?:publishers?|teams?|law|web|market|culture|institutions?|companies|universities)\b)/gi,
+    'langs',
+    'both',
+  )
+  // A real test vehicle can be required by a protocol, even when the
+  // workload cannot be downloaded. Recorded speech alone is insufficient.
+  consume(
+    /(?:不用|无需|不需要|不要求|不一定要|不必|不要非得)(?:在|有|用)?(?:真车|实车)(?:测试|实测|环境|验证)?|(?:no (?:real |physical )?(?:car|vehicle) (?:needed|required)|(?:real|physical) (?:car|vehicle) (?:tests? )?(?:is |are )?(?:optional|not required))/gi,
+  )
+  consume(
+    /(?:不要|不用|不需要|不考虑|并非|不必|不是)(?:用|上|在)?(?:真车|实车)(?:里|上|实测|测试)?|(?:真车|实车)(?:和|或|还是|、)(?:模拟(?:器)?|仿真)(?:的)?(?:都|均)?(?:行|可以|可|接受)|(?:模拟(?:器)?|仿真)(?:和|或|还是|、)(?:真车|实车)(?:的)?(?:都|均)?(?:行|可以|可|接受)/gi,
+  )
+  consume(
+    /(?:不用|不必|不要求|无需|不需要)(?:同时|在|出现在|都在|出现在同)?(?:同一页(?:面)?|同页|同一个页面)|(?:do not|don't|need not|don't have to) (?:have to )?(?:appear |be )?on (?:the )?same page/gi,
+  )
+  const wantsVehicle =
+    /车机|座舱|车载|实车|真车|车内|车控|驾驶员|司机|\b(?:vehicle|cockpit|in.car|cars?|driver)\b/i.test(input)
+  // A known broad field is not evidence for a more specific unsupported
+  // task. Preserve explicit requirements instead of falling back to the field.
+  consume(
+    /(?:区块链|智能合约)(?:安全|漏洞|审计|审核|检测|评测)?|\b(?:smart contracts?|blockchain)\b/gi,
+    'pending',
+    (s) => s.trim(),
+  )
+  if (
+    /网页|网站|网址|爬虫|抓取|页面|\b(?:web(?:sites?|pages?)?|pages?|urls?|sites?|html|scrap\w*|fetch\w*)\b|read[ -]?page|web[ -]?fetch/i.test(
+      input,
+    )
+  ) {
+    consume(
+      /(?:限流|重试|登录态|验证码|反爬|登录后|付费墙)(?:恢复|成功率|成功|策略|机制|后)?|\b(?:rate[ -]limit(?:ing|ed|s)?|retries|retry(?:ing)?|captchas?|paywalls?|authenticated pages?)\b/gi,
+      'pending',
+      (s) => s.trim(),
+    )
+    consume(
+      /(?:安卓(?:手机|系统)?|iOS|移动设备)(?:上|端)|\b(?:on|using|under|running on) (?:my |an? |the )?(?:android|ios|iphone)\b/gi,
+      'pending',
+      (s) => s.trim(),
+    )
+  }
+  if (wantsVehicle) {
+    consume(
+      /触控(?:响应|延迟|精度|迟滞|反应时间)?|触屏(?:反应|响应|延迟|精度)|屏幕(?:延迟|点击|卡顿)|车机(?:冷启动|开机时间)|\b(?:touch ?screens?|touch (?:latency|response|delay)|boot time)\b/gi,
+      'pending',
+      (s) => s.trim(),
+    )
+    consume(
+      /(?:不能|不要|拒绝|不接受|不允许|不准|不用|不想|不是|别)(?:只测|只用|仅用|用)?(?:模拟器?|仿真)(?:测试)?|\b(?:no|without|not (?:using )?a) (?:simulator|simulation)\b/gi,
+      'runtime',
+      'vehicle',
+    )
+    consume(/(?:真车|实车)(?:上|里|中)?(?!实测|测试|试验|验证|控制|环境)/gi, 'runtime', 'vehicle')
+    consume(
+      /(?:分心(?:驾驶)?(?:和|跟|、|与|及)疲劳|疲劳(?:驾驶)?(?:和|跟|、|与|及)分心)(?:驾驶)?(?=.{0,10}(?:两项|同时|都(?:要|得|需要|必须|覆盖)|全都))|\bboth (?:driver )?(?:drowsiness|fatigue|distraction) and (?:drowsiness|fatigue|distraction)\b/gi,
+      'pending',
+      (s) => s.trim(),
+    )
+    consume(
+      /麦克风(?:阵列|录音|音质|质量)?|(?:回声|噪声)(?:消除|抑制)|降噪(?:效果|算法|能力)?|录音(?:音质|质量)|\b(?:microphones?|mic quality|echo cancella?tion|noise (?:suppression|reduction|cancellation)|recording quality)\b/gi,
+      'pending',
+      (s) => s.trim(),
+    )
+    consume(
+      /声纹(?:识别|验证|认证)?|说话人(?:验证|认证|身份|识别)|\b(?:voice ?print|speaker (?:verification|recognition|authentication))s?\b/gi,
+      'pending',
+      (s) => s.trim(),
+    )
+  }
+  consume(
+    /(?:不能|不要|拒绝|不接受|不允许|不准|不用)(?:只测|用)?(?:模拟器?|仿真)(?:测试)?|\b(?:real (?:in-car|vehicle) actions?|(?:no|without|not (?:using )?a) (?:simulator|simulation))\b/gi,
+    'pending',
+    (s) => s.trim(),
+  )
+  consume(
+    /(?:必须|要求|只考虑|要在|支持|仅限|需要|得有)?(?:真车环境|实车环境|真车实测|车机实测|实车实测|实车验证|真实车辆测试|实车测试|实车试验|真实车控|实车控制|实车上(?:测|运行)|真车上(?:测试?|运行))|(?:需要|要用|要求|必须|得在)(?:上|用|是|在)?(?:真车|实车)|(?:physical (?:car |vehicle )?(?:window movement|actuation|controls?)|(?:(?:on|in|using|with|test(?:ing)? (?:on|in)) (?:an? )?)?(?:real|physical|actual) (?:car|vehicle))\b/gi,
+    'runtime',
+    'vehicle',
+  )
+  consume(
+    /(?:不要求|不需要|不支持|无需)(?:执行|运行|渲染|加载|支持)?\s*(?:JavaScript|js\b)(?:渲染|执行|加载)?(?:也行|也可以)?|\b(?:javascript|js) (?:rendering )?(?:is )?(?:optional|not required)/gi,
+  )
   const clause = (raw, offset) =>
     input
       .slice(0, offset)
@@ -333,12 +545,12 @@ export function parseConditions(input, hard, pref) {
   q = q.replace(money, (s, c1, a1, a2, c2, offset) => {
     const phrase = clause(s, offset)
     const token = parseCost(phrase, c1 || c2, a1 || a2)
-    if (token) put('budget', token, offset)
+    if (token) put('budget', token, offset, s.length)
     else put('pending', s, offset)
     return blanks(s)
   })
   q = q.replace(
-    /不收费|免费(?:下载|获取|数据集?)?|零(?:成本|费用|预算)|\b(?:zero.cost|no.cost|free (?:of charge|download|data(?:set)?)|free(?!\s*(?:of|form|text|response)))\b(?![-\s]*license)/gi,
+    /不收费|免费(?:下载|获取|数据集?)?|零(?:成本|费用|预算)|\b(?:zero.cost|no.cost|free (?:of charge|download|data(?:set)?)|(?<![-\w])free(?![- ]?(?:of|form|text|response)))\b(?![-\s]*license)/gi,
     (s, offset) => {
       put('budget', costUnit(clause(s, offset)) + ':any:lte:0', offset)
       return blanks(s)
@@ -385,6 +597,57 @@ export function parseConditions(input, hard, pref) {
     'licenseName',
     (s) => normalizeLicense(s) || s,
   )
+  // Inspect the permission claim separately. A list recognizer may mask
+  // “code” or “scorer” below before the general open-source rule sees it.
+  for (const m of q.matchAll(
+    /开源(?:的)?(?:评测|运行|评估)?(?:源代码|代码(?!库|仓|项目|片段|生成|理解|修复|补全)|评分器|评分脚本)|(?:源)?代码(?:要|必须|是)?开源|\bopen[ -]source (?:evaluation |benchmark |source )?(?:code|grader|scorer|grading script|scoring script)s?\b|\bcode (?:must be |is )?open[ -]source\b/gi,
+  )) {
+    put('documented', 'openCode', m.index, m[0].length)
+  }
+  consume(
+    /(?:必须|需|要|有|提供|带|附带)(?:有|提供|带)?(?:公开的?)?数据(?:集)?(?:和|与|及|、|有|跟|还有)(?:公开的?)?(?:源)?代码(?!库|理解|修复|生成)|\b(?:with|include|provide|need|have|require) (?:public )?(?:datasets?|data) (?:and|&) (?:source )?code\b/gi,
+    'available',
+    ['questions', 'code'],
+  )
+  // The ranking guard reads the original phrase independently. Avoid
+  // treating the tail of 没有标注 as a request for open gold labels.
+  consume(/(?:没(?:有)?|未提供|不带)(?:任何|人工|现成的)?(?:相关性)?(?:标注|标签|金标|标准答案|参考答案)/gi)
+  q = parseMaterials(q, input, put)
+  consume(
+    /(?:有|带|附|提供|给出|要|需要|必须|需)(?:官方|公开|可用)?(?:参考|标准|正确)?(?:答案|标注)(?!质量|问题|是否|支持|准确|生成)|\b(?:include|includes|provide|provides|with|want|need|require|requires|have) (?:the |public )?(?:reference |gold |ground[ -]truth )?(?:answers|labels)\b/gi,
+    'available',
+    'answers',
+  )
+  consume(
+    /(?:有|带|附|提供|给出|要|需要|必须|需)(?:官方|公开|可用)?(?:评测|打分|评分|判分)(?:脚本|程序|器|代码)|\b(?:include|includes|provide|provides|with|want|need|require|requires|have) (?:a |the |an? open |public )?(?:scorers?|graders?|scoring scripts?|grading scripts?)\b/gi,
+    'available',
+    'scorer',
+  )
+  consume(
+    /(?:提供|公开|可下载)(?:官方)?(?:原题|题目|试题|语料)|\b(?:include|includes|provide|provides|with|need|require|requires|have) (?:the )?(?:original |test )?(?:questions|items)\b/gi,
+    'available',
+    'questions',
+  )
+  consume(
+    /(?:提供|有|带|附带|公开|开放)(?:官方)?(?:源)?代码(?:和|及|与|、)(?:参考|标准)?答案|(?:public|open|include|with) (?:source )?code and (?:reference )?answers/gi,
+    'available',
+    ['code', 'answers'],
+  )
+  consume(
+    /(?:有|附|带|提供|给出)(?:官方|可用|完整)?(?:评测|评估|运行|实现)?(?:源)?代码(?!库|仓|片段|许可|生成|理解|修复|补全|任务|执行)|\b(?:with|include|includes|need|requires?|provide|provides) (?:official |the |working |evaluation )?(?:source )?code\b(?! (?:&|and|search|retrieval|reasoning|editing|understanding|generation|review|execution|completion|repair|benchmarks?|tests?|tasks?))/gi,
+    'available',
+    'code',
+  )
+  consume(
+    /(?:有|需|要|提供)?(?:公开|开源|开放|可下载)(?:的)?(?:评测|运行|评估)?(?:源)?代码|(?:源)?代码(?:要|必须|是)?(?:开源|公开|开放|可得|可下载)|\b(?:open(?:[ -]source)?|public(?:ly available)?|downloadable) (?:evaluation |benchmark |source )?code\b|\bcode (?:must be |is )?(?:public|open[ -]source|available)\b/gi,
+    'available',
+    'code',
+  )
+  consume(
+    /(?:原题|题目|试题|语料)(?:和|与|及|、|跟)(?:参考|标准)?(?:答案|标注)(?:都|均|全部)?(?:要|必须|得|需|需要)?(?:公开|开放|可下载|可得)|(?:公开|开放|提供)(?:原题|题目|试题)(?:和|与|及|、)(?:参考|标准)?(?:答案|标注)|(?:questions|items|corpus) and (?:reference |gold )?(?:answers|labels) (?:(?:must|should|need to) be |are )(?:open|public|downloadable|available)/gi,
+    'available',
+    ['questions', 'answers'],
+  )
   consume(
     /(?:提供|公开|有)(?:开放|公开)?(?:题目|试题|语料)(?:与|和|及|、)(?:参考)?(?:答案|标注)(?:均)?(?:公开|可下载|可得)?|(?:题目|试题|语料)(?:与|和|及|、)(?:参考)?(?:答案|标注)(?:均|全部|都)?(?:公开|可下载|可得)|(?:public|open|downloadable) (?:questions|items|corpus) and (?:reference )?(?:answers|labels)/gi,
     'available',
@@ -396,12 +659,12 @@ export function parseConditions(input, hard, pref) {
     'answers',
   )
   consume(
-    /(?:公开|开放)(?:题目|试题|语料)|(?:题目|试题|语料)(?:公开|可下载|可得)|(?:open|public|downloadable) (?:questions|items|corpus)/gi,
+    /(?:公开|开放)(?:原题|题目|试题|语料)|(?:原题|题目|试题|语料)(?:公开|可下载|可得)|(?:open|public|downloadable) (?:questions|items|corpus)/gi,
     'available',
     'questions',
   )
   consume(
-    /(?:开源|开放|公开)(?:的)?(?:评分器|评分脚本)|(?:open|public) (?:grader|scorer)s?/gi,
+    /(?:开源|开放|公开)(?:的)?(?:评分器|评分脚本)|(?:open|public|open[ -]source) (?:grader|scorer|scoring script|grading script)s?/gi,
     'available',
     'scorer',
   )
@@ -410,6 +673,11 @@ export function parseConditions(input, hard, pref) {
     'pending',
     (s) => s.trim(),
   )
+  // Statements about the user's intended research use do not require
+  // a commercial grant. Keep explicit license restrictions searchable.
+  consume(
+    /(?:不要求|不需要|无需|不用|没必要)(?:必须)?(?:允许|支持|提供|能|可)?(?:商用|商业(?:授权|许可|用途|使用))|(?:我(?:们)?|自己|本次|项目)?不(?:做|打算|用于|会|要|用来)?(?:商用|商业(?:用途|使用|项目)?)|(?:只做|纯做?|仅做)(?:学术|科研|研究)(?:研究)?(?!用)|\b(?:(?:i|we) (?:do not|don['’]t|won['’]t|will not) (?:need|require|plan to use|use) (?:it |this )?(?:for )?(?:a )?commercial(?:ly| use| rights| licen[sc]e| purposes?)?|(?:no )?commercial (?:licen[sc]e|rights|use) (?:is |are )?not (?:needed|required|necessary)|no commercial (?:rights|licen[cs]e) (?:needed|required)|(?:we |i )?only do research)\b/gi,
+  )
   consume(
     /(?:商用|数据)许可(?:是什么|如何|情况)|商用(?:可以吗|行吗)|(?:能否|是否(?:可以?|允许|支持)?|可否)商用|(?:does|can|may) (?:it |i |we )?(?:allow |be used for )?commercial use(?:\?)?/gi,
   )
@@ -417,7 +685,7 @@ export function parseConditions(input, hard, pref) {
     /(?:无须|无需|不(?:需要|要求|限))\s*(?:可|能)?商用|commercial use (?:is )?(?:optional|not required)|(?:non[- ]?commercial|research.only) (?:is )?(?:ok|fine|acceptable)/gi,
   )
   consume(
-    /(?:非商业|非商用)(?:用途|使用|许可)?|(?:禁止|不能|不可|不得|不允许|不支持)(?:用于)?(?:商业(?:用途|使用)?|商用)|(?:限|仅供|仅限)?(?:学术|科研|研究)(?:用途|使用|专用)|\b(?:non[ -]?commercial|(?:academic|research)[ -](?:only|use only)|no commercial use|commercial use (?:is )?(?:not allowed|prohibited))\b/gi,
+    /(?:仅限|限于|只允许|仅允许)?(?:非商业|非商用)(?:用途|使用|许可)?|(?:禁止|不能|不可|不得|不允许|不支持)(?:用于)?(?:商业(?:用途|使用)?|商用)|(?:限|仅供|仅限)?(?:学术|科研|研究)(?:用途|使用|专用)|\b(?:not (?:for )?commercial(?: use| purposes)?|(?:for )?non[ -]?commercial(?: academic)?(?: research)?(?: use)?(?: only)?|(?:academic|research)[ -](?:only|use only)|no commercial use|commercial use (?:is )?(?:not allowed|prohibited))\b/gi,
     'license',
     'research',
   )
@@ -427,9 +695,69 @@ export function parseConditions(input, hard, pref) {
     'approval',
   )
   consume(
-    /(?:允许|可以?|支持|准许|能够?|用于|具有)?(?:商用|商业(?:用途|评测|使用|许可|授权|应用|化))|commercial(?:ly)?[ -](?:use|usage|rights?|licen[cs]\w*|permitted|allowed|usable|applications?|evaluations?|purposes?|friendly)|\bcommercial\b/gi,
+    /(?:允许|可以?|支持|准许|能够?|用于|具有)?(?:商用|商业(?:用途|评测|使用|许可|授权|应用|项目|场景|化))|commercial(?:ly)?[ -](?:use|usage|rights?|licen[cs]\w*|permitted|allowed|usable|applications?|evaluations?|purposes?|friendly)|\bcommercial\b/gi,
     'license',
     'commercial',
+  )
+  // A single negation can govern both network access and model grading.
+  // A missing data license must never be inferred from repository terms.
+  consume(
+    /(?:数据集?|题集|语料|题库)(?:得|要|必须|也)?(?:是)?开源|开源(?:的)?(?:题库|数据集?|题集|语料)|\bopen[ -]source (?:datasets?|data|corpora|test sets?)\b/gi,
+    'pending',
+    (s) => s.trim(),
+  )
+  consume(
+    /开源(?!项目|代码库|仓库|软件项目)|(?<![a-z])open[ -]source(?![ -](?:projects?|repositories|repos?|software|models?)\b)/gi,
+    'documented',
+    'openCode',
+  )
+  consume(
+    /(?:不|无法|不准|不能)(?:出网|连外网)|(?:禁止|不能|不准|不得)(?:有|使用|访问|调用|依赖)?(?:外部|外网|云端|第三方)\s*(?:服务|接口|API)|\b(?:without|no|cannot use|can't use) (?:any )?(?:external|remote|outbound) (?:network |api )?(?:calls?|requests?|services?|connections?)\b/gi,
+    'access',
+    'offline',
+  )
+  consume(
+    /(?:不要求|不一定要|无需)(?:是)?(?:中国|美国)团队|(?:发布地|发布国|出品方|地区|语种|语言|评测语言|任务语言)(?:都)?(?:不限|无所谓)|(?:不限|任意)(?:评测语言|语言|发布地|发布国|出品方|地区|语种)/gi,
+  )
+  consume(
+    /(?:数据|内容|文档|材料|请求|样本|文本|文件|信息|对话|问题|语料)(?:绝对|都)?(?:一律)?(?:不能|不得|禁止|不许|不准|不允许)(?:发给外部|发出去|离开(?:内网|本地|公司)|外发|外传|上传|出网)|(?:所有|全部)?数据(?:都|必须)?(?:要|得)?(?:留在|保留在)(?:本地|内网)|\b(?:without (?:sending|uploading|sharing) (?:any |my |our )?(?:data|files?|documents?|requests?)(?: outside(?: (?:my|the|our) (?:network|company|organization))?| to (?:a |an )?(?:third party|external (?:api|server)))?|(?:my |our )?(?:data|files?) (?:must|has to|have to|needs? to) (?:stay|remain) (?:local(?:ly)?|on[ -]premises|inside (?:my|our) network)|(?:data|files?) (?:cannot|can't|must not) leave (?:my |our |the )?(?:network|machine|device))\b/gi,
+    'access',
+    'offline',
+  )
+  consume(
+    /(?:联网|上网|连接外网)(?:也|都|也都)(?:行|可以|没问题|可以接受|无所谓)|\b(?:internet access|a connection|online) (?:is |would be )?(?:also )?(?:fine|ok(?:ay)?|acceptable)\b/gi,
+  )
+  consume(
+    /(?:误唤醒(?:率)?|误触发率|防误唤醒|(?:儿童|小孩(?:子)?|孩子|童声)(?:的)?(?:声音|语音|唤醒)|童声(?=.{0,8}唤醒)|(?:小孩|儿童)(?:子)?(?:说话|的声音)?的?(?=车载|车内|唤醒))|\b(?:accidental (?:activation|trigger)s?|false (?:wake[ -]?ups?|activation|alarm)s?(?: rate)?|(?:child(?:ren)?|kids?)(?:['’]s)? (?:voices?|speech))\b/gi,
+    'pending',
+    (s) => s.trim(),
+  )
+  consume(
+    /(?:不能|不准|不许|不接受|不允许|没有|不得|禁止|不用|无需|不想|不需要)(?:有|使用|付费|额外|依赖|调用|用|借助)?(?:任何)?(?:外部依赖|付费\s*(?:接口|API|服务)|外部工具|第三方工具)|(?:没|没有)预算(?:买|用|付)?\s*(?:API|接口)|\b(?:no|without|cannot use|can't use) (?:any )?(?:paid (?:services?|apis?|api calls?)|external (?:tools?|dependencies)|third.party tools?)\b/gi,
+    'pending',
+    (s) => s.trim(),
+  )
+  const disconnected =
+    /(?:连接|访问|使用|用)?(?:联网|出网|外网|上网|网络|互联网)|(?:(?:an? |the )?(?:internet|network)(?: access| connections?)?)/i
+      .source
+  const grading =
+    /(?:依赖|使用|调用|让|用)?\s*(?:大语言模型|大模型|模型|LLM|AI)\s*(?:来|做|作为|当)?(?:裁判|打分|判分|评分)|(?:using )?(?:an? )?(?:LLM|AI|model)(?:[ -]as[ -](?:an?[ -])?)?[ -]?(?:judges?|graders?|scoring|grading)/i
+      .source
+  const join = /\s*(?:或(?:者)?|和|与|以及|及|、|也不能|也不用|and|nor|or)\s*/i.source
+  const negative =
+    /(?:不用|不需要|不允许|无需|不要|不想|不能|不准|不许|不|禁用|禁止|避免)(?:依赖|用|使用|让)?|\b(?:no|without|neither|must not use|do not use|cannot use|can['’]t use) /i
+      .source
+  const pair = (a, b) => '(?:' + a + ')' + join + '(?:' + b + ')'
+  q = q.replace(
+    new RegExp(
+      '(?:' + negative + ')(?:' + pair(disconnected, grading) + '|' + pair(grading, disconnected) + ')',
+      'gi',
+    ),
+    (s, offset) => {
+      put('access', 'offline', offset, s.length)
+      put('runtime', 'rules', offset, s.length)
+      return blanks(s)
+    },
   )
   consume(
     /(?:不需(?:要)?|不用|无需|禁止|不依赖|不允许|不能|无)\s*(?:调用|使用)?\s*(?:外部|第三方)?\s*API\s*(?:和|或|及|[、,])\s*(?:大模型|LLM|AI|模型)\s*(?:判分|评分|裁判)/gi,
@@ -437,7 +765,12 @@ export function parseConditions(input, hard, pref) {
     (s) => s.trim(),
   )
   consume(
-    /(?:不用|不需(?:要)?|无需|无|不要|不使用|禁止|免用?|不可用?)\s*(?:调用|使用)?\s*(?:大模型|模型|LLM|AI|GPT)?\s*(?:裁判模型|裁判|判分模型|模型评分|判分|评分)|(?:规则|确定性)(?:评分|判分)|\b(?:no|without(?: an?)?|doesn.t need|do not use|avoid)\s*(?:llm|model|ai|gpt)?[ -]?(?:as[ -]a[ -])?(?:judge|grader)s?\b|\b(?:rule.based|deterministic) (?:scoring|grading)\b|\bjudge-free\b/gi,
+    /(?:不要|不想|不用|不能|不许|不依赖|无需|不需要|禁止|禁用|别)(?:再)?(?:让|拿|调用|使用|用|请)?(?:任何)?\s*(?:大语言模型|大模型|模型|LLM|AI|GPT)\s*(?:来|做|当|作|作为|充当|进行|负责)?(?:裁判|评委|判分|打分|评分|评审|给分)|\b(?:(?:no|avoid|without|don['’]t (?:want|use)|do not (?:want|use)|must not (?:use|require)) (?:using )?(?:an? )?(?:llm|model|gpt|ai)(?:[ -]based)?(?: as (?:the |an? )?| (?:to )?|[ -]as[ -]a[ -])(?:judge|grader|grading|scoring|score)s?|(?:llm[- ]?)?judge[- ]free)\b/gi,
+    'runtime',
+    'rules',
+  )
+  consume(
+    /(?:不用|不需(?:要)?|无需|无|不要|不使用|禁止|禁用|免用?|不可用?)\s*(?:调用|使用)?\s*(?:大模型|模型|LLM|AI|GPT)?\s*(?:裁判模型|裁判|判分模型|模型评分|判分|评分)|(?:规则|确定性)(?:评分|判分)|\b(?:no|without(?: an?)?|doesn.t need|do not use|avoid)\s*(?:llm|model|ai|gpt)?[ -]?(?:as[ -]a[ -])?(?:judge|grader)s?\b|\b(?:rule.based|deterministic) (?:scoring|grading)\b|\bjudge-free\b/gi,
     'runtime',
     'rules',
   )
@@ -447,12 +780,12 @@ export function parseConditions(input, hard, pref) {
     'judge',
   )
   consume(
-    /(?:评分器?|判分|打分|评分脚本)\s*(?:仅需|只需|仅用|用|只用|可用|可以用|无需)?\s*CPU|CPU\s*(?:给.{0,10})?(?:判分|打分|评分器?)|(?:CPU[- ]?(?:only )?(?:scoring|grader|scorer)|(?:scor(?:er|ing)|grading) (?:on|with) (?:a )?CPU)/gi,
+    /(?:评分器?|判分|打分|评分脚本)\s*(?:仅需|只需|只要|仅用|用|只用|可用|可以用|要能用|能用|必须能用)?\s*CPU|CPU\s*(?:给.{0,10})?(?:判分|打分|评分器?)|(?:CPU[- ]?(?:only )?(?:scoring|grader|scorer)|(?:scor(?:er|ing)|grading) (?:(?:needs to|has to|must|can) run )?(?:on|with) (?:a )?CPU)/gi,
     'runtime',
     'cpuScore',
   )
   consume(
-    /(?:无(?:需)?|不用|不需(?:要)?|没有|不依赖|不能用|不使用|不允许使用|不要|无须|禁用|不支持)\s*(?:GPU|显卡)|(?:纯|只有|仅用|只用|只靠|仅需)?\s*CPU(?:[ -]?only)?|\b(?:no|without(?: an?)?|do not need|doesn.t require)\s*GPUs?\b/gi,
+    /(?:无(?:需)?|不用|不需(?:要)?|没有|不依赖|不能用|不使用|不允许使用|拿不到|用不了|不要|无须|禁用|不支持)\s*(?:GPU|显卡)|(?:纯|只有|仅用|只用|只靠|仅需)?\s*CPU(?:[ -]?only)?|\b(?:no|without(?: an?)?|do not need|doesn.t require|(?:can['’]t|cannot|must not|don['’]t|do not) (?:use|need|have(?: access to)?)(?: an?)?)\s*GPUs?\b/gi,
     'runtime',
     'cpu',
   )
@@ -478,11 +811,29 @@ export function parseConditions(input, hard, pref) {
   consume(/macOS|(?<![a-z])Mac(?:Book)?(?![a-z])/gi, 'runtime', 'mac')
   consume(/Linux/gi, 'runtime', 'linux')
   consume(/x86[_-]64|amd64/gi, 'runtime', 'x86')
-  consume(/\b(?:ARM(?:64)?|aarch64)\b/gi, 'runtime', 'arm')
+  // Keep an arm on the robot, even if "robot" is several words away.
+  // Explicit architecture, OS and deployment cues still apply.
+  const robot = /\b(?:robot(?:s|ics?)?|gripper|manipulation|robotic)\b/i.test(input)
+  const architecture =
+    !robot ||
+    /\b(?:on|run on|support|require|with|using|under) (?:an? )?arm\b|\barm (?:build|chips?|architecture|processor|cpu|linux|mac|devices?)\b/i.test(
+      input,
+    )
+  consume(architecture ? /\b(?:arm(?:64)?|aarch64)\b/gi : /\b(?:arm64|aarch64)\b/gi, 'runtime', 'arm')
   consume(
-    /(?:(?:限|只用|只有|必须|要求|支持|兼容|能|在|用|only|on|require[sd]?)\s*)?(?:Windows(?:\s*(?:10|11|Server))?|Ubuntu(?:\s*\d{2}\.\d{2})?|ROCm|CUDA(?:\s*\d+(?:\.\d+)?)?|NPU)(?:上(?:运行|跑))?/gi,
+    /(?:(?:限|只用|只有|必须|要求|支持|兼容|能|在|用|only|on|require[sd]?)\s*)?(?<![A-Za-z0-9])(?:(?<!car )(?<!vehicle )(?<!cabin )(?<!shut the )(?<!close the )(?<!open the )Windows(?:\s*(?:10|11|Server))?|Ubuntu(?:\s*\d{2}\.\d{2})?|ROCm|CUDA(?:\s*\d+(?:\.\d+)?)?|NPU)(?![A-Za-z0-9])(?:上(?:运行|跑))?/gi,
     'pending',
-    (s) => s.trim(),
+    (s) => {
+      if (
+        wantsVehicle &&
+        /^windows$/i.test(s.trim()) &&
+        /\bwindows (?:are |can |will |have )?(?:open|clos|roll|mov|go |up|down|shut)|\b(?:rais\w*|lower\w*|roll\w*|shut|clos\w*|open\w*) (?:down |up )?(?:both |the |my |all |its )?windows\b/i.test(
+          input,
+        )
+      )
+        return null
+      return s.trim()
+    },
   )
   consume(
     /(?:不(?:支持|允许|可|能|需要)?(?:使用|装|用)?|不想用|免用|禁用|no |without )\s*(?:容器|Docker|Docker Desktop|虚拟机|containers?|VMs?|virtual machines?)/gi,
@@ -498,7 +849,22 @@ export function parseConditions(input, hard, pref) {
   consume(/GPU|显卡/gi, 'runtime', 'gpu')
   consume(/需(?:要)?(?:使用)?外部工具|with external tools/gi, 'runtime', 'tools')
   consume(
-    /(?:不要求|不必|无需|不用|不需(?:要)?|不强制)(?:可|能|支持)?离线|\boffline (?:is )?(?:optional|not required)\b/gi,
+    /(?:不(?:用|需要?|要求|一定要)|无需|不强制)(?:能|可|支持)?(?:商用|自测|自评|本地运行)|(?:联网|网络|互联网|线上|在线)(?:也)?(?:可以|均可|不限|都行)|(?:network|internet|online access|self[ -]?testing) (?:is )?(?:okay|ok|fine|optional|allowed)/gi,
+  )
+  consume(
+    /(?:不能|禁止|拒绝|不许|不想|不准|不允许|别|不得|不能有)(?:连|连接|用|向|发送|使用|走)?(?:外网|网络|公网|出网|对外请求|外部连接)|(?:局域网|内网|本地)(?:内)?(?:独立|部署)?(?:跑|运行|测试|评估)|只能在(?:公司)?内网|\b(?:(?:no|without|never|avoid|not (?:need|require)|(?:don['’]t|doesn['’]t|do not|does not) (?:need|require)) (?:access to )?(?:the |an? )?(?:(?:external|outside|public|outbound) )?(?:internet|network|web|wi[ -]?fi)(?: access| connections?| connectivity)?|(?:can['’]t|cannot|must not|don['’]t|do not|may not) (?:go online|connect to (?:the )?(?:internet|network)|make (?:any )?(?:network|outbound|external) (?:calls?|requests?|connections?))|no calls? (?:out|to the internet)|disconnected from the internet)\b/gi,
+    'access',
+    'offline',
+  )
+  consume(
+    /(?:不能|不让|不许|不准|不得|不允许|禁止|不方便|没法|无法|不想|不可以|无需|不用|不需要|不依赖|不接|不连|不走|不访问|别|拒绝)(?:使用|连|连接|接入|走|访问|上|用)?(?:出网|外网|联[网机]|连网|上网|公网|互联网)|(?:没(?:有)?|无)(?:外|公)?网(?:络|线)?(?:的|环境|也能|可用|条件|机器)?(?!页|站|址|上)|(?:内网|断网|离线|本机|本地)(?:上|内部|里|环境|机器|服务器|电脑)?(?:能|也能|可以|可|自己|独立|直接)?(?:部署|评测|运行|跑|执行|用)|纯本地|(?:数据|题目|文件|请求|样本)(?:不能|不得|禁止|不)(?:出(?:公司|网|内网|域)|外传|上传|发到外面)|\b(?:(?:entirely|fully|completely|all|strictly|purely) local|(?:run|test|evaluate|execute|deploy|work|operate)(?:s|d|ing)?(?: it| them| this| everything| entirely| fully| all| locally)? (?:locally|on (?:my|our|a) (?:own )?(?:computer|laptop|machine|local server))|no (?:outbound|external) (?:traffic|connectivity|connections?)|(?:no|without|can't use|cannot use|can’t use) (?:access to )?(?:the )?(?:wi[ -]?fi|internet|network|web access)|disconnected (?:machine|server|network)|on[ -]?prem(?:ises)?(?: only)?|air[ -]?gap(?:ped)?)\b/gi,
+    'access',
+    'offline',
+  )
+  consume(
+    /(?:要|需|必须|得|允许|可以|能够|可)?(?:让我们)?(?:自己|自行)(?:来|动手|独立)?(?:跑|试跑|评测|测试|验证|评估|打分|判分|自测)|\b(?:run|score|evaluate|test) (?:it |this |the tests? )?(?:myself|ourselves|on (?:my|our) own)\b/gi,
+    'access',
+    'self',
   )
   consume(
     /(?:不(?:需(?:要)?|用|依赖|可|允许|要|能|得|可用)?|无需|无须|禁止|禁用|拒绝|断开|无)\s*(?:连接|接入|访问|使用|用|连)?(?:外网|互联网|联网|连网|网络|网(?!页|址|站))|用不了外网|(?:不能|无法|禁止|不允许|不需要|无需)上网|断网|离网|\bair[ -]?gapped\b|\b(?:no|without|does(?:n't| not) require|do(?:n't| not) need) (?:an? )?(?:external |public )?(?:network|internet|online)(?: access| connection)?\b|\b(?:internet|network) (?:access )?not (?:required|needed)\b/gi,

@@ -10,6 +10,7 @@ export const dimensions = {
   output: ['输出形式', 'Output'],
   scoring: ['指标类型', 'Metrics'],
   releaseYear: ['首发年份', 'Release year'],
+  revisionWindow: ['实质更新时间', 'Revision window'],
   revisionYear: ['实质更新年份', 'Revision year'],
   transparency: ['指数披露范围', 'Index disclosure'],
   boardType: ['榜单性质', 'Board type'],
@@ -74,6 +75,13 @@ export const facets = {
     agent: ['智能体', 'Agent'],
     api: ['API', 'API'],
   },
+  revisionWindow: {
+    month: ['近一个月实质更新', 'Revised in the past month'],
+    quarter: ['近三个月实质更新', 'Revised in the past three months'],
+    half: ['近半年实质更新', 'Revised in the past six months'],
+    year: ['近一年实质更新', 'Revised in the past year'],
+    older: ['更早的实质更新', 'Revised earlier'],
+  },
   recency: { year: ['近一年', 'Past year'], older: ['更早', 'Earlier'] },
   mode: {
     corpus: ['固定语料', 'Fixed corpus'],
@@ -103,6 +111,7 @@ export const facets = {
     rank: ['排序列表', 'Ranked list'],
     short: ['答案或选项', 'Answer or choice'],
     table: ['结构化表格', 'Structured table'],
+    content: ['网页正文或 Markdown', 'Page text or Markdown'],
     report: ['报告或摘要', 'Report or summary'],
     code: ['代码或补丁', 'Code or patch'],
     action: ['动作或状态', 'Action or state'],
@@ -150,8 +159,20 @@ export function systemType(u) {
     return 'model'
   return undefined
 }
-export const catalogDate = '2026-12-16'
-const priorYear = String(Number(catalogDate.slice(0, 4)) - 1) + catalogDate.slice(4)
+export const catalogDate = '2026-12-17'
+function monthsAgo(months) {
+  const [year, month, day] = catalogDate.split('-').map(Number)
+  const last = new Date(Date.UTC(year, month - months, 0)).getUTCDate()
+  return new Date(Date.UTC(year, month - 1 - months, Math.min(day, last))).toISOString().slice(0, 10)
+}
+const priorYear = monthsAgo(12)
+const revisionStarts = { year: priorYear, half: monthsAgo(6), quarter: monthsAgo(3), month: monthsAgo(1) }
+export function revisionWindows(date) {
+  if (!date || date > catalogDate) return []
+  if (reportTime(date) === 'older') return ['older']
+  // Never assume a day within the boundary month when only the month is cited.
+  return Object.keys(revisionStarts).filter((key) => date >= revisionStarts[key])
+}
 export function reportTime(date) {
   if (!date) return
   // An imprecise date cannot resolve a boundary that falls inside its month or year.
@@ -204,8 +225,10 @@ export function classify(r) {
     objectType: [...new Set(uses.map(systemType).filter(Boolean))],
     recency: [...new Set(uses.map((u) => reportTime(u.date)).filter(Boolean))],
     mode: marked({
-      corpus: (has('rerank', 'retrieval') && access.includes('offline')) || /固定语料|封闭语料/.test(spec),
-      web: has('web', 'wide', 'search-api', 'report') && access.includes('online'),
+      corpus:
+        (has('rerank', 'retrieval', 'page-read') && access.includes('offline')) ||
+        /固定语料|封闭语料/.test(spec),
+      web: has('web', 'wide', 'search-api', 'report', 'page-fetch') && access.includes('online'),
       judge: /模型裁判|裁判模型|LLM 裁判|模型判分|模型评审|大模型评判/.test(spec + metric),
       tools:
         /浏览器|搜索工具|工具调用|外部工具|调用工具/.test(spec) ||
@@ -233,6 +256,10 @@ export function classify(r) {
           'text-video',
           'us-history',
           'bill',
+          'page-read',
+          'contract',
+          'consultation',
+          'financial-reports',
         ) || /文本|段落|文段|句子/.test(r.io[0]),
       picture:
         has('image-qa', 'chart', 'ocr', 'segmentation', 'detection') ||
@@ -240,15 +267,16 @@ export function classify(r) {
       audio: has('speech', 'audio-qa') || /音频|录音/.test(r.io[0].split('→')[0]),
       video: has('video-qa') || /视频/.test(r.io[0].split('→')[0]),
       code: has('repo', 'code-edit', 'code-reasoning'),
-      interactive: has('desktop', 'manipulation', 'mobile', 'terminal', 'browser', 'customer'),
+      interactive: has('desktop', 'manipulation', 'mobile', 'terminal', 'browser', 'customer', 'car-control'),
     }),
     output: marked({
       rank: has('rerank', 'retrieval') && /排[序名]|有序|检索结果|相关文档/.test(r.io[0]),
       short: has('qa', 'image-qa', 'us-history', 'video-qa', 'audio-qa') || /短答案|选项编号/.test(r.io[0]),
       table: has('wide'),
+      content: has('page-body', 'page-markdown'),
       report: has('report', 'summary', 'gov-report', 'bill'),
       code: has('repo', 'function', 'code-edit', 'text-sql', 'sql'),
-      action: has('desktop', 'mobile', 'manipulation', 'browser', 'customer'),
+      action: has('desktop', 'mobile', 'manipulation', 'browser', 'customer', 'car-control'),
       media: has('text-image', 'text-video'),
     }),
     scoring: marked({
@@ -261,6 +289,7 @@ export function classify(r) {
       error: /WER\b|CER\b|错误率/.test(metric),
     }),
     releaseYear: r.released?.slice(0, 4),
+    revisionWindow: !board ? revisionWindows(r.updated) : [],
     revisionYear: !board && r.updated ? r.updated.slice(0, 4) : undefined,
     transparency:
       r.type === 'index'

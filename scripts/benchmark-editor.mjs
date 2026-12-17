@@ -148,6 +148,10 @@ const allowed = [
   'paths',
   'regionNote',
   'regionUrl',
+  'countryNote',
+  'countryUrl',
+  'languageNote',
+  'languageUrl',
   'versionNote',
   'versionUrl',
   'versionScope',
@@ -298,7 +302,11 @@ export function checkRecord(r, all = byId, strict = false) {
   text(r.org, 'org', 500)
   fail(['bench', 'suite', 'index', 'board', 'platform'].includes(r.type), '未知的资源类型')
   fail(includes(status, r.status) && includes(target, r.target), '无效的维护状态或被测对象')
-  fail(array(r.country, country, strict ? 1 : 0), 'country 需为机构国家代码数组')
+  fail(array(r.country, country), 'country 需为机构国家代码数组')
+  // Never infer a location from the task language. With no location, require
+  // a bilingual explanation of the evidence gap and the source checked.
+  if (strict && !r.country.length)
+    fail(both(r.countryNote) && r.countryUrl, '发布地未核实时需提供双语说明和核对来源')
   fail(array(r.region, region), 'region 需为场景地区代码数组')
   fail(array(r.langs, language), 'langs 需为语言代码数组')
   fail(
@@ -329,6 +337,8 @@ export function checkRecord(r, all = byId, strict = false) {
     ['maintenance', 'maintenanceUrl'],
     ['accessNote', 'accessUrl'],
     ['regionNote', 'regionUrl'],
+    ['countryNote', 'countryUrl'],
+    ['languageNote', 'languageUrl'],
   ]) {
     if (!(k in r || src in r)) continue
     fail(both(r[k]), k + ' 需要双语说明')
@@ -411,7 +421,10 @@ export function checkRecord(r, all = byId, strict = false) {
     checkURL(item.url)
   }
   if (strict && !r.langs.length && ['bench', 'suite'].includes(r.type))
-    fail(r.nonverbal, '请列出评测语言，非语言任务请标 nonverbal')
+    fail(
+      r.nonverbal || (both(r.languageNote) && r.languageUrl),
+      '请列出评测语言，未核实时需提供双语说明和来源，非语言任务请标 nonverbal',
+    )
   if (strict && r.status !== 'unknown') fail(r.maintenanceUrl, '维护结论需要 maintenance 和 maintenanceUrl')
   if (strict && r.access.length) fail(r.accessUrl, '使用条件需要 accessNote 和 accessUrl')
   if (r.access.some((s) => ['closed', 'paused'].includes(s)))
@@ -631,7 +644,8 @@ export async function audit({ id, links = false, timeout = 10000, limit, baselin
     collect('maintenanceUrl', r.maintenanceUrl)
     for (const k of ['url', 'extra']) collect('inspection.' + k, r.inspection?.[k])
     collect('accessUrl', r.accessUrl)
-    for (const key of ['regionUrl', 'versionUrl', 'partitionUrl', 'releaseUrl']) collect(key, r[key])
+    for (const key of ['regionUrl', 'versionUrl', 'partitionUrl', 'releaseUrl', 'countryUrl', 'languageUrl'])
+      collect(key, r[key])
     collect('snapshotRef', r.snapshotRef?.url)
     r.references?.forEach((item, i) => collect('references.' + i, item.url))
     r.history?.forEach((item, i) => collect('history.' + i, item.url))

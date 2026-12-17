@@ -7,6 +7,7 @@ import {
   membership,
   partsDiff,
   collections,
+  focusTasks,
   candidatesMissingOne,
   roles,
   emphasis,
@@ -24,6 +25,7 @@ import {
 import {
   records,
   projects,
+  preferenceKey,
   organizations,
   editions,
   recordKind,
@@ -46,7 +48,7 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1217r1'
+} from './catalog.js?v=1217r2'
 import {
   inspectionKinds,
   conditionLabels,
@@ -120,6 +122,7 @@ const label = {
   by: ['评测方', 'Evaluator'],
   ...conditionLabels,
   named: ['指定条目', 'Named resource'],
+  exclude: ['排除', 'Exclude'],
   ...dimensions,
   org: ['发布机构', 'Publisher'],
 }
@@ -273,7 +276,7 @@ function read() {
     }
   }
   if (unavailable.length) filters.pending = unique([...(filters.pending || []), ...unavailable])
-  skip = (p.get('skip') || '').split(',').filter((k) => Object.hasOwn(label, k))
+  skip = (p.get('skip') || '').split(',').filter((k) => Object.hasOwn(label, k.replace(/^pref-/, '')))
   sort = Object.hasOwn(sortNames, p.get('sort')) ? p.get('sort') : ''
   cards = p.get('view') === 'grid'
   compare = unique((p.get('compare') || '').split(',').filter((x) => byId.has(x))).slice(0, 4)
@@ -305,6 +308,7 @@ function push(replace = false) {
     history[replace ? 'replaceState' : 'pushState']({}, '', url)
 }
 function reset() {
+  expandedTasks = false
   q = ''
   alternative = ''
   filters = {}
@@ -663,10 +667,75 @@ function filterList(keys) {
     )
     .join('')
 }
+let expandedTasks = false
+function taskBranches(spec, rows) {
+  if (spec.unscorable) return ''
+  const tasks = skip.includes('tasks') ? [] : spec.hard.tasks || []
+  const focus = unique(tasks.flatMap((k) => focusTasks[k] || []))
+  const selected = filters.domains || (!skip.includes('domains') && spec.hard.domains)
+  if (!q && !filters.tasks?.length && !selected?.length && ['all', 'bench'].includes(tab)) {
+    const groups = Object.keys(focusTasks)
+      .map((id) => {
+        const n = rows.filter((r) => group(r) === 'bench' && r.tasks.includes(id)).length
+        if (!n) return ''
+        return btn('discover', id, h(tr(topics[id])) + ' <span>' + n + '</span>')
+      })
+      .join('')
+    return groups
+      ? `<div class="discover"><strong>${t('按场景找', 'Explore by task')}</strong><div>${groups}</div></div>`
+      : ''
+  }
+  let choices = focus
+  if (!choices.length && selected?.length) {
+    const available = new Set(
+      records.filter((r) => r.domains.some((d) => selected.includes(d))).flatMap((r) => r.tasks),
+    )
+    const order = selected.includes('search')
+      ? [
+          'retrieval',
+          'rerank',
+          'web',
+          'page-read',
+          'page-fetch',
+          'page-body',
+          'page-markdown',
+          'rag',
+          'wide',
+          'report',
+          'search-api',
+        ]
+      : []
+    choices = unique([...order, ...Object.keys(focusTasks), ...Object.keys(topics)]).filter(
+      (k) => available.has(k) && !['general', 'catalog'].includes(k),
+    )
+  }
+  if (!choices.length) return ''
+  const initial = 11
+  const visible = expandedTasks
+    ? choices
+    : choices.filter((v, i) => i < initial || filters.tasks?.includes(v))
+  const toggle =
+    choices.length > initial
+      ? btn(
+          'expand-tasks',
+          '',
+          expandedTasks ? t('收起', 'Show less') : t('展开全部', 'Show all') + ' ' + choices.length,
+          'task-toggle',
+        )
+      : ''
+  return `<div class="chips branches">${visible.map((v) => btn('filter', 'tasks|' + v, val('tasks', v), filters.tasks?.includes(v) ? 'on' : '')).join('')}${toggle}</div>`
+}
 function controls(rows) {
   const spec = intent(q),
     cs = []
   const chipValue = (k, vs, mode = 'hard') => {
+    if (k === 'exclude')
+      return vs
+        .map((token) => {
+          const [key, id] = token.split(':')
+          return tr(label[key]) + ' · ' + val(key, id)
+        })
+        .join(en ? ', ' : '、')
     const hint = spec.hints?.[mode + k]
     return hint && vs.length > 1 ? h(hint.join(' / ')) : names(k, vs)
   }
@@ -688,32 +757,34 @@ function controls(rows) {
         ),
       )
   for (const [k, vs] of Object.entries(spec.pref))
-    if (!skip.includes(k))
+    if (!skip.includes(preferenceKey(spec, k)))
       cs.push(
-        btn('skip', k, t('优先', 'Prefer') + ' · ' + chipValue(k, vs, 'pref') + icon('cross', 14), 'chip'),
+        btn(
+          'skip',
+          preferenceKey(spec, k),
+          t('优先', 'Prefer') + ' · ' + chipValue(k, vs, 'pref') + icon('cross', 14),
+          'chip',
+        ),
       )
-  for (const k of unique(skip)) {
-    const vs = spec.hard[k] || spec.pref[k]
+  for (const skipped of unique(skip)) {
+    const k = skipped.replace(/^pref-/, '')
+    const soft = skipped !== k || !spec.hard[k]
+    const vs = soft ? spec.pref[k] : spec.hard[k]
     if (vs)
       cs.push(
         btn(
           'unskip',
-          k,
-          t('恢复', 'Restore') + ' · ' + chipValue(k, vs, spec.hard[k] ? 'hard' : 'pref'),
+          skipped,
+          (soft ? t('恢复偏好', 'Restore preference') : t('恢复', 'Restore')) +
+            ' · ' +
+            chipValue(k, vs, soft ? 'pref' : 'hard'),
           'chip removed',
         ),
       )
   }
-  if (!skip.includes('tasks') && emphasis[spec.hard.tasks?.[0]])
+  if (!skip.includes('tasks') && spec.hard.tasks?.length === 1 && emphasis[spec.hard.tasks[0]])
     cs.push(`<span class="reason">${tr(emphasis[spec.hard.tasks[0]])}</span>`)
   const quick = ['country', 'langs', 'region', 'access', 'status']
-  const isSearch = (spec.hard.domains || filters.domains || []).includes('search')
-  const selected = spec.unscorable ? undefined : filters.domains || spec.hard.domains
-  const subtopics = selected?.length
-    ? unique(
-        records.filter((r) => r.domains.some((d) => selected.includes(d))).flatMap((r) => r.tasks),
-      ).filter((x) => topics[x] && !['catalog', 'general'].includes(x))
-    : []
   const amb = spec.ambiguous
   return `<div class="topline"><div class="heading"><h2>${tab === 'all' ? t('全部资源', 'All resources') : tr(types[tab])}</h2><span class="num">${rows.length}</span>${btn('about', '', icon('info', 15), 'bare', t('收录与排序说明', 'About and ranking'))}</div>
  <div class="actions">${btn('share', '', icon('link', 17), 'bare', t('分享当前选型', 'Share selection'))}
@@ -754,7 +825,7 @@ function controls(rows) {
  }
  ${rows.length ? usageUI.guidance(selectedUse) : ''}
  ${amb ? `<div class="chips branches">${t('你想查找', 'Choose a scope')} ${['country', 'region'].map((k) => btn('scope', k + '|' + amb, val(k, amb) + ' · ' + tr(label[k]), 'outline')).join('')}</div>` : ''}
- ${subtopics.length ? `<div class="chips branches">${(isSearch ? Object.keys(topics).filter((x) => subtopics.includes(x)) : subtopics).map((v) => btn('filter', 'tasks|' + v, val('tasks', v), filters.tasks?.includes(v) ? 'on' : '')).join('')}</div>` : ''}
+ ${taskBranches(spec, rows)}
  ${tab === 'saved' ? `<div class="chips branches">${btn('watchlist', '', t('我的订阅', 'Following') + ' · ' + following().length + (waiting().length ? ' (' + waiting().length + ')' : ''), 'outline')}${btn('coverage', '', t('检查候选覆盖', 'Check coverage'), 'outline')}</div><div class="presets"><b>${t('本机保存的筛选', 'Saved views on this device')}</b>${presets.length ? presets.map((p, i) => `<div>${btn('restore', i, h(p.name))}${btn('forget', i, icon('cross'), 'bare', t('删除', 'Remove'))}</div>`).join('') : t('搜索后可保存当前条件。', 'Save a view after searching.')}</div>` : ''}
  ${tab === 'platform' ? `<div class="chips branches">${btn('organizations', '', icon('platform') + t('浏览全部发布机构', 'Browse all publishers'), 'outline')}</div>` : ''}`
 }
@@ -836,6 +907,64 @@ function row(r) {
  <div class="uses">${group(r) === 'bench' ? usage(r) : h(r.org)}</div>
  <div class="rowbtn">${saveButton(r)}${pickButton(r)}${btn('detail', r.id, t('详情', 'Details') + icon('right', 13), 'see')}</div></article>`
 }
+function noMatchHint({ hard }, { filters, skip }) {
+  const values = (k) => [...(filters[k] || []), ...(skip.includes(k) ? [] : hard[k] || [])]
+  const access = values('access')
+  const tasks = values('tasks')
+  if (
+    values('runtime').includes('vehicle') ||
+    values('pending').some((v) => /真车|实车|物理车控|physical|real (?:car|vehicle)/i.test(v))
+  )
+    return (
+      '<p>' +
+      t(
+        'IVISTA 有实车语音唤醒规程。CAR-bench 只验证模拟动作和澄清，无法证明实车已执行车控指令。',
+        'IVISTA specifies physical vehicle wake-word trials. CAR-bench evaluates simulated actions and clarification. Physical control remains unverified.',
+      ) +
+      '</p>'
+    )
+  if (
+    access.includes('offline') &&
+    (access.includes('online') ||
+      tasks.some((v) => ['js-page', 'page-fetch', 'live-markdown', 'page-coverage'].includes(v)))
+  )
+    return (
+      '<p>' +
+      t(
+        '实时抓取需要联网。离线可评已有 HTML 的正文和结构，但不能验证当前网址是否可访问。',
+        'Live fetching needs a connection. Saved HTML can test extraction offline but cannot verify current URL access.',
+      ) +
+      '</p>'
+    )
+  if (tasks.includes('consultation') && values('region').length && values('langs').length)
+    return (
+      '<p>' +
+      t(
+        '已收录的 DLawBench 分区为中国法中文和美国法英文。语言、法域和使用条件需在同一分区成立。',
+        'DLawBench pairs Chinese with Chinese law and English with US law. Language, jurisdiction and access must match on the same split.',
+      ) +
+      '</p>'
+    )
+  if (tasks.includes('page-tfc-same'))
+    return (
+      '<p>' +
+      t(
+        '精标中仅有 3 页同时标有表格、公式和独立代码块，均为英文。若允许三项分开测，可搜“网页表格、公式与代码块”。',
+        'Only three annotated pages contain tables, formulas and separate code blocks together. All three are English. For separate coverage, search for “HTML tables, formulas and code blocks”.',
+      ) +
+      '</p>'
+    )
+  if (values('pending').length)
+    return (
+      '<p>' +
+      t(
+        '目录里没有足够的证据确认“待核对条件”。这些要求仍然有效。可检查标签，或选择移除某个条件后再查看候选。',
+        'The catalog lacks evidence for the unverified requirement. It still applies. Check the chips or explicitly remove a requirement to see other candidates.',
+      ) +
+      '</p>'
+    )
+  return ''
+}
 function empty() {
   if (tab === 'saved' && !saved.length)
     return `<div class="empty">${icon('star', 30)}<h3>${t('暂无收藏', 'No saved items yet')}</h3><p>${t('点击条目右侧的书签，即可在这台设备上保存。', 'Bookmark an entry to save it on this device.')}</p>${btn('reset', '', t('浏览目录', 'Explore'), 'solid')}</div>`
@@ -861,6 +990,7 @@ function empty() {
       </div>
     </div>`
   }
+  const help = noMatchHint(spec, state())
   const alternatives = candidatesMissingOne(state(), spec.hard, results)
     .filter(({ k }) => !selectedUse || conditionKeys.includes(k) || ['tasks', 'named'].includes(k))
     .map(
@@ -873,12 +1003,14 @@ function empty() {
   if (selectedUse)
     return `<div class="empty constrained">
     <h3>${t('完全匹配 0 项', '0 exact matches')}</h3>
+    ${help}
     ${usageUI.guidance(selectedUse, true)}
     ${usageUI.alternatives(state(), spec)}
     <div class="chips">${alternatives.join('')}${btn('more', '', icon('filter', 15) + t('调整筛选', 'Adjust filters'), 'outline')}</div>
     <small>${t('可逐项移除上方条件，或点击“恢复”重新加入。', 'Remove a condition above or choose Restore to add it back.')}</small>
   </div>`
   return `<div class="empty">${icon('search', 28)}<h3>${t('完全匹配 0 项', '0 exact matches')}</h3>
+ ${help}
  <p>${t('当前目录没有同时满足这些条件的条目。请核对关键词，或选择要移除的条件。', 'No entry meets all current conditions. Check the keywords or choose a constraint to remove.')}</p>
  <div class="chips">${alternatives.join('')}${btn('reset', '', t('重置条件', 'Start over'), 'outline')}</div></div>`
 }
@@ -993,6 +1125,11 @@ function snapshotDetail(r) {
   )
 }
 function detailView(r) {
+  // A typed subtask can select one path even without any runtime filters.
+  const pathIsSelected =
+    selectedUse ||
+    r.paths.some((p) => p.task && (filters.tasks?.includes(p.task) || reportQuery.tasks?.includes(p.task)))
+  const matchingPaths = pathIsSelected ? eligiblePaths(r, filters, reportQuery) : []
   const linked = records.filter(
     (x) =>
       x.id !== r.id &&
@@ -1027,6 +1164,8 @@ function detailView(r) {
  ${pair(tr(label.target), val('target', r.target))}
  ${pair(tr(label.langs), languagesFor(r))}
  ${pair(tr(label.region), names('region', r.region))}
+ ${r.countryNote ? pair(t('发布地依据', 'Publisher location'), proofNote(r.countryNote, r.countryUrl)) : ''}
+ ${r.languageNote ? pair(t('语种依据', 'Language evidence'), proofNote(r.languageNote, r.languageUrl)) : ''}
  ${r.regionNote ? pair(t('场景依据', 'Task context'), proofNote(r.regionNote, r.regionUrl)) : ''}
  ${r.versionUrl ? pair(scopeLabel(r) || t('版本依据', 'Version source'), out(r.versionUrl, r.version) + (r.versionNote ? ' · ' + h(tr(r.versionNote)) : '')) : ''}
  ${r.partition ? pair(t('评测分区', 'Evaluation split'), partitionLabel(r)) : ''}
@@ -1039,7 +1178,7 @@ function detailView(r) {
  ${r.accessNote ? pair(t('获取范围', 'Availability'), proofNote(r.accessNote, r.accessUrl)) : ''}
  ${(r.partitions || []).map((p) => pair(val('langs', p.lang), (p.region?.length ? names('region', p.region) + ' · ' : '') + badges(p))).join('')}
  ${pair(t('使用局限', 'Limitations'), h(tr(r.limit)))}</dl>
- ${r.paths.length ? section(usageUI.heading(), usageUI.pathPanel(r, selectedUse ? eligiblePaths(r, selectedUse.filters, selectedUse.hard) : [], true) + `<div class="usage-guides">${helpDoc('', 'licenses', t('如何核对许可', 'Check licenses'))}${helpDoc('', 'cost', t('如何估算开销', 'Estimate costs'))}</div>`) : ''}
+ ${r.paths.length ? section(usageUI.heading(), usageUI.pathPanel(r, matchingPaths, true) + `<div class="usage-guides">${helpDoc('', 'licenses', t('如何核对许可', 'Check licenses'))}${helpDoc('', 'cost', t('如何估算开销', 'Estimate costs'))}</div>`) : ''}
  ${resourcePanel(r)}
  ${r.parts?.length ? section(t('组成与权重', 'Components and weights'), r.parts.map((p) => `<div class="part"><div>${byId.has(p.id) ? partRef(p) : h(p.name)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')) : ''}
  ${section(t('维护与时间线', 'Maintenance and timeline'), `${inspectionNote(r)}<dl>${pair(tr(label.status), tr(maintenanceLabel(r)))}${maintenanceScopeNote(r)}${r.maintenance ? pair(t('复核依据', 'Review evidence'), proofNote(r.maintenance, r.maintenanceUrl)) : ''}${pair(t('首次发布', 'Released'), r.releaseUrl ? out(r.releaseUrl, r.released) : r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), detailsOfRevision(r))}${r.toolHistory?.length ? pair(t('工具与服务', 'Tools and services'), serviceHistory(r)) : ''}${pair(t('目录核对', 'Catalog review'), (r.reviewedOn || '2026-12-15') + (r.reviewSource ? ' · ' + out(r.reviewSource, t('目录来源', 'Review source')) : ''))}</dl>`)}
@@ -1277,7 +1416,9 @@ function dialog() {
         : filterList(['documented', 'license', 'runtime', 'pricing']) +
           usageUI.budgetForm(filters) +
           filterList(['licenseName']) +
-          filterList(Object.keys(label).filter((k) => !['picked', 'named', ...conditionKeys].includes(k))))
+          filterList(
+            Object.keys(label).filter((k) => !['picked', 'named', 'exclude', ...conditionKeys].includes(k)),
+          ))
     actions =
       btn('clearfilters', '', t('清空筛选', 'Clear filters'), 'bare') +
       btn('close', '', t('查看结果', 'Show results') + ' · ' + current().length, 'solid')
@@ -1408,7 +1549,17 @@ function render() {
   const nextResult = JSON.stringify([q, filters, skip, alternative, sort, tab, tab === 'saved' ? saved : []])
   if (nextResult !== resultKey) limits = {}
   resultKey = nextResult
-  const nextView = JSON.stringify([tracked, resultKey, limits, en, cards, saved, compare, presets])
+  const nextView = JSON.stringify([
+    tracked,
+    resultKey,
+    limits,
+    en,
+    cards,
+    saved,
+    compare,
+    presets,
+    expandedTasks,
+  ])
   if (viewKey !== nextView) {
     const rows = current()
     const spec = intent(q)
@@ -1460,6 +1611,8 @@ function markdownRecord(r) {
         cite(r.partition, r.partitionUrl) + ' · ' + tr(r.partitionNote),
       ),
     snap && labeled(tr(snapshotLabels[snap.kind]), cite(snap.ref, snap.url)),
+    r.countryNote && labeled(t('发布地依据', 'Publisher location'), cite(tr(r.countryNote), r.countryUrl)),
+    r.languageNote && labeled(t('语种依据', 'Language evidence'), cite(tr(r.languageNote), r.languageUrl)),
     r.regionNote && labeled(t('场景依据', 'Task context'), cite(tr(r.regionNote), r.regionUrl)),
     labeled(t('推荐用于', 'Best for'), tr(r.desc)),
     labeled(t('输入与产出', 'Input and output'), tr(r.io)),
@@ -1532,6 +1685,7 @@ function saveMarkdown(filename, content) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
 function query(value) {
+  expandedTasks = false
   q = value
   alternative = ''
   skip = []
@@ -1697,7 +1851,14 @@ document.addEventListener('click', async (e) => {
       reset()
       query(v)
       break
+    case 'discover':
+      if (Object.hasOwn(focusTasks, v)) query(tr(topics[v]))
+      break
+    case 'expand-tasks':
+      expandedTasks = !expandedTasks
+      break
     case 'domain':
+      expandedTasks = false
       if (v === 'all') delete filters.domains
       else change('domains', v)
       break

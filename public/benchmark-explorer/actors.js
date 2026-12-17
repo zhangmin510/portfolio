@@ -22,8 +22,10 @@ const matchTerm = (s) => {
 }
 // Keep generic phrases such as "deep research", "search" and "agent" as tasks.
 const product =
-  /^(?:Tongyi DeepResearch|Doubao(?:\b|-)|Tencent Yuanbao|ChatGPT|DeepSeek|Kimi|Gemini|Claude|OpenAI (?:Deep Research|Web Search|Responses API|Embeddings|o[134])|Perplexity|Grok|Qwen|GPT[- ]|GLM[- ]|Exa Search|Tavily Search|Brave Search|Seed[0-9]|Devin\b)/i
+  /^(?:Tongyi DeepResearch|Doubao(?:\b|-)|Tencent Yuanbao|ChatGPT|DeepSeek|Kimi|Gemini|Claude|OpenAI (?:Deep Research|Web Search|Responses API|Embeddings|o[134])|Perplexity|Grok|Qwen|GPT[- ]|GLM[- ]|Exa Search|Tavily Search|Brave Search|Seed[0-9]|Devin\b|Jina Reader|Firecrawl|Trafilatura|MarkItDown|ChatPDF|智法AI|理想 i6|Keenable|Scrapiq\b)/i
 const productAliases = {
+  'Jina AI Reader': 'Jina Reader',
+  'Li Auto i6': '理想 i6',
   腾讯元宝: 'Tencent Yuanbao',
   豆包: 'Doubao',
   通义深度研究: 'Tongyi DeepResearch',
@@ -37,7 +39,7 @@ const firstParty =
 const publisherCue =
   /发布|发起|推出|出品|数据集作者|团队做的|\b(?:published|released|developed|authored|created|from)\b/i
 const evaluatorCue =
-  /送评方|评测方|评测过|评估过|测试过|自报|测过|用过|采用|用了|报告了|评测使用|\b(?:tested by|evaluated by|used by|reported by|reports? from|uses|adopted|evaluated|reported)\b/i
+  /送评方|评测方|评测过|评估过|测试过|自报|测过|用过|采用|用了|报告了|报告里|报告中|评测使用|\b(?:tested by|evaluated by|used by|reported by|reports? from|uses|adopted|evaluated|reported)\b/i
 const add = (obj, key, values) => {
   obj[key] = [...new Set([...(obj[key] || []), ...values])]
 }
@@ -59,6 +61,8 @@ export function actorParser(records, institutions, preference) {
     .sort(([a], [b]) => b.length - a.length)
     .map(([term, name]) => [matchTerm(term), name])
   const families = [
+    [/\bFire[ -]?crawl\b/iu, /^Firecrawl\b/i],
+    [/\bExa\b/iu, /^Exa\b/i],
     [/\bQwen\b|通义千问|千问/iu, /^Qwen/i],
     [/\bDeepSeek\b|深度求索/iu, /^DeepSeek/i],
     [/\bClaude\b/iu, /^Claude/i],
@@ -72,6 +76,9 @@ export function actorParser(records, institutions, preference) {
     ['Google DeepMind', 'DeepMind'],
     ['AI Singapore'],
     ['Meta AI'],
+    ['Context.dev'],
+    ['OpenCore'],
+    ['OpenDataLab'],
   ]
   const reportedBy = [...new Set(records.flatMap((r) => r.uses.map((x) => x.by)).filter(Boolean))]
   const publishers = [...new Set(records.map((r) => r.org))]
@@ -84,9 +91,11 @@ export function actorParser(records, institutions, preference) {
     .sort(([a], [b]) => b.length - a.length)
     .map(([term, i]) => [matchTerm(term), groups[i]])
   return (raw, q, hard, pref, hints) => {
+    const use = evaluatorCue.test(raw)
+    const issuer = publisherCue.test(raw)
     let found = false
     function take(m, key, values) {
-      const soft = preference(raw.slice(0, m.index))
+      const soft = preference(raw.slice(0, m.index), raw.slice(m.index + m[0].length))
       const mode = soft ? pref : hard
       if (values.length) {
         add(mode, key, values)
@@ -97,7 +106,7 @@ export function actorParser(records, institutions, preference) {
       found = true
     }
     for (const [re, name] of systems) {
-      if (['Qwen', 'DeepSeek', 'Claude', 'Gemini'].includes(name)) continue
+      if (['Qwen', 'DeepSeek', 'Claude', 'Gemini', 'Firecrawl'].includes(name)) continue
       const m = q.match(re)
       if (!m) continue
       take(m, 'user', [name])
@@ -107,12 +116,14 @@ export function actorParser(records, institutions, preference) {
       /\b(?:GPT|Claude|Qwen|DeepSeek|Gemini|GLM)[ -]?(?:[vVrR])?\d+(?:\.\d+)*(?:[a-z0-9]+)?(?:[-_][a-z0-9]+)*/i,
     )
     if (unknown) take(unknown, 'user', [])
+    if (!use && !issuer) {
+      const m = q.match(/\bContext\.dev\b/i)
+      if (m) take(m, 'user', ['Context.dev'])
+    }
     for (const [re, values] of families) {
       const match = q.match(re)
       if (match && !/^(?:[-_]\d|\d)/.test(q.slice(match.index + match[0].length))) take(match, 'user', values)
     }
-    const use = evaluatorCue.test(raw)
-    const issuer = publisherCue.test(raw)
     // Exact issuer lookups retain the broad catalog search. A condition or
     // explicit role makes the organization a separate removable constraint.
     for (const [re, group] of terms) {
@@ -131,7 +142,7 @@ export function actorParser(records, institutions, preference) {
     if (found) {
       const rel = raw.match(quotedRole) || raw.match(firstParty)
       if (rel) {
-        const mode = preference(raw.slice(0, rel.index)) ? pref : hard
+        const mode = preference(raw.slice(0, rel.index), raw.slice(rel.index + rel[0].length)) ? pref : hard
         add(mode, 'role', [quotedRole.test(raw) ? 'third' : 'vendor'])
       }
     }

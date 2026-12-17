@@ -27,7 +27,10 @@ describe('Benchmark Explorer · public catalog', () => {
       expect(r.org).toBeTruthy()
       expect(Array.isArray(r.country)).toBe(true)
       if (!r.country.length) {
-        expect(r.id).toBe('benchmarklist')
+        if (r.id !== 'benchmarklist') {
+          expect(r.countryNote, r.id).toHaveLength(2)
+          expect(r.countryUrl, r.id).toMatch(/^https:/)
+        }
         expect(matches(r, { country: ['CN', 'US'] })).toBe(false)
       }
       for (const key of ['desc', 'io', 'metric', 'limit', 'requirements']) {

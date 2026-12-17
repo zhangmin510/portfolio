@@ -17,7 +17,9 @@ node_modules/.bin/vitest run scripts/benchmark-acceptance.test.mjs
 
 ## 中英文自然语言检索
 
-2026-12-17 在原有 66 条样例后新增两组中英文任务，保留原来各题的候选集合与判定标准。当前固定样例有解 58 条，无解 12 条。单独运行 `node_modules/.bin/vitest run scripts/benchmark-language.test.mjs` 检查不同词序、表达、任务冲突和替代路径。
+2026-12-17 保留已有的 70 条检索样例，再为 14 个评测领域增加 123 对中英文口语需求。当前有解 292 条，无解 24 条。每种语言各有 146 条有解和 12 条无解。每条有解问法都有明确的可接受结果。无解检查要求零条完全匹配，用户主动放宽后出现的替代项另测。样例及修改前后的分领域结果见[检索复核记录](benchmark-discovery.md)。
+
+单独运行 `node_modules/.bin/vitest run scripts/benchmark-{language,boundaries,specialties,requirements}.test.mjs` 检查语序、排除条件、偏好、跨分区约束和替代路径。这些开发回归样例已经用于调试。它们不能估计自然人群的选型成功率。
 
 - `repo-natural` 检查修复已有仓库里的 bug。优先核对能否定位真实仓库、故障描述及测试补丁。代码补全、故障报告摘要、缺陷检测是不同任务。
 - `links-natural` 使用缺少相关性标注的中文查询和前十个网址。即使有固定语料，也应保留原条件并显示完全匹配 0 项。只在用户主动选择后展示固定语料，并保留查询、筛选和排序。分享链接中的 `alternative=rerank` 仅用于这类明确选择的替代视图。

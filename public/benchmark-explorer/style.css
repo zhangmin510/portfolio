@@ -467,6 +467,68 @@ details {
   margin: 0 0 16px;
   font-size: 13px;
 }
+.discover {
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+.discover,
+.discover > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.discover strong {
+  margin-right: 4px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.discover button {
+  min-height: 32px;
+  padding: 5px 11px;
+  background: var(--pale);
+  color: #404650;
+  gap: 8px;
+  border-radius: 18px;
+}
+.discover button span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #666d77;
+}
+.discover button:hover,
+.discover button:focus-visible,
+.branches button:hover {
+  background: var(--tone);
+  color: #b03810;
+}
+.branches .task-toggle {
+  color: #ad3a13;
+  border-color: transparent;
+}
+@media (max-width: 600px) {
+  .discover {
+    display: block;
+  }
+  .discover strong {
+    display: none;
+  }
+  .discover > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .discover button {
+    justify-content: space-between;
+    text-align: left;
+    line-height: 1.25;
+    min-height: 36px;
+    border-radius: 7px;
+  }
+  .discover button span {
+    flex: none;
+  }
+}
 .branches button {
   border-radius: 20px;
   padding: 5px 11px;
@@ -1892,6 +1954,12 @@ details.guide {
   display: block;
   color: #187058;
   white-space: normal;
+}
+.other-paths > summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding-block: 10px;
 }
 .usage-path {
   border: 1px solid var(--line);

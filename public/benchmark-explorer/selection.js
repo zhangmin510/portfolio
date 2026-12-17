@@ -91,6 +91,57 @@ export function coverage(rows, picks, dim) {
     })
     .sort((a, b) => a.selected - b.selected || b.total - a.total)
 }
+export const focusTasks = {
+  cockpit: [
+    'car-wake',
+    'distraction',
+    'car-asr',
+    'car-voice',
+    'car-control',
+    'car-dialog',
+    'car-vqa',
+    'driver-activity',
+    'drowsiness',
+  ],
+  'page-read': [
+    'page-fetch',
+    'page-json',
+    'page-coverage',
+    'js-page',
+    'page-body',
+    'page-markdown',
+    'live-markdown',
+    'page-table',
+    'page-formula',
+    'code-blocks',
+  ],
+  law: [
+    'legal-hallucination',
+    'law-citations',
+    'legal-qa',
+    'consultation',
+    'case-retrieval',
+    'judgment',
+    'sentencing',
+    'contract',
+    'contract-risk',
+    'contract-correction',
+    'provisions',
+    'legal-evidence',
+  ],
+  finance: [
+    'finance-knowledge',
+    'financial-reports',
+    'financial-hallucination',
+    'financial-evidence',
+    'financial-math',
+    'financial-turns',
+    'financial-sentiment',
+    'filing-agent',
+    'stock-agent',
+    'backtesting',
+  ],
+}
 export const collections = [
   {
     title: ['搜索结果、答案与长报告', 'Search results, answers and reports'],
@@ -132,6 +183,78 @@ export const collections = [
     ],
     ids: ['omnidocbench', 'chartqa', 'mmbench', 'mmmu', 'video-mme'],
   },
+  {
+    title: ['汽车座舱与驾驶员监测', 'Cockpit assistants and driver monitoring'],
+    why: [
+      'IVISTA 测实车语音唤醒，CAR-bench 测模拟车控。听写、意图理解、分心动作和疲劳检测各有独立任务。',
+      'Use IVISTA for physical wake-up trials and CAR-bench for simulated controls. Separate tasks cover transcription, speech intent, distraction and fatigue.',
+    ],
+    ids: [
+      'aishell-5',
+      'mac-slu',
+      'car-bench',
+      'superclue-auto',
+      'intellicockpitbench',
+      'drive-act',
+      'fatigueview',
+      'ivista-wake',
+      'auc-distracted-driver',
+    ],
+  },
+  {
+    title: ['网页抓取和解析 · Web Fetch / ReadPage', 'Web Fetch, ReadPage and HTML extraction'],
+    why: [
+      '实时网址先看能否打开、耗时和字段覆盖。已有 HTML 时可以分开比较正文、表格、公式和代码块。动态字段样例有限。',
+      'For live URLs, check page access, latency and field coverage. For saved HTML, compare body text, tables, formulas and code blocks. Dynamic-field coverage is limited.',
+    ],
+    ids: [
+      'trace-fetch',
+      'scraping-bench',
+      'scrapiq-bench',
+      'webmainbench',
+      'page2ai',
+      'article-extraction',
+      'readerlm-eval',
+    ],
+  },
+  {
+    title: ['法律检索、合同审查与裁判预测', 'Legal retrieval, contract review and judgments'],
+    why: [
+      '先选法域，再看语言和证据。检索判例、查条款、给修订建议和预测判决分别计分。多轮咨询还要核对客户提供的事实。',
+      'Choose a jurisdiction, then check language and evidence. Separate retrieval, clause extraction, revision and judgment prediction. For consultations, check how client facts are elicited.',
+    ],
+    ids: [
+      'lecard-v2',
+      'dlawbench',
+      'zhifa-bench',
+      'provbench',
+      'cuad',
+      'legalbench-rag',
+      'cail2018',
+      'lawbench',
+      'legal-hallucinations',
+      'law-citation-cn',
+    ],
+  },
+  {
+    title: ['财报取证、计算与量化回测', 'Financial evidence, calculations and backtesting'],
+    why: [
+      '核对报告年份、币种、证据位置和回答口径。区分按给定策略复算结果和让智能体自行交易。历史实验无法预示未来收益。',
+      'Check year, currency, evidence location and answer format. Separate implementing a specified strategy from an agent making decisions. Historical outcomes cannot predict future returns.',
+    ],
+    ids: [
+      'cfqa',
+      'tat-qa',
+      'finqa',
+      'convfinqa',
+      'financebench',
+      'cfbenchmark',
+      'finance-agent',
+      'backtestbench',
+      'stockbench',
+      'faith-finance',
+    ],
+  },
 ]
 export function candidatesMissingOne(state, hard, find) {
   const options = []
@@ -151,6 +274,38 @@ export function candidatesMissingOne(state, hard, find) {
   return options
 }
 export const emphasis = {
+  cockpit: [
+    '先选听写、意图、模拟车控或视觉任务',
+    'Choose transcription, intent, simulated control or vision',
+  ],
+  'car-wake': ['唤醒率 100 次，响应时间另测 20 次', '100 wake-rate trials and 20 separate latency trials'],
+  distraction: ['核对按人划分和商业系统限制', 'Check driver splits and restrictions on commercial systems'],
+  'legal-hallucination': [
+    '按法域区分判例问答和法条核验',
+    'Choose a jurisdiction and distinguish case answers from statute checks',
+  ],
+  'financial-hallucination': [
+    '核对年报表格与填空的数值单位',
+    'Check masked values and units against filing tables',
+  ],
+  'page-json': ['输入已有 HTML 和字段定义', 'Provide saved HTML and a schema'],
+  'car-asr': ['车内录音 → 文字与说话人', 'Cabin audio → transcript and speaker'],
+  'car-control': ['文字指令 → 模拟动作或澄清', 'Text command → simulated action or clarification'],
+  'car-voice': ['语音 → 意图与参数', 'Speech → intents and slots'],
+  'page-read': ['实时 URL 看抓取，已存 HTML 看解析', 'Use live URLs for fetching or saved HTML for parsing'],
+  'page-fetch': ['网址 → 可访问性、耗时或抓取内容', 'URL → access, latency or returned content'],
+  'js-page': ['核心集中有两道动态字段题', 'Two dynamic-field tasks in the core set'],
+  'page-body': ['已存 HTML → 去除导航和广告的正文', 'Saved HTML → text without navigation or ads'],
+  'page-markdown': ['请区分实时网址与已保存的 HTML', 'Distinguish live URLs from saved HTML'],
+  law: ['先核对法域，再选具体任务', 'Check the jurisdiction before picking a task'],
+  'case-retrieval': ['查询案例 → 相似文书排序', 'Query case → ranked decisions'],
+  finance: [
+    '按输出选取证、计算、研究或模拟交易',
+    'Select evidence, calculations, research or simulated trades',
+  ],
+  'financial-reports': ['先核对财报年份与证据位置', 'Check the year and evidence location'],
+  backtesting: ['策略说明 → 历史回测结果', 'Strategy description → historical backtest'],
+
   rerank: ['候选段落 → 相关性排序', 'Candidate passages → ranking'],
   web: ['实时网页 → 可验证答案', 'Live web → verified answer'],
   wide: ['多来源检索 → 结构化表格', 'Many sources → table'],

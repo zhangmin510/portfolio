@@ -1,3 +1,5 @@
+import { conversations } from './benchmark-conversations.mjs'
+
 // Each row defines a request, its constraints and a manually specified set of acceptable records.
 // "any" indicates an unrestricted dimension. An empty candidate set requires an empty result.
 const pairs = [
@@ -306,6 +308,7 @@ const pairs = [
     '只有中文查询和前十个网址，没打过相关性分，想断网比较搜索排序。',
     'I have Chinese queries and top ten links with no labels. Can I compare rankings offline?',
   ],
+  ...conversations,
 ]
 export const cases = pairs.flatMap(
   ([id, domain, taskLanguage, publisherRegion, scenarioRegion, access, accepted, zh, en]) =>
