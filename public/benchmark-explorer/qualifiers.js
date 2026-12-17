@@ -2,7 +2,7 @@
 // requires a publisher or market cue. A language is never inferred from it.
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const publisher = /团队|机构|高校|研究组|发布|出品|实验室|大学|厂商/
-const market = /本土|场景|当地|本地|境内|市场|法律|法系|语境|公司|司法|历史/
+const market = /本土|场景|当地|本地|境内|市场|法律|法系|合同|判例|法庭|法院|法条|语境|公司|司法|历史/
 const label = (words) => words.map(escape).join('|')
 const adjectives = {
   JP: 'Japanese',
@@ -36,6 +36,17 @@ const localTerms = {
   ar: ['阿语'],
   ru: ['俄文'],
   id: ['印尼语'],
+}
+// Expand only a law abbreviation that follows a named jurisdiction.
+// Do not turn the words for French, France, corporations or courts into law.
+export function localLawNames(regions) {
+  const names = Object.values(regions).map(([zh]) => zh)
+  return new RegExp(
+    '(?:' +
+      label([...names, '中国大陆', '香港']) +
+      ')的?法(?!律|国|语|文|人|院|学|条|规|庭|制|务|系|治|定|官|案|令)',
+    'g',
+  )
 }
 export function localeRules(langs, regions) {
   const rules = []

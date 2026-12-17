@@ -140,7 +140,8 @@ export const assignedTasks = (id) => assignments.get(id) || []
 // "agent" or "summary". Test cues independently so their order can vary.
 // A rule is [topic, required cue, optional additional required cues...].
 const vehicle =
-  /座舱|座仓|司机|车机|车载|车舱|舱内|汽车中控|汽车.{0,6}语音|车里|车内|车厢|车控|车窗|车上|汽车助手|驾驶员|\b(?:cars?|cockpits?|in[- ]?vehicle|automotive|vehicle|cabin|driver)\b/i
+  /座舱|座仓|司机|车机|车载|车舱|舱内|汽车中控|汽车.{0,6}语音|车里|车内|车厢|车控|车窗|车上|汽车助手|驾驶员|副驾|驾驶位|\b(?:cars?|cockpits?|in[- ]?vehicle|automotive|vehicle|cabin|driver)\b/i
+export const inVehicle = (query) => vehicle.test(query) || /实车|真车/i.test(query)
 const page =
   /网页|页面|网站|网址链接|抓站|爬虫|网址|读页|(?:web[ _.:-]?fetch|read[ _.:-]?page|fetch[ _-]?url)|\b(?:html\w*|web[ -]?pages?|pages?|websites?|sites?|urls?|fetchers?|scrap(?:er|ing|e)s?)\b/i
 const articleText =
@@ -148,7 +149,7 @@ const articleText =
 const fetching =
   /抓取|抓.{0,4}(?:URL|网址|网页)|抓回来|抓下来|爬取|打开|拿到|加载|下载|可访问|访问率|成功率|延迟|耗时|响应时间|实时|获取|爬虫|web[ _.:-]?fetch|fetch[ _-]?url|\b(?:fetch\w*|crawl\w*|scrap(?:ers?|ing|e[sd]?)|latency|load(?:s|ing)?|download\w*|live|access(?:ible)?)\b/i
 const finance =
-  /金融|财经|财务|财会|股市|股评|股票|投资研报|\bSEC\b.{0,6}(?:披露|文件)|年报|半年报|季报|财报|业绩报告|营收|上市公司|(?:company|firm)(?:['’]s)? (?:annual )?reports?|损益表|利润表|资产负债表|现金流量?表|证券|\b(?:financ(?:e|ial|es)|accounting|earnings|annual reports?|balance sheets?|income statements?|cash flow|revenue|stock market|banking|SEC filings?|EDGAR|10[- ]?[kq])\b/i
+  /金融|财经|财务|财会|股市|股评|股票|投资研报|投研|investment research|\bSEC\b.{0,6}(?:披露|文件)|年报|半年报|季报|财报|业绩报告|营收|上市公司|(?:company|firm)(?:['’]s)? (?:annual )?reports?|损益表|利润表|资产负债表|现金流量?表|证券|\b(?:financ(?:e|ial|es)|accounting|earnings|annual reports?|balance sheets?|income statements?|cash flow|revenue|stock market|banking|SEC filings?|EDGAR|10[- ]?[kq])\b/i
 const report =
   /报表|财报|年报|季报|财务报告|营收|利润|净利|负债|现金流|上市公司|10[- ]?[kq]|filings?|reports?|statements?|revenue|income|balance sheet|earnings/i
 const law =
@@ -269,16 +270,16 @@ const specialtyRules = [
   ['finance', finance],
   [
     'consultation',
-    /法律咨询|法律问诊|咨询律师|律师.{0,8}(?:咨询|追问|问诊)|多轮法律|法律.{0,12}(?:追问|访谈)|(?:legal|lawyer|attorney).{0,18}(?:consultation|consulting|interview|intake|follow[ -]?up)|client (?:interview|intake)/i,
+    /法律咨询|法律问诊|咨询律师|律师.{0,8}(?:咨询|追问|问诊)|多轮法律|法律.{0,12}(?:追问|访谈)|\b(?:legal|law|lawyer|attorney).{0,18}(?:consultation|consulting|interview|intake|follow[ -]?up)|client (?:interview|intake)/i,
   ],
   [
     'consultation',
     law,
-    /追问|咨询|当事人|多轮|问清|ask for (?:more|missing)|client|follow[ -]?up|multi[ -]?turn/i,
+    /追问|咨询|当事人|多轮|问清|ask for (?:more|missing)|client|consultations?|follow[ -]?up|multi[ -]?turn/i,
   ],
   [
     'case-retrieval',
-    /类案|类似判例|(?:判决书|案情|案子|案例).{0,16}相(?:似|近)|(?:cases?|precedents?).{0,12}similar|相似(?:的)?(?:判决|案件|判例|案例)|(?:案例|判例|案件|裁判文书)(?:检索|重排)|找判例|similar.{0,10}(?:cases?|precedents?)|(?:legal )?case retrieval|find.{0,10}precedents?|(?:search|rank).{0,15}(?:court cases?|case law)/i,
+    /类案|类似判例|(?:判决书|案情|案子|案例).{0,16}相(?:似|近)|(?:cases?|precedents?).{0,12}similar|相似(?:的)?(?:判决|案件|判例|案例)|(?:案例|判例|案件|裁判文书)(?:检索|重排)|找(?:相关|参考|类似|相似)?判例|similar.{0,10}(?:cases?|precedents?)|(?:legal )?case retrieval|find.{0,10}precedents?|(?:search|rank).{0,15}(?:court cases?|case law)/i,
   ],
   [
     'provisions',
@@ -316,7 +317,7 @@ const specialtyRules = [
   [
     'legal-qa',
     law,
-    /法律(?:知识)?问答|法律问题解答|法考|法学考试|legal (?:qa|question answering|knowledge)|law (?:school|exam)|bar exam/i,
+    /(?:法务|法律|法学)(?:知识)?问答|法律问题解答|法考|法学考试|legal (?:qa|question answering|knowledge)|law (?:school|exam)|bar exam/i,
   ],
   ['law', law],
   [
@@ -332,8 +333,11 @@ const tableMarkup =
   /(?:read[ _.-]?page|markdown).{0,18}(?:表格|tables?)|表格.{0,9}(?:会不会乱|跑版|排版|丢失|对齐|乱掉)|(?:web[ -]?)?pages?.{0,15}tables?|(?:网页|html|页面|提取|还原|保留|解析|抽取).{0,10}表格|表格.{0,6}(?:结构|还原|抽取|提取)|单元格|(?:preserv\w*|retain\w*|extract\w*|html).{0,18}tables?|table (?:fidelity|structure|layout)|teds/i
 const formulas = /公式|(?:math(?:ematical)? )?formul(?:as?|ae)|equations?/i
 const samePage =
-  /一个页面(?:里|中|内|上|同时)|同一(?:张|个)?(?:原始)?页|同页|同一个(?:网址|页面|文档|html)|一页(?:里面|里|内|上|同时)|(?:same|single|one)[ -](?:english |chinese |german |polish |french |russian )?(?:html |web[ -]?)?page|on one (?:html )?document/i
-const blocks = /代码(?:块|段|片段|保留)|保留.{0,7}代码|code (?:blocks?|snippets?|fences?)/i
+  /一个页面(?:里|中|内|上|同时)|同一(?:张|个)?(?:原始)?(?:中文|英文|英语|法语|德语|日语|波兰语)?(?:网页|页面?|网址|文档|html)|同页|一页(?:里面|里|内|上|同时)|(?:same|single|one)[ -](?:english |chinese |german |polish |french |russian )?(?:html |web[ -]?)?page|on one (?:html )?document/i
+// In a page layout request, plain “code” may be a content element.
+// A source repository or a scoring script is a resource, not an element.
+const blocks =
+  /代码(?:块|段|片段|保留)|(?:保留|还原|提取|抽取|抽出|网页里有|网页中有|表格|公式).{0,8}(?<!源|评测|评分|开源|提供|仓库)代码(?!库|仓|许可|下载|开源|公开)|(?<!源|评测|评分|开源|提供|仓库)代码(?:[、和及与]|.{0,5}(?:公式|表格|原样|抽出))|code (?:blocks?|snippets?|fences?)|(?:extract|retain|preserve|keep)\w* (?:the )?code\b|(?:tables?|formulas?|equations?)(?:,? (?:and |or |& )?|\s*[/+]\s*)code\b|\bcode,? (?:and )?(?:tables?|formulas?|equations?)\b/i
 const tables = /表格|单元格|\btables?\b|TEDS/i
 // Multiple components can be assessed in separate documents unless the
 // user explicitly asks for the intersection on the same page.
@@ -347,6 +351,11 @@ const pageParts = [
   [any, page, ...parts],
 ])
 export const requiresOnePage = (q) => samePage.test(q)
+const renderRule = [
+  'js-page',
+  /网页|页面|站点|网站|web[ _.:-]?fetch|read[ _.:-]?page|html|\b(?:web|page|pages|urls?|sites?|websites?|scrap\w*|fetch\w*|fields?)\b/i,
+  /动态(?:页面|网页|内容|加载|渲染|网站)|异步加载|(?:处理|支持|加载|执行|渲染|运行)\s*(?:js\b|javascript)|(?:javascript|js\b)(?:[ -]?(?:(?:必须|要|需要)?(?:处理|渲染|执行)|加载|页面|网页|网站|动态|内容|[ -]?heavy|render\w*|powered|enabled|execution))|\b(?:dynamic (?:web ?)?(?:pages?|content|sites?)|client[ -]side render\w*|(?:render\w*|execut\w*|running|runs?|support\w*|load\w*) (?:client[ -]side )?(?:javascript|js))\b/i,
+]
 const pageRules = [
   [
     'page-coverage',
@@ -358,7 +367,11 @@ const pageRules = [
     page,
     /转(?:成|为)?\s*json|抽取.{0,9}json|提取.{0,12}json|\bjson\b|html2json|按.{0,5}字段.{0,8}(?:输出|提取|抽取)|structured (?:data|fields?|output)|schema.based/i,
   ],
-  ['browser', page, /填(?:写)?(?:一下|个)?表|点击.{0,9}提交|表单|(?:submit|fill out).{0,24}\bforms?\b/i],
+  [
+    'browser',
+    page,
+    /填(?:写)?(?:一下|个)?表|点(?:击)?.{0,12}(?:提交|按钮)|表单|(?:submit|fill (?:in|out)).{0,24}\bforms?\b/i,
+  ],
   [
     'wide',
     /收集|找全|凑齐|列全|不能漏|一个不落|找齐|every (?:item|entry)|all (?:items|matching|entries)/i,
@@ -376,11 +389,7 @@ const pageRules = [
     /(?:抓取|在线|爬取|实时|网址|(?:live |from )?urls?\b|web[ -]?fetch|fetch and)/i,
     /\bmarkdown\b|转(?:成)?\s*md\b/i,
   ],
-  [
-    'js-page',
-    /网页|页面|站点|网站|web[ _.:-]?fetch|read[ _.:-]?page|html|\b(?:web|page|pages|urls?|sites?|websites?|scrap\w*|fetch\w*|fields?)\b/i,
-    /动态(?:页面|网页|内容|加载|渲染|网站)|异步加载|(?:加载|执行|渲染|运行)\s*(?:js\b|javascript)|(?:javascript|js\b)(?:[ -]?(?:渲染|加载|页面|网页|执行|网站|动态|内容|[ -]?heavy|render\w*|powered|enabled|execution))|\b(?:dynamic (?:web ?)?(?:pages?|content|sites?)|client[ -]side render\w*|(?:render\w*|execut\w*|running|runs?|support\w*|load\w*) (?:client[ -]side )?(?:javascript|js))\b/i,
-  ],
+  renderRule,
   [
     'page-coverage',
     page,
@@ -390,6 +399,11 @@ const pageRules = [
   ['page-table', page, tableMarkup],
   ['page-formula', page, formulas],
   ['code-blocks', page, blocks],
+  [
+    'page-body',
+    page,
+    /(?:抽出|提取|抽取|还原|去广告|剥离)(?:网页)?正文|(?:extract\w*|strip).{0,24}(?:article (?:text|body)|main (?:content|text)|boilerplate)/i,
+  ],
   [
     'page-fetch',
     page,
@@ -405,13 +419,29 @@ const pageRules = [
     'page-body',
     /正文.{0,3}(?:去噪|抽取|提取)|抽取.{0,3}正文|网页清洗|boilerplate removal|main content extraction|extract(?:ing)? (?:the )?article body/i,
   ],
-  ['page-read', /web[ _.:-]?fetch/i, /read[ _.:-]?page|网页解析/i],
+  ['page-read', /web[ _.:-]?fetch/i, /read[ _.:-]?page|网页解析|page pars(?:er|ing)/i],
   ['page-fetch', page, fetching],
   [
     'page-read',
-    /read[ _.:-]?page|web[ _.:-]?reader|page[ _-]?reader|网页(?:解析|提取|读取|内容|抽取|阅读)|网页的?(?:parser|reader)|(?:web[ -]?)?page[ -]?(?:parse|read)(?:r|ing)?|(?:读[取懂]?|解析|提取|抽取|清洗)(?:一[个张篇]?)?\s*(?:网页|网站|HTML)|html\s*解析|\b(?:parse|read|extract)\w*.{0,18}\b(?:web[ -]?pages?|html|websites?)\b|\b(?:html|(?:web[ -]?)?pages?|websites?|web) (?:pars\w*|extraction|reading)\b/i,
+    /(?:保存好?的?|存下来的?|本地|缓存的?)\s*html|(?:cached|saved|stored|local) html|read[ _.:-]?page|web[ _.:-]?reader|page[ _-]?reader|网页(?:解析|提取|读取|内容|抽取|阅读)|网页的?(?:parser|reader)|(?:web[ -]?)?page[ -]?(?:parse|read)(?:r|ing)?|(?:读[取懂]?|解析|提取|抽取|清洗)(?:一[个张篇]?)?\s*(?:网页|网站|HTML)|html\s*解析|\b(?:parse|read|extract)\w*.{0,18}\b(?:web[ -]?pages?|html|websites?)\b|\b(?:html|(?:web[ -]?)?pages?|websites?|web) (?:pars\w*|extraction|reading)\b/i,
   ],
 ]
+
+// The two rendered-field tasks evaluate specific fields. Their presence
+// cannot prove extraction of article bodies, math, code or Markdown.
+const outputRules = pageRules.filter(
+  ([task]) =>
+    (/^page-/.test(task) && !['page-read', 'page-fetch'].includes(task)) ||
+    ['code-blocks', 'live-markdown'].includes(task),
+)
+function pageGoal(q) {
+  const goal = identify(q, pageRules)
+  if (!goal || ['browser', 'wide'].includes(goal.task)) return goal
+  const rendering = q.match(renderRule[2])
+  if (!rendering || !identify(q, [renderRule])) return goal
+  const output = identify(q, outputRules)
+  return output ? { ...output, rendering } : goal
+}
 
 const photo =
   /图片|照片|图像|图片?里|图中|图上|配图|一张图|看图|图文|生成的?图|\b(?:pictures?|photos?|images?|visual)\b/i
@@ -645,7 +675,7 @@ const specificRules = [
   ],
   [
     'browser',
-    /浏览器.{0,11}(?:点|填|交互|操控|任务|下单)|网页.{0,8}(?:点击|填表|操作)|fill (?:in|out).{0,8}forms?|click (?:on )?(?:the )?buttons?/i,
+    /(?:网页|浏览器)自动化|浏览器.{0,11}(?:点|填|交互|操控|任务|下单)|网页.{0,8}(?:点击|填表|操作)|fill (?:in|out).{0,8}forms?|click (?:on )?(?:the )?buttons?/i,
   ],
   [
     'function-call',
@@ -784,7 +814,19 @@ const languageAndMedia = [
     /(?:creative|story|essay|fiction|novel) writing|写.{0,8}(?:故事|文章|小说|文案|作文)|创意写作|(?:创作|编).{0,5}故事|writ\w*.{0,13}(?:stor(?:ies|y)|articles?|essays?|copy)|storytelling/i,
   ],
 ]
+// “美国法案” names a bill. Keep the object of a summarization
+// request separate from the applicable law and the report publisher.
+function legislativeSummary(q) {
+  if (!summarizing.test(q) && !/几句话|说.{0,7}讲什么|sum up|key points?|in a nutshell/i.test(q)) return
+  const bill = /法案|议案|立法草案|\b(?:bills?|legislation|legislative (?:texts?|proposals?))\b/i
+  if (!bill.test(q) || /\b(?:utility|medical|phone|hospital|restaurant|power|electricity) bills?\b/i.test(q))
+    return
+  if (/政府(?:工作)?报告|government reports?/i.test(q)) return { tasks: ['bill', 'gov-report'] }
+  return { task: 'bill' }
+}
 export function scenario(q) {
+  const summary = legislativeSummary(q)
+  if (summary) return summary
   if (
     /(?:法律|法务|金融|财经)\s*(?:和|或(?:者)?|以及|跟|与|、|\/|,)?\s*(?:法律|法务|金融|财经)|\b(?:legal|law|finance|financial) (?:and|or|&) (?:legal|law|finance|financial)\b/i.test(
       q,
@@ -794,9 +836,6 @@ export function scenario(q) {
   )
     return { tasks: ['law', 'finance'] }
   return (
-    identify(q, specialtyRules) ||
-    identify(q, pageRules) ||
-    identify(q, specificRules) ||
-    identify(q, languageAndMedia)
+    identify(q, specialtyRules) || pageGoal(q) || identify(q, specificRules) || identify(q, languageAndMedia)
   )
 }

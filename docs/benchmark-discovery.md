@@ -131,7 +131,9 @@
 
 两种语言各有 139/146 条首位命中，146/146 条前五命中，12/12 条无解正确报空。本轮新增 246 条中，旧版前五 38/234、无解 7/12，本轮分别为 234/234 和 12/12。变化同时受资料补录、标签和解析规则影响。固定问题已用于调试，无法据此估计开放环境表现。
 
-另外检查 238 条相近需求、58 条后续补充问法、840 个任务与条件组合、14 个领域与 187 个场景的双语标签及其离线变体、203 个语言选项的双语名称。每个浏览器语言环境分别跑 2,662 项检查，其中含上表的 316 条。各组有重复测试目的，不能合计成用户数。
+另外检查 238 条相近需求、58 条后续补充问法、100 条成对复查条件与候选的口语需求、840 个任务与条件组合、14 个领域与 187 个场景的双语标签及其离线变体、203 个语言选项的双语名称。每个浏览器语言环境分别跑 2,762 项检查，其中含上表的 316 条。各组有重复测试目的，不能合计成用户数。
+
+**容易混淆的条件**。网页里的代码块、公开评测代码仓库、另附的评分脚本分别检查。“机器上不了网”要求能离线，“不要求断网”保留全部候选，“最好能断网”只调整排序。要求动态网页的正文或公式提取质量时，只有两道动态字段题的测试无法证明这些能力。法律任务按法域和题目语言分别匹配，查不到对特定法系的覆盖时保留待核对条件。
 
 **字段缺口**。以独立基准为分母，严格检查达到 124/388（32.0%），低于 95% 的建议目标。214 项缺可核实的具名版本，107 项缺实质更新日期，40 项维护范围待复核，20 项缺场景地区，1 项缺发布地，1 项缺任务语言，缺口会重叠。原报告未提供的明确版本或日期留空。授权、费用另查[使用资料汇总](benchmark-explorer.md)。
 
@@ -143,4 +145,4 @@ Open the catalog and choose the output you need. Try “test wake words in a rea
 
 The directory distinguishes live URL access from saved HTML, simulated actions from physical outcomes, and publisher location from legal jurisdiction. Open each entry for bilingual limitations and primary sources. A listed tool may have been tested by an independent party. Check the attribution before counting it as first-party adoption.
 
-The table above covers development regressions in 14 domains. Each language has 146 queries with candidates and 12 with no exact match. Both the catalog and matching logic changed. Human selection outcomes remain unmeasured.
+The 100 additional conversational checks distinguish disabled networks from optional offline mode, code in a page from evaluation code, and the language of a question from its jurisdiction. The table above covers development regressions in 14 domains. Each language has 146 queries with candidates and 12 with no exact match. Both the catalog and matching logic changed. Human selection outcomes remain unmeasured.

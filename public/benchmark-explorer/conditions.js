@@ -1,3 +1,5 @@
+import { inVehicle } from './scenarios.js'
+
 // Keep documented usage paths separate. A price covers one cost unit and a license
 // covers the specified data only. We never infer either from a public code link.
 export const conditionLabels = {
@@ -15,6 +17,7 @@ export const conditionOptions = {
     runtime: ['有运行或判分说明', 'Runtime or grading notes'],
     price: ['有费用依据', 'Charges or estimates'],
     volume: ['有工作量依据', 'Workload documented'],
+    codeRepo: ['公开评测代码仓库', 'Public evaluation code repository'],
     repository: ['有仓库许可', 'Repository terms listed'],
     openCode: ['公开代码及开源许可', 'Code with open-source license'],
   },
@@ -113,13 +116,26 @@ export const evidenceFields = ['license', 'repository', 'runtime', 'volume', 'pr
 // Deliberately conservative. A repository label is not a data license.
 // Only accept a known code license together with public code on this path.
 const codeTerms = /^(?:MIT|Apache 2\.0|BSD-[23]-Clause|GPL[ -][23]\.0)$/
-export const hasEvidence = (p, key, r) =>
-  key === 'openCode'
-    ? codeTerms.test(p.repository?.name) &&
+const repoFile =
+  /^https:\/\/(?:(?:github\.com|raw\.githubusercontent\.com|gitlab\.com)\/[^/]+\/[^/]+|huggingface\.co\/(?:datasets\/|spaces\/)?[^/]+\/[^/]+)/
+export function hasEvidence(p, key, r) {
+  // A mirror, ZIP archive or license alone does not establish a code repository.
+  if (key === 'codeRepo')
+    return !!p.rows?.some((i) => {
+      const row = r?.availability[i]
+      return row?.code === 'open' && repoFile.test(row.source)
+    })
+  if (key === 'openCode')
+    return (
+      codeTerms.test(p.repository?.name) &&
       Boolean(p.repository?.url && p.rows?.some((i) => r?.availability[i]?.code === 'open'))
-    : Object.hasOwn(conditionOptions.documented, key) &&
-      Boolean(p[key]) &&
-      !(key === 'license' && p.license.policy === 'unverified')
+    )
+  return (
+    Object.hasOwn(conditionOptions.documented, key) &&
+    Boolean(p[key]) &&
+    !(key === 'license' && p.license.policy === 'unverified')
+  )
+}
 export function volumeLabel(volume, en = false) {
   return (
     volume.count.toLocaleString(en ? 'en-US' : 'zh-CN', { maximumFractionDigits: 4 }) +
@@ -425,6 +441,11 @@ export function parseConditions(input, hard, pref) {
       return blanks(s)
     })
   }
+  // "No need to go offline" is permission to connect. Handle it
+  // before "no internet" and "断网" are consumed as hard requirements.
+  consume(
+    /(?:不(?:必|用|要求|强求|强制|需要)|无须|无需)(?:必须|一定要)?(?:断网|关掉网络|关闭网络)|(?:没(?:有)?|无)(?:离线|断网)(?:的)?要求|\b(?:no need to|(?:don['’]t|do not|doesn['’]t|does not) (?:need|have) to) (?:(?:go|be|run|work) offline|disconnect|turn off (?:the )?(?:internet|network))\b/gi,
+  )
   // Mask optional requests before any positive recognizer runs, including
   // the language and task fallbacks in the catalog.
   consume(
@@ -469,8 +490,16 @@ export function parseConditions(input, hard, pref) {
   consume(
     /(?:不用|不必|不要求|无需|不需要)(?:同时|在|出现在|都在|出现在同)?(?:同一页(?:面)?|同页|同一个页面)|(?:do not|don't|need not|don't have to) (?:have to )?(?:appear |be )?on (?:the )?same page/gi,
   )
-  const wantsVehicle =
-    /车机|座舱|车载|实车|真车|车内|车控|驾驶员|司机|\b(?:vehicle|cockpit|in.car|cars?|driver)\b/i.test(input)
+  const wantsVehicle = inVehicle(input)
+  // A utility bill has its own source material. The legislative and
+  // general summarization sets do not establish invoice coverage.
+  if (/摘要|概括|总结|提炼|summari[sz]|summar(?:ies|y)|sum up|recap|condens/i.test(input)) {
+    consume(
+      /(?:水电|电话|医疗|餐饮|信用卡)?账单|\b(?:(?:utility|medical|phone|hospital|restaurant|power|electricity|credit card) bills?|invoices?)\b/gi,
+      'pending',
+      (s) => s,
+    )
+  }
   // A known broad field is not evidence for a more specific unsupported
   // task. Preserve explicit requirements instead of falling back to the field.
   consume(
@@ -478,11 +507,11 @@ export function parseConditions(input, hard, pref) {
     'pending',
     (s) => s.trim(),
   )
-  if (
+  const webPage =
     /网页|网站|网址|爬虫|抓取|页面|\b(?:web(?:sites?|pages?)?|pages?|urls?|sites?|html|scrap\w*|fetch\w*)\b|read[ -]?page|web[ -]?fetch/i.test(
       input,
     )
-  ) {
+  if (webPage) {
     consume(
       /(?:限流|重试|登录态|验证码|反爬|登录后|付费墙)(?:恢复|成功率|成功|策略|机制|后)?|\b(?:rate[ -]limit(?:ing|ed|s)?|retries|retry(?:ing)?|captchas?|paywalls?|authenticated pages?)\b/gi,
       'pending',
@@ -501,7 +530,7 @@ export function parseConditions(input, hard, pref) {
       (s) => s.trim(),
     )
     consume(
-      /(?:不能|不要|拒绝|不接受|不允许|不准|不用|不想|不是|别)(?:只测|只用|仅用|用)?(?:模拟器?|仿真)(?:测试)?|\b(?:no|without|not (?:using )?a) (?:simulator|simulation)\b/gi,
+      /(?:不能|不要|拒绝|不接受|不允许|不准|不用|不想|不是|别)(?:只测|只用|仅用|用|是|用到|是用)?(?:模拟器?|仿真)(?:测试)?|\b(?:no|without|not (?:using )?a) (?:simulator|simulation)\b/gi,
       'runtime',
       'vehicle',
     )
@@ -613,13 +642,20 @@ export function parseConditions(input, hard, pref) {
   // treating the tail of 没有标注 as a request for open gold labels.
   consume(/(?:没(?:有)?|未提供|不带)(?:任何|人工|现成的)?(?:相关性)?(?:标注|标签|金标|标准答案|参考答案)/gi)
   q = parseMaterials(q, input, put)
+  // Only interpret a repository as a required resource when it is
+  // explicitly requested. Repository repair itself is a separate task.
+  consume(
+    /(?:需(?:要)?|必须要?|想要|得|要求|希望|可|能)(?:能|可)?(?:有|看到|拿到|获取|提供|下载|访问)?(?:公开的?|项目|官方|评测|评估|实现)?(?:源)?代码仓库(?!中的?|里|内|级|问题|修复|补丁|漏洞|故障|的?\s*(?:issue|bug))|(?:提供|附带|有公开的?)(?:项目|评测|官方)?(?:源)?代码仓库|\b(?:with|must (?:have|include|provide)|needs?|requires?) (?:an? |the )?(?:public |official )?(?:evaluation |benchmark |source )?code repo(?:s|sitor(?:y|ies))?\b/gi,
+    'documented',
+    'codeRepo',
+  )
   consume(
     /(?:有|带|附|提供|给出|要|需要|必须|需)(?:官方|公开|可用)?(?:参考|标准|正确)?(?:答案|标注)(?!质量|问题|是否|支持|准确|生成)|\b(?:include|includes|provide|provides|with|want|need|require|requires|have) (?:the |public )?(?:reference |gold |ground[ -]truth )?(?:answers|labels)\b/gi,
     'available',
     'answers',
   )
   consume(
-    /(?:有|带|附|提供|给出|要|需要|必须|需)(?:官方|公开|可用)?(?:评测|打分|评分|判分)(?:脚本|程序|器|代码)|\b(?:include|includes|provide|provides|with|want|need|require|requires|have) (?:a |the |an? open |public )?(?:scorers?|graders?|scoring scripts?|grading scripts?)\b/gi,
+    /(?:有|带|附|提供|给出|要|需要|必须|需|下载|拿到|获取)(?:官方|公开|可用)?(?:评测|打分|评分|判分)(?:脚本|程序|器|代码)|\b(?:include|includes|provide|provides|with|want|need|require|requires|have) (?:a |the |an? open |public )?(?:scorers?|graders?|scoring scripts?|grading scripts?|scoring code|grading code)\b/gi,
     'available',
     'scorer',
   )
@@ -634,9 +670,18 @@ export function parseConditions(input, hard, pref) {
     ['code', 'answers'],
   )
   consume(
-    /(?:有|附|带|提供|给出)(?:官方|可用|完整)?(?:评测|评估|运行|实现)?(?:源)?代码(?!库|仓|片段|许可|生成|理解|修复|补全|任务|执行)|\b(?:with|include|includes|need|requires?|provide|provides) (?:official |the |working |evaluation )?(?:source )?code\b(?! (?:&|and|search|retrieval|reasoning|editing|understanding|generation|review|execution|completion|repair|benchmarks?|tests?|tasks?))/gi,
+    /(?:有|附|带|提供|给出)(?:官方|可用|完整)?(?:评测|评估|运行|实现)?(?:源)?代码(?!库|仓|块|片段|许可|生成|理解|修复|补全|任务|执行)|\b(?:with|include|includes|need|requires?|provide|provides|must have|must provide|must include) (?:official |the |working |evaluation )?(?:source )?code\b(?! (?:blocks?|snippets?|&|and|search|retrieval|reasoning|editing|understanding|generation|review|execution|completion|repair|benchmarks?|tests?|tasks?))/gi,
     'available',
-    'code',
+    // Bare code in an extraction request can mean page content. Explicit
+    // "source code", "评测代码", etc. remain material requirements.
+    (s) =>
+      webPage &&
+      /^(?:(?:有|带)代码|with code)$/i.test(s) &&
+      /(?:网页|页面|文章|html).{0,6}(?:里|中|上|内|含|带)有?代码|还原|保留|原样|抽出|提取|代码块|(?:preserve|retain|extract|keep)\w*|code (?:blocks?|snippets?)/i.test(
+        input,
+      )
+        ? null
+        : 'code',
   )
   consume(
     /(?:有|需|要|提供)?(?:公开|开源|开放|可下载)(?:的)?(?:评测|运行|评估)?(?:源)?代码|(?:源)?代码(?:要|必须|是)?(?:开源|公开|开放|可得|可下载)|\b(?:open(?:[ -]source)?|public(?:ly available)?|downloadable) (?:evaluation |benchmark |source )?code\b|\bcode (?:must be |is )?(?:public|open[ -]source|available)\b/gi,
@@ -736,6 +781,23 @@ export function parseConditions(input, hard, pref) {
     /(?:不能|不准|不许|不接受|不允许|没有|不得|禁止|不用|无需|不想|不需要)(?:有|使用|付费|额外|依赖|调用|用|借助)?(?:任何)?(?:外部依赖|付费\s*(?:接口|API|服务)|外部工具|第三方工具)|(?:没|没有)预算(?:买|用|付)?\s*(?:API|接口)|\b(?:no|without|cannot use|can't use) (?:any )?(?:paid (?:services?|apis?|api calls?)|external (?:tools?|dependencies)|third.party tools?)\b/gi,
     'pending',
     (s) => s.trim(),
+  )
+  // A network policy is often stated as the state of the host instead
+  // of as an explicit request. Keep "not blocked" and "不能断网" distinct.
+  consume(
+    /(?:不能|不准|禁止|不得|不许)断网|\b(?:must|has to|needs? to) (?:stay|remain) online\b/gi,
+    'access',
+    'online',
+  )
+  consume(
+    /(?:上不了网|连不上(?:外网|互联网|网络|网)|不通(?:外网|公网|互联网)|网断了|封闭(?:式)?内网|(?:内外网|内网|网络)隔离(?:环境)?|(?:网络|外网|互联网|联网|公网)(?:被|已|都被|已经被?)?(?:关(?:闭|掉|了)|禁(?:止|用)|封(?:住|锁|掉|了)|不可用|不通|断开)|(?:关掉|关闭|封锁|切断)(?:了)?(?:网络|外网|互联网|公网))/gi,
+    'access',
+    'offline',
+  )
+  consume(
+    /\b(?:(?:internet|network(?:ing)?|wi[ -]?fi)(?: access| connections?| connectivity)? (?:(?:is|was|has been|must be) )?(?:blocked|disabled|disconnected|unavailable|forbidden|prohibited|turned off|switched off|off|not (?:allowed|available|permitted))|(?:internet|network) access (?:isn['’]t|wasn['’]t) (?:allowed|available|permitted)|(?:isn['’]t|is not|not) connected to (?:the )?(?:internet|network)|(?:can['’]t|cannot|can not|not allowed to|must not|unable to) (?:access|reach|use) (?:the )?(?:internet|network)|(?:no|without) any (?:internet|network)(?: access| connections?)?|disconnected (?:host|device|laptop|computer|from wi[ -]?fi)|(?:block(?:s|ed)?|disable[sd]?|turn off|switch off) (?:all |the )?(?:outbound |external )?(?:network(?:ing)?|internet)(?: access| connections?)?)\b/gi,
+    'access',
+    'offline',
   )
   const disconnected =
     /(?:连接|访问|使用|用)?(?:联网|出网|外网|上网|网络|互联网)|(?:(?:an? |the )?(?:internet|network)(?: access| connections?)?)/i
@@ -852,7 +914,7 @@ export function parseConditions(input, hard, pref) {
     /(?:不(?:用|需要?|要求|一定要)|无需|不强制)(?:能|可|支持)?(?:商用|自测|自评|本地运行)|(?:联网|网络|互联网|线上|在线)(?:也)?(?:可以|均可|不限|都行)|(?:network|internet|online access|self[ -]?testing) (?:is )?(?:okay|ok|fine|optional|allowed)/gi,
   )
   consume(
-    /(?:不能|禁止|拒绝|不许|不想|不准|不允许|别|不得|不能有)(?:连|连接|用|向|发送|使用|走)?(?:外网|网络|公网|出网|对外请求|外部连接)|(?:局域网|内网|本地)(?:内)?(?:独立|部署)?(?:跑|运行|测试|评估)|只能在(?:公司)?内网|\b(?:(?:no|without|never|avoid|not (?:need|require)|(?:don['’]t|doesn['’]t|do not|does not) (?:need|require)) (?:access to )?(?:the |an? )?(?:(?:external|outside|public|outbound) )?(?:internet|network|web|wi[ -]?fi)(?: access| connections?| connectivity)?|(?:can['’]t|cannot|must not|don['’]t|do not|may not) (?:go online|connect to (?:the )?(?:internet|network)|make (?:any )?(?:network|outbound|external) (?:calls?|requests?|connections?))|no calls? (?:out|to the internet)|disconnected from the internet)\b/gi,
+    /(?:不能|禁止|拒绝|不许|不想|不准|不允许|别|不得|不能有)(?:连|连接|用|向|发送|使用|走)?(?:外网|网络|公网|出网|对外请求|外部连接)|(?:局域网|内网|本地)(?:内)?(?:独立|部署)?(?:跑|运行|测试|评估)|只能在(?:公司)?内网|\b(?:(?:no|without|never|avoid|no need for|not (?:need|require)|(?:don['’]t|doesn['’]t|do not|does not) (?:need|require)) (?:access to )?(?:the |an? )?(?:(?:external|outside|public|outbound) )?(?:internet|network|web|wi[ -]?fi)(?: access| connections?| connectivity)?|(?:can['’]t|cannot|must not|don['’]t|do not|may not) (?:go online|connect to (?:the )?(?:internet|network)|make (?:any )?(?:network|outbound|external) (?:calls?|requests?|connections?))|no calls? (?:out|to the internet)|disconnected from the internet)\b/gi,
     'access',
     'offline',
   )
@@ -870,6 +932,13 @@ export function parseConditions(input, hard, pref) {
     /(?:不(?:需(?:要)?|用|依赖|可|允许|要|能|得|可用)?|无需|无须|禁止|禁用|拒绝|断开|无)\s*(?:连接|接入|访问|使用|用|连)?(?:外网|互联网|联网|连网|网络|网(?!页|址|站))|用不了外网|(?:不能|无法|禁止|不允许|不需要|无需)上网|断网|离网|\bair[ -]?gapped\b|\b(?:no|without|does(?:n't| not) require|do(?:n't| not) need) (?:an? )?(?:external |public )?(?:network|internet|online)(?: access| connection)?\b|\b(?:internet|network) (?:access )?not (?:required|needed)\b/gi,
     'access',
     'offline',
+  )
+  // Resolve the positive form last. "Must not need an internet
+  // connection" has already been consumed as an offline requirement.
+  consume(
+    /\b(?:requires?|needs?|must have) (?:the |an? )?(?:internet|network)(?: access| connection)?\b/gi,
+    'access',
+    'online',
   )
   consume(
     /(?:不需(?:要)?|不用|无需|不支持|不能|禁止|暂停|关闭|不接受)(?:正式|官方)?送评|(?:no|without) (?:official )?submissions?/gi,

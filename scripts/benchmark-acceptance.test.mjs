@@ -15,6 +15,9 @@ test('scenario answers are identified, bilingual, distinct and cover every domai
 test('catalog search results are scored separately from no-match tasks', () => {
   const r = automated()
   expect(r.topFive.denominator + r.noMatch.denominator).toBe(cases.length)
+  // The aggregate goal can stay green while a previously working
+  // bilingual case regresses. Surface the failing prompts in CI.
+  expect(r.runs.filter((row) => !row.pass)).toEqual([])
   expect(r.topFive.metTarget).toBe(true)
   expect(r.noMatch.metTarget).toBe(true)
   expect(r.topFive.groups.uiLanguage['n/a'].denominator).toBe(r.topFive.denominator)

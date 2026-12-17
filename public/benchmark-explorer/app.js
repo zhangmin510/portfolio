@@ -48,7 +48,7 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1217r2'
+} from './catalog.js?v=1217r3'
 import {
   inspectionKinds,
   conditionLabels,

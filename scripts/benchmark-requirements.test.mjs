@@ -3,13 +3,92 @@ import { byId, intent, preferenceKey, results } from '../public/benchmark-explor
 import { hasEvidence, openMaterials, usageMatches } from '../public/benchmark-explorer/conditions.js'
 import { revisionWindows } from '../public/benchmark-explorer/facets.js'
 import { checkRecord } from './benchmark-editor.mjs'
-import { requests } from './benchmark-search-fixtures.mjs'
+import { requests, situations } from './benchmark-search-fixtures.mjs'
 
 const ids = (q, options = {}) =>
   results({ q, tab: 'bench', ...options })
     .map((r) => r.id)
     .sort()
 const filtered = (filters) => ids('', { filters })
+
+describe('换说法后仍能按原条件找到相同范围的候选', () => {
+  const normalize = (spec) =>
+    Object.fromEntries(Object.entries(spec).map(([key, values]) => [key, [...values].sort()]))
+  for (const [hard, pref, ...queries] of situations) {
+    it(queries[0], () => {
+      const expected = filtered(hard)
+      for (const q of queries) {
+        const match = intent(q)
+        expect(normalize(match.hard), q).toEqual(normalize(hard))
+        expect(normalize(match.pref), q).toEqual(normalize(pref))
+        expect(ids(q), q).toEqual(expected)
+      }
+    })
+  }
+})
+
+describe('分开核实用户要求的证据', () => {
+  it('按要摘要的材料区分法案、政府报告和法律咨询', () => {
+    for (const q of [
+      '能不能把美国国会的法案内容概括一下？',
+      '对美国法案进行总结',
+      '请摘要美国议案',
+      'Please sum up a bill from Congress',
+      'Turn a U.S. bill into a short summary',
+    ])
+      expect(ids(q), q).toEqual(['billsum'])
+    expect(ids('我希望用英文测试美国政府工作报告要点总结')).toEqual(['govreport'])
+    for (const q of ['美国法案和美国政府报告摘要', 'Summarizing US bills and government reports'])
+      expect(ids(q), q).toEqual(['billsum', 'govreport'])
+    expect(ids('美国法多轮咨询')).toEqual(['dlawbench'])
+    for (const q of ['Summarize medical bills', 'Summarizing a phone bill', '水电账单摘要'])
+      expect(ids(q), q).toEqual([])
+  })
+  it('法系不能用单一国家的判例顶替，法语不引入法域', () => {
+    for (const q of [
+      '英美法系案例检索',
+      '英美合同法的风险识别',
+      '大陆法系的知识问答',
+      'Review contracts under common law',
+      'Find similar judgments from civil law jurisdictions',
+    ]) {
+      expect(intent(q).hard.pending, q).toHaveLength(1)
+      expect(ids(q), q).toEqual([])
+    }
+    expect(intent('法语合同审查').hard).toEqual({ tasks: ['contract'], langs: ['fr'] })
+    expect(intent('法国法合同审查').hard).toEqual({ tasks: ['contract'], region: ['FR'] })
+    expect(ids('英国法多轮咨询')).toEqual([])
+    expect(ids('中文测美国法多轮咨询')).toEqual([])
+    expect(ids('英语测美国法多轮咨询')).toEqual(['dlawbench'])
+  })
+  it('网页动态字段不代表正文、Markdown 或公式保真度', () => {
+    for (const q of [
+      '能抓取网页正文，也能处理 JavaScript 吗',
+      'Fetch the main content of a JavaScript-rendered site',
+      'ReadPage 能把动态网页转成 Markdown 吗',
+      'Extract formulas from a dynamic web page',
+    ]) {
+      expect(intent(q).hard.pending, q).toBeDefined()
+      expect(ids(q), q).toEqual([])
+    }
+    expect(ids('测动态网页的字段抽取')).toEqual(['scraping-bench'])
+    expect(ids('ReadPage 解析正文，不要求执行 JavaScript')).toEqual(ids('网页正文抽取'))
+  })
+  it('区分评测仓库、单个下载地址和代码库修复任务', () => {
+    const p = { rows: [0] }
+    const row = (source, code = 'open') => ({ availability: [{ source, code }] })
+    const source = 'https://github.com/opendatalab/WebMainBench'
+    expect(hasEvidence(p, 'codeRepo', row(source))).toBe(true)
+    expect(hasEvidence(p, 'codeRepo', row(source, 'closed'))).toBe(false)
+    expect(hasEvidence(p, 'codeRepo', row('https://example.org/score.zip'))).toBe(false)
+    expect(hasEvidence(p, 'codeRepo', row('https://github.com.example.org/code/tool'))).toBe(false)
+    expect(hasEvidence(p, 'openCode', row(source))).toBe(false)
+    expect(hasEvidence({ rows: [1] }, 'codeRepo', row(source))).toBe(false)
+    expect(intent('我需要代码仓库修复的评测').hard).toEqual({ tasks: ['repo'] })
+    expect(ids('网页解析，必须提供代码仓库')).toContain('webmainbench')
+    expect(ids('车窗能不能关，不能是模拟器')).toEqual([])
+  })
+})
 
 describe('条件作用范围与偏好', () => {
   it('保留同时出现的不同强度条件，取消优先级不会放开硬条件', () => {

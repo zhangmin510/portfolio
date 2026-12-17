@@ -30,7 +30,7 @@ import globalData from './global.js'
 import fields from './fields.js'
 import fieldwork from './fieldwork.js'
 import { subtopics, assignedTasks, scenario, requiresOnePage } from './scenarios.js'
-import { evidenceRules, localeRules, taskPhrase, unknownSubject } from './qualifiers.js'
+import { evidenceRules, localLawNames, localeRules, taskPhrase, unknownSubject } from './qualifiers.js'
 import ecosystem from './ecosystem.js'
 import adoption from './adoption.js'
 
@@ -501,10 +501,10 @@ const identifiers = records
   .sort((a, b) => b.slug.length - a.slug.length)
 const exactNames = new Set(records.flatMap((r) => [r.name, r.id].map(normal)))
 const directTerms = [...new Set([...searchIndex.values()].flatMap((item) => item.keys))]
+const shortLaw = localLawNames(regions)
 const patterns = [
   ['tasks', 'gaokao', /高考|gao.?kao/i],
   ['tasks', 'text-image', /文生图|图像生成|text.to.image/i],
-  ['tasks', 'bill', /法案摘要|议案摘要|(?:bills?|legislation) summari|summari[sz]\w* .*bills?\b/i],
   ['tasks', 'math-contest', /数学竞赛|竞赛数学|math(ematics)? (competition|contest)/i],
   ['tasks', 'image-qa', /视觉问答|看图问答|图片问答|visual (qa|question answering)/i],
   ['tasks', 'classification', /图片分类|图像分类|image classification/i],
@@ -534,7 +534,7 @@ const patterns = [
   ['tasks', 'ner', /命名实体识别|named entity recognition/i],
   ['tasks', 'chart', /图表问答|图表理解|chart reading/i],
   ['tasks', 'desktop', /电脑操作|桌面操作|computer use|desktop automation/i],
-  ['tasks', 'gov-report', /政府报告|government reports?|gao reports?/i],
+  ['tasks', 'gov-report', /政府(?:工作)?报告|government reports?|gao reports?/i],
   ['tasks', 'us-history', /美国(本土)?历?史|(?:u\.?s\.?|american|united states) history/i],
   ['tasks', 'repo', repositoryRepair],
   ['tasks', 'function', /函数(补全|生成)|function (completion|synthesis)/i],
@@ -593,6 +593,14 @@ const patterns = [
     /美国(?:的)?(?:团队|机构|发布|出品|高校|实验室|厂商|研究人员)|\b(?:u\.?s\.?a?\.?|american|united states) (?:teams?|groups?|institutions?|researchers?|labs?|publishers?|universit)|\bfrom (?:the )?(?:u\.?s\.?a?\.?|united states)\b|\b(?:u\.?s\.?a?\.?|united states)[ -]based\b/i,
   ],
   ...localeRules(langs, regions),
+  ['region', 'GB', /\bu\.?k\.? (?:law|legal|court|statute|contracts?)\b/i],
+  ['region', 'HK', /香港(?:的)?(?:法律|司法|判例|合同)|\bhong kong (?:law|legal|court)\b/i],
+  [
+    'region',
+    'EU',
+    /欧盟(?:的)?(?:法律|判例|法规|合同)|\b(?:eu|european union) (?:laws?|legal|regulations?)\b/i,
+  ],
+  ['region', 'Europe', /欧洲(?:的)?(?:法律|判例|合同)|\beuropean (?:law|legal|courts?)\b/i],
   ...evidenceRules,
   [
     'region',
@@ -609,12 +617,12 @@ const patterns = [
   [
     'region',
     'CN',
-    /(?:A\s*股|沪深|境内上市|大陆(?:市场|法律|场景|本土|司法|互联网|金融|业务)|中国(?:的)?(?:刑事|司法|合同|本土|互联网|网络|网站|市场|场景|高考|法律?|历史|境内|国内|文化|上市公司|财报|年报|金融|会计))|chinese (?:web(?! pages?)|internet|market|law|legal|financial markets?|stocks|a[ -]shares)|(?:in|for) (?:mainland )?china\b/i,
+    /(?:A\s*股|沪深|境内上市|大陆(?:市场|法律|场景|本土|司法|互联网|金融|业务)|中国(?:的)?(?:刑事|司法|合同|本土|互联网|网络|网站|市场|场景|高考|法律?(?!语|文)|历史|境内|国内|文化|上市公司|财报|年报|金融|会计))|chinese (?:web(?! pages?)|internet|market|law|legal|financial markets?|stocks|a[ -]shares)|(?:in|for) (?:mainland )?china\b/i,
   ],
   [
     'region',
     'US',
-    /美股|美国(刑事|司法|合同|本土|市场|场景|政府|历?史|法案|国会|法律|数学竞赛|财报|年报|上市公司|金融|公司|判例)|(?:u\.?s\.?|american|united states) (government|history|market|bills?|legal|law|math competition|stock|filings?|annual reports?|companies|financial|earnings)/i,
+    /美股|美国(刑事|司法|合同|本土|市场|场景|政府|历?史|议案|法案|国会|法律?(?!语|文)|数学竞赛|财报|年报|上市公司|金融|公司|判例)|(?:u\.?s\.?|american|united states) (government|history|market|bills?|legislation|legal|law|math competition|stock|filings?|annual reports?|companies|financial|earnings)/i,
   ],
   ['region', 'SEA', /东南亚|southeast asia/i],
   ['access', 'offline', /离线|offline|本地(?:运行|跑|部署|执行)|本机(?:运行|跑)/i],
@@ -719,6 +727,7 @@ export function intent(input) {
   const raw = input
       .normalize('NFKC')
       .trim()
+      .replace(shortLaw, '$&律')
       .replace(/通义\s*(深度研究|deepresearch)/i, 'Tongyi DeepResearch')
       .replace(/^通义$/, 'Tongyi'),
     n = normal(raw),
@@ -859,16 +868,41 @@ export function intent(input) {
     return { hard, pref, term: n }
   if (picked) hard[picked.key] = [picked.id]
   if (scene) hard.tasks = scene.tasks || [scene.task]
+  if (scene?.rendering) {
+    const m = scene.rendering
+    const target = isPreference(raw.slice(0, m.index), raw.slice(m.index + m[0].length)) ? pref : hard
+    ;(target.pending ??= []).push(m[0])
+  }
   // "Fetch a live URL and strip ads" keeps both the live and extraction
   // constraints. A static corpus alone cannot establish a live result.
   if (scene?.task?.startsWith('page-') || ['js-page', 'code-blocks', 'live-markdown'].includes(scene?.task)) {
-    const live = q.match(
-      /(?:必须|需要|要求|一定要|得|只看)?(?:实时|在线)(?:从|抓|爬|解析|读|访问|获取|加载|网|打开|提取)|\blive (?:urls?|scraping|pages?|web ?(?:pages?|sites?)|web|fetching|fetch)\b/i,
-    )
+    // Keep "Web Fetch + ReadPage" as a broad catalog query. When a
+    // user explicitly asks to fetch AND extract, require live access.
+    const extraction = !['page-read', 'page-fetch'].includes(scene.task)
+    const live =
+      (extraction &&
+        q.match(
+          /web[ _.:-]?fetch|(?:抓取|抓到|加载|打开|访问|爬取)\s*(?:目标|指定|给定的?)?\s*(?:网址|网站|网页|url)|(?:url|网址|网站).{0,24}(?:能打开|加载|成功访问|抓取|爬取|be loaded|be fetched)|(?:fetch|load|visit|open)(?:ing|es|s)? (?:a |the )?(?:web ?page|website|url)s?\b/i,
+        )) ||
+      q.match(
+        /(?:必须|需要|要求|一定要|得|只看)?(?:实时|在线)(?:从|抓|爬|解析|读|访问|获取|加载|网|打开|提取)|\blive (?:urls?|scraping|pages?|web ?(?:pages?|sites?)|web|fetching|fetch)\b/i,
+      )
     if (live) {
       const f = isPreference(raw.slice(0, live.index), raw.slice(live.index + live[0].length)) ? pref : hard
       if (!f.access?.includes('online')) (f.access ??= []).push('online')
     }
+  }
+  // A legal system has no one-to-one mapping to a country. Retain
+  // the requirement until system-specific coverage has been checked.
+  const system = q.match(
+    /(?:英美|普通|(?<!中国)大陆)(?:合同|刑)?法(?:体系|系)?(?!国|语|律|文)|\b(?:common[ -]law|civil[ -]law (?:jurisdictions?|systems?))\b/i,
+  )
+  if (system) {
+    const target = isPreference(raw.slice(0, system.index), raw.slice(system.index + system[0].length))
+      ? pref
+      : hard
+    ;(target.pending ??= []).push(system[0])
+    if (!scene && !picked) hard.tasks = ['law']
   }
   const matchedParts = []
   for (const [key, value, re] of patterns) {
@@ -935,6 +969,9 @@ export function intent(input) {
         arg,
       ) ||
       scenario(arg) ||
+      (scene?.rendering &&
+        /^(?:处理|执行|加载|渲染|运行)$/.test(arg) &&
+        /(?:javascript|js)\s*$/i.test(q.slice(0, m.index))) ||
       (scene?.task?.endsWith('-same') && requiresOnePage(arg)) ||
       (scene &&
         /^(?:page-|js-page|code-blocks|live-markdown)/.test(scene.task) &&
