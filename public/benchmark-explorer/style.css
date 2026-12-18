@@ -181,6 +181,7 @@ nav .on:after {
   position: relative;
 }
 img.globe {
+  height: auto;
   position: absolute;
   width: 590px;
   right: -25px;
@@ -244,6 +245,7 @@ input::placeholder {
   color: white;
 }
 #samples {
+  min-height: 1.55em;
   margin-top: 14px;
   gap: 17px;
   color: #656770;
@@ -844,6 +846,11 @@ article small,
 .presets div {
   display: flex;
   justify-content: space-between;
+}
+/* The empty footer must not paint halfway down the viewport before
+   the result rows arrive. Its border and padding would shift on load. */
+#foot:empty {
+  display: none;
 }
 footer {
   padding: 20px 0 110px;
@@ -1554,6 +1561,7 @@ table {
   gap: 15px;
 }
 #coverage {
+  min-height: calc(15px * 1.55);
   flex-wrap: wrap;
   gap: 5px 21px;
   color: #61616b;
@@ -1627,6 +1635,7 @@ table {
 }
 @media (max-width: 600px) {
   #coverage {
+    min-height: calc(13px * 1.55);
     font-size: 12px;
     margin-bottom: 12px;
     gap: 4px 10px;
@@ -1854,6 +1863,20 @@ details.guide {
   color: #86553f;
   cursor: wait;
 }
+@media (max-width: 380px) {
+  :lang(en) #coverage {
+    min-height: calc(25px * 1.55 + 4px);
+  }
+  :lang(en) #coverage > div:first-child {
+    flex-basis: 100%;
+  }
+}
+@media (min-width: 601px) {
+  #submit:disabled::after {
+    content: '';
+    width: 17px;
+  }
+}
 #q:disabled {
   background: transparent;
   cursor: wait;
@@ -1864,7 +1887,11 @@ details.guide {
   text-underline-offset: 3px;
   font-weight: 600;
 }
-#catalog[aria-busy='true'] #rows:empty {
+/* Render the placeholder separately. It disappears when the filters
+   and results arrive, instead of moving down with the first row. */
+#catalog[aria-busy='true']::before {
+  content: '';
+  display: block;
   height: 252px;
   opacity: 0.8;
   background:

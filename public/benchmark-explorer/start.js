@@ -33,7 +33,7 @@ const timer = setTimeout(() => {
 }, 8000)
 
 try {
-  await import('./app.js?v=1218r1')
+  await import('./app.js?v=1218r2')
   field.disabled = false
   submit.disabled = false
 } catch (error) {

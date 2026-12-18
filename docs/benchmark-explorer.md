@@ -8,6 +8,10 @@
 
 首页点“使用指引”或按 `?`，可试用中文离线重排、美国政府报告摘要和按采用方反查。完整帮助支持搜索、切换语言、复制章节链接、下载 Markdown 和打印为 PDF。从详情进入许可或费用章节后，可以返回原来的筛选和候选。费用估算器仅在当前页面计算，不保存单价。
 
+## 发布版的加载与更新
+
+[目录打包脚本](../scripts/benchmark-build.mjs)在网站构建末尾生成带内容指纹的静态文件，目录首次打开使用启动程序、应用、证据表、样式和地球插图共五份资源。帮助页另外加载自己的样式与脚本。入口 HTML 保持重新验证，原始资料、模块与下载地址保持可用。启动程序独立于证据表，下载失败时可以保留当前筛选和版本链接并重试。
+
 ## 2026-12-18 核对具体文件、评分方法与实车动作
 
 [核对本地文件](https://zhangmin.name/benchmark-explorer/help#files) · [从实车测试追到具体动作](https://zhangmin.name/benchmark-explorer/help#controls) · [动态网页成对复测](benchmark-fixtures.md) · [复核清单](../public/benchmark-explorer/followup-20261218.csv)

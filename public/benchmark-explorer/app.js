@@ -57,7 +57,7 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1218r1'
+} from './catalog.js?v=1218r2'
 import {
   inspectionKinds,
   conditionLabels,
@@ -77,9 +77,12 @@ import { fileView } from './file-view.js'
 import { fileManifest } from './file-check.js'
 import { ictSheets } from './ict.js'
 import { renderPanel, renderDocs, reruns, renderDate } from './render-check.js'
+// The same query API is available from the page module in both builds.
+export { intent, results, topics, domains, langs }
 const $ = (s) => document.querySelector(s),
   modal = $('#modal'),
   input = $('#q')
+const brandLogo = $('.brand img')?.getAttribute('src') || './logo.svg'
 const h = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,
@@ -603,7 +606,7 @@ function header() {
   const title = t('全球 AI 评测导航', 'Explore AI benchmarks')
   document.title = (detail ? byId.get(detail).name : title) + ' · Benchmark Explorer'
   $('#bar').innerHTML =
-    `<a class="brand" href="./"><img src="./logo.svg" width="33" height="33" alt="">Benchmark Explorer</a>
+    `<a class="brand" href="./"><img src="${h(brandLogo)}" width="33" height="33" alt="">Benchmark Explorer</a>
  <nav>${['all', 'bench', 'index', 'board', 'platform', 'topic'].map((k) => btn('tab', k, tr(types[k]), k === tab ? 'on' : '')).join('')}</nav>
  <div class="bar-tools">${btn('quickstart', '', icon('help', 18) + '<span>' + t('使用指引', 'Guide') + '</span>', 'guide-open', t('使用指引', 'Quick guide')) + btn('language', '', icon('globe', 16) + t('English', '中文'), 'lang') + btn('tab', 'saved', icon('star', 17) + `<span>${tr(types.saved)}</span>${waiting().length ? '<i class="unread"></i>' : ''}${saved.length ? `<b>${saved.length}</b>` : ''}`, 'saves ' + (tab === 'saved' ? 'on' : ''), tr(types.saved)) + btn('menu', '', icon('menu', 21), 'hamb', t('导航', 'Menu'))}</div>`
   $('#title').textContent = title
