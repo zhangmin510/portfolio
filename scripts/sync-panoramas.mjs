@@ -1,5 +1,5 @@
 import { decoratePanorama, stripNavigation, navigation, css } from './navigation/render.mjs'
-import { COLLECTION_URL, SITE_URL, directoryHeadTags, isIndexable, llmsText, panoramaFeed, panoramaUrl, sitemapXml } from './panorama-seo.mjs'
+import { COLLECTION_URL, SITE_URL, directoryHeadTags, escapeMarkup, isIndexable, llmsText, panoramaFeed, panoramaUrl, sitemapXml } from './panorama-seo.mjs'
 import { restoreReaderAssets, splitReaderAssets } from './reader-assets.mjs'
 import { equitySnapshot } from '../sites/ai-equity-atlas/build.mjs'
 import { fedAtlasSnapshot } from '../sites/fed-rate-cycles/build.mjs'
@@ -234,12 +234,27 @@ await saveOrCheck(path.join(outputDir, 'index.html'), html)
 await saveOrCheck(path.join(outputDir, 'feed.xml'), panoramaFeed(manifest))
 
 // The latest commit that touched a page's sources dates it; uncommitted edits date it today.
+// Shallow clones, such as CI checkouts and hosted builds, lack that history: there every commit
+// would date every page, so they keep the date public/sitemap.xml already gives the page.
 const today = () => {
   const now = new Date()
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-')
 }
-function lastChanged(paths) {
-  const git = (args) => execFileSync('git', args, { cwd: projectDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+const sitemapPath = path.join(projectDir, 'public/sitemap.xml')
+const git = (args) => execFileSync('git', args, { cwd: projectDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+const hasHistory = (() => {
+  try {
+    return git(['rev-parse', '--is-shallow-repository']) === 'false'
+  } catch {
+    return false
+  }
+})()
+const publishedDates = new Map(
+  [...(await readFile(sitemapPath, 'utf8').catch(() => '')).matchAll(/<loc>([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)]
+    .map(([, loc, lastmod]) => [loc, lastmod]),
+)
+function lastChanged(loc, paths) {
+  if (!hasHistory) return publishedDates.get(escapeMarkup(loc)) ?? null
   try {
     if (git(['status', '--porcelain', '--', ...paths])) return today()
     const date = git(['log', '-1', '--format=%cs', '--', ...paths])
@@ -258,11 +273,11 @@ const standalonePages = [
   ['cube-guide/', ['public/cube-guide']],
   ['keyword-film/', ['public/keyword-film']],
 ]
-await saveOrCheck(path.join(projectDir, 'public/sitemap.xml'), sitemapXml([
-  { loc: `${SITE_URL}/`, lastmod: latest(manifest.updatedAt, lastChanged(['index.html', 'src'])) },
+await saveOrCheck(sitemapPath, sitemapXml([
+  { loc: `${SITE_URL}/`, lastmod: latest(manifest.updatedAt, lastChanged(`${SITE_URL}/`, ['index.html', 'src'])) },
   { loc: COLLECTION_URL, lastmod: manifest.updatedAt },
   ...manifest.pages.filter(isIndexable).map((page) => ({ loc: panoramaUrl(page.slug), lastmod: page.updatedAt })),
-  ...standalonePages.map(([pathname, sources]) => ({ loc: `${SITE_URL}/${pathname}`, lastmod: lastChanged(sources) })),
+  ...standalonePages.map(([pathname, sources]) => ({ loc: `${SITE_URL}/${pathname}`, lastmod: lastChanged(`${SITE_URL}/${pathname}`, sources) })),
 ]))
 const llmsPath = path.join(projectDir, 'public/llms.txt')
 await saveOrCheck(llmsPath, llmsText(await readFile(llmsPath, 'utf8'), manifest))
