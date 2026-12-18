@@ -16,6 +16,7 @@ from urllib.parse import urlencode
 from xml.etree import ElementTree
 import zipfile
 
+import requests
 import xlrd
 
 import build_cn as cn
@@ -142,7 +143,7 @@ def search_indexes():
     return out
 
 
-def index_entry(code, securities, hk_securities, source_ids):
+def index_entry(code, securities, hk_securities, source_ids, previous=None):
     hk_members = set()
     if code in CNI_NAMES:
         name = CNI_NAMES[code]
@@ -162,6 +163,9 @@ def index_entry(code, securities, hk_securities, source_ids):
                 for row in root.findall(".//{*}row")[1:]
             ]
         date = max(r[0] for r in rows)
+        # An effective review may be newer than the provider's month-end file.
+        if previous and date < previous.get("holdingsAsOf", "") <= cn.DATE:
+            return {key: val for key, val in previous.items() if key != "related"}
         members = {r[1] for r in rows if r[0] == date}
         count = len(members)
         provider = "深圳证券信息有限公司"
@@ -176,9 +180,24 @@ def index_entry(code, securities, hk_securities, source_ids):
         )["data"]
         name = info["indexFullNameCn"]
         holdings_url = cn.CSI.format(code)
-        payload = cn.cached(
-            "index-hold-" + code, lambda: cn.response(holdings_url).content
-        )
+        try:
+            payload = cn.cached(
+                "index-hold-" + code, lambda: cn.response(holdings_url).content
+            )
+        except requests.HTTPError as error:
+            # Newly announced indices can precede public sample downloads.
+            if error.response.status_code not in (403, 404):
+                raise
+            if previous and not previous.get("holdingsAsOf"):
+                return {key: val for key, val in previous.items() if key != "related"}
+            if info["publishDate"] != cn.DATE:
+                raise
+            return dict(
+                type="index", market="CN", code=code, name=name,
+                provider="中证指数有限公司", venue="指数", theme=match(name)[0],
+                detail=info["indexCnDesc"] + " 核查时完整样本表尚无法读取。",
+                url=meta_url, asOf=info["publishDate"],
+            )
         sheet = xlrd.open_workbook(file_contents=payload).sheet_by_index(0)
         rows = [sheet.row_values(i) for i in range(1, sheet.nrows)]
         dates = {str(r[0]) for r in rows}
@@ -268,11 +287,16 @@ def main():
             index_codes.add(index)
     # Benchmarks may have multiple listings with different trading abbreviations.
     selected = [row for row in funds if row[3] in index_codes]
+    catalog_path = cn.ROOT / "data" / "cn-instruments.json"
+    previous = {
+        row["code"]: row for row in json.loads(catalog_path.read_text())
+        if row["type"] == "index"
+    } if catalog_path.exists() else {}
     with ThreadPoolExecutor(max_workers=6) as pool:
         indices = {
             r["code"]: r
             for r in pool.map(
-                lambda c: index_entry(c, securities, hk_securities, source_ids),
+                lambda c: index_entry(c, securities, hk_securities, source_ids, previous.get(c)),
                 sorted(index_codes),
             )
         }
@@ -289,7 +313,11 @@ def main():
             url = "https://www.szse.cn/disclosure/fund/etf/index.html?" + urlencode(
                 dict(stock=code, name=name)
             )
-        text = f"在{'上海' if venue == 'SSE' else '深圳'}证券交易所上市，跟踪{ref['name']}（{index}）。下方公司按 {ref['holdingsAsOf']} 的指数成分匹配。"
+        text = f"在{'上海' if venue == 'SSE' else '深圳'}证券交易所上市，跟踪{ref['name']}（{index}）。"
+        if ref.get("holdingsAsOf"):
+            text += f"下方公司按 {ref['holdingsAsOf']} 的指数成分匹配。"
+        else:
+            text += "编制方的完整成分尚未可核。"
         if ref["theme"] not in DIRECT:
             text += "该行业基准同时覆盖面向其他应用的业务。"
         row = dict(

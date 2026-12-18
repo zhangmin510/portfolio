@@ -1893,7 +1893,7 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
   </script>
 </section>
 <section id="proof" class="chapter" aria-labelledby="proof-title">
-  <p class="chap-label">2026.11.20 — 12.10 · 形式化证明与解读</p>
+  <p class="chap-label">2026.11.20 — 12.18 · 形式化证明与解读</p>
   <h2 id="proof-title">最近的证明</h2>
   <p class="proof-intro">11 月 20 日，Levent Alpöge 公布了他与 Claude 完成的 Lean 形式化证明，结论涵盖经典黎曼猜想和狄利克雷 <i>L</i> 函数的广义黎曼猜想。次日，Lean FRO 与 Mathlib Initiative 联合确认，形式化的 RH 命题与证明均正确。<a class="proof-ref" href="https://alpo.ge/remark.pdf">作者公告</a><a class="proof-ref" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">联合核验声明</a></p>
   <div class="proof-route">
@@ -1915,7 +1915,14 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
     <details open><summary>12 月 5 日 · 从机器证明到可读讲义</summary>
       <p>一份独立整理的短版讲义在第 40 版中，把紧凑版证明拆成 24 个单元、47 篇笔记，方便读者沿依赖关系逐段查阅。作者把它标为经程序检查、尚未经过人工同行评审的工作稿。<a class="proof-ref" href="https://nasqret.github.io/riemann-rev/writeup/index.html">讲义与版本记录</a></p>
     </details>
-    <details open><summary>12 月 8 日 · 怎样读懂一份形式化证明？</summary>
+    <details open><summary>12 月 12–16 日 · 扩展黎曼猜想的形式化命题通过机器核验</summary>
+      <p>MIT 的 Andrew Sutherland 核对了 Alpöge、匿名合作者与 Claude 的另一批成果。12 月 7 日公开了 41 条命题，12 月 12 日收到对应的证明工程。第 20 条是关于数域 Dedekind ζ 函数的扩展黎曼猜想。</p>
+      <p>核验者先用 Lean 内核检查原始工程。部分独立检查器在个别文件上停住。整理可读版时，团队调整了 12 处实现，保持每条声明不变。12 月 16 日版本的 56 个证明文件通过全部 448 项检查。核验报告将代码能否证明给定命题，与命题是否准确表达数学家的原意分开讨论。<a class="proof-ref" href="https://math.mit.edu/~drew/alpoge-anon-claude/release/">原始发布核验</a><a class="proof-ref" href="https://math.mit.edu/~drew/alpoge-anon-claude/">可读版核验与范围</a></p>
+    </details>
+    <details><summary>12 月 11–12 日 · 短证明讲义和一项有待验证的条件</summary>
+      <p>Michael Rubinstein 在 12 月 11 日修订了 61 页的短证明讲义，版本号为 1.5.15。12 月 12 日，Jimmie Adriazola 提交另一篇预印本，证明只要一组采样点上的单一平移加权和满足指定上界，就能推出经典黎曼猜想。作者报告用 Lean 核验了文中编号的结论，并把证明该上界列为后续工作。<a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/">Rubinstein 的讲义与修订记录</a> · <a href="https://arxiv.org/abs/2612.19682v1">Adriazola 预印本 v1</a></p>
+    </details>
+    <details><summary>12 月 8 日 · 怎样读懂一份形式化证明？</summary>
       <p>Zhou Ziheng、Demetri Terzopoulos 与 Ying Nian Wu 在预印本中给出两种读法。先沿七个步骤看全局，再从每一步进入对应的定理，一共 113 条。团队逐条用 Lean 重建证明，报告发现的 32 处问题涉及命名和说明，未发现影响结论的逻辑错误。</p>
       <p>可以先在路线图上找到从素数幂估计到零点的那一步，再对照下方的单侧判据。作者用模型模拟读者来测试摘要是否足以还原推导，数学读者能否顺利读懂仍需另行评估。<a class="proof-ref" href="https://josephzz.github.io/Understanding-the-Riemann-Hypothesis-Proof/">七步路线与定理索引</a><a class="proof-ref" href="https://arxiv.org/abs/2612.13303v1">解释方法与局限</a></p>
     </details>
@@ -1937,7 +1944,7 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
       <p>Alessandro Maria Masullo 在《The Music of the Primes》中尝试用迹公式处理数域上的 Hecke <i>L</i> 函数。发布者 Ravi Vakil 后来收到多处问题报告。作者保留了 11 月 20 日的原稿供查阅，表示仍需修订。这一路线有待验证。<a class="proof-ref" href="https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf">原始手稿</a><a class="proof-ref" href="https://sites.google.com/view/tmotp/home">作者更新</a><a class="proof-ref" href="https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/">Vakil 的说明</a></p>
     </details>
     <details><summary>克雷研究所现在如何标记这道题？</summary>
-      <p>截至 2026 年 12 月 10 日，克雷数学研究所把黎曼猜想列为 <span lang="en">Active</span>，尚未宣布颁奖。其规则要求成果在符合条件的渠道发表，此后至少经过两年，并获得国际数学界广泛接受。<a class="proof-ref" href="https://www.claymath.org/millennium/riemann-hypothesis/">题目状态</a><a class="proof-ref" href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">奖金规则</a></p>
+      <p>截至 2026 年 12 月 18 日，克雷数学研究所把黎曼猜想列为 <span lang="en">Active</span>，尚未宣布颁奖。其规则要求成果在符合条件的渠道发表，此后至少经过两年，并获得国际数学界广泛接受。<a class="proof-ref" href="https://www.claymath.org/millennium/riemann-hypothesis/">题目状态</a><a class="proof-ref" href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">奖金规则</a></p>
     </details>
   </div>
 </section>
@@ -2092,7 +2099,7 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif)}button,input{fon
   </script>
 </section>
 </main>
-<footer class="wrap address"><span>数学图志 · 资料核对至 <time datetime="2026-12-10">2026 年 12 月 10 日</time></span><a href="#top">回到开头 ↑</a></footer>
+<footer class="wrap address"><span>数学图志 · 资料核对至 <time datetime="2026-12-18">2026 年 12 月 18 日</time></span><a href="#top">回到开头 ↑</a></footer>
 <script>
 (() => {
   const zeroLabels = ['ρ₁ ≈ ½ + 14.134725i','ρ₂ ≈ ½ + 21.022040i','ρ₃ ≈ ½ + 25.010858i'];

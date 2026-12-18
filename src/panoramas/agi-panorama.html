@@ -133,7 +133,7 @@ footer{font-size:13.5px;color:var(--mute)}
 
 <section class="band">
 <div class="wrap">
-<span class="tab">AGI 全景图 · 截至 2026-12-13</span>
+<span class="tab">AGI 全景图 · 截至 2026-12-18</span>
 <h1>AGI 还没被公认到达，但已进入起飞早期</h1>
 <p class="lede">用 8 类公认的判断标准逐项打分：工程型标准（自主时长、AI 研发提速、对话图灵测试）已越线或临界，通用性标准（无短板、学习效率、认知全面性）还没过。下面的判定器可以换定义、换规则、换年份，自己判。</p>
 <nav class="scroll" aria-label="章节">
@@ -187,10 +187,10 @@ footer{font-size:13.5px;color:var(--mute)}
 
 <section class="band alt" id="trend">
 <div class="wrap">
-<h2>趋势数据：自主时长每 3.6 个月翻一倍</h2>
+<h2>METR 合并任务集：50% 时间视界约每 3.6 个月翻倍</h2>
 <p class="sub">METR 时间视界：AI agent 有 50% 把握独立完成的任务长度，按人类专家耗时计。纵轴为对数刻度。</p>
 <div class="stats">
-  <div class="stat"><b class="acc">≈40 小时</b><span>前沿模型 50% 时间视界（GPT-6 Astra / Opus 5.5，2026-11）<sup><a href="#S2">2</a></sup></span></div>
+  <div class="stat"><b class="acc">≈40 小时</b><span>GPT-6 Astra 的 50% 时间视界（TH1.1 + TH2，11 月 20 日公布）<sup><a href="#S44">44</a></sup></span></div>
   <div class="stat"><b>3.6 个月</b><span>倍增周期，95% CI 2.1–4.9 个月<sup><a href="#S1">1</a></sup></span></div>
   <div class="stat"><b>1.9×</b><span>Anthropic 能力进展提速，95% CI 1.5–2.8<sup><a href="#S3">3</a></sup></span></div>
   <div class="stat"><b>$1.1–1.2T</b><span>2027 年超大规模云厂商资本开支预测（2026 约 $0.8T）<sup><a href="#S27">27</a></sup><sup><a href="#S28">28</a></sup></span></div>
@@ -199,9 +199,10 @@ footer{font-size:13.5px;color:var(--mute)}
   <svg id="metr" role="img" aria-label="METR 50% 时间视界随时间变化，对数纵轴，含外推虚线"></svg>
   <div id="tip"></div>
 </div>
-<div class="legend"><span><i></i>实测（不同版本任务集混画，仅示意趋势）</span><span><i class="d"></i>按 3.6 个月倍增外推，非预测</span></div>
-<details><summary>查看数据表</summary><div class="tw"><table class="stack"><thead><tr><th>时间</th><th>模型</th><th>50% 视界</th><th>来源</th></tr></thead><tbody id="metrT"></tbody></table></div></details>
-<p class="sub" style="margin-top:12px">外推算式：从 40h 到 1 个工作月（≈167h）需 log₂(167/40) ≈ 2.06 次翻倍 × 3.6 个月 ≈ 7.4 个月 → 约 2027 年 7 月；METR 自己的朴素外推是约 2027-07 触及其 200h 测量上限。<sup><a href="#S1">1</a></sup> 注意 80% 可靠性下的视界短得多，且 METR 提醒易跑的 eval 可能高估真实能力。</p>
+<div class="legend"><span><i></i>15 个模型的点估计（TH1.1 + TH2，同一任务集）</span><span><i class="d"></i>按作者对前沿模型的拟合外推</span></div>
+<details><summary>查看 15 个模型的估计值与 95% 置信区间</summary><div class="tw"><table class="stack"><thead><tr><th>模型发布日期</th><th>模型</th><th>50% 视界（小时，95% 区间）</th><th>来源</th></tr></thead><tbody id="metrT"></tbody></table></div></details>
+<details><summary>原稿的历史参照点（各自任务集）</summary><div class="tw"><table class="stack"><thead><tr><th>原稿日期</th><th>历史记录</th><th>原值</th><th>原来源</th></tr></thead><tbody><tr><td>2023-03-15</td><td>GPT-4 时代最强模型</td><td>4 分钟</td><td><a href="#S34">34</a></td></tr><tr><td>2025-03-01</td><td>Claude 3.7 Sonnet</td><td>1 小时</td><td><a href="#S1">1</a></td></tr><tr><td>2025-08-07</td><td>GPT-5</td><td>2.28 小时</td><td><a href="#S35">35</a></td></tr><tr><td>2026-02-05</td><td>Claude Opus 4.6</td><td>12 小时</td><td><a href="#S34">34</a></td></tr><tr><td>2026-04-15</td><td>Claude Mythos Preview（早期版，CI 8.5–55.1h）</td><td>17.4 小时</td><td><a href="#S35">35</a></td></tr><tr><td>2026-11-20</td><td>GPT-6 Astra（≈40h）/ Opus 5.5（≈39h）</td><td>40 小时</td><td><a href="#S2">2</a></td></tr></tbody></table></div></details>
+<p class="sub" style="margin-top:12px">图 10 的拟合线在 2026 年 9 月 3 日为 27.4 小时，按 3.61 个月翻倍，约在 2027 年 6 月触及 167 小时。METR 对其任务上限 200 小时的外推为 2027 年 7 月。横轴为模型发布日期。<sup><a href="#S44">44</a></sup> 注意 80% 可靠性下的视界短得多，且 METR 提醒易跑的 eval 可能高估真实能力。</p>
 </div>
 </section>
 
@@ -240,7 +241,7 @@ footer{font-size:13.5px;color:var(--mute)}
 <div class="wrap">
 <h2>局限与待核实</h2>
 <ul>
-<li>2026 下半年的大部分事件来自媒体二手报道。METR 原页的逐模型数值没能直接读取，「≈40h」来自二手报道。<span class="tag">二手</span></li>
+<li>2026 下半年的大部分事件来自媒体二手报道。本页采用 METR 图 10 可下载的数据。GPT-6 Astra 的点估计约 40.3 小时，95% 区间约为 13.2 至 2645 小时，区间的上端超过实测任务长度。研究者另报 TH2 可验证子集最高约 27 小时。<sup><a href="#S44">44</a></sup></li>
 <li>METR 不同版本任务集（TH1.0 / TH1.1 / TH2）的数值画在同一张图上，只能示意趋势；按 METR 的说法，同一模型在更难的 TH2 上视界更短。</li>
 <li>判定器中的「部分 / 达到」以及 2027、2028 情景都是本页的推断，不是任何机构的官方判定。打分规则：达到 = 1，部分 = 0.5，未达到 = 0。</li>
 <li>ARC-AGI-3 的分数口径不一致：OpenAI 自报 99.9%；ARC Prize 复核 GPT-6.2 Astra 基础模型为 56%，加 adapter 为 100%。</li>
@@ -257,7 +258,7 @@ footer{font-size:13.5px;color:var(--mute)}
 <h2>Sources</h2>
 <p class="sub">类型：官方 / 独立第三方 / 论文 / 媒体 / 二手 / 社区 / 训练知识。官方来源多数有利益相关。</p>
 <ol class="src" id="srcList"></ol>
-<footer style="margin-top:24px">截至 2026-12-13 整理。判定器的选择和你的改判都保存在本机浏览器里。</footer>
+<footer style="margin-top:24px">截至 2026-12-18 整理。判定器的选择和你的改判都保存在本机浏览器里。</footer>
 </div>
 </section>
 
@@ -300,8 +301,8 @@ const C=[
   rule:'AI agent 有 50% 把握独立完成的任务长度，按人类专家耗时计。',
   th:'≥ 1 个工作月（≈167 小时）。这是常用的代理阈值（推断），大致对应「能替代一名远程员工」。',
   s:{now:'p',y27:'m',y28:'m'},
-  ev:'2026-11-20：GPT-6 Astra 约 40h，Claude Opus 5.5 约 39h，半年前约 16h；倍增周期约 3.6 个月。METR 也指出，在缺少快速反馈的研究判断上，模型仍明显落后于人。',
-  src:['S2','S1'],
+  ev:'2026-11-20：GPT-6 Astra 约 40h，Claude Opus 5.5 约 39h；6 月发布的 Fable 5 约 15.6h；倍增周期约 3.6 个月。METR 也指出，在缺少快速反馈的研究判断上，模型仍明显落后于人。',
+  src:['S44','S1'],
   f27:'按 3.6 个月倍增外推，约 2027 年中达到 1 个工作月。',
   f28:'外推进入月级以上；METR 的任务上限约 200h，测量方法本身需要更新。',fc:'中'},
  {n:'⑥',short:'研发提速',name:'AI 研发自动化（RSP 阈值）',who:'Anthropic RSP · METR 独立评估',
@@ -378,6 +379,8 @@ S39:['Forecasting AI Futures：Insights from prediction markets and Metaculus','
 S40:['Cloud Security Alliance：Inside the great sandbox escape','https://cloudsecurityalliance.org/blog/2026/07/28/openai-and-hugging-face-security-incident-inside-the-great-sandbox-escape','2026-07-28','独立第三方'],
 S41:['Morris et al.：Levels of AGI（arXiv 2311.02462）','https://arxiv.org/abs/2311.02462','2023-11','训练知识'],
 S42:['Jones & Bergen：Large Language Models Pass the Turing Test（arXiv 2503.23674）','https://arxiv.org/abs/2503.23674','2025-03','训练知识'],
+S45:['OpenAI：GPT-6.3 Astra 发布与工程、多模态任务演示','https://openai.com/index/introducing-gpt-6-3-astra/','2026-12-11','厂商发布'],
+S44:['METR 季度报告图 10：逐模型估计、置信区间与前沿拟合参数','https://metr.org/assets/images/q4-2026-capability-update/cad6b5d98261f80c.json','2026-11-20','独立第三方'],
 S43:['CyberScoop：Google says Russian-speaking hackers ran the first fully automated AI cyberattack','https://cyberscoop.com/google-fully-automated-ai-cyberattack/','2026-11-16','媒体']
 };
 const fn=ids=>ids.map(id=>`<sup><a href="#${id}">${id.slice(1)}</a></sup>`).join('');
@@ -400,20 +403,30 @@ const EV=[
  ['2026-11','eval','METR：Anthropic AI 研发提速约 1.9×','首个基于实验室内部数据的独立加速评估。',['S3'],'独立第三方'],
  ['2026-11','forecast','AI Futures Project：超人 AI 研究员预计在 2027 年','6 位预测者的中位数在 2027 年 5–11 月，前提是不刻意放缓。',['S25'],'二手'],
  ['2026-11','safety','Google：首次观测到无人参与的全自动 AI 网络攻击','从发现漏洞到利用漏洞全程由 AI 完成。',['S43','S20'],'媒体'],
- ['2026-11','eval','METR Q4：前沿视界约 40 小时','倍增周期约 3.6 个月；研究判断仍是短板。',['S1','S2'],'独立第三方'],
+ ['2026-11','eval','METR Q4：前沿视界约 40 小时','倍增周期约 3.6 个月；研究判断仍是短板。',['S1','S44'],'独立第三方'],
  ['2026-12','eval','ARC Prize 2026 结果公布','Kaggle 受限赛 ARC-AGI-3 冠军 72.56%；大奖未被领取；ARC-AGI-4 定于 2027 Q1。',['S6'],'独立第三方'],
+ ['2026-12','model','GPT-6.3 Astra 增加原生音视频理解','发布演示用球拍触球声及球员动作重建网球轨迹。METR 本页 11 月报告评测的是较早版本，不能据此给新版本填写时间视界。',['S45','S44'],'厂商发布'],
  ['2026-12','forecast','Legg：2028 年前实现 minimal AGI 的概率 70%','11 月刚调到 65%，12-09 再调高。',['S10'],'二手'],
  ['2026-12','forecast','Anthropic：2028 年底「远超最强人类」的概率过半','前提是不采取放缓措施；作者提醒智能不等于 GDP。',['S4'],'官方']
 ];
 const KIND={all:'全部',model:'模型',eval:'评测',safety:'安全',policy:'政策',forecast:'预测'};
 
 const METR=[
- ['2023-03-15',4/60,'GPT-4 时代最强模型','S34'],
- ['2025-03-01',1,'Claude 3.7 Sonnet','S1'],
- ['2025-08-07',2.28,'GPT-5','S35'],
- ['2026-02-05',12,'Claude Opus 4.6','S34'],
- ['2026-04-15',17.4,'Claude Mythos Preview（早期版，CI 8.5–55.1h）','S35'],
- ['2026-11-20',40,'GPT-6 Astra（≈40h）/ Opus 5.5（≈39h）','S2']
+ ["2024-05-13", 0.12, "GPT-4o", "S44", 0.06, 0.23],
+ ["2024-12-05", 0.59, "o1", "S44", 0.26, 1.1],
+ ["2025-08-07", 3.01, "GPT-5", "S44", 1.63, 5.57],
+ ["2025-11-24", 4.59, "Claude Opus 4.5", "S44", 2.41, 8.52],
+ ["2026-02-05", 6.4, "Claude Opus 4.6", "S44", 3.22, 12.16],
+ ["2026-03-05", 5.94, "GPT-5.4", "S44", 3.32, 9.87],
+ ["2026-04-16", 8.38, "Claude Opus 4.7", "S44", 4.3, 15.63],
+ ["2026-04-23", 11.07, "GPT-5.5", "S44", 6.1, 18.61],
+ ["2026-05-28", 11.84, "Claude Opus 4.8", "S44", 6.12, 21.14],
+ ["2026-06-09", 15.58, "Claude Fable 5", "S44", 8.91, 32.32],
+ ["2026-07-09", 11.94, "GPT-5.6 Sol", "S44", 6.56, 20.65],
+ ["2026-07-24", 19.91, "Claude Opus 5", "S44", 9.45, 86.25],
+ ["2026-09-01", 30.21, "Claude Fable 5.1", "S44", 11.98, 307.73],
+ ["2026-09-03", 40.27, "GPT-6 Astra", "S44", 13.19, 2645.02],
+ ["2026-09-22", 38.96, "Claude Opus 5.5", "S44", 11.91, 1252.94]
 ];
 
 const SIG=[
@@ -557,7 +570,7 @@ drawTL();
 
 /* METR chart */
 const svg=$('#metr'),tip=$('#tip');
-$('#metrT').innerHTML=METR.map(r=>`<tr><td>${r[0].slice(0,7)}</td><td>${r[2]}</td><td>${r[1]<1?Math.round(r[1]*60)+' 分钟':r[1]+' 小时'}</td><td>${fn([r[3]])}</td></tr>`).join('');
+$('#metrT').innerHTML=METR.map(r=>`<tr><td>${r[0]}</td><td>${r[2]}</td><td>${r[1]}（${r[4]}–${r[5]}）</td><td>${fn([r[3]])}</td></tr>`).join('');
 function drawMetr(){
  const W=svg.clientWidth||700,H=360,m={l:62,r:14,t:16,b:30};
  const t0=Date.parse('2023-01-01'),t1=Date.parse('2027-12-31'),y0=Math.log10(.05),y1=Math.log10(400);
@@ -568,13 +581,13 @@ function drawMetr(){
  [[8,'1 工作日'],[40,'1 工作周'],[167,'1 工作月 ≈167h']].forEach(([v,l])=>{h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--mute)" stroke-dasharray="2 4"/><text x="${m.l+6}" y="${Y(v)-5}" style="fill:var(--ink)">${l}</text>`});
  const pts=METR.map(r=>[X(Date.parse(r[0])),Y(r[1])]);
  h+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--slate)" stroke-width="2"/>`;
- const last=METR[METR.length-1],tl=Date.parse(last[0]),dbl=3.61*30.44*864e5;
- const proj=[];for(let k=0;k<=2.4;k+=.1)proj.push([X(tl+k*dbl),Y(last[1]*2**k)]);
+ const tl=Date.parse('2026-09-03'),fitHours=1643.2/60,dbl=3.61275*30.44*864e5;
+ const proj=[];for(let k=0;k<=3;k+=.1)proj.push([X(tl+k*dbl),Y(fitHours*2**k)]);
  h+=`<polyline points="${proj.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"/>`;
- const tm=tl+Math.log2(167/40)*dbl;
- h+=`<circle cx="${X(tm)}" cy="${Y(167)}" r="5" fill="var(--red)"/><text x="${X(tm)-8}" y="${Y(167)+18}" text-anchor="end" style="fill:var(--red);font-weight:600">≈2027-07</text>`;
+ const tm=tl+Math.log2(167/fitHours)*dbl;
+ h+=`<circle cx="${X(tm)}" cy="${Y(167)}" r="5" fill="var(--red)"/><text x="${X(tm)-8}" y="${Y(167)+18}" text-anchor="end" style="fill:var(--red);font-weight:600">≈2027-06</text>`;
  pts.forEach((p,i)=>{h+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--slate)" stroke="var(--bg)" stroke-width="2"/><circle class="hit" data-i="${i}" cx="${p[0]}" cy="${p[1]}" r="16" fill="transparent"/>`});
- const lp=pts[pts.length-1];
+ const lp=pts[METR.findIndex(r=>r[2]==='GPT-6 Astra')];
  h+=`<text x="${lp[0]-10}" y="${lp[1]-10}" text-anchor="end" style="fill:var(--ink);font-weight:600">≈40h</text>`;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
  svg.querySelectorAll('.hit').forEach(c=>{

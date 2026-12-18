@@ -2709,7 +2709,7 @@
           </div>
           <div class="pair-foot">
             <a class="plainlink" id="apiLink" href="#api">分享这组 API 对照 ↗</a
-            ><span>Exa 和 Perplexity 接口更新于 2026.12.11</span>
+            ><span>搜索基准与接口更新于 2026.12.18</span>
           </div>
           <p class="aside-note">
             收录原图的 22 款产品，并补入博查、智谱、Exa、Tavily
@@ -3629,7 +3629,7 @@
           <div id="sourceList" class="source-list"></div>
         </section>
         <footer class="end">
-          <span>中美搜索产品评测全景图 · 更新于 2026.12.11</span><a href="#top">回到开头 ↑</a>
+          <span>中美搜索产品评测全景图 · 更新于 2026.12.18</span><a href="#top">回到开头 ↑</a>
         </footer>
       </div>
     </main>
@@ -4318,6 +4318,45 @@
           }
         ],
         "benchmarks": [
+          {
+            "id": "needle",
+            "name": "NEEDLE",
+            "year": "2026.12",
+            "task": "实时搜索接口比较",
+            "method": "同一轮向各接口提交相同查询，按搜索结果中的排名、标题和摘要评分。每个接口的摘要预算相同。",
+            "metric": "相对汇集所有引擎结果后的参考上限得分，并报告过去七天成功请求的 p50 和 p95 时延。",
+            "limit": "由参评厂商 Keenable 运营。模型判分与人工判分的一致性尚待系统审计。",
+            "url": "https://keenableai.github.io/needle/results/",
+            "title": "NEEDLE · Keenable 的开放结果与方法",
+            "kind": "公开基准",
+            "dataset": "截至 12 月 17 日 21:26 UTC 的七日窗口，比较 28 个接口，覆盖学术、新闻、金融、长尾和法律查询。",
+            "judge": "学术和法律检查是否命中已知来源。新闻和长尾题由看不到引擎名称的模型判断。金融题核对登记或披露答案，文本未命中时再用模型检查。",
+            "result": "新闻有 154 轮，其他四类各 13–14 轮。样本量与查询刷新频率随领域而变。",
+            "metrics": "失败归因于搜索引擎时记零，归因于测试账户额度时从均值剔除。该规则影响对低价套餐的解释。",
+            "table": {
+              "headers": [
+                "查询类型",
+                "七天内运行轮数"
+              ],
+              "rows": [
+                [
+                  "新闻",
+                  "154"
+                ],
+                [
+                  "学术 / 法律",
+                  "各 14"
+                ],
+                [
+                  "金融 / 长尾",
+                  "各 13"
+                ]
+              ],
+              "caption": "作者结果页，七日窗口截至 2026-12-17 21:26 UTC。滚动页面随新一轮实验更新。"
+            },
+            "primary": "https://keenableai.github.io/needle/results/",
+            "datalink": "https://doi.org/10.5281/zenodo.22095155"
+          },
           {
             "id": "trec",
             "name": "TREC DL 2019",
@@ -6269,9 +6308,9 @@
             "launchDate": "2022-12-07",
             "launchEvent": "Perplexity Ask 上线。创始人回顾，初版把 GPT-3.5 和 Bing 检索连接起来回答问题。",
             "launchUrl": "https://stripe.com/sessions/2024/a-blueprint-for-ai-acceleration",
-            "updateDate": "2026-12-10",
-            "updateEvent": "Perplexity 为 Agent API 增加浏览器工具，可在网页中点击、填表、截图和下载文件。操作记录可在返回结果中逐条检查。日期取自官方更新日志的 RSS 发布时间。",
-            "updateUrl": "https://docs.perplexity.ai/docs/agent-api/tools/browser",
+            "updateDate": "2026-12-16",
+            "updateEvent": "Orchestrator API 结束两款 Flash 模型的零价期。每百万输入 / 输出 token，DeepSeek V4.1 Flash 为 0.30 / 1.20 美元，GLM 5.3 Flash 为 0.15 / 0.50 美元。12 月 10 日新增的 Agent API 浏览器工具另按容器时长计费。",
+            "updateUrl": "https://docs.perplexity.ai/docs/getting-started/pricing",
             "updateExtraUrl": "https://docs.perplexity.ai/docs/resources/changelog/rss.xml",
             "updateKind": "API",
             "originType": "自建网页索引",
@@ -7710,7 +7749,7 @@
           const from = Date.UTC(y, (m || 1) - 1, d || 1);
           return [from, d ? from : m ? Date.UTC(y, m, 0) : Date.UTC(y, 11, 31)];
         }
-        const histEnd = Date.UTC(2026, 11, 11);
+        const histEnd = Date.UTC(2026, 11, 18);
         function drawHistory(rows) {
           const recent = get("histZoom").value === "recent";
           const start = Date.UTC(recent ? 2025 : 1994, 0, 1);
@@ -7829,7 +7868,7 @@
           ],
           pricing: [
             "个人端与开发者价格",
-            "2026-12-10 核对各项价格，12 月 11 日复核 Exa 和 Perplexity。价格按原地区、币种、套餐与计量单位列示。一次提问可能发起多次检索，生成、阅读或推理 token 也可能单独收费。商务定价与未公开价格保留原样。",
+            "2026-12-10 核对各项价格，12 月 11 日复核 Exa 和浏览器费率，12 月 16 日的 Perplexity 公告另见产品卡。价格按原地区、币种、套餐与计量单位列示。一次提问可能发起多次检索，生成、阅读或推理 token 也可能单独收费。商务定价与未公开价格保留原样。",
           ],
         };
         const marketQuery = new URLSearchParams(location.search);
@@ -8236,7 +8275,7 @@
                 sourceAnchor("https://gs.statcounter.com/faq", "Statcounter Global Stats · 方法") +
                 " · " +
                 sourceAnchor("https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 3.0") +
-                "。按 2026 年 12 月 10 日下载的月度 CSV 重绘。各市场列出份额最高的至多七个具名来源，条形全长为 100%。发布后 45 天内可能修订，首页读数与导出数据可能有差异。";
+                "。12 月 18 日复核了 8 份月度 CSV，最新完整月为 11 月。各市场列出份额最高的至多七个具名来源，条形全长为 100%。发布后 45 天内可能修订，首页读数与导出数据可能有差异。";
             } else audiencePanels();
             updateShare();
           }

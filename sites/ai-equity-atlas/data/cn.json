@@ -1,30 +1,30 @@
 {
  "market": "CN",
- "asOf": "2026-12-11",
- "methodology": "11 月 20 日以上海、深圳、北京交易所 5,579 只在册人民币普通股为底表，筛查主营业务、26 个直接相关板块、21 个配套板块及具名公司资料。12 月 11 日按交易所名录核对沪市 681 个、深市 1,103 个代码和简称，并用巨潮资讯披露代码表核对北交所 84 个样本。北交所完整名录、公司档案和板块关系沿用上期记录。另按中证 12 月 10 日、国证 11 月 30 日的成分复核 20 个主题指数，按 12 月 9 日 BOTZ 与 11 日 HUMN 的披露复核两只机器人基金的沪深持仓。板块包括研发、合作、参股及采购关系，配套板块样本须有 AI 关键词或独立业务证据。 另按 Global X 香港 12 月 9 日披露的逐日持仓，补充旗下港股 ETF 与已有沪深样本的持仓关系。",
+ "asOf": "2026-12-18",
+ "methodology": "11 月 20 日以上海、深圳、北京交易所 5,579 只在册人民币普通股为底表，筛查主营业务、26 个直接相关板块、21 个配套板块及具名公司资料。12 月 18 日按交易所名录核对沪市 681 个、深市 1,103 个代码和简称，并用巨潮资讯披露代码表核对北交所 84 个样本。北交所完整名录、公司档案和板块关系沿用上期记录。另按中证 12 月 17 日、国证 11 月 30 日完整样本与 12 月 14 日生效的调样名单复核 20 个主题指数，按 12 月 16 日 BOTZ 与 18 日 HUMN 的披露复核两只机器人基金的沪深持仓。板块包括研发、合作、参股及采购关系，配套板块样本须有 AI 关键词或独立业务证据。 另按 Global X 香港 12 月 16 日披露的逐日持仓，补充旗下港股 ETF 与已有沪深样本的持仓关系。",
  "sources": [
   {
    "id": "cn-list-sh",
    "kind": "exchange",
    "title": "上海证券交易所 · 股票列表",
    "url": "https://www.sse.com.cn/assortment/stock/list/share/",
-   "scope": "12 月 11 日读取交易所股票名录，2,317 个代码符合本页普通股规则，其中 681 个来自已收录样本。用于核对代码及证券简称。",
-   "asOf": "2026-12-11"
+   "scope": "12 月 18 日读取交易所股票名录，2,317 个代码符合本页普通股规则，其中 681 个来自已收录样本。按代码和证券简称复核，除权除息标记另行处理。",
+   "asOf": "2026-12-18"
   },
   {
    "id": "cn-list-sz",
    "kind": "exchange",
    "title": "深圳证券交易所 · 股票列表",
    "url": "https://www.szse.cn/market/product/stock/list/index.html",
-   "scope": "12 月 11 日读取交易所股票名录，2,906 个代码符合本页普通股规则，其中 1,103 个来自已收录样本。用于核对代码及证券简称。",
-   "asOf": "2026-12-11"
+   "scope": "12 月 18 日读取交易所股票名录，2,905 个代码符合本页普通股规则，其中 1,103 个来自已收录样本。按代码和证券简称复核，除权除息标记另行处理。",
+   "asOf": "2026-12-18"
   },
   {
    "id": "cn-list-bj",
    "kind": "exchange",
    "title": "北京证券交易所 · 股票列表",
    "url": "https://www.bse.cn/nq/listedcompany.html",
-   "scope": "11 月 20 日北交所名录有 356 只证券符合本页普通股规则。12 月 11 日名录接口返回 HTTP 403，当日另使用巨潮资讯披露代码表核对 84 只已收录样本的代码与简称。",
+   "scope": "11 月 20 日北交所名录有 356 只证券符合本页普通股规则。12 月 18 日名录接口返回 HTTP 403，当日另使用巨潮资讯披露代码表核对 84 只已收录样本的代码与简称。",
    "asOf": "2026-11-20"
   },
   {
@@ -32,8 +32,8 @@
    "kind": "other",
    "title": "巨潮资讯 · 信息披露证券代码与简称",
    "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
-   "asOf": "2026-12-11",
-   "scope": "12 月 11 日读取信息披露证券代码表，共 6,271 条，其中 362 条为 920 开头的 A 股。逐笔核对本页 84 个北交所样本，代码及简称均相符。北交所全市场名录沿用 11 月 20 日底表。"
+   "asOf": "2026-12-18",
+   "scope": "12 月 18 日读取信息披露证券代码表，共 6,273 条，其中 363 条为 920 开头的 A 股。逐笔核对本页 84 个北交所样本的代码和简称。北交所全市场名录沿用 11 月 20 日底表。"
   },
   {
    "id": "cn-profiles",
@@ -425,7 +425,7 @@
    "title": "中证人工智能主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930713cons.xls",
    "scope": "指数代码 930713，完整样本 50 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-931071",
@@ -433,7 +433,7 @@
    "title": "中证人工智能产业指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931071cons.xls",
    "scope": "指数代码 931071，完整样本 50 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-931441",
@@ -441,7 +441,7 @@
    "title": "中证人工智能50指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931441cons.xls",
    "scope": "指数代码 931441，完整样本 50 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-931487",
@@ -449,7 +449,7 @@
    "title": "中证沪港深人工智能50指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931487cons.xls",
    "scope": "指数代码 931487，完整样本 50 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-931688",
@@ -457,7 +457,7 @@
    "title": "中证算力基础设施主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931688cons.xls",
    "scope": "指数代码 931688，完整样本 50 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-932359",
@@ -465,15 +465,15 @@
    "title": "中证国新国企人工智能主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932359cons.xls",
    "scope": "指数代码 932359，完整样本 40 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-932383",
    "kind": "index",
    "title": "中证沪深港算力主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932383cons.xls",
-   "scope": "指数代码 932383，完整样本 58 只。",
-   "asOf": "2026-12-10"
+   "scope": "指数代码 932383，完整样本 59 只。",
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-932438",
@@ -481,7 +481,7 @@
    "title": "中证科创创业机器人指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932438cons.xls",
    "scope": "指数代码 932438，完整样本 40 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-932456",
@@ -489,7 +489,7 @@
    "title": "中证科创创业人工智能指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
    "scope": "指数代码 932456，完整样本 50 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-932579",
@@ -497,7 +497,7 @@
    "title": "中证科创创业人工智能应用臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932579cons.xls",
    "scope": "指数代码 932579，完整样本 50 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-932610",
@@ -505,7 +505,7 @@
    "title": "中证人工智能应用软件臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932610cons.xls",
    "scope": "指数代码 932610，完整样本 50 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-932636",
@@ -513,23 +513,23 @@
    "title": "中证人工智能应用臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932636cons.xls",
    "scope": "指数代码 932636，完整样本 50 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-932644",
    "kind": "index",
    "title": "中证科创创业人工智能应用软件臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932644cons.xls",
-   "scope": "指数代码 932644，完整样本 49 只。",
-   "asOf": "2026-12-10"
+   "scope": "指数代码 932644，完整样本 50 只。",
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-932737",
    "kind": "index",
    "title": "中证中银沪深港人工智能产业指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932737cons.xls",
-   "scope": "指数代码 932737，完整样本 314 只。689009 为存托凭证，未计入 A 股普通股底表。",
-   "asOf": "2026-12-10"
+   "scope": "指数代码 932737，完整样本 319 只。689009 为存托凭证，未计入 A 股普通股底表。",
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-950180",
@@ -537,7 +537,7 @@
    "title": "上证科创板人工智能指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
    "scope": "指数代码 950180，完整样本 30 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-950398",
@@ -545,55 +545,55 @@
    "title": "上证科创板人工智能应用臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950398cons.xls",
    "scope": "指数代码 950398，完整样本 30 只。",
-   "asOf": "2026-12-10"
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-csi-H30590",
    "kind": "index",
    "title": "中证机器人指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-   "scope": "指数代码 H30590，完整样本 64 只。",
-   "asOf": "2026-12-10"
+   "scope": "指数代码 H30590，完整样本 63 只。",
+   "asOf": "2026-12-17"
   },
   {
    "id": "cn-cni-970070",
    "kind": "index",
    "title": "创业板人工智能指数 · 月末样本",
-   "url": "https://www.cnindex.com.cn/sample-detail/download-history?indexcode=970070",
-   "scope": "当期样本 50 只，取国证文件中最近一个完整报告日。",
-   "asOf": "2026-11-30"
+   "url": "https://www.cnindex.com.cn/zh_information/data_resource/tymd/202612/P020261210649880087900.xlsx",
+   "scope": "11 月 30 日月末成分合并 12 月 14 日定期调整，调入、调出各 5 只，共 50 只样本。",
+   "asOf": "2026-12-14"
   },
   {
    "id": "cn-cni-970083",
    "kind": "index",
    "title": "创业板算力基础设施指数 · 月末样本",
-   "url": "https://www.cnindex.com.cn/sample-detail/download-history?indexcode=970083",
-   "scope": "当期样本 50 只，取国证文件中最近一个完整报告日。",
-   "asOf": "2026-11-30"
+   "url": "https://www.cnindex.com.cn/zh_information/data_resource/tymd/202612/P020261210649880087900.xlsx",
+   "scope": "11 月 30 日月末成分合并 12 月 14 日定期调整，调入、调出各 4 只，共 50 只样本。",
+   "asOf": "2026-12-14"
   },
   {
    "id": "cn-cni-980022",
    "kind": "index",
    "title": "国证机器人产业指数 · 月末样本",
-   "url": "https://www.cnindex.com.cn/sample-detail/download-history?indexcode=980022",
-   "scope": "当期样本 50 只，取国证文件中最近一个完整报告日。",
-   "asOf": "2026-11-30"
+   "url": "https://www.cnindex.com.cn/zh_information/data_resource/tymd/202611/P020261127670273216366.xlsx",
+   "scope": "11 月 30 日月末成分合并 12 月 14 日定期调整，调入、调出各 3 只，共 50 只样本。",
+   "asOf": "2026-12-14"
   },
   {
    "id": "cn-fund-botz",
    "kind": "fund",
    "title": "Global X BOTZ · 机器人主题持仓",
-   "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261209.csv",
-   "scope": "读取基金披露的全部持仓，按基金账户和沪深股票代码匹配到 14 只 A 股。基金配置是主题性关联依据。",
-   "asOf": "2026-12-09"
+   "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261216.csv",
+   "scope": "按基金披露日期和账户提取14个沪深 A 股代码。",
+   "asOf": "2026-12-16"
   },
   {
    "id": "cn-fund-humn",
    "kind": "fund",
    "title": "Roundhill HUMN · 机器人主题持仓",
-   "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12102026.csv",
-   "scope": "读取基金披露的全部持仓，按基金账户和沪深股票代码匹配到 7 只 A 股。基金配置是主题性关联依据。",
-   "asOf": "2026-12-11"
+   "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12172026.csv",
+   "scope": "按基金披露日期和账户提取7个沪深 A 股代码。发行方于美东 12 月 17 日晚间公布，文件内部标为 12 月 18 日，当时美股 12 月 18 日交易尚未开盘。",
+   "asOf": "2026-12-18"
   },
   {
    "id": "cn-co-000977",
@@ -792,64 +792,80 @@
    "kind": "fund",
    "title": "Global X 中国机器人及人工智能 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/global-x-china-robotics-ai-etf/#Holdings",
-   "asOf": "2026-12-09",
-   "scope": "管理人逐日披露的 38 行证券持仓，按交易场所及代码去重后在本市场已有样本中匹配 15 个证券代码。"
+   "asOf": "2026-12-16",
+   "scope": "管理人文件共 38 行证券持仓，按市场和证券代码与本市场已收录样本匹配 15 只。"
   },
   {
    "id": "cn-gxhk-02826",
    "kind": "fund",
    "title": "Global X 中国云计算 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/china-cloud-computing-etf/#Holdings",
-   "asOf": "2026-12-09",
-   "scope": "管理人逐日披露的 49 行证券持仓，按交易场所及代码去重后在本市场已有样本中匹配 19 个证券代码。"
+   "asOf": "2026-12-16",
+   "scope": "管理人文件共 49 行证券持仓，按市场和证券代码与本市场已收录样本匹配 19 只。"
   },
   {
    "id": "cn-gxhk-03119",
    "kind": "fund",
    "title": "Global X 亚洲半导体 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/asia-semiconductor-etf/#Holdings",
-   "asOf": "2026-12-09",
-   "scope": "管理人逐日披露的 42 行证券持仓，按交易场所及代码去重后在本市场已有样本中匹配 11 个证券代码。"
+   "asOf": "2026-12-16",
+   "scope": "管理人文件共 42 行证券持仓，按市场和证券代码与本市场已收录样本匹配 11 只。"
   },
   {
    "id": "cn-gxhk-03191",
    "kind": "fund",
    "title": "Global X 中国半导体 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/global-x-china-semiconductor-etf/#Holdings",
-   "asOf": "2026-12-09",
-   "scope": "管理人逐日披露的 35 行证券持仓，按交易场所及代码去重后在本市场已有样本中匹配 19 个证券代码。"
+   "asOf": "2026-12-16",
+   "scope": "管理人文件共 35 行证券持仓，按市场和证券代码与本市场已收录样本匹配 19 只。"
   },
   {
    "id": "cn-gxhk-03401",
    "kind": "fund",
    "title": "Global X AI 基础设施 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/global-x-ai-infrastructure-etf/#Holdings",
-   "asOf": "2026-12-09",
-   "scope": "管理人逐日披露的 30 行证券持仓，按交易场所及代码去重后在本市场已有样本中匹配 1 个证券代码。"
+   "asOf": "2026-12-16",
+   "scope": "管理人文件共 31 行证券持仓，按市场和证券代码与本市场已收录样本匹配 1 只。其中认购权一行未标交易代码。"
   },
   {
    "id": "cn-gxhk-03448",
    "kind": "fund",
    "title": "Global X 中国核心科技 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/china-core-tech-etf/#Holdings",
-   "asOf": "2026-12-09",
-   "scope": "管理人逐日披露的 31 行证券持仓，按交易场所及代码去重后在本市场已有样本中匹配 14 个证券代码。"
+   "asOf": "2026-12-16",
+   "scope": "管理人文件共 31 行证券持仓，按市场和证券代码与本市场已收录样本匹配 14 只。"
   },
   {
    "id": "cn-gxhk-03006",
    "kind": "fund",
    "title": "Global X 人工智能与创新科技主动型 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/ai-and-innovative-technology-active-etf/#Holdings",
-   "asOf": "2026-12-09",
-   "scope": "管理人逐日披露的 28 行证券持仓，按交易场所及代码去重后在本市场已有样本中匹配 0 个证券代码。"
+   "asOf": "2026-12-16",
+   "scope": "管理人文件共 28 行证券持仓，按市场和证券代码与本市场已收录样本匹配 0 只。"
   },
   {
    "id": "cn-gxhk-03139",
    "kind": "fund",
    "title": "Global X 电动车及人形机器人主动型 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/ev-and-humanoid-robot-active-etf/#Holdings",
-   "asOf": "2026-12-09",
-   "scope": "管理人逐日披露的 28 行证券持仓，按交易场所及代码去重后在本市场已有样本中匹配 2 个证券代码。"
+   "asOf": "2026-12-16",
+   "scope": "管理人文件共 28 行证券持仓，按市场和证券代码与本市场已收录样本匹配 2 只。"
+  },
+  {
+   "id": "cn-index-review-202612-sz",
+   "kind": "index",
+   "title": "深证系列指数 · 12 月 14 日定期调整",
+   "url": "https://www.cnindex.com.cn/zh_information/data_resource/tymd/202612/P020261210649880087900.xlsx",
+   "asOf": "2026-12-14",
+   "scope": "与国证 11 月 30 日历史样本表交叉核对，全页八只相关指数已计入当期调入与调出。"
+  },
+  {
+   "id": "cn-index-review-202612-cni",
+   "kind": "index",
+   "title": "国证系列指数 · 12 月 14 日定期调整",
+   "url": "https://www.cnindex.com.cn/zh_information/data_resource/tymd/202611/P020261127670273216366.xlsx",
+   "asOf": "2026-12-14",
+   "scope": "与国证 11 月 30 日历史样本表交叉核对，全页八只相关指数已计入当期调入与调出。"
   }
  ],
  "companies": [
@@ -1105,7 +1121,8 @@
     "cn-bk0860",
     "cn-bk0922",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-931071"
    ],
    "aliases": [
     "中兴通讯股份有限公司",
@@ -1935,7 +1952,8 @@
     "cn-bk0800",
     "cn-bk1135",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-931071"
    ],
    "aliases": [
     "视觉(中国)文化发展股份有限公司",
@@ -3015,7 +3033,8 @@
     "cn-bk1136",
     "cn-bk1128",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932383"
    ],
    "aliases": [
     "汇绿生态科技集团股份有限公司",
@@ -3163,7 +3182,6 @@
    ],
    "detail": "「人形机器人」板块引用的2026 年资料涉及量产、供货或规模应用。公司档案所列行业为金属制品。",
    "sources": [
-    "cn-csi-H30590",
     "cn-bk1184",
     "cn-bk1090",
     "cn-bk1145",
@@ -4139,8 +4157,6 @@
    ],
    "detail": "「智算中心（AIDC）」板块引用的2026 年资料涉及拟议项目或研发计划。公司档案所列行业为IT服务。",
    "sources": [
-    "cn-csi-930713",
-    "cn-csi-931071",
     "cn-csi-932610",
     "cn-csi-932636",
     "cn-csi-932737",
@@ -4566,7 +4582,6 @@
    "detail": "「液冷服务器」板块引用的2026 年资料涉及供应链配套。公司档案所列行业为消费电子零部件及组装。",
    "sources": [
     "cn-csi-931071",
-    "cn-csi-932636",
     "cn-csi-932737",
     "cn-csi-H30590",
     "cn-cni-980022",
@@ -4649,8 +4664,6 @@
    ],
    "detail": "「智算中心（AIDC）」板块引用的2026 年资料涉及供应链配套，提及服务器。公司档案所列行业为其他计算机设备。",
    "sources": [
-    "cn-csi-930713",
-    "cn-csi-931071",
     "cn-csi-932359",
     "cn-csi-932636",
     "cn-csi-932737",
@@ -5542,7 +5555,8 @@
     "cn-csi-932737",
     "cn-bk1178",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-931071"
    ],
    "aliases": [
     "歌尔股份有限公司",
@@ -6331,7 +6345,6 @@
    "detail": "科华数据为智算中心提供 UPS、直流供电柜及液冷 CDU，也运营自建智算中心。",
    "sources": [
     "cn-co-002335",
-    "cn-csi-930713",
     "cn-csi-932636",
     "cn-csi-932737",
     "cn-bk1138",
@@ -6568,7 +6581,8 @@
     "cn-bk1126",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-931071"
    ],
    "aliases": [
     "天娱数字科技集团股份有限公司",
@@ -7028,8 +7042,6 @@
    ],
    "detail": "「DeepSeek概念」板块引用的2025 年资料涉及对现有模型或平台的接入适配。公司档案所列行业为家电零部件。",
    "sources": [
-    "cn-csi-930713",
-    "cn-csi-931441",
     "cn-csi-932636",
     "cn-csi-932737",
     "cn-bk1188",
@@ -7166,7 +7178,8 @@
     "cn-bk1629",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-931071"
    ],
    "aliases": [
     "广联达科技股份有限公司",
@@ -7572,7 +7585,6 @@
    "sources": [
     "cn-csi-932359",
     "cn-csi-932610",
-    "cn-csi-932636",
     "cn-csi-932737",
     "cn-bk1188",
     "cn-bk1794",
@@ -7580,7 +7592,9 @@
     "cn-bk0800",
     "cn-bk1135",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-931071",
+    "cn-csi-931441"
    ],
    "aliases": [
     "启明星辰信息技术集团股份有限公司",
@@ -8303,8 +8317,6 @@
    "detail": "「AI视频」板块引用的2026 年资料涉及产品或服务。公司档案所列行业为游戏。",
    "sources": [
     "cn-csi-930713",
-    "cn-csi-931071",
-    "cn-csi-931441",
     "cn-bk1761",
     "cn-bk1629",
     "cn-bk1182",
@@ -8698,7 +8710,10 @@
     "cn-bk1090",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-930713",
+    "cn-csi-931071",
+    "cn-csi-932636"
    ],
    "aliases": [
     "广东领益智造股份有限公司",
@@ -10945,7 +10960,6 @@
    ],
    "detail": "「算力概念」板块引用的2024 年资料涉及产品或服务，提及智算中心。公司档案所列行业为其他计算机设备。",
    "sources": [
-    "cn-csi-932359",
     "cn-bk1134",
     "cn-bk1629",
     "cn-bk1188",
@@ -12215,7 +12229,6 @@
    ],
    "detail": "「AI智能体」板块引用的2024 年资料涉及自主研发或产品发布。公司档案所列行业为游戏。",
    "sources": [
-    "cn-csi-931071",
     "cn-csi-932456",
     "cn-csi-932579",
     "cn-csi-932610",
@@ -12697,7 +12710,6 @@
    ],
    "detail": "「AI智能体」板块引用的2025 年资料涉及产品或服务。公司档案所列行业为横向通用软件。",
    "sources": [
-    "cn-csi-932579",
     "cn-csi-932610",
     "cn-csi-932644",
     "cn-bk0809",
@@ -12781,7 +12793,6 @@
    ],
    "detail": "「算力租赁」板块引用的2025 年资料涉及产品或服务。公司档案所列行业为其他计算机设备。",
    "sources": [
-    "cn-cni-970083",
     "cn-bk1792",
     "cn-bk1134",
     "cn-bk0995",
@@ -12855,7 +12866,6 @@
    ],
    "detail": "「人工智能」板块引用的2023 年资料涉及相关业务线索。公司档案所列行业为军工电子。",
    "sources": [
-    "cn-csi-932456",
     "cn-csi-932579",
     "cn-bk0800",
     "cn-bk0917",
@@ -12888,7 +12898,6 @@
    ],
    "detail": "「AI智能体」板块引用的2025 年资料涉及自主研发或产品发布。公司档案所列行业为垂直应用软件。",
    "sources": [
-    "cn-csi-932579",
     "cn-csi-932610",
     "cn-csi-932644",
     "cn-bk0809",
@@ -12954,7 +12963,6 @@
    "sources": [
     "cn-csi-932579",
     "cn-csi-932737",
-    "cn-cni-970070",
     "cn-bk1127",
     "cn-bk1134",
     "cn-bk0800",
@@ -13348,7 +13356,6 @@
    ],
    "detail": "「AI视频」板块引用的2026 年资料涉及技术研发。公司档案所列行业为IT服务。",
    "sources": [
-    "cn-csi-932579",
     "cn-csi-932610",
     "cn-bk1761",
     "cn-bk0809",
@@ -13356,7 +13363,8 @@
     "cn-bk1188",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932644"
    ],
    "aliases": [
     "北京数码视讯科技股份有限公司",
@@ -13619,7 +13627,6 @@
    ],
    "detail": "「人工智能」板块引用的2020 年资料涉及产品或服务，提及机器视觉。公司档案所列行业为军工电子。",
    "sources": [
-    "cn-csi-932456",
     "cn-bk0800",
     "cn-bk1090",
     "cn-profiles",
@@ -13794,7 +13801,6 @@
    ],
    "detail": "「AI智能体」板块引用的该公司资料涉及技术研发。公司档案所列行业为其他计算机设备。",
    "sources": [
-    "cn-csi-932579",
     "cn-bk0809",
     "cn-bk1629",
     "cn-bk1111",
@@ -14176,7 +14182,6 @@
     "cn-csi-932438",
     "cn-csi-932737",
     "cn-csi-H30590",
-    "cn-cni-980022",
     "cn-bk0800",
     "cn-bk0860",
     "cn-bk1090",
@@ -14440,12 +14445,10 @@
    ],
    "detail": "「AI视频」板块引用的2026 年资料涉及产品或服务。公司档案所列行业为垂直应用软件。",
    "sources": [
-    "cn-csi-932456",
     "cn-csi-932579",
     "cn-csi-932610",
     "cn-csi-932644",
     "cn-csi-932737",
-    "cn-cni-970070",
     "cn-bk1761",
     "cn-bk0809",
     "cn-bk1629",
@@ -14975,7 +14978,6 @@
     "cn-csi-932456",
     "cn-csi-932579",
     "cn-csi-932610",
-    "cn-csi-932636",
     "cn-csi-932644",
     "cn-csi-932737",
     "cn-cni-970070",
@@ -15277,8 +15279,6 @@
    ],
    "detail": "「智算中心（AIDC）」板块引用的2026 年资料涉及部署或应用场景，提及光模块、PCB。公司档案所列行业为军工电子。",
    "sources": [
-    "cn-cni-970070",
-    "cn-cni-970083",
     "cn-bk1794",
     "cn-bk1134",
     "cn-bk0800",
@@ -15576,7 +15576,6 @@
    "detail": "「人形机器人」板块引用的2025 年资料涉及联合研发或合作协议。公司档案所列行业为工控设备。",
    "sources": [
     "cn-csi-932438",
-    "cn-csi-932579",
     "cn-csi-932737",
     "cn-csi-H30590",
     "cn-bk1184",
@@ -15710,7 +15709,6 @@
    ],
    "detail": "「云计算」板块引用的2025 年资料涉及产品或服务。公司档案所列行业为IT服务。",
    "sources": [
-    "cn-csi-932737",
     "cn-bk0579",
     "cn-bk1090",
     "cn-bk1170",
@@ -15910,7 +15908,8 @@
     "cn-bk1137",
     "cn-bk0922",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-931071"
    ],
    "aliases": [
     "北京同有飞骥科技股份有限公司",
@@ -16658,7 +16657,6 @@
    ],
    "detail": "指数发布方将公司列入中证科创创业人工智能应用臻选指数的样本名单。公司档案所列行业为电工仪器仪表。",
    "sources": [
-    "cn-csi-932579",
     "cn-bk0457",
     "cn-bk0860",
     "cn-profiles",
@@ -17008,7 +17006,6 @@
    ],
    "detail": "光环新网在 2026 年 11 月披露了内蒙古两个算力项目的开工进展，机柜资源交付仍属于后续计划。",
    "sources": [
-    "cn-csi-931071",
     "cn-csi-931688",
     "cn-csi-932383",
     "cn-csi-932456",
@@ -17101,7 +17098,14 @@
     "cn-bk1128",
     "cn-profiles",
     "cn-list-sz",
-    "cn-gxhk-03448"
+    "cn-gxhk-03448",
+    "cn-csi-930713",
+    "cn-csi-931071",
+    "cn-csi-931441",
+    "cn-csi-931487",
+    "cn-csi-932456",
+    "cn-csi-932579",
+    "cn-csi-932636"
    ],
    "aliases": [
     "苏州天孚光通信股份有限公司",
@@ -17591,7 +17595,8 @@
     "cn-bk1090",
     "cn-bk0802",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-cni-970070"
    ],
    "aliases": [
     "成都运达科技股份有限公司",
@@ -17617,7 +17622,6 @@
    "detail": "润泽科技向客户交付液冷智算中心，并配合客户部署高功率机柜和超节点集群。",
    "sources": [
     "cn-csi-930713",
-    "cn-csi-931071",
     "cn-csi-931441",
     "cn-csi-931688",
     "cn-csi-932383",
@@ -17946,8 +17950,6 @@
    ],
    "detail": "「DeepSeek概念」板块引用的2025 年资料涉及产品或服务。公司档案所列行业为垂直应用软件。",
    "sources": [
-    "cn-csi-932579",
-    "cn-csi-932610",
     "cn-csi-932644",
     "cn-csi-932737",
     "cn-bk1188",
@@ -17976,7 +17978,6 @@
    "detail": "「人工智能」板块引用的2023 年资料涉及产品或服务，提及机器视觉。公司档案所列行业为仪器仪表。",
    "sources": [
     "cn-csi-932737",
-    "cn-cni-980022",
     "cn-bk0800",
     "cn-bk0922",
     "cn-bk1090",
@@ -18207,7 +18208,6 @@
    ],
    "detail": "「华为昇腾」板块引用的2023 年资料涉及产品或服务，提及边缘计算。公司档案所列行业为其他计算机设备。",
    "sources": [
-    "cn-csi-932644",
     "cn-csi-932737",
     "cn-bk0995",
     "cn-bk0809",
@@ -18603,7 +18603,6 @@
     "cn-csi-930713",
     "cn-csi-931071",
     "cn-csi-931441",
-    "cn-csi-931487",
     "cn-csi-931688",
     "cn-csi-932383",
     "cn-csi-932456",
@@ -18746,7 +18745,6 @@
    ],
    "detail": "「DeepSeek概念」板块引用的2025 年资料涉及技术研发，提及智能体。公司档案所列行业为IT服务。",
    "sources": [
-    "cn-csi-932644",
     "cn-csi-932737",
     "cn-bk1188",
     "cn-bk1090",
@@ -19394,7 +19392,6 @@
    ],
    "detail": "「算力租赁」板块引用的2026 年资料涉及项目、订单或签约信息。公司档案所列行业为通信应用增值服务。",
    "sources": [
-    "cn-cni-970083",
     "cn-bk1792",
     "cn-bk1134",
     "cn-bk0995",
@@ -19692,7 +19689,6 @@
    "detail": "「机器视觉」板块引用的该公司资料涉及技术研发。公司档案所列行业为垂直应用软件。",
    "sources": [
     "cn-csi-932737",
-    "cn-cni-970070",
     "cn-bk0998",
     "cn-bk1188",
     "cn-bk0802",
@@ -20225,9 +20221,6 @@
    ],
    "detail": "「算力租赁」板块引用的2025 年资料涉及自主研发或产品发布。公司档案所列行业为IT服务。",
    "sources": [
-    "cn-csi-932579",
-    "cn-csi-932610",
-    "cn-csi-932644",
     "cn-bk1792",
     "cn-bk1134",
     "cn-bk0579",
@@ -20437,7 +20430,8 @@
    "sources": [
     "cn-bk1184",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932438"
    ],
    "aliases": [
     "杭州雷迪克节能科技股份有限公司",
@@ -21537,9 +21531,7 @@
    ],
    "detail": "「智算中心（AIDC）」板块引用的2025 年资料涉及相关业务线索。公司档案所列行业为通信应用增值服务。",
    "sources": [
-    "cn-csi-931071",
     "cn-csi-931688",
-    "cn-csi-932383",
     "cn-csi-932456",
     "cn-csi-932737",
     "cn-cni-970070",
@@ -21931,7 +21923,8 @@
     "cn-bk0579",
     "cn-bk0922",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-cni-970070"
    ],
    "aliases": [
     "杭州迪普科技股份有限公司",
@@ -22307,7 +22300,9 @@
     "cn-bk0877",
     "cn-bk0917",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-cni-970070",
+    "cn-cni-980022"
    ],
    "aliases": [
     "上海矩子科技股份有限公司",
@@ -23231,8 +23226,6 @@
    ],
    "detail": "「智算中心（AIDC）」板块引用的2026 年资料涉及产品或服务。公司档案所列行业为IT服务。",
    "sources": [
-    "cn-cni-970070",
-    "cn-cni-970083",
     "cn-bk1794",
     "cn-bk1134",
     "cn-bk0579",
@@ -23447,7 +23440,6 @@
    ],
    "detail": "「铜缆高速连接」板块引用的2025 年资料涉及部署或应用场景，提及服务器。公司档案所列行业为通信线缆及配套。",
    "sources": [
-    "cn-csi-931688",
     "cn-cni-970070",
     "cn-cni-970083",
     "cn-bk1168",
@@ -24924,7 +24916,8 @@
     "cn-bk0922",
     "cn-bk0802",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-cni-970070"
    ],
    "aliases": [
     "北京亚康万玮信息技术股份有限公司",
@@ -24997,7 +24990,6 @@
    "detail": "「AI应用」板块引用的2026 年资料涉及产品或服务，提及世界模型、智能体。公司档案所列行业为垂直应用软件。",
    "sources": [
     "cn-csi-932359",
-    "cn-csi-932456",
     "cn-csi-932579",
     "cn-csi-932737",
     "cn-bk1629",
@@ -25242,7 +25234,6 @@
    ],
    "detail": "指数发布方将公司列入中证机器人指数的样本名单。公司档案所列行业为机器人。",
    "sources": [
-    "cn-csi-H30590",
     "cn-bk1090",
     "cn-profiles",
     "cn-list-sz"
@@ -25636,7 +25627,8 @@
     "cn-bk1034",
     "cn-bk0922",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-cni-970083"
    ],
    "aliases": [
     "杭州华塑科技股份有限公司",
@@ -26019,7 +26011,9 @@
     "cn-bk0995",
     "cn-bk1161",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-931071",
+    "cn-csi-932579"
    ],
    "aliases": [
     "深圳奥尼电子股份有限公司",
@@ -26092,7 +26086,8 @@
     "cn-bk1134",
     "cn-bk0922",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-cni-970083"
    ],
    "aliases": [
     "苏州朗威电子机械股份有限公司",
@@ -26118,7 +26113,8 @@
     "cn-bk1136",
     "cn-bk1128",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932383"
    ],
    "aliases": [
     "武汉联特科技股份有限公司",
@@ -27212,7 +27208,8 @@
     "cn-bk0800",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932644"
    ],
    "aliases": [
     "上海威士顿信息技术股份有限公司",
@@ -27233,7 +27230,6 @@
    ],
    "detail": "「AI应用」板块引用的2024 年资料涉及部署或应用场景，提及语音识别、智能体。公司档案所列行业为IT服务。",
    "sources": [
-    "cn-csi-931071",
     "cn-csi-932456",
     "cn-csi-932579",
     "cn-csi-932610",
@@ -27602,7 +27598,8 @@
     "cn-bk0946",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-cni-970083"
    ],
    "aliases": [
     "深圳市一博科技股份有限公司",
@@ -27644,7 +27641,6 @@
    "sources": [
     "cn-csi-932438",
     "cn-csi-H30590",
-    "cn-cni-980022",
     "cn-bk1184",
     "cn-bk1090",
     "cn-bk1145",
@@ -27913,7 +27909,9 @@
     "cn-bk0800",
     "cn-profiles",
     "cn-list-sz",
-    "cn-gxhk-02826"
+    "cn-gxhk-02826",
+    "cn-csi-931688",
+    "cn-csi-932383"
    ],
    "aliases": [
     "宏景科技股份有限公司",
@@ -28424,7 +28422,8 @@
     "cn-bk1090",
     "cn-bk0802",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-930713"
    ],
    "aliases": [
     "星宸科技股份有限公司",
@@ -28980,7 +28979,9 @@
     "cn-bk0917",
     "cn-bk0922",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-cni-970070",
+    "cn-cni-970083"
    ],
    "aliases": [
     "深圳大普微电子股份有限公司",
@@ -29048,13 +29049,6 @@
    ],
    "detail": "「人形机器人」板块引用的2025 年资料涉及相关业务线索。公司档案所列行业为航空装备。",
    "sources": [
-    "cn-csi-930713",
-    "cn-csi-931071",
-    "cn-csi-931441",
-    "cn-csi-931487",
-    "cn-csi-932456",
-    "cn-csi-932579",
-    "cn-csi-932636",
     "cn-bk1184",
     "cn-bk1188",
     "cn-bk0802",
@@ -29523,7 +29517,6 @@
    "sources": [
     "cn-csi-931688",
     "cn-csi-932359",
-    "cn-csi-932383",
     "cn-csi-932737",
     "cn-bk1792",
     "cn-bk1134",
@@ -31263,7 +31256,6 @@
    "detail": "「AI智能体」板块引用的2025 年资料涉及产品或服务。公司档案所列行业为横向通用软件。",
    "sources": [
     "cn-csi-930713",
-    "cn-csi-931441",
     "cn-csi-932610",
     "cn-csi-932636",
     "cn-csi-932737",
@@ -31369,7 +31361,6 @@
    "sources": [
     "cn-csi-931688",
     "cn-csi-932359",
-    "cn-csi-932383",
     "cn-csi-932737",
     "cn-bk1794",
     "cn-bk1134",
@@ -31781,7 +31772,6 @@
    "detail": "「人形机器人」板块引用的2025 年资料涉及技术研发。公司档案所列行业为汽车电子电气系统。",
    "sources": [
     "cn-csi-930713",
-    "cn-csi-931071",
     "cn-csi-932636",
     "cn-csi-932737",
     "cn-bk1184",
@@ -32352,7 +32342,6 @@
    "sources": [
     "cn-csi-930713",
     "cn-csi-931071",
-    "cn-csi-931441",
     "cn-csi-932359",
     "cn-csi-932610",
     "cn-csi-932636",
@@ -34046,7 +34035,6 @@
    ],
    "detail": "「AI智能体」板块引用的2026 年资料涉及技术研发。公司档案所列行业为横向通用软件。",
    "sources": [
-    "cn-csi-932610",
     "cn-csi-932737",
     "cn-bk0809",
     "cn-bk1629",
@@ -34265,7 +34253,10 @@
     "cn-bk1128",
     "cn-bk0860",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-930713",
+    "cn-csi-931071",
+    "cn-csi-931441"
    ],
    "aliases": [
     "上海剑桥科技股份有限公司",
@@ -35793,13 +35784,12 @@
    ],
    "detail": "指数发布方将公司列入中证人工智能主题指数、中证人工智能产业指数、中证人工智能50指数的样本名单。公司档案所列行业为游戏。",
    "sources": [
-    "cn-csi-930713",
-    "cn-csi-931071",
     "cn-csi-931441",
     "cn-csi-931487",
     "cn-csi-932610",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932636"
    ],
    "aliases": [
     "厦门吉比特网络技术股份有限公司",
@@ -35897,8 +35887,6 @@
    "detail": "「人工智能」板块引用的该公司资料涉及技术研发。公司档案所列行业为清洁小家电。",
    "sources": [
     "cn-csi-930713",
-    "cn-csi-931071",
-    "cn-csi-931441",
     "cn-csi-932636",
     "cn-csi-932737",
     "cn-csi-H30590",
@@ -35969,7 +35957,8 @@
     "cn-bk0802",
     "cn-profiles",
     "cn-list-sh",
-    "cn-gxhk-03191"
+    "cn-gxhk-03191",
+    "cn-csi-931071"
    ],
    "aliases": [
     "豪威集成电路(集团)股份有限公司",
@@ -36358,7 +36347,9 @@
     "cn-bk0579",
     "cn-bk1161",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931688",
+    "cn-csi-932383"
    ],
    "aliases": [
     "江苏利通电子股份有限公司",
@@ -37093,7 +37084,6 @@
    "sources": [
     "cn-csi-931688",
     "cn-csi-932359",
-    "cn-csi-932383",
     "cn-csi-932737",
     "cn-bk1138",
     "cn-bk1794",
@@ -37267,7 +37257,8 @@
     "cn-bk0800",
     "cn-bk0917",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931071"
    ],
    "aliases": [
     "瑞芯微电子股份有限公司",
@@ -38468,7 +38459,6 @@
    ],
    "detail": "「人形机器人」板块引用的2026 年资料涉及项目、订单或签约信息。公司档案所列行业为其他自动化设备。",
    "sources": [
-    "cn-csi-931071",
     "cn-csi-932579",
     "cn-csi-932737",
     "cn-csi-950180",
@@ -38487,7 +38477,9 @@
     "cn-bk0802",
     "cn-bk1161",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932456",
+    "cn-cni-980022"
    ],
    "aliases": [
     "苏州天准科技股份有限公司",
@@ -38685,7 +38677,6 @@
    "sources": [
     "cn-csi-932644",
     "cn-csi-932737",
-    "cn-csi-950398",
     "cn-bk1188",
     "cn-bk0995",
     "cn-bk0800",
@@ -39630,7 +39621,6 @@
     "cn-csi-932456",
     "cn-csi-932579",
     "cn-csi-932610",
-    "cn-csi-932636",
     "cn-csi-932644",
     "cn-csi-932737",
     "cn-csi-950180",
@@ -39673,7 +39663,11 @@
     "cn-bk1090",
     "cn-bk0998",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931071",
+    "cn-csi-932579",
+    "cn-csi-950398",
+    "cn-cni-980022"
    ],
    "aliases": [
     "广州瑞松智能科技股份有限公司",
@@ -39721,7 +39715,9 @@
     "cn-bk1111",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931071",
+    "cn-csi-932644"
    ],
    "aliases": [
     "福建福昕软件开发股份有限公司",
@@ -39800,7 +39796,8 @@
     "cn-bk0917",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931071"
    ],
    "aliases": [
     "晶晨半导体(上海)股份有限公司",
@@ -39820,7 +39817,6 @@
    "detail": "指数发布方将公司列入中证科创创业人工智能应用臻选指数、中证人工智能应用臻选指数、中证中银沪深港人工智能产业指数的样本名单。公司档案所列行业为通信终端及配件。",
    "sources": [
     "cn-csi-932579",
-    "cn-csi-932636",
     "cn-csi-932737",
     "cn-csi-950398",
     "cn-profiles",
@@ -39886,7 +39882,9 @@
     "cn-bk1178",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932579",
+    "cn-csi-932610"
    ],
    "aliases": [
     "品茗科技股份有限公司",
@@ -39934,7 +39932,6 @@
    "sources": [
     "cn-co-688111",
     "cn-csi-930713",
-    "cn-csi-931071",
     "cn-csi-931441",
     "cn-csi-931487",
     "cn-csi-932456",
@@ -40017,7 +40014,6 @@
    ],
    "detail": "「AI应用」板块引用的2026 年资料涉及技术研发，提及智能体。公司档案所列行业为垂直应用软件。",
    "sources": [
-    "cn-csi-932644",
     "cn-csi-932737",
     "cn-bk1629",
     "cn-bk1188",
@@ -40247,7 +40243,6 @@
    ],
    "detail": "「华为昇腾」板块引用的2025 年资料涉及对现有模型或平台的接入适配。公司档案所列行业为横向通用软件。",
    "sources": [
-    "cn-csi-932644",
     "cn-bk0995",
     "cn-bk0579",
     "cn-profiles",
@@ -40365,7 +40360,8 @@
     "cn-bk0860",
     "cn-bk0922",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931071"
    ],
    "aliases": [
     "优刻得科技股份有限公司",
@@ -40387,7 +40383,8 @@
     "cn-bk1792",
     "cn-bk0802",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932644"
    ],
    "aliases": [
     "深圳市有方科技股份有限公司",
@@ -40527,7 +40524,6 @@
    "sources": [
     "cn-csi-930713",
     "cn-csi-931071",
-    "cn-csi-931487",
     "cn-csi-932438",
     "cn-csi-932456",
     "cn-csi-932579",
@@ -40778,7 +40774,8 @@
     "cn-bk0800",
     "cn-bk0457",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932579"
    ],
    "aliases": [
     "智洋创新科技股份有限公司",
@@ -40893,7 +40890,8 @@
     "cn-csi-931688",
     "cn-bk1128",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932383"
    ],
    "aliases": [
     "无锡市德科立光电子技术股份有限公司",
@@ -41252,7 +41250,6 @@
    ],
    "detail": "「DeepSeek概念」板块引用的2025 年资料涉及对现有模型或平台的接入适配。公司档案所列行业为横向通用软件。",
    "sources": [
-    "cn-csi-932579",
     "cn-csi-932644",
     "cn-csi-950398",
     "cn-bk1188",
@@ -41324,7 +41321,6 @@
     "cn-csi-932610",
     "cn-csi-932644",
     "cn-csi-932737",
-    "cn-csi-950180",
     "cn-csi-950398",
     "cn-bk1793",
     "cn-bk1090",
@@ -41358,7 +41354,6 @@
    ],
    "detail": "「华为昇腾」板块引用的2026 年资料涉及对现有模型或平台的接入适配。公司档案所列行业为IT服务。",
    "sources": [
-    "cn-csi-932644",
     "cn-csi-932737",
     "cn-bk0995",
     "cn-bk1629",
@@ -41412,7 +41407,8 @@
     "cn-bk1629",
     "cn-bk1135",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932644"
    ],
    "aliases": [
     "国泰新点软件股份有限公司",
@@ -41460,7 +41456,8 @@
     "cn-bk1188",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931441"
    ],
    "aliases": [
     "永信至诚科技集团股份有限公司",
@@ -41557,7 +41554,8 @@
     "cn-bk1184",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-H30590"
    ],
    "aliases": [
     "杭州凯尔达焊接机器人股份有限公司",
@@ -41866,7 +41864,6 @@
    ],
    "detail": "指数发布方将公司列入中证沪深港算力主题指数、国证机器人产业指数的样本名单。公司档案所列行业为数字芯片设计。",
    "sources": [
-    "cn-csi-932383",
     "cn-cni-980022",
     "cn-bk0917",
     "cn-profiles",
@@ -41891,7 +41888,6 @@
    ],
    "detail": "「AI眼镜」板块引用的2025 年资料涉及送样、验证或商业化早期进展。公司档案所列行业为模拟芯片设计。",
    "sources": [
-    "cn-csi-932438",
     "cn-bk1178",
     "cn-bk0800",
     "cn-bk0917",
@@ -42128,7 +42124,8 @@
     "cn-bk1090",
     "cn-bk0802",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-950398"
    ],
    "aliases": [
     "嘉兴中润光学科技股份有限公司",
@@ -42243,7 +42240,6 @@
    ],
    "detail": "青云科技为客户提供云平台、分布式存储及智算管理等软件，并配套项目实施与运维。",
    "sources": [
-    "cn-csi-932644",
     "cn-csi-932737",
     "cn-bk1794",
     "cn-bk1792",
@@ -42349,7 +42345,8 @@
     "cn-bk0860",
     "cn-bk1161",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931441"
    ],
    "aliases": [
     "奥比中光科技集团股份有限公司",
@@ -42405,7 +42402,6 @@
    "sources": [
     "cn-co-688327",
     "cn-csi-931071",
-    "cn-csi-931441",
     "cn-csi-932456",
     "cn-csi-932579",
     "cn-csi-932610",
@@ -42425,7 +42421,8 @@
     "cn-bk1126",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932644"
    ],
    "aliases": [
     "云从科技集团股份有限公司",
@@ -42545,7 +42542,6 @@
    ],
    "detail": "云天励飞通过联合设计算法、指令集和工具链开发 AI 芯片。公司将芯片用于自身端侧产品，也对外出售。",
    "sources": [
-    "cn-csi-931071",
     "cn-csi-931487",
     "cn-csi-932438",
     "cn-csi-932456",
@@ -42569,7 +42565,8 @@
     "cn-bk0860",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931441"
    ],
    "aliases": [
     "深圳云天励飞技术股份有限公司",
@@ -42644,7 +42641,6 @@
    "detail": "「人形机器人」板块引用的2026 年资料涉及相关业务线索。公司档案所列行业为其他通用设备。",
    "sources": [
     "cn-csi-932737",
-    "cn-csi-950398",
     "cn-bk1184",
     "cn-bk1793",
     "cn-bk1090",
@@ -42694,14 +42690,16 @@
    ],
    "detail": "「AI应用」板块引用的2025 年资料涉及产品或服务。公司档案所列行业为IT服务。",
    "sources": [
-    "cn-csi-931071",
     "cn-csi-950398",
     "cn-bk1629",
     "cn-bk1188",
     "cn-bk0800",
     "cn-bk0579",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932579",
+    "cn-csi-932610",
+    "cn-csi-932644"
    ],
    "aliases": [
     "杭州光云科技股份有限公司",
@@ -42742,7 +42740,6 @@
    ],
    "detail": "「AI智能体」板块引用的2026 年资料涉及产品或服务。公司档案所列行业为横向通用软件。",
    "sources": [
-    "cn-csi-932644",
     "cn-csi-932737",
     "cn-bk0809",
     "cn-bk1629",
@@ -42932,7 +42929,6 @@
    "detail": "「AI芯片」板块引用的2022 年资料涉及部署或应用场景。公司档案所列行业为数字芯片设计。",
    "sources": [
     "cn-csi-930713",
-    "cn-csi-931071",
     "cn-csi-931441",
     "cn-csi-931487",
     "cn-csi-932359",
@@ -43111,7 +43107,6 @@
    ],
    "detail": "「人形机器人」板块引用的2026 年资料涉及部署或应用场景。公司档案所列行业为其他专用设备。",
    "sources": [
-    "cn-csi-931071",
     "cn-csi-932438",
     "cn-csi-932456",
     "cn-csi-932579",
@@ -43132,7 +43127,8 @@
     "cn-bk1101",
     "cn-bk0917",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931441"
    ],
    "aliases": [
     "凌云光技术股份有限公司",
@@ -44101,7 +44097,8 @@
     "cn-bk0917",
     "cn-bk1753",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932359"
    ],
    "aliases": [
     "中巨芯科技股份有限公司",
@@ -44239,7 +44236,6 @@
    ],
    "detail": "「AI应用」板块引用的2026 年资料涉及自主研发或产品发布。公司档案所列行业为横向通用软件。",
    "sources": [
-    "cn-csi-931071",
     "cn-csi-932456",
     "cn-csi-932737",
     "cn-csi-950180",
@@ -44249,7 +44245,9 @@
     "cn-bk0579",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932579",
+    "cn-csi-932636"
    ],
    "aliases": [
     "奇安信科技集团股份有限公司",
@@ -44294,7 +44292,6 @@
    "detail": "「算力概念」板块引用的2025 年资料涉及产品或服务。公司档案所列行业为IT服务。",
    "sources": [
     "cn-csi-930713",
-    "cn-csi-931441",
     "cn-csi-932359",
     "cn-csi-932456",
     "cn-csi-932579",
@@ -44399,11 +44396,11 @@
    ],
    "detail": "指数发布方将公司列入上证科创板人工智能指数、上证科创板人工智能应用臻选指数的样本名单。公司档案所列行业为仪器仪表。",
    "sources": [
-    "cn-csi-950180",
     "cn-csi-950398",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932579"
    ],
    "aliases": [
     "思看科技(杭州)股份有限公司",
@@ -44505,7 +44502,8 @@
     "cn-bk0995",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932644"
    ],
    "aliases": [
     "上海新致软件股份有限公司",
@@ -44780,7 +44778,11 @@
     "cn-bk0800",
     "cn-bk1135",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931071",
+    "cn-csi-932579",
+    "cn-csi-932636",
+    "cn-csi-932644"
    ],
    "aliases": [
     "上海合合信息科技股份有限公司",
@@ -45247,7 +45249,8 @@
     "cn-bk1128",
     "cn-bk1168",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932383"
    ],
    "aliases": [
     "东莞市鼎通精密科技股份有限公司",
@@ -45401,7 +45404,8 @@
     "cn-bk0998",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-931071"
    ],
    "aliases": [
     "广东奥普特科技股份有限公司",
@@ -45547,7 +45551,12 @@
     "cn-bk0922",
     "cn-profiles",
     "cn-list-sh",
-    "cn-gxhk-02826"
+    "cn-gxhk-02826",
+    "cn-csi-930713",
+    "cn-csi-931441",
+    "cn-csi-931487",
+    "cn-csi-932456",
+    "cn-csi-950180"
    ],
    "aliases": [
     "苏州盛科通信股份有限公司",
@@ -45851,7 +45860,12 @@
     "cn-csi-950398",
     "cn-bk1629",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-930713",
+    "cn-csi-931487",
+    "cn-csi-932579",
+    "cn-csi-932636",
+    "cn-csi-932737"
    ],
    "aliases": [
     "影石创新科技股份有限公司",
@@ -45977,7 +45991,8 @@
     "cn-bk0802",
     "cn-bk1135",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932610"
    ],
    "aliases": [
     "北京海天瑞声科技股份有限公司",
@@ -46192,7 +46207,8 @@
     "cn-bk1188",
     "cn-bk1182",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932456"
    ],
    "aliases": [
     "沐曦集成电路(上海)股份有限公司",
@@ -46262,7 +46278,9 @@
     "cn-list-sh",
     "cn-gxhk-03119",
     "cn-gxhk-03191",
-    "cn-gxhk-03448"
+    "cn-gxhk-03448",
+    "cn-csi-932456",
+    "cn-csi-950180"
    ],
    "aliases": [
     "长鑫科技集团股份有限公司",
@@ -48085,7 +48103,6 @@
    ],
    "detail": "「液冷服务器」板块引用的2025 年资料涉及产品或服务。公司档案所列行业为其他计算机设备。",
    "sources": [
-    "cn-csi-931688",
     "cn-bk1138",
     "cn-bk0922",
     "cn-profiles",

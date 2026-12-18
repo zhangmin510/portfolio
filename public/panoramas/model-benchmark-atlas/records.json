@@ -1248,6 +1248,13 @@
         "date": "2026-11-18",
         "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
         "result": "46.2%（High 档，官方榜单）"
+      },
+      {
+        "provider": "OpenAI",
+        "model": "GPT-6.3 Astra",
+        "date": "2026-12-11",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "result": "FrontierCode-AA 2.0 评测口径：48.4%，每任务 7.78 美元。"
       }
     ]
   },
@@ -1884,6 +1891,13 @@
         "date": "2026-11-18",
         "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
         "result": "70.5%（五次平均奖励，Google 自测）"
+      },
+      {
+        "provider": "OpenAI",
+        "model": "GPT-6.3 Astra",
+        "date": "2026-12-11",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "result": "0.1 版得分 78.9%，每任务 10.28 美元。"
       }
     ]
   },
@@ -2192,6 +2206,13 @@
         "date": "2026-08-13",
         "url": "https://deepmind.google/models/model-cards/gemini-3-7-flash/",
         "result": "56 指数点（2026 年 8 月榜单，报告未注明指数版本）"
+      },
+      {
+        "provider": "OpenAI",
+        "model": "GPT-6.3 Astra",
+        "date": "2026-12-11",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "result": "v5.0.2 综合分 64.0，每任务 6.13 美元。"
       }
     ]
   },
@@ -5191,6 +5212,13 @@
         "date": "2026-11-18",
         "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
         "result": "65.2%（经作弊调整，AA 使用 Antigravity-CLI 1.5.9）"
+      },
+      {
+        "provider": "OpenAI",
+        "model": "GPT-6.3 Astra",
+        "date": "2026-12-11",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "result": "67.3%，每任务 4.40 美元。"
       }
     ]
   },
@@ -5454,6 +5482,20 @@
         "date": "2026-12-02",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
         "result": "79.6%，同一发布文中列出的 Gemini 3.8 Live 比较值为 65.1%。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Live 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-1/#page=3",
+        "result": "86.9%，英语任务，高思考设置。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Live Duplex 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/#page=4",
+        "result": "84.7%，中等思考设置，共 450 次对话。航空 82.7%、零售 80.0%、电信 91.3%。"
       }
     ]
   },
@@ -5620,6 +5662,238 @@
         "date": "2026-12-10",
         "url": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/#page=7",
         "result": "清晰语音 10.34%，背景人声 11.88%，媒体噪声 11.18%，交通噪声 13.78%。"
+      }
+    ]
+  },
+  {
+    "id": "aa-speech-v21",
+    "name": "AA Speech-to-Speech Index v2.1",
+    "category": "视觉与多模态",
+    "about": "对语音推理、工具任务与对话偏好作综合比较。",
+    "example": "让语音助手回答路线问题，再处理改签，分别检查推理与任务执行。",
+    "metric": "版本固定的综合指数，分数越高越好。",
+    "method": "Google 转引 Artificial Analysis 的评测，同时报告子项。",
+    "origin": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini Live 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-1/#page=3",
+        "result": "89.6，高思考设置。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Live Duplex 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/#page=4",
+        "result": "90.9，中等思考设置。"
+      }
+    ]
+  },
+  {
+    "id": "speech-agent-arena",
+    "name": "Speech Agent Arena",
+    "category": "视觉与多模态",
+    "about": "盲听者比较语音助手，同时记录任务是否完成。",
+    "example": "两款系统都能礼貌应答，核对各自是否成功变更行程。",
+    "metric": "盲选 Elo 和任务完成率。",
+    "method": "报告转引第三方竞技场五个维度的偏好结果，另报任务完成率。",
+    "origin": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini Live 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-1/#page=3",
+        "result": "Elo 1028，任务完成率 95.8%。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Live Duplex 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/#page=4",
+        "result": "Elo 1112（±28），完成 322/340 项任务，完成率 94.7%。"
+      }
+    ]
+  },
+  {
+    "id": "big-bench-audio",
+    "name": "Big Bench Audio",
+    "category": "视觉与多模态",
+    "about": "用语音输入检验推理、计数与方向跟踪能力。",
+    "example": "听完向前、向左转、再前进一步的指令，判断最终朝向。",
+    "metric": "准确率。",
+    "method": "报告转引 Artificial Analysis 的四个语音推理子任务，汇总 1,000 项测试。",
+    "origin": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini Live 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-1/#page=3",
+        "result": "总体 96.9%。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Live Duplex 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/#page=4",
+        "result": "983/1,000（98.3%），其中物体计数 100%。"
+      }
+    ]
+  },
+  {
+    "id": "full-duplex-15",
+    "name": "Full-Duplex-Bench v1.5",
+    "category": "视觉与多模态",
+    "about": "识别打断、简短回应与背景讲话。",
+    "example": "用户先轻声表示赞同，再插话要求暂停，比较系统两次反应。",
+    "metric": "四项任务的平均分，百分比。",
+    "method": "v1.5 汇总用户打断、简短回应、背景讲话与对他人讲话。Artificial Analysis 的四支柱另有一套口径。",
+    "origin": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini Live Duplex 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/#page=4",
+        "result": "四任务平均 88.4%。报告另列的 92.7% 采用 AA 四支柱口径。"
+      }
+    ]
+  },
+  {
+    "id": "tau-voice-v3",
+    "name": "Sierra Tau Voice 3.0",
+    "category": "工具与智能体",
+    "about": "检验语音智能体在模拟服务环境中执行有状态业务的表现。",
+    "example": "顾客在通话中补充要求，按最终业务记录判定变更是否完成。",
+    "metric": "总体 Pass@1，百分比。",
+    "method": "使用一次生成尝试，分别标明两款模型的思考档位。",
+    "origin": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini Live 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-1/#page=4",
+        "result": "88.0%，高思考设置。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Live Duplex 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/#page=4",
+        "result": "82.0%，中等思考设置。"
+      }
+    ]
+  },
+  {
+    "id": "hume-voiceeq",
+    "name": "Hume Real-World VoiceEQ",
+    "category": "视觉与多模态",
+    "about": "人工评估自然度、表达稳定性、对话引导和情绪理解、回应能力。",
+    "example": "用户从兴奋转向失望，听评员判断系统是否恰当跟随。",
+    "metric": "五类评分取均值，锚定量表为 1 至 5。",
+    "method": "沿用第三方人评方法，模型报告列出聚合分。",
+    "origin": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini Live 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-1/#page=4",
+        "result": "4.01/5。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Live Duplex 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/#page=4",
+        "result": "4.09/5。"
+      }
+    ]
+  },
+  {
+    "id": "liveav-bench",
+    "name": "LiveAV-Bench",
+    "category": "视觉与多模态",
+    "about": "同步输入连续画面和声音，检验插话、视觉问答与响应速度。",
+    "example": "镜头转向新的站牌，用户改问班次，检查模型能否根据最新画面回答。",
+    "metric": "综合指数及 Natural、Smart、Fast 三项分数。",
+    "method": "Google DeepMind 的视听基准。两款模型在该项测试中均采用中等思考设置。",
+    "origin": "https://github.com/google-deepmind/liveav_bench",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini Live 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-1/#page=5",
+        "result": "总分 66.6。轮流发言 60.2，视觉理解 63.7，速度 88.7。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Live Duplex 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/#page=4",
+        "result": "总分 72.8。轮流发言 75.2，视觉理解 62.3，速度 93.2。"
+      }
+    ]
+  },
+  {
+    "id": "lyria-music-preference",
+    "name": "Lyria 音乐生成偏好评测",
+    "category": "视觉与多模态",
+    "about": "音乐专家参与设计提示与评测维度，比较生成作品的连贯性、音质及指令遵从。",
+    "example": "指令要求从舒缓独奏过渡到合奏，让听评者比较两段过渡是否连贯。",
+    "metric": "整体偏好、音频保真度、连贯性等维度。",
+    "method": "模型卡涵盖人工与自动评测。这次发布给出了定性比较，未披露精确胜率。",
+    "origin": "https://deepmind.google/models/model-cards/lyria-4/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Lyria 4",
+        "date": "2026-12-15",
+        "url": "https://deepmind.google/models/model-cards/lyria-4/",
+        "result": "相较 Lyria 3.5，模型卡称整体偏好、音频保真度及连贯性改善，人评中的发音问题更少。"
+      }
+    ]
+  },
+  {
+    "id": "vals-code-migration-v11",
+    "name": "Vals Code Migration v1.1",
+    "category": "编程与软件工程",
+    "about": "把已有程序迁移到另一门语言，同时保留程序的外部行为。",
+    "example": "把订单金额计算器迁移到另一门语言，然后核对不同小数和折扣边界的结果。",
+    "metric": "任务得分，同时记录每任务平均美元成本。",
+    "method": "先做跨语言改写，再按照套件核对新版本是否保留原有行为。",
+    "origin": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "uses": [
+      {
+        "provider": "OpenAI",
+        "model": "GPT-6.3 Astra",
+        "date": "2026-12-11",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "result": "89.6%，每任务 46.77 美元。"
+      }
+    ]
+  },
+  {
+    "id": "vals-index-v23",
+    "name": "Vals Index v2.3",
+    "category": "专业与办公",
+    "about": "汇总若干专业工作任务，观察模型解决实际事务的能力。",
+    "example": "针对一组专业材料提交工作成果，按题目标准检查是否满足要求。",
+    "metric": "该版本的综合得分与每任务平均成本。",
+    "method": "记录发布表所用的版本，将工作质量和成本并列。",
+    "origin": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "uses": [
+      {
+        "provider": "OpenAI",
+        "model": "GPT-6.3 Astra",
+        "date": "2026-12-11",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "result": "71.7%，每任务 15.94 美元。"
       }
     ]
   }

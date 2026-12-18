@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 搜索评测论文全景图</title>
-<meta name="description" content="交互对比 37 个 AI 搜索评测基准与 8 项方法研究，探索选题空白、估算样本量并逐项检查投稿准备。">
+<meta name="description" content="交互对比 39 个 AI 搜索评测基准与 8 项方法研究，探索选题空白、估算样本量并逐项检查投稿准备。">
 <style>
 /* VOICE 工作文档：研究规划手册，密集、可核查，结论先行
    IDEA 工程数据手册（datasheet）：钴蓝标题条 + 一格一格精确面板
@@ -69,8 +69,8 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px;fil
 </style>
 <header class="top band"><div class="wrap">
 <h1>AI 搜索评测论文全景图</h1>
-<p>模型答对一道题，靠的是检索还是记忆？从 37 个基准出发，找出中文口语、时效与成本等维度的研究空白，再设计对照实验、估算样本量，写成一篇可复现的评测论文。</p>
-<div class="asof">截至 2026-12-08 · 37 个基准条目 + 8 篇方法论工作 · 资料出处与未核实项见页尾</div>
+<p>模型答对一道题，靠的是检索还是记忆？从 39 个基准出发，找出中文口语、时效与成本等维度的研究空白，再设计对照实验、估算样本量，写成一篇可复现的评测论文。</p>
+<div class="asof">原稿 2026-12-08 · 12-18 增补 · 39 个基准条目 + 8 篇方法论工作 · 资料出处与未核实项见页尾</div>
 </div></header>
 <nav class="nav" aria-label="章节">
 <a href="#map">版图</a><a href="#sat">饱和与污染</a><a href="#gaps">空白查找</a><a href="#ideas">选题矩阵</a><a href="#influence">影响力自检</a><a href="#design">设计决策</a><a href="#stats">样本量</a><a href="#exp">实验矩阵</a><a href="#paper">论文骨架</a><a href="#release">发布</a><a href="#road">路线图</a><a href="#risks">审稿攻击面</a><a href="#limits">待核实</a><a href="#sources">Sources</a>
@@ -382,6 +382,8 @@ const sget=(k,d)=>{try{const v=store&&store.getItem(k);return v?JSON.parse(v):d}
 const sset=(k,v)=>{try{store&&store.setItem(k,JSON.stringify(v))}catch(e){}};
 
 const S={
+s_saga:['EnterpriseSaga：跨系统证据检索与推理','https://arxiv.org/abs/2612.25235v1','2026-10-20 投稿','预印本'],
+s_evq:['EvidenceQuest：可重放的网页 Agent 评测','https://arxiv.org/abs/2612.16826v1','2026-12-10','预印本'],
 s_bc:['BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents（arXiv 2504.12516）','https://arxiv.org/abs/2504.12516','2025-04','官方'],
 s_bcblog:['OpenAI：BrowseComp 发布页（人类 trainer 解题统计）','https://openai.com/index/browsecomp/','2025-04','官方'],
 s_bcpa:['Parallel：BrowseComp explained（引用原论文基线）','https://parallel.ai/articles/browsecomp-benchmark','2026-10','厂商自建'],
@@ -446,11 +448,13 @@ const GRP={deep:0,fact:0,qa:0,mm:0,wide:1,report:1,cite:1,live:2,pref:3};
 const GCOL=['var(--co)','var(--ink)','var(--hot)','var(--mut)'];
 const GNAME=['短答案 / 深搜 / 多模态','广度 / 报告 / 引文','时效 / Live','真实偏好'];
 const ENV={web:'开放网页',fixed:'固定语料',sim:'模拟环境',static:'静态题集',mixed:'混合'};
-const ANS={short:'短答案',set:'集合 / 表格',report:'长报告',pref:'偏好投票',nugget:'nugget',forecast:'预测'};
+const ANS={mixed:'多跳答案 / 综合回答',short:'短答案',set:'集合 / 表格',report:'长报告',pref:'偏好投票',nugget:'nugget',forecast:'预测'};
 const ST={sat:'饱和',act:'活跃',new:'新兴',risk:'污染风险',ref:'基线'};
 const DIM={acc:'答案正确性',evid:'证据召回',cite:'引文支持度',fresh:'时效',breadth:'广度 / 完整性',process:'过程 / 轨迹',cost:'成本 / 延迟',robust:'噪声 / 冲突',real:'真实用户分布',zh:'中文',oral:'口语短 query',mm:'多模态',human:'人类偏好',repro:'可复现',contam:'抗污染'};
 
 const B=[
+{id:'enterprisesaga',n:'EnterpriseSaga',fam:'qa',d:'2026-10',org:'Qiao 等',sz:'966 题 · 12 套系统',env:'fixed',ans:'mixed',key:'在一家模拟企业的 18 个月记录中跨系统找证据。作者让问题和标准证据保持不变，扩大背景语料后，系统的问答表现下降。含多跳问答与综合题。',st:'new',x:.47,y:.09,dims:['acc','evid','breadth','repro'],src:['s_saga']},
+{id:'evidencequest',n:'EvidenceQuest',fam:'deep',d:'2026-12',org:'Corrêa 等',sz:'120 道巴西葡萄牙语任务',env:'fixed',ans:'short',key:'冻结网页和工具，按数值类型确定性判分。300 个抽审答案中，程序与人工判定 99% 一致；10 次联网运行有 5 次受检索服务退化影响。',st:'new',x:.16,y:.07,dims:['acc','evid','repro','contam'],src:['s_evq']},
 {id:'bc',n:'BrowseComp',fam:'deep',d:'2025-04',org:'OpenAI',sz:'1,266 题',env:'web',ans:'short',key:'逆向构造“难找易验”；人类 trainer 2 小时内解出 29.2%；2026-07 头部自报 92.2%',st:'sat',x:.05,y:.10,lab:1,dims:['acc','evid'],src:['s_bc','s_bcblog','s_steel']},
 {id:'bczh',n:'BrowseComp-ZH',fam:'deep',d:'2025-04',org:'港科大（广州）/ 北大等',sz:'289 题 · 11 领域',env:'web',ans:'short',key:'中文网页生态版；发布时最好成绩为 OpenAI DeepResearch 42.9%',st:'act',x:.11,y:.17,dims:['acc','evid','zh'],src:['s_bczh']},
 {id:'xb',n:'xbench-DeepSearch',fam:'deep',d:'2025-06',org:'红杉中国 xbench',sz:'按版本发布（如 2510）',env:'web',ans:'short',key:'“常青”机制持续换题；数据集带 canary 并加密发布',st:'act',x:.20,y:.50,lab:1,dims:['acc','evid','zh','contam'],src:['s_xb','s_xbhf']},
