@@ -48,7 +48,7 @@ npm run build
 
 ## Cloudflare 线上版
 
-地址：[autoeval.zhangmin.name](https://autoeval.zhangmin.name/)。Cloudflare Worker 提供静态页面、公开教学数据及健康检查；**真实 BM25 计算在访问者的 Web Worker 中执行，数据集和结果保存在当前浏览器的 IndexedDB**，不会上传文档、查询或实验记录。本机 `runtime`、`.runtime`、密钥和测试历史都不在发布目录。
+地址：[autoeval.zhangmin.name](https://autoeval.zhangmin.name/)。Cloudflare 直接提供静态页面和公开教学数据，Worker 只处理 `/api/*` 的健康检查和配置；**真实 BM25 计算在访问者的 Web Worker 中执行，数据集和结果保存在当前浏览器的 IndexedDB**，不会上传文档、查询或实验记录。本机 `runtime`、`.runtime`、密钥和测试历史都不在发布目录。
 
 在线版支持数据集导入、固定预算搜索、keep/revert、一次性保留集验证、逐查询明细、历史和 Markdown/JSON 导出。与 Node 版本共用同一引擎和实验编排，浏览器 SHA-256 与 Node 结果一致。在线版不连接付费建议模型；本地 Node 版本仍支持 `.env` 中的可选配置。
 
@@ -63,3 +63,5 @@ npm run deploy
 ```
 
 Wrangler 配置绑定 `autoeval.zhangmin.name`，仅发布 `cloud-dist/` 的公开资源。默认关闭 workers.dev 和版本预览。公网不接受数据/任务写入 API，也不能通过 URL 访问浏览器内的实验记录。`npm run types:cloudflare` 可重新生成当前配置的 Worker 类型。
+
+页面和静态文件不经过 Worker，不计入 Worker 每天的免费请求额度。它们的安全头和缓存规则写在 `cloud/headers.mjs`，Worker 和 `npm run build:cloudflare` 共用这一份；构建时生成 `cloud-dist/_headers`。

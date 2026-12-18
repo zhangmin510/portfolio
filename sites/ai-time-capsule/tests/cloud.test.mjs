@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import seed from '../data/claims.json' with { type: 'json' };
 import { createBrowserArchive } from '../public/browser-archive.mjs';
 import worker from '../worker/index.mjs';
+import { SECURITY_HEADERS, headersFile } from '../worker/headers.mjs';
 
 function memoryStorage() {
   const values = new Map();
@@ -64,4 +66,19 @@ test('public worker has read-only APIs and never receives or mutates personal ar
   const asset = await worker.fetch(new Request('https://timecapsule.zhangmin.name/missing-file'), env);
   assert.equal(asset.status, 404);
   assert.match(asset.headers.get('Content-Security-Policy'), /frame-ancestors 'none'/);
+});
+
+test('Cloudflare serves pages and files without the Worker, with the headers the Worker adds', async () => {
+  const config = JSON.parse((await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8')).replace(/^\s*\/\/.*$/gm, ''));
+  assert.deepEqual(config.assets.run_worker_first, ['/api/*']);
+  assert.equal(config.assets.not_found_handling, '404-page');
+  const [pattern, ...lines] = headersFile().trimEnd().split('\n');
+  assert.equal(pattern, '/*');
+  assert.ok(lines.every(line => line.length <= 2000), 'Cloudflare ignores _headers lines over 2,000 characters');
+  const fileHeaders = Object.fromEntries(lines.map(line => line.trim().split(/:\s(.*)/s).slice(0, 2)));
+  assert.deepEqual(Object.keys(fileHeaders), Object.keys(SECURITY_HEADERS));
+  const env = { ASSETS: { fetch: async () => new Response('<!doctype html>', { headers: { 'Content-Type': 'text/html' } }) } };
+  const page = await worker.fetch(new Request('https://timecapsule.zhangmin.name/'), env);
+  for (const [name, value] of Object.entries(fileHeaders)) assert.equal(page.headers.get(name), value, name);
+  assert.match(fileHeaders['Content-Security-Policy'], /script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
 });

@@ -1,5 +1,7 @@
-const headers = {'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"};
-const json=(data,status=200)=>Response.json(data,{status,headers:{...headers,'Cache-Control':'no-store'}});
+import {SECURITY_HEADERS,headersFor} from './headers.mjs';
+// On Cloudflare this Worker runs only for /api/* (see wrangler.jsonc). Pages, files and unknown
+// paths are served without it, with the header rules in cloud/headers.mjs and cloud-dist/404.html.
+const json=(data,status=200)=>Response.json(data,{status,headers:{...SECURITY_HEADERS,'Cache-Control':'no-store'}});
 export default {
   async fetch(request,env) {
     try {
@@ -10,8 +12,7 @@ export default {
       if(url.pathname.startsWith('/api/'))return json({error:'实验记录仅在当前浏览器内可用'},404);
       const response=await env.ASSETS.fetch(request);
       const result=new Response(response.body,response);
-      for(const [name,value] of Object.entries(headers))result.headers.set(name,value);
-      if(/\.(js|css)$/.test(url.pathname)||url.pathname==='/')result.headers.set('Cache-Control','no-cache');
+      for(const [name,value] of headersFor(url.pathname))result.headers.set(name,value);
       return result;
     } catch { return json({error:'页面暂时不可用，请稍后重试'},500); }
   },

@@ -6,6 +6,7 @@ import { createHash } from '../cloud/browser-shims.mjs';
 import { createPrivateApi } from '../cloud/runtime.mjs';
 import { executeJob } from '../src/runner.mjs';
 import edgeWorker from '../cloud/worker.mjs';
+import { headersFile } from '../cloud/headers.mjs';
 
 const seed=JSON.parse(await readFile(new URL('../data/demo.json',import.meta.url)));
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -72,4 +73,25 @@ test('public Cloudflare APIs never expose browser jobs or accept writes',async()
   for(const pathname of ['/api/jobs','/api/jobs/private/export','/.env','/package.json'])assert.equal((await edgeWorker.fetch(new Request('https://autoeval.zhangmin.name'+pathname),env)).status,404);
   assert.equal((await edgeWorker.fetch(new Request('https://autoeval.zhangmin.name/api/jobs',{method:'POST',body:'{}'}),env)).status,405);
   const config=await (await edgeWorker.fetch(new Request('https://autoeval.zhangmin.name/api/config'),env)).json();assert.equal(config.providerConfigured,false);assert.equal(config.runtime,'browser');
+});
+
+test('Cloudflare serves pages and files without the Worker, with the headers the Worker adds',async()=>{
+  const config=JSON.parse((await readFile(new URL('../wrangler.jsonc',import.meta.url),'utf8')).replace(/^\s*\/\/.*$/gm,''));
+  assert.deepEqual(config.assets.run_worker_first,['/api/*']);
+  assert.equal(config.assets.not_found_handling,'404-page');
+  // Read _headers as Cloudflare does: a line starting with / opens a rule, "Name: value" lines fill it,
+  // * matches any characters, and a header an earlier matching rule set is appended to.
+  const lines=headersFile().split('\n').filter(Boolean),rules=[];
+  assert.ok(lines.every(line=>line.length<=2000),'Cloudflare ignores _headers lines over 2,000 characters');
+  for(const line of lines)line.startsWith('/')?rules.push([line,[]]):rules.at(-1)[1].push(line.trim().split(/:\s(.*)/s).slice(0,2));
+  const glob=pattern=>new RegExp('^'+pattern.split('*').map(part=>part.replace(/[.+?^${}()|[\]\\]/g,'\\$&')).join('.*')+'$');
+  const asset=()=>new Response('asset',{headers:{'Content-Type':'text/plain','Cache-Control':'public, max-age=0, must-revalidate'}});
+  for(const pathname of ['/','/app.js','/experiment-worker.js','/styles.css','/data/demo.json','/favicon.svg','/missing','/missing.js']){
+    const fromWorker=await edgeWorker.fetch(new Request('https://autoeval.zhangmin.name'+pathname),{ASSETS:{fetch:async()=>asset()}});
+    const fromFile=asset(),set=new Set();
+    for(const [pattern,headers] of rules)if(glob(pattern).test(pathname))for(const [name,value] of headers)set.has(name)?fromFile.headers.append(name,value):(fromFile.headers.set(name,value),set.add(name));
+    assert.deepEqual(Object.fromEntries(fromWorker.headers),Object.fromEntries(fromFile.headers),pathname);
+    assert.equal(fromFile.headers.get('Cache-Control'),/\.(js|css)$/.test(pathname)||pathname==='/'?'no-cache':'public, max-age=0, must-revalidate',pathname);
+    assert.match(fromFile.headers.get('Content-Security-Policy'),/script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
+  }
 });

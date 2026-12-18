@@ -1,5 +1,9 @@
 import seed from '../data/claims.json' with { type: 'json' };
 import { TOPICS, STATUSES, RELATIONS, todaySingapore, validDate, filterArchive, projectAsOf } from '../public/archive-domain.mjs';
+import { SECURITY_HEADERS } from './headers.mjs';
+
+// On Cloudflare this Worker runs only for /api/* (see wrangler.jsonc). Pages, files and unknown
+// paths are served without it, with the headers and 404 page that scripts/build-cloud.mjs writes.
 
 const json = (data, status = 200, extra = {}) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extra } });
 export default {
@@ -31,9 +35,7 @@ export default {
       if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
       const response = await env.ASSETS.fetch(request);
       const secured = new Response(response.body, response);
-      secured.headers.set('X-Content-Type-Options', 'nosniff');
-      secured.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-      secured.headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
+      for (const [name, value] of Object.entries(SECURITY_HEADERS)) secured.headers.set(name, value);
       return secured;
     } catch (error) {
       console.error(JSON.stringify({ event: 'request_error', message: error instanceof Error ? error.message : 'unknown' }));

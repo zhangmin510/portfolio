@@ -20,6 +20,8 @@ npm run deploy
 
 Cloudflare 配置位于 `wrangler.jsonc`，新 Worker 名为 `ai-time-capsule`，自定义域名为 `timecapsule.zhangmin.name`。只发布 `dist-cloud/` 和 Worker 的公开种子，不发布 `runtime/`、环境文件、测试记录或本地归档。`worker-configuration.d.ts` 由 `wrangler types` 生成。
 
+只有 `/api/*` 经过 Worker。页面、静态文件和不存在的路径由 Cloudflare 直接返回，不计入 Worker 每天的免费请求额度。安全头写在 `worker/headers.mjs`，Worker 和 `npm run build:cloudflare` 共用这一份；构建时生成 `dist-cloud/_headers` 和 404 页。
+
 ## 运行
 
 需要 Node.js 22 或更高版本。
@@ -96,4 +98,4 @@ npm run check-sources
 
 ## 验证范围
 
-15 项测试涵盖未来证据和结论过滤、搜索不泄漏未来证据、来源日期约束、判断依据约束、日期/链接校验、编辑历史还原、导入批次校验、持久化和并发串行写入，以及 HTTP 快照导出和写入保护；另验证浏览器访客隔离、刷新恢复、个人 JSON 导出、导入及存储失败时保持原数据、公开 Worker API 只读与 404 行为。
+16 项测试涵盖未来证据和结论过滤、搜索不泄漏未来证据、来源日期约束、判断依据约束、日期/链接校验、编辑历史还原、导入批次校验、持久化和并发串行写入，以及 HTTP 快照导出和写入保护；另验证浏览器访客隔离、刷新恢复、个人 JSON 导出、导入及存储失败时保持原数据、公开 Worker API 只读与 404 行为，以及 Cloudflare 只让 `/api/*` 经过 Worker、静态文件的安全头与 Worker 一致。
