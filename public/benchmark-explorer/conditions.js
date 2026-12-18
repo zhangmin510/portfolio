@@ -2,6 +2,7 @@ import { unavailableVehicle } from './protocol-intent.js'
 import { inVehicle } from './scenarios.js'
 import { matchingCases, isCaseSubset } from './dynamic-pages.js'
 import { hasSubject } from './selection.js'
+import { consumeReleaseRules } from './release-intent.js'
 
 // Keep documented usage paths separate. A price covers one cost unit and a license
 // covers the specified data only. We never infer either from a public code link.
@@ -17,6 +18,7 @@ export const conditionLabels = {
 export const conditionOptions = {
   documented: {
     license: ['有许可或上游资料', 'License or upstream details'],
+    usageScope: ['明确列出使用限制或商业评测条件', 'Use restrictions or commercial conditions specified'],
     runtime: ['有运行或判分说明', 'Runtime or grading notes'],
     price: ['有费用依据', 'Charges or estimates'],
     volume: ['有工作量依据', 'Workload documented'],
@@ -37,7 +39,7 @@ export const conditionOptions = {
     rules: ['无需模型裁判', 'No model judge needed'],
     api: ['外部 API 使用说明', 'External API instructions'],
     simulation: ['仿真环境', 'Simulation'],
-    vehicle: ['实车试验规程', 'Physical vehicle test protocol'],
+    vehicle: ['实车测试或观察', 'Physical vehicle tests or observations'],
     voiceCommand: ['车内语音指令执行', 'In-cabin voice execution'],
     remoteControl: ['手机远控试验', 'Remote app test'],
     weakSignal: ['车辆弱信号试验', 'Weak vehicle signal'],
@@ -133,6 +135,8 @@ export function hasEvidence(p, key, r) {
       const row = r?.availability[i]
       return row?.code === 'open' && repoFile.test(row.source)
     })
+  if (key === 'usageScope')
+    return !!p.license?.url && ['commercial', 'research', 'approval'].includes(p.license.policy)
   if (key === 'openCode')
     return (
       codeTerms.test(p.repository?.name) &&
@@ -405,7 +409,7 @@ const materials = [
   ['questions', /(?:原题|题目|试题|测试题|评测题|语料)|\b(?:test )?(?:questions?|items?|corpus)\b/i],
   [
     'answers',
-    /(?:参考|标准|正确)?(?:答案|标注)|\b(?:reference |gold |expected |ground[ -]truth )?(?:answers?|labels?|references?)\b/i,
+    /(?:参考|标准|正确)?(?:答案|标注|标签)|\b(?:reference |gold |expected |ground[ -]truth )?(?:answers?|labels?|references?)\b/i,
   ],
   [
     'scorer',
@@ -415,7 +419,7 @@ const materials = [
 ]
 const materialTerm = '(?:' + materials.map(([, re]) => re.source).join('|') + ')'
 const materialJoin =
-  /(?:\s*(?:、|，|,|\+|以及|和|与|及|跟|&|\band\b|\bplus\b)\s*(?:and )?(?:a |the |公开的?|开源的?|官方)?)/
+  /(?:\s*(?:、|，|,|\+|以及|和|与|及|跟|&|\band\b|\bplus\b)\s*(?:and )?(?:有|提供|包含|with )?(?:a |the |公开的?|开源的?|官方)?)/
     .source
 const materialList = new RegExp(materialTerm + '(?:' + materialJoin + materialTerm + '){1,3}', 'gi')
 function parseMaterials(q, input, put) {
@@ -460,7 +464,10 @@ export function parseConditions(input, hard, pref) {
       if (key) {
         const parsed = typeof value === 'function' ? value(s) : value
         if (parsed === null) return s
-        for (const v of Array.isArray(parsed) ? parsed : [parsed]) put(key, v, args.at(-2), s.length)
+        for (const v of Array.isArray(parsed) ? parsed : [parsed]) {
+          const [dimension, item] = Array.isArray(v) ? v : [key, v]
+          put(dimension, item, args.at(-2), s.length)
+        }
       }
       return blanks(s)
     })
@@ -508,6 +515,28 @@ export function parseConditions(input, hard, pref) {
     'langs',
     'both',
   )
+  consume(
+    /\b(?:no|without|cannot (?:use|access)|must not (?:use|access)) (?:the |a )?(?:live |external |public )(?:internet|network|web)(?: connection| access)?\b|(?:必须|只能|限于)(?:在)?本地(?=测|测试|评测|解析)/gi,
+    'access',
+    'offline',
+  )
+  consume(
+    /(?:不要|排除|不看|不用|不接受)(?:本地(?:的|合成|模拟|受控)?|合成)(?:网页|站点|页面|测试页)(?:样例)?|\b(?:exclude|without|skip|no|not) (?:local|synthetic|controlled) (?:web )?(?:pages?|sites?|fixtures?)\b/gi,
+    'exclude',
+    'tasks:js-fixture',
+  )
+  // Retain the live-site requirement when the page also needs a specific rendering step.
+  consume(
+    /(?:不要|排除|不看|不用|不接受)(?:真实)?(?:线上|公网)(?:网站|网页|页面|站点)|\b(?:exclude|without|skip|no|not) (?:real|live) (?:public )?(?:websites?|sites?)\b/gi,
+    'exclude',
+    'tasks:page-fetch',
+  )
+  consume(
+    /(?:只(?:要|看)|要求|必须)?(?:真实)?(?:线上|公网)(?:网站|网页|页面|站点)|\b(?:real|live) (?:public )?(?:websites?|sites? on the web)\b/gi,
+    'alsoTasks',
+    'page-fetch',
+  )
+  consumeReleaseRules(consume)
   // A real test vehicle can be required by a protocol, even when the
   // workload cannot be downloaded. Recorded speech alone is insufficient.
   consume(new RegExp(unavailableVehicle.source, 'gi'))
@@ -615,7 +644,11 @@ export function parseConditions(input, hard, pref) {
       'runtime',
       'vehicle',
     )
-    consume(/(?<!仿)(?:真车|实车)(?:上|里|中)?(?!实测|测试|试验|验证|控制|环境)/gi, 'runtime', 'vehicle')
+    consume(
+      /(?<!仿)(?!实车内温度)(?:真车|实车)(?:上|里|中)?(?!实测|测试|试验|验证|控制|环境)/gi,
+      'runtime',
+      'vehicle',
+    )
     consume(
       /(?:分心(?:驾驶)?(?:和|跟|、|与|及)疲劳|疲劳(?:驾驶)?(?:和|跟|、|与|及)分心)(?:驾驶)?(?=.{0,10}(?:两项|同时|都(?:要|得|需要|必须|覆盖)|全都))|\bboth (?:driver )?(?:drowsiness|fatigue|distraction) and (?:drowsiness|fatigue|distraction)\b/gi,
       'pending',
@@ -670,6 +703,30 @@ export function parseConditions(input, hard, pref) {
     /(?:题集|数据集?)?(?:许可|授权)(?:尚未|未|待)(?:核实|确认|复核|明确|核对)|\b(?:unverified|unconfirmed|unclear) (?:data(?:set)? )?(?:licen[cs]es?|terms)\b|\b(?:data(?:set)? )?(?:licen[cs]es?|terms) (?:unverified|unconfirmed|unclear)\b/gi,
     'license',
     'unverified',
+  )
+  // A request to avoid additional approval for commercial evaluation
+  // requires a positive grant. Unknown terms cannot satisfy it.
+  consume(
+    /(?:排除|不想要|不要|别给我|不考虑|不接受)?(?:商用|商业(?:用途|使用|评测|应用))(?:不需要?|不用|无须|无需|不必)(?:另行?|额外|另外|再|单独)?(?:获得?|取得|申请)?(?:许可|同意|授权|批准)|(?:排除|不要|别给我|不考虑|不接受)(?:(?:商用|商业(?:用途|评测|使用))|还)?(?:需要?|须|得|要)(?:另行?|单独|另外|额外|再)(?:获得?|取得|申请)?(?:商业)?(?:许可|同意|授权|批准)|(?:商用|商业(?:评测|用途))(?:还)?(?:需要?|得|要)(?:自己|另行?|单独|另外|额外|再)?(?:获得?|取得|申请)?(?:许可|同意|授权|批准)的?(?:先|都)?(?:排除|不要|不考虑)|\b(?:(?:do not|don['’]t) (?:give|show) me|skip|exclude|avoid) (?:(?:benchmarks|datasets|ones|those) (?:where|for which) )?commercial (?:use|evaluation) (?:requires?|needs?) (?:extra|additional|prior|separate) (?:permission|authorization|approval)|\bcommercial (?:use|evaluation) (?:(?:must be |is )?(?:allowed |permitted )?without|does not require|doesn't require|must not require) (?:extra|additional|prior|separate) (?:permission|authorization|approval)\b/gi,
+    'license',
+    'commercial',
+  )
+  // “Additional permission required” is a restriction. Keep this whole
+  // phrase together before the generic license and cost rules below.
+  consume(
+    /(?:商用|商业(?:用途|使用|评测|应用))(?:需要?|须|必须|要求)(?:另行?|单独|另外|额外|事先)?(?:获得?|取得|申请)?(?:许可|同意|授权|批准)|\b(?:(?:(?:where|for which) )?commercial (?:use|usage|evaluation|applications?|purposes?) (?:needs?|requires?|is subject to) (?:an? )?(?:extra |additional |prior |separate )?(?:permission|authorization|approval|licen[sc]e)|(?:separate|additional|prior) (?:commercial (?:use )?)?(?:permission|approval|authorization) (?:is )?required for commercial (?:use|evaluation))\b/gi,
+    'license',
+    'approval',
+  )
+  // An upstream link or a repository license is not enough to infer the
+  // permitted use of the data. Check the policy of the selected path.
+  consume(
+    /(?:数据集?|题集|语料)(?:许可|授权)(?:无所谓|不限|不要求|没要求|无需明确|可有可无)|(?:不要求|不需要|无需|不必)(?:有|提供)?(?:明确的?)?(?:数据集?|题集|语料)?(?:许可|授权)(?!费)|\b(?:data(?:set)?|corpus) licen[cs]es? (?:are |is )?(?:optional|not (?:required|necessary|needed))\b|\b(?:do not|don['’]t) (?:need|require) (?:a |an )?(?:clear|explicit) (?:dataset|data) licen[cs]e\b/gi,
+  )
+  consume(
+    /(?:数据集?|语料|题集|题库)(?:使用)?(?:授权|许可)(?=\s*(?:(?:和|与|以及|、|及|,)\s*)?(?:全|都|均|必须|要|需要|得)*有(?:的|且|$|\s|,))|(?:有|提供|具备)?(?:明确|清晰|清楚)(?:的)?(?:数据集?|语料|题集|题库)(?:使用)?(?:授权|许可|用途限制)(?:条款)?|(?:数据集?|题集|语料)(?:的)?(?:使用)?(?:许可|授权|用途限制)(?:要|必须|得|需要|是|很)?(?:明确|清楚|清晰)|(?:(?:必须|只要|要求|需要|要找)(?:有|提供)|(?:有|提供|带)(?=(?:数据集?|题集|语料)?(?:许可|授权)(?:的|和|与|及|跟|或|、|,|$|\s)))(?:明确的?)?(?:数据集?|题集|语料)?(?:许可|授权)(?!(?:的)?(?:信息|资料|依据|说明|条款|费|名称|未|尚|再))|\b(?:(?:clearly specified|clear|explicit|known) (?:data(?:set)?|corpus) (?:use )?(?:licen[cs]es?|rights|terms|restrictions)|(?:with|must have|need|have|require|include) (?:an? )?(?:data(?:set)?|corpus) (?:use )?(?:licen[cs]es?|terms)(?! (?:tag|field|names?|metadata|details|information))|(?<=datasets? with )(?:clear|explicit) (?:terms|restrictions|licen[cs]es?)|(?:dataset|data) (?:use )?(?:licen[cs]es?|terms|restrictions) (?:must be|are|needs? to be) (?:clear|explicit|specified))\b/gi,
+    'documented',
+    'usageScope',
   )
   consume(
     /(?:历史|过往)(?:开销|成本|费用)(?:样例|示例|记录|估算)?|\bhistorical (?:costs?|prices?|pricing)\b/gi,
@@ -731,7 +788,7 @@ export function parseConditions(input, hard, pref) {
     'codeRepo',
   )
   consume(
-    /(?:有|带|附|提供|给出|要|需要|必须|需)(?:官方|公开|可用)?(?:参考|标准|正确)?(?:答案|标注)(?!质量|问题|是否|支持|准确|生成)|\b(?:include|includes|provide|provides|with|want|need|require|requires|have) (?:the |public )?(?:reference |gold |ground[ -]truth )?(?:answers|labels)\b/gi,
+    /(?:有|带|附|提供|给出|要|需要|必须|需)(?:官方|公开|可用)?(?:参考|标准|正确)?(?:答案|标注|标签)(?!质量|问题|是否|支持|准确|生成|分类|预测|提取)|\b(?:include|includes|provide|provides|with|want|need|require|requires|have) (?:the |public )?(?:reference |gold |ground[ -]truth )?(?:answers|labels)\b/gi,
     'available',
     'answers',
   )
@@ -741,7 +798,12 @@ export function parseConditions(input, hard, pref) {
     'scorer',
   )
   consume(
-    /(?:提供|公开|可下载)(?:官方)?(?:原题|题目|试题|语料)|\b(?:include|includes|provide|provides|with|need|require|requires|have) (?:the )?(?:original |test )?(?:questions|items)\b/gi,
+    /(?:同时)?(?:有|提供|需要|包含)(?:原题|题目|试题|语料)\s*[、和与及，]\s*(?:有|提供|需要|包含)?(?:参考|标准)?(?:答案|标签|标注)\s*[、和与及，]\s*(?:有|提供|需要|包含)?(?:评分|判分|打分)(?:器|脚本|程序)/gi,
+    'available',
+    ['questions', 'answers', 'scorer'],
+  )
+  consume(
+    /(?:提供|公开|可下载)(?:官方)?(?:原题|题目|试题|语料)|有(?:原题|题目|试题)(?=$|[,、]|和|与|及|的)|\b(?:include|includes|provide|provides|with|need|require|requires|have) (?:the )?(?:original |test )?(?:questions|items)\b/gi,
     'available',
     'questions',
   )
@@ -811,15 +873,11 @@ export function parseConditions(input, hard, pref) {
     /(?:无须|无需|不(?:需要|要求|限))\s*(?:可|能)?商用|commercial use (?:is )?(?:optional|not required)|(?:non[- ]?commercial|research.only) (?:is )?(?:ok|fine|acceptable)/gi,
   )
   consume(
-    /(?:仅限|限于|只允许|仅允许)?(?:非商业|非商用)(?:用途|使用|许可)?|(?:禁止|不能|不可|不得|不允许|不支持)(?:用于)?(?:商业(?:用途|使用)?|商用)|(?:限|仅供|仅限)?(?:学术|科研|研究)(?:用途|使用|专用)|\b(?:not (?:for )?commercial(?: use| purposes)?|(?:for )?non[ -]?commercial(?: academic)?(?: research)?(?: use)?(?: only)?|(?:academic|research)[ -](?:only|use only)|no commercial use|commercial use (?:is )?(?:not allowed|prohibited))\b/gi,
+    /(?:仅限|限于|只允许|仅允许)?(?:非商业|非商用)(?:用途|使用|许可)?|(?:禁止|不能|不可|不得|不允许|不支持)(?:用于)?(?:商业(?:用途|使用)?|商用)|(?:明确要求|要求)?(?:限|仅供|仅限|仅)?(?:学术|科研|研究)(?:用途|使用|专用)|\b(?:not (?:for )?commercial(?: use| purposes)?|(?:for )?non[ -]?commercial(?: academic)?(?: research)?(?: use)?(?: only)?|(?:academic|research)[ -](?:only|use only)|no commercial use|commercial use (?:is )?(?:not allowed|prohibited))\b/gi,
     'license',
     'research',
   )
-  consume(
-    /商用(?:需(?:要)?|须)(?:另行?|单独)?(?:申请|许可|授权)|separate commercial permission/gi,
-    'license',
-    'approval',
-  )
+  consume(/商用(?:需(?:要)?|须)(?:另行?|单独)?申请|separate commercial permission/gi, 'license', 'approval')
   consume(
     /(?:允许|可以?|支持|准许|能够?|用于|具有)?(?:商用|商业(?:用途|评测|使用|许可|授权|应用|项目|场景|化))|commercial(?:ly)?[ -](?:use|usage|rights?|licen[cs]\w*|permitted|allowed|usable|applications?|evaluations?|purposes?|friendly)|\bcommercial\b/gi,
     'license',

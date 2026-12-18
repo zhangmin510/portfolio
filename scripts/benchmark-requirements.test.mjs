@@ -7,7 +7,7 @@ import {
   relatedConditions,
   usageMatches,
 } from '../public/benchmark-explorer/conditions.js'
-import { revisionWindows } from '../public/benchmark-explorer/facets.js'
+import { revisionWindows as revisionsAsOf, catalogDate } from '../public/benchmark-explorer/facets.js'
 import { checkRecord } from './benchmark-editor.mjs'
 import { requests, situations } from './benchmark-search-fixtures.mjs'
 
@@ -79,8 +79,11 @@ describe('分开核实用户要求的证据', () => {
     }
     expect(ids('测动态网页的字段抽取')).toEqual([
       'lexbench-web-fetch',
+      'obscura-render',
       'scraping-bench',
+      'scraping-hydration',
       'stagehand-frames',
+      'thunderbit-dynamic',
       'web-extraction-eval',
     ])
     expect(ids('ReadPage 解析正文，不要求执行 JavaScript')).toEqual(ids('网页正文抽取'))
@@ -97,7 +100,11 @@ describe('分开核实用户要求的证据', () => {
     expect(hasEvidence({ rows: [1] }, 'codeRepo', row(source))).toBe(false)
     expect(intent('我需要代码仓库修复的评测').hard).toEqual({ tasks: ['repo'] })
     expect(ids('网页解析，必须提供代码仓库')).toContain('webmainbench')
-    expect(ids('车窗能不能关，不能是模拟器')).toEqual(['cicap-remote', 'ivista-voice-control'])
+    expect(ids('车窗能不能关，不能是模拟器')).toEqual([
+      'cicap-remote',
+      'ict300-voice',
+      'ivista-voice-control',
+    ])
     expect(ids('车窗能不能关，不能是模拟器，必须有CAN总线记录')).toEqual([])
   })
 })
@@ -244,9 +251,12 @@ describe('资料与许可不能跨分区推断', () => {
       const expected = [
         'article-extraction',
         'lexbench-web-fetch',
+        'obscura-render',
         'page2ai',
         'scraping-bench',
+        'scraping-hydration',
         'stagehand-frames',
+        'thunderbit-dynamic',
         'web-extraction-eval',
         'webmainbench',
       ]
@@ -325,8 +335,11 @@ describe('口语表达中的测量边界', () => {
       expect(ids(q), q).not.toContain('car-bench')
       expect(ids(q, { skip: ['runtime'] }), q).toContain('car-bench')
     }
-    for (const q of ['不用真车，测车载空调', 'Simulated car control is fine, real car not required'])
-      expect(ids(q), q).toEqual(['car-bench'])
+    for (const q of ['不用真车，测车载空调', '测车载空调，不用真车']) expect(ids(q), q).toEqual(['car-bench'])
+    expect(ids('Simulated car control is fine, real car not required')).toEqual([
+      'car-bench',
+      'mb-agent-comfort',
+    ])
   })
   it('录音质量、降噪、误唤醒、人群和联合覆盖条件不得由相邻任务顶替', () => {
     for (const q of [
@@ -476,6 +489,13 @@ describe('短句与真实使用条件', () => {
     expect(ids('评测金融知识的，开源且可商用，必须离线')).toEqual([])
   })
   it('按日历月回溯，日期精度不足以判断边界时不冒充符合', () => {
+    const revisionWindows = (date) => revisionsAsOf(date, '2026-12-17')
+    expect(revisionsAsOf(catalogDate)).toContain('month')
+    expect(revisionsAsOf('2026-11-17', '2026-12-18')).not.toContain('month')
+    expect(revisionsAsOf('2026-11-18', '2026-12-18')).toContain('month')
+    expect(revisionsAsOf('2024-02-28', '2024-03-31')).not.toContain('month')
+    expect(revisionsAsOf('2024-02-29', '2024-03-31')).toContain('month')
+    expect(revisionsAsOf('2025-02-28', '2025-03-31')).toContain('month')
     expect(revisionWindows('2026-06')).not.toContain('half')
     expect(revisionWindows('2026-06-17')).toContain('half')
     expect(revisionWindows('2026-07')).toContain('half')

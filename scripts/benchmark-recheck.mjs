@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { byId, maintenanceLabel } from '../public/benchmark-explorer/catalog.js'
+import { atDecember17Review, maintenanceLabel } from '../public/benchmark-explorer/catalog.js'
 import { conditionOptions, inspectionKinds } from '../public/benchmark-explorer/conditions.js'
 import { csv } from './benchmark-coverage.mjs'
 export const reviewDate = '2026-12-17'
@@ -54,7 +54,7 @@ function row(r, checked) {
 }
 export function licenseRows() {
   return termsIds.flatMap((id) => {
-    const r = byId.get(id)
+    const r = atDecember17Review(id)
     const paths = r.paths.filter((p) => p.license)
     if (!paths.length) throw new Error('No terms review for ' + id)
     return paths.map(({ license: l, scope, langs }) => ({
@@ -75,7 +75,7 @@ export function licenseRows() {
 }
 export function maintenanceRows() {
   return statusIds.map((id) => {
-    const r = byId.get(id)
+    const r = atDecember17Review(id)
     const i = r.inspection
     return {
       ...row(r, i.checked),

@@ -58,6 +58,40 @@
 
 [座舱语音指令](https://zhangmin.name/benchmark-explorer/#item=mac-slu) · [实车语音唤醒](https://zhangmin.name/benchmark-explorer/#item=ivista-wake) · [网页精标](https://zhangmin.name/benchmark-explorer/#item=webmainbench) · [动态字段](https://zhangmin.name/benchmark-explorer/#item=scraping-bench) · [中文合同审查](https://zhangmin.name/benchmark-explorer/#item=zhifa-bench) · [量化策略回测](https://zhangmin.name/benchmark-explorer/#item=backtestbench)
 
+## 按文件反查基准，锁定复测版本
+
+手上只有一份文件时，打开目录顶部的“使用指引”，展开“用本地文件或 SHA-256 反查基准”。选择不超过 128 MiB 的本地文件，或粘贴完整的 64 位十六进制摘要。这个工具只在浏览器里比对，不上传文件、不保存输入。请在这里核对非公开摘要，普通搜索框的内容会写入分享链接。
+
+打开结果的“文件校验”可下载这条记录的 JSON 清单，按行比对本地文件。大文件可用 macOS 的 shasum -a 256、Linux 的 sha256sum 或 Windows PowerShell 的 Get-FileHash 计算，再粘贴摘要。没有命中时，检查是否比错压缩包、解压文件、换行格式或版本。目录只覆盖已列出的文件。
+
+同一个摘要可能对应多个路径。命中表示文件字节一致，完整题库、许可、环境和模型结果仍需单独确认。2026-12-18 的清单覆盖 345 个独立基准及 1 个分项。882 条记录中 874 条按文件重算，8 条取自发布方 Git LFS 记录。
+
+要检查算法怎样判分，打开“文件校验”里的指标计算或规则判定链接。158 个基准的 193 份脚本已标注行号，其中 136 个基准定位到指标或判定规则。仅做分数汇总或处理模型裁判输出的脚本另列。行号指向核对过的片段，校验值覆盖整个文件。
+
+在更多筛选里按“版本标识范围”区分数据版本、评分协议、运行环境与工具。分区名或年份可以帮你定位材料，但无法证明题目不变。“复测资料”中的条件须同时满足。试搜“有数据版本也要有实质更新记录”，在详情中分别核对版本出处与变更日期。
+
+[下载文件校验清单 · 882 行 CSV](https://zhangmin.name/benchmark-explorer/checksums-20261218.csv) · [下载版本与复测说明 · 222 行 CSV](https://zhangmin.name/benchmark-explorer/releases-20261218.csv) · [本站重算过输入文件](https://zhangmin.name/benchmark-explorer/#tab=bench&reproducibility=recomputedInputs) · [指标计算与判分规则](https://zhangmin.name/benchmark-explorer/#tab=bench&reproducibility=scoring) · [核对输入、标注与判分代码](https://zhangmin.name/benchmark-explorer/#tab=bench&reproducibility=inputs&reproducibility=answers&reproducibility=scoring) · [文件与方法差异](https://zhangmin.name/benchmark-explorer/#tab=bench&reproducibility=compared) · [重复文件示例](https://zhangmin.name/benchmark-explorer/#item=fatigueview) · [金融任务的评分与题目变更](https://zhangmin.name/benchmark-explorer/#item=finance-agent)
+
+## 区分听懂、执行与实车状态
+
+想找真实车控结果，可以搜“一句话降温并开车窗”。ICT-300 的问界 M7 报告记录了两个动作，零跑 T03 报告中有听懂开窗却没执行的例子。详情把口令观察与分项计分分开。日常功能、识别纠错和对话三项合计满分 35 分，手机远控另计。
+
+只关心实车时，把“必须实车”写进查询。语音调温需要区分设定值与舱内测温。若还要求 CAN 回传、车窗位移或舱内实际温度，现有证据无法覆盖。奔驰的 15 个模拟样例适合先核对工具名和参数。车主反馈、媒体报道、规程及车型成绩的证据范围各不相同。
+
+Euro NCAP 的车窗与空调项目查按键、触控规程。语音另查拨号、媒体和导航。13 份车型页给出功能组表现，不能据此推算具体口令的成功率。本站核对了公开资料，未操作实车。
+
+[ICT-300 实车记录](https://zhangmin.name/benchmark-explorer/#item=ict300-voice) · [新出行语音规程](https://zhangmin.name/benchmark-explorer/#item=xcx-ic-test) · [Euro NCAP 车型结果](https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls) · [语音信息娱乐](https://zhangmin.name/benchmark-explorer/#item=sd203-voice) · [按键与触控](https://zhangmin.name/benchmark-explorer/#item=sd203-manual) · [模拟工具与参数](https://zhangmin.name/benchmark-explorer/#item=mb-agent-comfort) · [车主观察](https://zhangmin.name/benchmark-explorer/#item=tesla-owner-controls)
+
+## 对比初始页面、渲染结果与接口
+
+如果抓取器拿到 HTML 却读不到内容，先查“React 挂载和 Next.js 水合”。本站在本地用 3 个种子各跑两种页面。禁用脚本或只等 DOMContentLoaded 时，6 个页面均未显示目标字段。等待脚本请求完成并出现目标内容后，每页的 2 个字段都能读到。
+
+如果要核对接口和渲染结果，查看 Thunderbit 的动态商品页。本站对照了 8 条接口记录，每条核对 5 个字段，40 个值均相符。要测单页路由、可见性触发或 DOM 变化，可查 Obscura 的独立关卡，未在本次复跑范围内。
+
+这些对照仅说明固定样例在指定等待条件下的表现。要测线上网站，把“必须是线上网站”写入查询。若只能找到本地页面，请单独检查站点、采集时间、浏览器和等待策略后再决定能否采用。
+
+[下载本地渲染对照 · JSON](https://zhangmin.name/benchmark-explorer/render-20261218.json) · [挂载与水合记录](https://zhangmin.name/benchmark-explorer/#item=scraping-hydration) · [商品与接口对照](https://zhangmin.name/benchmark-explorer/#item=thunderbit-dynamic) · [路由与观察器](https://zhangmin.name/benchmark-explorer/#item=obscura-render)
+
 ## 选择实车车控和动态网页任务
 
 实车动作要指定渠道。IVISTA 车内语音试验按座位记录开窗结果，弱信号下的手机试验检查门锁与空调。C-ICAP 手机远控分别统计车窗和空调各 30 次，检查实车响应和 App 反馈。车外误触发、行车限制与正常执行分别计分。请核对试验规程的版本与适用车型。本站未做实车试验。
@@ -92,13 +126,15 @@
 
 例如 SciFact 的原仓库分别说明声明标注、摘要库和代码的许可，托管数据卡另有标注。先确定实际使用的文件来源。看到“分项授权”或“数据许可未核实”时，打开所列出处，向权利人确认尚不明确的部分。
 
-“有许可或上游资料”包含需要另查的原始材料。“允许商业评测（有条件）”要求有覆盖该分区的授权依据，仍须遵守署名等条件。仅有发布方标注、条款冲突或授权不明的条目无法通过商业评测筛选。
+“有许可或上游资料”包含需要另查的原始材料。搜索“有明确数据许可”可查看明确限研究、商用需另获许可或列明商业评测条件的分区。“允许商业评测（有条件）”要求有覆盖该分区的授权依据，仍须遵守署名等条件。仅有发布方标注、条款冲突或授权不明的条目无法通过商业评测筛选。
 
 “许可核对”是目录查阅出处的日期。以 Social IQA 为例，下载 v1.4 压缩包可查看 LICENCE-CC-BY-4.txt。HateXplain 的同一数据卡列出两种不同条款，应在复用前核实。
 
-[SciFact 许可差异](https://zhangmin.name/benchmark-explorer/#item=scifact) · [Social IQA 版本许可](https://zhangmin.name/benchmark-explorer/#item=socialiqa) · [HateXplain 许可冲突](https://zhangmin.name/benchmark-explorer/#item=hatexplain) · [需另查上游的基准](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=upstream) · [有仓库许可的条目](https://zhangmin.name/benchmark-explorer/#documented=repository) · [许可待核实的基准](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=unverified)
+[SciFact 许可差异](https://zhangmin.name/benchmark-explorer/#item=scifact) · [Social IQA 版本许可](https://zhangmin.name/benchmark-explorer/#item=socialiqa) · [HateXplain 许可冲突](https://zhangmin.name/benchmark-explorer/#item=hatexplain) · [需另查上游的基准](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=upstream) · [明确列出用途条件](https://zhangmin.name/benchmark-explorer/#tab=bench&documented=usageScope) · [有仓库许可的条目](https://zhangmin.name/benchmark-explorer/#documented=repository) · [许可待核实的基准](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=unverified)
 
 ## 下载维护和许可复核清单
+
+2026-12-18 复查前一轮未决的 37 项维护和 23 项数据许可。两项同时出现的基准有 2 个，按编号去重共 58 个。NorQuAD 可固定到 ltg/norquad 的 472 条测试记录，原始标识有重复，建议保留复合标识。其余 36 项维护待复核。原有 23 项数据许可仍缺明确依据，本次新增的奔驰模拟样例同样缺少数据单独授权，全目录共 24 项。
 
 2026-12-17 复核 131 个基准，按原目录编号去重。其中 100 个有中国或美国团队参与。40 个维护项和 105 个许可项有 14 个重叠。按编号可回到当前详情，下载表保留本次结论和中英文说明。
 
@@ -106,7 +142,7 @@
 
 许可表按 115 条使用路径列出。按基准去重后，49 个需核对上游，17 个分项授权或条款有差异，8 个限研究或非商业使用，6 个仅有许可标注，2 个有支持有条件商业评测的依据，23 个仍未核实数据许可。没有明示授权时，应先向权利方确认。
 
-[下载维护复核 · 40 行 CSV](https://zhangmin.name/benchmark-explorer/maintenance-20261217.csv) · [下载数据许可 · 115 行 CSV](https://zhangmin.name/benchmark-explorer/licenses-20261217.csv) · [Q-Bench · A1](https://zhangmin.name/benchmark-explorer/#item=q-bench) · [WenetSpeech 勘误](https://zhangmin.name/benchmark-explorer/#item=wenetspeech) · [法律引注题集版本](https://zhangmin.name/benchmark-explorer/#item=law-citation-cn) · [中国团队 · 维护待复核](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&status=review) · [美国团队 · 维护待复核](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&status=review) · [中国团队 · 数据许可未核实](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&license=unverified) · [美国团队 · 数据许可未核实](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&license=unverified)
+[下载 12 月 18 日复查 · 60 行 CSV](https://zhangmin.name/benchmark-explorer/followup-20261218.csv) · [下载维护复核 · 40 行 CSV](https://zhangmin.name/benchmark-explorer/maintenance-20261217.csv) · [下载数据许可 · 115 行 CSV](https://zhangmin.name/benchmark-explorer/licenses-20261217.csv) · [NorQuAD 测试集](https://zhangmin.name/benchmark-explorer/#item=norquad) · [Q-Bench · A1](https://zhangmin.name/benchmark-explorer/#item=q-bench) · [WenetSpeech 勘误](https://zhangmin.name/benchmark-explorer/#item=wenetspeech) · [法律引注题集版本](https://zhangmin.name/benchmark-explorer/#item=law-citation-cn) · [中国团队 · 维护待复核](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&status=review) · [美国团队 · 维护待复核](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&status=review) · [中国团队 · 数据许可未核实](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&license=unverified) · [美国团队 · 数据许可未核实](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&license=unverified)
 
 ## 读懂费用和估算工作量
 
@@ -222,6 +258,40 @@ The browser matches phrases and rules locally. Check the filter chips for missed
 
 [Cockpit speech](https://zhangmin.name/benchmark-explorer/#item=mac-slu) · [Vehicle wake-word tests](https://zhangmin.name/benchmark-explorer/#item=ivista-wake) · [HTML annotations](https://zhangmin.name/benchmark-explorer/#item=webmainbench) · [Dynamic fields](https://zhangmin.name/benchmark-explorer/#item=scraping-bench) · [Chinese contracts](https://zhangmin.name/benchmark-explorer/#item=zhifa-bench) · [Backtesting](https://zhangmin.name/benchmark-explorer/#item=backtestbench)
 
+## Identify files and pin the right release
+
+Open Guide at the top of the catalog and expand “Find benchmarks by local file or SHA-256”. Choose a file up to 128 MiB or paste a complete 64-character hexadecimal digest. The finder works in your browser without uploading files or saving the input. Use it for private digests. The main search box includes queries in share links.
+
+Open File verification to save the entry’s JSON manifest or compare a local file with a specific row. For larger files, compute SHA-256 with shasum -a 256 on macOS, sha256sum on Linux or Get-FileHash in PowerShell. Check archive vs extracted contents, line endings and revisions when there is no match. Only listed files can match.
+
+Multiple paths can share a digest. A match confirms identical bytes for that file. Check dataset completeness, rights, environment and model results separately. The 2026-12-18 manifest spans 345 benchmarks and one subtask. Of 882 entries, 874 were hashed from file bytes and eight use publisher Git LFS metadata.
+
+For scoring logic, open the metric or rule link under File verification. We marked lines in 193 scripts across 158 benchmarks. Of these benchmarks, 136 include metric or rule code. Aggregation and judge output handling are tagged separately. Lines identify inspected sections. Digests cover whole files.
+
+In More filters, use Identifier scope to separate dataset releases, protocols, environments and tools. A split name or year alone cannot establish stable inputs. All selected Rerun materials must be present. Try “datasets with a known version and a revision date” and verify the release and the dated change separately.
+
+[File checksums · 882-row CSV](https://zhangmin.name/benchmark-explorer/checksums-20261218.csv) · [Release and rerun notes · 222-row CSV](https://zhangmin.name/benchmark-explorer/releases-20261218.csv) · [Recomputed input checksums](https://zhangmin.name/benchmark-explorer/#tab=bench&reproducibility=recomputedInputs) · [Metric and rule code](https://zhangmin.name/benchmark-explorer/#tab=bench&reproducibility=scoring) · [Check inputs, labels and scoring code](https://zhangmin.name/benchmark-explorer/#tab=bench&reproducibility=inputs&reproducibility=answers&reproducibility=scoring) · [File and method comparisons](https://zhangmin.name/benchmark-explorer/#tab=bench&reproducibility=compared) · [Repeated files](https://zhangmin.name/benchmark-explorer/#item=fatigueview) · [Financial evaluation changes](https://zhangmin.name/benchmark-explorer/#item=finance-agent)
+
+## Recognizing a command, executing it and checking vehicle state
+
+Try “lowering the temperature and opening the passenger window in one command”. The ICT-300 AITO M7 report describes both actions. The T03 report gives an example of recognizing a window request without acting. Check individual observations beside the 35-point voice rubric. Phone controls are scored separately.
+
+Add “real car required” for hardware. A changed temperature setting and a measured cabin temperature answer different questions. CAN telemetry, window displacement and actual cabin temperature remain unconfirmed. Use the 15 Mercedes-Benz examples for tool names and arguments. Owner notes, field reports, protocols and vehicle scores each have their own scope.
+
+Euro NCAP describes buttons and touch controls for climate and windows. Its voice section covers calling, media and navigation. The 13 vehicle reports provide category scores, which cannot determine individual command success rates. We reviewed public documents and did not operate vehicles.
+
+[ICT-300 observations](https://zhangmin.name/benchmark-explorer/#item=ict300-voice) · [XChuxing voice rubric](https://zhangmin.name/benchmark-explorer/#item=xcx-ic-test) · [Euro NCAP vehicle reports](https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls) · [Voice infotainment](https://zhangmin.name/benchmark-explorer/#item=sd203-voice) · [Buttons and touch](https://zhangmin.name/benchmark-explorer/#item=sd203-manual) · [Mock tools and arguments](https://zhangmin.name/benchmark-explorer/#item=mb-agent-comfort) · [Owner observations](https://zhangmin.name/benchmark-explorer/#item=tesla-owner-controls)
+
+## Compare initial HTML, rendered pages and API data
+
+If your fetcher returns HTML but misses fields, try “React mount and Next.js hydration”. We ran two local pages with three seeds each. None of the six showed the targets with scripts disabled or at DOMContentLoaded. After the data requests and a wait for the target, both fields were visible on every page.
+
+Thunderbit provides a dynamic product page for comparing the API with rendered records. We matched five fields on each of eight products, 40 values in all. Obscura has separate routing, visibility and DOM mutation cases outside this local rerun.
+
+The paired runs cover fixed examples and specific wait conditions. Ask for a “live website” to require a public site. Before applying a local example to your own site, check the host, sampling time, browser and wait strategy.
+
+[Download local rendering checks · JSON](https://zhangmin.name/benchmark-explorer/render-20261218.json) · [Mount and hydration checks](https://zhangmin.name/benchmark-explorer/#item=scraping-hydration) · [Product and API checks](https://zhangmin.name/benchmark-explorer/#item=thunderbit-dynamic) · [Routing and observers](https://zhangmin.name/benchmark-explorer/#item=obscura-render)
+
 ## Choose vehicle control and dynamic page tests
 
 Specify the control channel. IVISTA checks voice requests by seat and tests phone control of locks and AC under weak signal. C-ICAP checks physical response and app feedback over 30 trials each for windows and AC. Keep normal execution separate from outside triggers and restricted actions. Check the applicable edition and vehicle type. We did not conduct vehicle trials.
@@ -256,13 +326,15 @@ Data terms apply to the stated release or split. Repository terms describe the l
 
 SciFact lists separate terms for claim annotations, abstracts and code, while a hosted card has a different declaration. Identify your files first. For mixed or unknown terms, open the source and confirm permission with the rights holder.
 
-License or upstream details can include material that still needs clearance. The commercial filter requires evidence for the stated split. Attribution or other obligations may apply. A label alone, a conflict or unclear scope does not qualify.
+License or upstream details can include material that still needs clearance. Search for “explicit dataset license” to see splits with research restrictions, a separate approval requirement or stated commercial conditions. The commercial filter requires evidence for the stated split. Attribution or other obligations may apply. A label alone, a conflict or unclear scope does not qualify.
 
 Terms checked records when the directory reviewed the source. The Social IQA v1.4 archive includes LICENCE-CC-BY-4.txt. The HateXplain card lists two different licenses. Resolve that discrepancy before reuse.
 
-[SciFact terms](https://zhangmin.name/benchmark-explorer/#item=scifact) · [Social IQA release terms](https://zhangmin.name/benchmark-explorer/#item=socialiqa) · [HateXplain licensing conflict](https://zhangmin.name/benchmark-explorer/#item=hatexplain) · [Upstream rights to check](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=upstream) · [Repository terms](https://zhangmin.name/benchmark-explorer/#documented=repository) · [Unverified data terms](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=unverified)
+[SciFact terms](https://zhangmin.name/benchmark-explorer/#item=scifact) · [Social IQA release terms](https://zhangmin.name/benchmark-explorer/#item=socialiqa) · [HateXplain licensing conflict](https://zhangmin.name/benchmark-explorer/#item=hatexplain) · [Upstream rights to check](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=upstream) · [Stated usage conditions](https://zhangmin.name/benchmark-explorer/#tab=bench&documented=usageScope) · [Repository terms](https://zhangmin.name/benchmark-explorer/#documented=repository) · [Unverified data terms](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&license=unverified)
 
 ## Download maintenance and license reviews
+
+On 2026-12-18 we revisited 37 maintenance and 23 data-license questions. Two projects overlap, leaving 58 distinct IDs. NorQuAD can be pinned to the 472 test records in ltg/norquad. Preserve composite keys because original IDs repeat. Maintenance is unresolved for 36 projects. All 23 prior data grants remain unverified, as does the new Mercedes-Benz sample, bringing the catalog total to 24.
 
 The 2026-12-17 review covers 131 original IDs, including 100 involving teams from China or the US. Fourteen IDs occur in both the 40 maintenance and 105 licensing checks. The extracts preserve the bilingual findings. Catalog links open current details.
 
@@ -270,7 +342,7 @@ The Q-Bench finding applies to A1 development data only. WenetSpeech published c
 
 The licensing file lists 115 usage paths. By distinct project, 49 need upstream checks, 17 have mixed terms, 8 restrict use to research or noncommercial purposes, 6 have labels only, 2 have evidence for conditional commercial evaluation, and 23 lack confirmed data terms. Seek clarification from rights holders where necessary.
 
-[Download maintenance findings · 40-row CSV](https://zhangmin.name/benchmark-explorer/maintenance-20261217.csv) · [Download data terms · 115-row CSV](https://zhangmin.name/benchmark-explorer/licenses-20261217.csv) · [Q-Bench · A1](https://zhangmin.name/benchmark-explorer/#item=q-bench) · [WenetSpeech corrections](https://zhangmin.name/benchmark-explorer/#item=wenetspeech) · [Legal citation versions](https://zhangmin.name/benchmark-explorer/#item=law-citation-cn) · [China · pending maintenance](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&status=review) · [US · pending maintenance](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&status=review) · [China · unverified data terms](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&license=unverified) · [US · unverified data terms](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&license=unverified)
+[18 Dec follow-up · 60-row CSV](https://zhangmin.name/benchmark-explorer/followup-20261218.csv) · [Download maintenance findings · 40-row CSV](https://zhangmin.name/benchmark-explorer/maintenance-20261217.csv) · [Download data terms · 115-row CSV](https://zhangmin.name/benchmark-explorer/licenses-20261217.csv) · [NorQuAD test split](https://zhangmin.name/benchmark-explorer/#item=norquad) · [Q-Bench · A1](https://zhangmin.name/benchmark-explorer/#item=q-bench) · [WenetSpeech corrections](https://zhangmin.name/benchmark-explorer/#item=wenetspeech) · [Legal citation versions](https://zhangmin.name/benchmark-explorer/#item=law-citation-cn) · [China · pending maintenance](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&status=review) · [US · pending maintenance](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&status=review) · [China · unverified data terms](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=CN&license=unverified) · [US · unverified data terms](https://zhangmin.name/benchmark-explorer/#tab=bench&targetType=bench&country=US&license=unverified)
 
 ## Read cost evidence and plan a run
 

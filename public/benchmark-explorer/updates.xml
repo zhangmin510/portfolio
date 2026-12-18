@@ -15,6 +15,24 @@
 <description>2026-12-17&lt;br/&gt;逐题对比 v5 与未打标签的 847bc590 草稿。在相同的 532 个编号中，动态分区有 17 个页面调整了 19 个正文范围设置。两次取数使用相同任务 ID。&lt;br/&gt;Compared with the untagged 847bc590 draft, v5 adjusts 19 main or full content scopes across 17 dynamic cases. All 532 IDs align between the two files.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch/commit/e1102cc958d388372ec662d639c6b5fd14001e09&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-bd940585f97d6f28e0f3aebd891a862ffa4ca64171835d1db1bea8e5e01c640f</guid>
+<title>Euro NCAP · General Vehicle Controls · JAECOO 8 JAECOO 8 PHEV, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-12-16</dc:date>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-16&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 60%，舒适与信息娱乐 80%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 60%, comfort and infotainment 80%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/jaecoo/8/1277/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-ccc19910b3be13ade35a3547d2bf12ad191465c93416de710bc7236aee36ed9a</guid>
+<title>Euro NCAP · General Vehicle Controls · Renault Twingo Renault Twingo E-Tech, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-12-16</dc:date>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-16&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 100%，舒适与信息娱乐 100%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 100%, comfort and infotainment 100%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/1263/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-3b8d18ff58f27594d9a18dab559c023ee7047304f4eca6faad8a94d542779ffe</guid>
 <title>MMMU · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=mmmu</link>
@@ -139,6 +157,42 @@
 <dc:date>2026-12-10</dc:date>
 <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
 <description>2026-12-10&lt;br/&gt;Cioffi &amp;amp; Scaramuzza&lt;br/&gt;表 II。基线列出 UZH-FPV 的平移和旋转轨迹误差。横线表示跟踪失败。&lt;br/&gt;Table II lists translational and rotational trajectory error on UZH-FPV. A dash denotes tracking failure.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2607.06023v3#page=10&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-1d181ccb9888ce8d91d7514bd11ed2cd1c8c272abb2439ea14265fcae4386ee8</guid>
+<title>Euro NCAP · General Vehicle Controls · JAECOO 5 JAECOO 5 BEV 58.9 kWh, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-12-09</dc:date>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-09&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 100%，舒适与信息娱乐 80%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 100%, comfort and infotainment 80%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/jaecoo/5/1279/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-29bf741d0ab35caf39dc05419f7c587938a8414fc1efb2d1922e61e8a66a5e62</guid>
+<title>Euro NCAP · General Vehicle Controls · Toyota RAV4 Toyota RAV4 HEV &apos;High&apos; 4x2, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-12-09</dc:date>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-09&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 100%，舒适与信息娱乐 100%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 100%, comfort and infotainment 100%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/1260/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-4621da777b77019901f997ae5f6e2f89d1b64f374248822735bbbcc784e9db97</guid>
+<title>Euro NCAP · General Vehicle Controls · GEELY MONJARO EM-i GEELY MONJARO EM-i PHEV &apos;Pro&apos; 4x2, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-12-09</dc:date>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-09&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 60%，舒适与信息娱乐 80%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 60%, comfort and infotainment 80%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/geely/monjaro%2Bem-i/1271/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-5df6e2f0be3e42d83138118bf8a7760981696eb432fdef794fad67a7327aaeb5</guid>
+<title>Euro NCAP · General Vehicle Controls · Lexus ES Lexus ES 300e &apos;Core&apos; 4x2, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-12-09</dc:date>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-09&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 100%，舒适与信息娱乐 100%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 100%, comfort and infotainment 100%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/1259/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-7e946f2dbe41f134d2b89bb9f328a6948e24ae15430e816ca1ba30a80c90485c</guid>
@@ -402,6 +456,15 @@
 <description>2026-11-20&lt;br/&gt;官方评测榜新增模型成绩。&lt;br/&gt;The official leaderboard added a model result.&lt;br/&gt;&lt;a href=&quot;https://rank.opencompass.org.cn/leaderboard/llm&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-b7b45dbbccd9e0e8be02ea1e0d0b0a105e9bab5b35f8706bc576eb37ce256b89</guid>
+<title>Euro NCAP · General Vehicle Controls · BMW X5 X5 40d xDrive, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-11-18</dc:date>
+<pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+<description>2026-11-18&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 100%，舒适与信息娱乐 80%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 100%, comfort and infotainment 80%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/1268/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-496071cba1ec994e592932ea3c85ee95241dc79cb814e24b8513711b7cd03fa0</guid>
 <title>web-extraction-eval · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=web-extraction-eval</link>
@@ -456,6 +519,15 @@
 <description>2026-11-11&lt;br/&gt;OpenCompass 修复中文选项提取规则的缺失分隔符。复测时需记录评分器提交。&lt;br/&gt;OpenCompass fixed a missing separator in the Chinese option extraction patterns. Pin the scorer commit for repeat runs.&lt;br/&gt;&lt;a href=&quot;https://github.com/open-compass/opencompass/commit/8b4193ff01cfbdb870a573330b2b199e20242bba&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-2e4927641028d9864ec0ad097454cbef46f7a1b7883d953751abbde41796e33e</guid>
+<title>TRACE · Web scraping API benchmark · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=trace-fetch</link>
+<category>revision</category>
+<dc:date>2026-11-07</dc:date>
+<pubDate>Sat, 07 Nov 2026 00:00:00 GMT</pubDate>
+<description>2026-11-07&lt;br/&gt;v6 采样协议从每天改为每周五 00:15 UTC 抽取此前未测的 URL。应保留采样日期和协议标识。&lt;br/&gt;The v6 collector switched from daily draws to sampling previously untested URLs every Friday at 00:15 UTC. Retain run dates and protocol IDs.&lt;br/&gt;&lt;a href=&quot;https://github.com/context-dot-dev/trace-benchmark/commit/f3de572bc8a4611abc1316cb2fac5d66af0da57d&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-08657de5beed97482ebe19e3a52b3fb1a2dffbaf4ccd758cd28b0eeb8676211e</guid>
 <title>RULER · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=ruler</link>
@@ -489,6 +561,15 @@
 <dc:date>2026-10-30</dc:date>
 <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
 <description>2026-10-30&lt;br/&gt;更正 Readability 处理隐藏内容的方式。&lt;br/&gt;Corrected hidden content handling before Readability extraction.&lt;br/&gt;&lt;a href=&quot;https://github.com/igorsaevets/page2ai-benchmark/commit/0f09f4447bc51e06dfc318f779bf0968cadc870e&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-167dd7e822c9df40facb17839958f81d1eca2233f6da53ad41482ee27ac990f8</guid>
+<title>scraping-bench · Scrape · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=scraping-bench</link>
+<category>revision</category>
+<dc:date>2026-10-27</dc:date>
+<pubDate>Tue, 27 Oct 2026 00:00:00 GMT</pubDate>
+<description>2026-10-27&lt;br/&gt;合入 v2 的任务库和 MEASURE-v2 重算程序，分开检查响应中是否有答案与助手最终是否答对。&lt;br/&gt;Merged the v2 task banks and MEASURE-v2 rebuild, separating answer presence in the response from final agent correctness.&lt;br/&gt;&lt;a href=&quot;https://github.com/opencoredev/scraping-bench/commit/e1af1f8e001f281bbd9ae43753eae0932d3e9e6a&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-3a7e8ee33f2213407347ca89c845b9773cede78de61f201741755e386d7ef259</guid>
@@ -581,6 +662,15 @@
 <description>2026-10-13&lt;br/&gt;修复 RespondToPrevious 策略，让开局动作只采样一次。&lt;br/&gt;Fixed RespondToPrevious to sample the opening action only once.&lt;br/&gt;&lt;a href=&quot;https://github.com/google-deepmind/meltingpot/commit/bc456f694a08dc6c4019fa9ca2fee1caaa2f4928&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-b1322af7f7ad5fd6f7e8fc1491eb23c58d00e1acd00bff72baf1fd2be3e60ba1</guid>
+<title>Euro NCAP · General Vehicle Controls · Audi Q7 Audi Q7 TDI quattro 220kW, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-10-12</dc:date>
+<pubDate>Mon, 12 Oct 2026 00:00:00 GMT</pubDate>
+<description>2026-10-12&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 100%，舒适与信息娱乐 80%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 100%, comfort and infotainment 80%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/audi/q7/1235/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-2e08735e88e0cc00f4b3c7f50e0a1d18bb1c99cc864509952fd0b8be07c747f5</guid>
 <title>ChLogic · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=chlogic</link>
@@ -635,6 +725,24 @@
 <description>2026-10-08&lt;br/&gt;CUHK-Shenzhen · DexForce Technology et al.&lt;br/&gt;第 20 页 · 表 11 · 分场景报告成功率、进度和意图得分，另列未预训练的对照。&lt;br/&gt;p. 20 · Table 11 · Success rate, progress score and intention score by scenario, with a separate no-pretraining ablation.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2610.12099v1#page=20&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-a1422609e248f1f637f645a000bc009ee427cd9a24e5993d88c6f2a1159fcafa</guid>
+<title>MotorTrend · Subaru Outback Wilderness · 榜单成绩 / Board results</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=motortrend-outback-2026</link>
+<category>board</category>
+<dc:date>2026-10-05</dc:date>
+<pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
+<description>2026-10-05&lt;br/&gt;该期实测结果公布。&lt;br/&gt;Publication of the observed results.&lt;br/&gt;&lt;a href=&quot;https://www.motortrend.com/reviews/2026-subaru-outback-wilderness-yearlong-review-update-4-infotainment&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-49134d411be0e8450a525c5fef54e8aaa8706b1a75f44b2bf779ba1f7cb2f5d1</guid>
+<title>Obscura Benchmark · Obstacle course · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=obscura-render</link>
+<category>revision</category>
+<dc:date>2026-10-04</dc:date>
+<pubDate>Sun, 04 Oct 2026 00:00:00 GMT</pubDate>
+<description>2026-10-04&lt;br/&gt;可见性观察器页面固定卡片高度，确保五批内容都能出现在视口中。&lt;br/&gt;The intersection observer fixture now sizes cards to keep all five batches in view.&lt;br/&gt;&lt;a href=&quot;https://github.com/h4ckf0r0day/obscura-benchmark/commit/2d7bc304fbb7ebefc44f770938192e3cede87dbd&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-f5dffb0c38cdd02418ab462fa3f2ad1ac26f4a05542c1697b4392c1ff59226cf</guid>
 <title>Cityscapes · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=cityscapes</link>
@@ -642,6 +750,15 @@
 <dc:date>2026-10-04</dc:date>
 <pubDate>Sun, 04 Oct 2026 00:00:00 GMT</pubDate>
 <description>2026-10-04&lt;br/&gt;查看器增加对含软类别标签的 gtBboxValidated 二维框标注的支持。&lt;br/&gt;The viewer gained support for gtBboxValidated 2D boxes with soft class labels.&lt;br/&gt;&lt;a href=&quot;https://github.com/mcordts/cityscapesScripts/commit/887a6ab7e42ca905c11ad63233d67065ff5d3095&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-e2fea1fa531820b2788b536908e7c75f500cab2152353ef8508e00a920ac98d5</guid>
+<title>ADAC · Sprachbedienung im Auto · 榜单成绩 / Board results</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=adac-voice-2026</link>
+<category>board</category>
+<dc:date>2026-10-01</dc:date>
+<pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
+<description>2026-10-01&lt;br/&gt;该期实测结果公布。&lt;br/&gt;Publication of the observed results.&lt;br/&gt;&lt;a href=&quot;https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/autonomes-fahren/technik-vernetzung/auto-sprachbedienung/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-d24959e2cd042a9dbcc2760dd01076b027f3f43c7cb4c66954fd225911fb1b74</guid>
@@ -929,6 +1046,33 @@
 <dc:date>2026-09-03</dc:date>
 <pubDate>Thu, 03 Sep 2026 00:00:00 GMT</pubDate>
 <description>2026-09-03&lt;br/&gt;Hong Kong Polytechnic University · Central South University · Sichuan University&lt;br/&gt;第 6 页 · 表 1 · 选取 Qwen3-8B 组的 ITPR 行，列出六种任务和整体成功率。&lt;br/&gt;p. 6 · Table 1 · The ITPR row in the Qwen3-8B block gives success rates for six task types and overall.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2601.08955v3#page=6&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-506451932c4674a01a63a335e6ee9fa20f8cf00832d657144a5c27f2e627cbac</guid>
+<title>Euro NCAP · General Vehicle Controls · AION UT AION UT Premium, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-09-02</dc:date>
+<pubDate>Wed, 02 Sep 2026 00:00:00 GMT</pubDate>
+<description>2026-09-02&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 20%，舒适与信息娱乐 60%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 20%, comfort and infotainment 60%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/aion/ut/1236/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-6ed570c9a97337407611c45d04f701459287f33bd8006d623e9e1302d29478d6</guid>
+<title>Euro NCAP · General Vehicle Controls · Leapmotor B05 Leapmotor 67.1kWh Design, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-09-02</dc:date>
+<pubDate>Wed, 02 Sep 2026 00:00:00 GMT</pubDate>
+<description>2026-09-02&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 0%，舒适与信息娱乐 30%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 0%, comfort and infotainment 30%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/leapmotor/b05/1237/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-cb19b29033f9d4102af047a868dda470d7d4d68e8afd57cfabd2e7f2b30968a1</guid>
+<title>Euro NCAP · General Vehicle Controls · GEELY E2 Geely E2 Ultra, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-09-02</dc:date>
+<pubDate>Wed, 02 Sep 2026 00:00:00 GMT</pubDate>
+<description>2026-09-02&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 80%，舒适与信息娱乐 80%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 80%, comfort and infotainment 80%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/geely/e2/1246/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-c7d92020e26da533e227e4e14c7d47fc6a962b22294db410879c1ab75c019b9e</guid>
@@ -1245,6 +1389,15 @@
 <description>2026-07-29&lt;br/&gt;Beihang University&lt;br/&gt;第 12 页 · 表 1 · 按参考代码能否通过测试过滤至 1,462 条，口径见第 10 页&lt;br/&gt;p. 12 · Table 1 · Filtered to 1,462 cases by reference code test success. See p. 10 for selection&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2607.26805v1#page=12&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-2281b0086b395199f134c617dd13558f9fa2085e5ab21b30efb8e9d24ce77fad</guid>
+<title>CAR-bench · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=car-bench</link>
+<category>revision</category>
+<dc:date>2026-07-27</dc:date>
+<pubDate>Mon, 27 Jul 2026 00:00:00 GMT</pubDate>
+<description>2026-07-27&lt;br/&gt;评测回合之间隔离工具状态，收紧雾灯操作及多路线场景的规则判定。只覆盖模拟环境。&lt;br/&gt;The evaluator isolates tool state between runs and tightens checks for fog lights and multiple route choices in simulation.&lt;br/&gt;&lt;a href=&quot;https://github.com/CAR-bench/car-bench/commit/cf473bc4f4a56cd6b8c33250773397e7f53367fc&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-4769a568b95e5bbc61350ddfa2eba9649a553a992f939bb0395b68ee0317cafd</guid>
 <title>OmniDocBench · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=omnidocbench</link>
@@ -1288,6 +1441,24 @@
 <dc:date>2026-07-22</dc:date>
 <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
 <description>2026-07-22&lt;br/&gt;Alibaba · Qwen &amp;amp; Tsinghua University&lt;br/&gt;第 9 页 · 表 4 · 领域微调消融实验。只取 CFinBench 知识列，区分思考模式基线和团队的领域微调版。未披露具体题集快照。&lt;br/&gt;p. 9 · Table 4 · A domain fine-tuning ablation. The CFinBench knowledge column separates the thinking baseline from the authors’ fine-tuned model. The question snapshot is unspecified.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2607.28661v1#page=9&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-95452e4b0f713e194862dc0f8f6370ec71e7709993257aa29515e9cef74a2f3b</guid>
+<title>Euro NCAP · General Vehicle Controls · BMW iX3 BMW iX3 50 xDrive, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-07-08</dc:date>
+<pubDate>Wed, 08 Jul 2026 00:00:00 GMT</pubDate>
+<description>2026-07-08&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 100%，舒适与信息娱乐 60%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 100%, comfort and infotainment 60%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/bmw/ix3/1232/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-bd910d49a0d7c5d8ba2bdd0594c3d24d87ff58a883c6dc112ae306d1d3a9e526</guid>
+<title>Euro NCAP · General Vehicle Controls · ZEEKR 7GT ZEEKR 7GT Privilege AWD, LHD · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls</link>
+<category>report</category>
+<dc:date>2026-07-08</dc:date>
+<pubDate>Wed, 08 Jul 2026 00:00:00 GMT</pubDate>
+<description>2026-07-08&lt;br/&gt;Euro NCAP&lt;br/&gt;2026 年评测，Safe Driving → Driver engagement → Driving controls。驾驶操控 20%，舒适与信息娱乐 20%。属于分组得分，具体规程修订号和单句语音结果未披露。&lt;br/&gt;2026 assessment, Safe Driving → Driver engagement → Driving controls. Driving 20%, comfort and infotainment 20%. Category scores only. Exact procedure revisions and individual utterance outcomes undisclosed.&lt;br/&gt;&lt;a href=&quot;https://www.euroncap.com/assessments/zeekr/7gt/1229/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-4d95986964ee06f0575fa913243b1a0569bdbefff182f3bce5a037e4e7365002</guid>
@@ -1395,6 +1566,15 @@
 <dc:date>2026-06-08</dc:date>
 <pubDate>Mon, 08 Jun 2026 00:00:00 GMT</pubDate>
 <description>2026-06-08&lt;br/&gt;FAU Erlangen-Nürnberg · Sun Yat-sen University · University of Copenhagen · University of Maryland&lt;br/&gt;原论文 v1 表 3 列出该模型的实验结果。日期对应论文版本。&lt;br/&gt;The original paper, v1, Table 3, reports results for this model. Date refers to the paper revision.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2606.08959&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-1068e0c1699e3275506f382e3e46be60f907b57c428ac840bb7e5085690a25e5</guid>
+<title>Obscura Benchmark · Obstacle course · Obscura · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=obscura-render</link>
+<category>report</category>
+<dc:date>2026-06-04</dc:date>
+<pubDate>Thu, 04 Jun 2026 00:00:00 GMT</pubDate>
+<description>2026-06-04&lt;br/&gt;Obscura Benchmark · h4ckf0r0day&lt;br/&gt;作者当时披露了 33 关整体结果。记录早于十月观察器页面修订，不能套用到修订后的页面。&lt;br/&gt;The project reported the full 33-stage run before the October observer fix. That result does not establish performance on the revised page.&lt;br/&gt;&lt;a href=&quot;https://github.com/h4ckf0r0day/obscura-benchmark/blob/c2e5037b34ffa50fc90eac2bc8cad04ebd80e349/README.md#L52-L65&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-a3605946067fd29837e4b9db8215f0d0536be6b742870540edca7ab9491fdb0d</guid>
@@ -1631,6 +1811,15 @@
 <description>2026-05-28&lt;br/&gt;主分支新增 DeepMind MRCR v2 指标，晚于所列正式版。&lt;br/&gt;The main branch added a DeepMind MRCR v2 metric after the listed release.&lt;br/&gt;&lt;a href=&quot;https://github.com/stanford-crfm/helm/commit/cd8c3be53a94b739894f14fd11f1c04bee39e0ac&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-af9feeaa5ee828175b4c3fa68b1f98e597e24d169455a7faf6f96d97bdbf7b33</guid>
+<title>ChinaHeritaQA · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=chinaheritaqa</link>
+<category>revision</category>
+<dc:date>2026-05-25</dc:date>
+<pubDate>Mon, 25 May 2026 00:00:00 GMT</pubDate>
+<description>2026-05-25&lt;br/&gt;q1 至 q7 的英文系统提示均有调整。逐文件比较后，中文提示和 14,133 条题目记录保持一致。&lt;br/&gt;The English system instruction changed in all seven files. The Chinese instructions and 14,133 question records were unchanged.&lt;br/&gt;&lt;a href=&quot;https://github.com/boleima/ChinaHeritaQA/commit/73d1b4aa086dd771105ad4289508846b499f2d54&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-6dd9feb62b845a918fb79e1e92d4fb31876c63e9a10e5789de1668d6dbf12e25</guid>
 <title>FinanceBench · MimirRAG Iteration 2 · GPT-4.1 · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=financebench</link>
@@ -1782,6 +1971,15 @@
 <dc:date>2026-04-27</dc:date>
 <pubDate>Mon, 27 Apr 2026 00:00:00 GMT</pubDate>
 <description>2026-04-27&lt;br/&gt;AIBuildAI&lt;br/&gt;开发方在 4 月 27 日发布 2.0 的自测结果。该日期晚于榜单暂停送评公告，单列于此前正式提交之外。&lt;br/&gt;April 27 developer release for 2.0. It postdates the pause on new submissions and is separate from the earlier formal submission.&lt;br/&gt;&lt;a href=&quot;https://github.com/aibuildai/AI-Build-AI/blob/5a0f19b4b98b216a25b84a2e07c9c8020c3b2b9b/README.md#L25-L25&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-6c5c2550eb742ad60f6ecf6d9c8d79defed23a252e0c89c13bf42f0f0f132488</guid>
+<title>汽车之家 · 北京车展四车语音实测 · 榜单成绩 / Board results</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=autohome-cockpit-2026</link>
+<category>board</category>
+<dc:date>2026-04-26</dc:date>
+<pubDate>Sun, 26 Apr 2026 00:00:00 GMT</pubDate>
+<description>2026-04-26&lt;br/&gt;该期实测结果公布。&lt;br/&gt;Publication of the observed results.&lt;br/&gt;&lt;a href=&quot;https://www.autohome.com.cn/drive/202604/1313930.html&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-67538ab5e5c1754b5c5dd51b5d5e0b66d4fcfc461a86fdb396df2e0439d4bd9c</guid>
@@ -2610,6 +2808,15 @@
 <description>2026-02-12&lt;br/&gt;官方公开 10,500 道测试题的答案，支持本地计分。&lt;br/&gt;The team released answers to all 10,500 test questions for local evaluation.&lt;br/&gt;&lt;a href=&quot;https://mmmu-benchmark.github.io/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-2a4be7d7a425d4432e41caadd506664a9c3dfa094f282c11027c7f2a639ab9df</guid>
+<title>Finance Agent · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=finance-agent</link>
+<category>revision</category>
+<dc:date>2026-02-10</dc:date>
+<pubDate>Tue, 10 Feb 2026 00:00:00 GMT</pubDate>
+<description>2026-02-10&lt;br/&gt;v1.1 替换公开 TXT 和 CSV。CSV 仍有 50 行样例，按行比较有 15 行问题文本、13 行答案及全部 50 行评分细则发生变化。&lt;br/&gt;v1.1 replaced the public TXT and CSV. Both CSVs have 50 examples. Comparing corresponding rows shows differences in 15 question texts, 13 answers and all 50 rubrics.&lt;br/&gt;&lt;a href=&quot;https://github.com/vals-ai/finance-agent/commit/43e732835589bebd30c0f66ed765bfda6abb9fbe&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-1a3f18c2cd51beb76d0326c29620f2731bc3853f34d03347ad38f096baaf8449</guid>
 <title>AgentBench · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=agentbench</link>
@@ -2952,6 +3159,15 @@
 <description>2025-12-02&lt;br/&gt;修正更严格的离线策略下 JupyterCompute 的环境配置。&lt;br/&gt;Adjusted JupyterCompute configuration after changes to networking defaults.&lt;br/&gt;&lt;a href=&quot;https://github.com/openai/frontier-evals/commit/5305e936ba7824654151bffab4027afb593d7cd8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-523dee4e70bb06bc3d7aaec613576d7fb7e50b2f2f623b7a5ad4ccbb283dbc74</guid>
+<title>MAC-SLU · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=mac-slu</link>
+<category>revision</category>
+<dc:date>2025-12-01</dc:date>
+<pubDate>Mon, 01 Dec 2025 00:00:00 GMT</pubDate>
+<description>2025-12-01&lt;br/&gt;作者发布 ICL 参考标签与评分脚本，分别计算整体匹配、意图准确率和槽位 F1。&lt;br/&gt;The ICL release added reference labels and a scorer for exact match, intent accuracy and slot F1.&lt;br/&gt;&lt;a href=&quot;https://github.com/Gatsby-web/MAC_SLU/commit/7b9ce7f1e16641c006720f6b9e673dec9c8329ea&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-8ef9f9d251b0cc3c40ea31815b58dc43605ed981eff1d7ef95adc15c3278fdf8</guid>
 <title>IVISTA · 语音交互唤醒试验 · 理想 i6 2025 · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=ivista-wake</link>
@@ -3210,6 +3426,15 @@
 <dc:date>2025-11-07</dc:date>
 <pubDate>Fri, 07 Nov 2025 00:00:00 GMT</pubDate>
 <description>2025-11-07&lt;br/&gt;发布 2.0 任务集与 Harbor 运行框架。&lt;br/&gt;Released the 2.0 task collection and Harbor evaluation framework.&lt;br/&gt;&lt;a href=&quot;https://www.tbench.ai/news/announcement-2-0&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-4cbd6cb925d0adb129e86fcf3ca196df9f6b9d36a51bdfc4f78d6b106ff4fd13</guid>
+<title>UniREditBench · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=unireditbench</link>
+<category>revision</category>
+<dc:date>2025-11-03</dc:date>
+<pubDate>Mon, 03 Nov 2025 00:00:00 GMT</pubDate>
+<description>2025-11-03&lt;br/&gt;并行评审新增 input_dir 参数传递。读取原图和参考图时使用运行命令指定的输入目录。&lt;br/&gt;Parallel evaluation now passes input_dir to the judge workers, which read original and reference images from the supplied path.&lt;br/&gt;&lt;a href=&quot;https://github.com/Maplebb/UniREditBench/commit/1ff181aa42fc245a3910cc6c584427c298d6efb1&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-dc96478d8d5cf0463137308960a71aa4b055a1540d7b1640b73ec43c70ee0eab</guid>
@@ -4573,6 +4798,15 @@
 <description>2025-06-28&lt;br/&gt;ByteDance Seed&lt;br/&gt;报告 v3 第 10 页 · 表 1 · HPSv2&lt;br/&gt;Report v3, p. 10 · Table 1 · HPSv2&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2504.11346v3#page=10&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-e76453302ce9eaac4fab352aa0601281825c8d8b0abd2c41ba8ac19a128c8efb</guid>
+<title>Edmunds · Volvo EX30 voice temperature · 榜单成绩 / Board results</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=edmunds-ex30-2025</link>
+<category>board</category>
+<dc:date>2025-06-26</dc:date>
+<pubDate>Thu, 26 Jun 2025 00:00:00 GMT</pubDate>
+<description>2025-06-26&lt;br/&gt;该期实测结果公布。&lt;br/&gt;Publication of the observed results.&lt;br/&gt;&lt;a href=&quot;https://www.edmunds.com/car-news/volvo-ex30-tesla-model-y-comparison-small-electric-suv.html&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-e69ced487fa1d972e9ef4f48f72f21378c7c58c3387b671f79dc29370a67d27d</guid>
 <title>MasakhaPOS · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=masakhapos</link>
@@ -5838,6 +6072,15 @@
 <dc:date>2025-02-27</dc:date>
 <pubDate>Thu, 27 Feb 2025 00:00:00 GMT</pubDate>
 <description>2025-02-27&lt;br/&gt;OpenAI&lt;br/&gt;BBQ · 表 5：信息不足题正确率 95%，信息充足题正确率 74%。&lt;br/&gt;BBQ · See original results&lt;br/&gt;&lt;a href=&quot;https://cdn.openai.com/gpt-4-5-system-card-2272025.pdf&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-b6ba5b5ce645b37761a079d1a0046d5737dc4549c0e07df10b37f8740b274356</guid>
+<title>Auto Express · In-car voice control · 榜单成绩 / Board results</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=auto-express-voice-2025</link>
+<category>board</category>
+<dc:date>2025-02-25</dc:date>
+<pubDate>Tue, 25 Feb 2025 00:00:00 GMT</pubDate>
+<description>2025-02-25&lt;br/&gt;该期实测结果公布。&lt;br/&gt;Publication of the observed results.&lt;br/&gt;&lt;a href=&quot;https://www.autoexpress.co.uk/exclusive/366020/best-car-voice-control-systems-tested-and-rated&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-fa0484c6b79b256a4d43b405bec0177f7f2e61ecde0814c87cfa58b0db7b1f02</guid>
@@ -7274,6 +7517,15 @@
 <description>2024-10-03&lt;br/&gt;Alibaba · Qwen&lt;br/&gt;第 9 页 · 表 2 · 报告标记 test，未指定本地包&lt;br/&gt;p. 9 · Table 2 · Reported as test, local data package unspecified&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2409.12191v2#page=9&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-7735a8ac24e67554a9aab9f13c5c22bb27f749ab088b725c75cb8e4127bd602c</guid>
+<title>LeCaRDv2 · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=lecard-v2</link>
+<category>revision</category>
+<dc:date>2024-09-29</dc:date>
+<pubDate>Sun, 29 Sep 2024 00:00:00 GMT</pubDate>
+<description>2024-09-29&lt;br/&gt;全案查询由 context 长文本改为含标题、事实、裁判结果等字段的结构化记录。800 个查询 ID 保留，读取需按 ID 对齐。&lt;br/&gt;Full-case queries moved from context strings to structured fields including title, facts and judgment. Match by ID across all 800 queries.&lt;br/&gt;&lt;a href=&quot;https://github.com/THUIR/LeCaRDv2/commit/476f67fc68871bdc8f2967d029bd002c4b2c838e&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-f5f20de62286ea10c5c18753debf93dc0248f8594f6992e3c00e04211c781e79</guid>
 <title>FinQA · TAT-LLM 7B · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=finqa</link>
@@ -7598,6 +7850,15 @@
 <description>2024-08-15&lt;br/&gt;DeepSeek-AI&lt;br/&gt;第 7 页 · 图 3 · 只评 ProofNet-test 的定理证明，按采样预算与提示方式分别报告。&lt;br/&gt;p. 7 · Figure 3 · Theorem proving on ProofNet-test only, by sampling budget and prompting mode.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2408.08152v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-f25b98e979844ff9e0c4bd5a5f422574d2639e6dd77389afcc2dfe484d6516dd</guid>
+<title>LegalBench-RAG · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=legalbench-rag</link>
+<category>revision</category>
+<dc:date>2024-08-14</dc:date>
+<pubDate>Wed, 14 Aug 2024 00:00:00 GMT</pubDate>
+<description>2024-08-14&lt;br/&gt;加入 mini 抽样流程，将各子集上限设为 194 条，并按来源文档组织样例。&lt;br/&gt;Added the mini sampling procedure with a 194-query cap per collection and document-based grouping.&lt;br/&gt;&lt;a href=&quot;https://github.com/zeroentropy-ai/legalbenchrag/commit/0c970031d6f0b514c93d4ac9cf056d7259784698&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-186026459d395ac199f4ebecdeb533ced53384da54e90be7fa70f56835ad3627</guid>
 <title>LongBench-Write · GPT-4o mini · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=longbench-write</link>
@@ -7853,6 +8114,15 @@
 <dc:date>2024-07-15</dc:date>
 <pubDate>Mon, 15 Jul 2024 00:00:00 GMT</pubDate>
 <description>2024-07-15&lt;br/&gt;Alibaba · Qwen&lt;br/&gt;Qwen2-Audio 技术报告 v1 表 2，AIR-Bench-Chat 分项。&lt;br/&gt;Qwen2-Audio Technical Report v1, Table 2, AIR-Bench-Chat results.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2407.10759&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-48ab921be3a12885bc6ece999932f928203418de3e020c2733ffa8988fe4f4b3</guid>
+<title>CFBenchmark-Basic · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=cfbenchmark</link>
+<category>revision</category>
+<dc:date>2024-07-12</dc:date>
+<pubDate>Fri, 12 Jul 2024 00:00:00 GMT</pubDate>
+<description>2024-07-12&lt;br/&gt;Basic 加载器移除在线读取分支，改为直接读取本地数据目录。复测前先准备磁盘上的数据集。&lt;br/&gt;The Basic loader dropped online loading and now calls load_from_disk. Prepare the local dataset directory first.&lt;br/&gt;&lt;a href=&quot;https://github.com/TongjiFinLab/CFBenchmark/commit/6afbd405e41619cfd29cc2cf4cf77bd59067b94e&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-7dce26347fabc065fea97bb25ecf7642497c09b948d7743d064a8abe940f4654</guid>
@@ -9068,6 +9338,15 @@
 <description>2024-03-11&lt;br/&gt;Shanghai Jiao Tong University&lt;br/&gt;论文 v4 摘要与实验部分。编程理解、生成及纠错结果。&lt;br/&gt;Paper v4, abstract and experiments. Comprehension, generation and correction results.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2309.01940&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-eb3721df4b7ee91334403650db29580dac349dd20505e5e014fd4ec12d17a788</guid>
+<title>XCX-IC Test · GAMP 语音交互 · 五菱星光 PHEV Ling OS 2.0 · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=xcx-ic-test</link>
+<category>report</category>
+<dc:date>2024-03-11</dc:date>
+<pubDate>Mon, 11 Mar 2024 00:00:00 GMT</pubDate>
+<description>2024-03-11&lt;br/&gt;新出行 · XChuxing · XCX-IC Test 3.0&lt;br/&gt;番外篇第 6 期明确使用 3.0 标准，进阶版系统实测连续对话和空调联动。榜页未单列其语音等级。&lt;br/&gt;Extra 6 specifies protocol 3.0. The higher trim was tested for consecutive turns and AC interaction. The listing omits its voice grade.&lt;br/&gt;&lt;a href=&quot;https://m.xchuxing.com/article/116058&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-09713320afd7ded488474aecc42d69767d1fa0377295d778cada4bcdf9330d90</guid>
 <title>GenEval · MM-DiT · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=geneval</link>
@@ -9472,6 +9751,15 @@
 <description>2024-02-04&lt;br/&gt;补充幻觉片段标注，加入 implicit_true 元数据。&lt;br/&gt;Expanded hallucination annotations and added the implicit_true field.&lt;br/&gt;&lt;a href=&quot;https://github.com/ParticleMedia/RAGTruth/releases/tag/v1.1&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-f6bfd2e4ee9846640d1740892652772ea38ae42d6decb2ed01f8c371a3b44b92</guid>
+<title>NorQuAD · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=norquad</link>
+<category>revision</category>
+<dc:date>2024-02-04</dc:date>
+<pubDate>Sun, 04 Feb 2024 00:00:00 GMT</pubDate>
+<description>2024-02-04&lt;br/&gt;发布含复合编号的 Parquet 测试分区，逐题映射可避开原 JSON 的三组重号。题目内容未变。&lt;br/&gt;A test release with composite Parquet IDs allows unambiguous mapping of three colliding JSON IDs. Question content is unchanged.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/datasets/ltg/norquad/commit/a3b24265a7b3f7816f78ead972952fbe2b692b34&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-a1c9964b76dc8b9d1de928d09b3676d617901b03f2a273950cafbdb02d34b442</guid>
 <title>UniGeo · GAPS · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=unigeo</link>
@@ -9832,6 +10120,15 @@
 <description>2023-12-17&lt;br/&gt;评测笔记本加入分项正确率和按总题数汇总的 Avg，并写出提交结果。&lt;br/&gt;The evaluation notebook now calculates per-task accuracy and Avg over all questions, then writes submission results.&lt;br/&gt;&lt;a href=&quot;https://github.com/OpenGVLab/Ask-Anything/commit/c25708d8f82bc3744f5ef941943a754b3a9355ef&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-e607091b4b7f474f7a632cf13c4a5714b8baf827a012fa850d9be8f5de053fbf</guid>
+<title>CFBenchmark-Basic · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=cfbenchmark</link>
+<category>revision</category>
+<dc:date>2023-12-16</dc:date>
+<pubDate>Sat, 16 Dec 2023 00:00:00 GMT</pubDate>
+<description>2023-12-16&lt;br/&gt;分类判分分支的行业字段由 industry 改为 sector。&lt;br/&gt;The classification scorer switched the industry field from industry to sector.&lt;br/&gt;&lt;a href=&quot;https://github.com/TongjiFinLab/CFBenchmark/commit/070ac482af06b4d48765145d18fdfae2f58e005f&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-af10af7a719375fd42988fb222408627f470d36dcbb723c1cccc627720a2fa75</guid>
 <title>FollowBench · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=followbench</link>
@@ -9875,6 +10172,15 @@
 <dc:date>2023-12-09</dc:date>
 <pubDate>Sat, 09 Dec 2023 00:00:00 GMT</pubDate>
 <description>2023-12-09&lt;br/&gt;The Ohio State University&lt;br/&gt;第 7 页 · 表 2 · 作者报告自研智能体在跨任务、跨网站及跨领域三组离线任务上的元素准确率、操作 F1 和成功率。&lt;br/&gt;p. 7 · Table 2 · The authors report element accuracy, operation F1 and success rates for their own agent on offline Cross-Task, Cross-Website and Cross-Domain splits.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2306.06070v3#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-0bb516cf85609c16194a0162c0c9b5da27ecfca8952262d09a3ee336be148671</guid>
+<title>XCX-IC Test · GAMP 语音交互 · 极越 01 · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=xcx-ic-test</link>
+<category>report</category>
+<dc:date>2023-12-07</dc:date>
+<pubDate>Thu, 07 Dec 2023 00:00:00 GMT</pubDate>
+<description>2023-12-07&lt;br/&gt;新出行 · XChuxing · XCX-IC Test 3.0&lt;br/&gt;第 15 期第三节记录了连续指令及模糊指令反馈。原榜另列 12 月 6 日 Max Performance 版为 V1.3.0，正文未注明同一配置。&lt;br/&gt;Part 15, section III covers successive commands and feedback. The December 6 listing has V1.3.0 on a Max Performance trim. The article does not identify the same build.&lt;br/&gt;&lt;a href=&quot;https://m.xchuxing.com/article/105427&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-8682652dec064d85e5bd877453306c6f32d7c79f6de6bb3b420a70148a5f7411</guid>
@@ -10800,6 +11106,15 @@
 <description>2023-07-19&lt;br/&gt;Meta&lt;br/&gt;第 72 页 · 表 47 · 只取预训练版 70B 行。表格报告性别类别下不同提示组的平均情感得分。不能外推为五类任务的统一分数。&lt;br/&gt;p. 72 · Table 47 · The 70B pretrained row reports mean sentiment across prompt groups within the gender domain. This is not a composite across all five domains.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2307.09288v2#page=72&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-d219dd40ea2fc99f89bb0d805bbaf47d6262f7ded083adc228fe07c59365129b</guid>
+<title>LeCaRDv2 · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=lecard-v2</link>
+<category>revision</category>
+<dc:date>2023-07-15</dc:date>
+<pubDate>Sat, 15 Jul 2023 00:00:00 GMT</pubDate>
+<description>2023-07-15&lt;br/&gt;测试相关性标注由 19,119 行缩至 3,896 行，保留的行均可在前一版找到。&lt;br/&gt;Test relevance judgments dropped from 19,119 to 3,896 rows. Every retained row was in the previous file.&lt;br/&gt;&lt;a href=&quot;https://github.com/THUIR/LeCaRDv2/commit/e671d7942ef9419186e1a6cbb1d6df2dbd84a550&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-df647a4305a274ede220de224a6781d73ee215a22fdf5de9dccfe6c24bc9ffe1</guid>
 <title>Mind2Web · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=mind2web</link>
@@ -10833,6 +11148,15 @@
 <dc:date>2023-06-30</dc:date>
 <pubDate>Fri, 30 Jun 2023 00:00:00 GMT</pubDate>
 <description>2023-06-30&lt;br/&gt;作者将判定范围从整段回复改为开头部分，同时发布自动计分脚本。&lt;br/&gt;The authors changed answer extraction from the whole response to the beginning and released automated scoring code.&lt;br/&gt;&lt;a href=&quot;https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models/tree/dd2950902889cd614d4edf606827240166d29381&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-dfb855b483a2bcf5eecab89b37e3022fb293ffd09055ef96787df68812789c29</guid>
+<title>CMATH · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=cmath</link>
+<category>revision</category>
+<dc:date>2023-06-30</dc:date>
+<pubDate>Fri, 30 Jun 2023 00:00:00 GMT</pubDate>
+<description>2023-06-30&lt;br/&gt;开发集 600 行均删除 question 字段，输入请读 input。逐行核对其余字段，含 golden，内容一致。&lt;br/&gt;All 600 development rows dropped question. Read input instead. The other fields, including golden, matched row by row.&lt;br/&gt;&lt;a href=&quot;https://github.com/XiaoMi/cmath/commit/0484eb98ad909de94df11b072ea1d9629e500df1&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-1b611f8f28b7a328bbedbbc20463a68d5d96e46c0872fe93b609ab833007c9bc</guid>
@@ -10950,6 +11274,15 @@
 <dc:date>2023-06-07</dc:date>
 <pubDate>Wed, 07 Jun 2023 00:00:00 GMT</pubDate>
 <description>2023-06-07&lt;br/&gt;CATIE-AQ · 1.0 · validation&lt;br/&gt;模型卡的 FQuaD 1.0 验证表。SQuAD v1 口径，精确匹配 53.98，F1 78.00。日期按包含结果的模型卡修订记录。&lt;br/&gt;FQuaD 1.0 validation table using SQuAD v1 metrics. Exact match 53.98, F1 78.00. Dated by the model card revision containing these results.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/CATIE-AQ/QAmembert/blob/557f5983794055accafe54a81b34340cb9defeb7/README.md#L48-L57&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-89b652682ae589d40f16cf0fbde295a600ebf8e404df21ca20202ca4fe7da260</guid>
+<title>XCX-IC Test · GAMP 语音交互 · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=xcx-ic-test</link>
+<category>revision</category>
+<dc:date>2023-06-07</dc:date>
+<pubDate>Wed, 07 Jun 2023 00:00:00 GMT</pubDate>
+<description>2023-06-07&lt;br/&gt;3.0 调整座舱评价框架，在分项等级外加入雷达图，语音包括多音区上下文和错误反馈。&lt;br/&gt;The 3.0 revision pairs grades with a radar chart. Voice coverage includes cross-zone context and feedback for errors.&lt;br/&gt;&lt;a href=&quot;https://m.xchuxing.com/article/81117&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-27217817b2285464795a7841c27e51a6f01fd5ad2f1fb5fc597810305d975746</guid>
@@ -11691,6 +12024,15 @@
 <dc:date>2022-10-31</dc:date>
 <pubDate>Mon, 31 Oct 2022 00:00:00 GMT</pubDate>
 <description>2022-10-31&lt;br/&gt;Arizona State University · AI2 et al.&lt;br/&gt;Līla · 第 33 页 · 表 18，按 Līla 的分组设置测试 MathQA 多个子领域。&lt;br/&gt;Līla, p. 33 · Table 18 reports multiple MathQA subsets under the Līla protocol.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2210.17517v1#page=33&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-745de01b385608cad28dd8bbe174f8df00e6b91a5ff04a463bfc19ff64f2965d</guid>
+<title>ICT-300 · 车机语音交互 · 问界 M7 · AITO M7 · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=ict300-voice</link>
+<category>report</category>
+<dc:date>2022-10-30</dc:date>
+<pubDate>Sun, 30 Oct 2022 00:00:00 GMT</pubDate>
+<description>2022-10-30&lt;br/&gt;太平洋汽车 · PCauto · ICT-300 · 2020-06-08&lt;br/&gt;两驱版。智能座舱的语音交互段记录六句联想指令均成功，包括同时降温和打开副驾车窗。未披露精确软件版本。&lt;br/&gt;Two-wheel-drive trim. The voice section reports all six contextual commands completed, including lowering the temperature and opening the passenger window in one request. Exact build undisclosed.&lt;br/&gt;&lt;a href=&quot;https://m.pcauto.com.cn/x/3356/33565775.html&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-9d723baed603f6d7c12ddae251288e29e626007eab5e28819f7ae171023bc07a</guid>
@@ -12573,6 +12915,15 @@
 <description>2021-11&lt;br/&gt;作者公告新增附参考证据段落的 AmbigNQ 版本，适用于抽取多答案和问题消歧。这里的验证统计仍限 light 和 full 分区，附证据版的下载状态另核。&lt;br/&gt;The authors announced an AmbigNQ version with semi-oracle evidence for multi-answer extraction and disambiguation. Validation counts here still apply to light and full only. Access to the evidence package is unconfirmed.&lt;br/&gt;&lt;a href=&quot;https://github.com/shmsw25/AmbigQA/commit/afe919a1cb146452c2a23ef6694f5ac2d4730033&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-43240162d1cbd77dcfce11275328dd38f7cdd75263c5409c50489e3eae789ca6</guid>
+<title>ICT-300 · 车机语音交互 · 零跑 T03 · Leapmotor T03 · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=ict300-voice</link>
+<category>report</category>
+<dc:date>2021-10-29</dc:date>
+<pubDate>Fri, 29 Oct 2021 00:00:00 GMT</pubDate>
+<description>2021-10-29&lt;br/&gt;太平洋汽车 · PCauto · ICT-300 · 2020-06-08&lt;br/&gt;语音纠错环节能识别开窗但未执行。指定 25 度未成功，表达冷或热却有响应。降温加导航的组合只执行了导航。文中科大讯飞 3.0 指识别技术。&lt;br/&gt;Window opening was recognized but not executed. A specific 25-degree request failed while indirect comfort requests worked. Cooling plus navigation only started navigation. The iFlytek 3.0 label describes the speech technology.&lt;br/&gt;&lt;a href=&quot;https://m.pcauto.com.cn/x/2706/27067291.html&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-0131a77713e53af4cf9010177c0e7464bdaa0449b75c9a91a3df62ff9a4806a8</guid>
 <title>ETH3D · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=eth3d</link>
@@ -12616,6 +12967,15 @@
 <dc:date>2021-10-15</dc:date>
 <pubDate>Fri, 15 Oct 2021 00:00:00 GMT</pubDate>
 <description>2021-10-15&lt;br/&gt;SUPERB&lt;br/&gt;论文表 2 比较语音表示在多项下游任务的迁移。&lt;br/&gt;Table 2 compares transfer across speech tasks.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2105.01051v4#page=4&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-06c82c6469d8d3cf50d81a21d48b4e6380598e268bc5bfcee5b5455fcedd8bd6</guid>
+<title>新出行 · 四车空调语音横评 · 榜单成绩 / Board results</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=xcx-four-2021</link>
+<category>board</category>
+<dc:date>2021-10-08</dc:date>
+<pubDate>Fri, 08 Oct 2021 00:00:00 GMT</pubDate>
+<description>2021-10-08&lt;br/&gt;该期实测结果公布。&lt;br/&gt;Publication of the observed results.&lt;br/&gt;&lt;a href=&quot;https://m.xchuxing.com/article/38147&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-278cf294b3df057bab2c38f33767d019fc629574e81b6c3374339084ddfcf03a</guid>
@@ -13009,6 +13369,15 @@
 <description>2021-04-13&lt;br/&gt;Fudan University · UCLA · Yale University · Microsoft Research&lt;br/&gt;原论文 v1 表 3 列出该模型的实验结果。日期对应论文版本。&lt;br/&gt;The original paper, v1, Table 3, reports results for this model. Date refers to the paper revision.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/abs/2104.05938&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-29eadee9f930efb87703c4d1bf3b71a82f4e2e47546d19a35a125910d0cb6dfb</guid>
+<title>BabyAI · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=babyai</link>
+<category>revision</category>
+<dc:date>2021-04-09</dc:date>
+<pubDate>Fri, 09 Apr 2021 00:00:00 GMT</pubDate>
+<description>2021-04-09&lt;br/&gt;任务生成器和验证器改用值比较检查状态、物体类型等字段，修复对象比较造成的错误判断。&lt;br/&gt;Level generation and verification now use value comparisons for states and object types, correcting identity-based checks.&lt;br/&gt;&lt;a href=&quot;https://github.com/mila-iqia/babyai/commit/863f3529371ba45ef0148a48b48f5ae6e61e06cc&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-06e2eefbd102aac43e334f3df4b6a8ee9fe0fb6f75b3d2f5837ebbae8034f41c</guid>
 <title>LogiQA · DAGN · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=logiqa</link>
@@ -13061,6 +13430,15 @@
 <description>2021-03-11&lt;br/&gt;修正评测器清洗参考答案和预测答案的逻辑，包括换行、制表与两端空白处理。&lt;br/&gt;Corrected how the evaluator cleans both references and responses, including newlines, tabs and surrounding whitespace.&lt;br/&gt;&lt;a href=&quot;https://github.com/GT-Vision-Lab/VQA/commit/a013f0043c1e2cdc995922dfe257f7149aa9af06&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-a3b5ba67b80b40559b246aa880eb86258ed5027913f81a63a28a36b81d2547d4</guid>
+<title>ICT-300 · 车机语音交互 · 丰田凯美瑞 · Toyota Camry · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=ict300-voice</link>
+<category>report</category>
+<dc:date>2021-03-10</dc:date>
+<pubDate>Wed, 10 Mar 2021 00:00:00 GMT</pubDate>
+<description>2021-03-10&lt;br/&gt;太平洋汽车 · PCauto · ICT-300 · 2020-06-08&lt;br/&gt;语音交互段能指定导航目的地，但报告称受测配置不支持语音设置空调和车窗。&lt;br/&gt;The voice section reports successful destination entry but no spoken climate or window control on this test car.&lt;br/&gt;&lt;a href=&quot;https://m.pcauto.com.cn/x/2441/24410291.html&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-f50acf4d1989dcea29f64a0f67083ce485fb4b033c1a7d3814cba78273118284</guid>
 <title>CUAD · DeBERTa · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=cuad</link>
@@ -13068,6 +13446,15 @@
 <dc:date>2021-03-10</dc:date>
 <pubDate>Wed, 10 Mar 2021 00:00:00 GMT</pubDate>
 <description>2021-03-10&lt;br/&gt;UC Berkeley · The Nueva School · The Atticus Project&lt;br/&gt;原论文初版第 7 页 · 报告合同条款抽取的精确率与召回率曲线结果。&lt;br/&gt;Original paper v1, p. 7 · Precision–recall evaluation for contract clause extraction.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2103.06268v1#page=7&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-942ddec5d5d3be7cba781f4ca82633125463c679c76752c425cbf915c4f570e0</guid>
+<title>ICT-300 · 车机语音交互 · 日产天籁 · Nissan Teana · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=ict300-voice</link>
+<category>report</category>
+<dc:date>2021-03-08</dc:date>
+<pubDate>Mon, 08 Mar 2021 00:00:00 GMT</pubDate>
+<description>2021-03-08&lt;br/&gt;太平洋汽车 · PCauto · ICT-300 · 2020-06-08&lt;br/&gt;语义联想段能理解热的表达，未能按要求同时调低温度并开窗。原文未逐项列出完成情况。&lt;br/&gt;The car responded to a complaint about heat. It failed the combined cooling and window request. The report does not break down the outcome by action.&lt;br/&gt;&lt;a href=&quot;https://m.pcauto.com.cn/x/2438/24389211.html&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-b7b67142ab8321bd2b0f6492025baaec5356ec26c4b1474c97b10ee2a8865bed</guid>
@@ -13124,6 +13511,15 @@
 <description>2021-02-26&lt;br/&gt;OpenAI&lt;br/&gt;报告 v1 第 39 页 · 表 9 · Linear probe&lt;br/&gt;Report v1, p. 39 · Table 9 · Linear probe&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2103.00020v1#page=39&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-87eed528ece7766534306a4de8dfa4159999c9e009e045e38cf7831bbb83a809</guid>
+<title>ICT-300 · 车机语音交互 · 小鹏 P7 · XPeng P7 · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=ict300-voice</link>
+<category>report</category>
+<dc:date>2021-02-22</dc:date>
+<pubDate>Mon, 22 Feb 2021 00:00:00 GMT</pubDate>
+<description>2021-02-22&lt;br/&gt;太平洋汽车 · PCauto · ICT-300 · 2020-06-08&lt;br/&gt;多轮与语义联想段。降温加开窗只执行调温，降温加导航也只完成调温。文中提到推送的系统版本，未确认实测使用的构建。&lt;br/&gt;In the dialogue section, cooling plus window opening and cooling plus navigation both changed only the temperature. The announced software release is unconfirmed on the test car.&lt;br/&gt;&lt;a href=&quot;https://m.pcauto.com.cn/x/2423/24237812.html&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-c856d3cb9fdb067332c36d76aa0ef3f6998eae5c7f99f915fb002578209634a0</guid>
 <title>ViNewsQA · ALBERT · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=vinewsqa</link>
@@ -13158,6 +13554,15 @@
 <dc:date>2021-01-27</dc:date>
 <pubDate>Wed, 27 Jan 2021 00:00:00 GMT</pubDate>
 <description>2021-01-27&lt;br/&gt;Chan Zuckerberg Initiative · UMass Amherst&lt;br/&gt;第 5 页 · 表 2 · 仅取 ST21pv 测试分区，实体提及级和文档级的精确率、召回率、F1 分开报告。&lt;br/&gt;p. 5 · Table 2 · ST21pv test split only. Precision, recall and F1 are reported separately for mentions and documents.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/pdf/2101.10587v2#page=5&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-a5700f4314886cde9cd158daa24bdeb060b83ee498f159fa38d42688f9e28ef9</guid>
+<title>ICT-300 · 车机语音交互 · 大众高尔夫 8 · Volkswagen Golf 8 · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=ict300-voice</link>
+<category>report</category>
+<dc:date>2021-01-21</dc:date>
+<pubDate>Thu, 21 Jan 2021 00:00:00 GMT</pubDate>
+<description>2021-01-21&lt;br/&gt;太平洋汽车 · PCauto · ICT-300 · 2020-06-08&lt;br/&gt;常规功能段报告语音可控制空调温度和车窗。该段没有给出两项合并执行的成功率。&lt;br/&gt;The standard tasks include voice control of temperature and windows. The report gives no combined-command success rate for those functions.&lt;br/&gt;&lt;a href=&quot;https://m.pcauto.com.cn/x/2371/23716714.html&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-98a13df347a85850a61c8c95e6bc944439a8cd107010463dccf44c5212a7cb98</guid>

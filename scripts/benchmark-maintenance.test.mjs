@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { byId, countUses, evidence, maintenanceLabel, matches, projects } from '../public/benchmark-explorer/catalog.js'
+import {
+  byId,
+  countUses,
+  evidence,
+  maintenanceLabel,
+  matches,
+  projects,
+} from '../public/benchmark-explorer/catalog.js'
 import { maintenanceScopes } from '../public/benchmark-explorer/facets.js'
 import { changed, snapshot } from '../public/benchmark-explorer/selection.js'
 import { coverage } from './benchmark-coverage.mjs'
@@ -28,7 +35,10 @@ describe('维护证据及适用范围', () => {
     for (const r of scopes) {
       expect(r.proof.includes('scoped'), r.id).toBe(r.maintenanceScope !== 'project')
       expect(maintenanceScopes[r.maintenanceScope], r.id).toHaveLength(2)
-      expect(r.maintenance.every((s) => s.trim().length > 0), r.id).toBe(true)
+      expect(
+        r.maintenance.every((s) => s.trim().length > 0),
+        r.id,
+      ).toBe(true)
       expect(r.maintenanceUrl, r.id).toMatch(source)
       expect(r.reviewedOn, r.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       expect(maintenanceLabel(r), r.id).toHaveLength(2)
@@ -44,9 +54,14 @@ describe('维护证据及适用范围', () => {
   })
   it('区分任务、评分器、分发渠道和退休的在线服务', () => {
     for (const [id, label] of [
-      ['widesearch', '固定分区'], ['drop', '工具已归档'], ['voxceleb', '原分发已撤下'],
-      ['dexart', '获取渠道有维护'], ['vizwiz', '服务已关闭'], ['we-math', '原版已有后继'],
-    ]) expect(maintenanceLabel(get(id))[0], id).toBe(label)
+      ['widesearch', '固定分区'],
+      ['drop', '工具已归档'],
+      ['voxceleb', '原分发已撤下'],
+      ['dexart', '获取渠道有维护'],
+      ['vizwiz', '服务已关闭'],
+      ['we-math', '原版已有后继'],
+    ])
+      expect(maintenanceLabel(get(id))[0], id).toBe(label)
     expect(get('vizwiz').updated).toBe('2026-04')
     expect(get('vizwiz').access).toEqual(expect.arrayContaining(['offline', 'self', 'closed']))
     expect(get('drop').access).toContain('offline')
@@ -71,10 +86,18 @@ describe('维护证据及适用范围', () => {
     expect(ill.maintenance[0]).toMatch(/44.*220/)
     expect(ill.access).toContain('partial')
     expect(ill.availability.some((a) => a.scope[0].includes('5,357'))).toBe(true)
-    for (const id of ['illusionbench', 'followbench', 'locomo', 'casehold', 'kmmlu', 'norquad']) {
+    for (const id of ['illusionbench', 'followbench', 'locomo', 'casehold', 'kmmlu']) {
       expect(get(id).status, id).toBe('review')
       expect(get(id).proof, id).toContain('unresolved')
     }
+    const nor = get('norquad')
+    expect(nor.status).toBe('fixed')
+    expect(nor.maintenanceScope).toBe('split')
+    expect(nor.maintenance[0]).toMatch(/472.*326、737、2847/)
+    expect(nor.inspection.note[0]).toMatch(/737/)
+    expect(nor.paths.some((p) => p.volume.count === 472 && p.volume.note[0].includes('469'))).toBe(true)
+    expect(nor.paths.some((p) => p.volume.count === 472 && p.volume.note[0].includes('唯一'))).toBe(true)
+    expect(nor.links.data).toMatch(/ltg\/norquad\/blob\/[a-f0-9]{40}\/data\/test-/)
     expect(get('followbench').history.some((h) => h.date === '2024-08-06')).toBe(true)
   })
 })
@@ -114,15 +137,20 @@ describe('分区可用性与采用证据', () => {
   })
   it('作者方法、独立复测和正式送评有不同的报告主体与出处', () => {
     for (const [id, own, other] of [
-      ['geoqa', 'NGS-Auxiliary', 'MCAN'], ['unigeo', 'Geoformer', 'BERT'],
-      ['finqa', 'FinQANet (BERT-large)', 'Longformer (base)'], ['kvasir-seg', 'PraNet', 'SFA'],
+      ['geoqa', 'NGS-Auxiliary', 'MCAN'],
+      ['unigeo', 'Geoformer', 'BERT'],
+      ['finqa', 'FinQANet (BERT-large)', 'Longformer (base)'],
+      ['kvasir-seg', 'PraNet', 'SFA'],
     ]) {
       const r = get(id)
       expect(matches(r, { user: [own], role: ['vendor'] }), id).toBe(true)
       expect(matches(r, { user: [own], role: ['third'] }), id).toBe(false)
       expect(matches(r, { user: [other], role: ['third'] }), id).toBe(true)
     }
-    for (const [id, name] of [['sceneflow', 'PSMNet'], ['sintel', 'RAFT']]) {
+    for (const [id, name] of [
+      ['sceneflow', 'PSMNet'],
+      ['sintel', 'RAFT'],
+    ]) {
       const r = get(id)
       const [author] = evidence(r, { user: [name], role: ['vendor'] })
       const [independent] = evidence(r, { user: [name], role: ['third'] })

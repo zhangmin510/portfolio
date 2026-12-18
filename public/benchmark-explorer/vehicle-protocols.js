@@ -247,10 +247,12 @@ export default [
       'cockpit',
       'car-control',
       'car-voice-act',
+      'car-setpoint',
       'car-zone',
       'car-window-zone',
       'car-window',
       'car-ac',
+      'car-ac-switch',
       'car-window-ac',
     ],
     desc: [
@@ -389,6 +391,7 @@ export default [
       'car-lock-ac',
       'car-unlock-time',
       'car-ac',
+      'car-ac-switch',
       'car-weak',
     ],
     desc: [
@@ -647,7 +650,16 @@ export default [
     network: true,
     pages: [119, 50],
     section: '2.5.10.4.3 (1)–(2) / Tables 1-96–97',
-    tasks: ['cockpit', 'car-control', 'car-remote', 'car-window', 'car-ac', 'car-feedback', 'car-window-ac'],
+    tasks: [
+      'cockpit',
+      'car-control',
+      'car-remote',
+      'car-window',
+      'car-ac',
+      'car-ac-switch',
+      'car-feedback',
+      'car-window-ac',
+    ],
     desc: [
       '检查手机发出命令后，实车车窗和空调有无响应，App 显示与实际状态是否一致。',
       'Check actual window and AC responses to mobile commands and compare the physical state with app feedback.',

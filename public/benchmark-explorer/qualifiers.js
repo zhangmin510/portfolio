@@ -115,7 +115,7 @@ export const evidenceRules = [
   [
     'proof',
     'revision',
-    /(?<!近期)(?<!最近)(?<!年)(?<!内)有(?:实质性?)?更新(?:记录|日期|的)|(?:with|has) (?:a )?(?:documented |known )?revision (?:date|history)/i,
+    /(?<!近期)(?<!最近)(?<!年)(?<!内)有(?:实质性?)?更新(?:记录|日期|的)|(?:with|has|and|including|requires?|must have) (?:a )?(?:documented |known |verified )?(?:revision (?:date|history)|last (?:update|revision) date)/i,
   ],
   [
     'recency',
@@ -265,6 +265,17 @@ export function unknownSubject(q, hard, pref, ranges) {
   for (const m of ranges) {
     const end = m.index + m[0].length
     subject = subject.slice(0, m.index) + ' '.repeat(m[0].length) + subject.slice(end)
+  }
+  if (hard.identifier || pref.identifier || hard.reproducibility || pref.reproducibility) {
+    subject = subject
+      .replace(
+        /(?:为了|要|想)?(?:复现|复跑|复测)(?:上次|之前|同样|此前|去年的?)?(?:的)?(?:结果|实验|分数)|(?:来|用于)(?:回归测试|季度回归)|(?:必须|要求)?提供|锁定|明示|标注清楚|明确的?|具备|写明|有据可查|可查|(?:和|与|及|以及|还有)\s*(?:全都|都|均)(?:得|需|需要|必须|要)?有?(?:的)?|同时有|只想找/g,
+        ' ',
+      )
+      .replace(
+        /\b(?:get (?:the )?|documented|with|include[sd]?|provides?|offering|pin to|supports?|reproduce (?:our|the|my) results|only|not just (?:the )?code)\b/gi,
+        ' ',
+      )
   }
   for (const clause of subject.split(/[,，。!?！？；;]/)) {
     const cue = subjectOf(clause)

@@ -25,6 +25,7 @@ import {
   resourceTypes,
   accessLevels,
   versionScopes,
+  reviewKinds,
   maintenanceScopes,
 } from '../public/benchmark-explorer/facets.js'
 import {
@@ -36,6 +37,7 @@ import {
   inspectionKinds,
 } from '../public/benchmark-explorer/conditions.js'
 import { inspectLinks } from './benchmark-editor-links.mjs'
+import { fileKinds, fileOrigins } from '../public/benchmark-explorer/file-check.js'
 
 const output = fileURLToPath(new URL('../public/benchmark-explorer/community.js', import.meta.url))
 const original = readFileSync(output, 'utf8')
@@ -138,6 +140,7 @@ const allowed = [
   'related',
   'parent',
   'nonverbal',
+  'staticReport',
   'bilingual',
   'uses',
   'adoptionReview',
@@ -162,6 +165,8 @@ const allowed = [
   'toolHistory',
   'maintenanceScope',
   'inspection',
+  'releaseReview',
+  'fileReview',
   'snapshotRef',
   'parts',
   'maintenance',
@@ -339,6 +344,8 @@ export function checkRecord(r, all = byId, strict = false) {
   Object.values(r.links).forEach(checkURL)
   if ('reviewSource' in r) checkURL(r.reviewSource)
   if (r.type === 'board') fail(r.links.board || r.links.source, '请提供原榜单入口')
+  if ('staticReport' in r)
+    fail(r.type === 'board' && r.staticReport === true && r.links.board, '静态报告需有原表')
   if (r.updated) fail(both(r.change) && r.links.update, 'updated 需要 change 及 links.update')
   if ('change' in r) fail(both(r.change), 'change 需要双语说明')
   for (const [k, src] of [
@@ -377,6 +384,56 @@ export function checkRecord(r, all = byId, strict = false) {
     )
     checkURL(v.url)
     if ('extra' in v) checkURL(v.extra)
+  }
+  if ('fileReview' in r) {
+    const { date: when, files } = r.fileReview ?? {}
+    knownKeys(r.fileReview, ['date', 'files'], 'fileReview')
+    fail(date(when) && when.length === 10 && Array.isArray(files) && files.length, '文件记录缺少日期或清单')
+    const seen = new Set()
+    const sizes = new Map()
+    for (const file of files) {
+      knownKeys(file, ['kind', 'url', 'bytes', 'sha256', 'origin'], 'fileReview.files')
+      fail(includes(fileKinds, file.kind) && includes(fileOrigins, file.origin), '文件类型或摘要来源无效')
+      fail(Number.isSafeInteger(file.bytes) && file.bytes > 0, '文件大小无效')
+      fail(typeof file.sha256 === 'string' && /^[a-f0-9]{64}$/.test(file.sha256), '无效的 SHA-256')
+      // Two distribution paths may legitimately contain identical bytes.
+      fail(!seen.has(file.url), '重复的文件来源')
+      seen.add(file.url)
+      fail(!sizes.has(file.sha256) || sizes.get(file.sha256) === file.bytes, '同一摘要的文件大小冲突')
+      sizes.set(file.sha256, file.bytes)
+      checkURL(file.url)
+      const remote = new URL(file.url)
+      fail(!remote.search && !remote.hash && remote.protocol === 'https:', '文件来源须为公开 HTTPS 永久链接')
+      const host = ['github.com', 'huggingface.co'].includes(remote.hostname)
+      if (host || file.origin === 'lfs')
+        fail(
+          host && /\/(?:blob|raw|resolve)\/[a-f\d]{40}\/.+/.test(remote.pathname),
+          '仓库文件需要固定修订号',
+        )
+    }
+  }
+  if ('releaseReview' in r) {
+    const audit = r.releaseReview
+    knownKeys(audit, ['date', 'checks'], 'releaseReview')
+    fail(date(audit.date) && audit.date.length === 10, '复测说明需有完整核对日期')
+    fail(Array.isArray(audit.checks) && audit.checks.length > 0, '复测说明至少需要一条记录')
+    const seen = new Set()
+    for (const check of audit.checks) {
+      knownKeys(check, ['kind', 'note', 'url', 'extra'], 'releaseReview.checks')
+      fail(includes(reviewKinds, check.kind) && !seen.has(check.kind), '未定义或重复的复测说明类型')
+      seen.add(check.kind)
+      fail(both(check.note), '复测说明需有中英双语')
+      checkURL(check.url)
+      if ('extra' in check) checkURL(check.extra)
+      if (check.kind === 'identifier')
+        fail(r.version && r.versionScope && r.versionUrl === check.url, '复测标识与版本依据不一致')
+    }
+  }
+  if ('previousUpdate' in r) {
+    const item = r.previousUpdate
+    knownKeys(item, ['date', 'change', 'url'], 'previousUpdate')
+    fail(date(item.date) && item.date < r.updated && both(item.change), '历史变更须早于已记录更新')
+    checkURL(item.url)
   }
   if ('maintenanceScope' in r)
     fail(
@@ -661,10 +718,13 @@ export async function audit({ id, links = false, timeout = 10000, limit, baselin
     collect('maintenanceUrl', r.maintenanceUrl)
     collect('adoptionReview.url', r.adoptionReview?.url)
     for (const k of ['url', 'extra']) collect('inspection.' + k, r.inspection?.[k])
+    for (const row of r.releaseReview?.checks ?? [])
+      for (const k of ['url', 'extra']) collect('releaseReview.' + row.kind + '.' + k, row[k])
     collect('accessUrl', r.accessUrl)
     for (const key of ['regionUrl', 'versionUrl', 'partitionUrl', 'releaseUrl', 'countryUrl', 'languageUrl'])
       collect(key, r[key])
     collect('snapshotRef', r.snapshotRef?.url)
+    for (const f of r.fileReview?.files ?? []) collect('fileReview.' + f.kind, f.url)
     r.references?.forEach((item, i) => collect('references.' + i, item.url))
     r.history?.forEach((item, i) => collect('history.' + i, item.url))
     r.toolHistory?.forEach((item, i) => collect('toolHistory.' + i, item.url))

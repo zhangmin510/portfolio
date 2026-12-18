@@ -21,6 +21,7 @@ import {
   catalogDate,
   systemType,
   versionScopes,
+  reviewKinds,
   maintenanceScopes,
   facets,
   accessLevels,
@@ -33,6 +34,7 @@ import {
   volumeLabel,
   hasEvidence,
 } from '../public/benchmark-explorer/conditions.js'
+import { gradingFor } from '../public/benchmark-explorer/file-check.js'
 import reviewSnapshot from '../public/benchmark-explorer/review.js'
 import { completeness } from './benchmark-acceptance.mjs'
 
@@ -142,6 +144,19 @@ export function reviewCounts(items) {
     withAnyTerms: items.filter((r) => r.documented.some((k) => ['license', 'repository'].includes(k))).length,
     withWorkload: items.filter((r) => r.documented.includes('volume')).length,
     withInspection: items.filter((r) => r.inspection).length,
+    releaseReview: items.filter((r) => r.releaseReview).length,
+    withFileDigest: items.filter((r) => r.fileReview).length,
+    withInputDigest: items.filter((r) => r.reproducibility.includes('inputs')).length,
+    withGradingSource: items.filter((r) => r.fileReview?.files.some(gradingFor)).length,
+    withMetricOrRuleSource: items.filter((r) => r.reproducibility.includes('scoring')).length,
+    withInputsLabelsAndMetric: items.filter((r) =>
+      ['inputs', 'answers', 'scoring'].every((k) => r.reproducibility.includes(k)),
+    ).length,
+    withExplicitUseTerms: items.filter((r) => r.documented.includes('usageScope')).length,
+    fileOrigins: distribution(
+      items.flatMap((r) => r.fileReview?.files ?? []),
+      (f) => f.origin,
+    ),
     inspectionTypes: distribution(
       items.filter((r) => r.inspection),
       (r) => r.inspection.kind,
@@ -282,6 +297,14 @@ function projectRow(r) {
     复核来源: r.inspection?.url,
     交叉核对: r.inspection?.extra,
     专项复核日: r.inspection?.checked,
+    文件核对日: r.fileReview?.date,
+    可查文件校验值: r.fileReview?.files.length,
+    按文件重算: r.fileReview?.files.filter((f) => f.origin === 'read').length,
+    发布方LFS记录: r.fileReview?.files.filter((f) => f.origin === 'lfs').length,
+    复测核对日: r.releaseReview?.date,
+    复测说明: r.releaseReview?.checks.map((c) => cn(reviewKinds[c.kind]) + ' · ' + cn(c.note)).join(' | '),
+    'Rerun notes': r.releaseReview?.checks.map((c) => reviewKinds[c.kind][1] + ' · ' + c.note[1]).join(' | '),
+    复测依据: r.releaseReview?.checks.flatMap((c) => [c.url, c.extra].filter(Boolean)).join(' | '),
     使用资料: labels(r.documented, conditionOptions.documented),
     数据条款或声明可查: r.documented.includes('license') ? '是' : '否',
     数据许可说明: r.paths

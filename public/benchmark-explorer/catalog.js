@@ -3,6 +3,8 @@ import splits from './split-access.js'
 import { rankingBlock, repositoryRepair } from './task-intent.js'
 import paths from './paths.js'
 import inspections from './inspections.js'
+import releaseEvidence from './release-evidence.js'
+import digests, { checked as fileDate } from './file-digests.js'
 import {
   conditionKeys,
   isPreference,
@@ -31,6 +33,12 @@ import fields from './fields.js'
 import fieldwork from './fieldwork.js'
 import vehicleProtocols from './vehicle-protocols.js'
 import dynamicPages from './dynamic-pages.js'
+import practiceBench from './practice-bench.js'
+import fieldReports from './field-reports.js'
+import xcx from './xcx.js'
+import ict from './ict.js'
+import driverControls from './driver-controls.js'
+import { cabinRequest } from './controlled-intent.js'
 import { subtopics, assignedTasks, scenario, requiresOnePage } from './scenarios.js'
 import { evidenceRules, localLawNames, localeRules, taskPhrase, unknownSubject } from './qualifiers.js'
 import ecosystem from './ecosystem.js'
@@ -263,6 +271,8 @@ const order = [
   'osworld',
   'humaneval',
 ]
+// Keep the source of the dated review extracts stable when new evidence arrives.
+const preReleaseReview = new Map()
 export const records = [
   ...search,
   ...globalData,
@@ -276,6 +286,11 @@ export const records = [
   ...fieldwork,
   ...vehicleProtocols,
   ...dynamicPages,
+  ...practiceBench,
+  ...fieldReports,
+  ...xcx,
+  ...ict,
+  ...driverControls,
 ]
   .map((base) => {
     const update = reviews[base.id]
@@ -312,7 +327,7 @@ export const records = [
           ) === i,
       )
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-    const entry = {
+    const assembled = {
       status: 'unknown',
       availability:
         availability[base.id] || splits[base.id]?.map((row) => ({ ...row, source: r.accessUrl })) || [],
@@ -321,6 +336,20 @@ export const records = [
       paths: correction?.paths ?? base.paths ?? paths[r.id] ?? [],
       uses,
     }
+    const files = Object.hasOwn(digests, base.id) && digests[base.id]
+    const patch = files
+      ? {
+          ...releaseEvidence[base.id],
+          fileReview: {
+            date: fileDate,
+            files: files.map(([kind, url, bytes, sha256, origin]) => ({ kind, url, bytes, sha256, origin })),
+          },
+        }
+      : releaseEvidence[base.id]
+    if (patch) preReleaseReview.set(base.id, assembled)
+    const entry = patch
+      ? { ...assembled, ...patch, links: { ...assembled.links, ...patch.links } }
+      : assembled
     return {
       ...entry,
       ...classify(entry),
@@ -337,6 +366,7 @@ export const recordKind = (r) =>
     : r.type
 export const projects = records.filter((r) => recordKind(r) === 'bench')
 export const byId = new Map(records.map((r) => [r.id, r]))
+export const atDecember17Review = (id) => preReleaseReview.get(id) ?? byId.get(id)
 export const unique = (a) => [...new Set(a)]
 const countryNames = ['zh', 'en'].map((l) => new Intl.DisplayNames([l], { type: 'region' }))
 const languageNames = ['zh', 'en'].map((l) => new Intl.DisplayNames([l], { type: 'language' }))
@@ -652,6 +682,7 @@ const ordinaryNames = new Set(
 // Protocol aliases refer to an entire family. A date next to the family
 // denotes its edition. It is unrelated to the date of a vehicle review.
 const protocolNames = [
+  ['euro-ncap-controls', /\bEuro[ -]?NCAP\b|\bSD[ -]?203\b|欧洲新车安全评鉴协会/i],
   ['ivista-cabin', /(?<![a-z])IVISTA(?![a-z])|中国汽研(?:标准指数中心)?|中国汽车工程研究院/i],
   ['cicap-cabin', /(?<![a-z])C[ -]?ICAP(?![a-z])|中汽测评/i],
   ['lexbench-web-fetch', /(?<![a-z])LexBench(?:[ _-]*Web[ _-]*Fetch)?(?![a-z])/i],
@@ -666,20 +697,28 @@ function protocolRequest(input, hard, pref) {
     const m = q.match(matcher)
     if (!m) continue
     const cabin = id.endsWith('-cabin')
-    vehicle ||= cabin
+    const euro = id === 'euro-ncap-controls'
+    vehicle ||= cabin || euro
     const prefix = q.slice(0, m.index)
     const suffix = q.slice(m.index + m[0].length)
     const edition = cabin
       ? suffix.match(/^[\s·-]*((?:20\d\d)(?:\s*A\d)?|A\d)(?:\s*年?版)?(?!\d)/i) ||
         prefix.match(/(20\d\d)(?:\s*年?版)?\s*$/)
-      : id === 'lexbench-web-fetch'
-        ? suffix.match(/^[\s-]*(v\d+(?:\.\d+){0,2})(?![\d.])/i)
-        : null
+      : euro
+        ? suffix.match(/^[\s·-]*((?:20\d\d)|v\d+(?:\.\d+){0,2})(?:年?版)?(?![\d.])/i)
+        : id === 'lexbench-web-fetch'
+          ? suffix.match(/^[\s-]*(v\d+(?:\.\d+){0,2})(?![\d.])/i)
+          : null
     const key = edition?.[1].trim()
     const tokens = key?.toLowerCase().match(/20\d\d|a\d+|v\d+(?:\.\d+)*/g)
     const supported = (r) => {
       const tags = r.version?.toLowerCase().split(/[^a-z0-9.]+/) || []
       if (!key) return true
+      if (euro)
+        return (
+          key === '2026' ||
+          (/^SD/i.test(m[0]) ? key.toLowerCase() === 'v1.1' : ['v1.1', 'v1.2'].includes(key.toLowerCase()))
+        )
       return tokens?.every((part) =>
         tags.some((tag) => tag === part || (part.startsWith('v') && tag.startsWith(part + '.'))),
       )
@@ -792,10 +831,24 @@ export function intent(input) {
   const label = findLabel(raw)
   if (label) return { hard: { [label.key]: [label.id] }, pref }
   if (exactNames.has(n)) return { hard, pref, term: n }
+  const digest = raw.match(/^(?:sha[- ]?256[\s:=]*)?([a-f0-9]{12,64})$/i)?.[1]?.toLowerCase()
+  if (digest) return { hard, pref, term: digest, digest: true }
   const hints = {}
+  const editionMatch = raw.match(
+    /(?:新出行\s*(?:GAMP\s*)?|XCX[ -]?IC(?:[ -]*Test)?\s*(?:v\s*)?|GAMP\s*)(\d+\.\d+)(?![\d.])/i,
+  )
+  if (editionMatch && editionMatch[1] !== '3.0') {
+    const pick = isPreference(
+      raw.slice(0, editionMatch.index),
+      raw.slice(editionMatch.index + editionMatch[0].length),
+    )
+      ? pref
+      : hard
+    ;(pick.pending ??= []).push(editionMatch[0])
+  }
   const framed = taskPhrase(raw, findLabel)
   const namedProtocol = protocolRequest(framed ? raw : consumeNames(raw, hard), hard, pref)
-  const stripped = namedProtocol.q
+  const stripped = cabinRequest(namedProtocol.q, hard, pref, isPreference)
   const q = excludeDemands(parseActors(raw, parseConditions(stripped, hard, pref), hard, pref, hints), hard)
   const picked = framed || (!hard.named && taskPhrase(q, findLabel))
   const specified = q !== raw || !!picked
@@ -809,7 +862,10 @@ export function intent(input) {
     )
   const vehicleHint =
     !hard.exclude?.includes('tasks:cockpit') &&
-    (physical || (namedProtocol.vehicle && !!normal(stripped)) || /实车|真车|车机实测/.test(stripped))
+    (physical ||
+      (stripped !== namedProtocol.q && !!normal(stripped)) ||
+      (namedProtocol.vehicle && !!normal(stripped)) ||
+      /实车|真车|车机实测/.test(stripped))
   const wake =
     /车里|车载|车机|舱内|车内|座舱|实车|真车|\b(?:vehicle|car|cockpit)\b/i.test(raw) &&
     /误唤醒|误触发|accidental (?:activation|trigger)|false (?:wake|alarm)/i.test(raw)
@@ -818,12 +874,24 @@ export function intent(input) {
     /实车控制|真实车控|实际执行|真实执行|实际动作|真实动作|physical (?:car |vehicle )?(?:window movement|actuation|controls?)/i.test(
       raw,
     )
-  const scene = picked
-    ? undefined
-    : scenario(
-        q + (vehicleHint ? ' 车载' : '') + (wake ? ' 车载唤醒' : '') + (control ? ' 车控' : ''),
-        stripped,
-      )
+  // A recognized task label can still carry a masked hardware constraint.
+  // Preserve those requirements regardless of whether the task comes first.
+  const scene =
+    picked && !picked.id?.startsWith('car-')
+      ? undefined
+      : scenario(
+          q +
+            ((hard.alsoTasks?.includes('page-fetch') || pref.alsoTasks?.includes('page-fetch')) && normal(q)
+              ? ' 网页'
+              : '') +
+            (namedProtocol.requested.has('euro-ncap-controls') && /语音|voice|speech/i.test(q)
+              ? ' 车机信息娱乐'
+              : '') +
+            (vehicleHint ? ' 车载' : '') +
+            (wake ? ' 车载唤醒' : '') +
+            (control ? ' 车控' : ''),
+          stripped,
+        )
   // Keep parsing the complete set of constraints even when the user's own
   // search results cannot be evaluated directly. Use the unmasked context for
   // phrases like "without internet access or relevance judgments".
@@ -929,7 +997,12 @@ export function intent(input) {
   )
     return { hard, pref, term: n }
   if (picked) hard[picked.key] = [picked.id]
-  if (scene) hard.tasks = scene.tasks || [scene.task]
+  if (scene && !picked) hard.tasks = scene.tasks || [scene.task]
+  if (hard.alsoTasks?.includes('page-fetch') && !hard.tasks?.length) {
+    hard.tasks = ['page-fetch']
+    hard.alsoTasks = hard.alsoTasks.filter((tag) => tag !== 'page-fetch')
+    if (!hard.alsoTasks.length) delete hard.alsoTasks
+  }
   for (const [key, value, match] of scene?.specs || []) {
     const target = isPreference(raw.slice(0, match.index), raw.slice(match.index + match[0].length))
       ? pref
@@ -947,14 +1020,14 @@ export function intent(input) {
   if (/^(?:js-|page-)/.test(scene?.task) || ['code-blocks', 'live-markdown'].includes(scene?.task)) {
     // Keep "Web Fetch + ReadPage" as a broad catalog query. When a
     // user explicitly asks to fetch AND extract, require live access.
-    const extraction = !['page-read', 'page-fetch'].includes(scene.task)
+    const extraction = !scene.controlled && !['page-read', 'page-fetch'].includes(scene.task)
     const live =
       (extraction &&
         q.match(
           /web[ _.:-]?fetch|(?:抓取|抓到|加载|打开|访问|爬取)\s*(?:目标|指定|给定的?)?\s*(?:网址|网站|网页|url)|(?:url|网址|网站).{0,24}(?:能打开|加载|成功访问|抓取|爬取|be loaded|be fetched)|(?:fetch|load|visit|open)(?:ing|es|s)? (?:a |the )?(?:web ?page|website|url)s?\b/i,
         )) ||
       q.match(
-        /(?:必须|需要|要求|一定要|得|只看)?(?:实时|在线)(?:从|抓|爬|解析|读|访问|获取|加载|网|打开|提取)|\blive (?:urls?|sites?|scraping|pages?|web ?(?:pages?|sites?)|web|fetching|fetch)\b/i,
+        /(?:必须|需要|要求|一定要|得|只看)?(?:实时|在线|公网|线上)(?:从|抓|爬|解析|读|访问|获取|加载|网|打开|提取|站点|页面)|\b(?:real|public|external) (?:urls?|websites?|sites?)\b|\blive (?:urls?|sites?|scraping|pages?|web ?(?:pages?|sites?)|web|fetching|fetch)\b/i,
       )
     if (
       live &&
@@ -1127,7 +1200,8 @@ export function applies(r, key, values) {
   if (key === 'exclude')
     return values.every((token) => {
       const [field, id] = token.split(':')
-      if (!['tasks', 'domains', 'country', 'langs', 'region', 'status'].includes(field)) return false
+      if (!['tasks', 'domains', 'country', 'langs', 'region', 'status', 'identifier'].includes(field))
+        return false
       const known = Array.isArray(r[field]) ? r[field].length : r[field] && r[field] !== 'unknown'
       return known && !applies(r, field, [id])
     })
@@ -1136,6 +1210,8 @@ export function applies(r, key, values) {
   if (key === 'access')
     return values.every((v) => r.access.includes(v) || r.partitions?.some((p) => p.access.includes(v)))
   if (key === 'available') return openMaterials(r, values)
+  if (key === 'alsoTasks') return values.every((v) => r.tasks.includes(v))
+  if (key === 'reproducibility') return values.every((v) => r.reproducibility?.includes(v))
   if (key === 'picked' || key === 'named') return values.includes(r.id)
   if (conditionKeys.includes(key)) return usageMatches(r, { [key]: values })
   if (key === 'targetType') return values.includes(recordKind(r))
@@ -1211,7 +1287,14 @@ export function results({
     if (spec.ambiguous && ![...r.country, ...r.region].includes(spec.ambiguous)) return []
     const s = spec.term
     let score = 0
-    if (s) {
+    if (spec.digest) {
+      if (
+        !r.fileReview?.files.some((f) => f.sha256.startsWith(s)) &&
+        !r.snapshotRef?.ref.toLowerCase().startsWith(s)
+      )
+        return []
+      score = 8
+    } else if (s) {
       const { name, id, text, systems } = searchIndex.get(r)
       score =
         name === s || id === s

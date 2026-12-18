@@ -2828,3 +2828,205 @@ details.planner {
   max-width: 100%;
   white-space: normal;
 }
+
+/* The local file chooser stays native, including keyboard interaction. */
+.file-review summary small,
+.digest-row span,
+.digest-help span,
+.digest-actions {
+  display: block;
+  color: #595f69;
+  font-size: 13px;
+  font-weight: 400;
+}
+.file-review summary small {
+  margin: 3px 0 0 18px;
+}
+.digest-row,
+.digest-actions {
+  margin: 12px 0;
+}
+.digest-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.digest-row {
+  padding: 13px 0 2px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.digest-row a {
+  display: inline;
+  color: #244d80;
+  line-height: 1.85;
+}
+.digest-row code,
+.digest-help code {
+  display: block;
+  padding: 9px 11px;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: all;
+  border-radius: 6px;
+  background: var(--pale);
+  font-size: 12px;
+}
+.digest-row .digest-input {
+  cursor: pointer;
+  display: inline-flex;
+  padding: 8px 14px;
+  position: relative;
+  align-items: center;
+}
+.digest-input input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.digest-input:focus-within {
+  outline: 2px solid #244d80;
+  outline-offset: 2px;
+}
+.digest-row output {
+  display: block;
+  margin-top: 6px;
+  color: #9c3919;
+  font-size: 13px;
+}
+.digest-row output[data-result='match'] {
+  color: #196144;
+}
+.digest-row output[data-result='reading'] {
+  color: #595f69;
+}
+
+.report-bridge {
+  margin-top: 14px;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.report-bridge p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.digest-finder .digest-input {
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+}
+.digest-found {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.digest-hit {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--pale);
+  margin: 5px 0;
+  color: #244d80;
+  overflow-wrap: anywhere;
+}
+.digest-hit small {
+  display: block;
+  margin: 4px 0 0;
+}
+.digest-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.digest-filter input,
+.digest-finder input[type='search'] {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 12px;
+  min-width: 0;
+  background: white;
+  flex: 1;
+  font: inherit;
+  font-size: 14px;
+}
+.digest-finder input[type='search'] {
+  flex-basis: 190px;
+}
+.digest-row[hidden] {
+  display: none;
+}
+.digest-filter output {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+.ict-sheets .links a {
+  font-size: 13px;
+}
+.ict-sheets small,
+.ict-sheets strong {
+  display: block;
+  margin-top: 3px;
+}
+.ict-sheets th,
+.ict-sheets td {
+  overflow-wrap: anywhere;
+}
+.ict-sheets th:first-child {
+  width: 36%;
+}
+.ict-sheets th:nth-child(2) {
+  width: 28%;
+}
+.ict-sheets table {
+  table-layout: fixed;
+}
+.ict-sheets tbody a {
+  color: #244d80;
+}
+@media (max-width: 480px) {
+  .ict-sheets {
+    padding: 10px;
+  }
+  .ict-sheets table {
+    font-size: 12px;
+  }
+}
+
+.render-trials th:first-child {
+  width: 34%;
+  overflow-wrap: anywhere;
+}
+.render-trials td {
+  white-space: nowrap;
+}
+@media (max-width: 400px) {
+  .render-trials {
+    padding: 8px;
+  }
+  .render-trials table {
+    font-size: 12px;
+  }
+  .render-trials th:first-child {
+    width: 28%;
+  }
+}

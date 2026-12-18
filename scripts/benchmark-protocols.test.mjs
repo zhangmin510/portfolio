@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { byId, results, recordKind, intent } from '../public/benchmark-explorer/catalog.js'
+import {
+  atDecember17Review,
+  byId,
+  results,
+  recordKind,
+  intent,
+} from '../public/benchmark-explorer/catalog.js'
 import { eligiblePaths, usageMatches } from '../public/benchmark-explorer/conditions.js'
 import vehicles from '../public/benchmark-explorer/vehicle-protocols.js'
 import pages, {
@@ -75,7 +81,7 @@ describe('2026-12-17 evidence cohort', () => {
     }
   })
   it('requires direct bilingual evidence before resolving a maintenance flag', () => {
-    const checks = statusIds.map(get)
+    const checks = statusIds.map(atDecember17Review)
     for (const r of checks) {
       expect(r.reviewedOn, r.id).toBe(reviewDate)
       expect(r.inspection.checked, r.id).toBe(reviewDate)
@@ -115,7 +121,7 @@ describe('Protocol boundaries and search', () => {
       'Does car control work without a real car?',
     ]) {
       expect(intent(q).hard.runtime, q).toEqual(['simulation'])
-      expect(ids(q), q).toEqual(['car-bench'])
+      expect(ids(q), q).toEqual(['car-bench', 'mb-agent-comfort'])
     }
     // Simulated function calls cannot establish voice-triggered actuation.
     expect(ids('Car voice control without a real car')).toEqual([])
@@ -145,10 +151,10 @@ describe('Protocol boundaries and search', () => {
       expect(ids(q), q).toEqual(['cicap-key', 'cicap-lock', 'cicap-remote', 'ivista-remote'])
     }
     for (const q of ['实车车控执行，不接受通过手机操作', 'Real vehicle control without using a smartphone']) {
-      expect(ids(q), q).toEqual(['cicap-multimodal', 'ivista-voice-control'])
+      expect(ids(q), q).toEqual(['cicap-multimodal', 'ict300-voice', 'ivista-voice-control'])
     }
-    expect(ids('不要语音唤醒，只看语音控车执行')).toEqual(['ivista-voice-control'])
-    expect(ids('车载语音助手，不要语音唤醒，只看实际执行')).toEqual(['ivista-voice-control'])
+    expect(ids('不要语音唤醒，只看语音控车执行')).toEqual(['ict300-voice', 'ivista-voice-control'])
+    expect(ids('车载语音助手，不要语音唤醒，只看实际执行')).toEqual(['ict300-voice', 'ivista-voice-control'])
     expect(ids('想测驾驶员疲劳，不要车控执行')).toEqual(['fatigueview'])
     expect(ids('Driver fatigue detection without car control')).toEqual(['fatigueview'])
     expect(ids('测驾驶员状态，车控不考虑')).toEqual(ids('测驾驶员状态'))
@@ -166,6 +172,8 @@ describe('Protocol boundaries and search', () => {
     expect(ids('动态 Web 页面解析')).toEqual(ids('动态网页解析'))
     expect(ids('复杂动态Web网页解析')).toEqual([
       'lexbench-web-fetch',
+      'obscura-render',
+      'scraping-hydration',
       'stagehand-frames',
       'web-extraction-eval',
     ])
@@ -175,7 +183,7 @@ describe('Protocol boundaries and search', () => {
       '网页解析，JS禁用',
       '只用 HTTP 解析动态页面',
     ]) {
-      expect(ids(q), q).toEqual(['web-extraction-eval'])
+      expect(ids(q), q).toEqual(['scraping-hydration', 'web-extraction-eval'])
       expect(intent(q).hard.runtime, q).toEqual(['httpComparison'])
     }
     for (const q of [
@@ -203,16 +211,18 @@ describe('Protocol boundaries and search', () => {
     }
   })
   it('separates remote confirmation, passive entry, seat detection and timing', () => {
+    expect(ids('必须测实车物理按键控制')).toEqual(['sd203-manual'])
     const physical = ids('实车车控执行')
     expect(physical).toEqual([
       'cicap-key',
       'cicap-lock',
       'cicap-multimodal',
       'cicap-remote',
+      'ict300-voice',
       'ivista-remote',
       'ivista-voice-control',
     ])
-    expect(ids('车内语音开窗，必须实车执行')).toEqual(['ivista-voice-control'])
+    expect(ids('车内语音开窗，必须实车执行')).toEqual(['ict300-voice', 'ivista-voice-control'])
     expect(ids('手机远程开窗，必须实车执行')).toEqual(['cicap-remote'])
     expect(ids('实车弱网远程锁车')).toEqual(['cicap-lock', 'ivista-remote'])
     expect(ids('实车手机远程解锁和开启空调')).toEqual(['ivista-remote'])
@@ -235,7 +245,7 @@ describe('Protocol boundaries and search', () => {
       '实车音区识别和车窗位移，测到毫米',
       'I need a real car voice test measuring actual cooling',
       '手机遥控开空调，实车多久开始吹冷风',
-      '必须测实车物理按键控制',
+      '必须测实车物理按键控制响应速度',
       'Test the actual temperature inside a car',
       '网页解析要看关掉广告后的动态表格和正文',
       'Read the full article body in nested iframes',

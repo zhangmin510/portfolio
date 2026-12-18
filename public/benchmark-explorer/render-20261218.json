@@ -1,0 +1,129 @@
+{
+  "checkedAt": "2026-12-18T05:56:15.539Z",
+  "node": "v24.14.0",
+  "browser": "159.0.8154.108",
+  "channel": "chrome",
+  "sources": [
+    "https://github.com/opencoredev/scraping-bench/tree/e4cf4c47755d3141d07dfc1567b5a83f0ba65a2a/fixtures/spa",
+    "https://github.com/thunderbit-operations/scraper-benchmark/blob/f01471d6eafb345df0f009f1fb517622c43a1dd7/tools/playwright/fixture-server.mjs"
+  ],
+  "hydration": [
+    {
+      "taskId": "hydration-demo-scrape-react-client-mount-1",
+      "render": "client-mount",
+      "initialTextLength": 493,
+      "bundleCount": 1,
+      "targetCount": 2,
+      "disabled": {
+        "ready": 0,
+        "visible": 0,
+        "dataRequests": 0
+      },
+      "enabled": {
+        "ready": 0,
+        "visible": 2,
+        "dataRequests": 1
+      }
+    },
+    {
+      "taskId": "hydration-demo-scrape-next-hydration-fetch-2",
+      "render": "hydration",
+      "initialTextLength": 7391,
+      "bundleCount": 7,
+      "targetCount": 2,
+      "disabled": {
+        "ready": 0,
+        "visible": 0,
+        "dataRequests": 0
+      },
+      "enabled": {
+        "ready": 0,
+        "visible": 2,
+        "dataRequests": 1
+      }
+    },
+    {
+      "taskId": "hydration-fixture31a-scrape-react-client-mount-1",
+      "render": "client-mount",
+      "initialTextLength": 493,
+      "bundleCount": 1,
+      "targetCount": 2,
+      "disabled": {
+        "ready": 0,
+        "visible": 0,
+        "dataRequests": 0
+      },
+      "enabled": {
+        "ready": 0,
+        "visible": 2,
+        "dataRequests": 1
+      }
+    },
+    {
+      "taskId": "hydration-fixture31a-scrape-next-hydration-fetch-2",
+      "render": "hydration",
+      "initialTextLength": 7409,
+      "bundleCount": 7,
+      "targetCount": 2,
+      "disabled": {
+        "ready": 0,
+        "visible": 0,
+        "dataRequests": 0
+      },
+      "enabled": {
+        "ready": 0,
+        "visible": 2,
+        "dataRequests": 1
+      }
+    },
+    {
+      "taskId": "hydration-fixture31b-scrape-react-client-mount-1",
+      "render": "client-mount",
+      "initialTextLength": 493,
+      "bundleCount": 1,
+      "targetCount": 2,
+      "disabled": {
+        "ready": 0,
+        "visible": 0,
+        "dataRequests": 0
+      },
+      "enabled": {
+        "ready": 0,
+        "visible": 2,
+        "dataRequests": 1
+      }
+    },
+    {
+      "taskId": "hydration-fixture31b-scrape-next-hydration-fetch-2",
+      "render": "hydration",
+      "initialTextLength": 7409,
+      "bundleCount": 7,
+      "targetCount": 2,
+      "disabled": {
+        "ready": 0,
+        "visible": 0,
+        "dataRequests": 0
+      },
+      "enabled": {
+        "ready": 0,
+        "visible": 2,
+        "dataRequests": 1
+      }
+    }
+  ],
+  "catalog": {
+    "apiRecords": 8,
+    "disabled": {
+      "ready": 0,
+      "visible": 0,
+      "dataRequests": 0,
+      "fieldsMatched": 0
+    },
+    "enabled": {
+      "ready": 0,
+      "visible": 8,
+      "dataRequests": 1,
+      "fieldsMatched": 40
+    }
+  }
+}

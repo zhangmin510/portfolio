@@ -617,7 +617,17 @@ const wxbench = {
   region: [],
   langs: ['en'],
   domains: ['search', 'agents'],
-  tasks: ['page-read', 'js-page', 'js-complex', 'js-records', ...wxTasks.map((x) => x[0])],
+  tasks: [
+    'page-read',
+    'js-page',
+    'js-complex',
+    'js-fixture',
+    'js-price',
+    'js-products',
+    'js-csr-products',
+    'js-records',
+    ...wxTasks.map((x) => x[0]),
+  ],
   access: wxAccess,
   reviewedOn: checked,
   version: 'wxeval 0.1.0 · loading',
@@ -669,6 +679,7 @@ const wxbench = {
     license: wx + '#L304-L317',
   },
   references: [
+    ref(wex.file('wxeval/sites/render.py#L74-L102'), '商品价格字段和页面结构', 'Product prices and layout'),
     ref(loadingSource, '纯 HTTP 与浏览器模式', 'HTTP and browser modes'),
     ref(wex.file('wxeval/systems/base.py#L75-L100'), '下一页的兜底查找', 'Fallback next link'),
     ref(

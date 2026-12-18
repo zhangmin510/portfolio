@@ -1,15 +1,17 @@
+import { controlledPage, measuredCabin, specificControl } from './controlled-intent.js'
 // Preserve the goal (what must be scored) separately from equipment and
 // protocol requirements. A simulation may implement the same window command.
-const windowControl = /车窗|开窗|关窗|摇窗|窗户|窗玻璃|(?:降|升|摇).{0,4}窗|\b(?:windows?|window glass)\b/i
+const windowControl =
+  /车窗|(?:后排|前排|左后|右后|左前|右前|后)(?:侧)?窗|开窗|关窗|摇窗|窗户|窗玻璃|(?:降|升|摇).{0,4}窗|\b(?:windows?|window glass)\b/i
 const climate =
-  /空调|冷气|暖风|调温|温度|制冷|\b(?:AC|A\/C|HVAC|air[ -]?con(?:dition(?:er|ing)?)?|climate|temperature|heater)\b/i
+  /空调|冷气|暖风|调温|降温|升温|温度|制冷|\b(?:AC|A\/C|HVAC|air[ -]?con(?:dition(?:er|ing)?)?|climate|temperature|heater)\b/i
 const lock = /解闭锁|开锁|锁车|闭锁|解锁|车锁|门锁|锁上车门|上锁|\b(?:un)?lock(?:s|ing|ed)?\b/i
 const remote =
   /手机|移动端|远控|远程|遥控|车主端|手机端|\b(?:apps?|phones?|smartphones?|mobile|remote(?:ly)?)\b/i
 const weak =
   /弱(?:网|信号)|信号(?:很差|差|很弱|弱|不好)|\b(?:weak|poor|bad|low)[ -](?:cell\w*|signal|coverage|network|reception|connectivity)/i
 const simulate =
-  /模拟(?:车控|车辆|车窗|器|执行|环境)|仿真|虚拟车|\b(?:simulation|simulator|simulated|simulating|virtual (?:car|vehicle))\b/i
+  /模拟(?:车控|车辆|车窗|器|执行|环境|调温|空调|控车|开窗|座椅)|仿真|虚拟车|\b(?:simulation|simulator|simulated|simulating|virtual (?:car|vehicle))\b/i
 const voice =
   /语音|说一声|说了句|喊话|喊一声|口令|听我说|声控|一句话|用嘴|\b(?:voice|spoken|speaking|say|speech|speak|verbal)\b/i
 const settings =
@@ -25,11 +27,11 @@ const present = (q, re) => {
 // Mask absence of equipment before the positive runtime parser sees the
 // words "real car". Optional hardware alone must allow either protocol.
 export const unavailableVehicle =
-  /(?:没(?:有)?|缺少|用不了)(?:一辆)?(?:实车|真车|车(?=可以|可用|[,，]))(?:可用)?|(?:实车|真车)(?:不可用|用不了)|\b(?:without (?:access to )?|(?:(?:i|we) )?(?:don['’]t|do not) have (?:access to )?|no (?:access to )?)(?:an? )?(?:real|physical) (?:car|vehicle)s?(?: available)?\b/i
+  /(?<!有)(?:没(?:有)?|缺少|用不了)(?:一辆)?(?:实车|真车|车(?=可以|可用|[,，]))(?:可用)?|(?:实车|真车)(?:不可用|用不了)|\b(?:without (?:access to )?|(?:(?:i|we) )?(?:don['’]t|do not) have (?:access to )?|no (?:access to )?)(?:an? )?(?:real|physical) (?:car|vehicle)s?(?: available)?\b/i
 const noPhysical =
   /(?:不需要|不用|无需|不要|不必)(?:用|上|在)?(?:实车|真车)|\bno (?:real |physical )?(?:car|vehicle) (?:needed|required)/i
 const vehicles =
-  /控车|车控|车门|车窗|车机|车载|座舱|车外|车内|车里|车上|开车|远程(?:开|关)窗|(?:手机|App).{0,6}(?:关窗|开窗)|实车|真车|行车|行驶中|副驾|主驾|锁车|解闭锁|车锁|车钥匙|手机钥匙|数字钥匙|无感解锁|车主|远程启动空调|远程开空调|汽车|车子|\b(?:cars?|automotive|cockpit|vehicle|driver|in[ -]car|passenger|on[ -]?board)\b/i
+  /控车|车控|车门|车窗|天窗|座椅加热|手套箱|雨[刮刷]|特斯拉|后座.{0,16}(?:调温|同步|空调|温度)|后排(?:空调|调温|跟随|乘客)|后排.{0,18}(?:温度|空调|我也要|调温)|前后排|\b(?:glove ?boxes?|glove ?box|wipers?|Tesla|(?:back|rear) (?:seats?|passengers?))\b|空调调到|空调设置|\b(?:sunroofs?|cabin temperature|heated seats?)\b|车机|车载|座舱|车外|车内|车里|车上|开车|远程(?:开|关)窗|(?:手机|App).{0,6}(?:关窗|开窗)|实车|真车|行车|行驶中|副驾|主驾|锁车|解闭锁|车锁|车钥匙|手机钥匙|数字钥匙|无感解锁|车主|远程启动空调|远程开空调|汽车|车子|\b(?:cars?|automotive|cockpit|vehicle|driver|in[ -]car|passenger|on[ -]?board)\b/i
 // Standalone "windows" can also mean the operating system. Look for
 // physical action and a channel before interpreting an unqualified noun.
 export function vehicleContext(q) {
@@ -49,7 +51,7 @@ const timing =
 const touch =
   /空调(?:页面|界面|面板|图标)|(?:climate|AC) (?:panel|icon|screen)|触摸屏|触控|触屏|中控屏.*(?:点击|点按|轻触)|屏幕(?:延迟|点击)|\b(?:touch[ -]?screens?|touch (?:latency|response|delay)|tap(?:ping)? (?:on )?(?:the )?(?:screen|AC|climate))\b/i
 const unsupported =
-  /CAN\s*(?:总线|信号|数据|记录|反馈|报文)|OBD\s*(?:信号|记录|数据)|ECU\s*(?:信号|记录|回传)|(?:车窗|玻璃).{0,6}(?:位移|行程|升降速度|防夹|毫米|误差|精度)|(?:座舱|车内|空调).{0,6}(?:实测温度|真实温度|实际温度|温度误差|温度传感器|降温速度|达到目标|温度.{0,3}(?:到|达到)(?:了)?(?:目标|设定)|制冷(?:效果|速度))|(?:执行器|传感器).{0,4}(?:反馈|日志|信号|行程|电流)|(?:实车|车控).{0,5}(?:台架|制动|刹车|油门|转向|雨刷)|压缩机|出风口|吹冷风|降温(?:效果|几度)|(?:是否|有无|有没有|真有|真的|实际)(?:开始)?(?:制冷|降温)|电机电流|车窗.{0,9}(?:升到位|开到位).{0,4}(?:时长|时间)|\b(?:actual(?:ly)? cool(?:ing|s)?|compressor|motor current|actual (?:cabin )?temperature|reach (?:the )?target temperature|temperature (?:setpoint|change|reading)|cooling (?:effect|rate|time)|CAN(?:[ -]?bus|\s+(?:logs?|frames?|signals?))|OBD[- ]?II|ECU (?:signals?|logs?)|actuator (?:travel|current|feedback|telemetry)|window (?:displacement|travel|speed|position error|latency)|measur(?:e|es|ed|ing) (?:the )?(?:actual |cabin |in-car |physical )*temperature|anti[- ]pinch|braking|steering wheel angles?)\b/i
+  /CAN\s*(?:总线|信号|数据|记录|反馈|报文)|OBD\s*(?:信号|记录|数据)|ECU\s*(?:信号|记录|回传)|(?:车窗|玻璃).{0,6}(?:位移|行程|升降速度|防夹|毫米|误差|精度)|(?:座舱|车内|空调).{0,6}(?:实测温度|真实温度|实际温度|温度误差|温度传感器|降温速度|达到目标|温度.{0,3}(?:到|达到)(?:了)?(?:目标|设定)|制冷(?:效果|速度))|(?:执行器|传感器).{0,4}(?:反馈|日志|信号|行程|电流)|(?:实车|车控).{0,5}(?:台架|制动|刹车|油门|转向)|压缩机|出风口|吹冷风|降温(?:效果|几度)|(?:是否|有无|有没有|真有|真的|实际)(?:开始)?(?:制冷|降温)|电机电流|车窗.{0,9}(?:升到位|开到位).{0,4}(?:时长|时间)|\b(?:actual(?:ly)? cool(?:ing|s)?|compressor|motor current|actual (?:cabin )?temperature|reach (?:the )?target temperature|temperature (?:change|reading)|cooling (?:effect|rate|time)|CAN(?:[ -]?bus|\s+(?:logs?|frames?|signals?))|OBD[- ]?II|ECU (?:signals?|logs?)|actuator (?:travel|current|feedback|telemetry)|window (?:displacement|travel|speed|position error|latency)|measur(?:e|es|ed|ing) (?:the )?(?:actual |cabin |in-car |physical )*temperature|anti[- ]pinch|braking|steering wheel angles?)\b/i
 const motive =
   /执行|控制|开关|开了|打开|开启|调节|关闭|调到|降没降|真.{0,4}动|是否执行|\b(?:close|open|roll|control|execute|actuat\w*|activat\w*|turn|actual(?:ly)?)\b/i
 export function vehicleGoal(q, raw = q) {
@@ -57,7 +59,10 @@ export function vehicleGoal(q, raw = q) {
   const win = windowControl.test(q) || /(?:actual|physical|real) (?:car |vehicle )?window movement/i.test(raw)
   const ac = climate.test(q)
   const door = lock.test(q)
-  const phone = present(q, remote)
+  const phone = present(
+    q.replace(/\bphone calls?\b/gi, (s) => ' '.repeat(s.length)),
+    remote,
+  )
   const spoken = present(q, voice)
   const low = present(q, weak)
   const controls =
@@ -65,7 +70,7 @@ export function vehicleGoal(q, raw = q) {
     ac ||
     door ||
     zone.test(q) ||
-    /控车|车控|执行指令|指令执行|车内控制|\b(?:controls?|actuat\w*|vehicle actions?|execu(?:te|ting|tion of) (?:the )?(?:(?:in[ -]car|car|vehicle|cockpit) )?commands?|command execution)\b/i.test(
+    /控车|车控|执行指令|指令执行|车内控制|执行情况|实际执行|\b(?:controls?|actuat\w*|vehicle actions?|execu(?:te|ting|tion of) (?:the )?(?:(?:in[ -]car|car|vehicle|cockpit) )?commands?|command execution)\b/i.test(
       q,
     )
   const specs = []
@@ -76,14 +81,24 @@ export function vehicleGoal(q, raw = q) {
   const gap = (m) => {
     if (m) specs.push(['pending', m[0], m])
   }
-  const unverified = present(q, unsupported)
+  // Keep optional measurement requirements separate from checking a displayed setpoint.
+  const measurement = q
+    .replace(
+      /(?:不必|不用|无需|不要求|不需要|不要)(?:测量?|检查|核对|验证|读取)?(?:真实|实际)(?:车内|舱内|车厢)?温度|(?:do not need|without|no need (?:for|to)) (?:to )?(?:measure )?(?:the )?actual (?:cabin )?temperature/gi,
+      (s) => ' '.repeat(s.length),
+    )
+    .replace(
+      /(?:actual (?:cabin )?temperature|(?:真实|实际)(?:车内|舱内)?温度)\s*(?:not needed|not required|不需要|不用测)/gi,
+      (m) => ' '.repeat(m.length),
+    )
+  const unverified = present(measurement, unsupported) || present(measurement, measuredCabin)
   gap(unverified)
-  gap(
-    present(
-      q,
-      /实体(?:按键|按钮)|物理(?:按键|按钮)|硬按键|手动旋钮|\b(?:physical (?:buttons?|switches?|knobs?)|hardware buttons?|manual knobs?)\b/i,
-    ),
+  const physicalButton = present(
+    q,
+    /实体(?:控件|按键|按钮|开关)|物理(?:按键|按钮|开关)|硬按键|\b(?:physical (?:controls?|buttons?|switches?)|hardware buttons?)\b/i,
   )
+  const knob = present(q, /手动旋钮|实体旋钮|\b(?:physical|manual) knobs?\b/i)
+  gap(knob)
   const sim = present(q, simulate)
   const noCar = raw.match(unavailableVehicle) || raw.match(noPhysical)
   if (sim || noCar) want('simulation', sim || noCar)
@@ -92,6 +107,77 @@ export function vehicleGoal(q, raw = q) {
     q,
     /无感(?:解锁|进入|开锁|解闭锁)|解锁距离|被动解锁|手机钥匙|数字钥匙|\b(?:phone (?:as (?:a )?)?key|digital key|proximity unlock\w*|passive (?:entry|unlock\w*)|keyless entry|unlock(?:ing)? distance)\b/i,
   )
+  const manual =
+    physicalButton ||
+    ((win || ac) && present(q, /\btouch[ -]?screens?\b|触摸屏|触控屏/i)) ||
+    present(
+      q,
+      /直接触控|手动控制|手动调温|触(?:摸|控|屏).{0,5}(?:空调|调温|车窗|开窗|关窗)|\b(?:manual|direct touch|touchscreen|touch) (?:climate|ac|controls?|windows?|input)\b/i,
+    )
+  const media = present(
+    q,
+    /调频|选台|电台|媒体播放|播放(?:音乐|媒体)|点歌|曲风|音乐类型|\b(?:tune (?:the )?radio|play (?:a song|music|media)|media playback|radio stations?)\b/i,
+  )
+  const calls = present(
+    q,
+    /拨号|拨打|打电话|呼叫联系人|\b(?:dial(?:s|l?ing|l?ed)?|(?:make|place) (?:a |the )?(?:phone )?call|call (?:a |the |my )?contact)\b/i,
+  )
+  const directions = present(q, /导航|目的地|\b(?:navigation|destination|directions)\b/i)
+  if (manual && !delay) {
+    gap(
+      phone ||
+        spoken ||
+        low ||
+        proximity ||
+        media ||
+        calls ||
+        directions ||
+        present(q, /雨刮|天窗|灯光|车门|音量|座椅调节|\b(?:wipers?|sunroof|doors?|audio volume)\b/i),
+    )
+    if (win && ac) specs.push(['alsoTasks', 'car-manual-ac', q.match(climate)])
+    return returnGoal(win ? 'car-manual-window' : ac ? 'car-manual-ac' : 'car-manual')
+  }
+  if (physicalButton) gap(physicalButton)
+  const radio = present(q, /调频|选台|电台|\b(?:tune (?:the )?radio|radio stations?)\b/i)
+  const genre = present(q, /曲风|音乐类型|\b(?:genre|style of music)\b/i)
+  if (radio || genre) specs.push(['alsoTasks', radio ? 'car-voice-radio' : 'car-voice-genre', radio || genre])
+  if ((win || ac || door) && (media || calls || directions || genre)) {
+    const sameRequest = present(
+      q,
+      /同时|一(?:句|条|次)|一起|复合|组合|并且|\bin (?:one|a single) (?:command|request|utterance)|at once|together|same command/i,
+    )
+    if (
+      sameRequest &&
+      (calls ||
+        (media && (directions || !win || !ac || /调温|降温|调低|设置温度/.test(q))) ||
+        (directions && (win || !ac)))
+    )
+      gap(sameRequest)
+    if (media) specs.push(['alsoTasks', 'car-voice-media', media])
+    if (calls) specs.push(['alsoTasks', 'car-voice-call', calls])
+    if (directions) specs.push(['alsoTasks', 'car-voice-nav', directions])
+  }
+  const mediaTest =
+    (media || calls || directions || genre) &&
+    !/追问|澄清|没说清|歧义|含糊|功能调用|函数调用|工具调用|\b(?:tools?|function calls?|follow[ -]up|clarif\w*|ambiguous)\b/i.test(
+      q,
+    )
+  if (
+    mediaTest &&
+    (spoken || /车机|座舱|车载|\b(?:in-car|infotainment)\b/i.test(q)) &&
+    !(win || ac || door || delay || phone || zone.test(q))
+  ) {
+    gap(
+      present(
+        q,
+        /同一句|一次性|同时|复合|一条指令|推理|复杂路线|速度|多轮|\b(?:compound|at once|single command|simultaneous\w*|multi[ -]turn)\b/i,
+      ),
+    )
+    if (media && directions) specs.push(['alsoTasks', 'car-voice-media', media])
+    if (calls && (directions || media)) specs.push(['alsoTasks', 'car-voice-call', calls])
+    want('voiceCommand', spoken)
+    return returnGoal(directions ? 'car-voice-nav' : media ? 'car-voice-media' : 'car-voice-call')
+  }
   if (proximity) {
     gap(
       delay ||
@@ -105,6 +191,15 @@ export function vehicleGoal(q, raw = q) {
     if (ac || win) gap(q.match(climate) || q.match(windowControl))
     return returnGoal('car-key')
   }
+  if (
+    spoken &&
+    !controls &&
+    !delay &&
+    !phone &&
+    !mediaTest &&
+    /(?:车机|车载|座舱).{0,6}信息娱乐|\binfotainment\b/i.test(q)
+  )
+    return returnGoal('car-infotainment')
   if (touch.test(q)) {
     if (
       delay &&
@@ -150,6 +245,57 @@ export function vehicleGoal(q, raw = q) {
       return returnGoal('car-unlock-time')
     if (controls || low) gap(delay)
   }
+  // Recognition of several intents is not evidence of several actions.
+  if (
+    /(?:识别|听懂|理解).{0,15}(?:意图|槽位)|多意图(?:识别|理解)|\b(?:intent classification|intent recognition|understand\w* (?:several|multiple|two) intents?)\b/i.test(
+      q,
+    ) &&
+    !/执行|实际动作|actually|execu\w*|actuat\w*/i.test(q)
+  )
+    return returnGoal('car-voice')
+  if (
+    !/我也要|跟随调温|rear (?:climate|seat)/i.test(q) &&
+    controls &&
+    /多轮|澄清|追问|\b(?:multi[ -]turn|clarification|follow[ -]up questions?)\b/i.test(q) &&
+    !spoken
+  )
+    return returnGoal('car-tools')
+  const genericTool = present(q, /工具调用|调用工具|\btool call(?:s|ing)?\b/i)
+  if (
+    genericTool &&
+    !win &&
+    !ac &&
+    !door &&
+    !phone &&
+    !spoken &&
+    !/追问|澄清|多轮|参数|函数名|消歧|模糊|歧义|座椅|雨刷|天窗|\b(?:ambigu\w*|clarif\w*|arguments?|parameters?|multi[ -]turn|mock\w*|seat|sunroof|wiper)\b/i.test(
+      q,
+    )
+  ) {
+    specs.push(['alsoTasks', 'function-call', genericTool])
+    return returnGoal('car-control')
+  }
+  const switchAC = present(
+    q,
+    /(?:开启|打开|启动|关掉|关闭|关|开)(?:车载|车内|下|一下)?(?:空调|冷气|制冷)|(?:空调|制冷)(?:打开|开启|关掉|关闭|开关|启动|启停)|\b(?:(?:turn|switch) (?:on|off) (?:the )?(?:ac|a\/c|air conditioning)|(?:ac|air conditioning) (?:on|off))\b/i,
+  )
+  if (switchAC && !door) specs.push(['alsoTasks', 'car-ac-switch', switchAC])
+  const exact = specificControl(q, {
+    present,
+    win,
+    ac,
+    phone,
+    spoken,
+    door,
+    low,
+    gap,
+    want,
+    goal: returnGoal,
+    sim,
+    noCar,
+    specs,
+  })
+  if (exact) return exact
   if (zone.test(q) && !phone && !ac && !door) return returnGoal(win ? 'car-window-zone' : 'car-zone')
   if (!controls && !low && !unverified && !specs.some(([key]) => key === 'pending')) {
     if (/开车门|打开车门|\bopen (?:the |a )?car door\b/i.test(q)) {
@@ -208,11 +354,12 @@ export function vehicleGoal(q, raw = q) {
 const targetPage =
   /网页|页面|网站|读页|爬虫|网址|站点|爬取|抓取|(?:web[ _.:-]?fetch|read[ _.:-]?page)|\b(?:web|html|webpages?|pages?|websites?|urls?|sites?|scrap\w*|fetch\w*|crawl\w*)\b/i
 const dynamicCue =
-  /PrimeVue|Quasar|TDesign|Vuetify|前端渲染|延时(?:加载|呈现|渲染|显示)|延迟显示|过(?:了)?几秒|等一会|\b(?:JS|JavaScript)[ -](?:web[ -]?)?(?:pages?|sites?|content|fields?|tables?)\b|\b(?:load\w* |render\w* |appear\w* )?(?:after |take )?(?:a (?:few seconds|delay)|several seconds) (?:to (?:render|load|appear)|after)|动态\s*(?:Web\s*(?:页面|站点|网页|网站|页)|HTML|DOM)|动态(?:网页|页面|站点|网站|内容|加载|渲染|列表|表格|数据表|正文|字段)|异步(?:请求|渲染|加载|返回|网页|页面|表格|接口)|延迟(?:加载|呈现|渲染)|懒加载|单页应用|客户端渲染|前端渲染|二次加载|(?:运行|执行|打开|加载|使用|渲染|处理|支持)\s*(?:js\b|javascript)|(?:js\b|javascript)[\s-]*(?:生成|表格|脚本|网页|页面|渲染|动态|加载|异步|执行|站点|网站|内容)|\b(?:js|javascript)(?=\s*$)|\b(?:dynamic(?:ally)? (?:web(?:sites?|pages?)?|html|sites?|content|rendered|loaded|pages?|lists?|tables?|fields?|JS|JavaScript)|SPA|single[ -]page (?:apps?|applications?)|React|Angular|Vue(?:\.js)?|CSR|AJAX|XHR|GraphQL|clien[t][ -](?:rendered|side render\w*)|(?:lazy|lazily)[ -]load\w*|delayed (?:content|rendering|loading|data)|async(?:hronous(?:ly)?)? (?:data|content|loading|reviews?|render\w*|requests?|API)|(?:JavaScript|JS)[ -](?:heavy|render\w*|enabled|powered|driven|based))\b/i
+  /(?:JS|JavaScript)\s*(?:重度|跑完|运行后|生效|加载完)|初始\s*HTML.{0,10}(?:没有|看不到|不包含)|PrimeVue|Quasar|TDesign|Vuetify|前端渲染|延时(?:加载|呈现|渲染|显示)|延迟显示|过(?:了)?几秒|等一会|\b(?:JS|JavaScript)[ -](?:web[ -]?)?(?:pages?|sites?|content|fields?|tables?)\b|\b(?:load\w* |render\w* |appear\w* )?(?:after |take )?(?:a (?:few seconds|delay)|several seconds) (?:to (?:render|load|appear)|after)|动态\s*(?:Web\s*(?:页面|站点|网页|网站|页)|HTML|DOM)|动态(?:网页|页面|站点|网站|内容|加载|渲染|列表|表格|数据表|正文|字段)|异步(?:请求|渲染|加载|返回|网页|页面|表格|接口)|延迟(?:加载|呈现|渲染)|懒加载|单页应用|客户端渲染|前端渲染|二次加载|(?:运行|执行|打开|加载|使用|渲染|处理|支持)\s*(?:js\b|javascript)|(?:js\b|javascript)[\s-]*(?:生成|表格|脚本|网页|页面|渲染|动态|加载|异步|执行|站点|网站|内容)|\b(?:js|javascript)(?=\s*$)|\b(?:dynamic(?:ally)? (?:web(?:sites?|pages?)?|html|sites?|content|rendered|loaded|pages?|lists?|tables?|fields?|JS|JavaScript)|SPA|single[ -]page (?:apps?|applications?)|React|Angular|Vue(?:\.js)?|CSR|AJAX|XHR|GraphQL|clien[t][ -](?:rendered|side render\w*)|(?:lazy|lazily)[ -]load\w*|delayed (?:content|rendering|loading|data)|async(?:hronous(?:ly)?)? (?:data|content|loading|reviews?|render\w*|requests?|API)|(?:JavaScript|JS)[ -](?:heavy|render\w*|enabled|powered|driven|based))\b/i
 const frame = /[iI][ -]?frame[s]?|内嵌框架|嵌入式框架|子框架|子文档|嵌套框架/i
 const scroll =
-  /无限(?:下拉|加载|滚动|滚屏)|滚动加载|下拉加载|滚到底|滚动到底|滚动到(?:页尾|末尾|底部)|滚动翻页|下滑加载|(?:自动|要|不断|手动|连续)下拉|瀑布流|\b(?:infinite(?:ly)?[ -]scroll\w*|endless scroll\w*|scroll(?:ing)? (?:to load|to the (?:bottom|end)|down to|through a feed))\b/i
-const more = /加载更多|查看更多|点击更多|点更多|展开更多|\b(?:load|show|view) more\b/i
+  /无限(?:下拉|加载|滚动|滚屏)|滚动加载|下拉加载|滚完|滚到底|滚动到底|滚动到(?:页尾|末尾|底部)|滚动翻页|下滑加载|(?:自动|要|不断|手动|连续)下拉|瀑布流|\b(?:infinite(?:ly)?[ -]scroll\w*|requires? scrolling|needs? scrolling|scrolling and (?:a )?load more|endless scroll\w*|scroll(?:ing)? (?:to load|to the (?:bottom|end)|down to|through a feed))\b/i
+const more =
+  /加载更多|查看更多|点击更多|点更多|展开更多|点(?:击|开|一下)(?:按钮)?(?:后|了|之后)?(?:才|再)(?:能|会)?(?:显示|加载|出现)|\b(?:load|show|view) more\b|\b(?:click(?:ing)? (?:a |the )?button to load|only loads? after (?:a |you |I )?click|(?:products?|records?|content|items?|fields?|list) (?:that )?(?:only )?(?:load\w* |appear\w* )?after (?:I |you )?click(?:ing)? (?:a |the )?button)\b/i
 const shade = /shadow[ -]?(?:dom|root|tree)|影子\s*(?:dom|节点|树)|阴影\s*DOM/i
 const dataGoal =
   /解析|抓取|取出|提取|抽取|读出|读全|读到|读取|采集|拿到|字段|标题|正文|内容|记录|抓全|\b(?:extract\w*|fetch\w*|ReadPage|scrap\w*|pars\w*|read\w*|titles?|contents?|fields?|data|records?)\b/i
@@ -242,7 +389,7 @@ const features = [
   ['js-csr', /客户端渲染|前端渲染|\b(?:csr|client[ -]side render\w*|client[ -]rendered)\b/i],
 ]
 const dynamicLimits =
-  /虚拟(?:滚动|列表|表格)|虚拟化(?:表格|列表|网格)|无头(?:浏览器)?检测|折叠(?:的|区|面板|内容)|(?:登录|注册)才能|(?:弹窗|弹框|cookie\s*(?:同意|横幅|弹窗))|登录墙|必须登录|需要登录|登录状态|付费墙|付费内容|动态验证码|画布像素|封闭式?\s*shadow|跨域嵌套|跨站嵌套|闭合(?:式)?影子|验证码|登录后|反爬|\b(?:virtuali[zs]ed (?:lists?|tables?|grids?|rows?)|virtual scroll\w*|cookie (?:banner|popup|consent|modal)|accordion|collaps(?:ible|ed) (?:content|panel|section)|closed shadow|cross[- ](?:origin|site) nested|websocket\w*|canvas pixels?|login[ -]only|(?:(?:a |the )?login (?:wall|required)|after (?:user )?login|requires? (?:a )?login|behind (?:a )?login|paywall(?:ed)?))\b/i
+  /不同(?:地点|位置|国家|地区|语言)(?:和语言|和地区)?(?:加载|渲染|返回|显示)|跨地区(?:加载|渲染|内容)|地理位置.{0,8}(?:切换|加载|返回)|\b(?:geo[- ](?:specific|location|targeted) content|(?:rendered|loaded) (?:based on|in different) (?:locations?|countries|regions?))\b|虚拟(?:滚动|列表|表格)|虚拟化(?:表格|列表|网格)|无头(?:浏览器)?检测|折叠(?:的|区|面板|内容)|(?:登录|注册)才能|(?:弹窗|弹框|cookie\s*(?:同意|横幅|弹窗))|登录墙|必须登录|需要登录|登录状态|付费墙|付费内容|动态验证码|画布像素|封闭式?\s*shadow|跨域嵌套|跨站嵌套|闭合(?:式)?影子|验证码|登录后|反爬|\b(?:virtuali[zs]ed (?:lists?|tables?|grids?|rows?)|virtual scroll\w*|cookie (?:banner|popup|consent|modal)|accordion|collaps(?:ible|ed) (?:content|panel|section)|closed shadow|cross[- ](?:origin|site) nested|websocket\w*|canvas pixels?|login[ -]only|(?:(?:a |the )?login (?:wall|required)|after (?:user )?login|requires? (?:a )?login|behind (?:a )?login|paywall(?:ed)?))\b/i
 const autonomous =
   /自动(?:点|滚动|翻页|下拉)|自主(?:点击|滚动|翻页|操作|加载)|自己(?:点|找|滚动|下拉|翻页)|(?:工具|模型|爬虫|Agent).{0,6}(?:独立|自行)|\b(?:automatically (?:scroll\w*|click\w*|follow\w*)|autonom\w*|on (?:its|their) own|by itself|without (?:a )?shared (?:browser|fetcher))\b/i
 const namedCases = [
@@ -299,6 +446,25 @@ export function dynamicGoal(q) {
     q,
     /虚拟(?:滚动|列表|表格)|虚拟化(?:表格|列表|网格)|\b(?:virtuali[sz]ed (?:lists?|tables?|grids?|rows?)|virtual scroll\w*)\b/i,
   )
+  const controlled = controlledPage(q, {
+    present,
+    loaders,
+    limit: present(q, dynamicLimits),
+    complexGap:
+      scrollHit ||
+      moreHit ||
+      frameHit ||
+      shadowHit ||
+      virtual ||
+      present(q, table) ||
+      present(q, pageBody) ||
+      present(q, boilerplate) ||
+      present(
+        q,
+        /markdown|公式|代码块|整页|全文|全站|all fields|full (?:page|text)|article (?:body|text)|\b(?:links?|hrefs?|screenshots?)\b/i,
+      ),
+  })
+  if (controlled) return controlled
   const hasPage =
     targetPage.test(q) ||
     virtual ||
@@ -339,6 +505,7 @@ export function dynamicGoal(q) {
     /商品(?:条目|记录|目录|清单|列表|数据|字段)|\b(?:products?|e[ -]?commerce (?:records?|catalogs?))\b/i,
   )
   const reviews = present(q, /评论|\breviews?\b/i)
+  const price = present(q, /商品价|价格|标价|单价|\b(?:prices?|price tags?|pricing fields?)\b/i)
   const operations = present(q, /接口文档|API\s*文档|\bAPI (?:operations?|docs?|documentation)\b/i)
   const next = present(
     q,
@@ -434,10 +601,11 @@ export function dynamicGoal(q) {
     if (/按需激活|(?:抓取|提取|抽取)所有链接|\b(?:all urls|link targets)\b/i.test(q))
       gap(link || q.match(/按需激活|all urls|link targets/i))
     if (scrollHit && moreHit && /同(?:一|时)|一起|both|same page/i.test(q)) gap(moreHit)
+    if (price) spec.push(['alsoTasks', 'js-price', price])
     return goal(scrollHit ? 'js-scroll' : moreHit ? 'js-more' : 'js-next')
   }
   if (!cue && !loaders) return goal('js-page')
-  if (!cue && loaders && !table.test(q) && !pageBody.test(q)) return goal('js-records')
+  if (!cue && loaders && !table.test(q) && !pageBody.test(q)) return goal('js-page')
   const feature = features.find(([, pattern]) => present(q, pattern))
   const specific = feature?.[0]
   // SPA and CSR are compatible with the React and Angular fixtures.
@@ -468,6 +636,12 @@ export function dynamicGoal(q) {
     if (specific === 'js-vue') return goal('js-vue-body')
     spec.push(['runtime', 'dynamic', cue || loaders])
     return goal('page-body')
+  }
+  if (price) {
+    guard('js-ajax', 'js-csr', 'js-async')
+    gap(operations || reviews || link)
+    if (specific === 'js-ajax') spec.push(['alsoTasks', 'js-ajax', price])
+    return goal('js-price')
   }
   if (operations || reviews || link || product) {
     if ([operations, reviews, link, product].filter(Boolean).length > 1) gap(operations || reviews || link)

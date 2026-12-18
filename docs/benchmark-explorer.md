@@ -8,6 +8,34 @@
 
 首页点“使用指引”或按 `?`，可试用中文离线重排、美国政府报告摘要和按采用方反查。完整帮助支持搜索、切换语言、复制章节链接、下载 Markdown 和打印为 PDF。从详情进入许可或费用章节后，可以返回原来的筛选和候选。费用估算器仅在当前页面计算，不保存单价。
 
+## 2026-12-18 核对具体文件、评分方法与实车动作
+
+[核对本地文件](https://zhangmin.name/benchmark-explorer/help#files) · [从实车测试追到具体动作](https://zhangmin.name/benchmark-explorer/help#controls) · [动态网页成对复测](benchmark-fixtures.md) · [复核清单](../public/benchmark-explorer/followup-20261218.csv)
+
+共 582 条公开记录，含 395 个独立基准、63 个套件、28 个单列任务或版本、5 个指数、82 个榜单与结果入口、9 个平台。结果入口中有 6 份静态实测报告和一份车主记录，页面分开标注。下表以独立基准为单位，联合发布的项目在两国分别计入，全球去重。
+
+| 发布团队 | 基准 | 数据条款或上游说明 | 用途条件明确 | 许可未核实 | 维护待复核 | 实质变更日期 | 文件校验值 | 指标或判分规则代码 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 全球 | 395 | 371 | 129 | 24 | 36 | 299 | 345 | 136 |
+| 中国参与 | 136 | 127 | 40 | 9 | 14 | 113 | 128 | 50 |
+| 美国参与 | 194 | 186 | 67 | 8 | 18 | 152 | 179 | 73 |
+
+本轮重查上次未定的 37 项维护和 23 项许可，涉及 58 个独立基准。[NorQuAD](https://zhangmin.name/benchmark-explorer/#item=norquad) 的发布方测试分区可锁定，已逐题比对 472 组上下文、问题与答案位置。原 JSON 中的重复标识仍须留意。其余 36 项维护、原 23 项许可继续保留待核实原因。新增 Mercedes-Benz 工具测试也缺少独立题集授权依据。明确用途的 129 项中包括仅供研究、商用需另获许可和允许有条件商业评测的不同分区。许可与各项运行条件须在同一条使用路径上核对。
+
+### 怎样核对复测材料
+
+1. 从[版本与复测说明](../public/benchmark-explorer/releases-20261218.csv)确认手中的版本对应题集、方法、工具还是分区。191 个基准有具名标识，其中 106 个标识对应题集版本。文件提交号另存。
+2. 在使用指引中选取本地文件或粘贴完整 SHA-256。浏览器本地反查只对比已收录记录，不保存文件名或输入。普通搜索框会写入链接，适用于公开摘要和至少 12 位的公开前缀。
+3. 在详情下载 JSON，或检查[全部 882 条文件记录](../public/benchmark-explorer/checksums-20261218.csv)，含 345 个独立基准和一个单列分项。874 条系读取文件后重算，另 8 条标明发布方 Git LFS 依据。相同字节可能有多个不同路径。
+4. [查看同时有输入、标注与判分代码摘要的基准](https://zhangmin.name/benchmark-explorer/#tab=bench&reproducibility=inputs&reproducibility=answers&reproducibility=scoring)。158 个基准有评分相关的代码位置。指标计算和规则判定纳入筛选。只负责汇总或解析模型裁判输出的片段另列。文件一致后仍要检查覆盖范围、环境、裁判配置与运行开销。
+
+### 两个选型例子
+
+- 要检查车机听懂指令后是否真的调节了车窗与空调，可读 [ICT-300](https://zhangmin.name/benchmark-explorer/#item=ict300-voice) 的分项表与原始车型报告。对照 [Euro NCAP](https://zhangmin.name/benchmark-explorer/#item=euro-ncap-controls) 时请区分语音试验与手动操作。模拟工具调用和车主反馈各有独立入口。本站没有自行开展实车试验。
+- 要检查 Web Fetch 对动态字段的支持，先比较[页面挂载和水合](https://zhangmin.name/benchmark-explorer/#item=scraping-hydration)前后的字段，再看 [Thunderbit 本地目录](https://zhangmin.name/benchmark-explorer/#item=thunderbit-dynamic)的可见商品卡与接口字段。保留[本次运行记录](../public/benchmark-explorer/render-20261218.json)，仅代表所列测试页面与条件。
+
+当前 395 项有运行方式与工作量资料，246 项有仓库条款，38 项有费用依据。采用来源按开发方披露 704 条、第三方评测 509 条及送评 6 条分别记录。下方各日期的规模与缺口保留当时口径。
+
 ## 2026-12-17 实车执行、动态网页和本轮复核
 
 [分项方法、来源与复跑步骤](benchmark-protocols.md) · [实车车控执行](https://zhangmin.name/benchmark-explorer/#tab=bench&q=实车车控执行) · [动态网页解析](https://zhangmin.name/benchmark-explorer/#tab=bench&q=复杂动态网页解析) · [下载双语复核清单](https://zhangmin.name/benchmark-explorer/help.html#recheck)

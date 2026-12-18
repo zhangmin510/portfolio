@@ -44,7 +44,13 @@ describe('公开目录的证据、版本和分区', () => {
   })
   it('区分题集、分区、工具和运行环境的版本标识', () => {
     const selected = projects.filter((r) => matches(r, { proof: ['implementation'] }))
-    expect(selected.length).toBe(21)
+    expect(selected.map((r) => r.id)).toEqual(
+      projects.filter((r) => ['environment', 'tool'].includes(r.versionScope)).map((r) => r.id),
+    )
+    expect(selected.map((r) => r.id)).toEqual(
+      expect.arrayContaining(['babyai', 'webmainbench', 'backtestbench']),
+    )
+    expect(selected.length).toBeGreaterThanOrEqual(24)
     expect(
       selected.every((r) => r.version && r.versionUrl && ['environment', 'tool'].includes(r.versionScope)),
     ).toBe(true)

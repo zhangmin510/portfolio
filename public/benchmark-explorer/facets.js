@@ -1,5 +1,8 @@
 // Only offer a facet where the editorial metadata supports it. Missing values are not negatives.
+import { hasScoringLogic, gradingFor } from './file-check.js'
 export const dimensions = {
+  identifier: ['版本标识范围', 'Identifier scope'],
+  reproducibility: ['复测资料', 'Rerun materials'],
   proof: ['核实范围', 'Evidence available'],
   objectType: ['报告涉及对象', 'Reported system'],
   recency: ['评测报告时间', 'Report date'],
@@ -49,9 +52,40 @@ export const versionScopes = {
   environment: ['运行环境版本', 'Environment release'],
   split: ['命名分区', 'Named split'],
   corpus: ['语料版本', 'Corpus release'],
+  protocol: ['评测协议或届次', 'Protocol or competition edition'],
+  period: ['年份标识', 'Year identifier'],
+  distribution: ['分发标识', 'Distribution identifier'],
+  model: ['模型版本', 'Model version'],
+}
+export const reviewKinds = {
+  identifier: ['标识适用范围', 'Identifier scope'],
+  distribution: ['分发编号', 'Distribution identifier'],
+  comparison: ['文件与方法核对', 'Files and methods'],
+  limit: ['复测前需确认', 'Check before rerunning'],
+  terms: ['许可适用范围', 'License scope'],
+  maintenance: ['维护复核', 'Maintenance check'],
+  access: ['使用入口核对', 'Access check'],
 }
 export const facets = {
   available: resourceTypes,
+  identifier: versionScopes,
+  reproducibility: {
+    identified: ['有明确的版本或届次', 'Documented edition'],
+    pinned: ['可定位数据或代码快照', 'Data or code snapshot'],
+    data: ['可定位数据快照或具体题目文件', 'Data snapshot or pinned input file'],
+    file: ['有文件 SHA-256', 'File SHA-256 available'],
+    computed: ['本站重算过校验值', 'Recomputed file digest'],
+    inputs: ['有题目或输入文件校验值', 'Input file digest'],
+    recomputedInputs: ['本站重算过题目或输入文件', 'Recomputed input digest'],
+    answers: ['有标注文件校验值', 'Annotation file digest'],
+    code: ['有程序文件校验值', 'Code file digest'],
+    scoring: ['有指标或判分规则代码校验值', 'Metric or rule code digest'],
+    scoreSummary: ['有分数汇总代码校验值', 'Aggregation code digest'],
+    scoreJudge: ['有裁判结果处理代码校验值', 'Judge output code digest'],
+    reviewed: ['有复测说明', 'Rerun notes'],
+    compared: ['有文件或方法对照', 'Files or methods compared'],
+    identical: ['不同文件链接的摘要相同', 'Matching digests at different URLs'],
+  },
   proof: {
     revision: ['有实质更新日期', 'Dated revisions'],
     edition: ['有版本或分区标识', 'Version or split identified'],
@@ -159,17 +193,26 @@ export function systemType(u) {
     return 'model'
   return undefined
 }
-export const catalogDate = '2026-12-17'
-function monthsAgo(months) {
-  const [year, month, day] = catalogDate.split('-').map(Number)
+export const catalogDate = '2026-12-18'
+function monthsAgo(months, asOf) {
+  const [year, month, day] = asOf.split('-').map(Number)
   const last = new Date(Date.UTC(year, month - months, 0)).getUTCDate()
   return new Date(Date.UTC(year, month - 1 - months, Math.min(day, last))).toISOString().slice(0, 10)
 }
-const priorYear = monthsAgo(12)
-const revisionStarts = { year: priorYear, half: monthsAgo(6), quarter: monthsAgo(3), month: monthsAgo(1) }
-export function revisionWindows(date) {
-  if (!date || date > catalogDate) return []
-  if (reportTime(date) === 'older') return ['older']
+function windowStarts(asOf) {
+  return {
+    year: monthsAgo(12, asOf),
+    half: monthsAgo(6, asOf),
+    quarter: monthsAgo(3, asOf),
+    month: monthsAgo(1, asOf),
+  }
+}
+const currentStarts = windowStarts(catalogDate)
+const priorYear = currentStarts.year
+export function revisionWindows(date, asOf = catalogDate) {
+  if (!date || date > asOf) return []
+  const revisionStarts = asOf === catalogDate ? currentStarts : windowStarts(asOf)
+  if (date < revisionStarts.year.slice(0, date.length)) return ['older']
   // Never assume a day within the boundary month when only the month is cited.
   return Object.keys(revisionStarts).filter((key) => date >= revisionStarts[key])
 }
@@ -181,7 +224,7 @@ export function reportTime(date) {
 }
 // Credited project boards, including official platform rankings. Static tables are labeled separately.
 const official = new Set(
-  'aa-multilingual-board widesearch-official aa-search-board aa-model-board superclue-board skyeval-board compassrank mmbench-history sea-helm-id swe-bench-board deepresearch-board'
+  'ict300-voice-board xcx-gamp aa-multilingual-board widesearch-official aa-search-board aa-model-board superclue-board skyeval-board compassrank mmbench-history sea-helm-id swe-bench-board deepresearch-board'
     .split(' ')
     .concat(
       'bfcl tau2-bench osworld androidworld webarena mind2web-2 agentbench gaia terminal-bench livebench arc-prize helm hle alpacaeval mt-bench squad coqa quac hotpotqa mteb open-asr livecodebench bigcodebench evalplus scicode ceval mmmu cmmmu mmstar ocrbench docvqa mathvista mathverse we-math video-mme omnibench vbench kitti cityscapes davis sintel motchallenge mathvision pubmedqa spider'
@@ -197,9 +240,33 @@ export function classify(r) {
   const spec = [r.io[0], r.requirements[0], r.accessNote?.[0]].join(' ')
   const metric = r.metric.join(' ')
   const board = r.type === 'board'
+  const files = r.fileReview?.files || []
+  const inputFile = files.some((f) => f.kind === 'items')
+  const filePin = files.some((f) => ['code', 'items', 'labels'].includes(f.kind))
   const referenceOnly = access.length === 1 && access[0] === 'reference'
   return {
     available: Object.keys(resourceTypes).filter((k) => r.availability?.some((a) => a[k] === 'open')),
+    identifier: !board && r.versionScope ? [r.versionScope] : [],
+    reproducibility: marked({
+      identified:
+        !board &&
+        r.version &&
+        ['corpus', 'protocol', 'environment', 'tool', 'model'].includes(r.versionScope),
+      pinned: filePin || ['data', 'repository', 'archive'].includes(r.snapshotRef?.kind),
+      data: inputFile || r.snapshotRef?.kind === 'data',
+      file: files.length,
+      computed: files.some((f) => f.origin === 'read'),
+      inputs: inputFile,
+      recomputedInputs: files.some((f) => f.kind === 'items' && f.origin === 'read'),
+      answers: files.some((f) => f.kind === 'labels'),
+      code: files.some((f) => f.kind === 'code'),
+      scoring: files.some(hasScoringLogic),
+      scoreSummary: files.some((f) => gradingFor(f)?.role === 'rollup'),
+      scoreJudge: files.some((f) => gradingFor(f)?.role === 'verdict'),
+      reviewed: r.releaseReview?.checks.length,
+      compared: r.releaseReview?.checks.some((c) => c.kind === 'comparison'),
+      identical: files.length > new Set(files.map((f) => f.sha256)).size,
+    }),
     proof: marked({
       revision: r.updated && !board,
       edition: (r.version || r.partition) && !board,
@@ -322,10 +389,10 @@ export function classify(r) {
         : undefined,
     boardType: board
       ? marked({
-          static: /github\.com|arxiv\.org/.test(links.board),
+          static: r.staticReport || /github\.com|arxiv\.org/.test(links.board),
           history: r.status === 'archived' || access.includes('closed'),
           official: official.has(id) || /官方榜|官方成绩|官方结果/.test(r.desc[0]),
-          third: third.has(id) || /第三方/.test(r.desc[0]),
+          third: r.staticReport || id === 'tesla-owner-controls' || third.has(id) || /第三方/.test(r.desc[0]),
         })
       : [],
   }

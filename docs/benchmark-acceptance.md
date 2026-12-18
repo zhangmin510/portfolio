@@ -17,7 +17,11 @@ node_modules/.bin/vitest run scripts/benchmark-acceptance.test.mjs
 
 ## 中英文自然语言检索
 
-2026-12-17 保留已有的 70 条检索样例，再为 14 个评测领域增加 123 对中英文口语需求。当前有解 292 条，无解 24 条。每种语言各有 146 条有解和 12 条无解。每条有解问法都有明确的可接受结果。无解检查要求零条完全匹配，用户主动放宽后出现的替代项另测。样例及修改前后的分领域结果见[检索复核记录](benchmark-discovery.md)。
+2026-12-18 共 496 条中英文开发验收样例。404 条有解查询均在前五项命中至少一个可接受结果，92 条无解查询均保留原有硬条件。严格字段完整性 132/395（33.42%），未达到 95% 的建议目标。缺具名版本 204 项，缺最近实质更新依据 96 项，缺口可以重叠。人工计时试用尚未进行，两分钟指标没有分母。
+
+另用 `node_modules/.bin/vitest run scripts/benchmark-{fieldwork,releases}.test.mjs` 检查语音、手动与模拟分界，网页加载条件、同一版本的材料组合、许可、哈希来源以及评分代码定位。`node scripts/benchmark-release-report.mjs --check` 校对三份增量 CSV。
+
+2026-12-17 保留已有的 70 条检索样例，再为 14 个评测领域增加 123 对中英文口语需求。当批有解 292 条，无解 24 条。每种语言各有 146 条有解和 12 条无解。每条有解问法都有明确的可接受结果。无解检查要求零条完全匹配，用户主动放宽后出现的替代项另测。样例及修改前后的分领域结果见[检索复核记录](benchmark-discovery.md)。
 
 单独运行 `node_modules/.bin/vitest run scripts/benchmark-{language,boundaries,specialties,requirements}.test.mjs` 检查语序、排除条件、偏好、跨分区约束和替代路径。这些开发回归样例已经用于调试。它们不能估计自然人群的选型成功率。
 

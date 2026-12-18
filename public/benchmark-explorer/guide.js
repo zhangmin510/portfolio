@@ -138,6 +138,99 @@ export const topics = [
     ],
   ),
   part(
+    'files',
+    ['按文件反查基准，锁定复测版本', 'Identify files and pin the right release'],
+    [
+      [
+        '手上只有一份文件时，打开目录顶部的“使用指引”，展开“用本地文件或 SHA-256 反查基准”。选择不超过 128 MiB 的本地文件，或粘贴完整的 64 位十六进制摘要。这个工具只在浏览器里比对，不上传文件、不保存输入。请在这里核对非公开摘要，普通搜索框的内容会写入分享链接。',
+        'Open Guide at the top of the catalog and expand “Find benchmarks by local file or SHA-256”. Choose a file up to 128 MiB or paste a complete 64-character hexadecimal digest. The finder works in your browser without uploading files or saving the input. Use it for private digests. The main search box includes queries in share links.',
+      ],
+      [
+        '打开结果的“文件校验”可下载这条记录的 JSON 清单，按行比对本地文件。大文件可用 macOS 的 shasum -a 256、Linux 的 sha256sum 或 Windows PowerShell 的 Get-FileHash 计算，再粘贴摘要。没有命中时，检查是否比错压缩包、解压文件、换行格式或版本。目录只覆盖已列出的文件。',
+        'Open File verification to save the entry’s JSON manifest or compare a local file with a specific row. For larger files, compute SHA-256 with shasum -a 256 on macOS, sha256sum on Linux or Get-FileHash in PowerShell. Check archive vs extracted contents, line endings and revisions when there is no match. Only listed files can match.',
+      ],
+      [
+        '同一个摘要可能对应多个路径。命中表示文件字节一致，完整题库、许可、环境和模型结果仍需单独确认。2026-12-18 的清单覆盖 345 个独立基准及 1 个分项。882 条记录中 874 条按文件重算，8 条取自发布方 Git LFS 记录。',
+        'Multiple paths can share a digest. A match confirms identical bytes for that file. Check dataset completeness, rights, environment and model results separately. The 2026-12-18 manifest spans 345 benchmarks and one subtask. Of 882 entries, 874 were hashed from file bytes and eight use publisher Git LFS metadata.',
+      ],
+      [
+        '要检查算法怎样判分，打开“文件校验”里的指标计算或规则判定链接。158 个基准的 193 份脚本已标注行号，其中 136 个基准定位到指标或判定规则。仅做分数汇总或处理模型裁判输出的脚本另列。行号指向核对过的片段，校验值覆盖整个文件。',
+        'For scoring logic, open the metric or rule link under File verification. We marked lines in 193 scripts across 158 benchmarks. Of these benchmarks, 136 include metric or rule code. Aggregation and judge output handling are tagged separately. Lines identify inspected sections. Digests cover whole files.',
+      ],
+      [
+        '在更多筛选里按“版本标识范围”区分数据版本、评分协议、运行环境与工具。分区名或年份可以帮你定位材料，但无法证明题目不变。“复测资料”中的条件须同时满足。试搜“有数据版本也要有实质更新记录”，在详情中分别核对版本出处与变更日期。',
+        'In More filters, use Identifier scope to separate dataset releases, protocols, environments and tools. A split name or year alone cannot establish stable inputs. All selected Rerun materials must be present. Try “datasets with a known version and a revision date” and verify the release and the dated change separately.',
+      ],
+    ],
+    [
+      ['tab=bench&reproducibility=recomputedInputs', '本站重算过输入文件', 'Recomputed input checksums'],
+      ['tab=bench&reproducibility=scoring', '指标计算与判分规则', 'Metric and rule code'],
+      [
+        'tab=bench&reproducibility=inputs&reproducibility=answers&reproducibility=scoring',
+        '核对输入、标注与判分代码',
+        'Check inputs, labels and scoring code',
+      ],
+      ['tab=bench&reproducibility=compared', '文件与方法差异', 'File and method comparisons'],
+      ['item=fatigueview', '重复文件示例', 'Repeated files'],
+      ['item=finance-agent', '金融任务的评分与题目变更', 'Financial evaluation changes'],
+    ],
+    [
+      ['checksums-20261218.csv', '下载文件校验清单 · 882 行 CSV', 'File checksums · 882-row CSV'],
+      ['releases-20261218.csv', '下载版本与复测说明 · 222 行 CSV', 'Release and rerun notes · 222-row CSV'],
+    ],
+  ),
+  part(
+    'controls',
+    ['区分听懂、执行与实车状态', 'Recognizing a command, executing it and checking vehicle state'],
+    [
+      [
+        '想找真实车控结果，可以搜“一句话降温并开车窗”。ICT-300 的问界 M7 报告记录了两个动作，零跑 T03 报告中有听懂开窗却没执行的例子。详情把口令观察与分项计分分开。日常功能、识别纠错和对话三项合计满分 35 分，手机远控另计。',
+        'Try “lowering the temperature and opening the passenger window in one command”. The ICT-300 AITO M7 report describes both actions. The T03 report gives an example of recognizing a window request without acting. Check individual observations beside the 35-point voice rubric. Phone controls are scored separately.',
+      ],
+      [
+        '只关心实车时，把“必须实车”写进查询。语音调温需要区分设定值与舱内测温。若还要求 CAN 回传、车窗位移或舱内实际温度，现有证据无法覆盖。奔驰的 15 个模拟样例适合先核对工具名和参数。车主反馈、媒体报道、规程及车型成绩的证据范围各不相同。',
+        'Add “real car required” for hardware. A changed temperature setting and a measured cabin temperature answer different questions. CAN telemetry, window displacement and actual cabin temperature remain unconfirmed. Use the 15 Mercedes-Benz examples for tool names and arguments. Owner notes, field reports, protocols and vehicle scores each have their own scope.',
+      ],
+      [
+        'Euro NCAP 的车窗与空调项目查按键、触控规程。语音另查拨号、媒体和导航。13 份车型页给出功能组表现，不能据此推算具体口令的成功率。本站核对了公开资料，未操作实车。',
+        'Euro NCAP describes buttons and touch controls for climate and windows. Its voice section covers calling, media and navigation. The 13 vehicle reports provide category scores, which cannot determine individual command success rates. We reviewed public documents and did not operate vehicles.',
+      ],
+    ],
+    [
+      ['item=ict300-voice', 'ICT-300 实车记录', 'ICT-300 observations'],
+      ['item=xcx-ic-test', '新出行语音规程', 'XChuxing voice rubric'],
+      ['item=euro-ncap-controls', 'Euro NCAP 车型结果', 'Euro NCAP vehicle reports'],
+      ['item=sd203-voice', '语音信息娱乐', 'Voice infotainment'],
+      ['item=sd203-manual', '按键与触控', 'Buttons and touch'],
+      ['item=mb-agent-comfort', '模拟工具与参数', 'Mock tools and arguments'],
+      ['item=tesla-owner-controls', '车主观察', 'Owner observations'],
+    ],
+  ),
+  part(
+    'render',
+    ['对比初始页面、渲染结果与接口', 'Compare initial HTML, rendered pages and API data'],
+    [
+      [
+        '如果抓取器拿到 HTML 却读不到内容，先查“React 挂载和 Next.js 水合”。本站在本地用 3 个种子各跑两种页面。禁用脚本或只等 DOMContentLoaded 时，6 个页面均未显示目标字段。等待脚本请求完成并出现目标内容后，每页的 2 个字段都能读到。',
+        'If your fetcher returns HTML but misses fields, try “React mount and Next.js hydration”. We ran two local pages with three seeds each. None of the six showed the targets with scripts disabled or at DOMContentLoaded. After the data requests and a wait for the target, both fields were visible on every page.',
+      ],
+      [
+        '如果要核对接口和渲染结果，查看 Thunderbit 的动态商品页。本站对照了 8 条接口记录，每条核对 5 个字段，40 个值均相符。要测单页路由、可见性触发或 DOM 变化，可查 Obscura 的独立关卡，未在本次复跑范围内。',
+        'Thunderbit provides a dynamic product page for comparing the API with rendered records. We matched five fields on each of eight products, 40 values in all. Obscura has separate routing, visibility and DOM mutation cases outside this local rerun.',
+      ],
+      [
+        '这些对照仅说明固定样例在指定等待条件下的表现。要测线上网站，把“必须是线上网站”写入查询。若只能找到本地页面，请单独检查站点、采集时间、浏览器和等待策略后再决定能否采用。',
+        'The paired runs cover fixed examples and specific wait conditions. Ask for a “live website” to require a public site. Before applying a local example to your own site, check the host, sampling time, browser and wait strategy.',
+      ],
+    ],
+    [
+      ['item=scraping-hydration', '挂载与水合记录', 'Mount and hydration checks'],
+      ['item=thunderbit-dynamic', '商品与接口对照', 'Product and API checks'],
+      ['item=obscura-render', '路由与观察器', 'Routing and observers'],
+    ],
+    [['render-20261218.json', '下载本地渲染对照 · JSON', 'Download local rendering checks · JSON']],
+  ),
+  part(
     'fieldtests',
     ['选择实车车控和动态网页任务', 'Choose vehicle control and dynamic page tests'],
     [
@@ -220,8 +313,8 @@ export const topics = [
         'SciFact lists separate terms for claim annotations, abstracts and code, while a hosted card has a different declaration. Identify your files first. For mixed or unknown terms, open the source and confirm permission with the rights holder.',
       ],
       [
-        '“有许可或上游资料”包含需要另查的原始材料。“允许商业评测（有条件）”要求有覆盖该分区的授权依据，仍须遵守署名等条件。仅有发布方标注、条款冲突或授权不明的条目无法通过商业评测筛选。',
-        'License or upstream details can include material that still needs clearance. The commercial filter requires evidence for the stated split. Attribution or other obligations may apply. A label alone, a conflict or unclear scope does not qualify.',
+        '“有许可或上游资料”包含需要另查的原始材料。搜索“有明确数据许可”可查看明确限研究、商用需另获许可或列明商业评测条件的分区。“允许商业评测（有条件）”要求有覆盖该分区的授权依据，仍须遵守署名等条件。仅有发布方标注、条款冲突或授权不明的条目无法通过商业评测筛选。',
+        'License or upstream details can include material that still needs clearance. Search for “explicit dataset license” to see splits with research restrictions, a separate approval requirement or stated commercial conditions. The commercial filter requires evidence for the stated split. Attribution or other obligations may apply. A label alone, a conflict or unclear scope does not qualify.',
       ],
       [
         '“许可核对”是目录查阅出处的日期。以 Social IQA 为例，下载 v1.4 压缩包可查看 LICENCE-CC-BY-4.txt。HateXplain 的同一数据卡列出两种不同条款，应在复用前核实。',
@@ -233,6 +326,7 @@ export const topics = [
       ['item=socialiqa', 'Social IQA 版本许可', 'Social IQA release terms'],
       ['item=hatexplain', 'HateXplain 许可冲突', 'HateXplain licensing conflict'],
       ['tab=bench&targetType=bench&license=upstream', '需另查上游的基准', 'Upstream rights to check'],
+      ['tab=bench&documented=usageScope', '明确列出用途条件', 'Stated usage conditions'],
       ['documented=repository', '有仓库许可的条目', 'Repository terms'],
       ['tab=bench&targetType=bench&license=unverified', '许可待核实的基准', 'Unverified data terms'],
     ],
@@ -241,6 +335,10 @@ export const topics = [
     'recheck',
     ['下载维护和许可复核清单', 'Download maintenance and license reviews'],
     [
+      [
+        '2026-12-18 复查前一轮未决的 37 项维护和 23 项数据许可。两项同时出现的基准有 2 个，按编号去重共 58 个。NorQuAD 可固定到 ltg/norquad 的 472 条测试记录，原始标识有重复，建议保留复合标识。其余 36 项维护待复核。原有 23 项数据许可仍缺明确依据，本次新增的奔驰模拟样例同样缺少数据单独授权，全目录共 24 项。',
+        'On 2026-12-18 we revisited 37 maintenance and 23 data-license questions. Two projects overlap, leaving 58 distinct IDs. NorQuAD can be pinned to the 472 test records in ltg/norquad. Preserve composite keys because original IDs repeat. Maintenance is unresolved for 36 projects. All 23 prior data grants remain unverified, as does the new Mercedes-Benz sample, bringing the catalog total to 24.',
+      ],
       [
         '2026-12-17 复核 131 个基准，按原目录编号去重。其中 100 个有中国或美国团队参与。40 个维护项和 105 个许可项有 14 个重叠。按编号可回到当前详情，下载表保留本次结论和中英文说明。',
         'The 2026-12-17 review covers 131 original IDs, including 100 involving teams from China or the US. Fourteen IDs occur in both the 40 maintenance and 105 licensing checks. The extracts preserve the bilingual findings. Catalog links open current details.',
@@ -255,6 +353,7 @@ export const topics = [
       ],
     ],
     [
+      ['item=norquad', 'NorQuAD 测试集', 'NorQuAD test split'],
       ['item=q-bench', 'Q-Bench · A1', 'Q-Bench · A1'],
       ['item=wenetspeech', 'WenetSpeech 勘误', 'WenetSpeech corrections'],
       ['item=law-citation-cn', '法律引注题集版本', 'Legal citation versions'],
@@ -280,6 +379,7 @@ export const topics = [
       ],
     ],
     [
+      ['followup-20261218.csv', '下载 12 月 18 日复查 · 60 行 CSV', '18 Dec follow-up · 60-row CSV'],
       ['maintenance-20261217.csv', '下载维护复核 · 40 行 CSV', 'Download maintenance findings · 40-row CSV'],
       ['licenses-20261217.csv', '下载数据许可 · 115 行 CSV', 'Download data terms · 115-row CSV'],
     ],

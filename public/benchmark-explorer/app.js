@@ -25,6 +25,7 @@ import {
   dimensions,
   facets,
   versionScopes,
+  reviewKinds,
   maintenanceScopes,
   systemType,
   resourceTypes,
@@ -56,7 +57,7 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1217r5'
+} from './catalog.js?v=1218r1'
 import {
   inspectionKinds,
   conditionLabels,
@@ -72,6 +73,10 @@ import { editionView } from './edition-view.js'
 import { usageView } from './conditions-view.js'
 import { updateEstimate } from './planner.js'
 import { icon, mark } from './icons.js'
+import { fileView } from './file-view.js'
+import { fileManifest } from './file-check.js'
+import { ictSheets } from './ict.js'
+import { renderPanel, renderDocs, reruns, renderDate } from './render-check.js'
 const $ = (s) => document.querySelector(s),
   modal = $('#modal'),
   input = $('#q')
@@ -120,6 +125,7 @@ const label = {
   targetType: ['资源类型', 'Type'],
   domains: ['评测领域', 'Fields'],
   tasks: ['二级场景', 'Tasks'],
+  alsoTasks: ['同时覆盖', 'Also cover'],
   country: ['发布地区', 'Publisher region'],
   langs: ['评测语言', 'Language'],
   region: ['场景地区', 'Task region'],
@@ -141,6 +147,7 @@ const menus = {
   targetType: kind,
   domains,
   tasks: topics,
+  alsoTasks: topics,
   country: regions,
   langs,
   region: regions,
@@ -189,12 +196,26 @@ const btn = (act, v, txt, cls = '', title = '') =>
   `<button type="button" data-a="${act}" data-v="${h(v)}" class="${cls}"${title ? ` aria-label="${h(title)}" title="${h(title)}"` : ''}>${txt}</button>`
 const out = (url, text, cls = '') =>
   `<a class="${cls}" target="_blank" rel="noopener noreferrer" href="${h(url)}">${h(text)} ${icon('ext', 14)}</a>`
+const fieldReport = (r) => r.type === 'board' && (r.staticReport || r.tasks.includes('car-owner-log'))
+const resourceKind = (r) =>
+  r.staticReport
+    ? t('实测报告', 'Field report')
+    : fieldReport(r)
+      ? t('车主记录', 'Owner log')
+      : tr(kind[recordKind(r)])
+const linkCaption = (r, k) =>
+  k === 'board' && fieldReport(r)
+    ? r.staticReport
+      ? t('查看实测原文', 'Read report')
+      : t('查看车主记录', 'Open owner log')
+    : tr(linkNames[k] || k)
 const extLinks = (r) =>
   Object.entries(r.links)
     .filter(([k]) => k !== 'submit' || !r.access.some((s) => ['closed', 'paused'].includes(s)))
-    .map(([k, url]) => out(url, tr(linkNames[k] || k), 'outline'))
+    .map(([k, url]) => out(url, linkCaption(r, k), 'outline'))
     .join('')
 const usageUI = usageView({ h, t, tr, out, btn, names, label, icon, results })
+const fileUI = fileView({ h, t, tr, btn, out, byId })
 const editionUI = editionView({ h, t, tr, icon, btn, out, byId })
 const selectedPair = () => editionPair(editions[detail], against, chosenEdition)
 const pairButton = (r, version = '') =>
@@ -681,6 +702,8 @@ function filterCases(box) {
     : t('当前分区无此任务', 'No matches in this selection')
 }
 document.addEventListener('input', (e) => {
+  if (e.target.matches('[data-file-filter]')) fileUI.filter(e.target)
+  if (e.target.matches('[data-find-digest]')) fileUI.lookup(e.target)
   if (e.target.id === 'miniSearch') searchOptions()
   if (e.target.id === 'case-filter' || e.target.id === 'case-changes') {
     filterCases(e.target.closest('.case-index'))
@@ -691,7 +714,7 @@ function filterList(keys) {
   return keys
     .map(
       (k) =>
-        `<section class="filter-group"><h3>${tr(label[k])}${k === 'runtime' ? t(' · 同时满足', ' · match all') : ''}</h3><div class="chips">${options(
+        `<section class="filter-group"><h3>${tr(label[k])}${['runtime', 'reproducibility'].includes(k) ? t(' · 同时满足', ' · match all') : ''}</h3><div class="chips">${options(
           k,
         )
           .map((v) => btn('filter', k + '|' + v, val(k, v), filters[k]?.includes(v) ? 'on' : ''))
@@ -699,6 +722,16 @@ function filterList(keys) {
     )
     .join('')
 }
+const discoverTasks = [
+  'cockpit',
+  'page-read',
+  'law',
+  'finance',
+  'retrieval',
+  'repo',
+  'speech',
+  'function-call',
+]
 let expandedTasks = false
 function taskBranches(spec, rows) {
   if (spec.unscorable) return ''
@@ -706,9 +739,9 @@ function taskBranches(spec, rows) {
   const focus = unique(tasks.flatMap((k) => focusTasks[k] || []))
   const selected = filters.domains || (!skip.includes('domains') && spec.hard.domains)
   if (!q && !filters.tasks?.length && !selected?.length && ['all', 'bench'].includes(tab)) {
-    const groups = Object.keys(focusTasks)
+    const groups = discoverTasks
       .map((id) => {
-        const n = rows.filter((r) => group(r) === 'bench' && r.tasks.includes(id)).length
+        const n = rows.filter((r) => r.tasks.includes(id)).length
         if (!n) return ''
         return btn('discover', id, h(tr(topics[id])) + ' <span>' + n + '</span>')
       })
@@ -933,10 +966,14 @@ function row(r) {
         'boardlink',
       )
     : r.links.board
-      ? out(r.links.board, t('查看榜单', 'View board'), 'boardlink')
+      ? out(
+          r.links.board,
+          fieldReport(r) ? linkCaption(r, 'board') : t('查看榜单', 'View board'),
+          'boardlink',
+        )
       : ''
   return `<article data-id="${r.id}">
- <div class="identity">${mark(r)}<div><h3>${btn('detail', r.id, h(r.name))}${r.type === 'suite' ? `<em>${tr(kind.suite)}</em>` : recordKind(r) === 'edition' ? `<em>${t('分项', 'Variant')}</em>` : ''}</h3><p>${h(tr(r.desc))}</p>${usageUI.pathSummary(r, selectedUse)}${next}${editions[r.id]?.length > 1 ? btn('edition-pair', r.id + '|', icon('compare', 13) + t('比较版本', 'Compare editions') + ' · ' + editions[r.id].length, 'boardlink edition-quick') : ''}</div></div>
+ <div class="identity">${mark(r)}<div><h3>${btn('detail', r.id, h(r.name))}${fieldReport(r) ? `<em>${resourceKind(r)}</em>` : r.type === 'suite' ? `<em>${tr(kind.suite)}</em>` : recordKind(r) === 'edition' ? `<em>${t('分项', 'Variant')}</em>` : ''}</h3><p>${h(tr(r.desc))}</p>${usageUI.pathSummary(r, selectedUse)}${next}${editions[r.id]?.length > 1 ? btn('edition-pair', r.id + '|', icon('compare', 13) + t('比较版本', 'Compare editions') + ' · ' + editions[r.id].length, 'boardlink edition-quick') : ''}</div></div>
  <div class="language"><span>${r.langs.length > 3 ? names('langs', r.langs.slice(0, 2)) + '…' : languagesFor(r)}</span><small>${scopedPrefix(r)}${h(r.version || r.partition || (r.country.length > 1 ? r.country.slice(0, 3).join(' · ') : r.country.map((x) => tr(regions[x])).join('')) || unk())}</small></div>
  <div class="badges">${badges(r)}</div>
  <div class="maint" title="${h(tr(r.change))}">${maintenance(r)}</div>
@@ -1068,21 +1105,41 @@ const pageSize = 24
 let viewKey,
   resultKey,
   limits = {}
+function vehicleReportLink() {
+  if (tab !== 'bench' || filters.targetType?.length || alternative) return ''
+  const spec = intent(q)
+  const values = (k) => [...(filters[k] || []), ...(!skip.includes(k) ? spec.hard[k] || [] : [])]
+  if (
+    !values('tasks').some((id) => id === 'cockpit' || id.startsWith('car-')) &&
+    !values('runtime').includes('vehicle') &&
+    !values('named').some((id) => byId.get(id)?.tasks.includes('cockpit'))
+  )
+    return ''
+  const examples = results({ ...state(), tab: 'board' }).filter(fieldReport)
+  if (!examples.length) return ''
+  return `<div class="report-bridge"><div><strong>${t('同样条件下有 ' + examples.length + ' 份实车观察', examples.length + (examples.length === 1 ? ' field report matches' : ' field reports match'))}</strong>
+    <p>${t('可以核对具体车型和动作。报告仅供参考，未提供完整自测包。', 'Check the car and action in each report. These observations have no full test kit.')}</p></div>
+    ${btn('tab', 'board', t('去榜单看报告', 'See reports') + icon('right', 14), 'outline')}</div>`
+}
 function listing(rows) {
-  if (!rows.length) return empty()
-  return ['bench', 'index', 'board', 'platform']
-    .map((k) => {
-      const groupRows = rows.filter((r) => group(r) === k)
-      if (!groupRows.length) return ''
-      const size = limits[k] || pageSize
-      const rest = groupRows.length - size
-      const more =
-        rest > 0
-          ? `<div class="pagination"><span>${size} / ${groupRows.length}</span>${btn('next', k, t('再显示 ', 'Show ') + Math.min(pageSize, rest) + t(' 项', ' more') + icon('down', 14), 'outline')}${rest > pageSize ? btn('expand', k, t('全部展开', 'Show all'), 'bare') : ''}</div>`
-          : ''
-      return `<section class="group ${cards ? 'cards' : ''}"><div class="thead"><span>${k === 'bench' && filters.targetType?.length === 1 ? val('targetType', filters.targetType[0]) : k === 'bench' ? t('基准、套件与子任务', 'Benchmarks, suites & tasks') : tr(types[k])} <i>${groupRows.length}</i></span><span>${t('语言 / 版本或地区', 'Language & edition')}</span><span>${tr(label.access)}</span><span>${t('维护与更新', 'Maintenance')}</span><span>${k === 'bench' ? t('谁在用', 'Evidence') : tr(label.org)}</span><span>${t('操作', 'Actions')}</span></div><div class="entries">${groupRows.slice(0, size).map(row).join('')}</div>${more}</section>`
-    })
-    .join('')
+  const reports = vehicleReportLink()
+  if (!rows.length) return reports + empty()
+  return (
+    reports +
+    ['bench', 'index', 'board', 'platform']
+      .map((k) => {
+        const groupRows = rows.filter((r) => group(r) === k)
+        if (!groupRows.length) return ''
+        const size = limits[k] || pageSize
+        const rest = groupRows.length - size
+        const more =
+          rest > 0
+            ? `<div class="pagination"><span>${size} / ${groupRows.length}</span>${btn('next', k, t('再显示 ', 'Show ') + Math.min(pageSize, rest) + t(' 项', ' more') + icon('down', 14), 'outline')}${rest > pageSize ? btn('expand', k, t('全部展开', 'Show all'), 'bare') : ''}</div>`
+            : ''
+        return `<section class="group ${cards ? 'cards' : ''}"><div class="thead"><span>${k === 'bench' && filters.targetType?.length === 1 ? val('targetType', filters.targetType[0]) : k === 'bench' ? t('基准、套件与子任务', 'Benchmarks, suites & tasks') : k === 'board' && groupRows.some(fieldReport) ? t('榜单与实测报告', 'Boards & field reports') : tr(types[k])} <i>${groupRows.length}</i></span><span>${t('语言 / 版本或地区', 'Language & edition')}</span><span>${tr(label.access)}</span><span>${t('维护与更新', 'Maintenance')}</span><span>${k === 'bench' ? t('谁在用', 'Evidence') : tr(label.org)}</span><span>${t('操作', 'Actions')}</span></div><div class="entries">${groupRows.slice(0, size).map(row).join('')}</div>${more}</section>`
+      })
+      .join('')
+  )
 }
 
 function section(title, body) {
@@ -1102,6 +1159,12 @@ function inspectionNote(r) {
   if (!v) return ''
   return `<div class="inspection"><strong>${h(tr(inspectionKinds[v.kind]))}</strong><small>${v.checked}</small>
     <p>${h(tr(v.note))}</p>${out(v.url, t('复核来源', 'Review source'))}${v.extra ? ' · ' + out(v.extra, t('交叉核对', 'Cross-check')) : ''}</div>`
+}
+function releaseNotes(r) {
+  const audit = r.releaseReview
+  if (!audit) return ''
+  return `<div class="inspection rerun"><strong>${t('复测说明', 'Rerun notes')}</strong><small>${t('核对于 ', 'Checked ')}${h(audit.date)}</small>
+    ${audit.checks.map((c) => `<p><b>${h(tr(reviewKinds[c.kind]))}</b> · ${h(tr(c.note))} ${out(c.url, t('依据', 'Source'))}${c.extra ? ' · ' + out(c.extra, t('交叉核对', 'Cross-check')) : ''}</p>`).join('')}</div>`
 }
 function maintenanceScopeNote(r) {
   if (!r.maintenanceScope || r.maintenanceScope === 'project') return ''
@@ -1242,6 +1305,38 @@ function caseIndex() {
  </details>`,
   )
 }
+function ictPanel() {
+  const header = t(
+    '选取四份车型分表，点车型核对原文。年款不能替代车机版本。',
+    'Four trim sheets are shown. Open a vehicle for the source. Model years do not identify software builds.',
+  )
+  const body = ictSheets
+    .map(
+      (r) => `<tr>
+    <th scope="row">${out(r.url, r.name)}<small>${h(tr(r.trim))}</small></th>
+    <td>${r.ordinary} + ${r.recognition} + ${r.conversation}<strong>${r.total} / 35</strong></td>
+    <td>${r.temperature} / 2<br>${r.window} / 2</td>
+    <td>${r.phone} / 1</td></tr>`,
+    )
+    .join('')
+  return section(
+    t('听懂与执行', 'Recognition and execution'),
+    `<div class="loader-trials ict-sheets">
+  <table><caption>${header}</caption><thead><tr>
+  <th scope="col">${t('年款与配置', 'Vehicle & trim')}</th>
+  <th scope="col">${t('语音分解', 'Voice breakdown')}</th>
+  <th scope="col">${t('调温', 'Temp.')}<br>${t('车窗', 'Window')}</th>
+  <th scope="col">${t('手机', 'Phone')}</th>
+  </tr></thead><tbody>${body}</tbody></table>
+  <p>${t('语音三项依次为常规功能、识别与纠错、多轮与联想。调温和车窗已计入常规功能。手机开窗及空调是独立项。', 'Voice points add standard tasks, recognition and correction, then dialogue and context. Standard tasks already include temperature and windows. Phone control is separate.')}</p>
+  <p>${t('蒙迪欧能识别升降窗，但语音没有执行，手机项却得了满分。小鹏 P7 两个单项满分，组合请求仍可能只完成一项。', 'The Mondeo recognized the window command without acting and earned full phone credit. The P7 scored full marks on both individual tasks yet completed only part of a compound request.')}</p>
+  <div class="chips links">${byId
+    .get('ict300-voice')
+    .uses.filter((u) => /T03|P7|M7/.test(u.name))
+    .map((u) => out(u.url, u.name + ' · ' + u.date))
+    .join('')}</div></div>`,
+  )
+}
 function loadingPanel() {
   const percent = (x) => (x * 100).toFixed(x === 0 || x === 1 ? 0 : 2) + '%'
   const intro = t('本站复跑 · 2026-12-17', 'Local rerun · 2026-12-17')
@@ -1293,7 +1388,7 @@ function detailView(r) {
   const locationParams = new URLSearchParams(location.hash.slice(1))
   const versions = locationParams.get('v')
   const snapRef = locationParams.get('ref')
-  return `<div class="hero-detail">${mark(r)}<div><small>${tr(kind[recordKind(r)])} · ${scopedPrefix(r)}${h(r.version || t('版本未披露', 'No version stated'))}</small><h2>${h(r.name)}</h2></div></div>
+  return `<div class="hero-detail">${mark(r)}<div><small>${resourceKind(r)} · ${scopedPrefix(r)}${h(r.version || t('版本未披露', 'No version stated'))}</small><h2>${h(r.name)}</h2></div></div>
  ${(locationParams.has('against') && !selectedPair()) || (locationParams.has('edition') && !chosenEdition) ? `<p class="warn">${t('链接中的版本组合无法核实，请重新选择两版。', 'This edition selection is unavailable. Choose two editions to compare.')}</p>` : ''}
  ${versions && versions !== r.version ? `<p class="warn">${t('链接指定版本未收录，以下为现有版本。', 'The requested version is unavailable. Showing the catalog edition.')}</p>` : ''}
  ${snapRef && snapRef !== r.snapshotRef?.ref ? `<p class="warn">${t('分享链接中的快照与当前资料不同，请核对版本。', 'The shared snapshot differs from the current reference. Check the edition before comparing.')}</p>` : ''}
@@ -1302,6 +1397,8 @@ function detailView(r) {
  <div class="chips links">${pairButton(r, chosenEdition)}${extLinks(r)}</div>
  ${r.id === 'lexbench-web-fetch' ? caseIndex() : ''}
  ${r.id === 'web-extraction-eval' ? loadingPanel() : ''}
+ ${renderPanel(r.id, { t, tr, section, out })}
+ ${r.id === 'ict300-voice' || r.id === 'ict300-voice-board' ? ictPanel() : ''}
  <dl>${pair(t('发布 / 运营', 'Publisher'), reverseLink('org', r.org) + ' · ' + names('country', r.country))}
  ${pair(tr(label.target), val('target', r.target))}
  ${pair(tr(label.langs), languagesFor(r))}
@@ -1312,6 +1409,7 @@ function detailView(r) {
  ${r.versionUrl ? pair(scopeLabel(r) || t('版本依据', 'Version source'), out(r.versionUrl, r.version) + (r.versionNote ? ' · ' + h(tr(r.versionNote)) : '')) : ''}
  ${r.partition ? pair(t('评测分区', 'Evaluation split'), partitionLabel(r)) : ''}
  ${snapshotDetail(r)}
+ ${r.releaseReview ? pair(t('复测', 'Rerun'), releaseNotes(r)) : ''}
  ${pair(t('输入与产出', 'Input → output'), h(tr(r.io)))}
  ${pair(t('如何判分', 'Scoring'), h(tr(r.metric)))}
  ${pair(t('使用条件', 'Requirements'), h(tr(r.requirements)))}
@@ -1321,6 +1419,7 @@ function detailView(r) {
  ${(r.partitions || []).map((p) => pair(val('langs', p.lang), (p.region?.length ? names('region', p.region) + ' · ' : '') + badges(p))).join('')}
  ${pair(t('使用局限', 'Limitations'), h(tr(r.limit)))}</dl>
  ${r.paths.length ? section(usageUI.heading(), usageUI.pathPanel(r, matchingPaths, true) + `<div class="usage-guides">${helpDoc('', 'licenses', t('如何核对许可', 'Check licenses'))}${r.tasks.some((x) => x.startsWith('car-') || x.startsWith('js-')) ? helpDoc('', 'fieldtests', t('查看场景说明和复跑记录', 'View protocols and reruns')) : ''}${helpDoc('', 'recheck', t('下载复核清单', 'Download review files'))}${helpDoc('', 'cost', t('如何估算开销', 'Estimate costs'))}</div>`) : ''}
+ ${fileUI.panel(r)}
  ${resourcePanel(r)}
  ${r.parts?.length ? section(t('组成与权重', 'Components and weights'), r.parts.map((p) => `<div class="part"><div>${byId.has(p.id) ? partRef(p) : h(p.name)}<strong>${h(p.weight ?? unk())}</strong></div><p>${h(tr(p.note))}</p></div>`).join('')) : ''}
  ${section(t('维护与时间线', 'Maintenance and timeline'), `${inspectionNote(r)}<dl>${pair(tr(label.status), tr(maintenanceLabel(r)))}${maintenanceScopeNote(r)}${r.maintenance ? pair(t('复核依据', 'Review evidence'), proofNote(r.maintenance, r.maintenanceUrl)) : ''}${pair(t('首次发布', 'Released'), r.releaseUrl ? out(r.releaseUrl, r.released) : r.released || unk())}${r.paperDate ? pair(t('论文首发', 'First preprint'), r.paperDate + ' · ' + out(r.links.paper, t('论文记录', 'Paper history'))) : ''}${pair(r.type === 'board' ? t('成绩更新', 'Results updated') : t('实质更新', 'Revised'), detailsOfRevision(r))}${r.toolHistory?.length ? pair(t('工具与服务', 'Tools and services'), serviceHistory(r)) : ''}${pair(t('目录核对', 'Catalog review'), (r.reviewedOn || '2026-12-15') + (r.reviewSource ? ' · ' + out(r.reviewSource, t('目录来源', 'Review source')) : ''))}</dl>`)}
@@ -1360,6 +1459,20 @@ function compareView() {
     ],
     ...(entries.some((r) => r.partition)
       ? [[t('评测分区', 'Evaluation split'), (r) => (r.partition ? partitionLabel(r) : unk())]]
+      : []),
+    ...(entries.some((r) => r.releaseReview) ? [[t('复测', 'Rerun'), (r) => releaseNotes(r) || unk()]] : []),
+    ...(entries.some((r) => r.fileReview)
+      ? [
+          [
+            t('文件校验', 'File verification'),
+            (r) =>
+              r.fileReview
+                ? h(fileUI.summary(r)) +
+                  '<br>' +
+                  btn('manifest', r.id, t('下载校验清单', 'Save manifest'), 'outline')
+                : unk(),
+          ],
+        ]
       : []),
     [t('判分口径', 'Scoring'), (r) => h(tr(r.metric))],
     ...(entries.some((r) => r.paths.length)
@@ -1555,11 +1668,23 @@ function dialog() {
       filterSearch() +
       (popup === 'domains'
         ? filterList(['domains'])
-        : filterList(['documented', 'license', 'runtime', 'pricing']) +
+        : fileUI.finder() +
+          filterList(['identifier', 'reproducibility', 'documented', 'license', 'runtime', 'pricing']) +
           usageUI.budgetForm(filters) +
           filterList(['licenseName']) +
           filterList(
-            Object.keys(label).filter((k) => !['picked', 'named', 'exclude', ...conditionKeys].includes(k)),
+            Object.keys(label).filter(
+              (k) =>
+                ![
+                  'picked',
+                  'named',
+                  'exclude',
+                  'alsoTasks',
+                  'identifier',
+                  'reproducibility',
+                  ...conditionKeys,
+                ].includes(k),
+            ),
           ))
     actions =
       btn('clearfilters', '', t('清空筛选', 'Clear filters'), 'bare') +
@@ -1590,6 +1715,7 @@ function dialog() {
   } else if (popup === 'quickstart') {
     title = t('使用指引', 'Quick guide')
     body = `<ol class="guide-steps">${guideSteps.map(([label, description]) => `<li><strong>${h(tr(label))}</strong><p>${h(tr(description))}</p></li>`).join('')}</ol>
+     ${fileUI.finder()}
      <h3>${t('试一条查询', 'Try a search')}</h3>
      <p class="info">${t('示例会替换当前查询和筛选。可用浏览器返回。', 'Examples replace the current search and filters. Use Back to restore them.')}</p>
      <div class="guide-examples">${guideExamples.map(({ q, hint }) => btn('sample', tr(q), icon('search', 17) + '<span>' + h(tr(q)) + '<small>' + h(tr(hint)) + '</small></span>' + icon('right', 16))).join('')}</div>`
@@ -1755,6 +1881,16 @@ function markdownRecord(r) {
         cite(r.partition, r.partitionUrl) + ' · ' + tr(r.partitionNote),
       ),
     snap && labeled(tr(snapshotLabels[snap.kind]), cite(snap.ref, snap.url)),
+    ...(reruns[r.id]
+      ? [cite(t('本站复跑', 'Local rerun') + ' · ' + renderDate, renderDocs) + ' · ' + tr(reruns[r.id].note)]
+      : []),
+    ...fileUI.exportLines(r),
+    ...(r.releaseReview?.checks ?? []).map((c) =>
+      labeled(
+        tr(reviewKinds[c.kind]) + ' · ' + r.releaseReview.date,
+        cite(tr(c.note), c.url) + (c.extra ? ' · ' + cite(t('交叉核对', 'Cross-check'), c.extra) : ''),
+      ),
+    ),
     r.countryNote && labeled(t('发布地依据', 'Publisher location'), cite(tr(r.countryNote), r.countryUrl)),
     r.languageNote && labeled(t('语种依据', 'Language evidence'), cite(tr(r.languageNote), r.languageUrl)),
     r.regionNote && labeled(t('场景依据', 'Task context'), cite(tr(r.regionNote), r.regionUrl)),
@@ -1813,7 +1949,7 @@ function markdownRecord(r) {
     ),
     ...(r.references || []).map((x) => cite(tr(x.label), x.url)),
     Object.entries(r.links)
-      .map(([k, v]) => cite(tr(linkNames[k] || k), v))
+      .map(([k, v]) => cite(linkCaption(r, k), v))
       .join(' · '),
   ]
     .filter(Boolean)
@@ -1823,13 +1959,9 @@ function download() {
   const lines = compare.map((id) => markdownRecord(byId.get(id)))
   saveMarkdown('benchmark-shortlist.md', `# Benchmark Explorer\n\n${location.href}\n\n` + lines.join('\n\n'))
 }
-function saveMarkdown(filename, content) {
+function saveMarkdown(filename, content, type = 'text/markdown') {
   const a = document.createElement('a')
-  a.href = URL.createObjectURL(
-    new Blob([content], {
-      type: 'text/markdown',
-    }),
-  )
+  a.href = URL.createObjectURL(new Blob([content], { type }))
   a.download = filename
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
@@ -1902,6 +2034,10 @@ document.onchange = (e) => {
     render()
   }
 }
+document.addEventListener('change', (event) => {
+  if (event.target.matches('input[data-check-row]')) fileUI.verify(event.target)
+  if (event.target.matches('input[data-find-file]')) fileUI.lookup(event.target)
+})
 document.addEventListener('click', async (e) => {
   if (e.target.closest('a[data-help-doc]') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
     try {
@@ -1925,6 +2061,12 @@ document.addEventListener('click', async (e) => {
     x = parts.join('|')
   const scroll = ['tab', 'reverse', 'sample', 'scope', 'restore', 'reset'].includes(a)
   switch (a) {
+    case 'manifest': {
+      const r = byId.get(v)
+      if (r?.fileReview)
+        saveMarkdown(v + '-sha256.json', JSON.stringify(fileManifest(r), null, 2) + '\n', 'application/json')
+      return
+    }
     case 'watch':
       if (tracked[v]) delete tracked[v]
       else tracked[v] = snapshot(byId.get(v), editions[v])
@@ -2002,7 +2144,7 @@ document.addEventListener('click', async (e) => {
       query(v)
       break
     case 'discover':
-      if (Object.hasOwn(focusTasks, v)) query(tr(topics[v]))
+      if (discoverTasks.includes(v)) query(tr(topics[v]))
       break
     case 'expand-tasks':
       expandedTasks = !expandedTasks

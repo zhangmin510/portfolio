@@ -96,7 +96,7 @@ describe('公开来源、分项和限制', () => {
   })
   it('具体网页任务不继承全量语种，在线与静态正文互不替代', () => {
     expect(ids('Web fetch')).toEqual(['lexbench-web-fetch', 'scraping-bench', 'scrapiq-bench', 'trace-fetch'])
-    expect(ids('ReadPage')).toHaveLength(10)
+    expect(ids('ReadPage')).toHaveLength(13)
     expect(ids('HTML to Markdown')).toEqual(['page2ai', 'readerlm-eval', 'scrapiq-bench', 'webmainbench'])
     expect(ids('offline HTML to Markdown')).toEqual(['page2ai', 'webmainbench'])
     expect(ids('实时 URL 转 Markdown')).toEqual(['scrapiq-bench'])
@@ -107,11 +107,14 @@ describe('公开来源、分项和限制', () => {
     ])
     expect(ids('read page must render javascript')).toEqual([
       'lexbench-web-fetch',
+      'obscura-render',
       'scraping-bench',
+      'scraping-hydration',
       'stagehand-frames',
+      'thunderbit-dynamic',
       'web-extraction-eval',
     ])
-    expect(ids('网页解析英文，不支持JS也行')).toHaveLength(9)
+    expect(ids('网页解析英文，不支持JS也行')).toHaveLength(12)
     expect(ids('Fetch web pages and strip boilerplate, must use live URLs')).toEqual([])
     expect(ids('WebFetch，禁止出网')).toEqual([])
     expect(ids('只要能断网跑的中文网页正文抽取')).toEqual(['webmainbench'])
@@ -155,9 +158,9 @@ describe('公开来源、分项和限制', () => {
   })
   it('实车控制只命中实际执行规程，取消条件后才允许模拟任务', () => {
     for (const q of ['车载空调，要求真车实测', 'Test AC control on a real car']) {
-      expect(ids(q)).toEqual(['cicap-remote', 'ivista-remote', 'ivista-voice-control'])
+      expect(ids(q)).toEqual(['cicap-remote', 'ict300-voice', 'ivista-remote', 'ivista-voice-control'])
       expect(
-        results({ q, skip: ['runtime'] })
+        results({ q, tab: 'bench', skip: ['runtime'] })
           .map((r) => r.id)
           .sort(),
       ).toEqual(['car-bench', ...ids(q)])
@@ -167,7 +170,12 @@ describe('公开来源、分项和限制', () => {
     expect(ids('在车里语音识别')).toEqual(['aishell-5'])
     expect(ids('能不能听懂车载语音指令')).toEqual(['mac-slu'])
     expect(ids('DMS')).toEqual(['auc-distracted-driver', 'drive-act', 'fatigueview'])
-    expect(ids('Can an assistant close the car windows?')).toEqual(['car-bench', 'ivista-voice-control'])
+    expect(ids('Can an assistant close the car windows?')).toEqual([
+      'car-bench',
+      'ict300-voice',
+      'ivista-voice-control',
+      'mb-agent-comfort',
+    ])
     expect(intent('Can the robot use its arm to pick something up?').hard.runtime).toBeUndefined()
     expect(intent('Which tests check markdown output quality?').hard.named).toBeUndefined()
   })
