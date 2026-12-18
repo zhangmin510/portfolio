@@ -156,8 +156,10 @@ npm run preview:cloudflare
 - Node.js：`22.16.0`
 - Worker 名称：`terminal-portfolio`
 
-`wrangler.jsonc` 中的 Worker 为静态资源补充安全头与缓存策略。
-不存在的路径返回带自定义页面的真实 `404`，避免产生 soft 404。
+页面和静态文件不经过 Worker，由 Static Assets 直接返回。这部分请求免费且不限量，不计入 Workers 免费版每天 10 万次的请求额度。
+安全头与缓存策略写在 `public/_headers`。不存在的路径由 `not_found_handling: "404-page"` 返回带自定义页面的真实 `404`，避免产生 soft 404。
+只有 `/api/*`（匿名留言）和关键词影片的 mp4（按字节范围播放）会先经过 `worker/index.js`，见 `wrangler.jsonc` 的 `run_worker_first`。
+Worker 里保留同一套响应头，在每个请求都经过它的托管环境中照样生效。`worker/headers.test.js` 检查两边是否一致。
 
 #### 方式一：连接 Git 仓库自动部署
 
@@ -202,7 +204,7 @@ npx vercel --prod
 ```
 
 当前 Vercel 配置沿用首页 CSP；如需在 Vercel 使用全景图交互，需为 `/panoramas/`
-同步 `worker/index.js` 中的专用 CSP。
+同步 `public/_headers` 中的专用 CSP。
 
 ## 项目结构
 
@@ -219,7 +221,8 @@ scripts/panorama-seo.mjs      # 全景图的标题、canonical、分享卡片与
 sites/eval-quest/            # 评测探索局的便携源码、内容快照与构建脚本
 src/data/portfolio.ts        # 个人资料、能力方向与项目
 src/commands/index.ts        # 终端命令注册
-worker/index.js              # Cloudflare 安全头、缓存与 404
+public/_headers              # Cloudflare 静态资源的安全头与缓存
+worker/index.js              # 留言接口与影片字节范围，也带同一套安全头、缓存与 404
 ```
 
 ## 自定义内容
@@ -258,7 +261,7 @@ npm run check
 相关文件有未提交改动时取当天。
 确认结果后，将清单、同步脚本与发布快照一起提交，再按上述部署流程发布。
 
-Cloudflare Worker 为全景图 HTML 配置专用 CSP，支持页面内联交互与搜索图谱的内嵌页面。
+`public/_headers` 为 `/panoramas/` 配置专用 CSP，支持页面内联交互与搜索图谱的内嵌页面。
 发布快照不再加载 Google 字体。Chart.js 和 html-to-image 从本站的 `vendor/` 目录加载。
 
 ### 评测探索局

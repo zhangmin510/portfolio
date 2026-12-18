@@ -1,3 +1,7 @@
+// On Cloudflare, wrangler.jsonc runs this Worker only for /api/* and keyword-film
+// videos; public/_headers gives static responses the same headers. The Worker
+// still applies the full policy, so it also works when it runs for every request.
+// worker/headers.test.js keeps the two in step.
 const CSP =
   "default-src 'self'; script-src 'self' 'sha256-e1gd6rpNLMb1G1uBIFiAcNDOig3kPEnsOG6uXJQPB6U='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 
