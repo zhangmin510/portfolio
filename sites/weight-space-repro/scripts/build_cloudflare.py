@@ -313,7 +313,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
     page = page.replace("全部可访问的本地发行文件与实验记录", "全部可访问的发行文件与实验记录")
     (stage / "index.html").write_text(public_text(page))
     (stage / "explorer.js").write_text(public_text(script))
-    for name in ("cloud-api.js", "_headers"):
+    for name in ("cloud-api.js", "_headers", "robots.txt", "sitemap.xml"):
         source = ROOT / "cloudflare/src" / name
         if source.exists():
             shutil.copyfile(source, stage / name)

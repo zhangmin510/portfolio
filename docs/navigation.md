@@ -23,7 +23,7 @@ node scripts/navigation/sync-sites.mjs --check --frontier /workspace/AIHOT
 
 它更新评测前沿自己的导航组件和 CSS，不要求运行时访问 portfolio。该站应单独构建、测试和部署。`docs/eval-frontier-navigation.patch` 保存了本次跨仓库改动，供其他尚未应用修改的 eval-frontier checkout 审阅或使用 `git apply` 应用；当前 /workspace/AIHOT 已应用，不要重复应用。
 
-全景图的导航在同步脚本中统一加入。恢复发布快照时先去除生成导航，再验证原始内容 SHA-256；不把修改后的校验值当作原始来源。iframe 图谱的导航位于外层页面。评测探索局共用相同生成器，保留原有页脚回链。
+全景图的导航在同步脚本中统一加入。恢复发布快照时先去除生成导航，再验证原始内容 SHA-256（搜索与分享标签、改写的标题和删除的 Google Fonts 链接同样会被还原）；不把修改后的校验值当作原始来源。iframe 图谱的导航位于外层页面。评测探索局共用相同生成器，保留原有页脚回链。
 
 目录使用 `q` 和 `category` URL 参数保存搜索、分类；sessionStorage 仅保存同一标签页的最近筛选和滚动位置。复制带参数链接可以分享筛选。禁用存储仍能筛选和分享 URL。
 

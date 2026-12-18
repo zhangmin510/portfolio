@@ -16,7 +16,11 @@ export const PANORAMA_FILES = panoramaManifest.pages.map((page) => ({
   category: page.category,
   updatedAt: page.updatedAt,
   href: `/panoramas/${page.slug}/`,
+  indexable: page.noindex !== true,
 }))
+
+// The directory lists newest first; split editions marked noindex are left out.
+export const LATEST_PANORAMAS = PANORAMA_FILES.filter((page) => page.indexable).slice(0, 6)
 
 export interface FileEntry {
   name: string

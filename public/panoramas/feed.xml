@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>全景图更新 · ZhangMin.name</title>
+<link>https://zhangmin.name/panoramas/</link>
+<atom:link href="https://zhangmin.name/panoramas/feed.xml" rel="self" type="application/rss+xml"/>
+<description>张敏的交互式全景图合集：大模型、训练、Agent、联网搜索、AI 评测、算力、产业与成长观察。</description>
+<language>zh-CN</language>
+<lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0800</lastBuildDate>
+<item>
+<title>AI 搜索评测论文全景图：如何找到值得研究的搜索评测问题？</title>
+<link>https://zhangmin.name/panoramas/ai-search-benchmark-paper/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/ai-search-benchmark-paper/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>Agent 与搜索</category>
+<description>&lt;p&gt;按题源和时效对比 39 个基准，查找尚未覆盖的维度组合。给 6 个选题调权重，估算样本量，再用 20 项清单检查投稿准备。&lt;/p&gt;&lt;p&gt;本次更新：基准库增至 39 项。EvidenceQuest 比较网页检索的离线与在线结果；EnterpriseSaga 固定问题和标准证据，测试扩大企业背景语料后得分如何变化。&lt;/p&gt;</description>
+</item>
+<item>
+<title>油车保养全景图：按里程和车龄，下一次保养该查什么、换什么？</title>
+<link>https://zhangmin.name/panoramas/car-maintenance/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/car-maintenance/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>生活与成长</category>
+<description>&lt;p&gt;选择用车工况、变速箱和驱动形式，查看下次保养及后续 4 次安排。在里程表中对照 18 个项目的周期和依据。&lt;/p&gt;&lt;p&gt;本次更新：修复上汽斯柯达速派原厂保养表的 PDF 链接。复核丰田和本田手册，保留各自适用车型、里程和时间周期。&lt;/p&gt;</description>
+</item>
+<item>
+<title>投资全景图：股票、基金、期权的成本和风险怎么算？</title>
+<link>https://zhangmin.name/panoramas/investment-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/investment-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>市场与产业链</category>
+<description>&lt;p&gt;沿股票、基金和期权三条线梳理投资概念，用虚构案例试算加仓后的平均成本、卖出看跌期权的有效成本和回本所需涨幅。&lt;/p&gt;&lt;p&gt;本次更新：补齐 12 月 FOMC 决议及中央经济工作会议，按最终招股书列出 ANT 12 月 15 日可售上限，并标出纳指 100 调整的公告日与生效日。&lt;/p&gt;</description>
+</item>
+<item>
+<title>人机一致性全景图：逐条打分有分歧，为什么产品排名仍然接近？</title>
+<link>https://zhangmin.name/panoramas/human-ai-agreement/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/human-ai-agreement/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>评测与可靠性</category>
+<description>&lt;p&gt;编辑混淆矩阵，对比 κ、QWK 等指标。模拟 12 个产品的排序，查看显著反转，试用 alt-test 替代检验和 PPI 纠偏。&lt;/p&gt;&lt;p&gt;本次更新：补入 12 月 14 日的中文评分研究，比较 9 个模型投票与 5 位人工标注的分歧，并保留原稿模拟数据和 11 月文献表的日期。&lt;/p&gt;</description>
+</item>
+<item>
+<title>中美 AI 算力全景：美国握七成以上算力，中国靠规模和自研芯片追赶</title>
+<link>https://zhangmin.name/panoramas/china-us-ai-compute/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/china-us-ai-compute/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>行业与基础设施</category>
+<description>&lt;p&gt;对比中美 AI 算力规模、出口管制时间线和芯片技术路线，可筛选芯片卡片、切换中美合作网络，点开每条芯片厂、云厂商与模型厂的合作查看出处和置信度。&lt;/p&gt;&lt;p&gt;本次更新：在合作网络和年表录入 DeepSeek 1214 双硬件训练披露，补入美国参议院 12 月 17 日出口管制监督听证记录。训练卡数和份额尚未披露。 按财报纠正腾讯、阿里季度资本开支的单位换算，分别约合 115 亿、71 亿美元。&lt;/p&gt;</description>
+</item>
+<item>
+<title>政治全景图：天天开会、峰会和党争，普通人得到了什么？</title>
+<link>https://zhangmin.name/panoramas/politics-panorama/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/politics-panorama/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>公共治理</category>
+<description>&lt;p&gt;从 G20、APEC 和国内党派政治到就业、物价和收入，拆开中间三层传导链；附 2008 年危机反事实、全球极端贫困 75 年数据、中美国内政治 2025–2026 事件时间线和问责检查清单。&lt;/p&gt;&lt;p&gt;本次更新：补齐路易斯安那州最后两场决选，众院计席为 260 比 175。以俄亥俄州特别选举当选人 12 月 15 日宣誓说明本届参院席位与下一届选举结果的区别。&lt;/p&gt;</description>
+</item>
+<item>
+<title>60 岁以后常见病全景图：男女各要防什么，哪些信号必须马上就医？</title>
+<link>https://zhangmin.name/panoramas/senior-health/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/senior-health/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>生活与成长</category>
+<description>&lt;p&gt;按 9 大系统和男性、女性、共同三列排开 45 种常见病，查症状、易忽视信号、急症表现与预防；附 8 个拨打 120 的信号和 24 项体检与疫苗时间表。&lt;/p&gt;&lt;p&gt;本次更新：老年 2 型糖尿病卡补入 12 月 14 日发布的 ADA 2027 版照护交接建议。&lt;/p&gt;</description>
+</item>
+<item>
+<title>AGI 全景图与判定器：AGI 到了吗？用 8 把尺子自己判</title>
+<link>https://zhangmin.name/panoramas/agi-panorama/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/agi-panorama/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>评测与可靠性</category>
+<description>&lt;p&gt;用 8 类判断标准逐项判定 AGI 是否到达，可换定义、换规则、逐项改判，并切换 2026、2027、2028 三个时间点；附发展时间线、METR 时间视界趋势、奇点信号检查与未来两年变化。&lt;/p&gt;&lt;p&gt;本次更新：用 METR 图 10 原始数据重绘 15 个模型的时间视界，补全 95% 置信区间，并修正外推的日期起点。原稿跨任务集数据另表留存。&lt;/p&gt;</description>
+</item>
+<item>
+<title>珠海航展全景对比：珠海航展在世界上排第几？</title>
+<link>https://zhangmin.name/panoramas/zhuhai-airshow/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/zhuhai-airshow/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>行业与基础设施</category>
+<description>&lt;p&gt;把珠海和巴黎、范堡罗、迪拜等 7 个主要航展放上同一张定位图，切换 6 个指标比规模、国际化与签约额，并追踪 2022、2024、2026 三届展出装备的变化。&lt;/p&gt;&lt;p&gt;本次更新：12 月 13 日闭幕通报确认 1146 家参展企业、主展区 55.4 万人次、约 2980 亿元人民币合作协议。在趋势图中可用人民币对照 2024 与 2026 两届。&lt;/p&gt;</description>
+</item>
+<item>
+<title>大模型训练与推理全流程：每个环节卡在算力、显存还是带宽？</title>
+<link>https://zhangmin.name/panoramas/llm-train-infer-pipeline/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/llm-train-infer-pipeline/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>模型与训练</category>
+<description>&lt;p&gt;沿 11 个环节查看 2026 年的创新和瓶颈，用三个估算器核对训练时长、decode 屋顶线和 KV 显存，对照中美模型、芯片与约束。&lt;/p&gt;&lt;p&gt;本次更新：模型比较表加入 GPT-6.3 Astra 和 DeepSeek Flash-1214，强化学习节点补入 MiniMax M4 领域专家训练与合并，三项均可从交互时间轴回查。&lt;/p&gt;</description>
+</item>
+<item>
+<title>0–18 岁儿童常见病速查：孩子哪里不舒服，什么时候要去医院？</title>
+<link>https://zhangmin.name/panoramas/child-health/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/child-health/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>生活与成长</category>
+<description>&lt;p&gt;按性别和六个成长阶段查病症、家庭护理和急症信号。还可对照 2023、2024 两年台湾地区四个年龄组的门诊人数与占比。&lt;/p&gt;&lt;p&gt;本次更新：流感卡新增中国疾控第 50 周分龄监测，标明病例样本、观察期及发布日期。&lt;/p&gt;</description>
+</item>
+<item>
+<title>美元加息降息周期全景图：美联储调息时，美国、内地和香港的股债如何变化？</title>
+<link>https://zhangmin.name/panoramas/fed-rate-cycles/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/fed-rate-cycles/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>市场与产业链</category>
+<description>&lt;p&gt;逐轮比较黄金、美股、A 股、港股和三地债市的累计涨跌、月度走势与最大回撤，查看各项指标的计价币种和历史覆盖。&lt;/p&gt;&lt;p&gt;本次更新：用纽约联储成交数据核对加息前后，12 月 9 日 EFFR 为 3.89%，10–16 日五个交易日均为 4.14%。&lt;/p&gt;</description>
+</item>
+<item>
+<title>中美搜索产品评测全景图：一次搜索，怎样才算好？</title>
+<link>https://zhangmin.name/panoramas/search-quality-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/search-quality-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>Agent 与搜索</category>
+<description>&lt;p&gt;比较中美搜索产品的市场规模、评测、SOTA、API 与价格。按月查看网页搜索和 AI 助手的引荐份额，核对各家月活、查询量、收入与检索来源。&lt;/p&gt;&lt;p&gt;本次更新：补入截至 12 月 17 日的 NEEDLE 七日检索评测，涵盖 28 个接口，更新 Perplexity 两款模型 12 月 16 日生效的 API 价格。8 份 Statcounter 月表复核至 11 月。&lt;/p&gt;</description>
+</item>
+<item>
+<title>美国国会制度全景图：从两院的由来到一项法案的表决</title>
+<link>https://zhangmin.name/panoramas/us-congress-institutions/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/us-congress-institutions/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>公共治理</category>
+<description>&lt;p&gt;沿时间轴看两院如何形成，比较众议院与参议院的选举周期，切换不同的立法程序，探索国会如何立法、制衡和监督。&lt;/p&gt;&lt;p&gt;本次更新：以 H.R. 1520 的实际三步区分终止辩论、参院同意众院文本及总统签署。&lt;/p&gt;</description>
+</item>
+<item>
+<title>美国国会运作与听证全景图：从国会大厦走进委员会听证室</title>
+<link>https://zhangmin.name/panoramas/us-congress/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/us-congress/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>公共治理</category>
+<description>&lt;p&gt;从参众两院的分工和一项法案的路线，到委员会听证室的五分钟提问。对照议员日程与待遇，切换证人身份和回应方式，观察国会如何行使监督权。&lt;/p&gt;&lt;p&gt;本次更新：补全 2027 财年议员调薪冻结成法、法院裁定条款及股票交易限制法案送达参院的记录。&lt;/p&gt;</description>
+</item>
+<item>
+<title>中国资产负债表全景图：一笔债务，如何串起居民、企业与政府的账本</title>
+<link>https://zhangmin.name/panoramas/china-balance-sheet/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/china-balance-sheet/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>市场与产业链</category>
+<description>&lt;p&gt;填写个人资产负债表，再对照宏观部门债务、三家上市公司的年报和 2026 年三季报，观察资产、负债与现金的变化。&lt;/p&gt;&lt;p&gt;本次更新：补入 11 月末社融存量和 1–11 月住户贷款净变动，并用商品房销售面积说明存量、期间净额和交易流量的区别。&lt;/p&gt;</description>
+</item>
+<item>
+<title>黎曼猜想全景图：从素数的分布到最新形式化证明</title>
+<link>https://zhangmin.name/panoramas/riemann-hypothesis/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/riemann-hypothesis/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>数学与科学</category>
+<description>&lt;p&gt;从欧拉、黎曼等人的工作走向 Lean 证明，用显式公式重建素数幂的分布，沿七步路线读懂关键估计与独立核验记录。&lt;/p&gt;&lt;p&gt;本次更新：补入 12 月 12–16 日扩展黎曼猜想等 41 条命题的机器核验，区分原始工程和可读版的检查结果，并收录短证明讲义修订与新判据的证明边界。&lt;/p&gt;</description>
+</item>
+<item>
+<title>红果短剧制作全景图：从第一行剧本到红果上线</title>
+<link>https://zhangmin.name/panoramas/hongguo-short-drama/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/hongguo-short-drama/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>影视与创作</category>
+<description>&lt;p&gt;跟拍《底片未取》，拆解《持械入宋》主创方法与首季前五集，使用字节工具制作五集原创 AI 短剧，准备送审与上线。&lt;/p&gt;&lt;p&gt;本次更新：据平台 12 月 11 日公告更新真人剧本投稿路线，补充新稿三方一次签约及已签约项目的适用范围。&lt;/p&gt;</description>
+</item>
+<item>
+<title>AI 全产业链上市公司图谱：A 股、港股、美股的上市公司、ETF 与指数</title>
+<link>https://zhangmin.name/panoramas/ai-equity-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/ai-equity-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>市场与产业链</category>
+<description>&lt;p&gt;沿芯片、算力、模型与机器人查找三地上市公司，核对业务依据，探索主题 ETF、跟踪指数及关联成分。&lt;/p&gt;&lt;p&gt;本次更新：港交所五项指数及八只国证、深证指数已按 12 月 14 日生效名单调整。新增基本半导体，移出暂停交易的 Stem。合计 2536 条挂牌记录，17 只美股 ETF 和 10 只港股 ETF 已按发行方披露刷新。&lt;/p&gt;</description>
+</item>
+<item>
+<title>DeepSeek Harness 全景图：从一次文件读取看懂智能体运行时</title>
+<link>https://zhangmin.name/panoramas/deepseek-harness/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/deepseek-harness/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>Agent 与搜索</category>
+<description>&lt;p&gt;沿六个节点跟踪模型请求与工具调用，探索五种使用场景、四个公开案例，以及插件生态和六款热门社区插件。&lt;/p&gt;&lt;p&gt;本次更新：更新到 12 月 17 日候选版 RC4，说明电脑操作插件何时改为默认开启，以及可选命令说明的变化。重查六个社区仓库的星标数。&lt;/p&gt;</description>
+</item>
+<item>
+<title>大模型评测图鉴：三家厂商 · 三年官方 Benchmark</title>
+<link>https://zhangmin.name/panoramas/model-benchmark-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/model-benchmark-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>评测与可靠性</category>
+<description>&lt;p&gt;按厂商和年份查阅 OpenAI、Anthropic 与 Google 的模型评测，逐项阅读题目示例、指标、评测方式和官方成绩。&lt;/p&gt;&lt;p&gt;本次更新：补录 GPT-6.3 Astra 六项成绩与每任务成本，以及 Gemini Live 系列实时语音、视听交互和 Lyria 4 音乐生成评测。全图共 176 项基准、538 条使用记录。&lt;/p&gt;</description>
+</item>
+<item>
+<title>GTA 系列全景图：从俯视街区到开放世界</title>
+<link>https://zhangmin.name/panoramas/gta-series/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/gta-series/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>游戏与文化</category>
+<description>&lt;p&gt;沿发行年表与城市谱系回看 Grand Theft Auto 的玩法演变，还可查阅 GTA VI 的无剧透攻略、双主角操作和手柄速查表。&lt;/p&gt;&lt;p&gt;本次更新：补入 Rockstar 12 月 14 日更新的 Steam 安装说明，说明为什么《自由城之章》会在库中显示为《GTA IV：完整版》。&lt;/p&gt;</description>
+</item>
+<item>
+<title>RSI · 递归自我改进全景图：AI 如何改进自己的改进能力</title>
+<link>https://zhangmin.name/panoramas/recursive-self-improvement/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/recursive-self-improvement/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>Agent 与搜索</category>
+<description>&lt;p&gt;探索六个层级、20 项研究与四组逐轮案例，比较隐藏测试、改进器能力和计算成本，再动手调节反馈实验。&lt;/p&gt;&lt;p&gt;本次更新：研究坐标增至 20 项。12 月 14 日的预印本比较固定模型下的 Agent 改写，15 组两轮均有候选的组合中，有 3 组在维持平均质量时节省了 token。&lt;/p&gt;</description>
+</item>
+<item>
+<title>AI 订阅与 Token Plan 全景图：重度编程与 Agent 的月度成本</title>
+<link>https://zhangmin.name/panoramas/ai-subscription-token-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/ai-subscription-token-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>行业与基础设施</category>
+<description>&lt;p&gt;用 20 款模型试算输入、输出、缓存与重试成本。比较 ChatGPT Pro、Google AI Ultra 编程试点和 MiniMax M Plan 的额度与适用范围。&lt;/p&gt;&lt;p&gt;本次更新：新增 GPT-6.3 Astra 短、长上下文报价与输入输出上限，可试算 20 款模型。DeepSeek 指向 1214 版，另列 Gemini 4 明年 1 月的缓存费率。&lt;/p&gt;</description>
+</item>
+<item>
+<title>MiniMind × nanochat：从零训练大模型的两条路径</title>
+<link>https://zhangmin.name/panoramas/minimind-nanochat-panorama/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/minimind-nanochat-panorama/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>模型与训练</category>
+<description>&lt;p&gt;对照两个开源项目的架构、数据、训练流程与工程取舍，沿着完整链路理解小型大模型。&lt;/p&gt;&lt;p&gt;本次更新：MiniMind 于 12 月 16–17 日合并 Qwen3 导出结束标记和网页多轮历史修复。nanochat 的 FP8 与 MuonMax3+ 提案仍待合并。&lt;/p&gt;</description>
+</item>
+<item>
+<title>视频生成模型全景图：从 2016 到 2026，十年技术演进</title>
+<link>https://zhangmin.name/panoramas/video-generation-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/video-generation-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>模型与训练</category>
+<description>&lt;p&gt;沿时间线探索视频生成模型、技术路线与开源生态，比较国内外代表模型的发展。&lt;/p&gt;&lt;p&gt;本次更新：加入 Runway 上线的 Kling 4.5 Preview，记录先做草稿再增强的流程和未披露的输出规格。目录现有 57 个模型、61 个事件。&lt;/p&gt;</description>
+</item>
+<item>
+<title>联网搜索全景：从检索文档，到完成研究</title>
+<link>https://zhangmin.name/panoramas/search-panorama/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/search-panorama/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>Agent 与搜索</category>
+<description>&lt;p&gt;串起搜索技术、AI 搜索与评测方法，理解检索系统如何走向回答问题与完成研究。&lt;/p&gt;&lt;p&gt;本次更新：增加检索效用偏好学习与 EnterpriseSaga 两个节点，分别比较词面得分与语义正确率，以及完整企业语料与指定证据下的问答表现。&lt;/p&gt;</description>
+</item>
+<item>
+<title>Agent 开发历史与趋势：智能体如何走到今天</title>
+<link>https://zhangmin.name/panoramas/agent-evolution-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/agent-evolution-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>Agent 与搜索</category>
+<description>&lt;p&gt;回看 Agent 的发展历史、架构与工具生态，探索开发范式和未来趋势。&lt;/p&gt;&lt;p&gt;本次更新：时间轴增至 35 个节点，用 DeepSeek Harness 的两次候选发布说明电脑操作如何从手动开启转为默认启用，并区分动作可视化与执行结果。&lt;/p&gt;</description>
+</item>
+<item>
+<title>开源模型微调全景：让通用模型适配具体任务</title>
+<link>https://zhangmin.name/panoramas/open-model-finetuning-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/open-model-finetuning-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>模型与训练</category>
+<description>&lt;p&gt;理解微调方法、数据准备与训练工具，将开源模型适配到自己的任务和应用。&lt;/p&gt;&lt;p&gt;本次更新：加入激活式 LoRA 对齐与错位两类输入的性能对照，说明 GRPO、RLOO、蒸馏采样的张量并行组如何避免产生不一致的回答。两项均为主分支变更。&lt;/p&gt;</description>
+</item>
+<item>
+<title>大模型蒸馏全景图：萃知：将能力传递给更小的模型</title>
+<link>https://zhangmin.name/panoramas/llm-distillation-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/llm-distillation-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>模型与训练</category>
+<description>&lt;p&gt;梳理知识蒸馏的原理、方法与训练过程，探索大模型能力迁移的路线。&lt;/p&gt;&lt;p&gt;本次更新：新增 MiniMax M4 多教师在策略蒸馏案例，区分最后合并的 28 位专家与全过程教师数量，补入多卡采样一致性检查。&lt;/p&gt;</description>
+</item>
+<item>
+<title>AI 评测历史与趋势：能力衡量方式的演进</title>
+<link>https://zhangmin.name/panoramas/ai-evaluation-panorama/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/ai-evaluation-panorama/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>评测与可靠性</category>
+<description>&lt;p&gt;回顾 AI 评测的发展历程，探索基准、能力维度与前沿评测趋势。&lt;/p&gt;&lt;p&gt;本次更新：增加 LiveAV-Bench 实时视听里程碑，分别呈现轮流发言、视觉理解与响应速度，以及两款 Gemini 模型的分项差异。&lt;/p&gt;</description>
+</item>
+<item>
+<title>全球 AI 算力中心全景：在地图上理解算力基础设施</title>
+<link>https://zhangmin.name/panoramas/ai-compute-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/ai-compute-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>行业与基础设施</category>
+<description>&lt;p&gt;浏览全球 AI 算力项目的地理分布、建设状态与项目资料，通过地图与筛选探索。&lt;/p&gt;&lt;p&gt;本次更新：算力地图增至 31 个项目。Helios 首批已交付 133 MW 关键 IT 负载，Helios I 和 II 获确认的总供电容量合计 1.63 GW，后续分期通电。&lt;/p&gt;</description>
+</item>
+<item>
+<title>AI 公司全景图：2025—2026 年的产业版图</title>
+<link>https://zhangmin.name/panoramas/ai-company-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/ai-company-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>行业与基础设施</category>
+<description>&lt;p&gt;探索 AI 公司的分布、定位与业务方向，在同一张图谱中理解行业格局。&lt;/p&gt;&lt;p&gt;本次更新：新增 OpenAI、DeepSeek、MiniMax 和 Google 的四条产品与研究事件。公司时间轴现有 59 条记录。&lt;/p&gt;</description>
+</item>
+<item>
+<title>大模型全景图：2025—2026 年的模型生态</title>
+<link>https://zhangmin.name/panoramas/llm-landscape-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/llm-landscape-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>模型与训练</category>
+<description>&lt;p&gt;比较 14 家厂商的 71 个模型版本，查看 53 个版本的官方报价依据，按任务量试算成本，追踪 API 迁移及权重开放状态。&lt;/p&gt;&lt;p&gt;本次更新：模型目录增至 71 个代表版本，加入 GPT-6.3 Astra 和已开放权重的 DeepSeek V4.1 Flash-1214，记录 Argon 旧标识在 12 月 15 日转向 Carbon。&lt;/p&gt;</description>
+</item>
+<item>
+<title>大模型训练交互图谱：炼成：模型能力如何形成</title>
+<link>https://zhangmin.name/panoramas/llm-training-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/llm-training-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>模型与训练</category>
+<description>&lt;p&gt;沿训练流程理解数据、模型与训练阶段之间的关系，探索大模型训练的关键环节。&lt;/p&gt;&lt;p&gt;本次更新：强化学习节点补入 MiniMax M4 的两个后训练阶段。读者可以对照领域专家如何形成、学生如何获得逐步监督，以及合并后应回测哪些能力。&lt;/p&gt;</description>
+</item>
+<item>
+<title>AI 评测行业全景：评测生态、方法与参与者</title>
+<link>https://zhangmin.name/panoramas/ai-evaluation-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/ai-evaluation-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>评测与可靠性</category>
+<description>&lt;p&gt;从六条赛道进入 18 个细分方向，比较 42 个基准、框架和平台，查看任务、指标、适用场景与原始出处。&lt;/p&gt;&lt;p&gt;本次更新：在视频理解方向加入 LiveAV-Bench，补上实时视频、插话和响应速度的评测方法与适用场景。&lt;/p&gt;</description>
+</item>
+<item>
+<title>Managed Agent 全景图：从任务编排到生产运行</title>
+<link>https://zhangmin.name/panoramas/managed-agent-atlas/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/managed-agent-atlas/#2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+<category>Agent 与搜索</category>
+<description>&lt;p&gt;对照托管智能体平台、运行架构和上线实践，并在案例中演练失败恢复与人工审批。&lt;/p&gt;&lt;p&gt;本次更新：补入 AgentCore Runtime V2 在 PUBLIC 网络挂载 EFS、S3 Files 的正式可用状态及 Gateway 搜索新增地区，同时说明 Claude 受限沙箱的跨组织凭据限制。&lt;/p&gt;</description>
+</item>
+<item>
+<title>PStack 与 AI 编程工作流全景图：把任务交给 AI，怎样才算做完？</title>
+<link>https://zhangmin.name/panoramas/pstack/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/pstack/#2026-12-10</guid>
+<pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+<category>Agent 与搜索</category>
+<description>&lt;p&gt;用 8 个任务练习从复现到验收，切换三种编程工具的提示词，比较 PStack、gstack、Superpowers、OpenSpec、Spec Kit 和 BMad Method。&lt;/p&gt;&lt;p&gt;本次更新：核对 v0.15.51 的安装与更新步骤。用跨页的 21 笔订单和无权账号验证 CSV 导出。&lt;/p&gt;</description>
+</item>
+<item>
+<title>1–3岁宝宝律动舞：跟着动画和鼓点，和宝宝一起跳舞</title>
+<link>https://zhangmin.name/panoramas/toddler-dance/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/toddler-dance/#2026-12-10</guid>
+<pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+<category>生活与成长</category>
+<description>&lt;p&gt;按年龄挑选 23 支亲子律动舞。看慢动作学姿势，跟着伴奏唱四句口令，再按热身、跳舞、收尾的顺序练一组，记下宝宝学会的舞。&lt;/p&gt;&lt;p&gt;本次更新：按三段年龄补充替代动作，孩子可以坐着拍膝、原地屈膝，或把两步口令分开练。&lt;/p&gt;</description>
+</item>
+<item>
+<title>《沟通的原则》交互全景图：从四条原则走进日常对话</title>
+<link>https://zhangmin.name/panoramas/communication-principles/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/communication-principles/#2026-12-10</guid>
+<pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+<category>生活与成长</category>
+<description>&lt;p&gt;对读熊浩的听书与电子书，探索四项沟通原则、作者报告的 TKI 样本和五种冲突应对方式，在五段日常对话中比较十五种回应。&lt;/p&gt;&lt;p&gt;本次更新：新增“接送变动”练习，比较三种回应，练习问清到场时间和备用安排。&lt;/p&gt;</description>
+</item>
+<item>
+<title>高官任职变动追踪：人物关系图、岗位交接与历史快照</title>
+<link>https://zhangmin.name/panoramas/official-tenures/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/official-tenures/#2026-12-10</guid>
+<pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+<category>公共治理</category>
+<description>&lt;p&gt;从人物、中央机构、部委或省市进入任职关系图，按年份或日期比较职务、任期和交集。可查 1990 年以来的岗位交接、机构沿革与快照，含 2026 年 12 月 7 日公布的上海市委书记调整。&lt;/p&gt;&lt;p&gt;本次更新：补入张国清兼任上海市委书记，按公告划定前任交接范围，区分自然资源部党组书记调整与部长任免。&lt;/p&gt;</description>
+</item>
+<item>
+<title>AI Infra 交互读本：《深入理解 AI Infra》十二章交互阅读版</title>
+<link>https://zhangmin.name/panoramas/ai-infra-book/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/ai-infra-book/#2026-12-10</guid>
+<pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+<category>行业与基础设施</category>
+<description>&lt;p&gt;阅读李博杰 2026 年 12 月 4 日版《深入理解 AI Infra》的前言与十二章，检索正文、做自测，试算前缀共享能节省多少显存，以及推理和通信开销。&lt;/p&gt;&lt;p&gt;本次更新：根据第 8 章新增共同前缀滑杆，按 16 个 token 一块试算多请求共享 KV 缓存能节省多少显存。&lt;/p&gt;</description>
+</item>
+<item>
+<title>Mac mini 使用场景全景图：从桌面办公到家庭服务器</title>
+<link>https://zhangmin.name/panoramas/mac-mini-use-cases/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/mac-mini-use-cases/#2026-12-10</guid>
+<pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+<category>硬件与桌面</category>
+<description>&lt;p&gt;从六个使用场景中挑选你想完成的任务，通过十二个案例了解 Mac mini 需要搭配哪些设备和软件、怎样操作、最后能得到什么。&lt;/p&gt;&lt;p&gt;本次更新：补充 M6 和 M5 Pro 三屏接线示例，比较第三台屏幕的分辨率、刷新率和端口限制。&lt;/p&gt;</description>
+</item>
+<item>
+<title>成长花园：1—7 岁女孩成长全景</title>
+<link>https://zhangmin.name/panoramas/girl-growth-1-7/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/girl-growth-1-7/#2026-12-10</guid>
+<pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+<category>生活与成长</category>
+<description>&lt;p&gt;按 84 个月龄节点，展开发展观察、亲子话术与活动建议，在日常陪伴中读懂成长。&lt;/p&gt;&lt;p&gt;本次更新：增加七个分龄家庭观察示例，介绍就诊前怎样记录孩子自己做了什么、哪里需要提示。&lt;/p&gt;</description>
+</item>
+<item>
+<title>评测探索局：从度量衡到 AI 智能体的知识远征</title>
+<link>https://zhangmin.name/panoramas/eval-quest/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/eval-quest/#2026-12-10</guid>
+<pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+<category>评测与可靠性</category>
+<description>&lt;p&gt;在 12 关知识地图中探索评测，完成 24 道情境挑战，动手做 4 个实验，再回到完整书稿与证据。&lt;/p&gt;&lt;p&gt;本次更新：实验 03 新增一道评分练习，区分 125 个有效分数与 125 次任务成功，试算缺分时分母怎么选。&lt;/p&gt;</description>
+</item>
+</channel>
+</rss>

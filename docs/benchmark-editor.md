@@ -146,7 +146,7 @@ node scripts/benchmark-feed.mjs
 node scripts/benchmark-feed.mjs --check
 ```
 
-生成目标为 `public/benchmark-explorer/updates.xml`。`--check` 仅比较内容，缺失或过期时以非零状态退出。生成器只读取公开 records 中有日期和出处的事件，不把首次发布、网站巡检或数据抓取时间充作实质变更。
+生成目标为 `public/benchmark-explorer/updates.xml`。`--check` 仅比较内容，缺失或过期时以非零状态退出。生成器只读取公开 records 中有日期和出处的事件，不把首次发布、网站巡检或数据抓取时间充作实质变更。订阅文件只保留按日期排序的最近 50 条（`FEED_LIMIT`），完整历史仍在各条目的详情中。
 
 | RSS category | 收录依据 |
 | --- | --- |

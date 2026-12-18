@@ -3,7 +3,7 @@ import { mkdir,readFile,writeFile,cp,rm } from 'node:fs/promises';
 import path from 'node:path';
 const out='cloud-dist';
 await rm(out,{recursive:true,force:true});await mkdir(out+'/data',{recursive:true});
-for(const file of ['index.html','styles.css','favicon.svg','favicon.ico','favicon-32.png','apple-touch-icon.png'])await cp('public/'+file,out+'/'+file);
+for(const file of ['index.html','styles.css','favicon.svg','favicon.ico','favicon-32.png','apple-touch-icon.png','robots.txt','sitemap.xml'])await cp('public/'+file,out+'/'+file);
 await cp('data/demo.json',out+'/data/demo.json');
 const shim=path.resolve('cloud/browser-shims.mjs');
 const options={bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,legalComments:'eof',plugins:[{name:'browser-node-adapter',setup(b){b.onResolve({filter:/^node:(crypto|perf_hooks|timers\/promises)$/},()=>({path:shim}));}}]};

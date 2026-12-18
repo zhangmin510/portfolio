@@ -9,8 +9,13 @@ describe('panorama collection', () => {
   it('matches page dates in the sitemap and renders each supplied update summary', () => {
     const gallery = read('../public/panoramas/index.html')
     const sitemap = read('../public/sitemap.xml')
-    for (const { slug, updatedAt, updateSummary } of manifest.pages) {
-      expect(sitemap, slug).toContain(`/panoramas/${slug}/</loc><lastmod>${updatedAt}</lastmod>`)
+    for (const { slug, updatedAt, updateSummary, noindex } of manifest.pages) {
+      if (noindex) {
+        expect(sitemap, slug).not.toContain(`/panoramas/${slug}/`)
+        expect(published(slug), slug).toContain('<meta name="robots" content="noindex, follow">')
+      } else {
+        expect(sitemap, slug).toContain(`/panoramas/${slug}/</loc><lastmod>${updatedAt}</lastmod>`)
+      }
       if (updateSummary) {
         const card = gallery.split(`class="card" href="/panoramas/${slug}/"`)[1].split('</a>')[0]
         expect(card, slug).toContain(`datetime="${updatedAt}"`)

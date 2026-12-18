@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { documentTitle, escapeMarkup, panoramaHeadTags, replaced, restoreReplacements, titleText, withoutRemoteFonts } from '../panorama-seo.mjs'
 export const sites = JSON.parse(readFileSync(new URL('../../src/data/sites.json', import.meta.url), 'utf8'))
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 export const css = `
@@ -17,8 +18,10 @@ export const css = `
 @media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
 @media print{.portfolio-navigation{display:none}}
 `
+const generated = block => block ? `<!-- portfolio-nav:start -->${block}<!-- portfolio-nav:end -->` : ''
+// Removes everything the generators add and restores markup they replaced.
 export function stripNavigation(html) {
- return html.replace(/<!-- portfolio-nav:start -->[\s\S]*?<!-- portfolio-nav:end -->/g, '')
+ return restoreReplacements(html.replace(/<!-- portfolio-nav:start -->[\s\S]*?<!-- portfolio-nav:end -->/g, ''))
 }
 export function navigation({slug, title, panorama=false, placement='header', related=[]}) {
  const link = s => `<a href="${escapeHtml(s.href)}">${escapeHtml(s.name || s.title)}</a>`
@@ -27,8 +30,28 @@ export function navigation({slug, title, panorama=false, placement='header', rel
  const recommended = related.length ? related : selected.map(id=>others.find(s=>s.slug===id)).filter(Boolean)
  return `<nav class="portfolio-navigation" data-placement="${placement}" aria-label="个人网站导航">${title ? `<span class="portfolio-title">${escapeHtml(title)}</span>` : ''}<a href="https://zhangmin.name/">← 个人主页</a>${panorama ? '<a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a>' : ''}<details><summary>更多作品</summary><div>${recommended.length ? '<strong>继续探索</strong>'+recommended.map(link).join('') : ''}<strong>其他网站</strong>${others.filter(s=>!recommended.some(r=>r.href===s.href)).map(link).join('')}</div></details></nav>`
 }
+// Title, description, canonical, sharing tags and structured data go right after
+// the title so crawlers that read only the start of a large page still see them.
+export function withPanoramaHead(html, page) {
+ const headEnd=html.search(/<\/head\s*>/i)
+ if(headEnd<0)return html
+ const head=html.slice(0,headEnd)
+ const source=/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(head)
+ const title=documentTitle(source?.[1]??'',page)
+ const titleTag=`<title>${escapeMarkup(title)}</title>`
+ const tags=panoramaHeadTags(page,head)
+ if(source){
+  const end=source.index+source[0].length
+  const current=titleText(source[1])===title?source[0]:replaced(source[0],titleTag)
+  return html.slice(0,source.index)+current+generated(tags)+html.slice(end)
+ }
+ const open=/<head\b[^>]*>/i.exec(head)
+ if(!open)return html
+ const at=open.index+open[0].length
+ return html.slice(0,at)+generated(titleTag+tags)+html.slice(at)
+}
 export function decoratePanorama(html, page, pages) {
- html=stripNavigation(html)
+ html=withPanoramaHead(withoutRemoteFonts(stripNavigation(html)),page)
  const related=pages.filter(p=>p.slug!==page.slug && p.category===page.category).slice(0,3).map(p=>({...p,href:`https://zhangmin.name/panoramas/${p.slug}/`}))
  const offsets = `
 body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}

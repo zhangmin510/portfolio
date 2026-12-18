@@ -666,6 +666,7 @@
         "技术节点"
       ],
       "source": "../html/search-technology.html",
+      "noindex": true,
       "updatedAt": "2026-12-18",
       "sourceSha256": "80269f15decf602376cd4e2378a97f94b745d7014605e989013a30d7835ea813",
       "updateSummary": "新增检索效用作偏好信号，比较两个小型模型在词元 F1 与语义正确率上的差异。"
@@ -682,6 +683,7 @@
         "交互图谱"
       ],
       "source": "../html/search-evaluation.html",
+      "noindex": true,
       "updatedAt": "2026-12-18",
       "sourceSha256": "cfbf2f709671f909388aff5ee3eb37c104c40e100497cb86c82d709de6952f4b",
       "updateSummary": "新增EnterpriseSaga 企业搜索，在 12 套企业系统与 966 道题中，观察扩大背景语料如何影响跨系统证据检索。"

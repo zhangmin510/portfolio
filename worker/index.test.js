@@ -69,6 +69,14 @@ describe('interactive page security and caching', () => {
     expect(policy).toContain("script-src 'self' 'sha256-8iPrnL1HtvOVDORGiNQc088Iy+1aWieqYp7xIQtbeBQ='")
     expect(policy).not.toContain("script-src 'self' 'unsafe-inline'")
   })
+
+  it('keeps reader chapter fragments out of search results but not their book page', async () => {
+    const env = { ASSETS: { fetch: async () => new Response('<p>chapter</p>', { headers: { 'Content-Type': 'text/html' } }) } }
+    const chapter = await worker.fetch(new Request('https://zhangmin.name/panoramas/ai-infra-book/chapters/3.html'), env)
+    expect(chapter.headers.get('X-Robots-Tag')).toBe('noindex')
+    const book = await worker.fetch(new Request('https://zhangmin.name/panoramas/ai-infra-book/'), env)
+    expect(book.headers.has('X-Robots-Tag')).toBe(false)
+  })
 })
 
 const bytes = new TextEncoder().encode('0123456789')

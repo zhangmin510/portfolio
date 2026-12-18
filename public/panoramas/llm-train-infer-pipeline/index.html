@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>大模型训练推理全流程</title>
+<!-- portfolio-replace:PHRpdGxlPuWkp+aooeWei+iuree7g+aOqOeQhuWFqOa1geeoizwvdGl0bGU+ --><title>大模型训练与推理全流程：每个环节卡在算力、显存还是带宽？</title><!-- portfolio-replace:end --><!-- portfolio-nav:start --><meta name="robots" content="max-image-preview:large">
+<meta name="description" content="沿 11 个环节查看 2026 年的创新和瓶颈，用三个估算器核对训练时长、decode 屋顶线和 KV 显存，对照中美模型、芯片与约束。">
+<link rel="canonical" href="https://zhangmin.name/panoramas/llm-train-infer-pipeline/">
+<link rel="alternate" type="application/rss+xml" title="全景图更新 · ZhangMin.name" href="https://zhangmin.name/panoramas/feed.xml">
+<meta property="og:type" content="article">
+<meta property="article:modified_time" content="2026-12-18">
+<meta property="og:site_name" content="ZhangMin.name">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="大模型训练与推理全流程：每个环节卡在算力、显存还是带宽？">
+<meta property="og:description" content="沿 11 个环节查看 2026 年的创新和瓶颈，用三个估算器核对训练时长、decode 屋顶线和 KV 显存，对照中美模型、芯片与约束。">
+<meta property="og:url" content="https://zhangmin.name/panoramas/llm-train-infer-pipeline/">
+<meta property="og:image" content="https://zhangmin.name/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="大模型训练与推理全流程：每个环节卡在算力、显存还是带宽？">
+<meta name="twitter:description" content="沿 11 个环节查看 2026 年的创新和瓶颈，用三个估算器核对训练时长、decode 屋顶线和 KV 显存，对照中美模型、芯片与约束。">
+<meta name="twitter:image" content="https://zhangmin.name/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/","url":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/","name":"大模型训练与推理全流程：每个环节卡在算力、显存还是带宽？","description":"沿 11 个环节查看 2026 年的创新和瓶颈，用三个估算器核对训练时长、decode 屋顶线和 KV 显存，对照中美模型、芯片与约束。","inLanguage":"zh-CN","dateModified":"2026-12-18","keywords":"预训练, 强化学习, Prefill, Decode, KV cache, HBM, Rubin, 昇腾, 中美对比","primaryImageOfPage":{"@type":"ImageObject","url":"https://zhangmin.name/og.jpg","width":1200,"height":630},"isPartOf":{"@type":"CollectionPage","@id":"https://zhangmin.name/panoramas/","name":"全景图","url":"https://zhangmin.name/panoramas/"},"breadcrumb":{"@id":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ZhangMin.name","item":"https://zhangmin.name/"},{"@type":"ListItem","position":2,"name":"全景图","item":"https://zhangmin.name/panoramas/"},{"@type":"ListItem","position":3,"name":"大模型训练与推理全流程","item":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/"}]}]}</script><!-- portfolio-nav:end -->
 <meta name="claude:search" content="一页交互式讲解：2026 年末大模型从数据、预训练、强化学习到 prefill、decode、KV 缓存与服务编排的全流程。点击路线图上的站点查看每个环节受算力、显存容量、显存带宽、互联等哪类限制，以及 2026 年的创新与进展；附瓶颈热力图、训练时长 / decode 屋顶线 / KV 缓存三个估算器、中美模型与芯片对照、时间线和来源。外观像一张测绘地图，品红路线串起各环节。">
 <style>
 :root{color-scheme:light dark;

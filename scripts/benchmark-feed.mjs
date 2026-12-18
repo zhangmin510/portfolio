@@ -24,6 +24,8 @@ const xml = (value) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&apos;')
+// Readers poll the whole file, so the feed carries only the latest events.
+export const FEED_LIMIT = 50
 const guid = (parts) => 'be-' + createHash('sha256').update(JSON.stringify(parts)).digest('hex')
 const compare = (a, b) => (a < b ? -1 : a > b ? 1 : 0)
 
@@ -110,15 +112,18 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     throw Error('Usage: node scripts/benchmark-feed.mjs [--check]')
   }
   const entries = events(records)
-  const content = render(entries)
+  const published = entries.slice(0, FEED_LIMIT)
+  const content = render(published)
   if (args[0] === '--check') {
     if (readFileSync(file, 'utf8') !== content)
       throw Error('RSS 需要更新。请执行 node scripts/benchmark-feed.mjs')
   } else writeFileSync(file, content)
   console.log(
     args.length ? 'Checked' : 'Generated',
+    published.length,
+    'of',
     entries.length,
     'events',
-    Object.fromEntries(Object.keys(categories).map((k) => [k, entries.filter((e) => e.kind === k).length])),
+    Object.fromEntries(Object.keys(categories).map((k) => [k, published.filter((e) => e.kind === k).length])),
   )
 }

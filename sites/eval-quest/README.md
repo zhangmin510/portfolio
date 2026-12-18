@@ -31,7 +31,7 @@ npx wrangler deploy --dry-run
 
 `npm run build` 自动重建此页面。修改本目录后，先构建，再同步目录清单与校验值，一起提交源码、清单和发布快照。构建只读取本仓库，不依赖 Obsidian、私人笔记目录、临时文件或外部模型/API。其他全景图按原有快照机制管理。
 
-主页入口维护于 `src/data/portfolio.ts` 的 `WEBSITES`，知识地图条目维护于 `scripts/panoramas.json`，搜索引擎入口维护于 `public/sitemap.xml`。
+主页入口维护于 `src/data/portfolio.ts` 的 `WEBSITES`，知识地图条目维护于 `scripts/panoramas.json`，sitemap、RSS 与 llms.txt 由 `scripts/sync-panoramas.mjs` 按清单生成。
 
 ## 内容与隐私边界
 

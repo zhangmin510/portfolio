@@ -153,6 +153,10 @@ const worker = {
     Object.entries(SECURITY_HEADERS).forEach(([name, value]) => {
       headers.set(name, value)
     })
+    // Reader chapters are fragments loaded into their book page, not pages of their own.
+    if (/^\/panoramas\/[^/]+\/chapters\//.test(url.pathname)) {
+      headers.set('X-Robots-Tag', 'noindex')
+    }
     if (
       url.pathname.startsWith('/panoramas/') &&
       (response.status === 304 ||

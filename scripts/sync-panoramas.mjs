@@ -1,7 +1,9 @@
 import { decoratePanorama, stripNavigation, navigation, css } from './navigation/render.mjs'
+import { COLLECTION_URL, SITE_URL, directoryHeadTags, isIndexable, llmsText, panoramaFeed, panoramaUrl, sitemapXml } from './panorama-seo.mjs'
 import { restoreReaderAssets, splitReaderAssets } from './reader-assets.mjs'
 import { equitySnapshot } from '../sites/ai-equity-atlas/build.mjs'
 import { fedAtlasSnapshot } from '../sites/fed-rate-cycles/build.mjs'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -29,6 +31,9 @@ for (const page of manifest.pages) {
   }
   if (!page.title || !page.description || !page.category || !page.source) {
     throw new Error(`Incomplete panorama entry: ${page.slug}`)
+  }
+  if (page.noindex !== undefined && typeof page.noindex !== 'boolean') {
+    throw new Error(`noindex must be true or false: ${page.slug}`)
   }
   slugs.add(page.slug)
 }
@@ -173,13 +178,7 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>全景图 · ZhangMin.name</title>
-  <meta name="description" content="张敏的交互式全景图合集：大模型、训练、Agent、联网搜索、AI 评测、算力、产业与成长观察。">
-  <link rel="canonical" href="https://zhangmin.name/panoramas/">
-  <link rel="icon" href="/favicon-32.png" type="image/png">
-  <meta property="og:title" content="全景图 · ZhangMin.name">
-  <meta property="og:description" content="${manifest.pages.length} 张交互式全景图，把知识展开来看。">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://zhangmin.name/panoramas/">
+${directoryHeadTags(manifest)}
   <style>
 ${css}
     :root{color-scheme:dark;--bg:#0d1117;--surface:#141b23;--text:#e4eaf1;--muted:#97a7b8;--line:#283441;--mint:#81d5b8;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
@@ -232,10 +231,45 @@ ${css}
 `
 
 await saveOrCheck(path.join(outputDir, 'index.html'), html)
+await saveOrCheck(path.join(outputDir, 'feed.xml'), panoramaFeed(manifest))
+
+// The latest commit that touched a page's sources dates it; uncommitted edits date it today.
+const today = () => {
+  const now = new Date()
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-')
+}
+function lastChanged(paths) {
+  const git = (args) => execFileSync('git', args, { cwd: projectDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  try {
+    if (git(['status', '--porcelain', '--', ...paths])) return today()
+    const date = git(['log', '-1', '--format=%cs', '--', ...paths])
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null
+  } catch {
+    return null
+  }
+}
+const latest = (...dates) => dates.filter(Boolean).sort().at(-1) ?? null
+// Standalone pages outside the panorama manifest, with the sources each is built from.
+const standalonePages = [
+  ['benchmark-explorer/', ['public/benchmark-explorer']],
+  ['benchmark-explorer/help.html', ['public/benchmark-explorer/help.html']],
+  ['china-civ/', ['sites/china-civ']],
+  ['china-civ/cities/', ['sites/china-civ/cities']],
+  ['cube-guide/', ['public/cube-guide']],
+  ['keyword-film/', ['public/keyword-film']],
+]
+await saveOrCheck(path.join(projectDir, 'public/sitemap.xml'), sitemapXml([
+  { loc: `${SITE_URL}/`, lastmod: latest(manifest.updatedAt, lastChanged(['index.html', 'src'])) },
+  { loc: COLLECTION_URL, lastmod: manifest.updatedAt },
+  ...manifest.pages.filter(isIndexable).map((page) => ({ loc: panoramaUrl(page.slug), lastmod: page.updatedAt })),
+  ...standalonePages.map(([pathname, sources]) => ({ loc: `${SITE_URL}/${pathname}`, lastmod: lastChanged(sources) })),
+]))
+const llmsPath = path.join(projectDir, 'public/llms.txt')
+await saveOrCheck(llmsPath, llmsText(await readFile(llmsPath, 'utf8'), manifest))
 if (!check) await saveOrCheck(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`)
 if (errors.length) {
   console.error(errors.join('\n'))
   process.exitCode = 1
 } else {
-  console.log(`${check ? 'Verified' : 'Synced'} ${manifest.pages.length} panoramas, ${manifest.vendors.length} pinned vendors, and directory index${restored ? ` (${restored} sources restored from published snapshots)` : ''}.`)
+  console.log(`${check ? 'Verified' : 'Synced'} ${manifest.pages.length} panoramas, ${manifest.vendors.length} pinned vendors, directory index, feed, sitemap and llms.txt${restored ? ` (${restored} sources restored from published snapshots)` : ''}.`)
 }

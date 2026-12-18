@@ -29,8 +29,10 @@ describe('Eval Quest public edition', () => {
     expect(/obsidian:\/\/|file:\/\/|\/Users\/|publish: false/.test(html)).toBe(false)
     expect(/<script[^>]+src="https?:/.test(html)).toBe(false)
     expect(/<link[^>]+(?:stylesheet|preconnect)[^>]*https?:|<link[^>]+https?:[^>]*(?:stylesheet|preconnect)/.test(html)).toBe(false)
-    for (const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
-      expect(() => new Script(match[1])).not.toThrow()
+    for (const [, attributes = '', content] of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+      // Structured data is a JSON block, not a script the browser runs.
+      if (/\btype="application\/ld\+json"/.test(attributes)) expect(() => JSON.parse(content)).not.toThrow()
+      else expect(() => new Script(content)).not.toThrow()
     }
   })
 

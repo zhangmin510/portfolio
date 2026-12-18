@@ -209,11 +209,13 @@ npx vercel --prod
 ```text
 public/panoramas/
   index.html                 # 可搜索、可筛选的目录页
+  feed.xml                   # 按更新日生成的全景图 RSS
   <主题>/index.html          # 各主题的发布快照
   vendor/                    # 固定版本的 Chart.js 与 html-to-image
 public/cube-guide/           # 二阶魔方交互教程与高清图解
 scripts/panoramas.json       # 标题、分类、原始文件映射与校验值
-scripts/sync-panoramas.mjs    # 同步原始页面、生成目录并校验快照
+scripts/sync-panoramas.mjs    # 同步原始页面、生成目录、sitemap、RSS 与 llms.txt 并校验快照
+scripts/panorama-seo.mjs      # 全景图的标题、canonical、分享卡片与结构化数据
 sites/eval-quest/            # 评测探索局的便携源码、内容快照与构建脚本
 src/data/portfolio.ts        # 个人资料、能力方向与项目
 src/commands/index.ts        # 终端命令注册
@@ -228,7 +230,7 @@ worker/index.js              # Cloudflare 安全头、缓存与 404
 新克隆的仓库无需相邻的原始文件目录，也无需先运行同步命令，就能构建完整站点。
 
 高官任职变动追踪、DeepSeek Harness、大模型评测图鉴、Mac mini、GTA、RSI 与 Managed Agent 全景图的源码维护在 `src/panoramas/`，与发布快照一起保留在仓库中。
-AI Infra 交互读本的[完整 HTML](src/panoramas/ai-infra-book.html) 可直接离线打开。同步脚本将前言、十二章原文及搜索索引拆到 `public/panoramas/ai-infra-book/chapters/`，在线阅读时按需加载。
+AI Infra 交互读本的[完整 HTML](src/panoramas/ai-infra-book.html) 可直接离线打开。同步脚本将前言、十二章原文及搜索索引拆到 `public/panoramas/ai-infra-book/chapters/`，在线阅读时按需加载。Worker 给这些章节片段加 `X-Robots-Tag: noindex`，它们只在读本页面里显示，不单独进入搜索结果。
 RSI 的“逐轮案例”包含 Self-Refine、STaR、DGM、STOP 四组教学轨迹，支持阶段回放、自动播放、冻结改进器对照与轮次深链接；DGM 工具样例在浏览器内执行验证。
 
 需要更新内容时，可编辑清单映射的原始页面：它们默认位于仓库旁的
@@ -243,10 +245,21 @@ npm run check
 
 同步命令生成目录与页面快照，并校验固定版本脚本。缺少原始目录时，会从已提交的
 发布快照恢复内容并验证来源校验值；因此独立克隆中仍可更新目录信息或运行检查。
+
+同步时还会按清单处理搜索与分享信息：
+- 每张图补上缺少的 description、canonical、Open Graph、Twitter 卡片和结构化数据，页面自己写的标签保留不动；
+  没有分享图的页面使用 `/og.jpg`。
+- 标题不超过约 10 个字时改为「标题：副标题」，放得下时加上「· ZhangMin.name」。
+- 删除 Google Fonts 链接；各页字体设置都以系统字体兜底。
+- 生成 `public/sitemap.xml`、`public/panoramas/feed.xml`，以及 `public/llms.txt` 末尾的 `## Panoramas` 一节（这一节以上仍手工维护）。
+
+这些改动都写在可还原的标记里，恢复快照时一并去掉。清单条目设置 `"noindex": true` 后，页面仍留在目录中，
+但不进入 sitemap、RSS、llms.txt 和首页的最新列表。sitemap 里其他页面的更新日取自 git 中最近一次相关提交；
+相关文件有未提交改动时取当天。
 确认结果后，将清单、同步脚本与发布快照一起提交，再按上述部署流程发布。
 
-Cloudflare Worker 为全景图 HTML 配置专用 CSP，支持页面内联交互、Google 字体
-与搜索图谱的内嵌页面。Chart.js 和 html-to-image 从本站的 `vendor/` 目录加载。
+Cloudflare Worker 为全景图 HTML 配置专用 CSP，支持页面内联交互与搜索图谱的内嵌页面。
+发布快照不再加载 Google 字体。Chart.js 和 html-to-image 从本站的 `vendor/` 目录加载。
 
 ### 评测探索局
 
