@@ -1857,7 +1857,7 @@ details.guide {
   border-color: #ffceb9;
 }
 
-/* The controls stay disabled until the catalog and its evidence have loaded. */
+/* The small startup script enables typing while the evidence loads. */
 #submit:disabled {
   background: #f6d8c9;
   color: #86553f;
@@ -1872,7 +1872,7 @@ details.guide {
   }
 }
 @media (min-width: 601px) {
-  #submit:disabled::after {
+  #submit:not(:has(svg))::after {
     content: '';
     width: 17px;
   }

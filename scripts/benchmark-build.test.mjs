@@ -52,6 +52,10 @@ describe('published assets', () => {
       expect(app).toMatch(new RegExp('export\\s*\\{[^}]*\\b' + name + '\\b'))
     expect(entry.length).toBeLessThan(6000)
     expect(await page('index.html')).toContain('rel="modulepreload"')
+    expect(await page('index.html')).toContain(
+      '<script type="module" fetchpriority="high" src="../assets/benchmark-explorer/start-',
+    )
+    expect(await page('help.html')).toContain('<script type="module" src="../assets/benchmark-explorer/help-')
   })
   it('keeps original module paths and published evidence bytes intact', async () => {
     const files = await readdir(source)

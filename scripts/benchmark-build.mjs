@@ -90,8 +90,10 @@ export async function buildCatalog(destination) {
     const html = original
       .replace(/^ *<link rel="modulepreload".*\n/gm, '')
       .replace(
-        /^ *<script type="module" src="[^"]+"><\/script>$/m,
-        [...preload, '    <script type="module" src="' + relative(main.fileName) + '"></script>'].join('\n'),
+        /^ *<script type="module"( fetchpriority="high")? src="[^"]+"><\/script>$/m,
+        [...preload, '    <script type="module"$1 src="' + relative(main.fileName) + '"></script>'].join(
+          '\n',
+        ),
       )
       .replace(/href="\.\/(?:style|help)\.css[^"]*"/, 'href="' + css + '"')
       .replaceAll('./logo.svg', logo)

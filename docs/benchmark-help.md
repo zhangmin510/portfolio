@@ -20,6 +20,8 @@
 
 先写清手上有什么、希望系统交付什么。已有一批候选段落，想比较排序器，试搜“中文离线重排”。打开 T2Reranking，确认能准备候选和相关性标注。
 
+提示“可先输入”时就能打字，目录加载后会自动搜索。如果加载失败，点击“重新加载”可保留已输入的查询、筛选和对比清单。分享前请检查链接中的查询内容，避免写入敏感信息。
+
 如果只有搜索词和前十个网址，请先标注每个结果与查询的相关程度。点击“改看固定语料重排”会换用基准自己的候选与标注，保留原句和其他条件。点击“返回原需求”可重新查看缺少的条件。
 
 也可以直接说“我想看 AI 能不能修复已有仓库里的 bug”。查看仓库快照、问题描述、补丁和回归测试，确认运行环境。单个函数的补全成绩无法说明能否修好整个项目。
@@ -219,6 +221,8 @@ Start from a task and find a benchmark you can use.
 ## Make your first selection
 
 Start with your inputs and desired output. If you already have candidate passages, try “Offline Chinese reranking”. Open T2Reranking and confirm you can supply candidates and relevance labels.
+
+When you see “You can type now”, enter your query. Search starts when the catalog loads. If the download fails, select Reload to keep your query, filters and comparison list. The link includes your search text. Check it for sensitive information before sharing.
 
 If you only have queries and the top ten links, label each result for relevance first. “Try fixed-corpus reranking” uses the benchmark’s own labeled candidates and keeps your query and other filters. Choose “Back to original request” to review what is missing.
 

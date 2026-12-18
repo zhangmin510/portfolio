@@ -57,7 +57,7 @@ import {
   unique,
   results,
   normal,
-} from './catalog.js?v=1218r2'
+} from './catalog.js?v=1218r3'
 import {
   inspectionKinds,
   conditionLabels,
@@ -629,7 +629,7 @@ function header() {
       .map((code) => btn('country', code, val('country', code) + t('专题', '') + icon('right', 12)))
       .join('') +
     '</div>'
-  if (input.value !== q) input.value = q
+  if (!input.dataset.composing && input.value !== q) input.value = q
   input.placeholder = t(
     '描述你想评测的任务，或搜索基准、机构、模型…',
     'Describe a task, or search benchmarks, labs and models…',
@@ -1978,22 +1978,18 @@ function query(value) {
 }
 $('#search').onsubmit = (e) => {
   e.preventDefault()
+  if (input.dataset.composing) return
   if (input.value !== q) query(input.value)
   push()
   render()
   $('#catalog').scrollIntoView({ block: 'nearest' })
 }
 input.oninput = (e) => {
-  if (!e.isComposing) {
+  if (!e.isComposing && !input.dataset.composing) {
     query(input.value)
     push(true)
     render()
   }
-}
-input.oncompositionend = () => {
-  query(input.value)
-  push(true)
-  render()
 }
 document.addEventListener('submit', (e) => {
   if (e.target.matches('form.workload')) {
@@ -2391,4 +2387,13 @@ document.addEventListener('keydown', (e) => {
   }
 })
 read()
+// The app may finish loading during IME composition. Don't let the
+// initial render or an old detail dialog take the cursor away.
+if (input.dataset.composing || input.dataset.draft) {
+  popup = detail = ''
+  if (input.dataset.draft && !input.dataset.composing) {
+    query(input.value)
+    delete input.dataset.draft
+  }
+}
 render()
