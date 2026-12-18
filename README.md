@@ -194,6 +194,21 @@ Custom Domain。域名已经由 Cloudflare 管理时，所需 DNS 记录和 HTTP
 如果 Cloudflare 中已经创建了其他名称的 Worker，请同步修改
 `wrangler.jsonc` 中的 `name`，再运行部署命令。
 
+#### 流量统计与搜索引擎
+
+主站和带 CSP 的子站已允许加载 `https://static.cloudflareinsights.com` 的统计脚本。统计结果回传到本站的
+`/cdn-cgi/rum`，`connect-src 'self'` 已经覆盖。
+
+1. 在 Cloudflare 控制台打开 **Web Analytics**，为 `zhangmin.name` 添加站点，选自动设置。
+   同一个站点也统计各子域名。
+2. 部署后检查页面里是否已注入脚本，输出大于 0 即可：
+   `curl -s https://zhangmin.name/ | grep -c beacon.min.js`。为 0 时改用手动片段，
+   把控制台给出的 token 加到页面里，并在 `connect-src` 中加入 `https://cloudflareinsights.com`。
+3. 在 Google Search Console 添加网域资源 `zhangmin.name`，按提示在 Cloudflare DNS 中添加 TXT 记录验证，
+   一次覆盖全部子域名；然后提交 `https://zhangmin.name/sitemap.xml` 和各子站的 sitemap。
+4. Bing Webmaster Tools 可直接从 Search Console 导入站点和 sitemap。
+5. 百度搜索资源平台需要逐个添加站点，用 CNAME 或文件验证，再提交 sitemap。
+
 ### Vercel（保留兼容）
 
 原有 `vercel.json` 仍然保留，因此项目也可以继续部署到 Vercel：

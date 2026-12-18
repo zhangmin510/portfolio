@@ -104,6 +104,23 @@ describe('static asset headers', () => {
   })
 })
 
+describe('Cloudflare Web Analytics', () => {
+  const directives = (policy) => Object.fromEntries(
+    policy.split(';').map((part) => part.trim().split(/\s+/)).map(([name, ...values]) => [name, values]),
+  )
+
+  it.each(['/', '/panoramas/eval-quest/', '/cube-guide/'])('lets %s load the beacon and report to this origin', async (pathname) => {
+    const policies = [
+      staticHeaders(pathname).get('Content-Security-Policy'),
+      (await workerHeaders(pathname, 'text/html')).get('Content-Security-Policy'),
+    ]
+    for (const policy of policies) {
+      expect(directives(policy)['script-src']).toContain('https://static.cloudflareinsights.com')
+      expect(directives(policy)['connect-src']).toContain("'self'")
+    }
+  })
+})
+
 describe('Worker routing on Cloudflare', () => {
   const runsWorker = (pathname) => assets.run_worker_first.some((rule) =>
     new RegExp(`^${rule.split('*').map(escape).join('.*')}$`).test(pathname))

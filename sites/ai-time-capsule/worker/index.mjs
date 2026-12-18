@@ -33,7 +33,7 @@ export default {
       const secured = new Response(response.body, response);
       secured.headers.set('X-Content-Type-Options', 'nosniff');
       secured.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-      secured.headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
+      secured.headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
       return secured;
     } catch (error) {
       console.error(JSON.stringify({ event: 'request_error', message: error instanceof Error ? error.message : 'unknown' }));
