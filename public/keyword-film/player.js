@@ -31,12 +31,15 @@
   };
   const cue = () => {
     if (!pending || video.readyState < HTMLMediaElement.HAVE_METADATA) return;
-    video.currentTime = Number(pending.chapter.dataset.time);
+    video.currentTime = pending.time;
     updateChapter();
     ready();
   };
   const choose = (chapter, play) => {
-    const current = { chapter };
+    // Each chapter opens on the preceding year's frame and dissolves for
+    // 0.65 s. A paused preview should show the new year and all three words.
+    // Explicit playback keeps the original start and its full transition.
+    const current = { chapter, time: Number(chapter.dataset.time) + (play ? 0 : 1.5) };
     pending = current;
     const year = yearOf(chapter);
     status.textContent = '正在准备 ' + year + ' 年的画面…';
@@ -61,6 +64,9 @@
 
   video.addEventListener('loadedmetadata', cue);
   video.addEventListener('timeupdate', updateChapter);
+  video.addEventListener('seeking', () => {
+    if (!pending) status.textContent = '';
+  });
   video.addEventListener('seeked', ready);
   video.addEventListener('canplay', ready);
   video.addEventListener('playing', () => { status.textContent = ''; });

@@ -45,7 +45,7 @@ describe('yearbook playback', () => {
     video.readyState = 1
     video.seeking = true
     emit(video, 'loadedmetadata')
-    expect(video.currentTime).toBe(23)
+    expect(video.currentTime).toBe(24.5)
     expect(chapters[0].getAttribute('aria-pressed')).toBe('true')
     video.readyState = 2
     emit(video, 'canplay')
@@ -56,6 +56,17 @@ describe('yearbook playback', () => {
     expect(video.play).not.toHaveBeenCalled()
     emit(video, 'playing')
     expect(status.textContent).toBe('')
+  })
+  it('shows a settled preview but plays the whole transition on an explicit chapter click', () => {
+    const { video, status, chapters } = setup(2024)
+    video.readyState = 2
+    emit(video, 'loadedmetadata')
+    expect(video.currentTime).toBe(24.5)
+    emit(video, 'seeking')
+    expect(status.textContent).toBe('')
+    emit(chapters[0], 'click')
+    expect(video.currentTime).toBe(23)
+    expect(video.play).toHaveBeenCalledOnce()
   })
   it('honors the last click if a visitor changes year before metadata loads', () => {
     const { video, chapters, location } = setup(2024)
