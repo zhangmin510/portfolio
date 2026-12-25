@@ -5,16 +5,24 @@ import { describe, expect, it, vi } from 'vitest'
 const player = readFileSync(new URL('../public/keyword-film/player.js', import.meta.url), 'utf8')
 const emit = (target, type) => target.dispatchEvent(new Event(type))
 
-function setup(year) {
+function setup(year, saveData = false) {
   class Video extends EventTarget {
     readyState = 0
     currentTime = 0
     paused = true
     play = vi.fn(async () => { this.paused = false })
+    load = vi.fn(() => { this.readyState = 0 })
     querySelector() { return null }
   }
   const video = new Video()
   const status = { textContent: '' }
+  const retry = Object.assign(new EventTarget(), { hidden: true })
+  let timeout
+  const expire = () => {
+    const callback = timeout
+    timeout = undefined
+    callback?.()
+  }
   const location = new URL('https://zhangmin.name/keyword-film/?year=' + year)
   const chapters = ['2024', '2025', '2026'].map((name, index) => {
     const attrs = new Map()
@@ -29,13 +37,16 @@ function setup(year) {
     HTMLVideoElement: Video,
     HTMLMediaElement: { HAVE_METADATA: 1, HAVE_CURRENT_DATA: 2 },
     URL, location, Image: class {},
+    navigator: { connection: { saveData } },
+    setTimeout: fn => { timeout = fn; return 1 },
+    clearTimeout: () => { timeout = undefined },
     history: { replaceState: (_, __, url) => { location.href = url.href } },
     document: {
-      getElementById: id => id === 'keyword-film' ? video : status,
+      getElementById: id => id === 'keyword-film' ? video : id === 'player-retry' ? retry : status,
       querySelectorAll: () => chapters,
     },
   })
-  return { video, status, chapters, location }
+  return { video, status, chapters, location, retry, expire }
 }
 
 describe('yearbook playback', () => {
@@ -91,6 +102,45 @@ describe('yearbook playback', () => {
     emit(video, 'error')
     video.readyState = 2
     emit(video, 'seeked')
-    expect(status.textContent).toContain('下载短片')
+    expect(status.textContent).toContain('下载原片')
+  })
+  it('retries a stalled preview once and keeps the requested year', () => {
+    const { video, status, expire, retry } = setup(2024)
+    expire()
+    expect(video.load).toHaveBeenCalledOnce()
+    expect(video.preload).toBe('auto')
+    expect(video.play).not.toHaveBeenCalled()
+    expire()
+    expect(video.load).toHaveBeenCalledOnce()
+    expect(retry.hidden).toBe(false)
+    emit(retry, 'click')
+    video.readyState = 2
+    emit(video, 'loadedmetadata')
+    expect(video.currentTime).toBe(24.5)
+    expect(video.play).toHaveBeenCalledOnce()
+    expect(retry.hidden).toBe(true)
+    expect(status.textContent).toBe('')
+  })
+  it('does not preload again on a data-saving connection or after a successful cue', () => {
+    const { video, expire, retry } = setup(2025, true)
+    expire()
+    expect(retry.hidden).toBe(false)
+    expect(video.load).not.toHaveBeenCalled()
+    video.readyState = 2
+    emit(video, 'loadedmetadata')
+    expire()
+    expect(retry.hidden).toBe(true)
+    expect(video.load).not.toHaveBeenCalled()
+  })
+  it('can recover a failed source without losing the chapter', () => {
+    const { video, retry } = setup(2026)
+    emit(video, 'error')
+    expect(retry.hidden).toBe(false)
+    emit(retry, 'click')
+    expect(video.load).toHaveBeenCalledOnce()
+    video.readyState = 2
+    emit(video, 'loadedmetadata')
+    expect(video.currentTime).toBe(36.5)
+    expect(video.play).toHaveBeenCalledOnce()
   })
 })

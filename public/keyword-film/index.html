@@ -38,12 +38,13 @@
             <h1 id="film-title">年岁有词<span class="title-dot">。</span></h1>
             <p class="lede">把年份里的几个词，慢慢连成生活。</p>
           </div>
-          <p class="film-meta"><span>一段温暖的年度回望</span><span>00:50 <i aria-hidden="true">·</i> 1920 × 1080</span></p>
+          <p class="film-meta"><span>一段温暖的年度回望</span><span>00:50 <i aria-hidden="true">·</i> 原片 1080p</span></p>
         </section>
 
         <figure class="film">
           <div class="screen">
             <video id="keyword-film" controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080" aria-label="年岁有词：2020 至 2026 年度关键词短片" aria-describedby="film-description">
+              <source src="keywords-2020-2026-mobile.mp4" type="video/mp4" media="(max-width: 680px)">
               <source src="keywords-2020-2026.mp4" type="video/mp4">
               <track kind="captions" src="captions.vtt" srclang="zh" label="中文">
               你的浏览器无法播放此视频。<a href="keywords-2020-2026.mp4" download>下载 MP4 后观看</a>。
@@ -51,10 +52,11 @@
           </div>
           <figcaption>
             <p id="film-description">六个年份，十八个关键词。<span>从「家」出发，走向新的可能。</span></p>
-            <a class="download" href="keywords-2020-2026.mp4" download="zhangmin-keywords-2020-2026.mp4">下载短片 <span aria-hidden="true">↓</span></a>
+            <a class="download" href="keywords-2020-2026.mp4" download="zhangmin-keywords-2020-2026.mp4">下载原片 <span aria-hidden="true">↓</span></a>
           </figcaption>
         </figure>
         <p id="player-status" class="player-status" role="status" aria-live="polite"></p>
+        <button type="button" id="player-retry" hidden>重新加载并播放</button>
 
         <section class="chapters" aria-labelledby="chapters-title">
           <div class="section-heading">

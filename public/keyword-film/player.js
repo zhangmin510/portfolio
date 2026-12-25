@@ -3,6 +3,7 @@
 
   const video = document.getElementById('keyword-film');
   const status = document.getElementById('player-status');
+  const retry = document.getElementById('player-retry');
   const chapters = Array.from(document.querySelectorAll('.chapter'));
   if (!(video instanceof HTMLVideoElement) || !status) return;
 
@@ -18,12 +19,36 @@
   // Keep only the most recent choice, even when several buttons are pressed
   // before the first metadata response arrives.
   let pending = null;
+  let interrupted = null;
+  let timer;
+  const stopWaiting = () => {
+    clearTimeout(timer);
+    retry.hidden = true;
+  };
+  const waitForMedia = (recover = false) => {
+    stopWaiting();
+    timer = setTimeout(() => {
+      // One recovery attempt for a paused, stalled metadata seek. Never
+      // interrupt playback or start a full preload in data-saver mode.
+      if (recover && pending && video.paused && !navigator.connection?.saveData) {
+        status.textContent = '视频载入较慢，正在重新定位…';
+        video.preload = 'auto';
+        video.load();
+        waitForMedia();
+        return;
+      }
+      status.textContent = '视频载入较慢，可以重试或下载原片。';
+      retry.hidden = false;
+    }, 9000);
+  };
   const ready = () => {
     updateChapter();
-    if (!pending || video.seeking || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+    if (video.seeking || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+    if (!pending) return;
+    stopWaiting();
     const { chapter } = pending;
     pending = null;
-    if (chapter.getAttribute('aria-pressed') !== 'true' || !video.paused) {
+    if (!chapter || chapter.getAttribute('aria-pressed') !== 'true' || !video.paused) {
       status.textContent = '';
       return;
     }
@@ -41,6 +66,8 @@
     // Explicit playback keeps the original start and its full transition.
     const current = { chapter, time: Number(chapter.dataset.time) + (play ? 0 : 1.5) };
     pending = current;
+    interrupted = null;
+    waitForMedia(!play);
     const year = yearOf(chapter);
     status.textContent = '正在准备 ' + year + ' 年的画面…';
     // Reuse the yearbook frame while waiting for the selected video range.
@@ -52,7 +79,8 @@
       };
       frame.src = '../lab/years/' + year + '.webp';
     }
-    cue();
+    if (video.error) video.load();
+    else cue();
     if (play) {
       video.play().catch(() => {
         if (pending === current && !video.error) {
@@ -69,13 +97,34 @@
   });
   video.addEventListener('seeked', ready);
   video.addEventListener('canplay', ready);
-  video.addEventListener('playing', () => { status.textContent = ''; });
+  video.addEventListener('waiting', () => {
+    if (!pending && !video.paused) waitForMedia();
+  });
+  video.addEventListener('playing', () => {
+    stopWaiting();
+    interrupted = null;
+    status.textContent = '';
+  });
   const showError = () => {
+    stopWaiting();
+    interrupted = pending || interrupted || { time: video.currentTime };
     pending = null;
-    status.textContent = '视频暂时无法加载，请稍后重试或下载短片观看。';
+    status.textContent = '视频暂时无法加载，请重试或下载原片观看。';
+    retry.hidden = false;
   };
   video.addEventListener('error', showError);
-  video.querySelector('source')?.addEventListener('error', showError);
+  // An unavailable mobile source automatically falls back to the original.
+  video.querySelector('source:last-of-type')?.addEventListener('error', showError);
+  retry.addEventListener('click', () => {
+    pending = pending || interrupted || { time: video.currentTime };
+    interrupted = null;
+    waitForMedia();
+    status.textContent = '正在重新加载…';
+    video.load();
+    video.play().catch(() => {
+      if (pending && !video.error) status.textContent = '请点击视频中的播放按钮继续。';
+    });
+  });
 
   const requestedYear = new URL(location.href).searchParams.get('year');
   const requested = chapters.find(button => yearOf(button) === requestedYear);
