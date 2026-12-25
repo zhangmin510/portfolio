@@ -1,23 +1,23 @@
 {
   "market": "HK",
-  "asOf": "2026-12-18",
-  "methodology": "12 月 17 日港交所交易日报核对 283 个主板及 11 个 GEM 股本证券代码。11 月 20 日匹配 2,731 个代码、检索 2,727 份非空公司简介的基础筛查保留原日期。4 个中证主题指数采用 12 月 17 日成分，5 个港交所指数在 11 月 30 日完整名单上逐项执行 12 月 14 日调整。恒生科技指数已按 12 月 7 日扩至 50 只，其他恒生指数保留各产品标示的月报日期。Global X 香港 10 只 ETF 和美国 AIQ、BOTZ 的逐日持仓为 12 月 16 日，HUMN 为 12 月 18 日。",
+  "asOf": "2026-12-25",
+  "methodology": "12 月 24 日港交所交易日报核对 283 个主板及 11 个 GEM 股本证券代码。11 月 20 日匹配 2,731 个代码、检索 2,727 份非空公司简介的基础筛查保留原日期。4 个中证主题指数采用 12 月 24 日成分，5 个港交所指数在 11 月 30 日完整名单上逐项执行 12 月 14 日调整。恒生科技指数已按 12 月 7 日扩至 50 只，其他恒生指数保留各产品标示的月报日期。Global X 香港 10 只 ETF 和美国 AIQ、BOTZ 的逐日持仓为 12 月 23 日，HUMN 为 12 月 24 日。",
   "sources": [
     {
       "id": "hk-main",
       "kind": "exchange",
       "title": "香港交易所 · 主板证券日报表",
-      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261217e.htm",
-      "asOf": "2026-12-17",
-      "scope": "12 月 17 日交易日报中核对到本页 283 个已收录股本证券代码。"
+      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261224e.htm",
+      "asOf": "2026-12-24",
+      "scope": "12 月 24 日交易日报中核对到本页 283 个已收录股本证券代码。"
     },
     {
       "id": "hk-gem",
       "kind": "exchange",
       "title": "香港交易所 · GEM 证券日报表",
-      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/GEM/e_G261217.htm",
-      "asOf": "2026-12-17",
-      "scope": "12 月 17 日交易日报中核对到本页 11 个已收录股本证券代码。"
+      "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/GEM/e_G261224.htm",
+      "asOf": "2026-12-24",
+      "scope": "12 月 24 日交易日报中核对到本页 11 个已收录股本证券代码。"
     },
     {
       "id": "hk-f10",
@@ -79,25 +79,25 @@
       "id": "hk-aiq",
       "kind": "fund",
       "title": "Global X AIQ · 港股持仓",
-      "url": "https://assets.globalxetfs.com/funds/holdings/aiq_full-holdings_20261216.csv",
-      "asOf": "2026-12-16",
-      "scope": "按基金披露日期和账户提取5个港股代码。"
+      "url": "https://assets.globalxetfs.com/funds/holdings/aiq_full-holdings_20261223.csv",
+      "asOf": "2026-12-23",
+      "scope": "按管理人文件内部的 2026-12-23 及基金账户，匹配 5 个本市场证券代码。"
     },
     {
       "id": "hk-botz",
       "kind": "fund",
       "title": "Global X BOTZ · 港股持仓",
-      "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261216.csv",
-      "asOf": "2026-12-16",
-      "scope": "按基金披露日期和账户提取12个港股代码。"
+      "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261223.csv",
+      "asOf": "2026-12-23",
+      "scope": "按管理人文件内部的 2026-12-23 及基金账户，匹配 12 个本市场证券代码。"
     },
     {
       "id": "hk-humn",
       "kind": "fund",
       "title": "Roundhill HUMN · 人形机器人港股持仓",
-      "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12172026.csv",
-      "asOf": "2026-12-18",
-      "scope": "按基金披露日期和账户提取8个港股代码。发行方于美东 12 月 17 日晚间公布，文件内部标为 12 月 18 日，当时美股 12 月 18 日交易尚未开盘。"
+      "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12232026.csv",
+      "asOf": "2026-12-24",
+      "scope": "按管理人文件内部的 2026-12-24 及基金账户，匹配 8 个本市场证券代码。"
     },
     {
       "id": "hk-pahealth",
@@ -352,7 +352,7 @@
       "kind": "index",
       "title": "中证港股通人工智能主题指数 · 40 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932493cons.xls",
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-24",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。从港股通中选取为 AI 提供基础资源、技术及应用的公司。"
     },
     {
@@ -360,7 +360,7 @@
       "kind": "index",
       "title": "中证香港人工智能主题指数 · 40 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932587cons.xls",
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-24",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。聚焦在香港上市、提供人工智能基础资源、技术或应用的公司。"
     },
     {
@@ -368,7 +368,7 @@
       "kind": "index",
       "title": "中证港股通机器人主题指数 · 30 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932599cons.xls",
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-24",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。选取港股通范围内从事机器人本体、感知决策、运动执行及相关算力业务的公司。"
     },
     {
@@ -376,7 +376,7 @@
       "kind": "index",
       "title": "中证港股通人工智能应用指数 · 40 个港股样本",
       "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932775cons.xls",
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-24",
       "scope": "取指数编制机构当期完整样本中的香港上市证券。选取可经港股通交易的人工智能技术平台、模型及应用公司。"
     },
     {
@@ -392,64 +392,64 @@
       "kind": "fund",
       "title": "Global X 中国机器人及人工智能 ETF · 管理人每日持仓",
       "url": "https://www.globalxetfs.com.hk/funds/global-x-china-robotics-ai-etf/#Holdings",
-      "asOf": "2026-12-16",
-      "scope": "管理人文件共 38 行证券持仓，按市场和证券代码与本市场已收录样本匹配 6 只。"
+      "asOf": "2026-12-23",
+      "scope": "管理人文件共 38 行持仓，其中 6 个已收录本市场样本匹配到证券交易代码。"
     },
     {
       "id": "hk-gxhk-02826",
       "kind": "fund",
       "title": "Global X 中国云计算 ETF · 管理人每日持仓",
       "url": "https://www.globalxetfs.com.hk/funds/china-cloud-computing-etf/#Holdings",
-      "asOf": "2026-12-16",
-      "scope": "管理人文件共 49 行证券持仓，按市场和证券代码与本市场已收录样本匹配 6 只。"
+      "asOf": "2026-12-23",
+      "scope": "管理人文件共 49 行持仓，其中 6 个已收录本市场样本匹配到证券交易代码。"
     },
     {
       "id": "hk-gxhk-03119",
       "kind": "fund",
       "title": "Global X 亚洲半导体 ETF · 管理人每日持仓",
       "url": "https://www.globalxetfs.com.hk/funds/asia-semiconductor-etf/#Holdings",
-      "asOf": "2026-12-16",
-      "scope": "管理人文件共 42 行证券持仓，按市场和证券代码与本市场已收录样本匹配 2 只。"
+      "asOf": "2026-12-23",
+      "scope": "管理人文件共 42 行持仓，其中 2 个已收录本市场样本匹配到证券交易代码。"
     },
     {
       "id": "hk-gxhk-03402",
       "kind": "fund",
       "title": "Global X 中美科技 ETF · 管理人每日持仓",
       "url": "https://www.globalxetfs.com.hk/funds/g2-tech-etf/#Holdings",
-      "asOf": "2026-12-16",
-      "scope": "管理人文件共 30 行证券持仓，按市场和证券代码与本市场已收录样本匹配 19 只。"
+      "asOf": "2026-12-23",
+      "scope": "管理人文件共 30 行持仓，其中 19 个已收录本市场样本匹配到证券交易代码。"
     },
     {
       "id": "hk-gxhk-03448",
       "kind": "fund",
       "title": "Global X 中国核心科技 ETF · 管理人每日持仓",
       "url": "https://www.globalxetfs.com.hk/funds/china-core-tech-etf/#Holdings",
-      "asOf": "2026-12-16",
-      "scope": "管理人文件共 31 行证券持仓，按市场和证券代码与本市场已收录样本匹配 14 只。"
+      "asOf": "2026-12-23",
+      "scope": "管理人文件共 31 行持仓，其中 14 个已收录本市场样本匹配到证券交易代码。"
     },
     {
       "id": "hk-gxhk-03006",
       "kind": "fund",
       "title": "Global X 人工智能与创新科技主动型 ETF · 管理人每日持仓",
       "url": "https://www.globalxetfs.com.hk/funds/ai-and-innovative-technology-active-etf/#Holdings",
-      "asOf": "2026-12-16",
-      "scope": "管理人文件共 28 行证券持仓，按市场和证券代码与本市场已收录样本匹配 1 只。"
+      "asOf": "2026-12-23",
+      "scope": "管理人文件共 28 行持仓，其中 1 个已收录本市场样本匹配到证券交易代码。"
     },
     {
       "id": "hk-gxhk-03139",
       "kind": "fund",
       "title": "Global X 电动车及人形机器人主动型 ETF · 管理人每日持仓",
       "url": "https://www.globalxetfs.com.hk/funds/ev-and-humanoid-robot-active-etf/#Holdings",
-      "asOf": "2026-12-16",
-      "scope": "管理人文件共 28 行证券持仓，按市场和证券代码与本市场已收录样本匹配 6 只。"
+      "asOf": "2026-12-23",
+      "scope": "管理人文件共 28 行持仓，其中 6 个已收录本市场样本匹配到证券交易代码。"
     },
     {
       "id": "hk-gxhk-02837",
       "kind": "fund",
       "title": "Global X 恒生科技 ETF · 管理人每日持仓",
       "url": "https://www.globalxetfs.com.hk/funds/hang-seng-tech-etf/#Holdings",
-      "asOf": "2026-12-16",
-      "scope": "管理人文件共 50 行证券持仓，按市场和证券代码与本市场已收录样本匹配 48 只。"
+      "asOf": "2026-12-23",
+      "scope": "管理人文件共 50 行持仓，其中 48 个已收录本市场样本匹配到证券交易代码。"
     },
     {
       "id": "hk-hkexkrxs-review-202612",

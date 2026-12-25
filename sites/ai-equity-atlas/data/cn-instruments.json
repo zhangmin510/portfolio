@@ -9,7 +9,7 @@
   "theme": "软件",
   "detail": "在深圳证券交易所上市，跟踪创业板软件指数（399264）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158011&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E8%BD%AF%E4%BB%B6ETF%E5%9B%BD%E6%B3%B0",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板软件指数",
   "related": [
    "399264"
@@ -79,15 +79,15 @@
   "venue": "SZSE",
   "provider": "南方基金管理股份有限公司",
   "theme": "云计算与数据",
-  "detail": "在深圳证券交易所上市，跟踪中证云计算50指数（931469）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证云计算50指数（931469）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158012&name=%E4%BA%91%E8%AE%A1%E7%AE%97ETF%E5%8D%97%E6%96%B9",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证云计算50指数",
   "related": [
    "931469"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931469cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -152,7 +152,7 @@
   "theme": "人工智能",
   "detail": "在深圳证券交易所上市，跟踪创业板人工智能指数（970070）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158031&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E6%98%93%E6%96%B9%E8%BE%BE",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板人工智能指数",
   "related": [
    "970070"
@@ -225,15 +225,15 @@
   "venue": "SZSE",
   "provider": "博时基金管理有限公司",
   "theme": "机器人",
-  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158037&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E5%8D%9A%E6%97%B6",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证机器人指数",
   "related": [
    "H30590"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 63,
   "memberSources": [
@@ -313,15 +313,15 @@
   "venue": "SZSE",
   "provider": "国联安基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158040&name=%E7%A7%91%E5%88%9B%E5%88%9B%E4%B8%9A%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E5%9B%BD%E8%81%94%E5%AE%89",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -390,7 +390,7 @@
   "theme": "算力基础设施",
   "detail": "在深圳证券交易所上市，跟踪创业板算力基础设施指数（970083）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158041&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E7%AE%97%E5%8A%9BETF%E5%8D%8E%E5%A4%8F",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板算力基础设施指数",
   "related": [
    "970083"
@@ -465,7 +465,7 @@
   "theme": "算力基础设施",
   "detail": "在深圳证券交易所上市，跟踪创业板算力基础设施指数（970083）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158049&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E7%AE%97%E5%8A%9BETF%E5%B9%BF%E5%8F%91",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板算力基础设施指数",
   "related": [
    "970083"
@@ -540,7 +540,7 @@
   "theme": "算力基础设施",
   "detail": "在深圳证券交易所上市，跟踪创业板算力基础设施指数（970083）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158050&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E7%AE%97%E5%8A%9BETF%E6%98%93%E6%96%B9%E8%BE%BE",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板算力基础设施指数",
   "related": [
    "970083"
@@ -615,7 +615,7 @@
   "theme": "算力基础设施",
   "detail": "在深圳证券交易所上市，跟踪创业板算力基础设施指数（970083）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158053&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E7%AE%97%E5%8A%9BETF%E5%A4%A7%E6%88%90",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板算力基础设施指数",
   "related": [
    "970083"
@@ -690,7 +690,7 @@
   "theme": "算力基础设施",
   "detail": "在深圳证券交易所上市，跟踪创业板算力基础设施指数（970083）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158055&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E7%AE%97%E5%8A%9BETF%E5%9B%BD%E6%B3%B0",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板算力基础设施指数",
   "related": [
    "970083"
@@ -765,7 +765,7 @@
   "theme": "算力基础设施",
   "detail": "在深圳证券交易所上市，跟踪创业板算力基础设施指数（970083）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158056&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E7%AE%97%E5%8A%9BETF%E5%98%89%E5%AE%9E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板算力基础设施指数",
   "related": [
    "970083"
@@ -840,7 +840,7 @@
   "theme": "算力基础设施",
   "detail": "在深圳证券交易所上市，跟踪创业板算力基础设施指数（970083）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158057&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E7%AE%97%E5%8A%9BETF%E9%B9%8F%E5%8D%8E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板算力基础设施指数",
   "related": [
    "970083"
@@ -915,7 +915,7 @@
   "theme": "算力基础设施",
   "detail": "在深圳证券交易所上市，跟踪创业板算力基础设施指数（970083）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158059&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E7%AE%97%E5%8A%9BETF%E5%AF%8C%E5%9B%BD",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板算力基础设施指数",
   "related": [
    "970083"
@@ -990,7 +990,7 @@
   "theme": "算力基础设施",
   "detail": "在深圳证券交易所上市，跟踪创业板算力基础设施指数（970083）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158061&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E7%AE%97%E5%8A%9BETF%E5%A4%A9%E5%BC%98",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板算力基础设施指数",
   "related": [
    "970083"
@@ -1065,7 +1065,7 @@
   "theme": "算力基础设施",
   "detail": "在深圳证券交易所上市，跟踪创业板算力基础设施指数（970083）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158063&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E7%AE%97%E5%8A%9BETF%E5%8D%97%E6%96%B9",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板算力基础设施指数",
   "related": [
    "970083"
@@ -1138,15 +1138,15 @@
   "venue": "SZSE",
   "provider": "前海开源基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在深圳证券交易所上市，跟踪中证大数据产业指数（930902）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证大数据产业指数（930902）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158066&name=%E5%A4%A7%E6%95%B0%E6%8D%AEETF%E5%89%8D%E6%B5%B7%E5%BC%80%E6%BA%90",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证大数据产业指数",
   "related": [
    "930902"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930902cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -1211,7 +1211,7 @@
   "theme": "软件",
   "detail": "在深圳证券交易所上市，跟踪创业板软件指数（399264）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158072&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E8%BD%AF%E4%BB%B6ETF%E5%8D%97%E6%96%B9",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板软件指数",
   "related": [
    "399264"
@@ -1281,15 +1281,15 @@
   "venue": "SZSE",
   "provider": "天弘基金管理有限公司",
   "theme": "通信与互连",
-  "detail": "在深圳证券交易所上市，跟踪中证全指通信设备指数（931160）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证全指通信设备指数（931160）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=158110&name=%E9%80%9A%E4%BF%A1ETF%E5%A4%A9%E5%BC%98",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指通信设备指数",
   "related": [
    "931160"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931160cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -1346,15 +1346,15 @@
   "venue": "SZSE",
   "provider": "富国基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159022&name=%E7%A7%91%E5%88%9B%E5%88%9B%E4%B8%9A%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E5%AF%8C%E5%9B%BD",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -1421,15 +1421,15 @@
   "venue": "SZSE",
   "provider": "天弘基金管理有限公司",
   "theme": "软件",
-  "detail": "在深圳证券交易所上市，跟踪中证软件服务指数（930601）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证软件服务指数（930601）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159035&name=%E8%BD%AF%E4%BB%B6ETF%E5%A4%A9%E5%BC%98",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证软件服务指数",
   "related": [
    "930601"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930601cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -1473,15 +1473,15 @@
   "venue": "SZSE",
   "provider": "华宝基金管理有限公司",
   "theme": "软件",
-  "detail": "在深圳证券交易所上市，跟踪中证全指软件开发指数（932094）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证全指软件开发指数（932094）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159036&name=%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91ETF%E5%8D%8E%E5%AE%9D",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指软件开发指数",
   "related": [
    "932094"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932094cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 106,
   "memberTickers": [
@@ -1597,7 +1597,7 @@
   "theme": "机器人",
   "detail": "在深圳证券交易所上市，跟踪国证机器人产业指数（980022）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159039&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E5%8D%8E%E5%AE%89",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证机器人产业指数",
   "related": [
    "980022"
@@ -1672,7 +1672,7 @@
   "theme": "机器人",
   "detail": "在深圳证券交易所上市，跟踪国证机器人产业指数（980022）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159048&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E5%A4%A7%E6%88%90",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证机器人产业指数",
   "related": [
    "980022"
@@ -1747,7 +1747,7 @@
   "theme": "机器人",
   "detail": "在深圳证券交易所上市，跟踪国证机器人产业指数（980022）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159050&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E5%B9%BF%E5%8F%91",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证机器人产业指数",
   "related": [
    "980022"
@@ -1820,15 +1820,15 @@
   "venue": "SZSE",
   "provider": "华夏基金管理有限公司",
   "theme": "软件",
-  "detail": "在深圳证券交易所上市，跟踪中证全指软件指数（H30202）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证全指软件指数（H30202）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159068&name=%E8%BD%AF%E4%BB%B6ETF%E5%8D%8E%E5%A4%8F",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指软件指数",
   "related": [
    "H30202"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30202cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -1891,15 +1891,15 @@
   "venue": "SZSE",
   "provider": "银华基金管理股份有限公司",
   "theme": "云计算与数据",
-  "detail": "在深圳证券交易所上市，跟踪中证云计算50指数（931469）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证云计算50指数（931469）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159095&name=%E4%BA%91%E8%AE%A1%E7%AE%97ETF%E9%93%B6%E5%8D%8E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证云计算50指数",
   "related": [
    "931469"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931469cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -1962,15 +1962,15 @@
   "venue": "SZSE",
   "provider": "华宝基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在深圳证券交易所上市，跟踪中证云计算50指数（931469）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证云计算50指数（931469）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159099&name=%E4%BA%91%E8%AE%A1%E7%AE%97ETF%E5%8D%8E%E5%AE%9D",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证云计算50指数",
   "related": [
    "931469"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931469cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -2035,7 +2035,7 @@
   "theme": "软件",
   "detail": "在深圳证券交易所上市，跟踪创业板软件指数（399264）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159107&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E8%BD%AF%E4%BB%B6ETF%E5%AF%8C%E5%9B%BD",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板软件指数",
   "related": [
    "399264"
@@ -2107,7 +2107,7 @@
   "theme": "软件",
   "detail": "在深圳证券交易所上市，跟踪国证工业软件主题指数（980034）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159108&name=%E5%B7%A5%E4%B8%9A%E8%BD%AF%E4%BB%B6ETF%E5%8D%9A%E6%97%B6",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证工业软件主题指数",
   "related": [
    "980034"
@@ -2171,15 +2171,15 @@
   "venue": "SZSE",
   "provider": "华泰柏瑞基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159139&name=%E7%A7%91%E5%88%9B%E5%88%9B%E4%B8%9A%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E5%8D%8E%E6%B3%B0%E6%9F%8F%E7%91%9E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -2246,15 +2246,15 @@
   "venue": "SZSE",
   "provider": "易方达基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159140&name=%E7%A7%91%E5%88%9B%E5%88%9B%E4%B8%9A%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E6%98%93%E6%96%B9%E8%BE%BE",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -2321,15 +2321,15 @@
   "venue": "SZSE",
   "provider": "永赢基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159141&name=%E7%A7%91%E5%88%9B%E5%88%9B%E4%B8%9A%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E6%B0%B8%E8%B5%A2",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -2396,15 +2396,15 @@
   "venue": "SZSE",
   "provider": "景顺长城基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159142&name=%E7%A7%91%E5%88%9B%E5%88%9B%E4%B8%9A%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E6%99%AF%E9%A1%BA",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -2473,7 +2473,7 @@
   "theme": "软件",
   "detail": "在深圳证券交易所上市，跟踪国证工业软件主题指数（980034）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159145&name=%E5%B7%A5%E4%B8%9A%E8%BD%AF%E4%BB%B6ETF%E5%B9%BF%E5%8F%91",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证工业软件主题指数",
   "related": [
    "980034"
@@ -2539,7 +2539,7 @@
   "theme": "终端设备",
   "detail": "在深圳证券交易所上市，跟踪国证消费电子主题指数（980030）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159153&name=%E6%B6%88%E8%B4%B9%E7%94%B5%E5%AD%90ETF%E9%B9%8F%E5%8D%8E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证消费电子主题指数",
   "related": [
    "980030"
@@ -2603,7 +2603,7 @@
   "theme": "终端设备",
   "detail": "在深圳证券交易所上市，跟踪国证消费电子主题指数（980030）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159178&name=%E6%B6%88%E8%B4%B9%E7%94%B5%E5%AD%90ETF%E6%B1%87%E6%B7%BB%E5%AF%8C",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证消费电子主题指数",
   "related": [
    "980030"
@@ -2667,7 +2667,7 @@
   "theme": "软件",
   "detail": "在深圳证券交易所上市，跟踪国证工业软件主题指数（980034）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159180&name=%E8%BD%AF%E4%BB%B6ETF%E9%93%B6%E5%8D%8E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证工业软件主题指数",
   "related": [
    "980034"
@@ -2731,15 +2731,15 @@
   "venue": "SZSE",
   "provider": "汇添富基金管理股份有限公司",
   "theme": "机器人",
-  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159213&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E6%B1%87%E6%B7%BB%E5%AF%8C",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证机器人指数",
   "related": [
    "H30590"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 63,
   "memberSources": [
@@ -2821,7 +2821,7 @@
   "theme": "人工智能",
   "detail": "在深圳证券交易所上市，跟踪创业板人工智能指数（970070）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159242&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E5%A4%A7%E6%88%90",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板人工智能指数",
   "related": [
    "970070"
@@ -2896,7 +2896,7 @@
   "theme": "人工智能",
   "detail": "在深圳证券交易所上市，跟踪创业板人工智能指数（970070）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159243&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E6%8B%9B%E5%95%86",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板人工智能指数",
   "related": [
    "970070"
@@ -2971,7 +2971,7 @@
   "theme": "人工智能",
   "detail": "在深圳证券交易所上市，跟踪创业板人工智能指数（970070）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159246&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E5%AF%8C%E5%9B%BD",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板人工智能指数",
   "related": [
    "970070"
@@ -3044,15 +3044,15 @@
   "venue": "SZSE",
   "provider": "万家基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在深圳证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159248&name=%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E4%B8%87%E5%AE%B6",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证人工智能主题指数",
   "related": [
    "930713"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930713cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -3121,7 +3121,7 @@
   "theme": "软件",
   "detail": "在深圳证券交易所上市，跟踪创业板软件指数（399264）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159256&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E8%BD%AF%E4%BB%B6ETF%E5%8D%8E%E5%A4%8F",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板软件指数",
   "related": [
    "399264"
@@ -3191,15 +3191,15 @@
   "venue": "SZSE",
   "provider": "南方基金管理股份有限公司",
   "theme": "机器人",
-  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159258&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E5%8D%97%E6%96%B9",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证机器人指数",
   "related": [
    "H30590"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 63,
   "memberSources": [
@@ -3281,7 +3281,7 @@
   "theme": "机器人",
   "detail": "在深圳证券交易所上市，跟踪国证机器人产业指数（980022）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159272&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E5%AF%8C%E5%9B%BD",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证机器人产业指数",
   "related": [
    "980022"
@@ -3354,15 +3354,15 @@
   "venue": "SZSE",
   "provider": "汇添富基金管理股份有限公司",
   "theme": "云计算与数据",
-  "detail": "在深圳证券交易所上市，跟踪中证沪港深云计算产业指数（931470）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证沪港深云计算产业指数（931470）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159273&name=%E4%BA%91%E8%AE%A1%E7%AE%97ETF%E6%B1%87%E6%B7%BB%E5%AF%8C",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证沪港深云计算产业指数",
   "related": [
    "931470"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931470cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -3429,7 +3429,7 @@
   "theme": "机器人",
   "detail": "在深圳证券交易所上市，跟踪国证机器人产业指数（980022）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159278&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E9%B9%8F%E5%8D%8E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证机器人产业指数",
   "related": [
    "980022"
@@ -3504,7 +3504,7 @@
   "theme": "人工智能",
   "detail": "在深圳证券交易所上市，跟踪创业板人工智能指数（970070）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159279&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E5%8D%8E%E5%AE%89",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板人工智能指数",
   "related": [
    "970070"
@@ -3577,15 +3577,15 @@
   "venue": "SZSE",
   "provider": "天弘基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在深圳证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159310&name=%E8%8A%AF%E7%89%87ETF%E5%A4%A9%E5%BC%98",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证芯片产业指数",
   "related": [
    "H30007"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30007cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -3626,6 +3626,7 @@
    "688525",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688981"
   ]
@@ -3638,15 +3639,15 @@
   "venue": "SZSE",
   "provider": "南方基金管理股份有限公司",
   "theme": "半导体与芯片",
-  "detail": "在深圳证券交易所上市，跟踪中证半导体行业精选指数（932066）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证半导体行业精选指数（932066）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159325&name=%E5%8D%8A%E5%AF%BC%E4%BD%93ETF%E5%8D%97%E6%96%B9",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证半导体行业精选指数",
   "related": [
    "932066"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932066cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -3691,6 +3692,8 @@
    "688449",
    "688508",
    "688525",
+   "688536",
+   "688766",
    "688981"
   ]
  },
@@ -3702,15 +3705,15 @@
   "venue": "SZSE",
   "provider": "万家基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在深圳证券交易所上市，跟踪中证半导体材料设备主题指数（931743）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证半导体材料设备主题指数（931743）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159327&name=%E5%8D%8A%E5%AF%BC%E4%BD%93%E8%AE%BE%E5%A4%87ETF%E4%B8%87%E5%AE%B6",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证半导体材料设备主题指数",
   "related": [
    "931743"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931743cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 40,
   "memberTickers": [
@@ -3744,7 +3747,7 @@
   "theme": "人工智能",
   "detail": "在深圳证券交易所上市，跟踪创业板人工智能指数（970070）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159363&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E5%8D%8E%E5%AE%9D",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板人工智能指数",
   "related": [
    "970070"
@@ -3819,7 +3822,7 @@
   "theme": "人工智能",
   "detail": "在深圳证券交易所上市，跟踪创业板人工智能指数（970070）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159381&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E5%8D%8E%E5%A4%8F",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板人工智能指数",
   "related": [
    "970070"
@@ -3894,7 +3897,7 @@
   "theme": "人工智能",
   "detail": "在深圳证券交易所上市，跟踪创业板人工智能指数（970070）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159382&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E5%8D%97%E6%96%B9",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板人工智能指数",
   "related": [
    "970070"
@@ -3969,7 +3972,7 @@
   "theme": "人工智能",
   "detail": "在深圳证券交易所上市，跟踪创业板人工智能指数（970070）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159388&name=%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E5%9B%BD%E6%B3%B0",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "创业板人工智能指数",
   "related": [
    "970070"
@@ -4044,7 +4047,7 @@
   "theme": "通信与互连",
   "detail": "在深圳证券交易所上市，跟踪国证通信指数（399389）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159507&name=%E9%80%9A%E4%BF%A1ETF%E5%B9%BF%E5%8F%91",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证通信指数",
   "related": [
    "399389"
@@ -4123,15 +4126,15 @@
   "venue": "SZSE",
   "provider": "南方基金管理股份有限公司",
   "theme": "通信与互连",
-  "detail": "在深圳证券交易所上市，跟踪中证通信服务指数（000936）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证通信服务指数（000936）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159511&name=%E9%80%9A%E4%BF%A1ETF%E5%8D%97%E6%96%B9",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证通信服务指数",
   "related": [
    "000936"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000936cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 48,
   "memberTickers": [
@@ -4187,15 +4190,15 @@
   "venue": "SZSE",
   "provider": "国泰基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在深圳证券交易所上市，跟踪中证半导体材料设备主题指数（931743）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证半导体材料设备主题指数（931743）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159516&name=%E5%8D%8A%E5%AF%BC%E4%BD%93%E8%AE%BE%E5%A4%87ETF%E5%9B%BD%E6%B3%B0",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证半导体材料设备主题指数",
   "related": [
    "931743"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931743cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 40,
   "memberTickers": [
@@ -4227,15 +4230,15 @@
   "venue": "SZSE",
   "provider": "嘉实基金管理有限公司",
   "theme": "机器人",
-  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159526&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E5%98%89%E5%AE%9E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证机器人指数",
   "related": [
    "H30590"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 63,
   "memberSources": [
@@ -4315,15 +4318,15 @@
   "venue": "SZSE",
   "provider": "广发基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在深圳证券交易所上市，跟踪中证云计算与大数据主题指数（930851）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证云计算与大数据主题指数（930851）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159527&name=%E4%BA%91%E8%AE%A1%E7%AE%97ETF%E5%B9%BF%E5%8F%91",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证云计算与大数据主题指数",
   "related": [
    "930851"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930851cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -4389,7 +4392,7 @@
   "theme": "机器人",
   "detail": "在深圳证券交易所上市，跟踪国证机器人产业指数（980022）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159530&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E6%98%93%E6%96%B9%E8%BE%BE",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证机器人产业指数",
   "related": [
    "980022"
@@ -4462,15 +4465,15 @@
   "venue": "SZSE",
   "provider": "国泰基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在深圳证券交易所上市，跟踪中证全指集成电路指数（932087）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证全指集成电路指数（932087）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159546&name=%E9%9B%86%E6%88%90%E7%94%B5%E8%B7%AFETF%E5%9B%BD%E6%B3%B0",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指集成电路指数",
   "related": [
    "932087"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932087cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 80,
   "memberTickers": [
@@ -4526,12 +4529,14 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688608",
    "688702",
    "688709",
    "688728",
+   "688766",
    "688798",
    "688981"
   ]
@@ -4544,15 +4549,15 @@
   "venue": "SZSE",
   "provider": "国泰基金管理有限公司",
   "theme": "机器人",
-  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159551&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E5%9B%BD%E6%B3%B0",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证机器人指数",
   "related": [
    "H30590"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 63,
   "memberSources": [
@@ -4632,15 +4637,15 @@
   "venue": "SZSE",
   "provider": "易方达基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在深圳证券交易所上市，跟踪中证半导体材料设备主题指数（931743）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证半导体材料设备主题指数（931743）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159558&name=%E5%8D%8A%E5%AF%BC%E4%BD%93%E8%AE%BE%E5%A4%87ETF%E6%98%93%E6%96%B9%E8%BE%BE",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证半导体材料设备主题指数",
   "related": [
    "931743"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931743cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 40,
   "memberTickers": [
@@ -4674,7 +4679,7 @@
   "theme": "机器人",
   "detail": "在深圳证券交易所上市，跟踪国证机器人产业指数（980022）。下方公司按 2026-12-14 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159559&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E6%99%AF%E9%A1%BA",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证机器人产业指数",
   "related": [
    "980022"
@@ -4747,15 +4752,15 @@
   "venue": "SZSE",
   "provider": "景顺长城基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在深圳证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159560&name=%E8%8A%AF%E7%89%87ETF%E6%99%AF%E9%A1%BA",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证芯片产业指数",
   "related": [
    "H30007"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30007cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -4796,6 +4801,7 @@
    "688525",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688981"
   ]
@@ -4808,15 +4814,15 @@
   "venue": "SZSE",
   "provider": "博时基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在深圳证券交易所上市，跟踪中证半导体产业指数（931865）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证半导体产业指数（931865）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159582&name=%E5%8D%8A%E5%AF%BC%E4%BD%93ETF%E5%8D%9A%E6%97%B6",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证半导体产业指数",
   "related": [
    "931865"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931865cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 40,
   "memberTickers": [
@@ -4850,15 +4856,15 @@
   "venue": "SZSE",
   "provider": "富国基金管理有限公司",
   "theme": "通信与互连",
-  "detail": "在深圳证券交易所上市，跟踪中证通信设备主题指数（931271）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证通信设备主题指数（931271）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159583&name=%E9%80%9A%E4%BF%A1ETF%E5%AF%8C%E5%9B%BD",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证通信设备主题指数",
   "related": [
    "931271"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931271cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -4910,15 +4916,15 @@
   "venue": "SZSE",
   "provider": "汇添富基金管理股份有限公司",
   "theme": "软件",
-  "detail": "在深圳证券交易所上市，跟踪中证全指软件指数（H30202）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证全指软件指数（H30202）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159590&name=%E8%BD%AF%E4%BB%B6ETF%E6%B1%87%E6%B7%BB%E5%AF%8C",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指软件指数",
   "related": [
    "H30202"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30202cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -4981,15 +4987,15 @@
   "venue": "SZSE",
   "provider": "东财基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在深圳证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159599&name=%E8%8A%AF%E7%89%87ETF%E4%B8%9C%E8%B4%A2",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证芯片产业指数",
   "related": [
    "H30007"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30007cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -5030,6 +5036,7 @@
    "688525",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688981"
   ]
@@ -5044,7 +5051,7 @@
   "theme": "半导体与芯片",
   "detail": "在深圳证券交易所上市，跟踪国证半导体芯片指数（980017）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159665&name=%E5%8D%8A%E5%AF%BC%E4%BD%93%E9%BE%99%E5%A4%B4ETF%E5%B7%A5%E9%93%B6",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证半导体芯片指数",
   "related": [
    "980017"
@@ -5092,7 +5099,7 @@
   "theme": "通信与互连",
   "detail": "在深圳证券交易所上市，跟踪国证通信指数（399389）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159695&name=%E9%80%9A%E4%BF%A1ETF%E5%98%89%E5%AE%9E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证通信指数",
   "related": [
    "399389"
@@ -5171,15 +5178,15 @@
   "venue": "SZSE",
   "provider": "泰康基金管理有限公司",
   "theme": "智能驾驶",
-  "detail": "在深圳证券交易所上市，跟踪中证智能电动汽车指数（H11052）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证智能电动汽车指数（H11052）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159720&name=%E6%99%BA%E8%83%BD%E8%BD%A6ETF%E6%B3%B0%E5%BA%B7",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证智能电动汽车指数",
   "related": [
    "H11052"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H11052cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -5218,6 +5225,7 @@
    "688326",
    "688521",
    "688567",
+   "688612",
    "688787"
   ]
  },
@@ -5231,7 +5239,7 @@
   "theme": "终端设备",
   "detail": "在深圳证券交易所上市，跟踪国证消费电子主题指数（980030）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159732&name=%E6%B6%88%E8%B4%B9%E7%94%B5%E5%AD%90ETF%E5%8D%8E%E5%A4%8F",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证消费电子主题指数",
   "related": [
    "980030"
@@ -5293,15 +5301,15 @@
   "venue": "SZSE",
   "provider": "华泰柏瑞基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在深圳证券交易所上市，跟踪中证沪港深云计算产业指数（931470）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证沪港深云计算产业指数（931470）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159738&name=%E4%BA%91%E8%AE%A1%E7%AE%97ETF%E5%8D%8E%E6%B3%B0%E6%9F%8F%E7%91%9E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证沪港深云计算产业指数",
   "related": [
    "931470"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931470cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -5366,15 +5374,15 @@
   "venue": "SZSE",
   "provider": "鹏华基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在深圳证券交易所上市，跟踪中证云计算与大数据主题指数（930851）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证云计算与大数据主题指数（930851）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159739&name=%E4%BA%91%E8%AE%A1%E7%AE%97ETF%E9%B9%8F%E5%8D%8E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证云计算与大数据主题指数",
   "related": [
    "930851"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930851cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -5438,15 +5446,15 @@
   "venue": "SZSE",
   "provider": "天弘基金管理有限公司",
   "theme": "机器人",
-  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159770&name=%E6%9C%BA%E5%99%A8%E4%BA%BAETF%E5%A4%A9%E5%BC%98",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证机器人指数",
   "related": [
    "H30590"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 63,
   "memberSources": [
@@ -5526,15 +5534,15 @@
   "venue": "SZSE",
   "provider": "招商基金管理有限公司",
   "theme": "终端设备",
-  "detail": "在深圳证券交易所上市，跟踪中证消费电子主题指数（931494）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证消费电子主题指数（931494）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159779&name=%E6%B6%88%E8%B4%B9%E7%94%B5%E5%AD%90ETF%E6%8B%9B%E5%95%86",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证消费电子主题指数",
   "related": [
    "931494"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931494cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -5578,6 +5586,7 @@
    "688521",
    "688608",
    "688728",
+   "688766",
    "688775",
    "688981"
   ]
@@ -5590,15 +5599,15 @@
   "venue": "SZSE",
   "provider": "汇添富基金管理股份有限公司",
   "theme": "智能驾驶",
-  "detail": "在深圳证券交易所上市，跟踪中证智能汽车主题指数（930721）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证智能汽车主题指数（930721）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159795&name=%E6%99%BA%E8%83%BD%E6%B1%BD%E8%BD%A6ETF%E6%B1%87%E6%B7%BB%E5%AF%8C",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证智能汽车主题指数",
   "related": [
    "930721"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930721cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 57,
   "memberTickers": [
@@ -5641,6 +5650,7 @@
    "603197",
    "603236",
    "603297",
+   "603390",
    "603501",
    "603596",
    "605333",
@@ -5661,7 +5671,7 @@
   "theme": "半导体与芯片",
   "detail": "在深圳证券交易所上市，跟踪国证半导体芯片指数（980017）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159801&name=%E8%8A%AF%E7%89%87ETF%E5%B9%BF%E5%8F%91",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证半导体芯片指数",
   "related": [
    "980017"
@@ -5707,15 +5717,15 @@
   "venue": "SZSE",
   "provider": "博时基金管理有限公司",
   "theme": "通信与互连",
-  "detail": "在深圳证券交易所上市，跟踪中证5G产业50指数（931406）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证5G产业50指数（931406）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159811&name=5GETF%E5%8D%9A%E6%97%B6",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证5G产业50指数",
   "related": [
    "931406"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931406cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -5778,7 +5788,7 @@
   "theme": "半导体与芯片",
   "detail": "在深圳证券交易所上市，跟踪国证半导体芯片指数（980017）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159813&name=%E5%8D%8A%E5%AF%BC%E4%BD%93ETF%E9%B9%8F%E5%8D%8E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证半导体芯片指数",
   "related": [
    "980017"
@@ -5824,15 +5834,15 @@
   "venue": "SZSE",
   "provider": "易方达基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在深圳证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在深圳证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159819&name=%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BDETF%E6%98%93%E6%96%B9%E8%BE%BE",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证人工智能主题指数",
   "related": [
    "930713"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930713cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -5899,15 +5909,15 @@
   "venue": "SZSE",
   "provider": "嘉实基金管理有限公司",
   "theme": "软件",
-  "detail": "在深圳证券交易所上市，跟踪中证软件服务指数（930601）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证软件服务指数（930601）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159852&name=%E8%BD%AF%E4%BB%B6ETF%E5%98%89%E5%AE%9E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证软件服务指数",
   "related": [
    "930601"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930601cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -5951,15 +5961,15 @@
   "venue": "SZSE",
   "provider": "鹏华基金管理有限公司",
   "theme": "智能驾驶",
-  "detail": "在深圳证券交易所上市，跟踪中证车联网主题指数（930725）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证车联网主题指数（930725）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159872&name=%E6%99%BA%E8%83%BD%E7%BD%91%E8%81%94%E6%B1%BD%E8%BD%A6ETF%E9%B9%8F%E5%8D%8E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证车联网主题指数",
   "related": [
    "930725"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930725cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 43,
   "memberTickers": [
@@ -6010,15 +6020,15 @@
   "venue": "SZSE",
   "provider": "华夏基金管理有限公司",
   "theme": "智能驾驶",
-  "detail": "在深圳证券交易所上市，跟踪中证智能汽车主题指数（930721）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证智能汽车主题指数（930721）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159888&name=%E6%99%BA%E8%83%BD%E6%B1%BD%E8%BD%A6ETF%E5%8D%8E%E5%A4%8F",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证智能汽车主题指数",
   "related": [
    "930721"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930721cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 57,
   "memberTickers": [
@@ -6061,6 +6071,7 @@
    "603197",
    "603236",
    "603297",
+   "603390",
    "603501",
    "603596",
    "605333",
@@ -6079,15 +6090,15 @@
   "venue": "SZSE",
   "provider": "国泰基金管理有限公司",
   "theme": "智能驾驶",
-  "detail": "在深圳证券交易所上市，跟踪中证智能汽车主题指数（930721）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证智能汽车主题指数（930721）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159889&name=%E6%99%BA%E8%83%BD%E6%B1%BD%E8%BD%A6ETF%E5%9B%BD%E6%B3%B0",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证智能汽车主题指数",
   "related": [
    "930721"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930721cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 57,
   "memberTickers": [
@@ -6130,6 +6141,7 @@
    "603197",
    "603236",
    "603297",
+   "603390",
    "603501",
    "603596",
    "605333",
@@ -6148,15 +6160,15 @@
   "venue": "SZSE",
   "provider": "招商基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在深圳证券交易所上市，跟踪中证云计算与大数据主题指数（930851）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证云计算与大数据主题指数（930851）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159890&name=%E4%BA%91%E8%AE%A1%E7%AE%97ETF%E6%8B%9B%E5%95%86",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证云计算与大数据主题指数",
   "related": [
    "930851"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930851cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -6220,15 +6232,15 @@
   "venue": "SZSE",
   "provider": "招商基金管理有限公司",
   "theme": "软件",
-  "detail": "在深圳证券交易所上市，跟踪中证全指软件指数（H30202）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证全指软件指数（H30202）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159899&name=%E8%BD%AF%E4%BB%B6ETF%E6%8B%9B%E5%95%86",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指软件指数",
   "related": [
    "H30202"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30202cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -6291,15 +6303,15 @@
   "venue": "SZSE",
   "provider": "银华基金管理股份有限公司",
   "theme": "通信与互连",
-  "detail": "在深圳证券交易所上市，跟踪中证5G通信主题指数（931079）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在深圳证券交易所上市，跟踪中证5G通信主题指数（931079）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159994&name=%E9%80%9A%E4%BF%A1ETF%E9%93%B6%E5%8D%8E",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证5G通信主题指数",
   "related": [
    "931079"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931079cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -6362,7 +6374,7 @@
   "theme": "半导体与芯片",
   "detail": "在深圳证券交易所上市，跟踪国证半导体芯片指数（980017）。下方公司按 2026-12-14 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.szse.cn/disclosure/fund/etf/index.html?stock=159995&name=%E8%8A%AF%E7%89%87ETF%E5%8D%8E%E5%A4%8F",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "国证半导体芯片指数",
   "related": [
    "980017"
@@ -6408,15 +6420,15 @@
   "venue": "SSE",
   "provider": "景顺长城基金管理有限公司",
   "theme": "通信与互连",
-  "detail": "在上海证券交易所上市，跟踪中证科技传媒通信150指数（H30318）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证科技传媒通信150指数（H30318）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=512220",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科技传媒通信150指数",
   "related": [
    "H30318"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30318cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 150,
   "memberTickers": [
@@ -6525,6 +6537,7 @@
    "688498",
    "688502",
    "688525",
+   "688536",
    "688549",
    "688615",
    "688652",
@@ -6532,6 +6545,7 @@
    "688692",
    "688702",
    "688728",
+   "688766",
    "688775",
    "688783",
    "688981"
@@ -6545,15 +6559,15 @@
   "venue": "SSE",
   "provider": "国联安基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪中证全指半导体产品与设备指数（H30184）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证全指半导体产品与设备指数（H30184）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=512480",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指半导体产品与设备指数",
   "related": [
    "H30184"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30184cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 84,
   "memberTickers": [
@@ -6610,12 +6624,14 @@
    "688469",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688652",
    "688702",
    "688709",
    "688728",
+   "688766",
    "688783",
    "688981"
   ]
@@ -6628,15 +6644,15 @@
   "venue": "SSE",
   "provider": "国泰基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪中华交易服务半导体芯片行业指数（990001）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中华交易服务半导体芯片行业指数（990001）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=512760",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中华交易服务半导体芯片行业指数",
   "related": [
    "990001"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/990001cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -6692,15 +6708,15 @@
   "venue": "SSE",
   "provider": "平安基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=512930",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证人工智能主题指数",
   "related": [
    "930713"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930713cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -6767,15 +6783,15 @@
   "venue": "SSE",
   "provider": "华泰柏瑞基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪中证韩交所中韩半导体指数（931790）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证韩交所中韩半导体指数（931790）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=513310",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证韩交所中韩半导体指数",
   "related": [
    "931790"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931790cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -6803,15 +6819,15 @@
   "venue": "SSE",
   "provider": "华夏基金管理有限公司",
   "theme": "通信与互连",
-  "detail": "在上海证券交易所上市，跟踪中证5G通信主题指数（931079）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证5G通信主题指数（931079）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=515050",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证5G通信主题指数",
   "related": [
    "931079"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931079cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -6872,15 +6888,15 @@
   "venue": "SSE",
   "provider": "华夏基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=515070",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证人工智能主题指数",
   "related": [
    "930713"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930713cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -6947,15 +6963,15 @@
   "venue": "SSE",
   "provider": "国泰基金管理有限公司",
   "theme": "软件",
-  "detail": "在上海证券交易所上市，跟踪中证全指软件指数（H30202）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证全指软件指数（H30202）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=515230",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指软件指数",
   "related": [
    "H30202"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30202cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -7018,15 +7034,15 @@
   "venue": "SSE",
   "provider": "富国基金管理有限公司",
   "theme": "智能驾驶",
-  "detail": "在上海证券交易所上市，跟踪中证智能汽车主题指数（930721）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证智能汽车主题指数（930721）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=515250",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证智能汽车主题指数",
   "related": [
    "930721"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930721cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 57,
   "memberTickers": [
@@ -7069,6 +7085,7 @@
    "603197",
    "603236",
    "603297",
+   "603390",
    "603501",
    "603596",
    "605333",
@@ -7087,15 +7104,15 @@
   "venue": "SSE",
   "provider": "富国基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在上海证券交易所上市，跟踪中证大数据产业指数（930902）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证大数据产业指数（930902）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=515400",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证大数据产业指数",
   "related": [
    "930902"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930902cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -7158,15 +7175,15 @@
   "venue": "SSE",
   "provider": "南方基金管理股份有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=515470",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证人工智能主题指数",
   "related": [
    "930713"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930713cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -7233,15 +7250,15 @@
   "venue": "SSE",
   "provider": "国泰基金管理有限公司",
   "theme": "通信与互连",
-  "detail": "在上海证券交易所上市，跟踪中证全指通信设备指数（931160）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证全指通信设备指数（931160）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=515880",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指通信设备指数",
   "related": [
    "931160"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931160cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -7298,15 +7315,15 @@
   "venue": "SSE",
   "provider": "华富基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证人工智能产业指数（931071）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证人工智能产业指数（931071）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=515980",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证人工智能产业指数",
   "related": [
    "931071"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931071cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -7373,15 +7390,15 @@
   "venue": "SSE",
   "provider": "华夏基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在上海证券交易所上市，跟踪中证大数据产业指数（930902）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证大数据产业指数（930902）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=516000",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证大数据产业指数",
   "related": [
    "930902"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930902cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -7444,15 +7461,15 @@
   "venue": "SSE",
   "provider": "易方达基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=516350",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证芯片产业指数",
   "related": [
    "H30007"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30007cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -7493,6 +7510,7 @@
    "688525",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688981"
   ]
@@ -7505,15 +7523,15 @@
   "venue": "SSE",
   "provider": "华宝基金管理有限公司",
   "theme": "智能驾驶",
-  "detail": "在上海证券交易所上市，跟踪中证智能电动汽车指数（H11052）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证智能电动汽车指数（H11052）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=516380",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证智能电动汽车指数",
   "related": [
    "H11052"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H11052cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -7552,6 +7570,7 @@
    "688326",
    "688521",
    "688567",
+   "688612",
    "688787"
   ]
  },
@@ -7563,15 +7582,15 @@
   "venue": "SSE",
   "provider": "易方达基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在上海证券交易所上市，跟踪中证云计算与大数据主题指数（930851）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证云计算与大数据主题指数（930851）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=516510",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证云计算与大数据主题指数",
   "related": [
    "930851"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930851cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -7635,15 +7654,15 @@
   "venue": "SSE",
   "provider": "华泰柏瑞基金管理有限公司",
   "theme": "智能驾驶",
-  "detail": "在上海证券交易所上市，跟踪中证智能汽车主题指数（930721）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证智能汽车主题指数（930721）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=516520",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证智能汽车主题指数",
   "related": [
    "930721"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930721cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 57,
   "memberTickers": [
@@ -7686,6 +7705,7 @@
    "603197",
    "603236",
    "603297",
+   "603390",
    "603501",
    "603596",
    "605333",
@@ -7704,15 +7724,15 @@
   "venue": "SSE",
   "provider": "易方达基金管理有限公司",
   "theme": "智能驾驶",
-  "detail": "在上海证券交易所上市，跟踪中证智能电动汽车指数（H11052）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证智能电动汽车指数（H11052）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=516590",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证智能电动汽车指数",
   "related": [
    "H11052"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H11052cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -7751,6 +7771,7 @@
    "688326",
    "688521",
    "688567",
+   "688612",
    "688787"
   ]
  },
@@ -7762,15 +7783,15 @@
   "venue": "SSE",
   "provider": "华夏基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在上海证券交易所上市，跟踪中证云计算与大数据主题指数（930851）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证云计算与大数据主题指数（930851）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=516630",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证云计算与大数据主题指数",
   "related": [
    "930851"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930851cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -7834,15 +7855,15 @@
   "venue": "SSE",
   "provider": "富国基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=516640",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证芯片产业指数",
   "related": [
    "H30007"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30007cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -7883,6 +7904,7 @@
    "688525",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688981"
   ]
@@ -7895,15 +7917,15 @@
   "venue": "SSE",
   "provider": "华宝基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在上海证券交易所上市，跟踪中证大数据产业指数（930902）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证大数据产业指数（930902）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=516700",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证大数据产业指数",
   "related": [
    "930902"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930902cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -7966,15 +7988,15 @@
   "venue": "SSE",
   "provider": "汇添富基金管理股份有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证芯片产业指数（H30007）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=516920",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证芯片产业指数",
   "related": [
    "H30007"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30007cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -8015,6 +8037,7 @@
    "688525",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688981"
   ]
@@ -8027,15 +8050,15 @@
   "venue": "SSE",
   "provider": "嘉实基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在上海证券交易所上市，跟踪中证沪港深云计算产业指数（931470）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证沪港深云计算产业指数（931470）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=517130",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证沪港深云计算产业指数",
   "related": [
    "931470"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931470cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -8100,15 +8123,15 @@
   "venue": "SSE",
   "provider": "永赢基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在上海证券交易所上市，跟踪中证沪港深云计算产业指数（931470）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证沪港深云计算产业指数（931470）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=517230",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证沪港深云计算产业指数",
   "related": [
    "931470"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931470cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -8173,15 +8196,15 @@
   "venue": "SSE",
   "provider": "天弘基金管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在上海证券交易所上市，跟踪中证沪港深云计算产业指数（931470）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证沪港深云计算产业指数（931470）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=517390",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证沪港深云计算产业指数",
   "related": [
    "931470"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931470cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -8246,15 +8269,15 @@
   "venue": "SSE",
   "provider": "方正富邦基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证沪港深人工智能50指数（931487）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证沪港深人工智能50指数（931487）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=517800",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证沪港深人工智能50指数",
   "related": [
    "931487"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931487cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -8323,15 +8346,15 @@
   "venue": "SSE",
   "provider": "万家基金管理有限公司",
   "theme": "软件",
-  "detail": "在上海证券交易所上市，跟踪中证软件服务指数（930601）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证软件服务指数（930601）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=560360",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证软件服务指数",
   "related": [
    "930601"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930601cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -8375,15 +8398,15 @@
   "venue": "SSE",
   "provider": "万家基金管理有限公司",
   "theme": "机器人",
-  "detail": "在上海证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=560630",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证机器人指数",
   "related": [
    "H30590"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 63,
   "memberSources": [
@@ -8463,15 +8486,15 @@
   "venue": "SSE",
   "provider": "新华基金管理股份有限公司",
   "theme": "云计算与数据",
-  "detail": "在上海证券交易所上市，跟踪中证云计算50指数（931469）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证云计算50指数（931469）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=560660",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证云计算50指数",
   "related": [
    "931469"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931469cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -8534,15 +8557,15 @@
   "venue": "SSE",
   "provider": "招商基金管理有限公司",
   "theme": "机器人",
-  "detail": "在上海证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=560770",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证机器人指数",
   "related": [
    "H30590"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 63,
   "memberSources": [
@@ -8622,15 +8645,15 @@
   "venue": "SSE",
   "provider": "广发基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪中证半导体材料设备主题指数（931743）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证半导体材料设备主题指数（931743）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=560780",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证半导体材料设备主题指数",
   "related": [
    "931743"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931743cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 40,
   "memberTickers": [
@@ -8662,15 +8685,15 @@
   "venue": "SSE",
   "provider": "鹏华基金管理有限公司",
   "theme": "软件",
-  "detail": "在上海证券交易所上市，跟踪中证软件服务指数（930601）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证软件服务指数（930601）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=560790",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证软件服务指数",
   "related": [
    "930601"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930601cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -8714,15 +8737,15 @@
   "venue": "SSE",
   "provider": "华安基金管理有限公司",
   "theme": "软件",
-  "detail": "在上海证券交易所上市，跟踪中证全指软件开发指数（932094）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证全指软件开发指数（932094）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=561010",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指软件开发指数",
   "related": [
    "932094"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932094cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 106,
   "memberTickers": [
@@ -8836,15 +8859,15 @@
   "venue": "SSE",
   "provider": "富国基金管理有限公司",
   "theme": "终端设备",
-  "detail": "在上海证券交易所上市，跟踪中证消费电子主题指数（931494）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证消费电子主题指数（931494）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=561100",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证消费电子主题指数",
   "related": [
    "931494"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931494cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -8888,6 +8911,7 @@
    "688521",
    "688608",
    "688728",
+   "688766",
    "688775",
    "688981"
   ]
@@ -8900,15 +8924,15 @@
   "venue": "SSE",
   "provider": "国泰基金管理有限公司",
   "theme": "终端设备",
-  "detail": "在上海证券交易所上市，跟踪中证消费电子主题指数（931494）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证消费电子主题指数（931494）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=561310",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证消费电子主题指数",
   "related": [
    "931494"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931494cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -8952,6 +8976,7 @@
    "688521",
    "688608",
    "688728",
+   "688766",
    "688775",
    "688981"
   ]
@@ -8964,15 +8989,15 @@
   "venue": "SSE",
   "provider": "天弘基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证人工智能主题指数（930713）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=561460",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证人工智能主题指数",
   "related": [
    "930713"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930713cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -9039,15 +9064,15 @@
   "venue": "SSE",
   "provider": "平安基金管理有限公司",
   "theme": "终端设备",
-  "detail": "在上海证券交易所上市，跟踪中证消费电子主题指数（931494）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证消费电子主题指数（931494）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=561600",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证消费电子主题指数",
   "related": [
    "931494"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931494cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -9091,6 +9116,7 @@
    "688521",
    "688608",
    "688728",
+   "688766",
    "688775",
    "688981"
   ]
@@ -9103,15 +9129,15 @@
   "venue": "SSE",
   "provider": "招商基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪中证半导体产业指数（931865）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证半导体产业指数（931865）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=561980",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证半导体产业指数",
   "related": [
    "931865"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931865cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 40,
   "memberTickers": [
@@ -9145,15 +9171,15 @@
   "venue": "SSE",
   "provider": "上海东方证券资产管理有限公司",
   "theme": "云计算与数据",
-  "detail": "在上海证券交易所上市，跟踪中证云计算50指数（931469）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证云计算50指数（931469）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=562110",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证云计算50指数",
   "related": [
    "931469"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931469cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -9216,15 +9242,15 @@
   "venue": "SSE",
   "provider": "银华基金管理股份有限公司",
   "theme": "机器人",
-  "detail": "在上海证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=562360",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证机器人指数",
   "related": [
    "H30590"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 63,
   "memberSources": [
@@ -9304,15 +9330,15 @@
   "venue": "SSE",
   "provider": "华夏基金管理有限公司",
   "theme": "机器人",
-  "detail": "在上海证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证机器人指数（H30590）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=562500",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证机器人指数",
   "related": [
    "H30590"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 63,
   "memberSources": [
@@ -9392,15 +9418,15 @@
   "venue": "SSE",
   "provider": "华夏基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪中证半导体材料设备主题指数（931743）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证半导体材料设备主题指数（931743）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=562590",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证半导体材料设备主题指数",
   "related": [
    "931743"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931743cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 40,
   "memberTickers": [
@@ -9432,15 +9458,15 @@
   "venue": "SSE",
   "provider": "易方达基金管理有限公司",
   "theme": "通信与互连",
-  "detail": "在上海证券交易所上市，跟踪中证全指通信设备指数（931160）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证全指通信设备指数（931160）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=562630",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指通信设备指数",
   "related": [
    "931160"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931160cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -9492,20 +9518,91 @@
  {
   "type": "etf",
   "market": "CN",
+  "code": "562730",
+  "name": "软件ETF富国",
+  "venue": "SSE",
+  "provider": "富国基金管理有限公司",
+  "theme": "软件",
+  "detail": "在上海证券交易所上市，跟踪中证全指软件指数（H30202）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=562730",
+  "asOf": "2026-12-25",
+  "benchmark": "中证全指软件指数",
+  "related": [
+   "H30202"
+  ],
+  "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30202cons.xls",
+  "holdingsAsOf": "2026-12-24",
+  "membershipBasis": "index",
+  "sourceMemberCount": 50,
+  "memberTickers": [
+   "000555",
+   "002063",
+   "002153",
+   "002212",
+   "002230",
+   "002261",
+   "002405",
+   "002410",
+   "002439",
+   "002987",
+   "300033",
+   "300113",
+   "300166",
+   "300188",
+   "300229",
+   "300339",
+   "300348",
+   "300378",
+   "300454",
+   "300468",
+   "300496",
+   "300624",
+   "300634",
+   "300674",
+   "300682",
+   "300687",
+   "300803",
+   "600271",
+   "600446",
+   "600536",
+   "600570",
+   "600588",
+   "600718",
+   "600845",
+   "601360",
+   "601519",
+   "603039",
+   "603171",
+   "603859",
+   "603927",
+   "688031",
+   "688083",
+   "688088",
+   "688111",
+   "688318",
+   "688507",
+   "688568",
+   "688615",
+   "688692"
+  ]
+ },
+ {
+  "type": "etf",
+  "market": "CN",
   "code": "562820",
   "name": "集成电路ETF嘉实",
   "venue": "SSE",
   "provider": "嘉实基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪中证全指集成电路指数（932087）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证全指集成电路指数（932087）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=562820",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证全指集成电路指数",
   "related": [
    "932087"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932087cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 80,
   "memberTickers": [
@@ -9561,12 +9658,14 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688608",
    "688702",
    "688709",
    "688728",
+   "688766",
    "688798",
    "688981"
   ]
@@ -9579,15 +9678,15 @@
   "venue": "SSE",
   "provider": "易方达基金管理有限公司",
   "theme": "软件",
-  "detail": "在上海证券交易所上市，跟踪中证软件服务指数（930601）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证软件服务指数（930601）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=562930",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证软件服务指数",
   "related": [
    "930601"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930601cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -9631,15 +9730,15 @@
   "venue": "SSE",
   "provider": "易方达基金管理有限公司",
   "theme": "终端设备",
-  "detail": "在上海证券交易所上市，跟踪中证消费电子主题指数（931494）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪中证消费电子主题指数（931494）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=562950",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证消费电子主题指数",
   "related": [
    "931494"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931494cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -9683,6 +9782,7 @@
    "688521",
    "688608",
    "688728",
+   "688766",
    "688775",
    "688981"
   ]
@@ -9695,15 +9795,15 @@
   "venue": "SSE",
   "provider": "华夏基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板半导体材料设备主题指数（950125）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板半导体材料设备主题指数（950125）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588170",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板半导体材料设备主题指数",
   "related": [
    "950125"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950125cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -9730,15 +9830,15 @@
   "venue": "SSE",
   "provider": "嘉实基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588200",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片指数",
   "related": [
    "000685"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -9771,11 +9871,13 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -9791,15 +9893,15 @@
   "venue": "SSE",
   "provider": "华安基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588290",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片指数",
   "related": [
    "000685"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -9832,11 +9934,13 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -9852,15 +9956,15 @@
   "venue": "SSE",
   "provider": "鹏华基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588410",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -9927,15 +10031,15 @@
   "venue": "SSE",
   "provider": "摩根基金管理（中国）有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588420",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -10002,15 +10106,15 @@
   "venue": "SSE",
   "provider": "工银瑞信基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588430",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -10077,15 +10181,15 @@
   "venue": "SSE",
   "provider": "华安基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588470",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -10152,15 +10256,15 @@
   "venue": "SSE",
   "provider": "中金基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588480",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -10227,15 +10331,15 @@
   "venue": "SSE",
   "provider": "泰康基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588490",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -10302,15 +10406,15 @@
   "venue": "SSE",
   "provider": "华夏基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588510",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -10377,15 +10481,15 @@
   "venue": "SSE",
   "provider": "中银国际证券股份有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588530",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -10452,15 +10556,15 @@
   "venue": "SSE",
   "provider": "华富基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪中证科创创业人工智能指数（932456）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588560",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "中证科创创业人工智能指数",
   "related": [
    "932456"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberSources": [
@@ -10527,15 +10631,15 @@
   "venue": "SSE",
   "provider": "华泰柏瑞基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板半导体材料设备主题指数（950125）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板半导体材料设备主题指数（950125）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588710",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板半导体材料设备主题指数",
   "related": [
    "950125"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950125cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -10562,15 +10666,15 @@
   "venue": "SSE",
   "provider": "易方达基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588730",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -10617,15 +10721,15 @@
   "venue": "SSE",
   "provider": "汇添富基金管理股份有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588750",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片指数",
   "related": [
    "000685"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -10658,11 +10762,13 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -10678,15 +10784,15 @@
   "venue": "SSE",
   "provider": "广发基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588760",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -10733,15 +10839,15 @@
   "venue": "SSE",
   "provider": "国联安基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588780",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -10760,6 +10866,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -10774,6 +10881,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -10781,6 +10889,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -10794,15 +10903,15 @@
   "venue": "SSE",
   "provider": "博时基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588790",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -10849,15 +10958,15 @@
   "venue": "SSE",
   "provider": "富国基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588810",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片指数",
   "related": [
    "000685"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -10890,11 +10999,13 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -10910,15 +11021,15 @@
   "venue": "SSE",
   "provider": "南方基金管理股份有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588890",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片指数",
   "related": [
    "000685"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -10951,11 +11062,13 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -10971,15 +11084,15 @@
   "venue": "SSE",
   "provider": "鹏华基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588920",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片指数",
   "related": [
    "000685"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11012,11 +11125,13 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -11032,15 +11147,15 @@
   "venue": "SSE",
   "provider": "银华基金管理股份有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588930",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -11087,15 +11202,15 @@
   "venue": "SSE",
   "provider": "博时基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=588990",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片指数",
   "related": [
    "000685"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11128,11 +11243,13 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -11148,15 +11265,15 @@
   "venue": "SSE",
   "provider": "华夏基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589010",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -11203,15 +11320,15 @@
   "venue": "SSE",
   "provider": "鹏华基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板半导体材料设备主题指数（950125）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板半导体材料设备主题指数（950125）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589020",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板半导体材料设备主题指数",
   "related": [
    "950125"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950125cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -11238,15 +11355,15 @@
   "venue": "SSE",
   "provider": "易方达基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589030",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11265,6 +11382,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -11279,6 +11397,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -11286,6 +11405,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -11299,15 +11419,15 @@
   "venue": "SSE",
   "provider": "天弘基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589070",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11326,6 +11446,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -11340,6 +11461,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -11347,6 +11469,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -11360,15 +11483,15 @@
   "venue": "SSE",
   "provider": "鹏华基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589090",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -11415,15 +11538,15 @@
   "venue": "SSE",
   "provider": "国泰基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589100",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片指数",
   "related": [
    "000685"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11456,11 +11579,13 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -11476,15 +11601,15 @@
   "venue": "SSE",
   "provider": "国泰基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589110",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -11531,15 +11656,15 @@
   "venue": "SSE",
   "provider": "易方达基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589130",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片指数",
   "related": [
    "000685"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11572,11 +11697,13 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -11592,15 +11719,15 @@
   "venue": "SSE",
   "provider": "广发基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589160",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片指数",
   "related": [
    "000685"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11633,11 +11760,13 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -11653,15 +11782,15 @@
   "venue": "SSE",
   "provider": "鹏华基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589170",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11680,6 +11809,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -11694,6 +11824,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -11701,6 +11832,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -11714,15 +11846,15 @@
   "venue": "SSE",
   "provider": "华宝基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589190",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片指数",
   "related": [
    "000685"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11755,11 +11887,13 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -11775,15 +11909,15 @@
   "venue": "SSE",
   "provider": "广发基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589210",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11802,6 +11936,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -11816,6 +11951,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -11823,6 +11959,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -11836,15 +11973,15 @@
   "venue": "SSE",
   "provider": "南方基金管理股份有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589230",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -11891,15 +12028,15 @@
   "venue": "SSE",
   "provider": "浦银基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589250",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11918,6 +12055,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -11932,6 +12070,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -11939,6 +12078,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -11952,15 +12092,15 @@
   "venue": "SSE",
   "provider": "国泰基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589260",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -11979,6 +12119,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -11993,6 +12134,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -12000,6 +12142,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -12013,15 +12156,15 @@
   "venue": "SSE",
   "provider": "汇添富基金管理股份有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589290",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -12040,6 +12183,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -12054,6 +12198,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -12061,6 +12206,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -12074,15 +12220,15 @@
   "venue": "SSE",
   "provider": "鑫元基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589310",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -12129,15 +12275,15 @@
   "venue": "SSE",
   "provider": "银华基金管理股份有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589350",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -12156,6 +12302,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -12170,6 +12317,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -12177,6 +12325,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -12190,15 +12339,15 @@
   "venue": "SSE",
   "provider": "富国基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589380",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -12245,15 +12394,15 @@
   "venue": "SSE",
   "provider": "招商基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589390",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -12272,6 +12421,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -12286,6 +12436,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -12293,6 +12444,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -12306,15 +12458,15 @@
   "venue": "SSE",
   "provider": "富国基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589400",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -12333,6 +12485,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -12347,6 +12500,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -12354,6 +12508,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -12367,15 +12522,15 @@
   "venue": "SSE",
   "provider": "嘉实基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589410",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -12422,15 +12577,15 @@
   "venue": "SSE",
   "provider": "永赢基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589420",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -12449,6 +12604,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -12463,6 +12619,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -12470,6 +12627,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -12483,15 +12641,15 @@
   "venue": "SSE",
   "provider": "华宝基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589430",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -12510,6 +12668,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -12524,6 +12683,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -12531,6 +12691,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -12544,15 +12705,15 @@
   "venue": "SSE",
   "provider": "兴业基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589450",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -12599,15 +12760,15 @@
   "venue": "SSE",
   "provider": "嘉实基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-17 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片设计主题指数（950162）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589480",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板芯片设计主题指数",
   "related": [
    "950162"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -12626,6 +12787,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -12640,6 +12802,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -12647,6 +12810,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -12660,15 +12824,15 @@
   "venue": "SSE",
   "provider": "华宝基金管理有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589520",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -12715,15 +12879,15 @@
   "venue": "SSE",
   "provider": "汇添富基金管理股份有限公司",
   "theme": "人工智能",
-  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-17 的指数成分匹配。",
+  "detail": "在上海证券交易所上市，跟踪上证科创板人工智能指数（950180）。下方公司按 2026-12-24 的指数成分匹配。",
   "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589560",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-25",
   "benchmark": "上证科创板人工智能指数",
   "related": [
    "950180"
   ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberSources": [
@@ -12763,18 +12927,22 @@
   ]
  },
  {
-  "type": "index",
+  "type": "etf",
   "market": "CN",
-  "code": "000685",
-  "name": "上证科创板芯片指数",
-  "provider": "中证指数有限公司",
-  "venue": "指数",
+  "code": "589610",
+  "name": "科创芯片ETF华夏",
+  "venue": "SSE",
+  "provider": "华夏基金管理有限公司",
   "theme": "半导体与芯片",
-  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
-  "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=000685",
-  "asOf": "2026-12-17",
+  "detail": "在上海证券交易所上市，跟踪上证科创板芯片指数（000685）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589610",
+  "asOf": "2026-12-25",
+  "benchmark": "上证科创板芯片指数",
+  "related": [
+   "000685"
+  ],
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -12807,11 +12975,107 @@
    "688498",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688627",
    "688702",
    "688728",
+   "688766",
+   "688783",
+   "688795",
+   "688802",
+   "688825",
+   "688981"
+  ]
+ },
+ {
+  "type": "etf",
+  "market": "CN",
+  "code": "589910",
+  "name": "科创半导体ETF易方达",
+  "venue": "SSE",
+  "provider": "易方达基金管理有限公司",
+  "theme": "半导体与芯片",
+  "detail": "在上海证券交易所上市，跟踪上证科创板半导体材料设备主题指数（950125）。下方公司按 2026-12-24 的指数成分匹配。该行业基准同时覆盖面向其他应用的业务。",
+  "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=589910",
+  "asOf": "2026-12-25",
+  "benchmark": "上证科创板半导体材料设备主题指数",
+  "related": [
+   "950125"
+  ],
+  "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950125cons.xls",
+  "holdingsAsOf": "2026-12-24",
+  "membershipBasis": "index",
+  "sourceMemberCount": 30,
+  "memberTickers": [
+   "688012",
+   "688037",
+   "688072",
+   "688082",
+   "688120",
+   "688146",
+   "688200",
+   "688234",
+   "688361",
+   "688535",
+   "688549",
+   "688652",
+   "688783"
+  ]
+ },
+ {
+  "type": "index",
+  "market": "CN",
+  "code": "000685",
+  "name": "上证科创板芯片指数",
+  "provider": "中证指数有限公司",
+  "venue": "指数",
+  "theme": "半导体与芯片",
+  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
+  "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=000685",
+  "asOf": "2026-12-24",
+  "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000685cons.xls",
+  "holdingsAsOf": "2026-12-24",
+  "membershipBasis": "index",
+  "sourceMemberCount": 50,
+  "memberTickers": [
+   "688002",
+   "688008",
+   "688012",
+   "688018",
+   "688037",
+   "688041",
+   "688047",
+   "688052",
+   "688072",
+   "688082",
+   "688099",
+   "688110",
+   "688120",
+   "688141",
+   "688146",
+   "688172",
+   "688200",
+   "688213",
+   "688220",
+   "688234",
+   "688256",
+   "688313",
+   "688347",
+   "688361",
+   "688385",
+   "688449",
+   "688498",
+   "688521",
+   "688525",
+   "688536",
+   "688549",
+   "688608",
+   "688627",
+   "688702",
+   "688728",
+   "688766",
    "688783",
    "688795",
    "688802",
@@ -12829,7 +13093,8 @@
    "589100",
    "589130",
    "589160",
-   "589190"
+   "589190",
+   "589610"
   ]
  },
  {
@@ -12840,11 +13105,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "通信与互连",
-  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 48 只。",
+  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 48 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=000936",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000936cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 48,
   "memberTickers": [
@@ -13058,11 +13323,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "软件",
-  "detail": "这是产业链配套指数，样本范围包含软件产品与服务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 30 只。",
+  "detail": "这是产业链配套指数，样本范围包含软件产品与服务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 30 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=930601",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930601cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -13113,11 +13378,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "人工智能",
-  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=930713",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930713cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -13192,11 +13457,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "智能驾驶",
-  "detail": "这是产业链配套指数，样本范围包含汽车电子、智能汽车或车联网应用以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 57 只。",
+  "detail": "这是产业链配套指数，样本范围包含汽车电子、智能汽车或车联网应用以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 57 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=930721",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930721cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 57,
   "memberTickers": [
@@ -13239,6 +13504,7 @@
    "603197",
    "603236",
    "603297",
+   "603390",
    "603501",
    "603596",
    "605333",
@@ -13264,11 +13530,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "智能驾驶",
-  "detail": "这是产业链配套指数，样本范围包含汽车电子、智能汽车或车联网应用以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 43 只。",
+  "detail": "这是产业链配套指数，样本范围包含汽车电子、智能汽车或车联网应用以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 43 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=930725",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930725cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 43,
   "memberTickers": [
@@ -13322,11 +13588,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "云计算与数据",
-  "detail": "这是产业链配套指数，样本范围包含计算资源、云服务及数据处理基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含计算资源、云服务及数据处理基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=930851",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930851cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -13397,11 +13663,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "云计算与数据",
-  "detail": "这是产业链配套指数，样本范围包含计算资源、云服务及数据处理基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含计算资源、云服务及数据处理基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=930902",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930902cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -13470,11 +13736,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "人工智能",
-  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931071",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931071cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -13544,11 +13810,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "通信与互连",
-  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931079",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931079cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -13613,11 +13879,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "通信与互连",
-  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931160",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931160cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -13679,11 +13945,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "通信与互连",
-  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931271",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931271cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -13738,11 +14004,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "通信与互连",
-  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931406",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931406cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -13806,11 +14072,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "人工智能",
-  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931441",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931441cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -13877,11 +14143,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "云计算与数据",
-  "detail": "这是产业链配套指数，样本范围包含计算资源、云服务及数据处理基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含计算资源、云服务及数据处理基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931469",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931469cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -13951,11 +14217,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "云计算与数据",
-  "detail": "这是产业链配套指数，样本范围包含计算资源、云服务及数据处理基础设施以及面向其他行业的业务。覆盖市场为沪深港。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含计算资源、云服务及数据处理基础设施以及面向其他行业的业务。覆盖市场为沪深港。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931470",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931470cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -14027,11 +14293,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "人工智能",
-  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为沪深港。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为沪深港。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931487",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931487cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -14103,11 +14369,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "终端设备",
-  "detail": "这是产业链配套指数，样本范围包含面向消费者的终端和电子元器件以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含面向消费者的终端和电子元器件以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931494",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931494cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -14151,6 +14417,7 @@
    "688521",
    "688608",
    "688728",
+   "688766",
    "688775",
    "688981"
   ],
@@ -14170,11 +14437,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "算力基础设施",
-  "detail": "指数观察计算设备、算力设施及其运营。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "指数观察计算设备、算力设施及其运营。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931688",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931688cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -14241,11 +14508,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "通信与互连",
-  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931723",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931723cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -14303,11 +14570,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "半导体与芯片",
-  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 40 只。",
+  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 40 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931743",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931743cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 40,
   "memberTickers": [
@@ -14346,11 +14613,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "半导体与芯片",
-  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地与韩国。成分表日期为 2026-12-17，完整样本 30 只。",
+  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地与韩国。成分表日期为 2026-12-24，完整样本 30 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931790",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931790cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -14381,11 +14648,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "半导体与芯片",
-  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 40 只。",
+  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 40 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=931865",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931865cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 40,
   "memberTickers": [
@@ -14423,11 +14690,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "半导体与芯片",
-  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932066",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932066cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -14472,6 +14739,8 @@
    "688449",
    "688508",
    "688525",
+   "688536",
+   "688766",
    "688981"
   ],
   "related": [
@@ -14486,11 +14755,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "半导体与芯片",
-  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 80 只。",
+  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 80 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932087",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932087cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 80,
   "memberTickers": [
@@ -14546,12 +14815,14 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688608",
    "688702",
    "688709",
    "688728",
+   "688766",
    "688798",
    "688981"
   ],
@@ -14568,11 +14839,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "软件",
-  "detail": "这是产业链配套指数，样本范围包含软件产品与服务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 106 只。",
+  "detail": "这是产业链配套指数，样本范围包含软件产品与服务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 106 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932094",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932094cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 106,
   "memberTickers": [
@@ -14690,11 +14961,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "人工智能",
-  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 40 只。",
+  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 40 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932359",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932359cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 40,
   "memberTickers": [
@@ -14751,11 +15022,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "算力基础设施",
-  "detail": "指数观察计算设备、算力设施及其运营。覆盖市场为沪深港。成分表日期为 2026-12-17，完整样本 59 只。",
+  "detail": "指数观察计算设备、算力设施及其运营。覆盖市场为沪深港。成分表日期为 2026-12-24，完整样本 59 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932383",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932383cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 59,
   "memberTickers": [
@@ -14833,11 +15104,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "机器人",
-  "detail": "指数观察机器人、控制系统及自动化配套企业。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 40 只。",
+  "detail": "指数观察机器人、控制系统及自动化配套企业。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 40 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932438",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932438cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 40,
   "memberTickers": [
@@ -14894,11 +15165,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "人工智能",
-  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932456",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -14982,11 +15253,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "AI 软件与应用",
-  "detail": "指数观察模型在软件和业务流程中的应用。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "指数观察模型在软件和业务流程中的应用。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932579",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932579cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -15053,11 +15324,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "AI 软件与应用",
-  "detail": "指数观察模型在软件和业务流程中的应用。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "指数观察模型在软件和业务流程中的应用。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932610",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932610cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -15124,11 +15395,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "AI 软件与应用",
-  "detail": "指数观察模型在软件和业务流程中的应用。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "指数观察模型在软件和业务流程中的应用。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932636",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932636cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -15195,11 +15466,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "AI 软件与应用",
-  "detail": "指数观察模型在软件和业务流程中的应用。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "指数观察模型在软件和业务流程中的应用。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932644",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932644cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -15266,11 +15537,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "人工智能",
-  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为沪深港。成分表日期为 2026-12-17，完整样本 319 只。",
+  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为沪深港。成分表日期为 2026-12-24，完整样本 319 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932737",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932737cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 319,
   "memberTickers": [
@@ -15601,16 +15872,87 @@
  {
   "type": "index",
   "market": "CN",
+  "code": "932740",
+  "name": "中证工银理财人工智能50指数",
+  "provider": "中证指数有限公司",
+  "venue": "指数",
+  "theme": "人工智能",
+  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
+  "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=932740",
+  "asOf": "2026-12-24",
+  "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+  "holdingsAsOf": "2026-12-24",
+  "membershipBasis": "index",
+  "sourceMemberCount": 50,
+  "memberTickers": [
+   "002008",
+   "002063",
+   "002273",
+   "002322",
+   "002351",
+   "002373",
+   "002380",
+   "002415",
+   "002613",
+   "002833",
+   "002962",
+   "002987",
+   "300017",
+   "300171",
+   "300223",
+   "300306",
+   "300358",
+   "300445",
+   "300457",
+   "300515",
+   "300556",
+   "300613",
+   "300661",
+   "300768",
+   "300823",
+   "301330",
+   "301528",
+   "301607",
+   "601869",
+   "603039",
+   "603042",
+   "603100",
+   "603390",
+   "603986",
+   "688002",
+   "688008",
+   "688018",
+   "688045",
+   "688232",
+   "688252",
+   "688416",
+   "688475",
+   "688518",
+   "688536",
+   "688600",
+   "688612",
+   "688630",
+   "688653",
+   "688667",
+   "688766"
+  ],
+  "memberSources": [
+   "cn-csi-932740"
+  ]
+ },
+ {
+  "type": "index",
+  "market": "CN",
   "code": "950125",
   "name": "上证科创板半导体材料设备主题指数",
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "半导体与芯片",
-  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 30 只。",
+  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 30 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=950125",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950125cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -15631,7 +15973,8 @@
   "related": [
    "588170",
    "588710",
-   "589020"
+   "589020",
+   "589910"
   ]
  },
  {
@@ -15642,11 +15985,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "半导体与芯片",
-  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=950162",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950162cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -15665,6 +16008,7 @@
    "688153",
    "688213",
    "688220",
+   "688252",
    "688256",
    "688262",
    "688279",
@@ -15679,6 +16023,7 @@
    "688508",
    "688521",
    "688525",
+   "688536",
    "688591",
    "688593",
    "688601",
@@ -15686,6 +16031,7 @@
    "688702",
    "688709",
    "688728",
+   "688766",
    "688795",
    "688798",
    "688802"
@@ -15715,11 +16061,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "人工智能",
-  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 30 只。",
+  "detail": "指数观察AI 产业链上的相关上市公司。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 30 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=950180",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -15782,11 +16128,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "AI 软件与应用",
-  "detail": "指数观察模型在软件和业务流程中的应用。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 30 只。",
+  "detail": "指数观察模型在软件和业务流程中的应用。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 30 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=950398",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950398cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 30,
   "memberTickers": [
@@ -16260,11 +16606,11 @@
   "provider": "中华证券交易服务有限公司（委托中证指数编制）",
   "venue": "指数",
   "theme": "半导体与芯片",
-  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=990001",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/990001cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -16323,11 +16669,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "智能驾驶",
-  "detail": "这是产业链配套指数，样本范围包含汽车电子、智能汽车或车联网应用以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含汽车电子、智能汽车或车联网应用以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=H11052",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H11052cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -16366,6 +16712,7 @@
    "688326",
    "688521",
    "688567",
+   "688612",
    "688787"
   ],
   "related": [
@@ -16382,11 +16729,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "半导体与芯片",
-  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=H30007",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30007cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -16427,6 +16774,7 @@
    "688525",
    "688702",
    "688728",
+   "688766",
    "688783",
    "688981"
   ],
@@ -16447,11 +16795,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "半导体与芯片",
-  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 84 只。",
+  "detail": "这是产业链配套指数，样本范围包含芯片设计、制造、设备及材料等半导体业务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 84 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=H30184",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30184cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 84,
   "memberTickers": [
@@ -16508,12 +16856,14 @@
    "688469",
    "688521",
    "688525",
+   "688536",
    "688549",
    "688608",
    "688652",
    "688702",
    "688709",
    "688728",
+   "688766",
    "688783",
    "688981"
   ],
@@ -16529,11 +16879,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "软件",
-  "detail": "这是产业链配套指数，样本范围包含软件产品与服务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 50 只。",
+  "detail": "这是产业链配套指数，样本范围包含软件产品与服务以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 50 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=H30202",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30202cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 50,
   "memberTickers": [
@@ -16591,7 +16941,8 @@
    "159068",
    "159590",
    "159899",
-   "515230"
+   "515230",
+   "562730"
   ]
  },
  {
@@ -16602,11 +16953,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "通信与互连",
-  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 150 只。",
+  "detail": "这是产业链配套指数，样本范围包含网络设备、通信服务或互连基础设施以及面向其他行业的业务。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 150 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=H30318",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30318cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 150,
   "memberTickers": [
@@ -16715,6 +17066,7 @@
    "688498",
    "688502",
    "688525",
+   "688536",
    "688549",
    "688615",
    "688652",
@@ -16722,6 +17074,7 @@
    "688692",
    "688702",
    "688728",
+   "688766",
    "688775",
    "688783",
    "688981"
@@ -16738,11 +17091,11 @@
   "provider": "中证指数有限公司",
   "venue": "指数",
   "theme": "机器人",
-  "detail": "指数观察机器人、控制系统及自动化配套企业。覆盖市场为中国内地。成分表日期为 2026-12-17，完整样本 63 只。",
+  "detail": "指数观察机器人、控制系统及自动化配套企业。覆盖市场为中国内地。成分表日期为 2026-12-24，完整样本 63 只。",
   "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=H30590",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "holdingsUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
-  "holdingsAsOf": "2026-12-17",
+  "holdingsAsOf": "2026-12-24",
   "membershipBasis": "index",
   "sourceMemberCount": 63,
   "memberTickers": [
@@ -16825,17 +17178,5 @@
    "562360",
    "562500"
   ]
- },
- {
-  "type": "index",
-  "market": "CN",
-  "code": "932740",
-  "name": "中证工银理财人工智能50指数",
-  "provider": "中证指数有限公司",
-  "venue": "指数",
-  "theme": "人工智能",
-  "detail": "编制方列示的发布日期为 12 月 18 日，计划从人工智能基础层、技术层与应用层选取 50 只证券，每季调整。核查时完整样本表尚无法读取。",
-  "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/932740",
-  "asOf": "2026-12-18"
  }
 ]

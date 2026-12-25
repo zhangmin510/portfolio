@@ -1,7 +1,7 @@
 {
   "version": 1,
   "basePath": "/panoramas/",
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-25",
   "vendors": [
     {
       "file": "chart.umd.min.js",
@@ -20,7 +20,7 @@
       "slug": "ai-search-benchmark-paper",
       "title": "AI 搜索评测论文全景图",
       "subtitle": "如何找到值得研究的搜索评测问题？",
-      "description": "按题源和时效对比 39 个基准，查找尚未覆盖的维度组合。给 6 个选题调权重，估算样本量，再用 20 项清单检查投稿准备。",
+      "description": "按题源和时效对比 41 个基准，查找尚未覆盖的维度组合。给 6 个选题调权重，估算样本量，再用 20 项清单检查投稿准备。",
       "category": "Agent 与搜索",
       "tags": [
         "AI 搜索",
@@ -32,9 +32,9 @@
         "BrowseComp"
       ],
       "source": "src/panoramas/ai-search-benchmark-paper.html",
-      "updatedAt": "2026-12-18",
-      "updateSummary": "基准库增至 39 项。EvidenceQuest 比较网页检索的离线与在线结果；EnterpriseSaga 固定问题和标准证据，测试扩大企业背景语料后得分如何变化。",
-      "sourceSha256": "9ce2b9d8c13c597810ac8b2696c892a8229433b2c1d524a91cea6bd18003db96"
+      "updatedAt": "2026-12-25",
+      "updateSummary": "基准库增至 41 项。LexBench-Web-Fetch 检查是否取得所需网页内容，AutoResearchBench 的 12 月修订稿分别衡量找对一篇论文和找齐一组论文。",
+      "sourceSha256": "e5a29901d760cdac2697960e9e019f62bd818fbe238d9da3fc4c218de8669780"
     },
     {
       "slug": "car-maintenance",
@@ -70,9 +70,9 @@
         "持仓成本"
       ],
       "source": "src/panoramas/investment-atlas.html",
-      "updatedAt": "2026-12-18",
-      "updateSummary": "补齐 12 月 FOMC 决议及中央经济工作会议，按最终招股书列出 ANT 12 月 15 日可售上限，并标出纳指 100 调整的公告日与生效日。",
-      "sourceSha256": "509fc7061446ab98e806312549874266b1661755ea59a437dac5bb745fdb5660"
+      "updatedAt": "2026-12-25",
+      "updateSummary": "纳斯达克 100 年度调整于 12 月 21 日开盘前生效。事件日历列出调入的五家公司及调出的五个证券代码。",
+      "sourceSha256": "6e4c5eaf44168d4c68990400790a3852607de9245f2837b3b1533bc429614d84"
     },
     {
       "slug": "human-ai-agreement",
@@ -91,9 +91,9 @@
         "PPI++"
       ],
       "source": "src/panoramas/human-ai-agreement.html",
-      "updatedAt": "2026-12-18",
-      "updateSummary": "补入 12 月 14 日的中文评分研究，比较 9 个模型投票与 5 位人工标注的分歧，并保留原稿模拟数据和 11 月文献表的日期。",
-      "sourceSha256": "e16a656e28df7b11e6d6289d548512206380a290fcb3a9bf6235879fa186e5af"
+      "updatedAt": "2026-12-25",
+      "updateSummary": "补入两项 12 月研究，解释六位模型评委的共识与人工偏好之间的差距，以及判断两个系统胜负前怎样检验人工量表的分辨能力。",
+      "sourceSha256": "ba5952bc3d03ff447772ab00b0e90e9990b41817a8a22efce1cf25e40e8e6a90"
     },
     {
       "slug": "china-us-ai-compute",
@@ -112,9 +112,9 @@
         "合作网络"
       ],
       "source": "src/panoramas/china-us-ai-compute.html",
-      "updatedAt": "2026-12-18",
-      "updateSummary": "在合作网络和年表录入 DeepSeek 1214 双硬件训练披露，补入美国参议院 12 月 17 日出口管制监督听证记录。训练卡数和份额尚未披露。 按财报纠正腾讯、阿里季度资本开支的单位换算，分别约合 115 亿、71 亿美元。",
-      "sourceSha256": "8c6b697d289d08646a61ee41f372de1970b5cc9d98f2c27b82e08b9e1bf35c71"
+      "updatedAt": "2026-12-25",
+      "updateSummary": "中美年表加入无锡昇腾集群上线、Beaver Valley 购电与拟建机组、MiniMax 联合四家 EDA 企业的芯片设计与 FPGA 验证。",
+      "sourceSha256": "e591c8767aa593347c3f6cef4ab209cb375a7c4d105bde4af10a548edc943e7d"
     },
     {
       "slug": "politics-panorama",
@@ -133,9 +133,9 @@
         "问责"
       ],
       "source": "src/panoramas/politics-panorama.html",
-      "updatedAt": "2026-12-18",
-      "updateSummary": "补齐路易斯安那州最后两场决选，众院计席为 260 比 175。以俄亥俄州特别选举当选人 12 月 15 日宣誓说明本届参院席位与下一届选举结果的区别。",
-      "sourceSha256": "b0d5672ba7c6c7d0b899183934940cec1e37e3abd9a85fadc28f489271b77aaa"
+      "updatedAt": "2026-12-25",
+      "updateSummary": "补入全国人大常委会 12 月 28–31 日会期和 12 月 24 日法工委对两份拟二审草案的说明，标明尚待审议。",
+      "sourceSha256": "c2d7919de66b3a3a6fc6ab1994078a9db2bb5494dfa813aaa0a26fd84c013041"
     },
     {
       "slug": "senior-health",
@@ -153,9 +153,9 @@
         "疫苗"
       ],
       "source": "src/panoramas/senior-health.html",
-      "updatedAt": "2026-12-18",
-      "updateSummary": "老年 2 型糖尿病卡补入 12 月 14 日发布的 ADA 2027 版照护交接建议。",
-      "sourceSha256": "ed6eb2da588897ad973d0910c03c76a02cdbb20ec37a9cc37dcbb8490ba7c176"
+      "updatedAt": "2026-12-25",
+      "updateSummary": "在肺炎与流感卡补入 60 岁及以上哨点就诊者第 51 周检测结果，门急诊和住院两类样本检出率前三位相同。",
+      "sourceSha256": "7187485fbba7040a349b0b9ecd34cd395914c3b70980d16a3666de4fff88f467"
     },
     {
       "slug": "agi-panorama",
@@ -174,9 +174,9 @@
         "2027–2028"
       ],
       "source": "src/panoramas/agi-panorama.html",
-      "updatedAt": "2026-12-18",
-      "updateSummary": "用 METR 图 10 原始数据重绘 15 个模型的时间视界，补全 95% 置信区间，并修正外推的日期起点。原稿跨任务集数据另表留存。",
-      "sourceSha256": "a61075feeee436cde029c2d4336b41cf32092138d8615536caab521d3baeb503"
+      "updatedAt": "2026-12-25",
+      "updateSummary": "时间线补入 Claude Opus 5.6、Sonnet 5.6 的发布，以及 METR 对 Amazon Ergo 证据的审阅。时间视界曲线继续使用 11 月的实际测量。",
+      "sourceSha256": "16d2e8fb800fefb723401e78a8fa2d4cc07509a44160501ae5244384f11a4be7"
     },
     {
       "slug": "zhuhai-airshow",
@@ -217,9 +217,9 @@
         "中美对比"
       ],
       "source": "src/panoramas/llm-train-infer-pipeline.html",
-      "updatedAt": "2026-12-18",
-      "updateSummary": "模型比较表加入 GPT-6.3 Astra 和 DeepSeek Flash-1214，强化学习节点补入 MiniMax M4 领域专家训练与合并，三项均可从交互时间轴回查。",
-      "sourceSha256": "f17c9cbd173fca06dab9e4a903a27438cfee127cd8e695451e3b177548ec983a"
+      "updatedAt": "2026-12-25",
+      "updateSummary": "训练数据节点说明如何保留上下文并屏蔽损失。推理节点加入 Ergo 的 Trainium3 实测披露与计价，模型比较和年表补入 Claude 5.6。",
+      "sourceSha256": "faa3e01f32f469e6aab95caafeb77ac121b026adfc277c5f5d6f67923a5d5f8f"
     },
     {
       "slug": "child-health",
@@ -236,9 +236,9 @@
         "疾病频率"
       ],
       "source": "src/panoramas/child-health.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "f5af4103207c911b3fd1c44d2aff1b17ad3242b840f81b86fc3554d2049cb50a",
-      "updateSummary": "流感卡新增中国疾控第 50 周分龄监测，标明病例样本、观察期及发布日期。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "3b7f25f0e92ae0596120080d12599e23d962cdada63154ebb0ece7497d26ed76",
+      "updateSummary": "更新中国疾控第 51 周流感监测。216 家哨点医院门急诊流感样病例样本阳性率 44.4%，较上周增加 2.3 个百分点。5–14 岁病例组仍居各年龄组之首。"
     },
     {
       "slug": "pstack",
@@ -281,9 +281,9 @@
         "港元债券"
       ],
       "source": "src/panoramas/fed-rate-cycles.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "2eaa67083333703e0442b2209cc5b88133e68891b49fced7c7b8eaba679bac4b",
-      "updateSummary": "用纽约联储成交数据核对加息前后，12 月 9 日 EFFR 为 3.89%，10–16 日五个交易日均为 4.14%。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "937ce8fb91d7389f73fd9c9ec22fb996d8bf06a977b712bbe00673ff6ee98391",
+      "updateSummary": "追踪 12 月 10–23 日共十个交易日，纽约联储公布的有效联邦基金利率均为 4.14%。补入 12 月 21 日和 23 日的实际成交额，完整月度资产序列仍至 11 月。"
     },
     {
       "slug": "search-quality-atlas",
@@ -311,9 +311,9 @@
         "月活用户"
       ],
       "source": "src/panoramas/search-quality-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "c24ad9a2d1d4ab753477ac618ef06d16ef0acb171462a1ebcdf9c795f522f330",
-      "updateSummary": "补入截至 12 月 17 日的 NEEDLE 七日检索评测，涵盖 28 个接口，更新 Perplexity 两款模型 12 月 16 日生效的 API 价格。8 份 Statcounter 月表复核至 11 月。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "33d417ba483cc83c77bc9aef7489e302beaf59dd955d186b38c80876099afe4f",
+      "updateSummary": "补入 Exa 历史快照正式开放和 Perplexity 图像、视频搜索。NEEDLE 的七日窗口截至 12 月 25 日 00:13 UTC，共 29 个接口。表中可对照前后两周样本量。"
     },
     {
       "slug": "us-congress-institutions",
@@ -329,9 +329,9 @@
         "立法程序"
       ],
       "source": "src/panoramas/us-congress-institutions.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "bbd50de53950c559c2e6a6ca7092df955f3785ca0e500a823fc8530ecd677531",
-      "updateSummary": "以 H.R. 1520 的实际三步区分终止辩论、参院同意众院文本及总统签署。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "c1335c304c8b09646950a20eb5eefb8bddd6aaa42e94bf57cfd08abd2df99457",
+      "updateSummary": "标准立法路径加入农业法案 H.R. 11270 的两院表决与签署。12 月 11 日众院 376 比 43，12 月 18 日参院 88 比 9，12 月 23 日总统签署。"
     },
     {
       "slug": "toddler-dance",
@@ -364,9 +364,9 @@
         "国会监督"
       ],
       "source": "src/panoramas/us-congress.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "eccfb496e689ddaea7e199503e6afc4d3e7b935308b9a9b7c971bc2a5b5c79ab",
-      "updateSummary": "补全 2027 财年议员调薪冻结成法、法院裁定条款及股票交易限制法案送达参院的记录。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "7c904941611159be57321fbfe7f33df266785c2182329ed669d959fd19befe0a",
+      "updateSummary": "用 12 月 21、24 日参院实际召开的形式会议说明会期与表决日的区别，并标明新届国会的预定开会时间。12 月 24 日众院日历仍将 H.R. 11235 列在送达参院阶段。"
     },
     {
       "slug": "communication-principles",
@@ -399,9 +399,9 @@
         "企业年报"
       ],
       "source": "src/panoramas/china-balance-sheet.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "7ea393603cac6d4cb8b88a459a72a51a310f270ecb5bf196c14e60ecff8e63d3",
-      "updateSummary": "补入 11 月末社融存量和 1–11 月住户贷款净变动，并用商品房销售面积说明存量、期间净额和交易流量的区别。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "2408867e09b1a58a0cd191415b2aba29c4d1815d7090f41b4245993174499658",
+      "updateSummary": "财政部披露前 11 个月全国土地出让收入 22,557 亿元、相关支出 31,275 亿元。土地收入图新增累计流量和同比说明，保留 2023–2025 全年曲线。"
     },
     {
       "slug": "official-tenures",
@@ -418,9 +418,9 @@
         "人物关系图"
       ],
       "source": "src/panoramas/official-tenures.html",
-      "updatedAt": "2026-12-10",
-      "sourceSha256": "e8917550a0b4290ef52213f33219469998f612e214851d4b87b870245b94ff08",
-      "updateSummary": "补入张国清兼任上海市委书记，按公告划定前任交接范围，区分自然资源部党组书记调整与部长任免。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "21cf4fa17a13f3292f944c8e94431fb42eff9d0526d6d808a58ccda70df54024",
+      "updateSummary": "记入 12 月 18 日辽宁省委十四届一次全会选举许昆林继续担任省委书记，在原任期上补入当选依据，保留 2025 年首次履职日起点。"
     },
     {
       "slug": "riemann-hypothesis",
@@ -435,9 +435,9 @@
         "形式化证明"
       ],
       "source": "src/panoramas/riemann-hypothesis.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "f8689492a39a583a9f62835892ff6874d6fa1a92df5aac4e9b226a67c3fa8803",
-      "updateSummary": "补入 12 月 12–16 日扩展黎曼猜想等 41 条命题的机器核验，区分原始工程和可读版的检查结果，并收录短证明讲义修订与新判据的证明边界。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "266e3c89e52344cfea49ccebc77401006168fb74389267276dc98463a326e5d4",
+      "updateSummary": "补入克雷数学研究所 12 月 23 日对 11 月公告的正式回应。题目官方状态仍为 Active，研究所尚未宣布颁奖。"
     },
     {
       "slug": "hongguo-short-drama",
@@ -469,9 +469,9 @@
         "ETF 与指数"
       ],
       "source": "src/panoramas/ai-equity-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "e843785d322111a37fa1f2b59f6faa4969d85ef8a0242c22e915c424af5294ac",
-      "updateSummary": "港交所五项指数及八只国证、深证指数已按 12 月 14 日生效名单调整。新增基本半导体，移出暂停交易的 Stem。合计 2536 条挂牌记录，17 只美股 ETF 和 10 只港股 ETF 已按发行方披露刷新。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "0779de0c7a0ae6d57ddb0bbe0e537ebebdde7ee992448838ee03ee86ff4822c8",
+      "updateSummary": "中证工银理财人工智能 50 指数的全部 50 只成分已核实，新增 17 家沪深公司。三地共 2556 条挂牌记录。15 只美股 ETF 已刷新至 12 月 23–24 日，另两只沿用 12 月 18 日实绩。"
     },
     {
       "slug": "ai-infra-book",
@@ -503,9 +503,9 @@
         "插件"
       ],
       "source": "src/panoramas/deepseek-harness.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "6a3b3f0f8cbacb05f38a99ed4905dcc4647db0482a71717cf6079aa2dfb7433a",
-      "updateSummary": "更新到 12 月 17 日候选版 RC4，说明电脑操作插件何时改为默认开启，以及可选命令说明的变化。重查六个社区仓库的星标数。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "b7ae140bf9e4ab0af3819521f8ab29110d02b51a86a7e37357c7a2ae98527e64",
+      "updateSummary": "新增 12 月 23 日发布的 0.3.0 RC5 与 0.4.0 alpha.1，展示多目录工作区、分任务辅助模型、电脑操作等待审批状态，并更新六个社区插件的星标数。"
     },
     {
       "slug": "model-benchmark-atlas",
@@ -520,9 +520,9 @@
         "Google"
       ],
       "source": "src/panoramas/model-benchmark-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "7451842172ec094e2105ed56ee3190db1b873a4a1aadf27bcc020a1f8e6e5620",
-      "updateSummary": "补录 GPT-6.3 Astra 六项成绩与每任务成本，以及 Gemini Live 系列实时语音、视听交互和 Lyria 4 音乐生成评测。全图共 176 项基准、538 条使用记录。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "db58273ad0df8d03f141ff567de67239c8172aa1cbd6989ea88cf49a0f5de322",
+      "updateSummary": "补入 Gemini Helium、Claude Opus / Sonnet 5.6 与 OpenAI Voyager 的 30 条官方使用记录。全图收录 180 项基准、568 条记录，区分 GPT-Ada 仿真结果与未具名候选模型的预测回测。"
     },
     {
       "slug": "mac-mini-use-cases",
@@ -562,7 +562,7 @@
       "slug": "recursive-self-improvement",
       "title": "RSI · 递归自我改进全景图",
       "subtitle": "AI 如何改进自己的改进能力",
-      "description": "探索六个层级、20 项研究与四组逐轮案例，比较隐藏测试、改进器能力和计算成本，再动手调节反馈实验。",
+      "description": "探索六个层级、22 项研究与四组逐轮案例，比较隐藏测试、改进器能力和计算成本，再动手调节反馈实验。",
       "category": "Agent 与搜索",
       "tags": [
         "RSI",
@@ -570,15 +570,15 @@
         "逐轮交互案例"
       ],
       "source": "src/panoramas/recursive-self-improvement.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "e2b16d2f74a158bef308f4f695c2e136c44226be651e8801b8bc1bc59f03c0f7",
-      "updateSummary": "研究坐标增至 20 项。12 月 14 日的预印本比较固定模型下的 Agent 改写，15 组两轮均有候选的组合中，有 3 组在维持平均质量时节省了 token。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "d3e6a2fe118a972cbbaf3e812e6ca0ae4f2697fbbfc83932be2f7d7c6735d2f3",
+      "updateSummary": "研究坐标增至 22 项。R³ 对照三代编辑器在筛选样本与新种子上的收益。RoTTA 因子实验展示两条反馈合用时可能出现的额外误差。"
     },
     {
       "slug": "ai-subscription-token-atlas",
       "title": "AI 订阅与 Token Plan 全景图",
       "subtitle": "重度编程与 Agent 的月度成本",
-      "description": "用 20 款模型试算输入、输出、缓存与重试成本。比较 ChatGPT Pro、Google AI Ultra 编程试点和 MiniMax M Plan 的额度与适用范围。",
+      "description": "用 24 款模型试算输入、输出、缓存与重试成本。比较 ChatGPT Pro、Google AI Ultra 编程试点和 MiniMax M Plan 的额度与适用范围。",
       "category": "行业与基础设施",
       "tags": [
         "AI 订阅",
@@ -586,9 +586,9 @@
         "成本测算"
       ],
       "source": "../html/ai-subscription-token-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "cd62b29adc7d676cb1d5ee35beb63b9eeb5adc4064f960b1eb59f1b12e6bfbae",
-      "updateSummary": "新增 GPT-6.3 Astra 短、长上下文报价与输入输出上限，可试算 20 款模型。DeepSeek 指向 1214 版，另列 Gemini 4 明年 1 月的缓存费率。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "6057e67e57730f0a34281e2eb4b775d6ef4fd7a6beb21eef70c263fb4059d641",
+      "updateSummary": "试算新增 Claude Opus / Sonnet 5.6、Gemini Helium、Amazon Ergo，现有 24 款 API 模型。另列 Claude 假期限时加额及 Perplexity 的 Gemini Flex 渠道折扣。"
     },
     {
       "slug": "minimind-nanochat-panorama",
@@ -602,9 +602,9 @@
         "从零训练"
       ],
       "source": "../html/minimind-nanochat-panorama.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "7aad06d861e7e933af958d66d2a903768a5b0c1fc36689882f2ac504da9cd48b",
-      "updateSummary": "MiniMind 于 12 月 16–17 日合并 Qwen3 导出结束标记和网页多轮历史修复。nanochat 的 FP8 与 MuonMax3+ 提案仍待合并。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "2216a8e2d87774f59cdf86499d8f1b664c1e70f4320ac03d9a1fae47044b848a",
+      "updateSummary": "新增两项 12 月 19 日提出的训练对照，分别检查 PPO 早停后的优化器步数和拆批产生的 token 权重差异。两项均标为未合并，正式版本仍沿用原快照。"
     },
     {
       "slug": "girl-growth-1-7",
@@ -634,9 +634,9 @@
         "模型生态"
       ],
       "source": "../html/video-generation-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "846a580c264cc28ca80af8dde18a3027933539105feb82d9bf33b959fea815e0",
-      "updateSummary": "加入 Runway 上线的 Kling 4.5 Preview，记录先做草稿再增强的流程和未披露的输出规格。目录现有 57 个模型、61 个事件。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "9b3e3e778640030483eb97bb1b5d6ff7d8be97106a4a97337bb9569c8c5605f2",
+      "updateSummary": "新增 Seedance 2.6 在 Perplexity 的 4–30 秒生成、分辨率和按秒费率，补录 Meta Muse Video 2 的同步音频与多镜头制作。现有 59 款模型、63 个事件。"
     },
     {
       "slug": "search-panorama",
@@ -650,9 +650,9 @@
         "技术与评测"
       ],
       "source": "../html/search-panorama.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "0c02b1dacfcb2475d4f8cfcc6d441bf6ee69c0828b324fa5e66d78515aaef560",
-      "updateSummary": "增加检索效用偏好学习与 EnterpriseSaga 两个节点，分别比较词面得分与语义正确率，以及完整企业语料与指定证据下的问答表现。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "a77e50db71e1f1701cc6ad109debdf31ba8af5a82a5be3d8ca79d7e87db186b2",
+      "updateSummary": "增加云浏览器、多媒体搜索、按日期重放搜索和 R2C2 置信度评测四个节点。历史节点增至 78 个。"
     },
     {
       "slug": "search-technology",
@@ -667,9 +667,9 @@
       ],
       "source": "../html/search-technology.html",
       "noindex": true,
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "80269f15decf602376cd4e2378a97f94b745d7014605e989013a30d7835ea813",
-      "updateSummary": "新增检索效用作偏好信号，比较两个小型模型在词元 F1 与语义正确率上的差异。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "bf3f8d17ceca105bd115b85fe455c7836803b67d2785aadec2ea9ada74e3b4b1",
+      "updateSummary": "新增 Exa 按需浏览和图片与视频搜索接口，补充使用条件与适用边界。"
     },
     {
       "slug": "search-evaluation",
@@ -684,9 +684,9 @@
       ],
       "source": "../html/search-evaluation.html",
       "noindex": true,
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "cfbf2f709671f909388aff5ee3eb37c104c40e100497cb86c82d709de6952f4b",
-      "updateSummary": "新增EnterpriseSaga 企业搜索，在 12 套企业系统与 966 道题中，观察扩大背景语料如何影响跨系统证据检索。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "399e40c031836c52d67a96858c7d0f2fd8698eee63af9c2adb441d8dfcd6c4d7",
+      "updateSummary": "新增按日期重放搜索和 NTCIR R2C2 置信度，补充使用条件与适用边界。"
     },
     {
       "slug": "agent-evolution-atlas",
@@ -700,9 +700,9 @@
         "历史与趋势"
       ],
       "source": "../html/agent-evolution-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "35cfcc8fb65f35c1a5cef07bde50e614f77a06858e12a2981b368217b637f8f3",
-      "updateSummary": "时间轴增至 35 个节点，用 DeepSeek Harness 的两次候选发布说明电脑操作如何从手动开启转为默认启用，并区分动作可视化与执行结果。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "e5050483ddd29ff5a2b364bb78fa038f1f0cf072d6863298fa8fe7f9b56d3b86",
+      "updateSummary": "新增 Exa Agent Browse 正式可用的行动节点，用网页筛选与表单说明智能体何时从检索切换到浏览器，并标出支持的运行档位和费用口径。"
     },
     {
       "slug": "open-model-finetuning-atlas",
@@ -716,9 +716,9 @@
         "数据与训练"
       ],
       "source": "../html/open-model-finetuning-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "997b0eb182cbe6636c7805170bd4dd115532032412383e408a5421cdf95f0e8d",
-      "updateSummary": "加入激活式 LoRA 对齐与错位两类输入的性能对照，说明 GRPO、RLOO、蒸馏采样的张量并行组如何避免产生不一致的回答。两项均为主分支变更。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "87db617368fe334edf6deab082eab77721b9e685c5dedc31f3526cc1118299f0",
+      "updateSummary": "新增 AdaLoRA 秩裁剪后如何重载并验证适配器，以及 Blackwell 上异步 GRPO 与蒸馏的首步故障修复。两项均标为主分支变更。"
     },
     {
       "slug": "llm-distillation-atlas",
@@ -732,9 +732,9 @@
         "训练方法"
       ],
       "source": "../html/llm-distillation-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "2701e5fc1938dedfc2a83c0c64354cf2e0ed724484736bf961b7915264d25d34",
-      "updateSummary": "新增 MiniMax M4 多教师在策略蒸馏案例，区分最后合并的 28 位专家与全过程教师数量，补入多卡采样一致性检查。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "dc8d706bc521e6c7d8c4d73e7948fced9c16c900483dec9cbc124413adc11417",
+      "updateSummary": "以六个领域、三种模型规模的多教师蒸馏对照补充方法选择，分别观察收敛、稳定性和计算成本，并加入 TRL 的异步蒸馏内核修复。"
     },
     {
       "slug": "ai-evaluation-panorama",
@@ -748,9 +748,9 @@
         "前沿趋势"
       ],
       "source": "../html/ai-evaluation-panorama.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "09ec407d4f1724996c00829a9e9b3558f9aa366001c2285c11d5881b8942320f",
-      "updateSummary": "增加 LiveAV-Bench 实时视听里程碑，分别呈现轮流发言、视觉理解与响应速度，以及两款 Gemini 模型的分项差异。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "1f95f1cf251f8f583bdd7a51a85f272e72220d5bf4e1cf386855f6352e79fb48",
+      "updateSummary": "补录 NTCIR-19 R2C2 试点综述，将段落排序、带置信度的回答与支持证据分别呈现，并注明电影问答的适用范围。"
     },
     {
       "slug": "ai-compute-atlas",
@@ -764,9 +764,9 @@
         "数据中心"
       ],
       "source": "../html/ai-compute-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "39bab43f9f692ccd7a41bb5d547150ffa4ab0a4218fc5503644de0c9308b1d64",
-      "updateSummary": "算力地图增至 31 个项目。Helios 首批已交付 133 MW 关键 IT 负载，Helios I 和 II 获确认的总供电容量合计 1.63 GW，后续分期通电。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "c62e79039d75ff6c2772e44d5daef4c620e1c1d884cb499487d1b6400df58792",
+      "updateSummary": "算力地图增至 32 个项目，加入已上线的无锡梁溪昇腾 950DT 集群。用 Beaver Valley 新约说明现有发电容量、拟建机组与数据中心负载的区别。"
     },
     {
       "slug": "ai-company-atlas",
@@ -780,15 +780,15 @@
         "2025—2026"
       ],
       "source": "../html/ai-company-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "2b324dcbd979521b4b5577914bc97fb8053e859d5af360b5a43e64e8be0bba43",
-      "updateSummary": "新增 OpenAI、DeepSeek、MiniMax 和 Google 的四条产品与研究事件。公司时间轴现有 59 条记录。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "6ae01c866494e9da70e7dd63d9cb2cad82bc06e085203a5b75b30a99ac554a4e",
+      "updateSummary": "公司时间轴增至 65 个节点，加入 Google、Anthropic、MiniMax 的产品与合作进展、OpenAI Voyager，以及 Amazon Ergo 的首发和外部复核。"
     },
     {
       "slug": "llm-landscape-atlas",
       "title": "大模型全景图",
       "subtitle": "2025—2026 年的模型生态",
-      "description": "比较 14 家厂商的 71 个模型版本，查看 53 个版本的官方报价依据，按任务量试算成本，追踪 API 迁移及权重开放状态。",
+      "description": "比较 15 家厂商的 77 个模型版本，查看 57 个版本的官方报价依据，按任务量试算成本，追踪 API 迁移及权重开放状态。",
       "category": "模型与训练",
       "tags": [
         "大模型",
@@ -796,9 +796,9 @@
         "2025—2026"
       ],
       "source": "../html/llm-landscape-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "5f57a90ff82bfbf95ce8702f1a6ad2b37824b52528363e0cb5f93983bd513619",
-      "updateSummary": "模型目录增至 71 个代表版本，加入 GPT-6.3 Astra 和已开放权重的 DeepSeek V4.1 Flash-1214，记录 Argon 旧标识在 12 月 15 日转向 Carbon。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "3b5d51c4412e85756b15f5d5e63583460114edfe2e6dae28059ab10954e4e468",
+      "updateSummary": "模型目录扩大至 15 家厂商、77 个版本、57 条报价依据。加入 Claude 5.6 双款、Gemini Helium、Amazon Ergo、GPT-Ada 和 GPT-6.2 Cyber，其中两款仅限指定合作方。"
     },
     {
       "slug": "llm-training-atlas",
@@ -812,15 +812,15 @@
         "交互图谱"
       ],
       "source": "../html/llm-training-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "9e1a930aa65b6070eb8705599b61b3f0e88410bc0d4bfea278fb36c178c3c324",
-      "updateSummary": "强化学习节点补入 MiniMax M4 的两个后训练阶段。读者可以对照领域专家如何形成、学生如何获得逐步监督，以及合并后应回测哪些能力。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "89794be63ad4ebf5de9b6b2b3d1e0863026921bdb76dcf4dd70351c01c6c444c",
+      "updateSummary": "数据准备环节新增预训练与中期训练的监督目标区分，用表格单位和搜索返回值说明哪些内容应保留、哪些 token 应参与损失。"
     },
     {
       "slug": "ai-evaluation-atlas",
       "title": "AI 评测行业全景",
       "subtitle": "评测生态、方法与参与者",
-      "description": "从六条赛道进入 18 个细分方向，比较 42 个基准、框架和平台，查看任务、指标、适用场景与原始出处。",
+      "description": "从六条赛道进入 18 个细分方向，比较 43 个基准、框架和平台，查看任务、指标、适用场景与原始出处。",
       "category": "评测与可靠性",
       "tags": [
         "评测行业",
@@ -828,9 +828,9 @@
         "能力维度"
       ],
       "source": "../html/ai-evaluation-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "3c823a985bf4d7b7920547ef7acf0a89f43bb65518c7d4d9ef38d59190975298",
-      "updateSummary": "在视频理解方向加入 LiveAV-Bench，补上实时视频、插话和响应速度的评测方法与适用场景。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "596b8880fe717eb121251eeaaf7cdaeb119bd7503f02b5c27466a239ab937b40",
+      "updateSummary": "检索增强生成方向加入 NTCIR-19 R2C2，列明两类提交、八支参评队伍和领域边界。"
     },
     {
       "slug": "eval-quest",
@@ -860,9 +860,9 @@
         "案例演示"
       ],
       "source": "src/panoramas/managed-agent-atlas.html",
-      "updatedAt": "2026-12-18",
-      "sourceSha256": "bbeeb10598994603ec353c381c4386cac58058ba7f96a1b366c0b6287d434a45",
-      "updateSummary": "补入 AgentCore Runtime V2 在 PUBLIC 网络挂载 EFS、S3 Files 的正式可用状态及 Gateway 搜索新增地区，同时说明 Claude 受限沙箱的跨组织凭据限制。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "c5645f10a15f841f165fc52f59c839e5c8abde035d8617b56eab9a2b9afe8b4b",
+      "updateSummary": "补入 12 月 22 日 Claude Messages 响应续传测试版，区分输出续传与业务动作检查点。更新原 AgentCore Starter Toolkit 归档及 AWS 迁移计划。"
     }
   ]
 }

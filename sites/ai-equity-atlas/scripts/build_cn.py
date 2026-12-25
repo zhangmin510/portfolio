@@ -354,14 +354,14 @@ def fund_memberships(active):
         (
             "botz",
             "Global X BOTZ",
-            "2026-12-16",
-            "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261216.csv",
+            "2026-12-23",
+            "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261223.csv",
         ),
         (
             "humn",
             "Roundhill HUMN",
-            "2026-12-18",
-            "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12172026.csv",
+            "2026-12-24",
+            "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12232026.csv",
         ),
     ]
     by_code = {}
@@ -497,6 +497,7 @@ def compile_data():
         ("932636", "中证人工智能应用臻选指数"),
         ("932644", "中证科创创业人工智能应用软件臻选指数"),
         ("932737", "中证中银沪深港人工智能产业指数"),
+        ("932740", "中证工银理财人工智能50指数"),
         ("950180", "上证科创板人工智能指数"),
         ("950398", "上证科创板人工智能应用臻选指数"),
         ("H30590", "中证机器人指数"),

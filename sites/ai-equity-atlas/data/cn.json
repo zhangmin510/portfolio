@@ -1,30 +1,30 @@
 {
  "market": "CN",
- "asOf": "2026-12-18",
- "methodology": "11 月 20 日以上海、深圳、北京交易所 5,579 只在册人民币普通股为底表，筛查主营业务、26 个直接相关板块、21 个配套板块及具名公司资料。12 月 18 日按交易所名录核对沪市 681 个、深市 1,103 个代码和简称，并用巨潮资讯披露代码表核对北交所 84 个样本。北交所完整名录、公司档案和板块关系沿用上期记录。另按中证 12 月 17 日、国证 11 月 30 日完整样本与 12 月 14 日生效的调样名单复核 20 个主题指数，按 12 月 16 日 BOTZ 与 18 日 HUMN 的披露复核两只机器人基金的沪深持仓。板块包括研发、合作、参股及采购关系，配套板块样本须有 AI 关键词或独立业务证据。 另按 Global X 香港 12 月 16 日披露的逐日持仓，补充旗下港股 ETF 与已有沪深样本的持仓关系。",
+ "asOf": "2026-12-25",
+ "methodology": "11 月 20 日以上海、深圳、北京交易所 5,579 只在册人民币普通股为底表，筛查主营业务、26 个直接相关板块、21 个配套板块及具名公司资料。12 月 25 日按交易所名录核对沪市 689 个、深市 1,112 个代码和简称，并用巨潮资讯披露代码表核对北交所 84 个样本。北交所完整名录、公司档案和板块关系沿用上期记录。另按中证 12 月 24 日、国证 11 月 30 日完整样本与 12 月 14 日生效的调样名单复核 21 个主题指数，按 12 月 23 日 BOTZ 与 24 日 HUMN 的披露复核两只机器人基金的沪深持仓。板块包括研发、合作、参股及采购关系，配套板块样本须有 AI 关键词或独立业务证据。 另按 Global X 香港 12 月 23 日披露的逐日持仓，补充旗下港股 ETF 与已有沪深样本的持仓关系。",
  "sources": [
   {
    "id": "cn-list-sh",
    "kind": "exchange",
    "title": "上海证券交易所 · 股票列表",
    "url": "https://www.sse.com.cn/assortment/stock/list/share/",
-   "scope": "12 月 18 日读取交易所股票名录，2,317 个代码符合本页普通股规则，其中 681 个来自已收录样本。按代码和证券简称复核，除权除息标记另行处理。",
-   "asOf": "2026-12-18"
+   "scope": "12 月 25 日交易所名录中有 2,318 个代码符合本页普通股规则，与所收录 689 个样本逐项核对。",
+   "asOf": "2026-12-25"
   },
   {
    "id": "cn-list-sz",
    "kind": "exchange",
    "title": "深圳证券交易所 · 股票列表",
    "url": "https://www.szse.cn/market/product/stock/list/index.html",
-   "scope": "12 月 18 日读取交易所股票名录，2,905 个代码符合本页普通股规则，其中 1,103 个来自已收录样本。按代码和证券简称复核，除权除息标记另行处理。",
-   "asOf": "2026-12-18"
+   "scope": "12 月 25 日交易所名录中有 2,906 个代码符合本页普通股规则，与所收录 1,112 个样本逐项核对。",
+   "asOf": "2026-12-25"
   },
   {
    "id": "cn-list-bj",
    "kind": "exchange",
    "title": "北京证券交易所 · 股票列表",
    "url": "https://www.bse.cn/nq/listedcompany.html",
-   "scope": "11 月 20 日北交所名录有 356 只证券符合本页普通股规则。12 月 18 日名录接口返回 HTTP 403，当日另使用巨潮资讯披露代码表核对 84 只已收录样本的代码与简称。",
+   "scope": "11 月 20 日北交所名录有 356 只证券符合本页普通股规则。12 月 25 日名录接口返回 HTTP 403，当日另使用巨潮资讯披露代码表核对 84 只已收录样本的代码与简称。",
    "asOf": "2026-11-20"
   },
   {
@@ -32,8 +32,8 @@
    "kind": "other",
    "title": "巨潮资讯 · 信息披露证券代码与简称",
    "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
-   "asOf": "2026-12-18",
-   "scope": "12 月 18 日读取信息披露证券代码表，共 6,273 条，其中 363 条为 920 开头的 A 股。逐笔核对本页 84 个北交所样本的代码和简称。北交所全市场名录沿用 11 月 20 日底表。"
+   "asOf": "2026-12-25",
+   "scope": "12 月 25 日巨潮披露代码表共 6,275 条，920 开头的 A 股 363 条，核对 84 只北交所样本。北交所名录接口返回 HTTP 403，完整底表仍取 11 月 20 日。"
   },
   {
    "id": "cn-profiles",
@@ -425,7 +425,7 @@
    "title": "中证人工智能主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930713cons.xls",
    "scope": "指数代码 930713，完整样本 50 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-931071",
@@ -433,7 +433,7 @@
    "title": "中证人工智能产业指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931071cons.xls",
    "scope": "指数代码 931071，完整样本 50 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-931441",
@@ -441,7 +441,7 @@
    "title": "中证人工智能50指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931441cons.xls",
    "scope": "指数代码 931441，完整样本 50 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-931487",
@@ -449,7 +449,7 @@
    "title": "中证沪港深人工智能50指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931487cons.xls",
    "scope": "指数代码 931487，完整样本 50 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-931688",
@@ -457,7 +457,7 @@
    "title": "中证算力基础设施主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/931688cons.xls",
    "scope": "指数代码 931688，完整样本 50 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-932359",
@@ -465,7 +465,7 @@
    "title": "中证国新国企人工智能主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932359cons.xls",
    "scope": "指数代码 932359，完整样本 40 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-932383",
@@ -473,7 +473,7 @@
    "title": "中证沪深港算力主题指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932383cons.xls",
    "scope": "指数代码 932383，完整样本 59 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-932438",
@@ -481,7 +481,7 @@
    "title": "中证科创创业机器人指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932438cons.xls",
    "scope": "指数代码 932438，完整样本 40 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-932456",
@@ -489,7 +489,7 @@
    "title": "中证科创创业人工智能指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932456cons.xls",
    "scope": "指数代码 932456，完整样本 50 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-932579",
@@ -497,7 +497,7 @@
    "title": "中证科创创业人工智能应用臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932579cons.xls",
    "scope": "指数代码 932579，完整样本 50 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-932610",
@@ -505,7 +505,7 @@
    "title": "中证人工智能应用软件臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932610cons.xls",
    "scope": "指数代码 932610，完整样本 50 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-932636",
@@ -513,7 +513,7 @@
    "title": "中证人工智能应用臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932636cons.xls",
    "scope": "指数代码 932636，完整样本 50 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-932644",
@@ -521,7 +521,7 @@
    "title": "中证科创创业人工智能应用软件臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932644cons.xls",
    "scope": "指数代码 932644，完整样本 50 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-932737",
@@ -529,7 +529,7 @@
    "title": "中证中银沪深港人工智能产业指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932737cons.xls",
    "scope": "指数代码 932737，完整样本 319 只。689009 为存托凭证，未计入 A 股普通股底表。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-950180",
@@ -537,7 +537,7 @@
    "title": "上证科创板人工智能指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950180cons.xls",
    "scope": "指数代码 950180，完整样本 30 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-950398",
@@ -545,7 +545,7 @@
    "title": "上证科创板人工智能应用臻选指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/950398cons.xls",
    "scope": "指数代码 950398，完整样本 30 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-csi-H30590",
@@ -553,7 +553,7 @@
    "title": "中证机器人指数 · 完整成分表",
    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/H30590cons.xls",
    "scope": "指数代码 H30590，完整样本 63 只。",
-   "asOf": "2026-12-17"
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-cni-970070",
@@ -583,17 +583,17 @@
    "id": "cn-fund-botz",
    "kind": "fund",
    "title": "Global X BOTZ · 机器人主题持仓",
-   "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261216.csv",
-   "scope": "按基金披露日期和账户提取14个沪深 A 股代码。",
-   "asOf": "2026-12-16"
+   "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261223.csv",
+   "scope": "按管理人文件内部的 2026-12-23 及基金账户，匹配 14 个本市场证券代码。",
+   "asOf": "2026-12-23"
   },
   {
    "id": "cn-fund-humn",
    "kind": "fund",
    "title": "Roundhill HUMN · 机器人主题持仓",
-   "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12172026.csv",
-   "scope": "按基金披露日期和账户提取7个沪深 A 股代码。发行方于美东 12 月 17 日晚间公布，文件内部标为 12 月 18 日，当时美股 12 月 18 日交易尚未开盘。",
-   "asOf": "2026-12-18"
+   "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12232026.csv",
+   "scope": "按管理人文件内部的 2026-12-24 及基金账户，匹配 7 个本市场证券代码。",
+   "asOf": "2026-12-24"
   },
   {
    "id": "cn-co-000977",
@@ -792,64 +792,64 @@
    "kind": "fund",
    "title": "Global X 中国机器人及人工智能 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/global-x-china-robotics-ai-etf/#Holdings",
-   "asOf": "2026-12-16",
-   "scope": "管理人文件共 38 行证券持仓，按市场和证券代码与本市场已收录样本匹配 15 只。"
+   "asOf": "2026-12-23",
+   "scope": "管理人文件共 38 行持仓，其中 15 个已收录本市场样本匹配到证券交易代码。"
   },
   {
    "id": "cn-gxhk-02826",
    "kind": "fund",
    "title": "Global X 中国云计算 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/china-cloud-computing-etf/#Holdings",
-   "asOf": "2026-12-16",
-   "scope": "管理人文件共 49 行证券持仓，按市场和证券代码与本市场已收录样本匹配 19 只。"
+   "asOf": "2026-12-23",
+   "scope": "管理人文件共 49 行持仓，其中 19 个已收录本市场样本匹配到证券交易代码。"
   },
   {
    "id": "cn-gxhk-03119",
    "kind": "fund",
    "title": "Global X 亚洲半导体 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/asia-semiconductor-etf/#Holdings",
-   "asOf": "2026-12-16",
-   "scope": "管理人文件共 42 行证券持仓，按市场和证券代码与本市场已收录样本匹配 11 只。"
+   "asOf": "2026-12-23",
+   "scope": "管理人文件共 42 行持仓，其中 11 个已收录本市场样本匹配到证券交易代码。"
   },
   {
    "id": "cn-gxhk-03191",
    "kind": "fund",
    "title": "Global X 中国半导体 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/global-x-china-semiconductor-etf/#Holdings",
-   "asOf": "2026-12-16",
-   "scope": "管理人文件共 35 行证券持仓，按市场和证券代码与本市场已收录样本匹配 19 只。"
+   "asOf": "2026-12-23",
+   "scope": "管理人文件共 35 行持仓，其中 19 个已收录本市场样本匹配到证券交易代码。"
   },
   {
    "id": "cn-gxhk-03401",
    "kind": "fund",
    "title": "Global X AI 基础设施 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/global-x-ai-infrastructure-etf/#Holdings",
-   "asOf": "2026-12-16",
-   "scope": "管理人文件共 31 行证券持仓，按市场和证券代码与本市场已收录样本匹配 1 只。其中认购权一行未标交易代码。"
+   "asOf": "2026-12-23",
+   "scope": "管理人文件共 31 行持仓，其中 1 个已收录本市场样本匹配到证券交易代码。"
   },
   {
    "id": "cn-gxhk-03448",
    "kind": "fund",
    "title": "Global X 中国核心科技 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/china-core-tech-etf/#Holdings",
-   "asOf": "2026-12-16",
-   "scope": "管理人文件共 31 行证券持仓，按市场和证券代码与本市场已收录样本匹配 14 只。"
+   "asOf": "2026-12-23",
+   "scope": "管理人文件共 31 行持仓，其中 14 个已收录本市场样本匹配到证券交易代码。"
   },
   {
    "id": "cn-gxhk-03006",
    "kind": "fund",
    "title": "Global X 人工智能与创新科技主动型 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/ai-and-innovative-technology-active-etf/#Holdings",
-   "asOf": "2026-12-16",
-   "scope": "管理人文件共 28 行证券持仓，按市场和证券代码与本市场已收录样本匹配 0 只。"
+   "asOf": "2026-12-23",
+   "scope": "管理人文件共 28 行持仓，其中 0 个已收录本市场样本匹配到证券交易代码。"
   },
   {
    "id": "cn-gxhk-03139",
    "kind": "fund",
    "title": "Global X 电动车及人形机器人主动型 ETF · 管理人每日持仓",
    "url": "https://www.globalxetfs.com.hk/funds/ev-and-humanoid-robot-active-etf/#Holdings",
-   "asOf": "2026-12-16",
-   "scope": "管理人文件共 28 行证券持仓，按市场和证券代码与本市场已收录样本匹配 2 只。"
+   "asOf": "2026-12-23",
+   "scope": "管理人文件共 28 行持仓，其中 2 个已收录本市场样本匹配到证券交易代码。"
   },
   {
    "id": "cn-index-review-202612-sz",
@@ -866,6 +866,14 @@
    "url": "https://www.cnindex.com.cn/zh_information/data_resource/tymd/202611/P020261127670273216366.xlsx",
    "asOf": "2026-12-14",
    "scope": "与国证 11 月 30 日历史样本表交叉核对，全页八只相关指数已计入当期调入与调出。"
+  },
+  {
+   "id": "cn-csi-932740",
+   "kind": "index",
+   "title": "中证工银理财人工智能50指数 · 完整成分表",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "asOf": "2026-12-24",
+   "scope": "12 月 24 日披露 50 只沪深样本。按交易所、代码分别与上市名录核对。"
   }
  ],
  "companies": [
@@ -3598,7 +3606,8 @@
     "cn-bk1090",
     "cn-profiles",
     "cn-list-sz",
-    "cn-gxhk-02807"
+    "cn-gxhk-02807",
+    "cn-csi-932740"
    ],
    "aliases": [
     "大族激光科技产业集团股份有限公司",
@@ -4133,7 +4142,8 @@
     "cn-bk0800",
     "cn-bk0579",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "远光软件股份有限公司",
@@ -5824,7 +5834,8 @@
     "cn-bk1184",
     "cn-bk0802",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "浙江水晶光电科技股份有限公司",
@@ -6225,7 +6236,8 @@
    "sources": [
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "宁波理工环境能源科技股份有限公司",
@@ -6490,7 +6502,8 @@
     "cn-bk1629",
     "cn-bk1188",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "深圳市漫步者科技股份有限公司",
@@ -6805,7 +6818,8 @@
     "cn-bk0802",
     "cn-bk1135",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "北京千方科技股份有限公司",
@@ -6857,7 +6871,8 @@
     "cn-bk0800",
     "cn-bk0860",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "南京科远智慧科技集团股份有限公司",
@@ -7273,7 +7288,8 @@
     "cn-profiles",
     "cn-list-sz",
     "cn-gxhk-02807",
-    "cn-gxhk-03448"
+    "cn-gxhk-03448",
+    "cn-csi-932740"
    ],
    "aliases": [
     "杭州海康威视数字技术股份有限公司",
@@ -8838,6 +8854,26 @@
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22002611.SZ%22%29&pageSize=250"
   },
   {
+   "name": "北玻股份",
+   "ticker": "002613",
+   "venue": "SZSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sz"
+   ],
+   "aliases": [
+    "Luoyang North Glass Technology Co Ltd"
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
+  },
+  {
    "name": "奥佳华",
    "ticker": "002614",
    "venue": "SZSE",
@@ -9363,7 +9399,7 @@
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22002688.SZ%22%29&pageSize=250"
   },
   {
-   "name": "ST远智",
+   "name": "远大智能",
    "ticker": "002689",
    "venue": "SZSE",
    "sector": "software",
@@ -9381,7 +9417,8 @@
    ],
    "aliases": [
     "沈阳远大智能工业集团股份有限公司",
-    "SHENYANG YUANDA INTELLECTUAL INDUSTRY GROUP CO.,LTD"
+    "SHENYANG YUANDA INTELLECTUAL INDUSTRY GROUP CO.,LTD",
+    "ST远智"
    ],
    "relationship": "产品与服务",
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22002689.SZ%22%29&pageSize=250"
@@ -10214,7 +10251,8 @@
     "cn-bk1188",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "广州弘亚数控机械集团股份有限公司",
@@ -11451,6 +11489,26 @@
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22002960.SZ%22%29&pageSize=250"
   },
   {
+   "name": "五方光电",
+   "ticker": "002962",
+   "venue": "SZSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sz"
+   ],
+   "aliases": [
+    "HUBEI W-OLF PHOTOELECTRIC TECHNOLOGY CO., LTD."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
+  },
+  {
    "name": "豪尔赛",
    "ticker": "002963",
    "venue": "SZSE",
@@ -11707,7 +11765,8 @@
     "cn-bk1629",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "京北方信息技术股份有限公司",
@@ -12463,7 +12522,8 @@
     "cn-bk0922",
     "cn-profiles",
     "cn-list-sz",
-    "cn-gxhk-02826"
+    "cn-gxhk-02826",
+    "cn-csi-932740"
    ],
    "aliases": [
     "网宿科技股份有限公司",
@@ -14337,6 +14397,26 @@
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22300170.SZ%22%29&pageSize=250"
   },
   {
+   "name": "东富龙",
+   "ticker": "300171",
+   "venue": "SZSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sz"
+   ],
+   "aliases": [
+    "Shanghai Tofflon Science And Technology Co Ltd"
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
+  },
+  {
    "name": "中海达",
    "ticker": "300177",
    "venue": "SZSE",
@@ -14901,7 +14981,8 @@
     "cn-bk1137",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "北京君正集成电路股份有限公司",
@@ -15930,7 +16011,8 @@
    "sources": [
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "杭州远方光电信息股份有限公司",
@@ -16618,7 +16700,8 @@
    "sources": [
     "cn-csi-932737",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "楚天科技股份有限公司",
@@ -17672,6 +17755,26 @@
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22300444.SZ%22%29&pageSize=250"
   },
   {
+   "name": "康斯特",
+   "ticker": "300445",
+   "venue": "SZSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sz"
+   ],
+   "aliases": [
+    "Beijing ConST Instruments Technology Inc."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
+  },
+  {
    "name": "浩云科技",
    "ticker": "300448",
    "venue": "SZSE",
@@ -17843,6 +17946,26 @@
    ],
    "relationship": "专门指数样本",
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22300455.SZ%22%29&pageSize=250"
+  },
+  {
+   "name": "赢合科技",
+   "ticker": "300457",
+   "venue": "SZSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sz"
+   ],
+   "aliases": [
+    "SHENZHEN YINGHE TECHNOLOGY CO.,LTD"
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
   },
   {
    "name": "全志科技",
@@ -18698,6 +18821,26 @@
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22300513.SZ%22%29&pageSize=250"
   },
   {
+   "name": "三德科技",
+   "ticker": "300515",
+   "venue": "SZSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sz"
+   ],
+   "aliases": [
+    "Hunan Sundy Science and Technology Co., Ltd."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
+  },
+  {
    "name": "科大国创",
    "ticker": "300520",
    "venue": "SZSE",
@@ -19149,7 +19292,8 @@
    "sources": [
     "cn-csi-932737",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "丝路视觉科技股份有限公司",
@@ -19959,7 +20103,8 @@
     "cn-bk0800",
     "cn-bk0917",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "上海富瀚微电子股份有限公司",
@@ -20595,7 +20740,8 @@
     "cn-bk1137",
     "cn-bk0917",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "圣邦微电子(北京)股份有限公司",
@@ -21924,7 +22070,8 @@
     "cn-bk0922",
     "cn-profiles",
     "cn-list-sz",
-    "cn-cni-970070"
+    "cn-cni-970070",
+    "cn-csi-932740"
    ],
    "aliases": [
     "杭州迪普科技股份有限公司",
@@ -22549,6 +22696,26 @@
    ],
    "relationship": "产品与服务",
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22300822.SZ%22%29&pageSize=250"
+  },
+  {
+   "name": "建科智能",
+   "ticker": "300823",
+   "venue": "SZSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sz"
+   ],
+   "aliases": [
+    "TJK INTELLIGENT EQUIPMENT MANUFACTURING(TIANJIN) CO., LTD."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
   },
   {
    "name": "阿尔特",
@@ -27412,7 +27579,8 @@
     "cn-bk0800",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sz"
+    "cn-list-sz",
+    "cn-csi-932740"
    ],
    "aliases": [
     "熵基科技股份有限公司",
@@ -28394,6 +28562,26 @@
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22301525.SZ%22%29&pageSize=250"
   },
   {
+   "name": "多浦乐",
+   "ticker": "301528",
+   "venue": "SZSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sz"
+   ],
+   "aliases": [
+    "Guangzhou Doppler Electronic Technologies Co., Ltd."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
+  },
+  {
    "name": "星宸科技",
    "ticker": "301536",
    "venue": "SZSE",
@@ -28797,6 +28985,26 @@
    ],
    "relationship": "接入与适配",
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22301603.SZ%22%29&pageSize=250"
+  },
+  {
+   "name": "富特科技",
+   "ticker": "301607",
+   "venue": "SZSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sz"
+   ],
+   "aliases": [
+    "Zhejiang EV-Tech Co.,Ltd."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
   },
   {
    "name": "博实结",
@@ -33505,7 +33713,8 @@
     "cn-bk1794",
     "cn-bk1136",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932740"
    ],
    "aliases": [
     "长飞光纤光缆股份有限公司",
@@ -34041,7 +34250,8 @@
     "cn-bk1188",
     "cn-bk0995",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932740"
    ],
    "aliases": [
     "泛微网络科技股份有限公司",
@@ -34065,7 +34275,8 @@
     "cn-bk0860",
     "cn-bk0922",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932740"
    ],
    "aliases": [
     "南京华脉科技股份有限公司",
@@ -34328,6 +34539,27 @@
    ],
    "relationship": "产品与服务",
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22603090.SH%22%29&pageSize=250"
+  },
+  {
+   "name": "川仪股份",
+   "ticker": "603100",
+   "venue": "SSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sh"
+   ],
+   "aliases": [
+    "重庆川仪自动化股份有限公司",
+    "Chongqing Chuanyi Automation Co.,Ltd."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
   },
   {
    "name": "恒银科技",
@@ -35702,6 +35934,27 @@
    ],
    "relationship": "部署与应用",
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22603386.SH%22%29&pageSize=250"
+  },
+  {
+   "name": "通达电气",
+   "ticker": "603390",
+   "venue": "SSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sh"
+   ],
+   "aliases": [
+    "广州通达汽车电气股份有限公司",
+    "GUANGZHOU TONGDA AUTO ELECTRIC CO., LTD"
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
   },
   {
    "name": "华之杰",
@@ -37604,7 +37857,8 @@
     "cn-bk0917",
     "cn-profiles",
     "cn-list-sh",
-    "cn-gxhk-03191"
+    "cn-gxhk-03191",
+    "cn-csi-932740"
    ],
    "aliases": [
     "兆易创新科技集团股份有限公司",
@@ -38435,7 +38689,8 @@
     "cn-bk1090",
     "cn-bk0802",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932740"
    ],
    "aliases": [
     "烟台睿创微纳技术股份有限公司",
@@ -38565,7 +38820,8 @@
     "cn-bk1137",
     "cn-profiles",
     "cn-list-sh",
-    "cn-gxhk-03191"
+    "cn-gxhk-03191",
+    "cn-csi-932740"
    ],
    "aliases": [
     "澜起科技股份有限公司",
@@ -38654,7 +38910,8 @@
     "cn-bk0917",
     "cn-bk0800",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932740"
    ],
    "aliases": [
     "乐鑫信息科技(上海)股份有限公司",
@@ -38961,7 +39218,8 @@
     "cn-bk1090",
     "cn-bk0917",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932740"
    ],
    "aliases": [
     "深圳市必易微电子股份有限公司",
@@ -41408,7 +41666,8 @@
     "cn-bk1135",
     "cn-profiles",
     "cn-list-sh",
-    "cn-csi-932644"
+    "cn-csi-932644",
+    "cn-csi-932740"
    ],
    "aliases": [
     "国泰新点软件股份有限公司",
@@ -41540,6 +41799,27 @@
    ],
    "relationship": "接入与适配",
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22688251.SH%22%29&pageSize=250"
+  },
+  {
+   "name": "天德钰",
+   "ticker": "688252",
+   "venue": "SSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sh"
+   ],
+   "aliases": [
+    "深圳天德钰科技股份有限公司",
+    "JADARD TECHNOLOGY INC."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
   },
   {
    "name": "凯尔达",
@@ -43156,7 +43436,8 @@
     "cn-bk0800",
     "cn-bk1137",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932740"
    ],
    "aliases": [
     "恒烁半导体(合肥)股份有限公司",
@@ -43491,7 +43772,8 @@
     "cn-bk1629",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932740"
    ],
    "aliases": [
     "杭州萤石网络股份有限公司",
@@ -43867,7 +44149,8 @@
     "cn-bk0917",
     "cn-bk1090",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932740"
    ],
    "aliases": [
     "深圳市联赢激光股份有限公司",
@@ -44061,6 +44344,27 @@
    ],
    "relationship": "研发与验证",
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22688535.SH%22%29&pageSize=250"
+  },
+  {
+   "name": "思瑞浦",
+   "ticker": "688536",
+   "venue": "SSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sh"
+   ],
+   "aliases": [
+    "思瑞浦微电子科技(苏州)股份有限公司",
+    "3peak Incorporated"
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
   },
   {
    "name": "高华科技",
@@ -44626,6 +44930,27 @@
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22688599.SH%22%29&pageSize=250"
   },
   {
+   "name": "皖仪科技",
+   "ticker": "688600",
+   "venue": "SSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sh"
+   ],
+   "aliases": [
+    "安徽皖仪科技股份有限公司",
+    "Anhui Wanyi Science and Technology Co.,Ltd."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
+  },
+  {
    "name": "力芯微",
    "ticker": "688601",
    "venue": "SSE",
@@ -44755,6 +45080,27 @@
    ],
    "relationship": "技术开发",
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22688611.SH%22%29&pageSize=250"
+  },
+  {
+   "name": "威迈斯",
+   "ticker": "688612",
+   "venue": "SSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sh"
+   ],
+   "aliases": [
+    "深圳威迈斯新能源(集团)股份有限公司",
+    "SHENZHEN VMAX NEW ENERGY (GROUP) CO., LTD."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
   },
   {
    "name": "合合信息",
@@ -45035,7 +45381,8 @@
     "cn-bk1101",
     "cn-bk0917",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932740"
    ],
    "aliases": [
     "合肥芯碁微电子装备股份有限公司",
@@ -45178,7 +45525,8 @@
     "cn-bk1178",
     "cn-bk0917",
     "cn-profiles",
-    "cn-list-sh"
+    "cn-list-sh",
+    "cn-csi-932740"
    ],
    "aliases": [
     "格兰康希通信科技(上海)股份有限公司",
@@ -45231,6 +45579,27 @@
    ],
    "relationship": "技术开发",
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22688658.SH%22%29&pageSize=250"
+  },
+  {
+   "name": "菱电电控",
+   "ticker": "688667",
+   "venue": "SSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sh"
+   ],
+   "aliases": [
+    "武汉菱电汽车电控系统股份有限公司",
+    "Wuhan Lincontrol Automotive Electronics Co., Ltd."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
   },
   {
    "name": "鼎通科技",
@@ -45774,6 +46143,27 @@
    ],
    "relationship": "产品与服务",
    "evidenceUrl": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=SECURITY_NAME_ABBR%2CBOARD_NAME%2CSELECTED_BOARD_REASON&filter=%28SECUCODE%3D%22688757.SH%22%29&pageSize=250"
+  },
+  {
+   "name": "普冉股份",
+   "ticker": "688766",
+   "venue": "SSE",
+   "sector": "mixed",
+   "segments": [
+    "人工智能主题指数"
+   ],
+   "detail": "中证工银理财人工智能50指数在 12 月 24 日的成分表列有该公司。编制方案覆盖人工智能基础、技术和应用环节，未单列该公司相关业务收入。",
+   "sources": [
+    "cn-csi-932740",
+    "cn-list-sh"
+   ],
+   "aliases": [
+    "普冉半导体(上海)股份有限公司",
+    "Puya Semiconductor (Shanghai) Co., Ltd."
+   ],
+   "relationship": "指数成分",
+   "evidenceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/932740cons.xls",
+   "evidenceLabel": "中证指数 · 12 月 24 日成分表"
   },
   {
    "name": "博拓生物",

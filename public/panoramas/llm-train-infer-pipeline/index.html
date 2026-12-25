@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://zhangmin.name/panoramas/llm-train-infer-pipeline/">
 <link rel="alternate" type="application/rss+xml" title="全景图更新 · ZhangMin.name" href="https://zhangmin.name/panoramas/feed.xml">
 <meta property="og:type" content="article">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-25">
 <meta property="og:site_name" content="ZhangMin.name">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="大模型训练与推理全流程：每个环节卡在算力、显存还是带宽？">
@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="大模型训练与推理全流程：每个环节卡在算力、显存还是带宽？">
 <meta name="twitter:description" content="沿 11 个环节查看 2026 年的创新和瓶颈，用三个估算器核对训练时长、decode 屋顶线和 KV 显存，对照中美模型、芯片与约束。">
 <meta name="twitter:image" content="https://zhangmin.name/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/","url":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/","name":"大模型训练与推理全流程：每个环节卡在算力、显存还是带宽？","description":"沿 11 个环节查看 2026 年的创新和瓶颈，用三个估算器核对训练时长、decode 屋顶线和 KV 显存，对照中美模型、芯片与约束。","inLanguage":"zh-CN","dateModified":"2026-12-18","keywords":"预训练, 强化学习, Prefill, Decode, KV cache, HBM, Rubin, 昇腾, 中美对比","primaryImageOfPage":{"@type":"ImageObject","url":"https://zhangmin.name/og.jpg","width":1200,"height":630},"isPartOf":{"@type":"CollectionPage","@id":"https://zhangmin.name/panoramas/","name":"全景图","url":"https://zhangmin.name/panoramas/"},"breadcrumb":{"@id":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ZhangMin.name","item":"https://zhangmin.name/"},{"@type":"ListItem","position":2,"name":"全景图","item":"https://zhangmin.name/panoramas/"},{"@type":"ListItem","position":3,"name":"大模型训练与推理全流程","item":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/"}]}]}</script><!-- portfolio-nav:end -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/","url":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/","name":"大模型训练与推理全流程：每个环节卡在算力、显存还是带宽？","description":"沿 11 个环节查看 2026 年的创新和瓶颈，用三个估算器核对训练时长、decode 屋顶线和 KV 显存，对照中美模型、芯片与约束。","inLanguage":"zh-CN","dateModified":"2026-12-25","keywords":"预训练, 强化学习, Prefill, Decode, KV cache, HBM, Rubin, 昇腾, 中美对比","primaryImageOfPage":{"@type":"ImageObject","url":"https://zhangmin.name/og.jpg","width":1200,"height":630},"isPartOf":{"@type":"CollectionPage","@id":"https://zhangmin.name/panoramas/","name":"全景图","url":"https://zhangmin.name/panoramas/"},"breadcrumb":{"@id":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ZhangMin.name","item":"https://zhangmin.name/"},{"@type":"ListItem","position":2,"name":"全景图","item":"https://zhangmin.name/panoramas/"},{"@type":"ListItem","position":3,"name":"大模型训练与推理全流程","item":"https://zhangmin.name/panoramas/llm-train-infer-pipeline/"}]}]}</script><!-- portfolio-nav:end -->
 <meta name="claude:search" content="一页交互式讲解：2026 年末大模型从数据、预训练、强化学习到 prefill、decode、KV 缓存与服务编排的全流程。点击路线图上的站点查看每个环节受算力、显存容量、显存带宽、互联等哪类限制，以及 2026 年的创新与进展；附瓶颈热力图、训练时长 / decode 屋顶线 / KV 缓存三个估算器、中美模型与芯片对照、时间线和来源。外观像一张测绘地图，品红路线串起各环节。">
 <style>
 :root{color-scheme:light dark;
@@ -180,7 +180,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <li><b>模型</b>：中国开源旗舰几乎都换了注意力结构，厂商称 1M 上下文的成本降到上一代的几分之一。</li>
 <li><b>中美</b>：中国最硬的约束是 HBM（2026 年约差 73 倍）和制程。美国的新约束是电力、内存紧缺和下半年的安全降速。</li>
 </ul>
-<p class="asof">截至 2026-12-18。数字都附来源，厂商自报的数字单独标注，推断标为 [推断]。</p>
+<p class="asof">截至 2026-12-25。数字都附来源，厂商自报的数字单独标注，推断标为 [推断]。</p>
 </div>
 </header>
 
@@ -311,7 +311,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <li>很多效率数字是厂商自报，未见独立复现，例如 KDA 6.3×、MSA 9.7× / 15.6×、Qwen3.5 19×、ICMS 5×、K3 的 AttnRes +25% 和 2.5× 扩展效率。</li>
 <li>瓶颈矩阵和“中国约束”是按机制做的推断。估算器忽略了注意力 FLOPs、通信、KV 读取和调度。Rubin 的 50 PF 是 NVIDIA 的推理口径，B300 的 13.5 PF 取自 Epoch。</li>
 <li>以下是单一来源或未经确认的说法：GPT-6 Astra 约 1M 上下文；MiniMax M3 激活约 23B；路透称 GLM-5 全程用昇腾训练（智谱未确认）；V4-Pro 后训练用 910C（地方政府说法）。</li>
-<li>Grok 5 截至 2026 年 8 月未发布，12 月的状态未核实。本期已核 GPT-6.3 Astra 和 DeepSeek Flash-1214。Claude、GLM 在 12 月的其他修订仍有待逐项核实。12 月的发布可能有遗漏。</li>
+<li>Grok 5 截至 2026 年 8 月未发布，12 月的状态未核实。本期已核 GPT-6.3 Astra 和 DeepSeek Flash-1214。已补入 12 月 21 日的 Claude 5.6 双款。GLM 的 12 月其他修订仍待逐项核实。12 月的发布可能有遗漏。</li>
 <li>MI455X 的带宽有两个公开值：AMD 产品页写 23.3 TB/s，早期公布 19.6 TB/s。本页取 23.3 TB/s。</li>
 </ul>
 </div>
@@ -325,13 +325,17 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 </div>
 </section>
 
-<footer class="band sea"><div class="wrap">截至 2026-12-18 整理，单文件离线页面，不含外部字体和图片。</div></footer>
+<footer class="band sea"><div class="wrap">截至 2026-12-25 整理，单文件离线页面，不含外部字体和图片。</div></footer>
 
 <script>
 {
 const $=s=>document.querySelector(s);
 
 const SRC=[
+['supervision','多模态预训练与中期训练数据构建综述','https://arxiv.org/abs/2612.39124v1','2026-12-23','作者预印本'],
+['ergo-src','Amazon：Ergo 权重与 Trainium3 推理','https://www.aboutamazon.com/amazon-ergo','2026-12-01','厂商披露'],
+['ergo-price','Amazon：Ergo 区域与服务层级报价','https://aws.amazon.com/products/ergo/pricing/','2026-12','厂商文档'],
+['c56','Anthropic：Claude 5.6 系列发布','https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6','2026-12-21','厂商披露'],
 ['m4-mopd','MiniMax：M4 领域专家与多教师蒸馏','https://www.minimax.io/blog/m4-rl-mopd','2026-12-16','厂商披露'],
 ['ds-1214','DeepSeek：V4.1 Flash-1214 硬件与版本','https://api-docs.deepseek.com/updates/','2026-12-14','厂商披露'],
 ['g63','OpenAI：GPT-6.3 Astra 模型文档','https://developers.openai.com/api/docs/models/gpt-6.3-astra','2026-12','厂商文档'],
@@ -428,6 +432,7 @@ const ST=[
 what:'抓取、清洗、去重网页、代码、书籍等语料并确定配比，再用模型改写生成合成数据。2026 年的旗舰模型普遍把图像、视频、UI 截图一起放进预训练语料。',
 why:'高质量自然文本的增长跟不上算力的增长，瓶颈从“算力不够”变成了“有效 token 不够”。合成数据要靠推理生成，所以也会消耗算力。',
 news:[
+{t:'进展',w:'通用',x:'12 月 23 日作者综述比较语料来源和损失目标。工具返回值可以放在上下文中，但用损失掩码排除；表格转文本时应保留单位。在采集阶段记录这两种选择，才能在中期训练复现实验。',s:['supervision']},
 {t:'进展',w:'通用',x:'合成改写已经是标准做法。对照实验显示，在大数据预算下，用约 1/3 改写数据加 2/3 网页原文，达到同样的 loss 可以快 5–10 倍。只用改写数据并不会更快。',s:['syn']},
 {t:'新',w:'通用',x:'研究者认为前沿预训练正在从“算力受限”转为“数据受限”，开始研究如何从有限的有机数据里生成更多有效 token。',s:['databound']},
 {t:'进展',w:'中',x:'公开的数据量：DeepSeek V4 预训练超过 32T token（另有报道为 33T），GLM-5 基座用了 27T token。',s:['rits-v4','reg-v4','glm5']},
@@ -524,6 +529,7 @@ cn:'更偏模型侧压缩（MLA、稀疏或线性注意力），减少对 HBM �
 what:'把 prefill、decode 和 KV 分到不同的机器上（PD 分离），做 batching 和专家并行，按任务难度选择推理档位，管理多 agent 并发，以及做安全路由。',
 why:'MoE 的 all-to-all 和 PD 之间的 KV 传输都依赖高速互联，scale-up 域越大越好。电力和每 token 成本决定了能服务多少用户。',
 news:[
+{t:'进展',w:'美',x:'Amazon 披露 Ergo 在 Bedrock 的 Trainium3 部署超过 400 个输出 token/秒。Global 跨区标准费率为每百万输入 $1、输出 $3。对照吞吐与报价时还需匹配模型、区域及负载。',s:['ergo-src','ergo-price']},
 {t:'新',w:'美',x:'NVIDIA 在 GTC 2026 上发布了分布式推理调度框架 Dynamo 1.0。',s:['sr-gtc']},
 {t:'进展',w:'通用',x:'scale-up 域在扩大：Rubin NVL72 机架内 NVLink 共 260 TB/s；华为 Atlas 950 SuperPoD 有 8,192 颗 NPU，互联 16.3 PB/s；TPU 8i 改用 Boardfly 拓扑。',s:['th-rubin','hw-key','th-tpu8']},
 {t:'新',w:'通用',x:'推理档位和多 agent：DeepSeek V4 有 non-think、think-high、think-max 三档；GPT-5.6 新增 max 推理档和调用子 agent 的 ultra 模式；GPT-6 可以边思考边作答。',s:['rits-v4','gpt56','gpt6']},
@@ -692,6 +698,8 @@ $('#cn-comp').innerHTML=CMP.map(c=>`<li>${c[0]}${cite(c[1])}</li>`).join('');
 
 /* ---------- models ---------- */
 const MD=[
+{r:'美',m:'Claude Opus / Sonnet 5.6',o:'Anthropic',d:'2026-12-21',w:'闭源 API',p:'未披露',c:'1M',a:'持续思考默认开启，面向长程编码与知识工作',h:'此次发布未披露具体训练集群',s:['c56']},
+{r:'美',m:'Amazon Ergo 1.0',o:'Amazon',d:'2026-12-01',w:'开放权重',p:'见模型卡',c:'1M',a:'面向软件工程和企业智能体，Bedrock Global 输出 $3 / 百万 token',h:'Bedrock 推理使用 Trainium3',s:['ergo-src','ergo-price']},
 {r:'美',m:'GPT-6.3 Astra',o:'OpenAI',d:'2026-12-11',w:'闭源 API',p:'未披露',c:'105 万 token',a:'Responses API 支持持续推理；输入上限 92.2 万、输出上限 12.8 万 token',h:'本型号训练硬件未披露',s:['g63']},
 {r:'中',m:'DeepSeek V4.1 Flash-1214',o:'DeepSeek',d:'2026-12-14',w:'开放权重',p:'见模型卡',c:'1M',a:'并行工具调用改善长任务耗时，沿用 deepseek-flash API',h:'英伟达 GPU 与昇腾 950DT 共同训练，数量未披露',s:['ds-1214']},
 {r:'美',m:'GPT-6 Astra / Sol / Luna',o:'OpenAI',d:'2026-09-03（Astra）；10-07 上线 ChatGPT',w:'闭源',p:'未公开',c:'约 1M（单一来源）',a:'计算机使用、编码和网络安全能力；ChatGPT 中可以边思考边作答',h:'德州 Stargate，10 万+ GPU 训练',s:['astra','gpt6','ti-astra']},
@@ -742,7 +750,9 @@ const TL=[
 ['2026-11-30','治理','Amodei 发表《Part 2》：Anthropic 下一代模型预训练推迟到 2027 年 1 月',['gcn-anth']],
 ['2026-12-11','美','GPT-6.3 Astra 发布，支持持续推理和直接音频输入',['g63']],
 ['2026-12-14','中','DeepSeek 发布 V4.1 Flash-1214，确认联合使用英伟达 GPU 与昇腾 950DT 训练',['ds-1214']],
-['2026-12-16','中','MiniMax 公开 M4 分领域强化学习与多教师蒸馏的训练顺序',['m4-mopd']]
+['2026-12-16','中','MiniMax 公开 M4 分领域强化学习与多教师蒸馏的训练顺序',['m4-mopd']],
+['2026-12-21','美','Anthropic 开放 Claude Opus 与 Sonnet 5.6，两者均保持持续思考',['c56']],
+['2026-12-23','通用','预训练与中期训练数据综述区分源材料、预测目标与验证流程',['supervision']]
 ];
 $('#tl').innerHTML=TL.map(t=>`<li><time>${t[0]}</time><span class="k ${t[1]}">${t[1]}</span><span>${t[2]}${cite(t[3])}</span></li>`).join('');
 

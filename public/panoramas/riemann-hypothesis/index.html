@@ -9,7 +9,7 @@
 <!-- portfolio-replace:PHRpdGxlPum7juabvOeMnOaDs+WFqOaZr+WbviDCtyDmlbDlrablm77lv5c8L3RpdGxlPg== --><title>黎曼猜想全景图 · 数学图志 · ZhangMin.name</title><!-- portfolio-replace:end --><!-- portfolio-nav:start --><meta name="robots" content="max-image-preview:large">
 <link rel="alternate" type="application/rss+xml" title="全景图更新 · ZhangMin.name" href="https://zhangmin.name/panoramas/feed.xml">
 <meta property="og:type" content="article">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-25">
 <meta property="og:site_name" content="ZhangMin.name">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="黎曼猜想全景图：从素数的分布到最新形式化证明">
@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="黎曼猜想全景图：从素数的分布到最新形式化证明">
 <meta name="twitter:description" content="从欧拉、黎曼等人的工作走向 Lean 证明，用显式公式重建素数幂的分布，沿七步路线读懂关键估计与独立核验记录。">
 <meta name="twitter:image" content="https://zhangmin.name/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://zhangmin.name/panoramas/riemann-hypothesis/","url":"https://zhangmin.name/panoramas/riemann-hypothesis/","name":"黎曼猜想全景图：从素数的分布到最新形式化证明","description":"从欧拉、黎曼等人的工作走向 Lean 证明，用显式公式重建素数幂的分布，沿七步路线读懂关键估计与独立核验记录。","inLanguage":"zh-CN","dateModified":"2026-12-18","keywords":"黎曼猜想, 素数分布, ζ 函数, 形式化证明","primaryImageOfPage":{"@type":"ImageObject","url":"https://zhangmin.name/og.jpg","width":1200,"height":630},"isPartOf":{"@type":"CollectionPage","@id":"https://zhangmin.name/panoramas/","name":"全景图","url":"https://zhangmin.name/panoramas/"},"breadcrumb":{"@id":"https://zhangmin.name/panoramas/riemann-hypothesis/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://zhangmin.name/panoramas/riemann-hypothesis/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ZhangMin.name","item":"https://zhangmin.name/"},{"@type":"ListItem","position":2,"name":"全景图","item":"https://zhangmin.name/panoramas/"},{"@type":"ListItem","position":3,"name":"黎曼猜想全景图","item":"https://zhangmin.name/panoramas/riemann-hypothesis/"}]}]}</script><!-- portfolio-nav:end -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://zhangmin.name/panoramas/riemann-hypothesis/","url":"https://zhangmin.name/panoramas/riemann-hypothesis/","name":"黎曼猜想全景图：从素数的分布到最新形式化证明","description":"从欧拉、黎曼等人的工作走向 Lean 证明，用显式公式重建素数幂的分布，沿七步路线读懂关键估计与独立核验记录。","inLanguage":"zh-CN","dateModified":"2026-12-25","keywords":"黎曼猜想, 素数分布, ζ 函数, 形式化证明","primaryImageOfPage":{"@type":"ImageObject","url":"https://zhangmin.name/og.jpg","width":1200,"height":630},"isPartOf":{"@type":"CollectionPage","@id":"https://zhangmin.name/panoramas/","name":"全景图","url":"https://zhangmin.name/panoramas/"},"breadcrumb":{"@id":"https://zhangmin.name/panoramas/riemann-hypothesis/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://zhangmin.name/panoramas/riemann-hypothesis/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ZhangMin.name","item":"https://zhangmin.name/"},{"@type":"ListItem","position":2,"name":"全景图","item":"https://zhangmin.name/panoramas/"},{"@type":"ListItem","position":3,"name":"黎曼猜想全景图","item":"https://zhangmin.name/panoramas/riemann-hypothesis/"}]}]}</script><!-- portfolio-nav:end -->
 <style>
 :root{--paper:#f6f4ec;--ink:#143e36;--muted:#52665b;--rule:#c8cdbd;--rust:#a74428;--forest:#122e28;--serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;--sans:"Helvetica Neue","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
@@ -1928,7 +1928,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
   </script>
 </section>
 <section id="proof" class="chapter" aria-labelledby="proof-title">
-  <p class="chap-label">2026.11.20 — 12.18 · 形式化证明与解读</p>
+  <p class="chap-label">2026.11.20 — 12.23 · 形式化证明与解读</p>
   <h2 id="proof-title">最近的证明</h2>
   <p class="proof-intro">11 月 20 日，Levent Alpöge 公布了他与 Claude 完成的 Lean 形式化证明，结论涵盖经典黎曼猜想和狄利克雷 <i>L</i> 函数的广义黎曼猜想。次日，Lean FRO 与 Mathlib Initiative 联合确认，形式化的 RH 命题与证明均正确。<a class="proof-ref" href="https://alpo.ge/remark.pdf">作者公告</a><a class="proof-ref" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">联合核验声明</a></p>
   <div class="proof-route">
@@ -1979,7 +1979,8 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
       <p>Alessandro Maria Masullo 在《The Music of the Primes》中尝试用迹公式处理数域上的 Hecke <i>L</i> 函数。发布者 Ravi Vakil 后来收到多处问题报告。作者保留了 11 月 20 日的原稿供查阅，表示仍需修订。这一路线有待验证。<a class="proof-ref" href="https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf">原始手稿</a><a class="proof-ref" href="https://sites.google.com/view/tmotp/home">作者更新</a><a class="proof-ref" href="https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/">Vakil 的说明</a></p>
     </details>
     <details><summary>克雷研究所现在如何标记这道题？</summary>
-      <p>截至 2026 年 12 月 18 日，克雷数学研究所把黎曼猜想列为 <span lang="en">Active</span>，尚未宣布颁奖。其规则要求成果在符合条件的渠道发表，此后至少经过两年，并获得国际数学界广泛接受。<a class="proof-ref" href="https://www.claymath.org/millennium/riemann-hypothesis/">题目状态</a><a class="proof-ref" href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">奖金规则</a></p>
+      <p>克雷数学研究所 12 月 23 日发表声明，专门回应 11 月 20 日的公告。研究所强调需要数学家建立严格理解、确认正确性，并在此基础上形成广泛接受。研究所将继续关注进展。<a class="proof-ref" href="https://www.claymath.org/news/millennium-prize-problems-update-2/">12 月 23 日声明</a></p>
+      <p>截至 2026 年 12 月 25 日，研究所仍把黎曼猜想列为 <span lang="en">Active</span>，尚未宣布颁奖。其规则要求成果在符合条件的渠道发表，此后至少经过两年，并获得国际数学界广泛接受。<a class="proof-ref" href="https://www.claymath.org/millennium/riemann-hypothesis/">题目状态</a><a class="proof-ref" href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">奖金规则</a></p>
     </details>
   </div>
 </section>
@@ -2134,7 +2135,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
   </script>
 </section>
 </main>
-<footer class="wrap address"><span>数学图志 · 资料核对至 <time datetime="2026-12-18">2026 年 12 月 18 日</time></span><a href="#top">回到开头 ↑</a></footer>
+<footer class="wrap address"><span>数学图志 · 资料核对至 <time datetime="2026-12-25">2026 年 12 月 25 日</time></span><a href="#top">回到开头 ↑</a></footer>
 <script>
 (() => {
   const zeroLabels = ['ρ₁ ≈ ½ + 14.134725i','ρ₂ ≈ ½ + 21.022040i','ρ₃ ≈ ½ + 25.010858i'];

@@ -931,6 +931,13 @@
         "date": "2026-10-13",
         "url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
         "result": "BFS F1，≤128K 为 99.7%，256K–1M 为 84.2%。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Helium",
+        "date": "2026-12-18",
+        "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "result": "256K 至 1M 上下文的广度优先搜索 F1 为 86.8%。"
       }
     ]
   },
@@ -1067,6 +1074,27 @@
         "date": "2026-11-18",
         "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
         "result": "56.3%（转引官方榜单）"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Helium",
+        "date": "2026-12-18",
+        "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "result": "v1.5 的 Pass^5 为 52.0%。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Opus 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "63.0%（1.5 版）。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Sonnet 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "50.0%（1.5 版）。"
       }
     ]
   },
@@ -1255,6 +1283,20 @@
         "date": "2026-12-11",
         "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
         "result": "FrontierCode-AA 2.0 评测口径：48.4%，每任务 7.78 美元。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Opus 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "57.6%（Main，Xhigh 思考档位）。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Sonnet 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "52.1%（Main，Xhigh 思考档位）。"
       }
     ]
   },
@@ -1898,6 +1940,27 @@
         "date": "2026-12-11",
         "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
         "result": "0.1 版得分 78.9%，每任务 10.28 美元。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Helium",
+        "date": "2026-12-18",
+        "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "result": "0.1 版原生评测环境 61.0%。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Opus 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "79.3%（0.1 版）。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Sonnet 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "74.9%（0.1 版）。"
       }
     ]
   },
@@ -2213,6 +2276,27 @@
         "date": "2026-12-11",
         "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
         "result": "v5.0.2 综合分 64.0，每任务 6.13 美元。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Helium",
+        "date": "2026-12-18",
+        "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "result": "v5.1 综合指数 55。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Opus 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "65（v5.1 综合指数）。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Sonnet 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "59（v5.1 综合指数）。"
       }
     ]
   },
@@ -2265,6 +2349,20 @@
         "date": "2026-11-17",
         "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
         "result": "发布页列入 BenchCAD 2.1 Core，并比较成本和质量。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Opus 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "91.4%（使用工具）。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Sonnet 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "82.0%（使用工具）。"
       }
     ]
   },
@@ -2756,6 +2854,20 @@
         "date": "2026-11-23",
         "url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt/healthbench-professional",
         "result": "表 12，长度校正分 58.4/100；原始分 67.3，平均可见回答 5,035 字符。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Opus 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "76.7%（AA 原始分）。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Sonnet 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "76.1%（AA 原始分）。"
       }
     ]
   },
@@ -3204,6 +3316,13 @@
         "date": "2026-11-18",
         "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
         "result": "75.8%（Antigravity-CLI，5 小时）"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Helium",
+        "date": "2026-12-18",
+        "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "result": "74.3%，ALE Claw。"
       }
     ]
   },
@@ -4246,6 +4365,13 @@
         "date": "2026-11-18",
         "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
         "result": "71.3%（Google 引用 Artificial Analysis 榜单）"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Helium",
+        "date": "2026-12-18",
+        "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "result": "64.7%。"
       }
     ]
   },
@@ -4701,6 +4827,13 @@
         "date": "2026-11-18",
         "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
         "result": "56.5%（Climb WSR，Artificial Analysis）"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Helium",
+        "date": "2026-12-18",
+        "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "result": "Climb WSR 为 53.8%。"
       }
     ]
   },
@@ -4997,6 +5130,20 @@
         "date": "2026-11-09",
         "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
         "result": "64.9%（仿真、厂商内部运行）"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Opus 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "82.2%（Anthropic 自行运行）。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Sonnet 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "59.6%（Anthropic 自行运行）。"
       }
     ]
   },
@@ -5186,6 +5333,13 @@
         "date": "2026-11-18",
         "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
         "result": "39.0%（Antigravity-CLI 1.5.9），12.8%（mini-swe）"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Helium",
+        "date": "2026-12-18",
+        "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "result": "mini-SWE 脚手架 9.1%，Antigravity CLI 18.9%。"
       }
     ]
   },
@@ -5219,6 +5373,27 @@
         "date": "2026-12-11",
         "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
         "result": "67.3%，每任务 4.40 美元。"
+      },
+      {
+        "provider": "Google",
+        "model": "Gemini Helium",
+        "date": "2026-12-18",
+        "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "result": "60.0%，按评测违规情况调整。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Opus 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "73.0%（4.1 版）。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Sonnet 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "67.9%（4.1 版）。"
       }
     ]
   },
@@ -5894,6 +6069,89 @@
         "date": "2026-12-11",
         "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
         "result": "71.7%，每任务 15.94 美元。"
+      }
+    ]
+  },
+  {
+    "id": "video-mme-v2",
+    "name": "Video-MME-v2",
+    "category": "视觉与多模态",
+    "about": "使用成组的视频问题衡量理解能力。",
+    "example": "观看一段收纳过程，回答物品最初的位置和最终去向，并检查同组答案是否一致。",
+    "metric": "本次报告采用组级分数。",
+    "method": "对同组视频问题按 v2 协议计分。v1 针对视频时长、字幕的报告分数须另读。",
+    "origin": "https://deepmind.google/models/model-cards/gemini-helium/",
+    "uses": [
+      {
+        "provider": "Google",
+        "model": "Gemini Helium",
+        "date": "2026-12-18",
+        "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "result": "组级得分 64.6%。"
+      }
+    ]
+  },
+  {
+    "id": "harvey-lab-2",
+    "name": "Harvey LAB 2.0",
+    "category": "专业与办公",
+    "about": "评价智能体完成法律工作任务后交付的成果。",
+    "example": "给定多份案件材料，要求整理事实与论据，在相同任务上比较两份成果。",
+    "metric": "2.0 版本的 Elo 评分。",
+    "method": "依版本记录评分单位。本次采用 Elo 尺度，其他版本若报告百分比应单列。",
+    "origin": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "uses": [
+      {
+        "provider": "Anthropic",
+        "model": "Claude Opus 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "2219（Elo）。"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "Claude Sonnet 5.6",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "result": "2109（Elo）。"
+      }
+    ]
+  },
+  {
+    "id": "voyager-riscv-core",
+    "name": "Voyager RISC-V 处理器设计",
+    "category": "编程与软件工程",
+    "about": "在面积约束下，从书面规格产生处理器设计，比较逻辑正确性和估算吞吐。",
+    "example": "给出指令集、接口及面积限制，在仿真中核对程序执行结果，再估计时钟与吞吐。",
+    "metric": "满足全部筛选条件的设计比例，以及合格设计相对参考处理器的估算吞吐倍数。",
+    "method": "用电子设计自动化工具估算面积和性能，与 Spike 参考模拟器比对功能。结果属于仿真及工具估算。",
+    "origin": "https://openai.com/index/voyager/",
+    "uses": [
+      {
+        "provider": "OpenAI",
+        "model": "GPT-Ada（Voyager 伙伴预览）",
+        "date": "2026-12-21",
+        "url": "https://openai.com/index/voyager/",
+        "result": "最高思考档位下，90% 的设计满足全部三项条件；合格设计每秒指令吞吐估算平均为参考核心的 5.0 倍。"
+      }
+    ]
+  },
+  {
+    "id": "forecastbench",
+    "name": "ForecastBench",
+    "category": "知识与推理",
+    "about": "持续收集未来可验证的问题，要求模型给出发生概率。",
+    "example": "在截止日先给出一项活动如期举行的概率，待结果公布后再评估预测误差。",
+    "metric": "记录所用题目、时间窗、参照预测和相对误差。",
+    "method": "同一题组的模型预测与当时对照组预测分别评分，回测及前瞻评测应独立标明。",
+    "origin": "https://openai.com/index/voyager/",
+    "uses": [
+      {
+        "provider": "OpenAI",
+        "model": "Voyager 候选模型（未具名）",
+        "date": "2026-12-21",
+        "url": "https://openai.com/index/voyager/",
+        "result": "九轮共 824 题回测，相对预测市场与预测社区共识的预测误差减少 14.5%。报告未将该候选模型明确定名为 GPT-Ada。"
       }
     ]
   }
