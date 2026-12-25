@@ -845,7 +845,7 @@
       ],
       "source": "public/panoramas/eval-quest/index.html",
       "updatedAt": "2026-12-10",
-      "sourceSha256": "2ded3adbef8ee57a3146063abe77473db983cd9ccd6d4c0051144a815dbad4f5",
+      "sourceSha256": "75ed15af7fadf8d1915238771a32efddc1687a978f24a5f33e44bfc77dd771b8",
       "updateSummary": "实验 03 新增一道评分练习，区分 125 个有效分数与 125 次任务成功，试算缺分时分母怎么选。"
     },
     {

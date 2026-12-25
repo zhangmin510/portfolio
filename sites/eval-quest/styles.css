@@ -12,4 +12,6 @@ body{font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font
 
 .site-footer a{color:var(--accent);text-decoration:none;white-space:nowrap}.site-footer a:hover{text-decoration:underline}
 
-.lab-next{display:inline-block;margin-top:16px;padding:9px 0;color:var(--ink,#194f42);text-decoration:underline;text-underline-offset:4px;font-size:15px}
+/* Leave the experiment heading below both navigation and the floating menu. */
+#labsPage .lab[id]{scroll-margin-top:112px}
+.lab-next{display:inline-block;margin-top:16px;padding:9px 0;color:var(--accent);text-decoration:underline;text-underline-offset:4px;font-size:15px}
