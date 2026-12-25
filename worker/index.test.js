@@ -92,6 +92,25 @@ async function fetchFilm(headers = {}, method = 'GET', path = '/keyword-film/tes
 }
 
 describe('keyword film byte-range playback', () => {
+  it('streams the opening range without waiting for the entire film', async () => {
+    const asset = new Response(bytes, { headers: { 'Content-Length': '10' } })
+    asset.arrayBuffer = () => { throw new Error('Unexpected buffering') }
+    const request = new Request('https://zhangmin.name/keyword-film/film.mp4', { headers: { Range: 'bytes=0-' } })
+    const response = await worker.fetch(request, { ASSETS: { fetch: async () => asset } })
+    expect(response.status).toBe(206)
+    expect(response.headers.get('Content-Range')).toBe('bytes 0-9/10')
+    expect(response.headers.get('Content-Length')).toBe('10')
+    expect(await response.text()).toBe('0123456789')
+  })
+
+  it('computes a correct opening range when the asset has no declared size', async () => {
+    const request = new Request('https://zhangmin.name/keyword-film/film.mp4', { headers: { Range: 'bytes=0-' } })
+    const response = await worker.fetch(request, { ASSETS: { fetch: async () => new Response(bytes) } })
+    expect(response.status).toBe(206)
+    expect(response.headers.get('Content-Range')).toBe('bytes 0-9/10')
+    expect(await response.text()).toBe('0123456789')
+  })
+
   it.each([
     ['bytes=0-3', '0123', 'bytes 0-3/10'],
     ['bytes=6-', '6789', 'bytes 6-9/10'],

@@ -109,6 +109,16 @@ async function withVideoRange(request, response) {
     if (!matchesTag && !matchesDate) return full()
   }
 
+  // Chrome and Safari may open a film with bytes=0-. The whole source stream
+  // already represents this range, so the browser can parse the MP4 header
+  // immediately and cancel the remaining transfer when jumping to a chapter.
+  const length = Number(headers.get('Content-Length'))
+  if (match[1] === '0' && !match[2] && response.body && !headers.has('Content-Encoding')
+    && Number.isSafeInteger(length) && length > 0) {
+    headers.set('Content-Range', `bytes 0-${length - 1}/${length}`)
+    return new Response(response.body, { status: 206, headers })
+  }
+
   const bytes = await response.arrayBuffer()
   const size = bytes.byteLength
   const suffix = !match[1]

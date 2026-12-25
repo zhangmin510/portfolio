@@ -45,8 +45,7 @@ figcaption p { margin: 0; font-size: 12px; line-height: 1.9; letter-spacing: .5p
 figcaption p span { color: var(--muted); margin-left: 6px; }
 .download { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; flex-shrink: 0; min-height: 32px; font-size: 11px; letter-spacing: 1px; text-decoration: none; }
 .download span { color: var(--rust); font-size: 20px; }
-.player-status { color: var(--rust); font-size: 12px; line-height: 1.8; margin: 12px 0 0; }
-.player-status:empty { display: none; }
+.player-status { color: var(--rust); font-size: 12px; line-height: 1.8; margin: 12px 0 0; min-height: 1.8em; }
 .chapters { margin: 57px 0 44px; }
 .section-heading { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 25px; }
 h2 { margin: 0; font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif; font-size: 20px; font-weight: 500; letter-spacing: 1px; }
@@ -113,6 +112,7 @@ footer a span { margin-left: 9px; color: var(--rust); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
 
 /* portfolio-nav:start */
 

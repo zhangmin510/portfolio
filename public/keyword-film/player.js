@@ -6,6 +6,7 @@
   const chapters = Array.from(document.querySelectorAll('.chapter'));
   if (!(video instanceof HTMLVideoElement) || !status) return;
 
+  const yearOf = (chapter) => chapter.querySelector('.chapter-year').textContent.trim();
   const updateChapter = () => {
     chapters.forEach((chapter) => {
       const active = video.currentTime >= Number(chapter.dataset.time)
@@ -14,51 +15,71 @@
     });
   };
 
-  // Deep links from the yearbook cue the published chapter without autoplay.
-  const requestedYear = new URL(location.href).searchParams.get('year');
-  const requested = chapters.find(button => button.querySelector('.chapter-year')?.textContent.trim() === requestedYear);
-  if (requested) {
-    const cue = () => {
-      video.currentTime = Number(requested.dataset.time);
-      updateChapter();
-      status.textContent = '已定位到 ' + requestedYear + ' 年，点击播放继续观看。';
-    };
-    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) cue();
-    else video.addEventListener('loadedmetadata', cue, { once: true });
-    video.addEventListener('playing', () => { status.textContent = ''; }, { once: true });
-  }
-  chapters.forEach((chapter) => {
-    chapter.addEventListener('click', async () => {
-      const url = new URL(location.href);
-      url.searchParams.set('year', chapter.querySelector('.chapter-year').textContent.trim());
-      if (/^https?:$/.test(url.protocol)) history.replaceState(history.state, '', url);
-      const seekAndPlay = async () => {
-        video.currentTime = Number(chapter.dataset.time);
-        updateChapter();
-        try {
-          await video.play();
-          status.textContent = '';
-        } catch {
-          status.textContent = '已跳转到所选年份，请点击视频中的播放按钮。';
-        }
+  // Keep only the most recent choice, even when several buttons are pressed
+  // before the first metadata response arrives.
+  let pending = null;
+  const ready = () => {
+    updateChapter();
+    if (!pending || video.seeking || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+    const { chapter } = pending;
+    pending = null;
+    if (chapter.getAttribute('aria-pressed') !== 'true' || !video.paused) {
+      status.textContent = '';
+      return;
+    }
+    status.textContent = '已定位到 ' + yearOf(chapter) + ' 年，点击播放继续观看。';
+  };
+  const cue = () => {
+    if (!pending || video.readyState < HTMLMediaElement.HAVE_METADATA) return;
+    video.currentTime = Number(pending.chapter.dataset.time);
+    updateChapter();
+    ready();
+  };
+  const choose = (chapter, play) => {
+    const current = { chapter };
+    pending = current;
+    const year = yearOf(chapter);
+    status.textContent = '正在准备 ' + year + ' 年的画面…';
+    // Reuse the yearbook frame while waiting for the selected video range.
+    // The self-contained player still works with its default poster alone.
+    if (!play && location.pathname.startsWith('/keyword-film/')) {
+      const frame = new Image();
+      frame.onload = () => {
+        if (pending === current && video.paused) video.poster = frame.src;
       };
+      frame.src = '../lab/years/' + year + '.webp';
+    }
+    cue();
+    if (play) {
+      video.play().catch(() => {
+        if (pending === current && !video.error) {
+          status.textContent = '请点击视频中的播放按钮继续。';
+        }
+      });
+    }
+  };
 
-      if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
-        await seekAndPlay();
-      } else {
-        status.textContent = '正在准备视频…';
-        video.addEventListener('loadedmetadata', seekAndPlay, { once: true });
-        video.load();
-      }
-    });
-  });
-
+  video.addEventListener('loadedmetadata', cue);
   video.addEventListener('timeupdate', updateChapter);
-  video.addEventListener('seeked', updateChapter);
-  video.addEventListener('error', () => {
-    status.textContent = '视频暂时无法加载。请确认 MP4 文件与此页面放在同一目录，或使用下载链接观看。';
-  });
-  video.querySelector('source')?.addEventListener('error', () => {
-    status.textContent = '视频暂时无法加载。请确认 MP4 文件与此页面放在同一目录，或使用下载链接观看。';
+  video.addEventListener('seeked', ready);
+  video.addEventListener('canplay', ready);
+  video.addEventListener('playing', () => { status.textContent = ''; });
+  const showError = () => {
+    pending = null;
+    status.textContent = '视频暂时无法加载，请稍后重试或下载短片观看。';
+  };
+  video.addEventListener('error', showError);
+  video.querySelector('source')?.addEventListener('error', showError);
+
+  const requestedYear = new URL(location.href).searchParams.get('year');
+  const requested = chapters.find(button => yearOf(button) === requestedYear);
+  if (requested) choose(requested, false);
+  chapters.forEach((chapter) => {
+    chapter.addEventListener('click', () => {
+      const url = new URL(location.href);
+      url.searchParams.set('year', yearOf(chapter));
+      if (/^https?:$/.test(url.protocol)) history.replaceState(history.state, '', url);
+      choose(chapter, true);
+    });
   });
 })();
