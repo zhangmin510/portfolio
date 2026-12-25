@@ -93,3 +93,9 @@ export const YEARLY_KEYWORDS = [
   { year: 2021, keywords: '家 做时间的朋友 而立' },
   { year: 2020, keywords: '家 7 而立' },
 ] as const
+
+// Stay on the host that served the homepage, including isolated previews.
+export function localLink(href: string) {
+  if (href === PROFILE.website) return '/'
+  return href.startsWith(PROFILE.website + '/') ? href.slice(PROFILE.website.length) : href
+}

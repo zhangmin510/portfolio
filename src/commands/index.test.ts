@@ -10,7 +10,7 @@ import {
   getCompletionCandidates,
 } from './index'
 import { PANORAMA_FILES, PROJECT_FILES } from './filesystem'
-import { WEBSITES } from '../data/portfolio'
+import { WEBSITES, localLink } from '../data/portfolio'
 
 describe('terminal command registry', () => {
   it('keeps the most useful calls to action first', () => {
@@ -190,7 +190,7 @@ describe('terminal command registry', () => {
       result: { kind: 'sites' }, viewport: { width: 1000, height: 700 },
     }))
     for (const site of WEBSITES) {
-      expect(html).toContain(`href="${site.href}"`)
+      expect(html).toContain(`href="${localLink(site.href)}"`)
       expect(executeCommand(`cat sites/${site.slug}.md`)).toEqual({ kind: 'output', result: { kind: 'site', slug: site.slug } })
     }
     expect(getCompletionCandidates('cat sites/eval')).toEqual([

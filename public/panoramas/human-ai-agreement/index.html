@@ -13,14 +13,16 @@
 <meta property="og:title" content="人机一致性全景图：逐条打分有分歧，为什么产品排名仍然接近？">
 <meta property="og:description" content="编辑混淆矩阵，对比 κ、QWK 等指标。模拟 12 个产品的排序，查看显著反转，试用 alt-test 替代检验和 PPI 纠偏。">
 <meta property="og:url" content="https://zhangmin.name/panoramas/human-ai-agreement/">
-<meta property="og:image" content="https://zhangmin.name/og.jpg">
+<meta property="og:image" content="https://zhangmin.name/lab/human-ai-agreement.png">
+<meta property="og:image:alt" content="人机一致性全景图：逐条打分有分歧，为什么产品排名仍然接近？">
+<meta name="twitter:image:alt" content="人机一致性全景图：逐条打分有分歧，为什么产品排名仍然接近？">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="人机一致性全景图：逐条打分有分歧，为什么产品排名仍然接近？">
 <meta name="twitter:description" content="编辑混淆矩阵，对比 κ、QWK 等指标。模拟 12 个产品的排序，查看显著反转，试用 alt-test 替代检验和 PPI 纠偏。">
-<meta name="twitter:image" content="https://zhangmin.name/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://zhangmin.name/panoramas/human-ai-agreement/","url":"https://zhangmin.name/panoramas/human-ai-agreement/","name":"人机一致性全景图：逐条打分有分歧，为什么产品排名仍然接近？","description":"编辑混淆矩阵，对比 κ、QWK 等指标。模拟 12 个产品的排序，查看显著反转，试用 alt-test 替代检验和 PPI 纠偏。","inLanguage":"zh-CN","dateModified":"2026-12-25","keywords":"LLM-as-a-Judge, 人机一致性, 人工标注, 混淆矩阵, Kappa, Kendall, alt-test, PPI++","primaryImageOfPage":{"@type":"ImageObject","url":"https://zhangmin.name/og.jpg","width":1200,"height":630},"isPartOf":{"@type":"CollectionPage","@id":"https://zhangmin.name/panoramas/","name":"全景图","url":"https://zhangmin.name/panoramas/"},"breadcrumb":{"@id":"https://zhangmin.name/panoramas/human-ai-agreement/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://zhangmin.name/panoramas/human-ai-agreement/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ZhangMin.name","item":"https://zhangmin.name/"},{"@type":"ListItem","position":2,"name":"全景图","item":"https://zhangmin.name/panoramas/"},{"@type":"ListItem","position":3,"name":"人机一致性全景图","item":"https://zhangmin.name/panoramas/human-ai-agreement/"}]}]}</script><!-- portfolio-nav:end -->
+<meta name="twitter:image" content="https://zhangmin.name/lab/human-ai-agreement.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://zhangmin.name/panoramas/human-ai-agreement/","url":"https://zhangmin.name/panoramas/human-ai-agreement/","name":"人机一致性全景图：逐条打分有分歧，为什么产品排名仍然接近？","description":"编辑混淆矩阵，对比 κ、QWK 等指标。模拟 12 个产品的排序，查看显著反转，试用 alt-test 替代检验和 PPI 纠偏。","inLanguage":"zh-CN","dateModified":"2026-12-25","keywords":"LLM-as-a-Judge, 人机一致性, 人工标注, 混淆矩阵, Kappa, Kendall, alt-test, PPI++","primaryImageOfPage":{"@type":"ImageObject","url":"https://zhangmin.name/lab/human-ai-agreement.png","width":1200,"height":630},"isPartOf":{"@type":"CollectionPage","@id":"https://zhangmin.name/panoramas/","name":"全景图","url":"https://zhangmin.name/panoramas/"},"breadcrumb":{"@id":"https://zhangmin.name/panoramas/human-ai-agreement/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://zhangmin.name/panoramas/human-ai-agreement/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ZhangMin.name","item":"https://zhangmin.name/"},{"@type":"ListItem","position":2,"name":"全景图","item":"https://zhangmin.name/panoramas/"},{"@type":"ListItem","position":3,"name":"人机一致性全景图","item":"https://zhangmin.name/panoramas/human-ai-agreement/"}]}]}</script><!-- portfolio-nav:end -->
 <meta name="description" content="编辑人机评分混淆矩阵，比较 κ、QWK 和相关系数，模拟 12 个产品的排序，试用 alt-test 与 PPI 纠偏。">
 <style>
 /* VOICE work: an engineer's reference with live calculators, dense and exact
@@ -189,11 +191,31 @@ footer{color:var(--mute);font-size:14px}
 @media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
 @media print{.portfolio-navigation{display:none}}
 
+.portfolio-navigation .portfolio-trigger,#portfolio-guide{display:none}
+@supports selector(:popover-open){
+ .portfolio-navigation button.portfolio-trigger{display:inline-flex;align-items:center;justify-content:center;position:static;margin:0;padding:0 6px;min-width:40px;min-height:40px;height:auto;width:auto;border:none;border-radius:5px;box-shadow:none;color:inherit;background:none;white-space:nowrap;font:inherit;letter-spacing:normal;cursor:pointer}
+ .portfolio-navigation button.portfolio-trigger:hover{background:#e6f2ed}
+ #portfolio-guide:popover-open{display:block;box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(460px,calc(100vw - 28px));height:fit-content;max-height:85dvh;overflow:auto;padding:20px 24px;background:#fff;color:#263c36;border:1px solid #c6d8d1;border-radius:16px;box-shadow:0 18px 70px #10221b40;white-space:normal;text-align:left;font:15px/1.7 system-ui,sans-serif;letter-spacing:normal;overscroll-behavior:contain}
+ #portfolio-guide::backdrop{background:#0b222455;backdrop-filter:blur(3px)}
+ #portfolio-guide .portfolio-guide-byline{display:flex;align-items:center;justify-content:space-between;color:#266350;font-size:13px}
+ #portfolio-guide button{margin:0;background:#f0f5f1;color:#324c42;width:40px;height:40px;border:0;border-radius:8px;cursor:pointer;line-height:1;font-size:23px;padding:0;box-shadow:none}
+ #portfolio-guide #portfolio-guide-title{margin:12px 0 18px;font-size:21px;line-height:1.4;font-weight:700;color:#182e26}
+ #portfolio-guide .portfolio-guide-step{display:block;margin:15px 0}
+ #portfolio-guide b{display:block;margin-bottom:4px;color:#21684e;font-size:13px}
+ #portfolio-guide .portfolio-guide-next{display:block;margin:22px 0 0;padding:16px 0 4px;border-top:1px solid #dae7df;color:#1a6652;font-size:14px;font-weight:600}
+}
 body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
 body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
 body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
 </style><!-- portfolio-nav:end --></head>
-<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">人机一致性全景图</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全部知识地图</a><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/agi-panorama/">AGI 全景图与判定器</a><a href="https://zhangmin.name/panoramas/model-benchmark-atlas/">大模型评测图鉴</a><a href="https://zhangmin.name/panoramas/ai-evaluation-panorama/">AI 评测历史与趋势</a><strong>其他网站</strong><a href="https://zhangmin.name/benchmark-explorer/">Benchmark Explorer</a><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
+<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">人机一致性全景图</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全景图目录</a><button class="portfolio-trigger" type="button" popovertarget="portfolio-guide">导读</button>
+ <div id="portfolio-guide" popover="auto" role="dialog" aria-labelledby="portfolio-guide-title">
+  <div class="portfolio-guide-byline"><a href="https://zhangmin.name/#about">张敏 · 评测与可靠性</a><button type="button" aria-label="关闭导读" popovertarget="portfolio-guide" popovertargetaction="hide">×</button></div>
+  <div id="portfolio-guide-title">人机一致性全景图</div>
+  <div class="portfolio-guide-step"><b>30 秒 · 先看</b>两组判断都能达到 90% 一致。先猜猜，人工拦下的回答里，有多少条 AI 也拦下了？</div>
+  <div class="portfolio-guide-step"><b>3 分钟 · 试一试</b>在「为什么不一致」中把一致率固定在 0.90，将正类占比从 0.50 调到 0.95，观察 κ 如何变化。</div>
+  <a class="portfolio-guide-next" href="https://zhangmin.name/panoramas/eval-quest/">接着看 · 评测探索局 →</a>
+ </div><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/agi-panorama/">AGI 全景图与判定器</a><a href="https://zhangmin.name/panoramas/model-benchmark-atlas/">大模型评测图鉴</a><a href="https://zhangmin.name/panoramas/ai-evaluation-panorama/">AI 评测历史与趋势</a><strong>其他网站</strong><a href="https://zhangmin.name/benchmark-explorer/">Benchmark Explorer</a><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
 <nav class="scroll" aria-label="章节">
 <a href="#map">全景</a><a href="#lab">计算实验室</a><a href="#metrics">指标对比</a><a href="#paradox">为什么不一致</a><a href="#ceiling">人工天花板</a><a href="#system">系统排序</a><a href="#alttest">alt-test</a><a href="#ppi">PPI 纠偏</a><a href="#rules">判定规则</a><a href="#history">参考资料</a>
 </nav>
@@ -263,10 +285,11 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <div class="panel">
 <h3>Prevalence 悖论：一致率不变，κ 掉到 0 附近</h3>
 <p class="sm">二值表，两边边际相同、错误对称。固定 p<sub>o</sub>，拖动正类占比 π。</p>
-<div class="slider"><span>正类占比 π</span><input type="range" id="pv" min="0.5" max="0.95" step="0.01" value="0.9"><output id="pvo"></output></div>
-<div class="slider"><span>一致率 p<sub>o</sub></span><input type="range" id="po" min="0.7" max="0.99" step="0.01" value="0.9"><output id="poo"></output></div>
+<div class="slider"><span>正类占比 π</span><input type="range" id="pv" aria-label="正类占比" min="0.5" max="0.95" step="0.01" value="0.9"><output id="pvo"></output></div>
+<div class="slider"><span>一致率 p<sub>o</sub></span><input type="range" id="po" aria-label="一致率" min="0.7" max="0.99" step="0.01" value="0.9"><output id="poo"></output></div>
 <div class="fig tall"><svg id="pvsvg" role="img" aria-label="κ、AC1、PABAK 随正类占比变化"></svg></div>
 <p class="sm" id="pvnote"></p>
+<p class="sm"><a href="#lab">自己改一格评分 →</a>　<a href="/panoramas/eval-quest/#lab-paired">再试一次模型升级决策 →</a></p>
 </div>
 <div class="panel">
 <h3>相关 ≠ 一致：缩放和平移 judge 分数</h3>
@@ -1031,6 +1054,12 @@ wizard();
 
 /* ================= paradox A: prevalence ================= */
 const pvSvg = $('#pvsvg');
+// Carry the chosen 100-answer teaching example into the full experiment.
+const examplePass = new URLSearchParams(location.search).get('pass');
+if (examplePass === '50' || examplePass === '95') {
+  $('#pv').value = String(Number(examplePass) / 100);
+  $('#po').value = '0.90';
+}
 const pvMetrics = (p, po) => { const e = 1 - po, pe = p * p + (1 - p) * (1 - p), pa = 2 * p * (1 - p); return { valid: p <= 1 - e / 2, k: (po - pe) / (1 - pe), ac1: (po - pa) / (1 - pa), pabak: 2 * po - 1, po }; };
 const drawPv = () => {
   const W = pvSvg.clientWidth, H = pvSvg.clientHeight; if (!W) return;

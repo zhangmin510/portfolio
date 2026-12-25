@@ -227,10 +227,11 @@ footer{color:var(--mute);font-size:14px}
 <div class="panel">
 <h3>Prevalence 悖论：一致率不变，κ 掉到 0 附近</h3>
 <p class="sm">二值表，两边边际相同、错误对称。固定 p<sub>o</sub>，拖动正类占比 π。</p>
-<div class="slider"><span>正类占比 π</span><input type="range" id="pv" min="0.5" max="0.95" step="0.01" value="0.9"><output id="pvo"></output></div>
-<div class="slider"><span>一致率 p<sub>o</sub></span><input type="range" id="po" min="0.7" max="0.99" step="0.01" value="0.9"><output id="poo"></output></div>
+<div class="slider"><span>正类占比 π</span><input type="range" id="pv" aria-label="正类占比" min="0.5" max="0.95" step="0.01" value="0.9"><output id="pvo"></output></div>
+<div class="slider"><span>一致率 p<sub>o</sub></span><input type="range" id="po" aria-label="一致率" min="0.7" max="0.99" step="0.01" value="0.9"><output id="poo"></output></div>
 <div class="fig tall"><svg id="pvsvg" role="img" aria-label="κ、AC1、PABAK 随正类占比变化"></svg></div>
 <p class="sm" id="pvnote"></p>
+<p class="sm"><a href="#lab">自己改一格评分 →</a>　<a href="/panoramas/eval-quest/#lab-paired">再试一次模型升级决策 →</a></p>
 </div>
 <div class="panel">
 <h3>相关 ≠ 一致：缩放和平移 judge 分数</h3>
@@ -995,6 +996,12 @@ wizard();
 
 /* ================= paradox A: prevalence ================= */
 const pvSvg = $('#pvsvg');
+// Carry the chosen 100-answer teaching example into the full experiment.
+const examplePass = new URLSearchParams(location.search).get('pass');
+if (examplePass === '50' || examplePass === '95') {
+  $('#pv').value = String(Number(examplePass) / 100);
+  $('#po').value = '0.90';
+}
 const pvMetrics = (p, po) => { const e = 1 - po, pe = p * p + (1 - p) * (1 - p), pa = 2 * p * (1 - p); return { valid: p <= 1 - e / 2, k: (po - pe) / (1 - pe), ac1: (po - pa) / (1 - pa), pabak: 2 * po - 1, po }; };
 const drawPv = () => {
   const W = pvSvg.clientWidth, H = pvSvg.clientHeight; if (!W) return;

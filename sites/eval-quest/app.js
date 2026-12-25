@@ -260,6 +260,8 @@ window.addEventListener('storage',function(e){if(e.key===STORAGE_KEY&&e.newValue
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var dropdown=$('vizMenuDropdown');if(dropdown)dropdown.classList.remove('open');}});
 
 function openHashTarget(){
+ var lab=/^#lab-(paired|judge|agent|release)$/.exec(location.hash);
+ if(lab){openLab(lab[1]);return;}
  var match=/^#book-(\d{2})$/.exec(location.hash);
  if(match && BOOK[match[1]]){openReader(match[1]);return;}
  if(location.hash==='#map'){closeLesson();showPage('map');}

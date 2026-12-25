@@ -34,7 +34,7 @@
       "source": "src/panoramas/ai-search-benchmark-paper.html",
       "updatedAt": "2026-12-25",
       "updateSummary": "基准库增至 41 项。LexBench-Web-Fetch 检查是否取得所需网页内容，AutoResearchBench 的 12 月修订稿分别衡量找对一篇论文和找齐一组论文。",
-      "sourceSha256": "e5a29901d760cdac2697960e9e019f62bd818fbe238d9da3fc4c218de8669780"
+      "sourceSha256": "f038ed0ca983636d209bf0392544aa242772474b62540bccd17f1c922b6b6201"
     },
     {
       "slug": "car-maintenance",
@@ -93,7 +93,7 @@
       "source": "src/panoramas/human-ai-agreement.html",
       "updatedAt": "2026-12-25",
       "updateSummary": "补入两项 12 月研究，解释六位模型评委的共识与人工偏好之间的差距，以及判断两个系统胜负前怎样检验人工量表的分辨能力。",
-      "sourceSha256": "ba5952bc3d03ff447772ab00b0e90e9990b41817a8a22efce1cf25e40e8e6a90"
+      "sourceSha256": "0f0736bd34bef404afb0b07a009500f320651e28114e4b7299f337a1700b5ca4"
     },
     {
       "slug": "china-us-ai-compute",
@@ -219,7 +219,7 @@
       "source": "src/panoramas/llm-train-infer-pipeline.html",
       "updatedAt": "2026-12-25",
       "updateSummary": "训练数据节点说明如何保留上下文并屏蔽损失。推理节点加入 Ergo 的 Trainium3 实测披露与计价，模型比较和年表补入 Claude 5.6。",
-      "sourceSha256": "faa3e01f32f469e6aab95caafeb77ac121b026adfc277c5f5d6f67923a5d5f8f"
+      "sourceSha256": "0db590b8bb9bf6d624a21c25f78c54c4dee7992bb7ae97a32c077120701549c4"
     },
     {
       "slug": "child-health",
@@ -845,7 +845,7 @@
       ],
       "source": "public/panoramas/eval-quest/index.html",
       "updatedAt": "2026-12-10",
-      "sourceSha256": "286c5a6ae72a4b5307890ec2b1802c59bdf007428cc1247ea762d245dc3f0752",
+      "sourceSha256": "2ded3adbef8ee57a3146063abe77473db983cd9ccd6d4c0051144a815dbad4f5",
       "updateSummary": "实验 03 新增一道评分练习，区分 125 个有效分数与 125 次任务成功，试算缺分时分母怎么选。"
     },
     {

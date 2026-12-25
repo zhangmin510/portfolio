@@ -1,6 +1,7 @@
 // Search and sharing metadata for the panorama collection. Pages, the directory,
 // sitemap, feed and llms.txt all derive from scripts/panoramas.json, so they agree.
 import { Buffer } from 'node:buffer'
+import { existsSync } from 'node:fs'
 
 export const SITE_URL = 'https://zhangmin.name'
 export const SITE_NAME = 'ZhangMin.name'
@@ -122,7 +123,10 @@ export function panoramaHeadTags(page, head) {
   const title = shareTitle(page)
   const indexable = isIndexable(page)
   const authoredImage = attribute(head.match(new RegExp(`${metaPattern('og:image').source}[^>]*>`, 'i'))?.[0] ?? '', 'content')
-  const image = authoredImage ? { url: authoredImage } : DEFAULT_IMAGE
+  const cover = `/lab/${page.slug}.png`
+  const hasCover = /^[a-z0-9-]+$/.test(page.slug) && existsSync(new URL(`../public${cover}`, import.meta.url))
+  const image = authoredImage ? { url: authoredImage }
+    : hasCover ? { url: SITE_URL + cover, width: 1200, height: 630 } : DEFAULT_IMAGE
   const tags = []
   const add = (pattern, tag) => { if (!pattern.test(head)) tags.push(tag) }
   const meta = (key, content, kind = 'property') => add(
@@ -144,6 +148,10 @@ export function panoramaHeadTags(page, head) {
   meta('og:url', url)
   if (!authoredImage) {
     meta('og:image', image.url)
+    if (hasCover) {
+      meta('og:image:alt', title)
+      meta('twitter:image:alt', title, 'name')
+    }
     meta('og:image:width', String(image.width))
     meta('og:image:height', String(image.height))
   }

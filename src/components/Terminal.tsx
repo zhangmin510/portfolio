@@ -18,7 +18,7 @@ import {
   type CommandResult,
 } from '../commands'
 import { LATEST_PANORAMAS, PANORAMA_FILES } from '../commands/filesystem'
-import { PROFILE, WEBSITES } from '../data/portfolio'
+import { PROFILE, WEBSITES, localLink } from '../data/portfolio'
 import type { HistoryItem } from '../types'
 import CommandOutput from './CommandOutput'
 import './Terminal.css'
@@ -126,14 +126,27 @@ function Prompt({ cwd = HOME_DIRECTORY }: { cwd?: string }) {
   )
 }
 
-export default function Terminal() {
+interface TerminalProps {
+  initialCommand?: string
+  onClose: () => void
+}
+
+const shortcuts = [
+  ['help','帮助'], ['projects','开源项目'], ['panoramas','全景图'], ['sites','全部网站'],
+  ['about','关于我'], ['keyword','年度词'], ['留言',''],
+]
+
+export default function Terminal({ initialCommand = '', onClose }: TerminalProps) {
+  const transcript = useRef<HTMLDivElement>(null)
+  const initialRun = useRef(false)
+  const [onStart, setOnStart] = useState(false)
   const [history, setHistory] = useState<HistoryItem[]>([])
   const [input, setInput] = useState('')
   const [commandHistory, setCommandHistory] = useState<string[]>([])
   const [historyIndex, setHistoryIndex] = useState(0)
   const [cwd, setCwd] = useState(HOME_DIRECTORY)
   const [previousCwd, setPreviousCwd] = useState<string>()
-  const [showWelcome, setShowWelcome] = useState(true)
+  const [showWelcome, setShowWelcome] = useState(!initialCommand)
   const draftInput = useRef('')
   const composing = useRef(false)
   const [soundEnabled, setSoundEnabled] = useState(false)
@@ -180,6 +193,7 @@ export default function Terminal() {
     window.addEventListener('resize', updatePreferences)
 
     try {
+      setOnStart(window.localStorage.getItem('terminal-on-start') === 'on')
       setSoundEnabled(window.localStorage.getItem('terminal-sound') === 'on')
       const storedVisualizer = window.localStorage.getItem('input-visualizer')
       setVisualizerEnabled(storedVisualizer === null || storedVisualizer === 'on')
@@ -187,7 +201,7 @@ export default function Terminal() {
       setVisualizerEnabled(true)
     }
 
-    if (pointerQuery.matches && document.activeElement === document.body) {
+    if (pointerQuery.matches && !initialCommand) {
       inputRef.current?.focus({ preventScroll: true })
     }
 
@@ -196,18 +210,18 @@ export default function Terminal() {
       pointerQuery.removeEventListener('change', updatePreferences)
       window.removeEventListener('resize', updatePreferences)
     }
-  }, [])
+  }, [initialCommand])
 
   useEffect(() => cancelEasterEgg, [cancelEasterEgg])
 
   useEffect(() => {
     if (latestCommandId.current === null) return
-    const lastItem = history[history.length - 1]
-    if (lastItem?.type === 'output' && lastItem.result.kind === 'feedback') return
-    inputRef.current?.scrollIntoView({
-      block: 'nearest',
-      behavior: reducedMotion ? 'auto' : 'smooth',
-    })
+    const container = transcript.current
+    if (!container) return
+    const command = container.querySelector<HTMLElement>(`[data-history-id="${latestCommandId.current}"]`)
+    const top = command ? command.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - 12 : container.scrollHeight
+    // Long output opens at the command. Short output fits above the pinned prompt.
+    container.scrollTo({ top, behavior: reducedMotion ? 'instant' : 'smooth' })
   }, [history, reducedMotion])
 
   const appendHistory = useCallback((items: HistoryItem[]) => {
@@ -312,12 +326,25 @@ export default function Terminal() {
       setHistoryIndex(nextCommandHistory.length)
       draftInput.current = ''
       setInput('')
-      if (execution.kind !== 'output' || execution.result.kind !== 'feedback') {
+      if (window.matchMedia('(pointer: fine)').matches && (execution.kind !== 'output' || execution.result.kind !== 'feedback')) {
         window.requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }))
       }
     },
     [appendHistory, cancelEasterEgg, clearScreen, commandHistory, cwd, previousCwd, startEasterEgg],
   )
+
+  useEffect(() => {
+    if (!initialCommand || initialRun.current) return
+    initialRun.current = true
+    runCommand(initialCommand)
+  }, [initialCommand, runCommand])
+
+  function toggleOnStart() {
+    try {
+      window.localStorage.setItem('terminal-on-start', onStart ? 'off' : 'on')
+      setOnStart(!onStart)
+    } catch { /* Leave the opt-in disabled when storage is not available. */ }
+  }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -488,37 +515,46 @@ export default function Terminal() {
               {visualizerEnabled ? 'keys:on' : 'keys:off'}
             </button>
           )}
+          <button type="button" className="terminal-control terminal-close" onClick={onClose} aria-label="关闭终端">×</button>
         </div>
       </header>
 
-      <main className="terminal-body" aria-label="交互式终端" onClick={focusTerminal}>
-        <h1 className="sr-only">{PROFILE.name} 个人终端</h1>
+      <div ref={transcript} className="terminal-body" role="region" aria-label="交互式终端" onClick={focusTerminal}>
+        <h2 className="sr-only">{PROFILE.name} 个人终端</h2>
         {showWelcome && (
           <div className="terminal-welcome">
             <p>{PROFILE.name} · {PROFILE.title}</p>
             <p className="dim">{PROFILE.motto}</p>
             <p className="dim">
-              最新全景图 · {LATEST_PANORAMAS.map((page) => (
+              最近上架 · {LATEST_PANORAMAS.map((page) => (
                 <Fragment key={page.slug}>
                   <a className="terminal-link" href={page.href}>{page.title}</a>{' · '}
                 </Fragment>
               ))}
               <a className="terminal-link" href="/panoramas/">全部 {PANORAMA_FILES.length} 张 →</a>
             </p>
-            <p className="dim">输入 <span className="accent">help</span> 查看命令，<span className="accent">projects</span> 查看项目，<span className="accent">panoramas</span> 浏览全景图，或<button type="button" className="terminal-link welcome-feedback" onClick={() => runCommand('留言')}>留言</button>。</p>
+            <p className="dim">点击快捷命令或在下方输入。Tab 补全，↑ ↓ 浏览历史，Esc 返回首页。</p>
           </div>
         )}
 
-        <nav className="site-navigation" aria-label="网站导航">
-          <p className="dim">// WEB APPS</p>
+        <nav className="terminal-shortcuts" aria-label="快捷命令">
+          {shortcuts.map(([name, label]) => (
+            <button key={name} type="button" onClick={() => runCommand(name)}>
+              {name}{label && <span>{label}</span>}
+            </button>
+          ))}
+        </nav>
+
+        <details className="site-navigation">
+          <summary>全部 {WEBSITES.length} 个网站入口</summary>
           <div>
             {WEBSITES.map((site) => (
-              <a key={site.slug} className="terminal-link" href={site.href}>
+              <a key={site.slug} className="terminal-link" href={localLink(site.href)}>
                 <span>{site.name}</span><span className="dim">{site.label} →</span>
               </a>
             ))}
           </div>
-        </nav>
+        </details>
 
         <div
           className="terminal-history"
@@ -548,6 +584,8 @@ export default function Terminal() {
           ))}
         </div>
 
+      </div>
+      <div className="terminal-bottom">
         <form className="terminal-form" onSubmit={handleSubmit}>
           <label className="sr-only" htmlFor="terminal-command">
             输入终端命令
@@ -570,16 +608,20 @@ export default function Terminal() {
             autoCapitalize="none"
             spellCheck={false}
             inputMode="text"
+            placeholder="输入命令…"
             aria-describedby="terminal-input-hint"
           />
-          <button type="submit" className="sr-only">
-            执行命令
+          <button type="submit" className="terminal-submit">
+            执行 ↵
           </button>
         </form>
         <p id="terminal-input-hint" className="sr-only">
           输入 help 查看命令。Tab 补全，Shift+Tab 离开输入框，上下方向键浏览历史，Ctrl+C 取消，Ctrl+L 清屏。
         </p>
-      </main>
+        <button className="terminal-pref" type="button" aria-pressed={onStart} onClick={toggleOnStart}>
+          {onStart ? '✓ ' : ''}下次直接打开终端
+        </button>
+      </div>
 
       {finePointer && visualizerEnabled && (
         <Suspense fallback={null}>

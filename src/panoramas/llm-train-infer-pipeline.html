@@ -216,6 +216,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div><label for="k-chip">对比芯片</label><select id="k-chip"></select></div>
 </div>
 <div class="out" id="k-out"></div>
+<p class="formula"><a href="/panoramas/ai-infra-book/">想弄清数据怎么在芯片之间流动？继续读《深入理解 AI Infra》 →</a></p>
 <p class="formula">KV 字节 ≈ 层数 × 每层每 token 存的元素数 × 字节数 × 长度 × 并发。例：GQA 70B 是 80 层 × 2（K、V）× 8 头 × 128 维 × 2 字节 = 320 KiB/token，1M token（1,048,576）约 344 GB，超过一张 Rubin 的 288 GB。MLA 每层只存 512+64 维。Kimi K3 的 KDA 层是定长状态，按 96 头 × 128×128、BF16 估算，约 0.22 GB/序列 [推断]。V4 一项按厂商“1M 时为 V3.2 的 10%”折算 [推断]。</p>
 </div>
 

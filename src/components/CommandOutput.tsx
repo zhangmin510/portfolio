@@ -7,6 +7,7 @@ import {
 } from '../commands/filesystem'
 import {
   PROFILE,
+  localLink,
   SKILL_GROUPS,
   YEARLY_KEYWORDS,
   WEBSITES,
@@ -56,17 +57,25 @@ function ProjectList({ compact = false, slug }: { compact?: boolean; slug?: stri
 }
 
 function PanoramaList({ slug }: { slug?: string }) {
+  const pages = PANORAMA_FILES.filter((page) => !slug || page.slug === slug)
+  const renderPage = (page: typeof pages[number]) => (
+    <article className="command-project" key={page.slug}>
+      <p className="command-project-name">
+        <a className="terminal-link" href={page.href}>{page.title} →</a>
+      </p>
+      <p>{slug ? page.description : page.subtitle}</p>
+      <p className="dim">{page.category} · {page.updatedAt}</p>
+    </article>
+  )
   return (
     <div className="command-projects">
-      {PANORAMA_FILES.filter((page) => !slug || page.slug === slug).map((page) => (
-        <article className="command-project" key={page.slug}>
-          <p className="command-project-name">
-            <a className="terminal-link" href={page.href}>{page.title} →</a>
-          </p>
-          <p>{page.description}</p>
-          <p className="dim">{page.category} · {page.updatedAt}</p>
-        </article>
-      ))}
+      {pages.slice(0, 3).map(renderPage)}
+      {pages.length > 3 && (
+        <details className="terminal-more">
+          <summary>展开其余 {pages.length - 3} 张</summary>
+          {pages.slice(3).map(renderPage)}
+        </details>
+      )}
     </div>
   )
 }
@@ -138,7 +147,7 @@ export default function CommandOutput({
             {WEBSITES.filter((site) => result.kind === 'sites' || site.slug === result.slug).map((site) => (
               <article className="command-project" key={site.slug}>
                 <p className="command-project-name">
-                  <a className="terminal-link" href={site.href}>{site.name} · {site.label} →</a>
+                  <a className="terminal-link" href={localLink(site.href)}>{site.name} · {site.label} →</a>
                 </p>
                 <p>{site.summary}</p>
               </article>
@@ -164,7 +173,7 @@ export default function CommandOutput({
           </p>
           <p>
             <span className="accent">Website:</span>{' '}
-            <a className="terminal-link" href={PROFILE.website}>
+            <a className="terminal-link" href="/">
               zhangmin.name
             </a>
           </p>
@@ -193,7 +202,7 @@ export default function CommandOutput({
             ))}
           </dl>
           <p>
-            <a className="terminal-link" href="/keyword-film/index.html">播放年度关键词短片 · 年岁有词 →</a>
+            <a className="terminal-link" href="/keyword-film/">播放年度关键词短片 · 年岁有词 →</a>
           </p>
         </section>
       )
@@ -258,7 +267,7 @@ export default function CommandOutput({
         <p className="file-list">
           {(result.entries ?? listContentDirectory(HOME_DIRECTORY)).map((entry) => (
             <span key={entry.name} className={entry.type === 'directory' ? 'accent' : undefined}>
-              {entry.href ? <a className="terminal-link" href={entry.href}
+              {entry.href ? <a className="terminal-link" href={localLink(entry.href)}
                 {...(entry.href.startsWith('https:') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               >{entry.name}</a> : entry.name}
               {entry.type === 'directory' ? '/' : ''}

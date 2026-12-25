@@ -12,6 +12,19 @@ type Submission =
   | { state: 'success'; issueUrl: string }
 
 export default function Feedback() {
+  if (typeof document !== 'undefined' && document.documentElement.hasAttribute('data-candidate')) {
+    return (
+      <section className="command-section feedback-section">
+        <h3>公开留言</h3>
+        <p>候选版仅供预览，留言提交已关闭。</p>
+        <p><a className="terminal-link" href={ISSUES_URL}>查看 GitHub 公开留言 ↗</a></p>
+      </section>
+    )
+  }
+  return <FeedbackForm />
+}
+
+function FeedbackForm() {
   const [available, setAvailable] = useState<boolean | null>(null)
   const [titleInput, setTitleInput] = useState('')
   const [messageInput, setMessageInput] = useState('')

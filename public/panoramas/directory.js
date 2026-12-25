@@ -2,6 +2,11 @@
   const input = document.getElementById('search');
   const filters = [...document.querySelectorAll('.filter')];
   const cards = [...document.querySelectorAll('.card')];
+  const gallery = document.getElementById('gallery');
+  const category = document.getElementById('category');
+  const clear = document.getElementById('clear-filter');
+  const date = document.querySelector('.result-date');
+  const byUpdate = [...cards].sort((a, b) => b.dataset.updated.localeCompare(a.dataset.updated));
   const status = document.getElementById('result-count');
   const empty = document.getElementById('empty');
   const key = 'portfolio:panorama-directory:v1';
@@ -15,6 +20,7 @@
   let showUpdates = params.get('view') === 'updates';
   if (toggle) toggle.hidden = false;
   function setView(updates) {
+    if (updates || showUpdates) gallery.append(...(updates ? byUpdate : cards));
     showUpdates = updates;
     views.forEach(button => button.setAttribute('aria-pressed', String((button.dataset.view === 'updates') === updates)));
     if (note) note.hidden = !updates;
@@ -35,12 +41,16 @@
       if (!card.hidden) visible++;
     });
     filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === selectedCategory)));
+    category.value = selectedCategory;
+    clear.hidden = !selectedCategory && !terms.length;
+    date.hidden = !clear.hidden;
     status.textContent = '展示 ' + visible + ' / ' + cards.length + ' 张全景图';
     empty.hidden = visible !== 0;
     const url = new URL(location.href);
     input.value.trim() ? url.searchParams.set('q', input.value.trim()) : url.searchParams.delete('q');
     selectedCategory ? url.searchParams.set('category', selectedCategory) : url.searchParams.delete('category');
     showUpdates ? url.searchParams.set('view', 'updates') : url.searchParams.delete('view');
+    url.searchParams.sort();
     history.replaceState(null, '', url.pathname + url.search + url.hash);
   }
   function save() {
@@ -52,8 +62,16 @@
     update();
   }));
   input.addEventListener('input', update);
+  category.addEventListener('change', () => { selectedCategory = category.value; update(); });
   filters.forEach(button => button.addEventListener('click', () => { selectedCategory = button.dataset.category; update(); }));
-  document.getElementById('reset').addEventListener('click', () => { input.value = ''; selectedCategory = ''; update(); input.focus(); });
+  function reset() {
+    input.value = '';
+    selectedCategory = '';
+    update();
+    input.focus();
+  }
+  clear.addEventListener('click', reset);
+  document.getElementById('reset').addEventListener('click', reset);
   document.addEventListener('click', event => { if (event.target.closest('.card')) save(); });
   addEventListener('pagehide', save);
   update();

@@ -1,0 +1,350 @@
+import { useRef } from 'react'
+import { LATEST_PANORAMAS, PANORAMA_FILES } from '../commands/filesystem'
+import {
+  PROFILE,
+  WEBSITES,
+  YEARLY_KEYWORDS,
+  localLink,
+} from '../data/portfolio'
+import Agreement from './Agreement'
+import './Home.css'
+
+const shelves = [
+  {
+    heading: '学习与研究',
+    slugs: [
+      'eval-quest',
+      'benchmark-explorer',
+      'evalpapers',
+      'evaltube',
+      'evalfrontier',
+    ],
+  },
+  {
+    heading: '动手做实验',
+    slugs: ['autoeval', 'weight-space', 'cube-guide', 'programmer-life'],
+  },
+  {
+    heading: '看世界，也看变化',
+    slugs: ['panoramas', 'china-civ', 'timecapsule', 'policy-radar'],
+  },
+]
+const bySlug = new Map(WEBSITES.map((site) => [site.slug, site]))
+const works = [
+  {
+    slug: 'eval-quest',
+    image: 'eval-quest',
+    alt: '评测探索局的闯关地图',
+    summary:
+      '第一次接触评测？从量尺开始，闯过 12 关，试着判断一次模型升级值不值。',
+    question: '高了 6 分，就该换模型吗？',
+    note: '平均分上涨时，原来答对的题仍可能答错。我把两次答题结果放在一起，让你分别数出进步和退步的题。做一次配对比较，再决定要不要换。',
+    next: '去实验工坊试试配对比较',
+    target: '#lab-paired',
+  },
+  {
+    slug: 'benchmark-explorer',
+    image: 'benchmarks',
+    alt: '全球 AI 评测导航的任务检索页面',
+    query: '#q=' + encodeURIComponent('中文检索重排'),
+    summary:
+      '想测中文检索重排？从这组候选基准开始，比一比任务、数据和使用条件。',
+    question: '为什么从任务开始找基准？',
+    note: '两个榜单都写着「检索」，一个让你找回文档，一个让你把候选文档排好序。我把任务和语言放在入口，再把标注、使用条件和出处放在一起，方便你判断能否直接拿来测。',
+    next: '查看中文重排候选',
+  },
+  {
+    slug: 'china-civ',
+    image: 'china-civ',
+    alt: '中华舆图的六角地形地图',
+    summary: '换个视角看家乡。在同一幅地图上切换地形与人口，看看人们住在哪里。',
+    question: '地图上的六角格能告诉你什么？',
+    note: '山脉延伸到哪里，城市又聚在哪里？我用 25 公里六角格把不同图层对齐。它能帮你看出大片区域的差异，具体街区的人口分布还得看更细的数据。',
+    next: '在地图上找到家乡',
+  },
+]
+
+const selections = [
+  {
+    slug: 'ai-search-benchmark-paper',
+    title: '查找 AI 搜索评测的选题空白',
+    summary: '基准库增至 41 项，区分「找到一篇」和「找全一组」。',
+  },
+  {
+    slug: 'human-ai-agreement',
+    title: '六位模型评委都同意，人也会同意吗？',
+    summary: '补入两项研究，讨论模型共识和人工偏好之间的差距。',
+  },
+]
+
+function WorkGallery() {
+  const all = useRef<HTMLDialogElement>(null)
+  return (
+    <section className="band" id="works">
+      <div className="row headline">
+        <h2>
+          <span className="num">01 /</span>精选作品
+        </h2>
+        <button
+          type="button"
+          onClick={() => all.current?.showModal()}
+          aria-haspopup="dialog"
+        >
+          全部 {WEBSITES.length} 个入口 <span className="arrow">→</span>
+        </button>
+      </div>
+      <div className="projects">
+        {works.map((work) => {
+          const site = bySlug.get(work.slug)!
+          const href = localLink(site.href) + (work.query || '')
+          return (
+            <article key={work.slug}>
+              <a className="work" href={href}>
+                <figure>
+                  <img
+                    src={`/lab/${work.image}.webp`}
+                    width="848"
+                    height="530"
+                    loading="lazy"
+                    decoding="async"
+                    alt={work.alt}
+                  />
+                </figure>
+                <h3>
+                  {site.name} <span aria-hidden="true">↗</span>
+                </h3>
+                <p>{work.summary}</p>
+              </a>
+              <details className="case-note">
+                <summary>{work.question}</summary>
+                <p>{work.note}</p>
+                <a href={href + (work.target || '')}>{work.next} →</a>
+              </details>
+            </article>
+          )
+        })}
+      </div>
+      <dialog
+        ref={all}
+        aria-labelledby="alltitle"
+        onClick={(event) => {
+          if (event.currentTarget === event.target) event.currentTarget.close()
+        }}
+      >
+        <div className="row top">
+          <h2 id="alltitle">按兴趣浏览 · {WEBSITES.length} 个入口</h2>
+          <button
+            className="x"
+            aria-label="关闭作品目录"
+            onClick={() => all.current?.close()}
+          >
+            ×
+          </button>
+        </div>
+        <div className="shelves">
+          {shelves.map((group) => (
+            <section className="shelf" key={group.heading}>
+              <h3>{group.heading}</h3>
+              {group.slugs.map((slug) => {
+                const site = bySlug.get(slug)!
+                return (
+                  <a key={slug} href={localLink(site.href)}>
+                    <strong>
+                      {site.name} <span aria-hidden="true">↗</span>
+                    </strong>
+                    <small>{site.label}</small>
+                  </a>
+                )
+              })}
+            </section>
+          ))}
+        </div>
+      </dialog>
+    </section>
+  )
+}
+
+function Updates() {
+  return (
+    <section className="band" id="recent">
+      <div className="row headline">
+        <h2>
+          <span className="num">02 /</span>更新选读
+        </h2>
+        <a href="/panoramas/?view=updates">
+          全部更新摘要 <span className="arrow">↗</span>
+        </a>
+      </div>
+      {selections.map((pick) => {
+        const page = PANORAMA_FILES.find((item) => item.slug === pick.slug)!
+        // After a new release, show the current note until the next editorial selection.
+        const selected = page.updatedAt === '2026-12-25'
+        return (
+          <a className="update" key={page.slug} href={page.href}>
+            <time dateTime={page.updatedAt}>
+              {page.updatedAt.replace(/-/g, '.')}
+            </time>
+            <span>
+              <b>{selected ? pick.title : page.subtitle}</b>
+              <small>{selected ? pick.summary : page.updateSummary}</small>
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )
+      })}
+      <details className="newest">
+        <summary>最近上架的 {LATEST_PANORAMAS.length} 张全景图</summary>
+        <div>
+          {LATEST_PANORAMAS.map((page) => (
+            <a key={page.slug} href={page.href}>
+              {page.title} →
+            </a>
+          ))}
+        </div>
+      </details>
+    </section>
+  )
+}
+
+export interface HomeProps {
+  openTerminal: (command?: string) => void
+  shortcut: string
+}
+
+export default function Home({ openTerminal, shortcut }: HomeProps) {
+  return (
+    <div className="lab-home" id="top">
+      <header>
+        <div className="container row">
+          <a className="brand" href="#top" aria-label="张敏的主页">
+            <svg
+              width="27"
+              height="25"
+              viewBox="0 0 27 25"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3.5"
+            >
+              <path d="M2 4l9 8-9 8M13 20h13" />
+            </svg>
+            zhangmin<span>.name</span>
+          </a>
+          <nav aria-label="主导航">
+            <a href="#works">精选作品</a>
+            <a href="#recent">更新</a>
+            <a href="#about">关于我</a>
+            <button
+              className="shell"
+              onClick={() => openTerminal()}
+              aria-haspopup="dialog"
+              aria-keyshortcuts="Meta+k Control+k"
+            >
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 18 18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <rect x="1" y="2" width="16" height="14" rx="3" />
+                <path d="m4 6 3 3-3 3m5 0h5" />
+              </svg>
+              终端 <kbd>{shortcut}</kbd>
+            </button>
+          </nav>
+        </div>
+      </header>
+      <main className="container">
+        <section className="intro" aria-label="关于本站与互动实验">
+          <div>
+            <p className="id">
+              <b>我是张敏</b>
+              <i>/</i> AI 工程师 <i>/</i> 杭州
+            </p>
+            <h1>
+              AI 真的
+              <br />
+              变好了吗<span>？</span>
+            </h1>
+            <p className="copy">
+              我做 AI
+              评测工具，把分数背后的问题做成小实验。也用交互地图，带你从模型训练逛到家乡的山河。
+            </p>
+            <div className="cta">
+              <a href="#works">
+                看三件代表作 <span className="arrow">↓</span>
+              </a>
+              <a href="/panoramas/">
+                全部 {PANORAMA_FILES.length} 张全景图{' '}
+                <span className="arrow">↗</span>
+              </a>
+            </div>
+          </div>
+          <Agreement />
+        </section>
+        <WorkGallery />
+        <Updates />
+        <section className="band bio" id="about">
+          <div>
+            <p className="id">
+              <span className="about-prompt">$</span> whoami
+            </p>
+            <h2>张敏 · {PROFILE.motto}</h2>
+            <p>
+              我关注 AI
+              应用评测、后端和分布式系统。我也喜欢用三个词记下一年。从「家」到「认知」，我把{' '}
+              {YEARLY_KEYWORDS.length} 个年份做成了这部短片。
+            </p>
+            <div className="links">
+              <a href={PROFILE.github}>GitHub ↗</a>
+              <button
+                onClick={() => openTerminal('projects')}
+                aria-haspopup="dialog"
+              >
+                开源项目 →
+              </button>
+              <button
+                onClick={() => openTerminal('留言')}
+                aria-haspopup="dialog"
+              >
+                公开留言 →
+              </button>
+              <a href="/panoramas/feed.xml">订阅全景图 RSS ↗</a>
+            </div>
+          </div>
+          <a
+            href="/keyword-film/"
+            className="movie"
+            aria-label="播放年度关键词短片《年岁有词》，时长 50 秒"
+          >
+            <img
+              loading="lazy"
+              decoding="async"
+              src="/lab/film.webp"
+              width="960"
+              height="540"
+              alt="年岁有词，年度关键词短片"
+            />
+            <span>▶ 00:50</span>
+          </a>
+        </section>
+      </main>
+      <footer>
+        <div className="container row">
+          <span>© 张敏 · zhangmin.name</span>
+          <a
+            data-live-link="true"
+            className="preview-ref"
+            href={PROFILE.website + '/'}
+          >
+            候选版 RC1 · 查看正式版 ↗
+          </a>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </footer>
+    </div>
+  )
+}
