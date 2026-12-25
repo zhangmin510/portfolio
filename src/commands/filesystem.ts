@@ -4,7 +4,7 @@ import { PROJECTS, WEBSITES } from '../data/portfolio'
 export const HOME_DIRECTORY = '/home/guest'
 
 export const PROJECT_FILES = PROJECTS.slice(0, 3).map((project) => ({
-  slug: project.href.replace(/\/$/, '').split('/').pop()!,
+  slug: project.slug ?? project.href.replace(/\/$/, '').split('/').pop()!,
   project,
 }))
 

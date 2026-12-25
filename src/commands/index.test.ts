@@ -176,6 +176,9 @@ describe('terminal command registry', () => {
     const projects = renderToStaticMarkup(createElement(CommandOutput, { result: { kind: 'projects' }, viewport }))
     for (const { project } of PROJECT_FILES) expect(projects).toContain(`href="${project.href}"`)
     expect(projects).not.toContain('Fabric Console')
+    expect(projects).toContain('相关作品 · 大模型评测图鉴')
+    expect(projects).toContain('href="/panoramas/model-benchmark-atlas/#catalog"')
+    expect(projects.match(/查看 GitHub 源码/g)).toHaveLength(2)
     expect(projects.match(/class="command-project"/g)).toHaveLength(3)
   })
 

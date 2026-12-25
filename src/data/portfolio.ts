@@ -1,6 +1,9 @@
 import websites from './sites.json'
 
 export interface Project {
+  // Keep terminal paths stable when a project points to a related public work.
+  slug?: string
+  relatedLabel?: string
   name: string
   tagline: string
   summary: string
@@ -58,7 +61,9 @@ export const PROJECTS: Project[] = [
     role: '独立研究、设计与实现',
     outcome: '系统整理 23 个 benchmark，覆盖推理、软件工程、智能体、深度研究等七类能力。',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS'],
-    href: 'https://github.com/zhangmin510/frontier-benchmarks',
+    slug: 'frontier-benchmarks',
+    relatedLabel: '相关作品 · 大模型评测图鉴',
+    href: '/panoramas/model-benchmark-atlas/#catalog',
     featured: true,
   },
   {

@@ -141,8 +141,8 @@ function records() {
     })),
     ...PROJECTS.map((p) => ({
       title: p.name,
-      detail: p.tagline,
-      kind: '开源',
+      detail: p.relatedLabel ?? p.tagline,
+      kind: p.relatedLabel ? '项目' : '开源',
       href: p.href,
       words: [...p.stack, p.summary, p.outcome].join(' '),
     })),

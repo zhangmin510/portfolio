@@ -47,7 +47,7 @@ function ProjectList({ compact = false, slug }: { compact?: boolean; slug?: stri
             target="_blank"
             rel="noopener noreferrer"
           >
-            查看 GitHub 源码
+            {project.relatedLabel ?? '查看 GitHub 源码'}
             <span aria-hidden="true"> ↗</span>
           </a>
         </article>

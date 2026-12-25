@@ -366,7 +366,7 @@ export default function Home({ openTerminal, shortcut }: HomeProps) {
                 onClick={() => openTerminal('projects')}
                 aria-haspopup="dialog"
               >
-                开源项目 →
+                项目与源码 →
               </button>
               <button
                 onClick={() => openTerminal('留言')}

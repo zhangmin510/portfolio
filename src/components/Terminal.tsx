@@ -132,7 +132,7 @@ interface TerminalProps {
 }
 
 const shortcuts = [
-  ['help','帮助'], ['projects','开源项目'], ['panoramas','全景图'], ['sites','全部网站'],
+  ['help','帮助'], ['projects','项目与源码'], ['panoramas','全景图'], ['sites','全部网站'],
   ['about','关于我'], ['keyword','年度词'], ['留言',''],
 ]
 
