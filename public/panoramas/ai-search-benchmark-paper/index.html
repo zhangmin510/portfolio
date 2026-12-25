@@ -55,6 +55,21 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px;fil
 .bar{height:10px;background:var(--pale);border-radius:2px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--co)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);flex:0 0 5.5em;color:var(--mut);font-size:12px}}
+
+#retrieval .retrieval-body{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+#retrieval .retrieval-grid{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:18px 0}
+#retrieval .retrieval-grid i{display:block;aspect-ratio:1;border-radius:3px;background:var(--pale);border:1px solid var(--line)}
+#retrieval .retrieval-grid .got{background:#118868;border-color:#118868}
+#retrieval .retrieval-grid .extra{background:transparent;border:2px solid #d87419;border-radius:50%}
+#retrieval .retrieval-grid .miss{background:repeating-linear-gradient(135deg,#4a63c8 0 3px,#98afee 3px 6px);border-color:#667fcd}
+#retrieval .retrieval-label{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#retrieval input{width:100%;padding:0;accent-color:var(--co);min-height:38px;cursor:pointer;margin:3px 0 7px}
+#retrieval .results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 16px}
+#retrieval .results b{display:block;font-size:clamp(21px,2.2vw,32px);font-variant-numeric:tabular-nums}
+#retrieval .results span{font-size:14px;color:var(--mut)}
+#retrieval .chip{margin:0 4px 6px 0}
+#retrieval .sub{max-width:76ch}
+@media(max-width:760px){#retrieval .retrieval-body{grid-template-columns:1fr;gap:14px}#retrieval .retrieval-grid{gap:3px}#retrieval .results{gap:5px}}
 </style>
 <style>
 @media(min-width:900px){
@@ -79,6 +94,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px;fil
 @media(max-width:650px){.portfolio-navigation{gap:5px;font-size:11px}.portfolio-navigation[data-placement="page"]{padding:0 10px}.portfolio-navigation .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
 @media print{.portfolio-navigation{display:none}}
 
+
 .portfolio-navigation .portfolio-trigger,#portfolio-guide{display:none}
 @supports selector(:popover-open){
  .portfolio-navigation button.portfolio-trigger{display:inline-flex;align-items:center;justify-content:center;position:static;margin:0;padding:0 6px;min-width:40px;min-height:40px;height:auto;width:auto;border:none;border-radius:5px;box-shadow:none;color:inherit;background:none;white-space:nowrap;font:inherit;letter-spacing:normal;cursor:pointer}
@@ -92,18 +108,42 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px;fil
  #portfolio-guide b{display:block;margin-bottom:4px;color:#21684e;font-size:13px}
  #portfolio-guide .portfolio-guide-next{display:block;margin:22px 0 0;padding:16px 0 4px;border-top:1px solid #dae7df;color:#1a6652;font-size:14px;font-weight:600}
 }
+#portfolio-guide .portfolio-guide-saved{display:block;padding:12px 0 4px;color:#335d52;font-size:14px}
+.portfolio-navigation button.portfolio-action{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font:inherit;font-weight:500;letter-spacing:normal;flex:none;white-space:nowrap;color:#255744;text-align:center;text-transform:none;margin:0;position:static;min-width:40px;min-height:40px;width:auto;height:auto;padding:0 6px;background:transparent;box-shadow:none;border:0;border-radius:5px;cursor:pointer}
+.portfolio-navigation button.portfolio-action:is(:hover,[aria-pressed=true]){background:#dfefe8;color:#124b39}
+#portfolio-reader-note{box-sizing:border-box;position:fixed;top:51px;right:12px;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:14px;padding:11px 15px;background:#152e25;color:#fff;box-shadow:0 10px 26px #142d2126;font:14px/1.6 system-ui,sans-serif;letter-spacing:normal;border-radius:8px;z-index:10001}
+#portfolio-reader-note a{color:#95efce;text-decoration:underline}
+#portfolio-reader-note input{font:16px/1.6 system-ui,sans-serif;width:min(45vw,280px);border:1px solid #bdf2dc;border-radius:3px;background:#fff;color:#113323}
+#portfolio-reader-note[hidden],.portfolio-navigation button.portfolio-action[hidden]{display:none}
+@media(max-width:900px){.portfolio-navigation[data-placement="page"] .portfolio-title{display:none}.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:auto}}
+@media(max-width:650px){.portfolio-navigation[data-placement="page"]{gap:3px;padding:0 8px;font-size:12px}.portfolio-navigation[data-placement="page"] :is(summary,button.portfolio-action,button.portfolio-trigger),.portfolio-navigation[data-placement="page"]>a{padding-inline:4px}}
+@media(max-width:385px){.portfolio-navigation[data-placement="page"]{gap:1px;padding:0 5px;font-size:11.5px}.portfolio-navigation[data-placement="page"] :is(summary,button.portfolio-action,button.portfolio-trigger),.portfolio-navigation[data-placement="page"]>a{min-width:35px;padding-inline:2px}}
+.portfolio-navigation .pano-short{display:none}
+@media(max-width:450px){
+ body>nav.portfolio-navigation[data-placement="page"]{justify-content:space-between;gap:1px;font-size:12px}
+ body>nav.portfolio-navigation[data-placement="page"]>a:first-of-type{margin-right:0}
+ body>nav.portfolio-navigation[data-placement="page"]>a{min-width:35px;justify-content:center;padding-inline:2px}
+ body>nav.portfolio-navigation[data-placement="page"] .pano-short{display:inline}
+ body>nav.portfolio-navigation[data-placement="page"] .pano-wide{display:none}
+ body>nav.portfolio-navigation[data-placement="page"] details>div{position:fixed;top:45px;right:12px;max-width:calc(100vw - 24px);box-sizing:border-box}
+}
 body:has(>.portfolio-navigation[data-placement="page"]) .viz-menu{top:60px}
 body:has(>.portfolio-navigation[data-placement="page"])>.sidebar,body:has(>.portfolio-navigation[data-placement="page"])>.rail{top:44px}
 body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portfolio-navigation[data-placement="page"]) .site-header,body:has(>.portfolio-navigation[data-placement="page"]) .view-tabs{top:44px}
 </style><!-- portfolio-nav:end --></head>
-<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">AI 搜索评测论文全景图</span><a href="https://zhangmin.name/">← 个人主页</a><a href="https://zhangmin.name/panoramas/" data-panorama-return>全景图目录</a><button class="portfolio-trigger" type="button" popovertarget="portfolio-guide">导读</button>
+<body><!-- portfolio-nav:start --><nav class="portfolio-navigation" data-placement="page" aria-label="个人网站导航"><span class="portfolio-title">AI 搜索评测论文全景图</span><a href="https://zhangmin.name/" aria-label="← 个人主页"><span class="pano-wide">← 个人主页</span><span class="pano-short">主页</span></a><a href="https://zhangmin.name/panoramas/" data-panorama-return aria-label="全景图目录"><span class="pano-wide">全景图目录</span><span class="pano-short">目录</span></a><button class="portfolio-trigger" type="button" popovertarget="portfolio-guide">导读</button>
  <div id="portfolio-guide" popover="auto" role="dialog" aria-labelledby="portfolio-guide-title">
   <div class="portfolio-guide-byline"><a href="https://zhangmin.name/#about">张敏 · Agent 与搜索</a><button type="button" aria-label="关闭导读" popovertarget="portfolio-guide" popovertargetaction="hide">×</button></div>
   <div id="portfolio-guide-title">AI 搜索评测论文全景图</div>
   <div class="portfolio-guide-step"><b>30 秒 · 先看</b>找一项熟悉的搜索任务，看看它从哪里出题、多久需要更新。</div>
   <div class="portfolio-guide-step"><b>3 分钟 · 试一试</b>在空白查找里同时选两个维度，先读命中项，再看最接近的基准还缺什么。</div>
   <a class="portfolio-guide-next" href="https://zhangmin.name/panoramas/search-quality-atlas/">接着看 · 中美搜索产品评测全景图 →</a>
- </div><details><summary>更多作品</summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/pstack/">PStack 与 AI 编程工作流全景图</a><a href="https://zhangmin.name/panoramas/search-quality-atlas/">中美搜索产品评测全景图</a><a href="https://zhangmin.name/panoramas/deepseek-harness/">DeepSeek Harness 全景图</a><strong>其他网站</strong><a href="https://zhangmin.name/benchmark-explorer/">Benchmark Explorer</a><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><!-- portfolio-nav:end -->
+<a class="portfolio-guide-saved" href="/notes/search/">实验手记 · 搜出来的十篇都对，还漏了什么？</a>
+  <a class="portfolio-guide-saved" href="/panoramas/?saved=1">查看本机收藏 →</a>
+ </div>
+ <button class="portfolio-action" type="button" data-pano-save="ai-search-benchmark-paper" aria-pressed="false" hidden>收藏</button>
+ <button class="portfolio-action" type="button" data-pano-share title="复制当前链接" hidden>分享</button>
+ <div id="portfolio-reader-note" role="status" hidden></div><details><summary aria-label="更多作品"><span class="pano-wide">更多作品</span><span class="pano-short">更多</span></summary><div><strong>继续探索</strong><a href="https://zhangmin.name/panoramas/pstack/">PStack 与 AI 编程工作流全景图</a><a href="https://zhangmin.name/panoramas/search-quality-atlas/">中美搜索产品评测全景图</a><a href="https://zhangmin.name/panoramas/deepseek-harness/">DeepSeek Harness 全景图</a><strong>其他网站</strong><a href="https://zhangmin.name/benchmark-explorer/">Benchmark Explorer</a><a href="https://zhangmin.name/china-civ/">中华舆图</a><a href="https://zhangmin.name/panoramas/eval-quest/">评测探索局</a><a href="https://b.zhangmin.name/">评测前沿</a><a href="https://evaltube.zhangmin.name/">EvalTube</a><a href="https://evalpapers.zhangmin.name/">EvalPapers</a><a href="https://timecapsule.zhangmin.name/">AI Time Capsule</a><a href="https://autoeval.zhangmin.name/">AutoEval</a><a href="https://programmer-life.zhangmin.name/">栈城日常</a><a href="https://zhangmin.name/cube-guide/">二阶魔方实验室</a><a href="https://weights.zhangmin.name/">权重实验室</a><a href="https://zhengce.zhangmin.name/">中国政策雷达</a></div></details></nav><script data-pano-reader defer src="/panoramas/reading.js"></script><!-- portfolio-nav:end -->
 
 <style>
 .top{background:var(--strip);color:#fff}
@@ -131,7 +171,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <div class="asof">原稿 2026-12-08 · 12-25 增补 · 41 个基准条目 + 8 篇方法论工作 · 资料出处与未核实项见页尾</div>
 </div></header>
 <nav class="nav" aria-label="章节">
-<a href="#map">版图</a><a href="#sat">饱和与污染</a><a href="#gaps">空白查找</a><a href="#ideas">选题矩阵</a><a href="#influence">影响力自检</a><a href="#design">设计决策</a><a href="#stats">样本量</a><a href="#exp">实验矩阵</a><a href="#paper">论文骨架</a><a href="#release">发布</a><a href="#road">路线图</a><a href="#risks">审稿攻击面</a><a href="#limits">待核实</a><a href="#sources">Sources</a>
+<a href="#map">版图</a><a href="#sat">饱和与污染</a><a href="#retrieval">查准与查全</a><a href="#gaps">空白查找</a><a href="#ideas">选题矩阵</a><a href="#influence">影响力自检</a><a href="#design">设计决策</a><a href="#stats">样本量</a><a href="#exp">实验矩阵</a><a href="#paper">论文骨架</a><a href="#release">发布</a><a href="#road">路线图</a><a href="#risks">审稿攻击面</a><a href="#limits">待核实</a><a href="#sources">Sources</a>
 </nav>
 
 <section class="band" id="map"><div class="wrap hero">
@@ -208,6 +248,26 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 #gapres li{margin-bottom:4px}
 .big{font:600 clamp(28px,4vw,40px)/1.1 "Space Grotesk",system-ui,sans-serif}
 </style>
+
+<section class="band" id="retrieval"><div class="wrap">
+<h2>只看前几篇，能把资料找全吗？</h2>
+<p class="sub">先试一次检索。100 篇文章已按相关性预测分数排序，人工标出其中 20 篇和问题有关。你要读到第几篇才肯停？排序和标注都是教学示例。</p>
+<div class="retrieval-body">
+<div class="panel">
+<label for="retrieval-k" class="retrieval-label"><strong>保留排名前几篇</strong><output id="retrieval-cut" for="retrieval-k">10 篇</output></label>
+<input type="range" min="1" max="100" value="10" id="retrieval-k">
+<div><button type="button" class="chip" data-cut="10">前 10 篇</button><button type="button" class="chip" data-cut="25">前 25 篇</button><button type="button" class="chip" data-cut="100">全部 100 篇</button></div>
+<div id="retrieval-grid" class="retrieval-grid" aria-hidden="true"></div>
+<p class="sub">从左往右逐行读。绿色实心格是找对的，蓝色斜纹是漏掉的，橙色圆圈是多找的。灰格代表未返回的无关文章。</p>
+</div>
+<div><div role="status" aria-atomic="true">
+<div class="results"><div><span>查准率</span><b id="retrieval-p"></b></div><div><span>查全率</span><b id="retrieval-r"></b></div><div><span>F1</span><b id="retrieval-f"></b></div></div>
+<p id="retrieval-counts"></p><p id="retrieval-note"></p>
+</div>
+<details><summary>这三个数怎么算？</summary><p>查准率 = 找对的篇数 ÷ 保留的篇数。查全率 = 找对的篇数 ÷ 全部相关篇数。F1 是两者的调和平均数，在这个例子里等于 2 × 找对的篇数 ÷（保留的篇数 + 20）。</p></details>
+<p class="sub">找一个例子和做一份完整综述，对漏检的容忍度不同。实际研究中，还需要交代题源、标注范围以及没有被标到的潜在结果。</p>
+<a href="/benchmark-explorer/#q=中文检索重排">比较真实的中文重排基准 →</a></div>
+</div></div></section>
 <section class="band" id="gaps"><div class="wrap">
 <h2>空白查找：单维度都有人做，交叉处是空的</h2>
 <p class="sub">条形：每个评测维度被多少个任务型基准覆盖（橙色 ≤2 个）。筛选：选几个维度，看有没有基准同时覆盖。维度标注是编者根据论文摘要做的判断（推断）。</p>
@@ -770,6 +830,37 @@ $('#risktable tbody').innerHTML=RK.map(r=>`<tr><td data-l="质疑"><b>${esc(r[0]
 $('#srctable tbody').innerHTML=Object.values(S).map(([t,u,d,k])=>`<tr><td data-l="来源"><a href="${u}">${esc(t)}</a></td><td data-l="日期" class="num" style="text-align:left">${d}</td><td data-l="类型">${k}</td></tr>`).join('');
 
 detail();table();
+}
+
+// One public, deterministic ranking, never a user's search history.
+{
+ const byId=id=>document.getElementById('retrieval-'+id);
+ const input=byId('k'), params=new URLSearchParams(location.search);
+ const hits=Array.from({length:100},(_,i)=> i<25 && ![11,14,17,20,23].includes(i+1));
+ const cells=hits.map(()=>byId('grid').appendChild(document.createElement('i')));
+ const presets=document.querySelectorAll('#retrieval [data-cut]');
+ const percent=value=>Number((value*100).toFixed(1))+'%';
+ function update(writeURL){
+  const k=Number(input.value), found=hits.slice(0,k).filter(Boolean).length;
+  byId('cut').textContent=k+' 篇';
+  cells.forEach((cell,i)=>{cell.className=hits[i]?(i<k?'got':'miss'):(i<k?'extra':'');});
+  presets.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.cut)===k)));
+  byId('p').textContent=percent(found/k);
+  byId('r').textContent=percent(found/20);
+  byId('f').textContent=percent(2*found/(k+20));
+  byId('counts').textContent=`找对 ${found} 篇，漏掉 ${20-found} 篇，还需排除 ${k-found} 篇无关文章。`;
+  byId('note').textContent=k<25?`读到第 25 篇还能找到 ${20-found} 篇相关文章，代价是多看 ${25-k} 篇。`:k===25?'刚好找全了。再往后读，查全率不再增加。':`读到第 25 篇已经找全了。后面的 ${k-25} 篇只增加筛选成本。`;
+  if(writeURL && /^https?:$/.test(location.protocol)){
+    const url=new URL(location.href);
+    url.searchParams.delete('sample');url.searchParams.set('k',k);url.hash='retrieval';
+    history.replaceState(history.state,'',url);
+  }
+ }
+ const count=Number(params.get('k'));
+ input.value=Number.isInteger(count)&&count>=1&&count<=100?count:params.get('sample')==='wide'?25:10;
+ input.addEventListener('input',()=>update(true));
+ presets.forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.cut;update(true);}));
+ update(false);
 }
 </script>
 </body>

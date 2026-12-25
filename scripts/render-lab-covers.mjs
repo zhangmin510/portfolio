@@ -1,9 +1,18 @@
-// Optional authoring tool. These four 1200x630 PNGs are committed, so normal
+// Optional authoring tool. These 1200x630 PNGs are committed, so normal
 // builds do not need a browser. Run with Playwright and a CJK-capable Chrome.
 import { createRequire } from 'node:module'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
+import { atlasArt } from './panorama-art.mjs'
+const manifest = JSON.parse(
+  await readFile(new URL('./panoramas.json', import.meta.url), 'utf8'),
+)
+const question = [13, 14, 15, 22, 26, 36, 45, 54, 64, 84]
+const order = Array.from({ length: 100 }, (_, i) => i)
+  .filter((i) => !question.includes(i))
+  .sort((a, b) => ((a * 37) % 100) - ((b * 37) % 100))
+  .concat(question)
 const { chromium } = createRequire(import.meta.url)(
   process.env.PLAYWRIGHT_MODULE || 'playwright',
 )
@@ -11,7 +20,7 @@ const output = new URL('../public/lab/', import.meta.url)
 const matrix = (pass) =>
   '<div class="grid">' +
   Array.from({ length: 100 }, (_, i) => {
-    const index = (i * 37) % 100
+    const index = order.indexOf(i)
     return `<i class="${index >= 90 ? 'diff' : index >= pass - 5 ? 'deny' : ''}"></i>`
   }).join('') +
   '</div>'
@@ -64,6 +73,7 @@ const covers = [
     'GQA 70B　·　BF16　·　单序列　·　<b>320 KiB / token</b>',
     '打开显存估算器',
   ],
+  ...atlasArt(manifest),
 ]
 const css = `
 *{box-sizing:border-box}body{margin:0;background:#0d1117;color:#f0f4fa;padding:49px 66px;font-family:-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif;-webkit-font-smoothing:antialiased}
@@ -97,6 +107,8 @@ try {
         () =>
           document.body.scrollWidth > 1200 ||
           document.body.scrollHeight > 630 ||
+          document.querySelector('h1').clientHeight > 185 ||
+          document.querySelector('header').clientHeight > 86 ||
           document.querySelector('p').clientHeight >= 60,
       )
     )

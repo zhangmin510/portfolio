@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>张敏的实验手记</title><link>https://zhangmin.name/notes/</link>
+<description>从一组具体的数字出发。先猜，再动手试，最后想想什么情况下结论会改变。</description><language>zh-CN</language>
+<atom:link href="https://zhangmin.name/notes/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0800</lastBuildDate>
+<item><title>90% 的判断一致，怎么还会全漏掉？</title><link>https://zhangmin.name/notes/agreement/</link><guid>https://zhangmin.name/notes/agreement/</guid><pubDate>Fri, 25 Dec 2026 00:00:00 +0800</pubDate><description>人工和 AI 各自拦下 5 条回答。把两张名单放在一起，竟然没有一条相同。</description></item>
+<item><title>模型涨了 6 分，怎么还丢了 20 题？</title><link>https://zhangmin.name/notes/upgrade/</link><guid>https://zhangmin.name/notes/upgrade/</guid><pubDate>Fri, 25 Dec 2026 00:00:00 +0800</pubDate><description>两份成绩单都从 70 分升到 76 分。一份保住了所有旧题，另一份丢了 20 道。</description></item>
+<item><title>搜出来的十篇都对，还漏了什么？</title><link>https://zhangmin.name/notes/search/</link><guid>https://zhangmin.name/notes/search/</guid><pubDate>Fri, 25 Dec 2026 00:00:00 +0800</pubDate><description>想核对一个出处，和想写一份完整书目，需要两种不同的检索策略。</description></item>
+</channel></rss>

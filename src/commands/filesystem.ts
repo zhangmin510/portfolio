@@ -14,6 +14,7 @@ export const PANORAMA_FILES = panoramaManifest.pages.map((page) => ({
   subtitle: page.subtitle,
   description: page.description,
   category: page.category,
+  tags: page.tags,
   updatedAt: page.updatedAt,
   updateSummary: page.updateSummary,
   href: `/panoramas/${page.slug}/`,

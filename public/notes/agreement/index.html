@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="color-scheme" content="light dark">
+ <title>90% 的判断一致，怎么还会全漏掉？ · 张敏</title>
+ <meta name="description" content="人工和 AI 各自拦下 5 条回答。把两张名单放在一起，竟然没有一条相同。">
+ <meta name="author" content="张敏">
+ <meta name="robots" content="index,follow,max-image-preview:large">
+ <link rel="canonical" href="https://zhangmin.name/notes/agreement/">
+ <link rel="icon" href="/favicon-32.png" type="image/png">
+ <link rel="alternate" type="application/rss+xml" title="张敏的实验手记" href="https://zhangmin.name/notes/feed.xml">
+ <meta property="og:type" content="article">
+ <meta property="og:url" content="https://zhangmin.name/notes/agreement/">
+ <meta property="og:title" content="90% 的判断一致，怎么还会全漏掉？ · 张敏">
+ <meta property="og:description" content="人工和 AI 各自拦下 5 条回答。把两张名单放在一起，竟然没有一条相同。">
+ <meta property="og:image" content="https://zhangmin.name/lab/note-agreement.png">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta property="og:image:alt" content="90% 的判断一致，怎么还会全漏掉？ · 张敏">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="90% 的判断一致，怎么还会全漏掉？ · 张敏">
+ <meta name="twitter:description" content="人工和 AI 各自拦下 5 条回答。把两张名单放在一起，竟然没有一条相同。">
+ <meta name="twitter:image" content="https://zhangmin.name/lab/note-agreement.png">
+ <link rel="stylesheet" href="/notes/reader.css">
+ <script defer src="/notes/reader.js"></script>
+</head>
+<body>
+ <a class="skip" href="#content">跳到正文</a>
+ <header><nav aria-label="顶部导航">
+  <a class="brand" href="/" aria-label="张敏的主页"><span>&gt;_</span> zhangmin<span>.name</span></a>
+  <a href="/notes/">全部手记</a>
+  <button id="theme" type="button" hidden>夜读</button>
+  <button id="copy" type="button" hidden>分享</button>
+ </nav><progress max="1" value="0" aria-label="阅读进度" hidden></progress></header>
+ <div id="notice" role="status" hidden></div>
+ <main tabindex="-1" id="content"><article itemscope itemtype="https://schema.org/Article">
+ <div class="overline">实验手记　/　01　AI 裁判</div>
+ <h1 itemprop="headline">90% 的判断一致，怎么还会全漏掉？</h1>
+ <div class="by"><a href="/#about" itemprop="author">张敏</a><time itemprop="datePublished" datetime="2026-12-25">2026.12.25</time><span>约 3 分钟　·　教学案例</span></div>
+ <div itemprop="articleBody">
+ <p class="lead">想象一张有 100 行的表。每一行是一条回答，左边是人工意见，右边是 AI 意见。你想把一部分初审工作交给 AI。验收报告只写了一句，两边有 90 行判断相同。</p>
+ <section><h2 id="part-1">先把两张名单摊开</h2><p>拿两支笔，把人工拦下的回答圈出来，再把 AI 拦下的回答圈出来。两种颜色都出现的行才是共同拦下的回答。</p><p>把「一致」拆成「都通过」和「都拦下」，你会发现下面两组结果都能交出 90% 的成绩单。</p></section>
+<figure><table><caption>每组 100 条，后两列相加都是 10 条分歧。</caption>
+ <thead><tr><th scope="col">样本</th><th scope="col">都通过</th><th scope="col">都拦下</th><th scope="col">仅人工拦</th><th scope="col">仅 AI 拦</th></tr></thead>
+ <tbody><tr><th scope="row">第一组</th><td>45</td><td>45</td><td>5</td><td>5</td></tr><tr><th scope="row">第二组</th><td>90</td><td>0</td><td>5</td><td>5</td></tr></tbody></table></figure>
+<section><h2 id="part-2">把问题反过来问</h2><p>第一组里，人工拦下 50 条，AI 也拦下其中 45 条，覆盖了 90%。第二组里，人工拦下 5 条，AI 一条也没拦下，覆盖率为零。要是任务是挑出需要人工复核的回答，两套流程的区别就大了。</p><p>这里先用人做参照。遇到分歧时，人也可能判断错。更可靠的做法是留下原始回答、判定依据和各自的理由，让另一位评审在看不到原结论的情况下复核。</p></section>
+<aside id="experiment" aria-labelledby="try">
+ <div class="overline">动手试　/　教学示例</div><h2 id="try">如果两张名单多重合一条呢？</h2><p>固定双方各拦下 5 条。拖动滑块，改变同时拦下的数量。</p>
+ <div class="controls" hidden>
+  <label for="value"><span>同时拦下几条</span><output for="value" id="reading">0</output></label>
+  <input type="range" id="value" min="0" max="5" step="1" value="0" data-mode="agreement">
+ </div>
+ <p id="answer" role="status">两边共同拦下 0 条，一致率 90%，人工拦下的 5 条全部漏掉。</p>
+ <div class="actions"><button id="reset" type="button" hidden>还原</button><a href="/panoramas/human-ai-agreement/?pass=95#paradox">调节通过率和一致率 ↗</a></div>
+ </aside>
+<section><h2 id="part-3">换一个起点看一致率</h2><p>第二组中，双方各自通过了 95% 的回答。假设各自保持这个比例，独立做判断，同时通过或同时拦下的预期比例就是 0.95² + 0.05²，合计 90.5%。</p><p>Cohen’s κ 把预期一致率当作起点。用实际一致率减去这个起点，再除以起点到 100% 的距离。第一组得到 0.800，第二组约为 −0.053。这个负值说明实际重合比上述假设下还少一点。只有 5 条被拦下的例子，改动一条就足以明显改变结果。</p></section>
+
+<section><h2 id="part-4">留下哪一列</h2><p>下一次报告可以只多加一行。「人工拦下 5 条，AI 找到其中 0 条，另外标记了 5 条。」这句话让人知道下一步该抽查哪十条。再按问题类型拆分，看看分歧是否集中在某种指令、某种语言或某类用户请求上。</p></section>
+
+ </div>
+ <aside class="question"><strong>留一道题</strong><p>选一种你正在评估的任务。哪种分歧更昂贵，漏掉一条，还是多拦一条？如果答案不同，应该分别报告哪两个数？</p></aside>
+ <div class="source"><span>公式核对</span><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html">scikit-learn · Cohen’s κ 的定义和计算 ↗</a></div>
+ <div class="save"><a href="article.md" download="张敏的实验手记-AI 裁判.md">保存 Markdown ↓</a><a href="/#path-release">继续学习路线 →</a></div>
+ </article>
+ <nav class="more" aria-label="继续阅读">
+ <a rel="prev" href="/notes/search/"><small>← 上一篇</small>搜出来的十篇都对，还漏了什么？</a>
+ <a rel="next" href="/notes/upgrade/"><small>下一篇 →</small>模型涨了 6 分，怎么还丢了 20 题？</a>
+ </nav></main>
+ <footer><a href="/#about">张敏 · 关于我</a><a href="/panoramas/">全景图目录</a><a href="/notes/feed.xml">订阅手记 RSS ↗</a></footer>
+</body></html>

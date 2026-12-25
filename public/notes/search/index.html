@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="color-scheme" content="light dark">
+ <title>搜出来的十篇都对，还漏了什么？ · 张敏</title>
+ <meta name="description" content="想核对一个出处，和想写一份完整书目，需要两种不同的检索策略。">
+ <meta name="author" content="张敏">
+ <meta name="robots" content="index,follow,max-image-preview:large">
+ <link rel="canonical" href="https://zhangmin.name/notes/search/">
+ <link rel="icon" href="/favicon-32.png" type="image/png">
+ <link rel="alternate" type="application/rss+xml" title="张敏的实验手记" href="https://zhangmin.name/notes/feed.xml">
+ <meta property="og:type" content="article">
+ <meta property="og:url" content="https://zhangmin.name/notes/search/">
+ <meta property="og:title" content="搜出来的十篇都对，还漏了什么？ · 张敏">
+ <meta property="og:description" content="想核对一个出处，和想写一份完整书目，需要两种不同的检索策略。">
+ <meta property="og:image" content="https://zhangmin.name/lab/note-search.png">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta property="og:image:alt" content="搜出来的十篇都对，还漏了什么？ · 张敏">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="搜出来的十篇都对，还漏了什么？ · 张敏">
+ <meta name="twitter:description" content="想核对一个出处，和想写一份完整书目，需要两种不同的检索策略。">
+ <meta name="twitter:image" content="https://zhangmin.name/lab/note-search.png">
+ <link rel="stylesheet" href="/notes/reader.css">
+ <script defer src="/notes/reader.js"></script>
+</head>
+<body>
+ <a class="skip" href="#content">跳到正文</a>
+ <header><nav aria-label="顶部导航">
+  <a class="brand" href="/" aria-label="张敏的主页"><span>&gt;_</span> zhangmin<span>.name</span></a>
+  <a href="/notes/">全部手记</a>
+  <button id="theme" type="button" hidden>夜读</button>
+  <button id="copy" type="button" hidden>分享</button>
+ </nav><progress max="1" value="0" aria-label="阅读进度" hidden></progress></header>
+ <div id="notice" role="status" hidden></div>
+ <main tabindex="-1" id="content"><article itemscope itemtype="https://schema.org/Article">
+ <div class="overline">实验手记　/　03　中文检索</div>
+ <h1 itemprop="headline">搜出来的十篇都对，还漏了什么？</h1>
+ <div class="by"><a href="/#about" itemprop="author">张敏</a><time itemprop="datePublished" datetime="2026-12-25">2026.12.25</time><span>约 3 分钟　·　教学案例</span></div>
+ <div itemprop="articleBody">
+ <p class="lead">假设有个小书架，放着 100 篇文章。你已经逐篇检查过，知道其中 20 篇讨论中文检索。现在让搜索系统来找。它先递给你 10 篇，每一篇都相关。</p>
+ <section><h2 id="part-1">这份答卷该打几分</h2><p>先数手里拿到的文章。10 篇里有 10 篇相关，查准率是 100%。再数书架上所有相关的文章。20 篇里只拿到了 10 篇，查全率，也叫召回率，只有 50%。</p><p>现在允许系统多递一些文章。读到第 25 篇时，你拿到了剩下的 10 篇相关材料，也要排除 5 篇无关材料。两个分母发生了不同的变化。</p></section>
+<figure><table><caption>使用同一份排序，只改变读到哪里。全部相关文章共 20 篇。</caption>
+ <thead><tr><th scope="col">读到</th><th scope="col">相关</th><th scope="col">漏掉</th><th scope="col">查准率</th><th scope="col">查全率</th></tr></thead>
+ <tbody><tr><th scope="row">前 10 篇</th><td>10</td><td>10</td><td>100%</td><td>50%</td></tr><tr><th scope="row">前 25 篇</th><td>20</td><td>0</td><td>80%</td><td>100%</td></tr></tbody></table></figure>
+<section><h2 id="part-2">在意漏掉什么</h2><p>如果只想找回一篇读过的论文，找到目标就可以停，前几条有没有目标更要紧。如果正在写综述，一篇结论相反、却排在第 17 位的文章，可能会改掉整段结论。</p><p>查准率和查全率的调和平均数叫 F1。把两者的乘积乘以 2，再除以两者的和。这个例子里，前 10 篇约为 66.7%，前 25 篇约为 88.9%。F1 并不知道你还剩多少阅读时间。</p></section>
+<aside id="experiment" aria-labelledby="try">
+ <div class="overline">动手试　/　教学示例</div><h2 id="try">什么时候值得多读 15 篇？</h2><p>每读一篇花 1 点。改变漏掉一篇的代价，看哪份清单的总成本更低。</p>
+ <div class="controls" hidden>
+  <label for="value"><span>漏掉一篇的代价</span><output for="value" id="reading">2</output></label>
+  <input type="range" id="value" min="0" max="5" step="0.5" value="2" data-mode="search">
+ </div>
+ <p id="answer" role="status">读前 10 篇共 30 点，读前 25 篇共 25 点，长清单少花 5 点。</p>
+ <div class="actions"><button id="reset" type="button" hidden>还原</button><a href="/panoramas/ai-search-benchmark-paper/?k=10#retrieval">试着把前 10 篇调到 25 篇 ↗</a></div>
+ </aside>
+<section><h2 id="part-3">再算一次阅读成本</h2><p>给每读一篇文章记 1 点成本。漏掉一篇的代价取决于任务，暂时按 2 点计。只读前 10 篇，阅读成本是 10，再加漏掉 10 篇的 20 点，共 30 点。读前 25 篇只花 25 点。</p><p>把漏掉一篇的代价降为 1 点，两种方案的成本就变成 20 点和 25 点。这时即使 F1 较低，短清单也值得考虑。</p></section>
+
+<section><h2 id="part-4">把小书架换成真实搜索</h2><p>真实语料经常没有一份完整的相关清单。可以先汇总多种检索方法的候选结果，去重后交给人按同一标准判断，并写明哪些结果尚未标注。不要把「未标注」直接写成「不相关」。</p><p>最后确认任务。如果系统从整个书库找到候选，评的是检索。如果候选已经给定，系统只是重排它们，评的是排序。先分清这一步，再挑中文基准，会少走不少弯路。</p></section>
+
+ </div>
+ <aside class="question"><strong>留一道题</strong><p>想起你最近的一次搜索。目标是找一个出处，还是尽量找全证据？愿意再多读几篇，来换取少漏掉一篇？</p></aside>
+ <div class="source"><span>公式核对</span><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html">scikit-learn · 查准率、查全率与 F 分数 ↗</a></div>
+ <div class="save"><a href="article.md" download="张敏的实验手记-中文检索.md">保存 Markdown ↓</a><a href="/#path-retrieval">继续学习路线 →</a></div>
+ </article>
+ <nav class="more" aria-label="继续阅读">
+ <a rel="prev" href="/notes/upgrade/"><small>← 上一篇</small>模型涨了 6 分，怎么还丢了 20 题？</a>
+ <a rel="next" href="/notes/agreement/"><small>下一篇 →</small>90% 的判断一致，怎么还会全漏掉？</a>
+ </nav></main>
+ <footer><a href="/#about">张敏 · 关于我</a><a href="/panoramas/">全景图目录</a><a href="/notes/feed.xml">订阅手记 RSS ↗</a></footer>
+</body></html>

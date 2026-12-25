@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "agreement",
+    "title": "90% 的判断一致，怎么还会全漏掉？",
+    "lead": "人工和 AI 各自拦下 5 条回答。把两张名单放在一起，竟然没有一条相同。",
+    "label": "AI 裁判",
+    "minutes": 3,
+    "date": "2026-12-25",
+    "keywords": "人机一致性 Cohen κ kappa 通过率 漏判 误拦",
+    "lab": "/panoramas/human-ai-agreement/?pass=95#paradox",
+    "related": "human-ai-agreement"
+  },
+  {
+    "slug": "upgrade",
+    "title": "模型涨了 6 分，怎么还丢了 20 题？",
+    "lead": "两份成绩单都从 70 分升到 76 分。一份保住了所有旧题，另一份丢了 20 道。",
+    "label": "模型升级",
+    "minutes": 4,
+    "date": "2026-12-25",
+    "keywords": "测评 配对比较 换模型 回归测试 McNemar",
+    "lab": "/panoramas/eval-quest/?sample=b#lab-paired",
+    "related": "eval-quest"
+  },
+  {
+    "slug": "search",
+    "title": "搜出来的十篇都对，还漏了什么？",
+    "lead": "想核对一个出处，和想写一份完整书目，需要两种不同的检索策略。",
+    "label": "中文检索",
+    "minutes": 3,
+    "date": "2026-12-25",
+    "keywords": "查准率 查全率 召回率 搜索 相关性 排序 precision recall F1",
+    "lab": "/panoramas/ai-search-benchmark-paper/?k=10#retrieval",
+    "related": "ai-search-benchmark-paper"
+  }
+]

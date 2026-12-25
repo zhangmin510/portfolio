@@ -997,10 +997,11 @@ wizard();
 /* ================= paradox A: prevalence ================= */
 const pvSvg = $('#pvsvg');
 // Carry the chosen 100-answer teaching example into the full experiment.
-const examplePass = new URLSearchParams(location.search).get('pass');
-if (examplePass === '50' || examplePass === '95') {
-  $('#pv').value = String(Number(examplePass) / 100);
-  $('#po').value = '0.90';
+const exampleParams = new URLSearchParams(location.search);
+const examplePass = Number(exampleParams.get('pass')), exampleAgreement = Number(exampleParams.get('agree'));
+if (Number.isInteger(examplePass) && examplePass>=50 && examplePass<=95) {
+  $('#pv').value = String(examplePass / 100);
+  $('#po').value = String((Number.isInteger(exampleAgreement) && exampleAgreement>=70 && exampleAgreement<=99 ? exampleAgreement : 90)/100);
 }
 const pvMetrics = (p, po) => { const e = 1 - po, pe = p * p + (1 - p) * (1 - p), pa = 2 * p * (1 - p); return { valid: p <= 1 - e / 2, k: (po - pe) / (1 - pe), ac1: (po - pa) / (1 - pa), pabak: 2 * po - 1, po }; };
 const drawPv = () => {
@@ -1027,7 +1028,15 @@ const drawPv = () => {
   $('#pvnote').innerHTML = m.valid ? `π = ${p.toFixed(2)}：p<sub>o</sub> = ${f(po, 2)}，κ = <b class="warn">${f(m.k, 3)}</b>，AC1 = <b class="ok">${f(m.ac1, 3)}</b>，PABAK = ${f(m.pabak, 3)}。p<sub>e</sub> = π² + (1−π)² 随偏斜上升，κ 的分母 1−p<sub>e</sub> 被压小。` : '当前 π 下这个一致率无法实现（错误数超过少数类），请调小 π 或调高 p<sub>o</sub>。';
 };
 const roPv = new ResizeObserver(drawPv); roPv.observe(pvSvg);
-['#pv', '#po'].forEach(id => $(id).addEventListener('input', drawPv));
+['#pv', '#po'].forEach(id => $(id).addEventListener('input', () => {
+  drawPv();
+  if (!/^https?:$/.test(location.protocol)) return;
+  const url=new URL(location.href);
+  url.searchParams.set('pass', Math.round(100*Number($('#pv').value)));
+  url.searchParams.set('agree', Math.round(100*Number($('#po').value)));
+  url.hash='paradox';
+  history.replaceState(history.state, '', url);
+}));
 
 /* ================= paradox B: correlation vs agreement ================= */
 const cSvg = $('#csvg');

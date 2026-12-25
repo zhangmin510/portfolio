@@ -1,6 +1,6 @@
 # ZhangMin.name
 
-> Terminal-style portfolio for ZhangMin.name, an AI engineer focused on AI Native workflows, backend engineering, and distributed systems.
+> Zhang Min (张敏) builds AI evaluation tools and interactive guides. The homepage includes three hands-on examples and an optional command-line interface.
 
 ## Profile
 
@@ -9,6 +9,13 @@
 - Location: Hangzhou, China
 - Website: [zhangmin.name](https://zhangmin.name/)
 - GitHub: [zhangmin510](https://github.com/zhangmin510)
+
+## Interactive notes
+
+- [Experimental notes](https://zhangmin.name/notes/) and [RSS](https://zhangmin.name/notes/feed.xml). Each teaching example includes the assumptions, an interactive calculation and a Markdown edition.
+- [Human and AI decisions](https://zhangmin.name/notes/agreement/) on agreement, missed cases and Cohen’s kappa.
+- [Paired model scores](https://zhangmin.name/notes/upgrade/) on regressions and the cost of new errors.
+- [Retrieval](https://zhangmin.name/notes/search/) on precision, recall and the cost of missing relevant results.
 
 ## Selected projects
 
@@ -75,5 +82,5 @@ All 45 indexable Chinese interactive panoramas, in the order of the [directory](
 - [大模型全景图](https://zhangmin.name/panoramas/llm-landscape-atlas/)：2025—2026 年的模型生态。比较 15 家厂商的 77 个模型版本，查看 57 个版本的官方报价依据，按任务量试算成本，追踪 API 迁移及权重开放状态。（更新于 2026-12-25）
 - [大模型训练交互图谱](https://zhangmin.name/panoramas/llm-training-atlas/)：炼成：模型能力如何形成。沿训练流程理解数据、模型与训练阶段之间的关系，探索大模型训练的关键环节。（更新于 2026-12-25）
 - [AI 评测行业全景](https://zhangmin.name/panoramas/ai-evaluation-atlas/)：评测生态、方法与参与者。从六条赛道进入 18 个细分方向，比较 43 个基准、框架和平台，查看任务、指标、适用场景与原始出处。（更新于 2026-12-25）
-- [评测探索局](https://zhangmin.name/panoramas/eval-quest/)：从度量衡到 AI 智能体的知识远征。在 12 关知识地图中探索评测，完成 24 道情境挑战，动手做 4 个实验，再回到完整书稿与证据。（更新于 2026-12-10）
+- [评测探索局](https://zhangmin.name/panoramas/eval-quest/)：从度量衡到 AI 智能体的知识远征。在 12 关知识地图中探索评测，完成 24 道情境挑战，动手做 4 个实验，再回到完整书稿与证据。（更新于 2026-12-25）
 - [Managed Agent 全景图](https://zhangmin.name/panoramas/managed-agent-atlas/)：从任务编排到生产运行。对照托管智能体平台、运行架构和上线实践，并在案例中演练失败恢复与人工审批。（更新于 2026-12-25）

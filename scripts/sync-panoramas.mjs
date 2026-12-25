@@ -1,3 +1,4 @@
+import { notePages, noteURLs } from './notes.mjs'
 import { decoratePanorama, stripNavigation, navigation, css } from './navigation/render.mjs'
 import { COLLECTION_URL, SITE_URL, directoryHeadTags, escapeMarkup, isIndexable, llmsText, panoramaFeed, panoramaUrl, sitemapXml } from './panorama-seo.mjs'
 import { restoreReaderAssets, splitReaderAssets } from './reader-assets.mjs'
@@ -191,7 +192,10 @@ ${directoryHeadTags(manifest)}
     <main>
       <section class="hero row" aria-labelledby="page-title">
         <div class="intro"><h1 id="page-title">全景图<span>。</span></h1><p>${manifest.pages.length} 张交互图谱 · ${categories.length} 个主题</p></div>
-        <a href="/panoramas/feed.xml">订阅 RSS ↗</a>
+        <div class="hero-actions">
+          <button id="saved-filter" type="button" aria-pressed="false" aria-label="我的收藏" title="只看保存在当前浏览器的收藏" hidden>收藏 <span>0</span></button>
+          <a href="/panoramas/feed.xml">订阅 RSS ↗</a>
+        </div>
       </section>
       <section aria-label="全景图目录">
         <div class="tools">
@@ -236,6 +240,9 @@ const today = () => {
   const now = new Date()
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-')
 }
+for (const [file,body] of notePages()) {
+  await saveOrCheck(path.join(projectDir,'public/notes',file),body)
+}
 const sitemapPath = path.join(projectDir, 'public/sitemap.xml')
 const git = (args) => execFileSync('git', args, { cwd: projectDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
 const hasHistory = (() => {
@@ -272,6 +279,7 @@ const standalonePages = [
 await saveOrCheck(sitemapPath, sitemapXml([
   { loc: `${SITE_URL}/`, lastmod: latest(manifest.updatedAt, lastChanged(`${SITE_URL}/`, ['index.html', 'src'])) },
   { loc: COLLECTION_URL, lastmod: manifest.updatedAt },
+  ...noteURLs(),
   ...manifest.pages.filter(isIndexable).map((page) => ({ loc: panoramaUrl(page.slug), lastmod: page.updatedAt })),
   ...standalonePages.map(([pathname, sources]) => ({ loc: `${SITE_URL}/${pathname}`, lastmod: lastChanged(`${SITE_URL}/${pathname}`, sources) })),
 ]))

@@ -14,8 +14,24 @@
     });
   };
 
+  // Deep links from the yearbook cue the published chapter without autoplay.
+  const requestedYear = new URL(location.href).searchParams.get('year');
+  const requested = chapters.find(button => button.querySelector('.chapter-year')?.textContent.trim() === requestedYear);
+  if (requested) {
+    const cue = () => {
+      video.currentTime = Number(requested.dataset.time);
+      updateChapter();
+      status.textContent = '已定位到 ' + requestedYear + ' 年，点击播放继续观看。';
+    };
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) cue();
+    else video.addEventListener('loadedmetadata', cue, { once: true });
+    video.addEventListener('playing', () => { status.textContent = ''; }, { once: true });
+  }
   chapters.forEach((chapter) => {
     chapter.addEventListener('click', async () => {
+      const url = new URL(location.href);
+      url.searchParams.set('year', chapter.querySelector('.chapter-year').textContent.trim());
+      if (/^https?:$/.test(url.protocol)) history.replaceState(history.state, '', url);
       const seekAndPlay = async () => {
         video.currentTime = Number(chapter.dataset.time);
         updateChapter();

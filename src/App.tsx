@@ -32,7 +32,7 @@ export default function App() {
     window.addEventListener('keydown', press)
     try {
       if (
-        !window.location.hash &&
+        !window.location.hash && !window.location.search &&
         localStorage.getItem('terminal-on-start') === 'on'
       )
         openTerminal()

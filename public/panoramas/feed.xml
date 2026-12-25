@@ -272,6 +272,14 @@
 <description>&lt;p&gt;从六条赛道进入 18 个细分方向，比较 43 个基准、框架和平台，查看任务、指标、适用场景与原始出处。&lt;/p&gt;&lt;p&gt;本次更新：检索增强生成方向加入 NTCIR-19 R2C2，列明两类提交、八支参评队伍和领域边界。&lt;/p&gt;</description>
 </item>
 <item>
+<title>评测探索局：从度量衡到 AI 智能体的知识远征</title>
+<link>https://zhangmin.name/panoramas/eval-quest/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/eval-quest/#2026-12-25</guid>
+<pubDate>Fri, 25 Dec 2026 00:00:00 +0800</pubDate>
+<category>评测与可靠性</category>
+<description>&lt;p&gt;在 12 关知识地图中探索评测，完成 24 道情境挑战，动手做 4 个实验，再回到完整书稿与证据。&lt;/p&gt;&lt;p&gt;本次更新：配对比较新增两组从 70 分升到 76 分的样本，分享链接可还原进步、退步题数和收益门槛。&lt;/p&gt;</description>
+</item>
+<item>
 <title>Managed Agent 全景图：从任务编排到生产运行</title>
 <link>https://zhangmin.name/panoramas/managed-agent-atlas/</link>
 <guid isPermaLink="false">https://zhangmin.name/panoramas/managed-agent-atlas/#2026-12-25</guid>
@@ -358,14 +366,6 @@
 <pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
 <category>生活与成长</category>
 <description>&lt;p&gt;按 84 个月龄节点，展开发展观察、亲子话术与活动建议，在日常陪伴中读懂成长。&lt;/p&gt;&lt;p&gt;本次更新：增加七个分龄家庭观察示例，介绍就诊前怎样记录孩子自己做了什么、哪里需要提示。&lt;/p&gt;</description>
-</item>
-<item>
-<title>评测探索局：从度量衡到 AI 智能体的知识远征</title>
-<link>https://zhangmin.name/panoramas/eval-quest/</link>
-<guid isPermaLink="false">https://zhangmin.name/panoramas/eval-quest/#2026-12-10</guid>
-<pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
-<category>评测与可靠性</category>
-<description>&lt;p&gt;在 12 关知识地图中探索评测，完成 24 道情境挑战，动手做 4 个实验，再回到完整书稿与证据。&lt;/p&gt;&lt;p&gt;本次更新：实验 03 新增一道评分练习，区分 125 个有效分数与 125 次任务成功，试算缺分时分母怎么选。&lt;/p&gt;</description>
 </item>
 </channel>
 </rss>

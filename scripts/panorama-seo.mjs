@@ -168,6 +168,7 @@ export function panoramaHeadTags(page, head) {
 export const DIRECTORY_DESCRIPTION = '张敏的交互式全景图合集：大模型、训练、Agent、联网搜索、AI 评测、算力、产业与成长观察。'
 
 export function directoryHeadTags(manifest) {
+  const cover = SITE_URL + "/lab/panoramas.png"
   const pages = manifest.pages.filter(isIndexable)
   const summary = `${manifest.pages.length} 张交互式全景图，把知识展开来看。`
   const data = {
@@ -202,13 +203,13 @@ export function directoryHeadTags(manifest) {
     '<meta property="og:title" content="全景图 · ZhangMin.name">',
     `<meta property="og:description" content="${escapeMarkup(summary)}">`,
     `<meta property="og:url" content="${COLLECTION_URL}">`,
-    `<meta property="og:image" content="${DEFAULT_IMAGE.url}">`,
+    `<meta property="og:image" content="${cover}">`,
     `<meta property="og:image:width" content="${DEFAULT_IMAGE.width}">`,
     `<meta property="og:image:height" content="${DEFAULT_IMAGE.height}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     '<meta name="twitter:title" content="全景图 · ZhangMin.name">',
     `<meta name="twitter:description" content="${escapeMarkup(summary)}">`,
-    `<meta name="twitter:image" content="${DEFAULT_IMAGE.url}">`,
+    `<meta name="twitter:image" content="${cover}">`,
     `<script type="application/ld+json">${jsonForScript(data)}</script>`,
   ].map((tag) => `  ${tag}`).join('\n')
 }

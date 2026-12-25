@@ -34,7 +34,7 @@
       "source": "src/panoramas/ai-search-benchmark-paper.html",
       "updatedAt": "2026-12-25",
       "updateSummary": "基准库增至 41 项。LexBench-Web-Fetch 检查是否取得所需网页内容，AutoResearchBench 的 12 月修订稿分别衡量找对一篇论文和找齐一组论文。",
-      "sourceSha256": "f038ed0ca983636d209bf0392544aa242772474b62540bccd17f1c922b6b6201"
+      "sourceSha256": "f61e8c34ffa1c1ae9278da92aaef3937f3cc2845afa248a227570584daa3e08d"
     },
     {
       "slug": "car-maintenance",
@@ -93,7 +93,7 @@
       "source": "src/panoramas/human-ai-agreement.html",
       "updatedAt": "2026-12-25",
       "updateSummary": "补入两项 12 月研究，解释六位模型评委的共识与人工偏好之间的差距，以及判断两个系统胜负前怎样检验人工量表的分辨能力。",
-      "sourceSha256": "0f0736bd34bef404afb0b07a009500f320651e28114e4b7299f337a1700b5ca4"
+      "sourceSha256": "4bce7069c074e21d0f62dea4fa00dd8cb3bba5e7e8743f3cd6053faaa79be90d"
     },
     {
       "slug": "china-us-ai-compute",
@@ -844,9 +844,9 @@
         "统计与 Agent"
       ],
       "source": "public/panoramas/eval-quest/index.html",
-      "updatedAt": "2026-12-10",
-      "sourceSha256": "75ed15af7fadf8d1915238771a32efddc1687a978f24a5f33e44bfc77dd771b8",
-      "updateSummary": "实验 03 新增一道评分练习，区分 125 个有效分数与 125 次任务成功，试算缺分时分母怎么选。"
+      "updatedAt": "2026-12-25",
+      "sourceSha256": "ef4e872aae53f1bc4197f96c2a692f65e8d1f9c6b74bab378d63a620cf1149fd",
+      "updateSummary": "配对比较新增两组从 70 分升到 76 分的样本，分享链接可还原进步、退步题数和收益门槛。"
     },
     {
       "slug": "managed-agent-atlas",

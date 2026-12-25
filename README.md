@@ -1,13 +1,16 @@
 # Terminal Portfolio
 
-终端风格的个人作品集与交互式全景图合集，基于 React + TypeScript + Vite 构建。
+张敏的 AI 评测实验、学习路线、实验手记与交互全景图，基于 React + TypeScript + Vite 构建。
 
 - 个人主页：[zhangmin.name](https://zhangmin.name/)
 - 全景图目录：[zhangmin.name/panoramas/](https://zhangmin.name/panoramas/)
 
 ## 功能特性
 
-- 简洁的单栏终端主页，保留个人介绍、命令输入和轻量导航
+- 首页可以切换人机一致性、模型升级和检索三个实验，分享链接保留样本。按 `/` 搜索，按 `⌘ K` 或 `Ctrl K` 进入终端
+- [实验手记](https://zhangmin.name/notes/)可切换日夜模式、调整参数、下载 Markdown 和订阅[手记 RSS](https://zhangmin.name/notes/feed.xml)
+- [三条学习路线](https://zhangmin.name/#paths)提供练习清单和深度链接。学习进度与专题收藏保存在浏览器本地，分享链接不带这些数据
+- [年岁有词](https://zhangmin.name/keyword-film/)支持按六个有记录的年份定位，不自动播放
 - 首页直接提供十三个网站入口，`sites` / `websites` 命令可查看介绍，`cd sites` 可按目录浏览
 - `panoramas` 命令与全景图入口，连接 47 张独立目录发布的交互图谱
 - 评测探索局：12 关游戏式知识地图、24 道情境挑战、4 个实验与全书阅读，进度本地保存
@@ -241,6 +244,12 @@ worker/index.js              # 留言接口与影片字节范围，也带同一�
 ```
 
 ## 自定义内容
+
+### 实验与手记
+
+在 `src/data/experiments.ts` 维护演示数据，在 `src/data/paths.ts` 管理学习路线。手记的标题、封面标识和实验地址位于 `src/data/notes.json`，正文与推导在 `scripts/notes-content.mjs`。修改后运行 `npm run sync:panoramas`，同时更新 HTML、Markdown、订阅和站点地图。生成结果和源文件一起提交。
+
+图片在 `public/lab/`。制作分享封面时，配置 `PLAYWRIGHT_MODULE` 指向可用的 Playwright 模块，再运行 `node scripts/render-lab-covers.mjs`。常规构建使用已提交的图片。已有原作封面的专题保留原有元数据。
 
 ### 全景图
 

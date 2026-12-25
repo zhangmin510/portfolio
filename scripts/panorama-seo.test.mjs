@@ -1,3 +1,4 @@
+import { noteURLs } from './notes.mjs'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { decoratePanorama, stripNavigation } from './navigation/render.mjs'
@@ -102,6 +103,7 @@ describe('published panorama metadata', () => {
     for (const pathname of ['', 'panoramas/', 'benchmark-explorer/', 'china-civ/cities/', 'cube-guide/', 'keyword-film/']) {
       expect(urls).toContain(`https://zhangmin.name/${pathname}`)
     }
-    expect(urls).toHaveLength(indexable.length + 8)
+    for (const note of noteURLs()) expect(urls).toContain(note.loc)
+    expect(urls).toHaveLength(indexable.length + 8 + noteURLs().length)
   })
 })

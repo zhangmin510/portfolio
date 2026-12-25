@@ -203,7 +203,18 @@ function updateLab(name){
   $('releaseResult').innerHTML=gates.map(function(g){return '<div class="gate '+(g[0]?'passed':'')+'"><span>'+(g[0]?'✓':'×')+'</span><div><b>'+g[1]+'</b><small>'+g[2]+'</small></div></div>';}).join('')+'<div class="result-callout '+(pass?'success':'')+'"><strong>'+(pass?'四道教学门禁通过 → 进入受控试点':'暂不替换 A → 修复并重新确认')+'</strong><p>'+(pass?'这仅满足当前教学规则，不能跳过新的离线确认、真实人机协作验证和持续监控。':'总分、速度或价格上的优势，不能抵销未满足的收益要求与风险约束。')+'</p></div>';
  }
 }
-function resetLab(name){var defaults={paired:{pairBoth:240,pairLoss:40,pairGain:64,pairNeither:56,pairThreshold:3},judge:{judgeBase:20,judgeSensitivity:80,judgeSpecificity:90},agent:{agentP:80,agentK:3},release:{releaseLower:1.03,releaseLatency:4.1,releaseCost:.026}};Object.entries(defaults[name]).forEach(function(p){$(p[0]).value=p[1];});if(name==='release')$('releaseRisk').checked=true;updateLab(name);}
+function sharePaired(){
+ if(!/^https?:$/.test(location.protocol)) return;
+ var counts=pairedIds.map(function(id){return $(id).value;});
+ if(!counts.every(function(x){return /^\d{1,6}$/.test(x)&&Number(x)<=100000;})) return;
+ var url=new URL(location.href);
+ url.searchParams.delete('sample');
+ url.searchParams.set('paired',counts.join(','));
+ url.searchParams.set('threshold',$('pairThreshold').value);
+ url.hash='lab-paired';
+ history.replaceState(history.state,'',url);
+}
+function resetLab(name){var defaults={paired:{pairBoth:240,pairLoss:40,pairGain:64,pairNeither:56,pairThreshold:3},judge:{judgeBase:20,judgeSensitivity:80,judgeSpecificity:90},agent:{agentP:80,agentK:3},release:{releaseLower:1.03,releaseLatency:4.1,releaseCost:.026}};Object.entries(defaults[name]).forEach(function(p){$(p[0]).value=p[1];});if(name==='release')$('releaseRisk').checked=true;updateLab(name);if(name==='paired')sharePaired();}
 function renderLibrary(){
  var q=$('librarySearch').value.trim().toLocaleLowerCase();
  var docs=Object.keys(BOOK).sort().map(function(id){return BOOK[id];}).filter(function(b){return !q||(b.title+' '+b.summary+' '+b.text).toLocaleLowerCase().includes(q);});
@@ -243,7 +254,7 @@ $('nodeLayer').addEventListener('dblclick',function(e){var b=e.target.closest('[
 $('linkToggle').addEventListener('change',renderMap);
 $('bookList').addEventListener('click',function(e){var b=e.target.closest('[data-reader]');if(b)openReader(b.dataset.reader);});
 $('lessonContent').addEventListener('click',function(e){var b=e.target.closest('[data-answer]');if(b)answerQuiz(Number(b.dataset.answer));var a=e.target.closest('a[data-doc]');if(a){e.preventDefault();openReader(a.dataset.doc);}var f=e.target.closest('a[data-figure]');if(f){e.preventDefault();openFigure(Number(f.dataset.figure));}});
-document.querySelectorAll('.lab input').forEach(function(el){el.addEventListener('input',function(){updateLab(el.closest('.lab').id.replace('lab-',''));});});
+document.querySelectorAll('.lab input').forEach(function(el){el.addEventListener('input',function(){var name=el.closest('.lab').id.replace('lab-','');updateLab(name);if(name==='paired')sharePaired();});});
 $('librarySearch').addEventListener('input',function(){clearTimeout(searchTimer);searchTimer=setTimeout(renderLibrary,100);});
 $('importProgress').addEventListener('change',function(){importProgress(this.files[0]);});
 $('lessonDialog').addEventListener('cancel',flushNote);
@@ -259,9 +270,23 @@ window.addEventListener('pagehide',flushNote);
 window.addEventListener('storage',function(e){if(e.key===STORAGE_KEY&&e.newValue){try{state=readState(JSON.parse(e.newValue),false);updateProgress();renderMap();renderMission();if($('passportDialog').open)renderPassport();}catch(_){}}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var dropdown=$('vizMenuDropdown');if(dropdown)dropdown.classList.remove('open');}});
 
+var pairedIds=['pairBoth','pairLoss','pairGain','pairNeither'];
 function openHashTarget(){
  var lab=/^#lab-(paired|judge|agent|release)$/.exec(location.hash);
- if(lab){openLab(lab[1]);return;}
+ if(lab){
+  if(lab[1]==='paired'){
+   var params=new URLSearchParams(location.search),sample=params.get('sample');
+   var counts=sample==='b'?[50,20,26,4]:sample==='a'?[70,0,6,24]:null;
+   var pair=(params.get('paired')||'').split(',');
+   if(pair.length===4 && pair.every(function(x){return /^\d{1,6}$/.test(x)&&Number(x)<=100000;}))counts=pair.map(Number);
+   if(counts){
+    pairedIds.forEach(function(id,i){$(id).value=counts[i];});
+    var threshold=params.get('threshold');
+    $('pairThreshold').value=threshold && Number(threshold)>=0 && Number(threshold)<=15 && Number.isInteger(Number(threshold)*2)?Number(threshold):3;
+   }
+  }
+  openLab(lab[1]);return;
+ }
  var match=/^#book-(\d{2})$/.exec(location.hash);
  if(match && BOOK[match[1]]){openReader(match[1]);return;}
  if(location.hash==='#map'){closeLesson();showPage('map');}

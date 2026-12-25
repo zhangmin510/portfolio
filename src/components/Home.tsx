@@ -1,13 +1,14 @@
-import { useRef } from 'react'
+import notes from '../data/notes.json'
+import { useEffect, useRef, useState } from 'react'
 import { LATEST_PANORAMAS, PANORAMA_FILES } from '../commands/filesystem'
-import {
-  PROFILE,
-  WEBSITES,
-  YEARLY_KEYWORDS,
-  localLink,
-} from '../data/portfolio'
+import { PROFILE, PROJECTS, WEBSITES, localLink } from '../data/portfolio'
 import Agreement from './Agreement'
+import CopyLink from './CopyLink'
+import Find from './Find'
+import StudyPaths from './StudyPaths'
+import Yearbook from './Yearbook'
 import './Home.css'
+import './Reading.css'
 
 const shelves = [
   {
@@ -103,6 +104,8 @@ function WorkGallery() {
                 <figure>
                   <img
                     src={`/lab/${work.image}.webp`}
+                    srcSet={`/lab/${work.image}-sm.webp 456w, /lab/${work.image}.webp 848w`}
+                    sizes="(max-width: 800px) 90vw, (min-width: 1267px) 365px, 30vw"
                     width="848"
                     height="530"
                     loading="lazy"
@@ -164,12 +167,37 @@ function WorkGallery() {
   )
 }
 
+function Notebook() {
+  return (
+    <section className="band notebook" id="notes" aria-labelledby="notes-title">
+      <div className="row headline">
+        <h2 id="notes-title">
+          <span className="num">03 /</span>实验手记
+        </h2>
+        <a href="/notes/">全部手记与订阅 ↗</a>
+      </div>
+      <div className="note-grid">
+        {notes.map((n) => (
+          <a href={'/notes/' + n.slug + '/'} key={n.slug}>
+            <small>
+              {n.label}　/　约 {n.minutes} 分钟
+            </small>
+            <h3>{n.title}</h3>
+            <p>{n.lead}</p>
+            <span>阅读并动手试 →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function Updates() {
   return (
     <section className="band" id="recent">
       <div className="row headline">
         <h2>
-          <span className="num">02 /</span>更新选读
+          <span className="num">04 /</span>更新选读
         </h2>
         <a href="/panoramas/?view=updates">
           全部更新摘要 <span className="arrow">↗</span>
@@ -212,8 +240,16 @@ export interface HomeProps {
 }
 
 export default function Home({ openTerminal, shortcut }: HomeProps) {
+  const [candidate, setCandidate] = useState(false)
+  useEffect(
+    () => setCandidate(document.documentElement.hasAttribute('data-candidate')),
+    [],
+  )
   return (
     <div className="lab-home" id="top">
+      <a className="skip" href="#main">
+        跳到正文
+      </a>
       <header>
         <div className="container row">
           <a className="brand" href="#top" aria-label="张敏的主页">
@@ -232,8 +268,11 @@ export default function Home({ openTerminal, shortcut }: HomeProps) {
           </a>
           <nav aria-label="主导航">
             <a href="#works">精选作品</a>
+            <a href="#paths">学习路线</a>
+            <a href="#notes">手记</a>
             <a href="#recent">更新</a>
             <a href="#about">关于我</a>
+            <Find />
             <button
               className="shell"
               onClick={() => openTerminal()}
@@ -257,12 +296,20 @@ export default function Home({ openTerminal, shortcut }: HomeProps) {
           </nav>
         </div>
       </header>
-      <main className="container">
+      <main className="container" id="main" tabIndex={-1}>
         <section className="intro" aria-label="关于本站与互动实验">
           <div>
             <p className="id">
               <b>我是张敏</b>
-              <i>/</i> AI 工程师 <i>/</i> 杭州
+              <i>/</i> AI 工程师 <i>/</i>{' '}
+              <a
+                className="place"
+                href="/china-civ/#place=whc-1334"
+                title="在中华舆图里看杭州西湖"
+                aria-label="杭州，在中华舆图里看西湖"
+              >
+                杭州 ↗
+              </a>
             </p>
             <h1>
               AI 真的
@@ -286,6 +333,8 @@ export default function Home({ openTerminal, shortcut }: HomeProps) {
           <Agreement />
         </section>
         <WorkGallery />
+        <StudyPaths />
+        <Notebook />
         <Updates />
         <section className="band bio" id="about">
           <div>
@@ -294,9 +343,22 @@ export default function Home({ openTerminal, shortcut }: HomeProps) {
             </p>
             <h2>张敏 · {PROFILE.motto}</h2>
             <p>
-              我关注 AI
-              应用评测、后端和分布式系统。我也喜欢用三个词记下一年。从「家」到「认知」，我把{' '}
-              {YEARLY_KEYWORDS.length} 个年份做成了这部短片。
+              我在杭州做 AI
+              评测工具，也写后端和分布式系统。日常碰到的小麻烦，我喜欢动手做个东西解决。比如让
+              <a href={PROJECTS.find((p) => p.name === 'MeetingCopter')?.href}>
+                直升机飞过屏幕
+              </a>
+              ，提醒自己开会，或者让
+              <a
+                href={PROJECTS.find((p) => p.name === 'obsidian-podium')?.href}
+              >
+                一篇笔记直接变成幻灯片
+              </a>
+              。
+            </p>
+            <p>
+              每年留三个词。从 2020 年的「家」到 2026
+              年的「认知」，我把记下来的六个年份做成了 50 秒的《年岁有词》。
             </p>
             <div className="links">
               <a href={PROFILE.github}>GitHub ↗</a>
@@ -315,34 +377,26 @@ export default function Home({ openTerminal, shortcut }: HomeProps) {
               <a href="/panoramas/feed.xml">订阅全景图 RSS ↗</a>
             </div>
           </div>
-          <a
-            href="/keyword-film/"
-            className="movie"
-            aria-label="播放年度关键词短片《年岁有词》，时长 50 秒"
-          >
-            <img
-              loading="lazy"
-              decoding="async"
-              src="/lab/film.webp"
-              width="960"
-              height="540"
-              alt="年岁有词，年度关键词短片"
-            />
-            <span>▶ 00:50</span>
-          </a>
+          <Yearbook />
         </section>
       </main>
       <footer>
         <div className="container row">
           <span>© 张敏 · zhangmin.name</span>
-          <a
-            data-live-link="true"
-            className="preview-ref"
-            href={PROFILE.website + '/'}
-          >
-            候选版 RC1 · 查看正式版 ↗
-          </a>
-          <a href="#top">回到顶部 ↑</a>
+          {candidate && (
+            <a
+              data-live-link="true"
+              className="preview-ref"
+              href={PROFILE.website + '/'}
+            >
+              候选版 RC1 · 查看正式版 ↗
+            </a>
+          )}
+          <div className="foot-actions">
+            <CopyLink href="/" label="分享主页" />
+            <a href="/panoramas/?saved=1">我的收藏</a>
+            <a href="#top">回到顶部 ↑</a>
+          </div>
         </div>
       </footer>
     </div>
