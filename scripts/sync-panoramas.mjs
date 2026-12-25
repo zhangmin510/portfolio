@@ -270,7 +270,7 @@ const latest = (...dates) => dates.filter(Boolean).sort().at(-1) ?? null
 // Standalone pages outside the panorama manifest, with the sources each is built from.
 const standalonePages = [
   ['benchmark-explorer/', ['public/benchmark-explorer']],
-  ['benchmark-explorer/help.html', ['public/benchmark-explorer/help.html']],
+  ['benchmark-explorer/help', ['public/benchmark-explorer/help.html']],
   ['china-civ/', ['sites/china-civ']],
   ['china-civ/cities/', ['sites/china-civ/cities']],
   ['cube-guide/', ['public/cube-guide']],

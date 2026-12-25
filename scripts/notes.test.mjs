@@ -42,18 +42,32 @@ describe('public reader', () => {
   })
   it('provides distinct live assets for every sharing card', () => {
     const covers = new Set()
+    // Read the source HTML of the two built apps as well. CI runs tests
+    // before the production build has copied these files to public/.
     const pages = [
-      ...manifest.pages.map((p) => 'panoramas/' + p.slug),
-      'panoramas',
-      'notes',
-      ...notes.map((n) => 'notes/' + n.slug),
+      '../index.html',
+      'benchmark-explorer/index.html',
+      'benchmark-explorer/help.html',
+      '../sites/china-civ/index.html',
+      '../sites/china-civ/cities/index.html',
+      'cube-guide/index.html',
+      'keyword-film/index.html',
+      ...manifest.pages.map((p) => 'panoramas/' + p.slug + '/index.html'),
+      'panoramas/index.html',
+      'notes/index.html',
+      ...notes.map((n) => 'notes/' + n.slug + '/index.html'),
     ]
     for (const page of pages) {
-      const html = asset(page + '/index.html').toString()
+      const html = asset(page).toString().split('</head>')[0]
       const img = html.match(
         /<meta property="og:image" content="https:\/\/zhangmin.name\/([^"]+)/,
       )?.[1]
       expect(img, page).toBeTruthy()
+      expect(img, page).not.toBe('og.jpg')
+      expect(html, page).toContain('name="twitter:image" content="https://zhangmin.name/' + img + '"')
+      expect(html, page).toMatch(/property="og:image:alt" content="[^"]+"/)
+      expect(html, page).toMatch(/name="twitter:image:alt" content="[^"]+"/)
+      expect(html.indexOf('property="og:image:alt"'), page).toBeGreaterThan(html.indexOf('property="og:image"'))
       expect(covers.has(img), page).toBe(false)
       covers.add(img)
       const bytes = asset(img)

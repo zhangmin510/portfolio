@@ -117,6 +117,15 @@ export function panoramaStructuredData(page, image = DEFAULT_IMAGE) {
   }
 }
 
+// Open Graph associates image descriptions with the preceding image. Keep
+// authored covers in place and make the added description reversible.
+export function describeAuthoredCover(head, page) {
+  if (!metaPattern('og:image').test(head) || metaPattern('og:image:alt').test(head)) return head
+  const pattern = new RegExp(metaPattern('og:image').source + '[^>]*>', 'i')
+  const alt = `<meta property="og:image:alt" content="${escapeMarkup(shareTitle(page))}">`
+  return replaceInMarkup(head, pattern, (tag) => replaced(tag, tag + alt))
+}
+
 // Only tags the page does not already declare are added; authored values win.
 export function panoramaHeadTags(page, head) {
   const url = panoramaUrl(page.slug)
@@ -154,6 +163,8 @@ export function panoramaHeadTags(page, head) {
     }
     meta('og:image:width', String(image.width))
     meta('og:image:height', String(image.height))
+  } else {
+    meta('twitter:image:alt', title, 'name')
   }
   meta('twitter:card', 'summary_large_image', 'name')
   meta('twitter:title', title, 'name')
@@ -204,6 +215,8 @@ export function directoryHeadTags(manifest) {
     `<meta property="og:description" content="${escapeMarkup(summary)}">`,
     `<meta property="og:url" content="${COLLECTION_URL}">`,
     `<meta property="og:image" content="${cover}">`,
+    '<meta property="og:image:alt" content="全景图目录 · 按主题寻找交互式知识地图">',
+    '<meta name="twitter:image:alt" content="全景图目录 · 按主题寻找交互式知识地图">',
     `<meta property="og:image:width" content="${DEFAULT_IMAGE.width}">`,
     `<meta property="og:image:height" content="${DEFAULT_IMAGE.height}">`,
     '<meta name="twitter:card" content="summary_large_image">',

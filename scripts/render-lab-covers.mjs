@@ -5,6 +5,7 @@ import { mkdir, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 import { atlasArt } from './panorama-art.mjs'
+import { siteArt } from './site-art.mjs'
 const manifest = JSON.parse(
   await readFile(new URL('./panoramas.json', import.meta.url), 'utf8'),
 )
@@ -74,6 +75,7 @@ const covers = [
     '打开显存估算器',
   ],
   ...atlasArt(manifest),
+  ...siteArt,
 ]
 const css = `
 *{box-sizing:border-box}body{margin:0;background:#0d1117;color:#f0f4fa;padding:49px 66px;font-family:-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif;-webkit-font-smoothing:antialiased}
@@ -96,7 +98,9 @@ try {
     viewport: { width: 1200, height: 630 },
     deviceScaleFactor: 1,
   })
+  const selection = new Set(process.argv.slice(2))
   for (const [slug, label, title, note, diagram, key, action] of covers) {
+    if (selection.size && !selection.has(slug)) continue
     await page.setContent(`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>${css}</style>
 <header><b><strong>&gt;_</strong> zhangmin<span>.name</span></b><div>${label}</div></header>
 <main><div><h1>${title}</h1><p>${note}</p></div>${diagram}</main>

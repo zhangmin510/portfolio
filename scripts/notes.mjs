@@ -56,6 +56,7 @@ function page(note, content) {
  <meta name="twitter:title" content="${title}">
  <meta name="twitter:description" content="${desc}">
  <meta name="twitter:image" content="${image}">
+ <meta name="twitter:image:alt" content="${title}">
  <link rel="stylesheet" href="/notes/reader.css">
  <script defer src="/notes/reader.js"></script>
 </head>

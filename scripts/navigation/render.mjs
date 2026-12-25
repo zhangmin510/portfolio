@@ -1,7 +1,7 @@
 import { notes } from '../notes.mjs'
 import { guides } from './guides.mjs'
 import { readFileSync } from 'node:fs'
-import { documentTitle, escapeMarkup, panoramaHeadTags, replaced, restoreReplacements, titleText, withoutRemoteFonts } from '../panorama-seo.mjs'
+import { describeAuthoredCover, documentTitle, escapeMarkup, panoramaHeadTags, replaced, restoreReplacements, titleText, withoutRemoteFonts } from '../panorama-seo.mjs'
 export const sites = JSON.parse(readFileSync(new URL('../../src/data/sites.json', import.meta.url), 'utf8'))
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 export const css = `
@@ -61,7 +61,8 @@ export function navigation({slug, title, panorama=false, placement='header', rel
 export function withPanoramaHead(html, page) {
  const headEnd=html.search(/<\/head\s*>/i)
  if(headEnd<0)return html
- const head=html.slice(0,headEnd)
+ const head=describeAuthoredCover(html.slice(0,headEnd),page)
+ html=head+html.slice(headEnd)
  const source=/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(head)
  const title=documentTitle(source?.[1]??'',page)
  const titleTag=`<title>${escapeMarkup(title)}</title>`

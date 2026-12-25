@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import worker from './index.js'
 
 describe('homepage feedback service binding', () => {
@@ -109,6 +109,28 @@ describe('keyword film byte-range playback', () => {
     expect(response.status).toBe(206)
     expect(response.headers.get('Content-Range')).toBe('bytes 0-9/10')
     expect(await response.text()).toBe('0123456789')
+  })
+
+  it('returns a mid-film range spanning multiple chunks without reading the rest', async () => {
+    let cancelled = false
+    const source = new ReadableStream({
+      start(controller) {
+        controller.enqueue(bytes.subarray(0, 2))
+        controller.enqueue(bytes.subarray(2, 4))
+        controller.enqueue(bytes.subarray(4, 7))
+        controller.enqueue(bytes.subarray(7, 9))
+        // The last byte never arrives. No buffering or EOF should be needed.
+      },
+      cancel() { cancelled = true },
+    })
+    const asset = new Response(source, { headers: { 'Content-Length': '10' } })
+    const request = new Request('https://zhangmin.name/keyword-film/film.mp4', { headers: { Range: 'bytes=3-7' } })
+    const response = await worker.fetch(request, { ASSETS: { fetch: async () => asset } })
+    expect(response.status).toBe(206)
+    expect(response.headers.get('Content-Range')).toBe('bytes 3-7/10')
+    expect(response.headers.get('Content-Length')).toBe('5')
+    expect(await response.text()).toBe('34567')
+    await vi.waitFor(() => expect(cancelled).toBe(true))
   })
 
   it.each([

@@ -80,8 +80,32 @@ function cacheControl(pathname, status) {
   return 'public, max-age=0, must-revalidate'
 }
 
-// Static Assets returns the whole file for Range requests. Native video seeking
-// needs byte ranges, so provide them for the small, same-origin keyword film.
+// The asset binding may return the entire file. Forward only the requested
+// interval, with backpressure, and stop reading as soon as the browser has it.
+async function forwardInterval(source, destination, start, end) {
+  const input = source.getReader()
+  const output = destination.getWriter()
+  try {
+    let offset = 0
+    while (offset <= end) {
+      const { done, value } = await input.read()
+      if (done) throw new Error('Incomplete video asset')
+      const next = offset + value.byteLength
+      if (next > start) {
+        await output.write(value.subarray(Math.max(0, start - offset), end + 1 - offset))
+      }
+      offset = next
+    }
+    await output.close()
+  } catch (error) {
+    // A seek can cancel a previous response mid-write.
+    await output.abort(error).catch(() => {})
+  } finally {
+    await input.cancel().catch(() => {})
+  }
+}
+
+// Native video seeking needs byte ranges for the small, same-origin film.
 async function withVideoRange(request, response) {
   const headers = new Headers(response.headers)
   headers.set('Accept-Ranges', 'bytes')
@@ -109,31 +133,32 @@ async function withVideoRange(request, response) {
     if (!matchesTag && !matchesDate) return full()
   }
 
-  // Chrome and Safari may open a film with bytes=0-. The whole source stream
-  // already represents this range, so the browser can parse the MP4 header
-  // immediately and cancel the remaining transfer when jumping to a chapter.
   const length = Number(headers.get('Content-Length'))
-  if (match[1] === '0' && !match[2] && response.body && !headers.has('Content-Encoding')
-    && Number.isSafeInteger(length) && length > 0) {
-    headers.set('Content-Range', `bytes 0-${length - 1}/${length}`)
-    return new Response(response.body, { status: 206, headers })
-  }
-
-  const bytes = await response.arrayBuffer()
-  const size = bytes.byteLength
+  const knownSize = response.body && !headers.has('Content-Encoding')
+    && Number.isSafeInteger(length) && length > 0
+  const bytes = knownSize ? null : await response.arrayBuffer()
+  const size = bytes?.byteLength ?? length
   const suffix = !match[1]
   const start = suffix ? Math.max(0, size - Number(match[2])) : Number(match[1])
   const end = suffix || !match[2] ? size - 1 : Math.min(size - 1, Number(match[2]))
   if (!size || !Number.isFinite(start) || start >= size || end < start) {
+    if (knownSize) await response.body.cancel().catch(() => {})
     headers.set('Content-Range', `bytes */${size}`)
     headers.set('Content-Length', '0')
     return new Response(null, { status: 416, headers })
   }
 
-  const partial = bytes.slice(start, end + 1)
   headers.set('Content-Range', `bytes ${start}-${end}/${size}`)
-  headers.set('Content-Length', String(partial.byteLength))
-  return new Response(partial, { status: 206, headers })
+  headers.set('Content-Length', String(end + 1 - start))
+  if (bytes) return new Response(bytes.slice(start, end + 1), { status: 206, headers })
+  if (start === 0 && end === size - 1) return new Response(response.body, { status: 206, headers })
+
+  // Workers derives Content-Length from a FixedLengthStream. The standard
+  // stream fallback lets other Fetch runtimes keep the explicit header.
+  const stream = typeof FixedLengthStream === 'function'
+    ? new FixedLengthStream(end + 1 - start) : new TransformStream()
+  void forwardInterval(response.body, stream.writable, start, end)
+  return new Response(stream.readable, { status: 206, headers })
 }
 
 const worker = {
