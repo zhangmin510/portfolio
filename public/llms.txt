@@ -37,8 +37,9 @@
 
 ## Panoramas
 
-All 46 indexable Chinese interactive panoramas, in the order of the [directory](https://zhangmin.name/panoramas/). Updates are published as [RSS](https://zhangmin.name/panoramas/feed.xml).
+All 47 indexable Chinese interactive panoramas, in the order of the [directory](https://zhangmin.name/panoramas/). Updates are published as [RSS](https://zhangmin.name/panoramas/feed.xml).
 
+- [AI 使用痛点与解决方案全景图](https://zhangmin.name/panoramas/ai-pain-points/)：AI 出了错，如何修正、验收和跟踪？查找 6 类场景中的 18 个问题，复制处理指令，记录试用结果。用 3 个模拟案例练习验收，按 32 个访谈主题查看常见问题。（更新于 2026-12-26）
 - [个人与企业上下文全景图](https://zhangmin.name/panoramas/personal-enterprise-context/)：同一句请求，AI 该用哪些记忆和公司资料？切换个人偏好、收件人和权限，观察 AI 怎样取舍证据。对照 28 项研究、24 项产品与工具、6 个实践案例，下载成对测试用例。（更新于 2026-12-26）
 - [AI 搜索评测论文全景图](https://zhangmin.name/panoramas/ai-search-benchmark-paper/)：如何找到值得研究的搜索评测问题？按题源和时效对比 41 个基准，查找尚未覆盖的维度组合。给 6 个选题调权重，估算样本量，再用 20 项清单检查投稿准备。（更新于 2026-12-25）
 - [油车保养全景图](https://zhangmin.name/panoramas/car-maintenance/)：按里程和车龄，下一次保养该查什么、换什么？选择用车工况、变速箱和驱动形式，查看下次保养及后续 4 次安排。在里程表中对照 18 个项目的周期和依据。（更新于 2026-12-18）

@@ -2,6 +2,14 @@
 // Pages with an original photograph/illustration keep the cover in their source.
 const cards = [
   [
+    'ai-pain-points',
+    'AI 又做错了，',
+    '这次怎么改？',
+    '从 18 个问题中找到处理办法。',
+    '定位问题 修正步骤 验收方法',
+    'loop',
+  ],
+  [
     'personal-enterprise-context',
     '同一句请求，',
     'AI 该用哪些信息？',

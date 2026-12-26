@@ -1,5 +1,10 @@
 // Two actions per topic and one hand-picked continuation, independent of publication order.
 export const guides = {
+  'ai-pain-points': [
+    '先试「查表格」，算一遍只含已付款订单的金额，打开完整步骤，看看怎样验收。',
+    '从问题地图中选一个最近遇到的症状，复制指令试一次，再到「我的记录」写下有效和仍然出错的部分。',
+    'personal-enterprise-context',
+  ],
   'personal-enterprise-context': [
     '先读一遍客户周报，再把收件人换成项目组。注意哪条内部记录只在组内出现。',
     '把收件人改回客户，关闭写作偏好，再确认发送。对比措辞、可用事实和操作权限分别受什么影响。',

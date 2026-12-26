@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI 使用痛点与解决方案全景图 · 张敏</title>
+    <link>https://zhangmin.name/panoramas/ai-pain-points/</link>
+    <atom:link href="https://zhangmin.name/panoramas/ai-pain-points/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>追踪 AI 实际使用中的问题、可操作的解决方案、验证方法与产品限制。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <item>
+      <title>首版收录 18 个使用问题和对应办法</title>
+      <link>https://zhangmin.name/panoramas/ai-pain-points/#changes</link>
+      <guid isPermaLink="false">https://zhangmin.name/panoramas/ai-pain-points/#release-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0800</pubDate>
+      <description>&lt;p&gt;首次收录 6 类场景中的 18 个问题，配套操作步骤、可复制的指令和验收方法。加入 32 个访谈主题的分组对照。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/conditions&quot;&gt;结论漏了适用条件&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/citation&quot;&gt;引用能打开，原文却不支持&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/files&quot;&gt;上传成功，内容却没读全&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/spreadsheet&quot;&gt;文字答对了，表格算错了&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/handoff&quot;&gt;同事转来一大段 AI 长文&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/support&quot;&gt;客服一直说升级，没人接手&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/version&quot;&gt;AI 拿错了修改底稿&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/local-edit&quot;&gt;只改一处，整张图变了&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/style&quot;&gt;润色之后不像自己写的&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/calendar&quot;&gt;说做完了，目标里没结果&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/protect&quot;&gt;清理文件误删了重要项目&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/retry&quot;&gt;报同一个错，还在反复试&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/budget&quot;&gt;额度看得见，任务成本算不清&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/resume&quot;&gt;长任务中断，新对话接不上&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/memory&quot;&gt;不想复用的记忆又出现了&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/flattery&quot;&gt;想听批评，一质疑它就改口&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/study&quot;&gt;看懂了解释，换道题仍不会&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/voice&quot;&gt;说话一停顿，助手就插话&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -23,6 +23,7 @@ describe('guide coverage and social cards', () => {
   it('uses the new 1200x630 covers on the selected pages', () => {
     for (const slug of [
       'home',
+      'ai-pain-points',
       'personal-enterprise-context',
       'human-ai-agreement',
       'ai-search-benchmark-paper',

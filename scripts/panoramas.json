@@ -17,6 +17,37 @@
   ],
   "pages": [
     {
+      "slug": "ai-pain-points",
+      "title": "AI 使用痛点与解决方案全景图",
+      "subtitle": "AI 出了错，如何修正、验收和跟踪？",
+      "description": "查找 6 类场景中的 18 个问题，复制处理指令，记录试用结果。用 3 个模拟案例练习验收，按 32 个访谈主题查看常见问题。",
+      "category": "Agent 与搜索",
+      "tags": [
+        "AI 痛点",
+        "AI 使用",
+        "解决方案",
+        "AI 幻觉",
+        "返工",
+        "提示词",
+        "AI 办公",
+        "Excel",
+        "AI 写作",
+        "改图",
+        "智能体",
+        "Agent",
+        "任务中断",
+        "额度",
+        "AI 记忆",
+        "验收",
+        "Claude",
+        "ChatGPT"
+      ],
+      "source": "src/panoramas/ai-pain-points.html",
+      "updatedAt": "2026-12-26",
+      "updateSummary": "收录 18 个 AI 使用问题、处理步骤与验收方法。复算 147,503 份有问题标签的访谈，支持查看公开进展和在本机记录试用结果。",
+      "sourceSha256": "93649899e6ddd9079bf200856169804c708c411034e5e7706dfa1299b63fd8f8"
+    },
+    {
       "slug": "personal-enterprise-context",
       "title": "个人与企业上下文全景图",
       "subtitle": "同一句请求，AI 该用哪些记忆和公司资料？",

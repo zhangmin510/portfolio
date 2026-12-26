@@ -1,3 +1,4 @@
+import { painFeed } from './ai-pain-points/feed.mjs'
 import { notePages, noteURLs } from './notes.mjs'
 import { decoratePanorama, stripNavigation, navigation, css } from './navigation/render.mjs'
 import { COLLECTION_URL, SITE_URL, directoryHeadTags, escapeMarkup, isIndexable, llmsText, panoramaFeed, panoramaUrl, sitemapXml } from './panorama-seo.mjs'
@@ -146,6 +147,9 @@ for (const page of manifest.pages) {
       await saveOrCheck(path.join(path.dirname(destination), file), content)
     }
     source = reader.html
+  }
+  if (page.slug === 'ai-pain-points') {
+    await saveOrCheck(path.join(path.dirname(destination), 'feed.xml'), painFeed(source, page))
   }
   if (page.slug === 'ai-equity-atlas') {
     await saveOrCheck(path.join(path.dirname(destination), 'listings.json'), await equitySnapshot())

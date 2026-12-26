@@ -67,6 +67,12 @@ const works = [
 
 const selections = [
   {
+    slug: 'ai-pain-points',
+    date: '2026-12-26',
+    title: 'AI 又做错了，这次怎么改？',
+    summary: '从 18 个使用痛点找到处理办法，试着核对一张表、两版底稿和一条日程。',
+  },
+  {
     slug: 'personal-enterprise-context',
     date: '2026-12-26',
     title: '个人与企业上下文，AI 该用哪一条？',
