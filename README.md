@@ -164,7 +164,9 @@ npm run preview:cloudflare
 
 页面和静态文件不经过 Worker，由 Static Assets 直接返回。这部分请求免费且不限量，不计入 Workers 免费版每天 10 万次的请求额度。
 安全头与缓存策略写在 `public/_headers`。不存在的路径由 `not_found_handling: "404-page"` 返回带自定义页面的真实 `404`，避免产生 soft 404。
-只有 `/api/*`（匿名留言）和关键词影片的 mp4（按字节范围播放）会先经过 `worker/index.js`，见 `wrangler.jsonc` 的 `run_worker_first`。
+只有 `/private/` 私人空间、`/api/*`（匿名留言）和关键词影片的 mp4（按字节范围播放）会先经过 Worker，见 `wrangler.jsonc` 的 `run_worker_first`。
+
+私人空间由本站独立鉴权，登录页不加载第三方资源。通过验证后才返回加密内容，在本地解锁。所有者可在权限管理中签发和撤销临时访问码。禁止把访问钥匙、解密后的内容或导入包提交到仓库或静态资源目录。
 Worker 里保留同一套响应头，在每个请求都经过它的托管环境中照样生效。`worker/headers.test.js` 检查两边是否一致。
 
 #### 方式一：连接 Git 仓库自动部署
@@ -243,7 +245,8 @@ sites/eval-quest/            # 评测探索局的便携源码、内容快照与�
 src/data/portfolio.ts        # 个人资料、能力方向与项目
 src/commands/index.ts        # 终端命令注册
 public/_headers              # Cloudflare 静态资源的安全头与缓存
-worker/index.js              # 留言接口与影片字节范围，也带同一套安全头、缓存与 404
+worker/entry.js              # 站内私密存储绑定和 Worker 入口
+worker/index.js              # 私人空间、留言接口与影片字节范围，也带同一套安全头、缓存与 404
 ```
 
 ## 自定义内容

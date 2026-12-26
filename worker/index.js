@@ -1,4 +1,7 @@
-// On Cloudflare, wrangler.jsonc runs this Worker only for /api/* and keyword-film
+import { serveRoom } from './private-store.js'
+import { privatePage } from './private-page.js'
+
+// On Cloudflare this Worker handles the private room, /api/* and keyword-film
 // videos; public/_headers gives static responses the same headers. The Worker
 // still applies the full policy, so it also works when it runs for every request.
 // worker/headers.test.js keeps the two in step.
@@ -164,6 +167,9 @@ async function withVideoRange(request, response) {
 const worker = {
   async fetch(request, env) {
     const url = new URL(request.url)
+    if (url.pathname === '/private' || url.pathname.startsWith('/private/')) {
+      return serveRoom(request, env, privatePage)
+    }
     if (url.pathname === '/api/feedback') return forwardFeedback(request, env.FEEDBACK)
 
     let response = await env.ASSETS.fetch(request)

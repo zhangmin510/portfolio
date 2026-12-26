@@ -125,7 +125,10 @@ describe('Worker routing on Cloudflare', () => {
   const runsWorker = (pathname) => assets.run_worker_first.some((rule) =>
     new RegExp(`^${rule.split('*').map(escape).join('.*')}$`).test(pathname))
 
-  it('runs the Worker only for the feedback API and keyword-film videos', () => {
+  it('runs the Worker for the private room, feedback and keyword-film videos', () => {
+    expect(runsWorker('/private')).toBe(true)
+    expect(runsWorker('/private/')).toBe(true)
+    expect(runsWorker('/private/open')).toBe(true)
     expect(runsWorker('/api/feedback')).toBe(true)
     expect(runsWorker('/keyword-film/keywords-2020-2026.mp4')).toBe(true)
     for (const pathname of [

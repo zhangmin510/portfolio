@@ -1,5 +1,5 @@
 # Response headers for files served by Cloudflare Workers Static Assets.
-# wrangler.jsonc runs the Worker only for /api/* and keyword-film videos, so
+# wrangler.jsonc runs the Worker for the private room, /api/* and keyword-film videos, so
 # these rules give every other response the headers that worker/index.js sets.
 # Keep both in step: worker/headers.test.js compares them.
 #

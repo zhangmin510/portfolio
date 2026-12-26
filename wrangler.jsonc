@@ -1,16 +1,20 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "terminal-portfolio",
-  "main": "./worker/index.js",
+  "main": "./worker/entry.js",
+  "durable_objects": {
+    "bindings": [{ "name": "PRIVATE_ROOM", "class_name": "PrivateRoom" }]
+  },
+  "migrations": [{ "tag": "private-room-v1", "new_sqlite_classes": ["PrivateRoom"] }],
   "compatibility_date": "2026-07-25",
   "services": [{ "binding": "FEEDBACK", "service": "programmer-life" }],
   "assets": {
     "directory": "./dist/client",
     "binding": "ASSETS",
-    // Only the feedback API and keyword-film byte ranges need the Worker. Other
+    // Only the private room, feedback API and keyword-film need the Worker. Other
     // requests are served as static assets, which do not count toward Worker
     // request limits; public/_headers gives them the Worker's headers.
-    "run_worker_first": ["/api/*", "/keyword-film/*.mp4"],
+    "run_worker_first": ["/api/*", "/keyword-film/*.mp4", "/private", "/private/*"],
     "not_found_handling": "404-page"
   }
 }
