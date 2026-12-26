@@ -32,6 +32,15 @@ describe('AI 使用痛点与解决方案全景图', () => {
     expect(html).not.toMatch(/\/Users\/|\/private\/tmp\/|@@\w+@@/)
   })
 
+  it('finds the topic in the directory with or without spaces around AI', () => {
+    const directory = read('../public/panoramas/index.html')
+    const card = directory.split('class="card" href="/panoramas/' + slug + '/"')[1]
+    const index = card.match(/data-search="([^"]+)"/)[1].toLowerCase()
+    for (const text of ['AI使用痛点', 'AI 使用 痛点', 'AI痛点', 'AI使用问题', '费用', 'AI幻觉']) {
+      expect(text.toLowerCase().split(/\s+/).every(term => index.includes(term)), text).toBe(true)
+    }
+  })
+
   it('keeps the steps, evidence, tools, checks and failure options available for each symptom', () => {
     expect(ids.size).toBe(data.problems.length)
     expect(ids.size).toBeGreaterThanOrEqual(18)
