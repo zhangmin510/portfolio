@@ -117,6 +117,10 @@ async function sendCode(env,email,code,bind) {
       text:'你正在 zhangmin.name '+(bind?'绑定备用邮箱':'登录私人空间')+'。验证码为 '+code+'，5 分钟内有效，仅可使用一次。请勿转发。如非本人操作，请忽略此邮件。'
     })
   } catch (err) {
+    // Report only fixed categories. Provider messages may include private addresses.
+    if (err?.code==='E_RECIPIENT_PLAN_RESTRICTED') return 'verifyDestination'
+    if (err?.code==='E_RECIPIENT_SUPPRESSED') return 'suppressed'
+    if (err?.code==='E_EMAIL_SENDING_NOT_READY') return 'onboarding'
     if (err?.code?.startsWith('E_RECIPIENT')) return 'recipient'
     if (err?.code?.startsWith('E_SENDER')) return 'sender'
     if (err?.code==='E_RATE_LIMIT_EXCEEDED') return 'slow'

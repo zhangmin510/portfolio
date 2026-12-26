@@ -6,7 +6,7 @@ const wrapped = 'a'.repeat(120)
 const mailbox = { email: 'owner@example.com', device: '0'.repeat(64) }
 const rejected = promise => expect(promise).rejects.toMatchObject({ code: expect.any(String), status: expect.any(Number) })
 
-function room() {
+function room(sendFailure) {
   let state = new Map()
   const storage = {
     async get(k) { return structuredClone(state.get(k)) },
@@ -17,7 +17,10 @@ function room() {
     }
   }
   const outbox = []
-  const env = { EMAIL: { async send({ text }) { outbox.push(text) } } }
+  const env = { EMAIL: { async send({ text }) {
+    if (sendFailure) throw Object.assign(new Error('private provider message'),{code:sendFailure})
+    outbox.push(text)
+  } } }
   const run = (op, body = {}) => authAction(op, body, storage, env)
   async function send(op) {
     const n = outbox.length
@@ -105,6 +108,21 @@ describe('private passkeys', () => {
 })
 
 describe('private email recovery', () => {
+  it.each([
+    ['E_RECIPIENT_PLAN_RESTRICTED','verifyDestination'],
+    ['E_RECIPIENT_NOT_ALLOWED','recipient'],
+    ['E_RECIPIENT_SUPPRESSED','suppressed'],
+    ['E_EMAIL_SENDING_NOT_READY','onboarding'],
+    ['E_SENDER_DOMAIN_NOT_CONFIGURED','sender'],
+    ['E_OTHER','delivery']
+  ])('handles %s without authorizing recovery', async (failure,code) => {
+    const {run,outbox}=room(failure)
+    await expect(run('mail-bind', mailbox)).rejects.toMatchObject({status:503,code,message:code})
+    expect(outbox).toHaveLength(0)
+    await rejected(run('mail-confirm',{...mailbox,code:'00000000',wrapped}))
+    expect(await run('security')).toMatchObject({devices:0,email:''})
+  })
+
   it('separates binding from login and consumes each code once', async () => {
     const { run, send } = room()
     const bind = { ...mailbox, code: await send('mail-bind'), wrapped }
