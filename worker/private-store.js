@@ -1,3 +1,4 @@
+import { authAction, publicAuth, ownerAuth } from './private-auth.js'
 import { OWNER_DIGEST, SEALED_DIGEST, SEALED_SIZE } from './private-config.js'
 
 const KEY = 'blob:' + SEALED_DIGEST
@@ -13,7 +14,7 @@ const policy = {
   'X-Frame-Options': 'DENY',
   'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet',
   'Referrer-Policy': 'no-referrer',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), publickey-credentials-create=(self), publickey-credentials-get=(self)',
   'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; connect-src 'self'; img-src data: blob:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
 }
 const blank = status => new Response(null, {status,headers:policy})
@@ -23,7 +24,7 @@ export const digest = async bytes => Array.from(
   n=>n.toString(16).padStart(2,'0')
 ).join('')
 const path = '/private/'
-const commands = new Set(['install','open','check','list','add','remove'])
+const commands = new Set([...publicAuth,...ownerAuth,'install','open','check','list','add','remove'])
 
 export async function serveRoom(request, env, html) {
   const u = new URL(request.url)
@@ -45,8 +46,8 @@ export async function serveRoom(request, env, html) {
     // Upload is immutable, digest-pinned and idempotent. Nothing can choose or replace the owner here.
     if (type !== 'application/octet-stream' || length !== SEALED_SIZE) return blank(400)
   } else {
-    if (length > 2048 || type !== 'application/json') return blank(400)
-    if (!/^Bearer [0-9a-f]{64}$/.test(request.headers.get('Authorization') || '')) return blank(401)
+    if (length > (op==='pass-bind' || op==='pass-finish' ? 16384 : 2048) || type !== 'application/json') return blank(400)
+    if (!publicAuth.has(op) && !/^Bearer [0-9a-f]{64}$/.test(request.headers.get('Authorization') || '')) return blank(401)
   }
   try {
     const room = env.PRIVATE_ROOM
@@ -58,7 +59,7 @@ export async function serveRoom(request, env, html) {
 }
 
 // This handler is only reachable through the internal Durable Object binding.
-export async function dispatchRoom(request, store) {
+export async function dispatchRoom(request, store, env) {
   const op = new URL(request.url).pathname.slice(path.length)
   if (op === 'install') {
     const body = await request.arrayBuffer()
@@ -70,9 +71,25 @@ export async function dispatchRoom(request, store) {
     return json({verified:true,bytes:stored.byteLength})
   }
   const proof = request.headers.get('Authorization')?.slice(7)
-  if (!proof || !/^[0-9a-f]{64}$/.test(proof)) return blank(401)
-  const id = await digest(Uint8Array.from(proof.match(/../g),x=>parseInt(x,16)))
+  let id
+  if (!publicAuth.has(op)) {
+    if (!proof || !/^[0-9a-f]{64}$/.test(proof)) return blank(401)
+    id = await digest(Uint8Array.from(proof.match(/../g),x=>parseInt(x,16)))
+  }
   const owner = id === OWNER_DIGEST
+  if (ownerAuth.has(op) || publicAuth.has(op)) {
+    if (ownerAuth.has(op) && !owner) return blank(403)
+    try {
+      const bytes=await request.arrayBuffer()
+      if (bytes.byteLength>16384) return blank(400)
+      const input=JSON.parse(new TextDecoder().decode(bytes))
+      if (!input || typeof input!=='object' || Array.isArray(input)) return blank(400)
+      return json(await authAction(op,input,store,env))
+    } catch (err) {
+      const known=[400,403,409,429,503].includes(err?.status) && typeof err?.code==='string'
+      return Response.json({error:known ? err.code : 'denied'}, {headers:policy,status:known ? err.status : 403})
+    }
+  }
   if (op === 'open' || op === 'check') {
     const pass = owner ? null : (await store.get(LIST) || []).find(g=>g.id===id && g.until>Date.now())
     if (!owner && !pass) return blank(403)
