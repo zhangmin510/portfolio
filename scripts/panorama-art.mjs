@@ -2,6 +2,14 @@
 // Pages with an original photograph/illustration keep the cover in their source.
 const cards = [
   [
+    'emerging-languages',
+    'Bun 改用 Rust，',
+    '我的代码要改吗？',
+    '从一段 TypeScript 读懂语言和运行时。',
+    '语言 运行时 工具链',
+    'languages',
+  ],
+  [
     'ai-pain-points',
     'AI 又做错了，',
     '这次怎么改？',
@@ -372,6 +380,8 @@ const cards = [
 ]
 
 const icons = {
+  languages:
+    'M2 57L50 81L98 57M2 71L50 95L98 71M2 43L50 67L98 43L50 19ZM39 37L28 43L39 49M61 37L72 43L61 49M54 34L46 52',
   context:
     'M32 50a11 11 0 1 1 0-22a11 11 0 1 1 0 22M12 74q0-17 20-17t20 17M56 71V25l24-9v55M80 35l12 6v30M64 35h7M64 45h7M64 55h7M7 81h89',
   book: 'M50 81Q32 68 8 77V20Q32 11 50 23Q68 11 92 20V77Q68 68 50 81V23 M19 32q10-3 20 1 M19 45q10-3 20 1 M19 58q10-3 20 1 M61 33q10-4 20-1 M61 46q10-4 20-1',

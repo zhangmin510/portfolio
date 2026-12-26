@@ -8,6 +8,14 @@
 <language>zh-CN</language>
 <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0800</lastBuildDate>
 <item>
+<title>新兴编程语言全景图：从 Rust、Bun 到 Anthropic 的 Rattle，新工具解决了什么问题？</title>
+<link>https://zhangmin.name/panoramas/emerging-languages/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/emerging-languages/#2026-12-26</guid>
+<pubDate>Sat, 26 Dec 2026 00:00:00 +0800</pubDate>
+<category>行业与基础设施</category>
+<description>&lt;p&gt;沿 7 条路线了解 42 种语言与运行时的来历、生态和代表项目。拆解 Bun 的 Rust 重写与 Rattle 的验证案例，比较技术取舍，动手修改程序契约。&lt;/p&gt;&lt;p&gt;本次更新：收录 27 门编程语言、12 门领域语言和 3 个运行时。拆解 6 个项目，对照 24 种选型场景，回放 6 段实测代码，试写 Rattle 风格的契约。&lt;/p&gt;</description>
+</item>
+<item>
 <title>AI 使用痛点与解决方案全景图：AI 出了错，如何修正、验收和跟踪？</title>
 <link>https://zhangmin.name/panoramas/ai-pain-points/</link>
 <guid isPermaLink="false">https://zhangmin.name/panoramas/ai-pain-points/#2026-12-26</guid>

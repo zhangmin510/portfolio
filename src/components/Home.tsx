@@ -67,6 +67,12 @@ const works = [
 
 const selections = [
   {
+    slug: 'emerging-languages',
+    date: '2026-12-26',
+    title: '从 Rust、Bun 到 Anthropic 的 Rattle',
+    summary: '看 Bun 为什么换了实现语言，再试试给一段算错了的程序写契约。',
+  },
+  {
     slug: 'ai-pain-points',
     date: '2026-12-26',
     title: 'AI 又做错了，这次怎么改？',

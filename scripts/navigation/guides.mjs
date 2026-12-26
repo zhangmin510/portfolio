@@ -1,5 +1,10 @@
 // Two actions per topic and one hand-picked continuation, independent of publication order.
 export const guides = {
+  'emerging-languages': [
+    '先拆解 Bun，看看你写的语言、执行脚本的运行时与实现工具的语言各负责哪一层。',
+    '到「代码实验」选择 Rattle，勾选第二条规则，看看哪 81 组错误结果会被拦下。',
+    'ai-infra-book',
+  ],
   'ai-pain-points': [
     '先试「查表格」，算一遍只含已付款订单的金额，打开完整步骤，看看怎样验收。',
     '从问题地图中选一个最近遇到的症状，复制指令试一次，再到「我的记录」写下有效和仍然出错的部分。',
