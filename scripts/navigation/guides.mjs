@@ -1,5 +1,10 @@
 // Two actions per topic and one hand-picked continuation, independent of publication order.
 export const guides = {
+  'personal-enterprise-context': [
+    '先读一遍客户周报，再把收件人换成项目组。注意哪条内部记录只在组内出现。',
+    '把收件人改回客户，关闭写作偏好，再确认发送。对比措辞、可用事实和操作权限分别受什么影响。',
+    'search-evaluation',
+  ],
   'ai-search-benchmark-paper': [
     '找一项熟悉的搜索任务，看看它从哪里出题、多久需要更新。',
     '在空白查找里同时选两个维度，先读命中项，再看最接近的基准还缺什么。',

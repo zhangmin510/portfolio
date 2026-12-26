@@ -1,7 +1,7 @@
 {
   "version": 1,
   "basePath": "/panoramas/",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "vendors": [
     {
       "file": "chart.umd.min.js",
@@ -16,6 +16,35 @@
     }
   ],
   "pages": [
+    {
+      "slug": "personal-enterprise-context",
+      "title": "个人与企业上下文全景图",
+      "subtitle": "同一句请求，AI 该用哪些记忆和公司资料？",
+      "description": "切换个人偏好、收件人和权限，观察 AI 怎样取舍证据。对照 28 项研究、24 项产品与工具、6 个实践案例，下载成对测试用例。",
+      "category": "Agent 与搜索",
+      "tags": [
+        "Personal Context",
+        "Enterprise Context",
+        "个人上下文",
+        "企业上下文",
+        "上下文工程",
+        "Context Engineering",
+        "Agent Memory",
+        "个人记忆",
+        "企业知识库",
+        "RAG",
+        "MCP",
+        "权限",
+        "上下文图谱",
+        "Gemini",
+        "Work IQ",
+        "飞书"
+      ],
+      "source": "src/panoramas/personal-enterprise-context.html",
+      "updatedAt": "2026-12-26",
+      "updateSummary": "新增个人与企业上下文对照。用 5 组论文图表，查看跨会话记忆、内部资料检索和授权判断分别难在哪里。",
+      "sourceSha256": "a5d0a04854325fc70e3d20e312cd90a421b5376880d7c92212ee1e8af90c4cf3"
+    },
     {
       "slug": "ai-search-benchmark-paper",
       "title": "AI 搜索评测论文全景图",

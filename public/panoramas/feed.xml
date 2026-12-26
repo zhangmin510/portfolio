@@ -6,7 +6,15 @@
 <atom:link href="https://zhangmin.name/panoramas/feed.xml" rel="self" type="application/rss+xml"/>
 <description>张敏的交互式全景图合集：大模型、训练、Agent、联网搜索、AI 评测、算力、产业与成长观察。</description>
 <language>zh-CN</language>
-<lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0800</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0800</lastBuildDate>
+<item>
+<title>个人与企业上下文全景图：同一句请求，AI 该用哪些记忆和公司资料？</title>
+<link>https://zhangmin.name/panoramas/personal-enterprise-context/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/personal-enterprise-context/#2026-12-26</guid>
+<pubDate>Sat, 26 Dec 2026 00:00:00 +0800</pubDate>
+<category>Agent 与搜索</category>
+<description>&lt;p&gt;切换个人偏好、收件人和权限，观察 AI 怎样取舍证据。对照 28 项研究、24 项产品与工具、6 个实践案例，下载成对测试用例。&lt;/p&gt;&lt;p&gt;本次更新：新增个人与企业上下文对照。用 5 组论文图表，查看跨会话记忆、内部资料检索和授权判断分别难在哪里。&lt;/p&gt;</description>
+</item>
 <item>
 <title>AI 搜索评测论文全景图：如何找到值得研究的搜索评测问题？</title>
 <link>https://zhangmin.name/panoramas/ai-search-benchmark-paper/</link>

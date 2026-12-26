@@ -67,12 +67,20 @@ const works = [
 
 const selections = [
   {
+    slug: 'personal-enterprise-context',
+    date: '2026-12-26',
+    title: '个人与企业上下文，AI 该用哪一条？',
+    summary: '给同一封周报换个收件人，看个人偏好和公司权限怎样影响结果。',
+  },
+  {
     slug: 'ai-search-benchmark-paper',
+    date: '2026-12-25',
     title: '查找 AI 搜索评测的选题空白',
     summary: '基准库增至 41 项，区分「找到一篇」和「找全一组」。',
   },
   {
     slug: 'human-ai-agreement',
+    date: '2026-12-25',
     title: '六位模型评委都同意，人也会同意吗？',
     summary: '补入两项研究，讨论模型共识和人工偏好之间的差距。',
   },
@@ -206,7 +214,7 @@ function Updates() {
       {selections.map((pick) => {
         const page = PANORAMA_FILES.find((item) => item.slug === pick.slug)!
         // After a new release, show the current note until the next editorial selection.
-        const selected = page.updatedAt === '2026-12-25'
+        const selected = page.updatedAt === pick.date
         return (
           <a className="update" key={page.slug} href={page.href}>
             <time dateTime={page.updatedAt}>

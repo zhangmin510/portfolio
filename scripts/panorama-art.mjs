@@ -2,6 +2,14 @@
 // Pages with an original photograph/illustration keep the cover in their source.
 const cards = [
   [
+    'personal-enterprise-context',
+    '同一句请求，',
+    'AI 该用哪些信息？',
+    '换个收件人，看哪些资料还能用。',
+    '个人偏好 企业知识 行动权限',
+    'context',
+  ],
+  [
     'notes',
     '先猜一个答案，',
     '再动手验证。',
@@ -356,6 +364,8 @@ const cards = [
 ]
 
 const icons = {
+  context:
+    'M32 50a11 11 0 1 1 0-22a11 11 0 1 1 0 22M12 74q0-17 20-17t20 17M56 71V25l24-9v55M80 35l12 6v30M64 35h7M64 45h7M64 55h7M7 81h89',
   book: 'M50 81Q32 68 8 77V20Q32 11 50 23Q68 11 92 20V77Q68 68 50 81V23 M19 32q10-3 20 1 M19 45q10-3 20 1 M19 58q10-3 20 1 M61 33q10-4 20-1 M61 46q10-4 20-1',
   plane:
     'M45 39V17Q50 -2 55 17V39L92 58V67L55 57V78L69 86V92L50 87L31 92V86L45 78V57L8 67V58Z',

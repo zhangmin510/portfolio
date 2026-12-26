@@ -12,7 +12,7 @@
 - [三条学习路线](https://zhangmin.name/#paths)提供练习清单和深度链接。学习进度与专题收藏保存在浏览器本地，分享链接不带这些数据
 - [年岁有词](https://zhangmin.name/keyword-film/)支持按六个有记录的年份定位，不自动播放
 - 首页直接提供十三个网站入口，`sites` / `websites` 命令可查看介绍，`cd sites` 可按目录浏览
-- `panoramas` 命令与全景图入口，连接 47 张独立目录发布的交互图谱
+- `panoramas` 命令与全景图入口，连接 48 张独立目录发布的交互图谱
 - 评测探索局：12 关游戏式知识地图、24 道情境挑战、4 个实验与全书阅读，进度本地保存
 - 全景图目录支持主题筛选、关键词搜索与手机浏览，可切换[更新摘要](https://zhangmin.name/panoramas/?view=updates)查看每张图最近补充的内容。详见[本轮资料与统计期](docs/panoramas-2026-12-25.md)
 - 真实表单驱动的命令行交互，兼容键盘、触屏与屏幕阅读器
@@ -75,6 +75,7 @@ Ctrl+L 清屏，Ctrl+A / E 移动到行首 / 行尾。页面内容以终端输�
 
 | 全景图 | 目录链接 |
 | --- | --- |
+| 个人与企业上下文全景图 | [personal-enterprise-context/](https://zhangmin.name/panoramas/personal-enterprise-context/) |
 | AI 搜索评测论文全景图 | [ai-search-benchmark-paper/](https://zhangmin.name/panoramas/ai-search-benchmark-paper/) |
 | 油车保养全景图 | [car-maintenance/](https://zhangmin.name/panoramas/car-maintenance/) |
 | 投资全景图 | [investment-atlas/](https://zhangmin.name/panoramas/investment-atlas/) |
@@ -257,6 +258,7 @@ worker/index.js              # 留言接口与影片字节范围，也带同一�
 新克隆的仓库无需相邻的原始文件目录，也无需先运行同步命令，就能构建完整站点。
 
 高官任职变动追踪、DeepSeek Harness、大模型评测图鉴、Mac mini、GTA、RSI 与 Managed Agent 全景图的源码维护在 `src/panoramas/`，与发布快照一起保留在仓库中。
+[个人与企业上下文全景图](src/panoramas/personal-enterprise-context.html) 也可离线打开。论文、原表链接、产品与验收用例在页面的 `context-data` 中维护，三个虚构场景的规则在 `context-rules` 中。更新资料时请同步核对图表单位、版本日期和来源索引，运行 `npm test -- scripts/personal-enterprise-context.test.mjs` 检查引用与全部场景组合。
 AI Infra 交互读本的[完整 HTML](src/panoramas/ai-infra-book.html) 可直接离线打开。同步脚本将前言、十二章原文及搜索索引拆到 `public/panoramas/ai-infra-book/chapters/`，在线阅读时按需加载。Worker 给这些章节片段加 `X-Robots-Tag: noindex`，它们只在读本页面里显示，不单独进入搜索结果。
 RSI 的“逐轮案例”包含 Self-Refine、STaR、DGM、STOP 四组教学轨迹，支持阶段回放、自动播放、冻结改进器对照与轮次深链接；DGM 工具样例在浏览器内执行验证。
 
