@@ -545,3 +545,16 @@ header .portfolio-navigation details {
   .hero-actions{gap:4px;flex-direction:column-reverse;align-items:flex-end}
   .hero-actions a,#saved-filter{min-height:33px;padding:5px 7px;font-size:12px}
 }
+
+.hero-actions .private-space {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 560px) {
+  .hero.row { flex-wrap: wrap; gap: 12px; }
+  .hero-actions { flex-direction: row; flex-wrap: wrap; gap: 10px; align-items: center; }
+}

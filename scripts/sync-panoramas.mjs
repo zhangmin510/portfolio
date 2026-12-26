@@ -198,6 +198,7 @@ ${directoryHeadTags(manifest)}
         <div class="intro"><h1 id="page-title">全景图<span>。</span></h1><p>${manifest.pages.length} 张交互图谱 · ${categories.length} 个主题</p></div>
         <div class="hero-actions">
           <button id="saved-filter" type="button" aria-pressed="false" aria-label="我的收藏" title="只看保存在当前浏览器的收藏" hidden>收藏 <span>0</span></button>
+          <a class="private-space" href="https://personal-atlas-room.zhangmin510.chatgpt.site/" target="_blank" rel="noopener noreferrer nofollow" title="仅限本人登录后查看"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>私人空间</a>
           <a href="/panoramas/feed.xml">订阅 RSS ↗</a>
         </div>
       </section>
