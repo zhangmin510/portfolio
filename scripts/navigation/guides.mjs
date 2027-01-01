@@ -1,5 +1,10 @@
 // Two actions per topic and one hand-picked continuation, independent of publication order.
 export const guides = {
+  'us-china-leadership-teams': [
+    '先看开头的对齐说明，弄清为什么要拿总书记、国家主席、军委主席三个职务合起来和美国总统比。',
+    '在四圈人里各挑一个美国和中国的岗位，对照谁任命、管什么，再看中国条目标的是官方、研究、媒体还是推断。',
+    'official-tenures',
+  ],
   'emerging-languages': [
     '先拆解 Bun，看看你写的语言、执行脚本的运行时与实现工具的语言各负责哪一层。',
     '到「代码实验」选择 Rattle，勾选第二条规则，看看哪 81 组错误结果会被拦下。',

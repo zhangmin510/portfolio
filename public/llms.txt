@@ -37,8 +37,9 @@
 
 ## Panoramas
 
-All 48 indexable Chinese interactive panoramas, in the order of the [directory](https://zhangmin.name/panoramas/). Updates are published as [RSS](https://zhangmin.name/panoramas/feed.xml).
+All 49 indexable Chinese interactive panoramas, in the order of the [directory](https://zhangmin.name/panoramas/). Updates are published as [RSS](https://zhangmin.name/panoramas/feed.xml).
 
+- [美中最高领导人班底对比](https://zhangmin.name/panoramas/us-china-leadership-teams/)：美国总统和中国主席，身边各有一套怎样的班底？按贴身、中枢、政策协调、执行四圈，左右对照白宫幕僚和中共中央的办事机构。比较幕僚长与中办主任，跟着一份文件走到领导人面前，中国部分的关键条目标注依据类型。（更新于 2027-01-01）
 - [新兴编程语言全景图](https://zhangmin.name/panoramas/emerging-languages/)：从 Rust、Bun 到 Anthropic 的 Rattle，新工具解决了什么问题？沿 7 条路线了解 42 种语言与运行时的来历、生态和代表项目。拆解 Bun 的 Rust 重写与 Rattle 的验证案例，比较技术取舍，动手修改程序契约。（更新于 2027-01-01）
 - [AI 使用痛点与解决方案全景图](https://zhangmin.name/panoramas/ai-pain-points/)：AI 出了错，如何修正、验收和跟踪？查找 6 类场景中的 18 个问题，复制处理指令，记录试用结果。用 3 个模拟案例练习验收，按 32 个访谈主题查看常见问题。（更新于 2027-01-01）
 - [个人与企业上下文全景图](https://zhangmin.name/panoramas/personal-enterprise-context/)：同一句请求，AI 该用哪些记忆和公司资料？切换个人偏好、收件人和权限，观察 AI 怎样取舍证据。对照 30 项研究、24 项产品与工具、6 个实践案例，下载成对测试用例。（更新于 2027-01-01）

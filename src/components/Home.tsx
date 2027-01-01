@@ -67,6 +67,12 @@ const works = [
 
 const selections = [
   {
+    slug: 'us-china-leadership-teams',
+    date: '2027-01-01',
+    title: '美中最高领导人，身边各有一套怎样的班底？',
+    summary: '左右对照白宫幕僚和中共中央的办事机构，看一份文件怎样走到领导人面前。',
+  },
+  {
     slug: 'emerging-languages',
     date: '2026-12-26',
     title: '从 Rust、Bun 到 Anthropic 的 Rattle',

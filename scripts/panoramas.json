@@ -17,6 +17,27 @@
   ],
   "pages": [
     {
+      "slug": "us-china-leadership-teams",
+      "title": "美中最高领导人班底对比",
+      "subtitle": "美国总统和中国主席，身边各有一套怎样的班底？",
+      "description": "按贴身、中枢、政策协调、执行四圈，左右对照白宫幕僚和中共中央的办事机构。比较幕僚长与中办主任，跟着一份文件走到领导人面前，中国部分的关键条目标注依据类型。",
+      "category": "公共治理",
+      "tags": [
+        "中美政治",
+        "白宫幕僚长",
+        "中央办公厅",
+        "国家安全委员会",
+        "中央书记处",
+        "决策流程",
+        "批示",
+        "领导人班底"
+      ],
+      "source": "src/panoramas/us-china-leadership-teams.html",
+      "updatedAt": "2027-01-01",
+      "updateSummary": "新上线。人员信息核对到 2027 年 1 月 1 日，对照四圈班底、文件流转、会议节奏，以及规模与经费的公开程度。",
+      "sourceSha256": "596c048cbf6d1479435100d6ac2cb6d2b9acc51cc7d05b90db419d17594999dd"
+    },
+    {
       "slug": "emerging-languages",
       "title": "新兴编程语言全景图",
       "subtitle": "从 Rust、Bun 到 Anthropic 的 Rattle，新工具解决了什么问题？",

@@ -2,6 +2,14 @@
 // Pages with an original photograph/illustration keep the cover in their source.
 const cards = [
   [
+    'us-china-leadership-teams',
+    '两位领导人，',
+    '身边都有谁？',
+    '从贴身秘书到执行部门，左右对照。',
+    '贴身 中枢 执行',
+    'people',
+  ],
+  [
     'emerging-languages',
     'Bun 改用 Rust，',
     '我的代码要改吗？',
