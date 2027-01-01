@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星特朗 90DX 观测手册</title>
+<style>
+:root{color-scheme:light;--paper:#f5f8fa;--panel:#e8eff3;--ink:#10202c;--muted:#4b5f6c;--line:#c5d1d9;--accent:#0b5c8a;--warn:#a3281f;--cluster:#8a5f00;--nebula:#1b7046;--galaxy:#a8312a;--ha:#0b5c8a;--hat:#fff;--hb:#9cc4da;--hbt:#10202c;--hc:#d3e3ec;--hct:#10202c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0d161e;--panel:#15222c;--ink:#dfe8ee;--muted:#9aacb8;--line:#2b3b47;--accent:#74bde6;--warn:#f28b80;--cluster:#e0b44a;--nebula:#66c495;--galaxy:#f0857c;--ha:#74bde6;--hat:#0d161e;--hb:#2f6787;--hbt:#eef6fb;--hc:#1b3443;--hct:#d3e2eb}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0d161e;--panel:#15222c;--ink:#dfe8ee;--muted:#9aacb8;--line:#2b3b47;--accent:#74bde6;--warn:#f28b80;--cluster:#e0b44a;--nebula:#66c495;--galaxy:#f0857c;--ha:#74bde6;--hat:#0d161e;--hb:#2f6787;--hbt:#eef6fb;--hc:#1b3443;--hct:#d3e2eb}
+:root:has(#red:checked){color-scheme:dark;--paper:#000;--panel:#170403;--ink:#dd4332;--muted:#c43a2b;--line:#4d140d;--accent:#e04a38;--warn:#e85644;--cluster:#d8402f;--nebula:#d8402f;--galaxy:#d8402f;--ha:#b5311f;--hat:#000;--hb:#5c1710;--hbt:#f0705e;--hc:#2b0a06;--hct:#dd4332}
+*{box-sizing:border-box}
+section,article{scroll-margin-top:56px}
+:root:has(#red:checked) .portfolio-navigation[data-placement="page"],:root:has(#red:checked) .portfolio-navigation details>div,:root:has(#red:checked) #portfolio-guide:popover-open,:root:has(#red:checked) #portfolio-reader-note{background:#170403;color:#dd4332;border-color:#4d140d}
+:root:has(#red:checked) .portfolio-navigation :is(a,b,strong,button,summary,#portfolio-guide-title,.portfolio-guide-byline,.portfolio-guide-step){background:none;color:#dd4332}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header,section,footer{max-width:62rem;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.3;text-wrap:balance}
+a{color:var(--accent)}
+a:focus-visible,#red:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+.e{display:block;border-radius:50%;overflow:hidden;background:#04070b;isolation:isolate;box-shadow:0 0 0 1px var(--line)}
+.e img{display:block;width:100%;height:auto;border-radius:50%}
+:root:has(#red:checked) .e{background:#c9382a}
+:root:has(#red:checked) .e img{filter:grayscale(1) brightness(.85);mix-blend-mode:multiply}
+figure{margin:0}
+figcaption{font-size:.9rem;line-height:1.55;color:var(--muted)}
+figcaption b{color:var(--ink)}
+.eyes{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:16px;max-width:38rem;margin:.9em 0 1.1em}
+.eyes figcaption{text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<p style="margin:0;padding-top:28px;color:var(--muted);font-size:.9rem">Deluxe 90DX，90 mm 折射镜配 EQ2 赤道仪和电动跟踪。按上海（北纬 31.2°）和 2027 年编写</p>
+<h1 style="font-size:clamp(1.9rem,6vw,3rem);margin:.2em 0 .35em;letter-spacing:.01em">星特朗 90DX 观测手册</h1>
+<p style="max-width:42rem;margin:0 0 1.2em;font-size:1.08rem">这台镜子最擅长月亮、木星、土星和双星，星云星系要去暗处看。每个目标都配了目镜里看到的样子，先有数，再去找。</p>
+<div style="background:var(--panel);padding:14px 18px;border-radius:6px;margin-bottom:1.2em">
+<b>先记住五条</b>
+<ol style="margin:.4em 0 0;padding-left:1.4em">
+<li>先用 32 mm 或 23 mm 目镜找到目标、放到中央，再换 10 mm。</li>
+<li>赤道仪先对北极星，合上离合打开电跟，目标就会停在视场里。</li>
+<li>一定要配平。配重端偏重时，赤道仪会低头，电跟也会吃力。</li>
+<li>2027 年 2 月中下旬，木星和火星同时处在全年最佳，整夜可见。土星等 10 月中旬以后。</li>
+<li>没有装在镜筒<b>前端</b>的专用太阳滤镜，绝不对着太阳。</li>
+</ol>
+</div>
+<div class="eyes" style="max-width:none">
+<figure><span class="e"><img src="img/moon23.jpg" width="480" height="480" alt="39.6 倍视场里的上弦月，直径约占视场三分之一"></span><figcaption><b>上弦月，40 倍</b><br>23 mm 目镜，月亮约占视场三分之一</figcaption></figure>
+<figure><span class="e"><img src="img/jup10.jpg" width="420" height="420" alt="91 倍视场里的木星，很小的亮圆面，两侧排着四颗卫星"></span><figcaption><b>木星，91 倍</b><br>10 mm 目镜，圆面小而清楚</figcaption></figure>
+<figure><span class="e"><img src="img/m45.jpg" width="420" height="420" alt="28 倍视场里的昴星团，亮星全部装下"></span><figcaption><b>昴星团，28 倍</b><br>32 mm 目镜，亮星正好全装下</figcaption></figure>
+</div>
+<p style="font-size:.88rem;color:var(--muted);margin:0 0 1.4em">全页的圆形图都是按这台镜子的口径和视场算出来的<b>模拟图</b>，不是照片。参数整理自公开资料，没有用实机逐项核对。方向是上北、左东，和装上正像天顶镜后一致。</p>
+<nav aria-label="目录" style="display:flex;flex-wrap:wrap;gap:6px 18px;padding-bottom:1em;border-bottom:1px solid var(--line)"><a href="#parts">部件</a><a href="#optics">原理</a><a href="#use">使用方法</a><a href="#sky">2027 年看什么</a><a href="#targets">目标详解</a><a href="#plan">前四次观测</a><a href="#upgrade">配件</a><a href="#src">把握与来源</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-oc" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2.6 2.2"/></symbol>
+<symbol id="s-gc" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5V17.5M2.5 10H17.5" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="s-nb" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="s-gx" viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="9" ry="4.6" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-25 10 10)"/></symbol>
+<symbol id="s-ds" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.5" fill="currentColor"/><path d="M0 10H20" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="s-pl" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="currentColor"/></symbol>
+<symbol id="s-mo" viewBox="0 0 20 20"><path d="M10 2A8 8 0 0 1 10 18A11 11 0 0 0 10 2Z" fill="currentColor"/><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="s-su" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2" fill="currentColor"/></symbol>
+</defs></svg>
+</header>
+
+<style>
+h2{font-size:clamp(1.45rem,4vw,1.95rem);margin:2.2em 0 .5em;padding-top:.5em}
+h3{font-size:1.18rem;margin:1.8em 0 .4em}
+p{margin:.5em 0 .9em}
+.lead{max-width:44rem}
+.scroll{overflow-x:auto;margin:.8em 0 1.3em}
+table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-weight:600;border-bottom:2px solid var(--line)}
+tbody th{font-weight:700;min-width:5.5em}
+.num{display:inline-block;min-width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--accent);color:var(--paper);font-size:.8rem;font-weight:700}
+.two{display:grid;gap:20px 36px}
+@media(min-width:54rem){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}}
+.tag{color:var(--muted);font-size:.88rem}
+</style>
+<section id="parts">
+<h2>部件：每一个管什么</h2>
+<p class="lead">整机分两套：镜筒负责成像，赤道仪负责指向和跟踪。下图是指向北极星的初始姿态，编号和表格对应。</p>
+<div class="two">
+<figure><svg viewBox="40 20 510 540" role="img" aria-label="90DX 整机侧视图，标出十五个部件" style="width:100%;height:auto;display:block">
+<g style="stroke:var(--ink);stroke-width:7;stroke-linecap:round"><path d="M304 376L196 540M318 380V546M332 376L440 540"/></g>
+<path d="M252 455H384" style="stroke:var(--muted);stroke-width:8;stroke-linecap:round"/>
+<path d="M292 364H344V380H292Z" style="fill:var(--ink)"/>
+<path d="M300 366L296 312L336 290L338 366Z" style="fill:var(--panel);stroke:var(--ink);stroke-width:2.5"/>
+<g transform="translate(350 265) rotate(-40)" style="stroke:var(--ink);stroke-width:2.5;fill:var(--panel)">
+<path d="M0 50V165" style="stroke-width:6"/><rect x="-24" y="94" width="48" height="25" rx="3" style="fill:var(--ink)"/><rect x="-24" y="124" width="48" height="25" rx="3" style="fill:var(--ink)"/>
+<path d="M-95 0H-128" style="stroke-width:5"/><rect x="-136" y="-9" width="14" height="18" rx="3" style="fill:var(--ink)"/>
+<rect x="-95" y="-15" width="106" height="30" rx="5"/><path d="M-22 -15V15M-30 -15V15"/>
+<rect x="-90" y="-10" width="42" height="24" rx="3" style="fill:var(--accent)"/>
+<rect x="-15" y="-64" width="30" height="114" rx="5"/>
+<path d="M-15 -45H-48" style="stroke-width:5"/><rect x="-60" y="-54" width="14" height="18" rx="3" style="fill:var(--ink)"/>
+<rect x="-44" y="-76" width="88" height="12" rx="2" style="fill:var(--ink)"/>
+<rect x="-150" y="-108" width="310" height="32"/><rect x="152" y="-113" width="54" height="42" rx="2" style="fill:var(--accent)"/>
+<rect x="-188" y="-101" width="40" height="18"/><circle cx="-166" cy="-80" r="7" style="fill:var(--ink)"/>
+<path d="M-188 -101L-214 -104L-208 -84L-188 -83Z"/><rect x="-226" y="-136" width="20" height="36" rx="2" transform="rotate(-38 -214 -104)" style="fill:var(--ink)"/>
+<path d="M-118 -108V-118M-92 -108V-118"/><rect x="-142" y="-130" width="64" height="13" rx="3" style="fill:var(--accent)"/><rect x="-80" y="-134" width="16" height="21" rx="2" style="fill:var(--accent)"/>
+</g>
+<g style="stroke:var(--muted);stroke-width:1.5;fill:none"><path d="M460 62L500 50M312 157L268 118M171 312L146 372M132 330L84 352M104 312L70 276M180 242L142 196M336 186L424 176M342 232L452 226M279 262L240 306M341 294L362 318M250 347L222 400M338 352L398 438M444 370L520 352M228 492L120 486M291 318L272 362"/></g>
+<g style="fill:var(--accent)"><circle cx="510" cy="48" r="14"/><circle cx="260" cy="110" r="14"/><circle cx="142" cy="382" r="14"/><circle cx="74" cy="358" r="14"/><circle cx="62" cy="266" r="14"/><circle cx="132" cy="188" r="14"/><circle cx="436" cy="175" r="14"/><circle cx="465" cy="225" r="14"/><circle cx="234" cy="316" r="14"/><circle cx="369" cy="333" r="14"/><circle cx="216" cy="411" r="14"/><circle cx="405" cy="448" r="14"/><circle cx="532" cy="350" r="14"/><circle cx="106" cy="486" r="14"/><circle cx="268" cy="374" r="14"/></g>
+<g style="fill:var(--paper);font-size:15px;font-weight:700;text-anchor:middle"><text x="510" y="53">1</text><text x="260" y="115">2</text><text x="142" y="387">3</text><text x="74" y="363">4</text><text x="62" y="271">5</text><text x="132" y="193">6</text><text x="436" y="180">7</text><text x="465" y="230">8</text><text x="234" y="321">9</text><text x="369" y="338">10</text><text x="216" y="416">11</text><text x="405" y="453">12</text><text x="532" y="355">13</text><text x="106" y="491">14</text><text x="268" y="379">15</text></g>
+</svg><figcaption>示意图，比例做了简化。微动旋钮和电机的左右位置以你手上的为准。</figcaption></figure>
+<div class="scroll" style="margin-top:0"><table><thead><tr><th></th><th>部件</th><th>作用和实操要点</th></tr></thead><tbody>
+<tr><td><span class="num">1</span></td><th>物镜和遮光罩</th><td>收光成像。两片式消色差物镜，<b>别拆</b>，拆了光轴就不准。</td></tr>
+<tr><td><span class="num">2</span></td><th>镜筒</th><td>焦距 910 mm。开盖后要等它和室外同温。</td></tr>
+<tr><td><span class="num">3</span></td><th>调焦旋钮</th><td>慢慢拧，星点最小最锐就是准焦。</td></tr>
+<tr><td><span class="num">4</span></td><th>45° 正像天顶镜</th><td>画面上下左右都是正的，可以直接对照星图，白天看风景也方便。看头顶附近的目标要仰脖子。</td></tr>
+<tr><td><span class="num">5</span></td><th>三支目镜</th><td>PL 32 mm、非球面 23 mm、10 mm。数字越小倍率越高。</td></tr>
+<tr><td><span class="num">6</span></td><th>6×30 光学寻星镜</th><td>自带 6 倍放大和十字丝，口径 30 mm，肉眼看不到的星也能找。画面多半是倒的，头一次用先看清楚。</td></tr>
+<tr><td><span class="num">7</span></td><th>鞍座和固定旋钮</th><td>固定镜筒。拧紧再松手，每次都检查一遍。</td></tr>
+<tr><td><span class="num">8</span></td><th>赤纬轴和锁钮</th><td>管南北方向。松锁粗转，锁紧后微动才起作用。</td></tr>
+<tr><td><span class="num">9</span></td><th>赤纬微动</th><td>只在找目标和修正时用。</td></tr>
+<tr><td><span class="num">10</span></td><th>赤经轴、刻度盘、锁钮</th><td>管东西方向，平行于地球自转轴。</td></tr>
+<tr><td><span class="num">11</span></td><th>赤经微动</th><td>不开电跟时靠它跟踪。行程有限，有玩家实测约 25°，<b>拧不动就别硬拧</b>。</td></tr>
+<tr><td><span class="num">12</span></td><th>纬度刻度和顶丝</th><td>设成当地纬度。是单向顶丝，配重端偏重时整台会往下低头。</td></tr>
+<tr><td><span class="num">13</span></td><th>配重和配重杆</th><td>平衡镜筒。杆端的<b>防脱螺丝一定要装</b>，防止配重砸脚。</td></tr>
+<tr><td><span class="num">14</span></td><th>不锈钢脚架和置物盘</th><td>最矮时最稳。置物盘同时撑开三条腿，不能省。</td></tr>
+<tr><td><span class="num">15</span></td><th>赤经电机（电跟）</th><td>带着赤经轴匀速转，抵消地球自转。有离合，合上才由电机带动。</td></tr>
+</tbody></table></div>
+</div>
+<p class="lead">盒子里还有三片滤镜：<b>月亮滤镜</b>减光，看半月以后的月亮很有用。<b>红色</b>给火星暗斑加反差。<b>蓝色</b>给木星条纹加反差，但 90 mm 口径下会偏暗，只在画面够亮时用。</p>
+<h3>核心参数，和它们的实际含义</h3>
+<div class="scroll"><table><thead><tr><th>参数</th><th>标称数值</th><th>对观测意味着什么</th></tr></thead><tbody>
+<tr><th>口径</th><td>90 mm</td><td>决定一切上限。集光约为人眼的 165 倍</td></tr>
+<tr><th>焦距、焦比</th><td>910 mm，f/10.1</td><td>倍率容易做高，色差轻。比 90EQ 的 1000 mm 短，视场宽一点</td></tr>
+<tr><th>分辨极限</th><td>1.29″（道斯）</td><td>月面上约合 2.4 km，实际能认出的坑约 5 km <span class="tag">推断</span></td></tr>
+<tr><th>极限星等</th><td>标称 13</td><td>同口径的 90EQ 标 12.3。口径一样，暗夜按 12 等出头估计更稳 <span class="tag">推断</span></td></tr>
+<tr><th>最高有效倍率</th><td>约 180 倍</td><td>按口径毫米数的两倍估。多数夜晚 90–150 倍就到头，由大气决定</td></tr>
+<tr><th>赤道仪</th><td>EQ2 带单轴电跟</td><td>目视够用，也能拍月亮和行星。不适合深空长曝光</td></tr>
+</tbody></table></div>
+</section>
+
+<style>
+.fig{max-width:30rem;margin:0}
+.fig svg{width:100%;height:auto;display:block}
+.fig text{font-size:13px;fill:var(--ink)}
+.fig .m{fill:var(--muted)}
+.f{background:var(--panel);padding:12px 16px;border-radius:6px;margin:.8em 0}
+</style>
+<section id="optics">
+<h2>原理：看懂四件事就够用</h2>
+<div class="two">
+<div>
+<h3 style="margin-top:.4em">1. 两组透镜接力</h3>
+<p>物镜把远处的光聚成一个小小的实像，目镜像放大镜一样把这个实像放大。调焦就是让目镜的焦点和物镜的焦点重合。</p>
+<p>两片物镜用不同的玻璃，把红光和蓝光的焦点拉近。剩下的一点紫边叫残余色差，f/10 下很轻，只在金星、月亮边缘这类极亮目标上能看出来。</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 400 200" role="img" aria-label="折射望远镜光路：平行光经物镜会聚到焦点，再由目镜变成细的平行光束进入眼睛">
+<path d="M0 90H400" style="stroke:var(--line);stroke-dasharray:4 4"/>
+<path d="M48 50L0 50M48 130L0 130M48 50L300 90L324 94H384M48 130L300 90L324 86H384M0 90H384" style="stroke:var(--accent);stroke-width:1.8;fill:none"/>
+<path d="M46 44Q60 90 46 136Q34 90 46 44Z" style="fill:var(--accent);opacity:.4;stroke:var(--accent)"/><path d="M48 44Q61 90 48 136H58Q55 90 58 44Z" style="fill:var(--accent);opacity:.25;stroke:var(--accent)"/>
+<ellipse cx="324" cy="90" rx="5" ry="17" style="fill:var(--accent);opacity:.4;stroke:var(--accent)"/><circle cx="300" cy="90" r="3.5" style="fill:var(--warn)"/>
+<path d="M48 158H300M48 153V163M300 153V163M324 153V163M300 158H324" style="stroke:var(--muted)"/>
+<text x="30" y="34">物镜 90 mm</text><text x="276" y="62">焦点</text><text x="312" y="124">目镜</text><text x="346" y="76">出瞳</text><text x="112" y="180" class="m">物镜焦距 910 mm</text><text x="396" y="180" class="m" text-anchor="end">目镜 23 mm</text>
+</svg><figcaption>光路示意，未画天顶镜。横向比例不按实际。</figcaption></figure>
+</div>
+<h3>2. 倍率、视场、亮度是一笔账</h3>
+<div class="f">倍率 = 910 ÷ 目镜焦距（mm）<br>实际视场 = 目镜视场角 ÷ 倍率<br>出瞳 = 90 ÷ 倍率（mm），越小画面越暗</div>
+<div class="scroll"><table><thead><tr><th>目镜</th><th>倍率</th><th>视场</th><th>出瞳</th><th>用在哪</th></tr></thead><tbody>
+<tr><th>32 mm（原配）</th><td>28×</td><td>约 1.7°</td><td>3.2 mm</td><td>昴星团、鬼星团、仙女座星系</td></tr>
+<tr><th>23 mm（原配）</th><td>40×</td><td>约 1.6°</td><td>2.3 mm</td><td>主力。视场几乎一样宽，背景更黑</td></tr>
+<tr><th>10 mm（原配）</th><td>91×</td><td>约 0.5°</td><td>1.0 mm</td><td>行星、月面细节、双星、球状星团</td></tr>
+<tr><th>6 mm（加购）</th><td>152×</td><td>约 0.4°</td><td>0.6 mm</td><td>大气稳的夜晚看行星和近双星</td></tr>
+</tbody></table></div>
+<p class="lead"><b>自己测视场：</b>关掉电跟，对准参宿三（猎户腰带最西边那颗，几乎在天赤道上），让它穿过视场正中，记下从进入到离开的秒数。秒数 ÷ 4 就是视场的角分数。10 mm 目镜测出 120 秒，就是 30′，也就是 0.5°。</p>
+<h3>3. 赤道仪把两个方向的追踪变成一个</h3>
+<div class="two">
+<div>
+<p>地球自转让所有天体绕北天极转，每小时 15°。赤经轴对准天极后，只要让它反向匀速转，目标就停在视场里。电跟做的就是这件事。</p>
+<p>不跟踪的话，天赤道附近的目标在 40 倍下约 6 分钟穿过整个视场，91 倍下约 2 分钟。</p>
+<p>极轴偏 1° 也能用：目标每小时最多漂约 16′，偶尔拧一下赤纬微动就补回来了。目视不必追求精确对极轴。</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 400 240" role="img" aria-label="赤经轴与地面的夹角等于当地纬度，指向北极星，天空绕它旋转">
+<path d="M20 200H380" style="stroke:var(--ink);stroke-width:2"/>
+<path d="M90 200L390 20" style="stroke:var(--accent);stroke-width:3" stroke-dasharray="7 4"/>
+<path d="M140 200A50 50 0 0 0 133 174" style="stroke:var(--warn);stroke-width:2.5;fill:none"/>
+<g style="fill:none;stroke:var(--muted)"><ellipse cx="300" cy="74" rx="28" ry="46" transform="rotate(-31 300 74)"/><ellipse cx="300" cy="74" rx="45" ry="74" transform="rotate(-31 300 74)" stroke-dasharray="3 4"/></g>
+<g transform="translate(208 129) rotate(-31)"><rect x="-34" y="-9" width="68" height="18" rx="4" style="fill:var(--panel);stroke:var(--ink);stroke-width:2"/><rect x="-60" y="-40" width="130" height="15" style="fill:var(--ink)"/><path d="M0 -25V46" style="stroke:var(--ink);stroke-width:5"/><rect x="-12" y="36" width="24" height="14" style="fill:var(--ink)"/></g>
+<circle cx="300" cy="74" r="5" style="fill:var(--accent)"/>
+<text x="146" y="193">纬度 31°</text><path d="M240 44L293 70" style="stroke:var(--muted)"/><text x="196" y="44">北极星</text><text x="24" y="222" class="m">南</text><text x="362" y="222" class="m">北</text><text x="20" y="96">赤经轴</text><path d="M44 102L112 184" style="stroke:var(--muted)"/>
+</svg><figcaption>赤经轴与地面的夹角等于当地纬度，在上海就是 31°。同类赤道仪一般只能调到 20° 左右，在新加坡这样靠近赤道的地方对不准。</figcaption></figure>
+</div>
+<h3>4. 看得清不清，大气说了算</h3>
+<div class="scroll"><table><thead><tr><th></th><th>视宁度（空气稳不稳）</th><th>透明度（空气清不清）</th></tr></thead><tbody>
+<tr><th>怎么判断</th><td>亮星闪得厉害就是差</td><td>看得到多暗的星，天空黑不黑</td></tr>
+<tr><th>影响谁</th><td>行星、月面、双星</td><td>星云、星系、球状星团</td></tr>
+<tr><th>常见搭配</th><td>薄雾的夜晚往往很稳，适合行星</td><td>冷锋刚过往往很透，适合深空</td></tr>
+<tr><th>怎么应对</th><td>等目标升到 30° 以上，避开屋顶和空调外机</td><td>避开月亮，离开城市</td></tr>
+</tbody></table></div>
+</section>
+
+<style>
+.warn{border:2px solid var(--warn);border-radius:6px;padding:12px 16px;margin:.8em 0 1.4em}
+.warn b:first-child{color:var(--warn)}
+ol.step{padding-left:1.5em;max-width:46rem}
+ol.step li{margin:.35em 0}
+</style>
+<section id="use">
+<h2>使用方法：从装好到跟住目标</h2>
+<div class="warn"><b>太阳会在一瞬间造成永久失明。</b>滤镜只能装在镜筒最前端。6×30 寻星镜也会聚光，必须盖上盖子或拆掉。盒子里的月亮滤镜、红色和蓝色滤镜<b>都不能看太阳</b>，拧在目镜上的任何滤镜都会被聚焦的阳光烤裂。</div>
+<h3>白天先做一次（约需一块空地和一个远处的塔尖）</h3>
+<ol class="step">
+<li><b>立脚架。</b>腿尽量不伸，撑开，卡好置物盘，大致放平。</li>
+<li><b>装赤道仪、电机和配重。</b>先装配重，最后才装镜筒。拆的时候反过来，先拆镜筒。</li>
+<li><b>平衡赤经。</b>先松开电机离合。扶住镜筒，松赤经锁，把配重杆转到水平，慢慢松手。配重往下沉就把它移近轴心，镜筒往下沉就把配重移远，直到停在原处。</li>
+<li><b>平衡赤纬。</b>锁住赤经，扶住镜筒松赤纬锁，让镜筒水平。前端翘就把镜筒往前挪，前端沉就往后挪。</li>
+<li><b>锁紧纬度顶丝。</b>它只从一个方向顶住，没锁紧又配重偏重时，整台会低头。</li>
+<li><b>校准寻星镜。</b>用 23 mm 目镜把几百米外的塔尖放到正中，锁紧两轴。再调寻星镜支架上的螺丝，让十字丝压在塔尖上。寻星镜模糊时，松开前端的锁圈转动镜头对焦。</li>
+</ol>
+<h3>每次晚上的流程</h3>
+<ol class="step">
+<li><b>提前 30 分钟搬出去</b>，盖子打开，让镜筒和空气同温。没同温时，行星边缘像在沸水里。</li>
+<li><b>对极轴。</b>纬度设到 31°（上海）。镜筒转到和赤经轴平行，赤纬刻度 90°。转动底座并微调纬度，让北极星落在寻星镜十字丝上。北极星 2027 年离真正的天极约 0.6°，目视足够。</li>
+<li><b>之后不再碰脚架和纬度顶丝。</b>找目标只动赤经、赤纬两根轴。</li>
+<li><b>粗指向。</b>离合松开，两个锁松开，扶着镜筒转。先沿镜筒瞄个大概，再把目标放到十字丝上，锁紧两轴。</li>
+<li><b>23 mm 目镜找到并居中。</b>没看到就用微动画小圈搜索。</li>
+<li><b>对焦。</b>看到圆环或光斑说明没对上焦，慢慢拧到最小最锐。</li>
+<li><b>开电跟。</b>合上离合，打开电源。目标停住就对了。</li>
+<li><b>换 10 mm。</b>重新对焦，画面变糊变暗就退回 23 mm。</li>
+<li><b>收镜。</b>关电跟电源，松开离合。镜片有露水就自然晾干，干透再盖盖子。</li>
+</ol>
+<h3>用好电跟</h3>
+<ul class="lead">
+<li><b>先对极轴，再开电跟。</b>极轴没对，电跟只会让目标换个方向漂。</li>
+<li><b>离合二选一。</b>合上由电机带，松开才能用手拧赤经微动。合着硬拧会伤齿轮。</li>
+<li><b>目标向一侧慢慢跑：</b>看有没有速度旋钮，微调到停住为止。</li>
+<li><b>目标跑得比不开还快：</b>方向反了。控制盒上如果有 N/S 开关，在中国拨到 N。</li>
+<li><b>跟一阵子就停：</b>赤经微动走到头了。松锁，把微动拧回中段，重新对准目标。按 25° 行程算，从中段出发约能跟 50 分钟。</li>
+<li><b>冬天带一组备用电池。</b>低温下电池掉电快。</li>
+</ul>
+<h3>赤道仪最容易卡住的地方：过子午线要翻转</h3>
+<p class="lead">“子午线”就是从正北经头顶到正南的那条线。镜筒跟着目标走过它之后，后端可能会撞到脚架腿，开着电跟时尤其要留意。</p>
+<div class="scroll"><table><thead><tr><th>目标在哪</th><th>镜筒该在哪一侧</th><th>配重杆</th></tr></thead><tbody>
+<tr><th>东边天空</th><td>赤道仪的西侧</td><td>朝东，不高于水平</td></tr>
+<tr><th>西边天空</th><td>赤道仪的东侧</td><td>朝西，不高于水平</td></tr>
+<tr><th>刚过正南</th><td>赤经转半圈，赤纬也翻过去，重新指向</td><td>换到另一边</td></tr>
+</tbody></table></div>
+<p class="lead">口诀是配重永远在镜筒下面。目标快到正南时，先等它过去再翻，比中途撞腿省事。</p>
+<h3>出问题时对着查</h3>
+<div class="scroll"><table><thead><tr><th>现象</th><th>多半是</th><th>怎么办</th></tr></thead><tbody>
+<tr><th>一片黑</th><td>盖子没开全，或寻星镜没校准</td><td>先对月亮或远处灯光，重新校寻星镜</td></tr>
+<tr><th>星是个圆环</th><td>没对焦</td><td>慢拧调焦钮，直到缩成点</td></tr>
+<tr><th>画面一碰就晃</th><td>腿伸太长，或锁钮没紧</td><td>缩短腿，置物盘压点重物，松手等两三秒再看</td></tr>
+<tr><th>寻星镜里越推越远</th><td>寻星镜画面是倒的</td><td>往相反方向推，练几次就顺手</td></tr>
+<tr><th>微动拧了不走</th><td>对应的锁没锁，或电机离合还合着</td><td>锁紧轴，松开离合</td></tr>
+<tr><th>微动卡死或松脱</th><td>赤经微动走到行程尽头</td><td>不要硬拧，往回拧到中段再用</td></tr>
+<tr><th>赤道仪整个低头</th><td>配重端偏重，纬度顶丝没锁紧</td><td>重新配平，再锁紧</td></tr>
+<tr><th>亮星带一道细光</th><td>正像棱镜中间的棱</td><td>正常。介意就换普通 90° 天顶镜</td></tr>
+<tr><th>木星是个白团</th><td>没同温，或大气差</td><td>等 30 分钟，多看几分钟，等稳的瞬间</td></tr>
+<tr><th>目标慢慢往上下漂</th><td>极轴没对准</td><td>偶尔补一下赤纬，或重对北极星</td></tr>
+</tbody></table></div>
+<h3>用眼的技巧</h3>
+<ul class="lead">
+<li><b>暗适应：</b>看深空前让眼睛在黑暗里待 20–30 分钟，期间只用红光。右下角的“红光夜视”会把这一页连图一起变成黑底红色，屏幕亮度也要调到最低。</li>
+<li><b>侧视：</b>看暗弱目标时，视线移到它旁边一点，用余光看，会亮出来。</li>
+<li><b>耐心：</b>同一个目标至少看五分钟。细节出现在空气稳住的那一两秒里。</li>
+</ul>
+</section>
+
+<style>
+.heat{min-width:46rem;table-layout:fixed}
+.heat th:first-child{width:9.5rem;position:sticky;left:0;background:var(--paper);z-index:1;padding-right:8px;white-space:nowrap}
+.heat td,.heat thead th+th{text-align:center;padding:6px 0;border:2px solid var(--paper)}
+.heat .a{background:var(--ha);color:var(--hat);font-weight:700}
+.heat .b{background:var(--hb);color:var(--hbt)}
+.heat .c{background:var(--hc);color:var(--hct)}
+.heat .n{color:var(--muted)}
+.sym{width:16px;height:16px;vertical-align:-2px;margin-right:6px}
+.oc,.gc{color:var(--cluster)}.nb{color:var(--nebula)}.gx{color:var(--galaxy)}.pl,.ds,.mo,.su{color:var(--accent)}
+.key{display:inline-block;width:1.1em;height:1.1em;vertical-align:-2px;border-radius:2px;margin:0 4px 0 12px}
+</style>
+<section id="sky">
+<h2>2027 年：每个月晚上 9 点看什么</h2>
+<p class="lead">格子里是目标在每月 15 日 21:00 的高度角。30° 以上才值得认真看。上海 6–7 月要到 20:40 左右天才全黑，冬天 18:40 就全黑了。市区光害重，星云、星系和球状星团尽量出城看。</p>
+<p class="tag" style="margin:0"><span class="key" style="background:var(--ha);margin-left:0"></span>50° 以上，很好<span class="key" style="background:var(--hb)"></span>30°–49°，可以<span class="key" style="background:var(--hc)"></span>15°–29°，勉强　“·” 低于 10° 或在地平线下</p>
+<div class="scroll"><table class="heat"><thead><tr><th>目标</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th></tr></thead><tbody>
+<tr><th><svg class="sym pl"><use href="#s-pl"/></svg>木星</th><td class="c">19</td><td class="b">48</td><td class="a">72</td><td class="a">67</td><td class="b">44</td><td class="c">20</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><th><svg class="sym pl"><use href="#s-pl"/></svg>火星</th><td>·</td><td class="b">38</td><td class="a">69</td><td class="a">70</td><td class="a">52</td><td class="b">34</td><td class="c">18</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><th><svg class="sym pl"><use href="#s-pl"/></svg>土星</th><td class="c">25</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="c">17</td><td class="b">43</td><td class="a">63</td><td class="a">58</td></tr>
+<tr><th><svg class="sym pl"><use href="#s-pl"/></svg>天王星</th><td class="a">75</td><td class="a">51</td><td class="c">28</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="n">13</td><td class="b">40</td><td class="a">66</td></tr>
+<tr><th><svg class="sym pl"><use href="#s-pl"/></svg>海王星</th><td class="c">18</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="b">30</td><td class="a">51</td><td class="a">58</td><td class="b">44</td></tr>
+<tr><th><svg class="sym nb"><use href="#s-nb"/></svg>猎户座 M42</th><td class="a">51</td><td class="a">50</td><td class="b">33</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="n">11</td><td class="b">35</td></tr>
+<tr><th><svg class="sym oc"><use href="#s-oc"/></svg>昴星团 M45</th><td class="a">76</td><td class="a">50</td><td class="c">27</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="c">23</td><td class="b">49</td><td class="a">74</td></tr>
+<tr><th><svg class="sym oc"><use href="#s-oc"/></svg>M35</th><td class="a">70</td><td class="a">79</td><td class="a">57</td><td class="b">31</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="c">19</td><td class="b">44</td></tr>
+<tr><th><svg class="sym oc"><use href="#s-oc"/></svg>鬼星团 M44</th><td class="b">36</td><td class="a">62</td><td class="a">78</td><td class="a">61</td><td class="b">36</td><td class="n">10</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="n">10</td></tr>
+<tr><th><svg class="sym oc"><use href="#s-oc"/></svg>英仙双星团</th><td class="a">54</td><td class="b">39</td><td class="c">24</td><td class="n">10</td><td>·</td><td>·</td><td>·</td><td class="n">14</td><td class="c">29</td><td class="b">44</td><td class="a">59</td><td class="a">64</td></tr>
+<tr><th><svg class="sym gx"><use href="#s-gx"/></svg>仙女座 M31</th><td class="b">41</td><td class="c">20</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="c">20</td><td class="b">41</td><td class="a">63</td><td class="a">80</td><td class="a">64</td></tr>
+<tr><th><svg class="sym gx"><use href="#s-gx"/></svg>M81 和 M82</th><td class="b">33</td><td class="b">44</td><td class="a">51</td><td class="a">52</td><td class="b">46</td><td class="b">36</td><td class="c">25</td><td class="c">17</td><td class="n">11</td><td class="n">11</td><td class="c">15</td><td class="c">23</td></tr>
+<tr><th><svg class="sym ds"><use href="#s-ds"/></svg>开阳</th><td>·</td><td class="c">20</td><td class="b">35</td><td class="a">53</td><td class="a">65</td><td class="a">63</td><td class="b">49</td><td class="b">31</td><td class="c">15</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><th><svg class="sym gc"><use href="#s-gc"/></svg>球状星团 M3</th><td>·</td><td>·</td><td class="c">25</td><td class="a">50</td><td class="a">75</td><td class="a">77</td><td class="a">52</td><td class="c">27</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><th><svg class="sym gc"><use href="#s-gc"/></svg>武仙座 M13</th><td>·</td><td>·</td><td>·</td><td class="c">17</td><td class="b">40</td><td class="a">64</td><td class="a">85</td><td class="a">65</td><td class="b">41</td><td class="c">18</td><td>·</td><td>·</td></tr>
+<tr><th><svg class="sym nb"><use href="#s-nb"/></svg>环状星云 M57</th><td>·</td><td>·</td><td>·</td><td>·</td><td class="n">13</td><td class="b">37</td><td class="a">61</td><td class="a">87</td><td class="a">67</td><td class="b">43</td><td class="c">19</td><td>·</td></tr>
+<tr><th><svg class="sym ds"><use href="#s-ds"/></svg>辇道增七</th><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="c">28</td><td class="a">52</td><td class="a">78</td><td class="a">74</td><td class="b">49</td><td class="c">24</td><td>·</td></tr>
+<tr><th><svg class="sym oc"><use href="#s-oc"/></svg>野鸭星团 M11</th><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="c">19</td><td class="b">41</td><td class="a">52</td><td class="b">44</td><td class="c">24</td><td>·</td><td>·</td></tr>
+<tr><th><svg class="sym nb"><use href="#s-nb"/></svg>礁湖星云 M8</th><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="c">16</td><td class="b">31</td><td class="b">34</td><td class="c">23</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><th><svg class="sym gc"><use href="#s-gc"/></svg>球状星团 M22</th><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td class="n">11</td><td class="c">28</td><td class="b">35</td><td class="c">27</td><td class="n">10</td><td>·</td><td>·</td></tr>
+</tbody></table></div>
+<p class="tag lead">按上海市区（北纬 31.23°、东经 121.47°）计算，江浙一带相差一两度，可以直接用。某个目标一晚上的最高点 = 90° −（当地纬度与目标赤纬之差）。</p>
+<h3>行星的关键日子（北京时间）</h3>
+<div class="scroll"><table><thead><tr><th>行星</th><th>2027 年最佳</th><th>当时大小</th><th>晚上容易看的时段</th></tr></thead><tbody>
+<tr><th>木星</th><td>2 月 11 日冲日，狮子座</td><td>45″，−2.4 等</td><td>1 月下旬到 6 月上旬</td></tr>
+<tr><th>火星</th><td>2 月 19 日深夜冲日，狮子座</td><td>13.8″，−1.1 等</td><td>2 月到 5 月，之后迅速变小</td></tr>
+<tr><th>土星</th><td>10 月 18 日冲日，双鱼座</td><td>本体 20″，光环倾角约 13°</td><td>1 月上旬的傍晚，再就是 9 月底到 12 月</td></tr>
+<tr><th>天王星</th><td>11 月 30 日冲日，金牛座</td><td>3.8″，5.6 等</td><td>1–2 月，11–12 月</td></tr>
+<tr><th>海王星</th><td>9 月 28 日冲日，双鱼座</td><td>2.4″，7.8 等</td><td>10–12 月</td></tr>
+<tr><th>金星</th><td>1 月 4 日西大距</td><td>25″，正好半圆</td><td>1–3 月日出前东南方。12 月回到傍晚西南低空</td></tr>
+<tr><th>水星</th><td>2 月 3 日、5 月 28 日东大距</td><td>7″–8″</td><td>这两天前后，日落后 35 分钟，在西方，高约 10° 和 14°</td></tr>
+</tbody></table></div>
+<h3>安排日子：月亮看上弦，深空看新月</h3>
+<div class="scroll"><table><thead><tr><th>用途</th><th>2027 年日期（北京时间）</th></tr></thead><tbody>
+<tr><th>上弦，月面最好看的前后三晚</th><td>1/16、2/14、3/16、4/14、5/13、6/11、7/11、8/9、9/8、10/7、11/6、12/6</td></tr>
+<tr><th>新月，看深空</th><td>1/8、2/6、3/8、4/7、5/6、6/5、7/4、8/2、9/1、9/30、10/29、11/28、12/28</td></tr>
+</tbody></table></div>
+</section>
+
+<style>
+.t{border-top:2px solid var(--line);padding:1.3em 0 .6em}
+.t>h3{margin:0 0 .5em;font-size:1.35rem}
+.t>h3 .sym{width:22px;height:22px;vertical-align:-3px;margin-right:8px}
+.t dl{margin:0;font-size:.95rem}
+.t dt{color:var(--muted);font-size:.86rem;margin-top:.6em}
+.t dt:first-child{margin-top:0}
+.t dd{margin:0}
+.t h4{margin:1em 0 .2em;font-size:1rem}
+.t h4:first-child{margin-top:0}
+.t ol,.t ul{margin:.2em 0 .6em;padding-left:1.4em}
+@media(min-width:54rem){.g{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:0 36px}}
+@media(max-width:53.99rem){.g dl{background:var(--panel);padding:10px 14px;border-radius:6px;margin-bottom:1em}}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:22px 36px;margin:1em 0 1.2em}
+.rows figure{display:grid;grid-template-columns:clamp(112px,34%,168px) minmax(0,1fr);gap:16px;align-items:center}
+.rows figcaption b{font-size:1rem}
+.rows .d{color:var(--ink);display:block;margin-top:.15em}
+</style>
+<section id="targets">
+<h2>常见目标：怎么找、怎么看、能看到什么</h2>
+<div class="f"><b>怎么读这些图。</b>圆就是目镜视场的边缘，眼睛贴近目镜看到的就是这样一个圆。标“整个视场”的是真实比例，所以行星很小。标“放大中央”的是把中间切出来，方便看清细节。亮度比现场略微调高，不然手机屏幕显示不出来。</div>
+
+<article class="t" id="moon"><h3><svg class="sym mo"><use href="#s-mo"/></svg>月亮</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>上弦前后三晚。满月反而最平淡</dd><dt>目镜</dt><dd>23 mm 看全貌，10 mm 沿明暗线走</dd><dt>难度</dt><dd>最容易，第一晚就看它</dd><dt>条件</dt><dd>城里完全可以</dd></dl>
+<div><div class="eyes">
+<figure><span class="e"><img loading="lazy" src="img/moon23.jpg" width="480" height="480" alt="40 倍视场里的上弦月"></span><figcaption><b>23 mm，40 倍</b><br>整个视场</figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/moon10.jpg" width="480" height="480" alt="91 倍视场里的上弦月，几乎顶满视场，明暗线上有环形山"></span><figcaption><b>10 mm，91 倍</b><br>整个月面刚好顶满视场</figcaption></figure>
+</div>
+<h4>观测步骤</h4><ol><li>40 倍看整个月面，认出几片月海。</li><li>找到明暗交界线。那里太阳刚升起，影子最长，立体感最强。</li><li>换 91 倍，沿着明暗线从北到南慢慢走一遍。</li><li>停在一个环形山上看半小时，影子的变化肉眼可见。</li></ol>
+<p>画面锐利、明亮，细节多到看不完。太亮刺眼就拧上盒子里的月亮滤镜。</p></div></div>
+<h4>按月龄看：91 倍下明暗线附近的样子</h4>
+<div class="rows">
+<figure><span class="e"><img loading="lazy" src="img/moon03.jpg" width="420" height="420" alt="月龄 4 天，危海和丰富海"></span><figcaption><b>4 天：危海、朗格伦</b><span class="d">右上的深色椭圆是危海，下面那片长的是丰富海。现场还能看到暗面泛着微光，那是地球反照，图里没画。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/moon05.jpg" width="420" height="420" alt="月龄 5 到 6 天，狄奥菲勒斯三连坑和酒海"></span><figcaption><b>5–6 天：狄奥菲勒斯</b><span class="d">三个大坑连成串，旁边深色圆形是酒海。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/moon08.jpg" width="420" height="420" alt="月龄 8 天，托勒密、阿方索、阿尔扎赫三连坑"></span><figcaption><b>8 天：托勒密三连坑</b><span class="d">从上到下依次变小。左下方那道短直线是直壁，像用尺子画的。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/moon08n.jpg" width="420" height="420" alt="月龄 8 天，柏拉图和阿尔卑斯山脉"></span><figcaption><b>8 天：柏拉图、阿尔卑斯谷</b><span class="d">左上的椭圆坑底又黑又平，是柏拉图。右边一道细缝切开山脉。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/moon09.jpg" width="420" height="420" alt="月龄 9 天，哥白尼环形山"></span><figcaption><b>9 天：哥白尼</b><span class="d">中央那个深坑，一半装着影子，坑底立着中央峰。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/moon09s.jpg" width="420" height="420" alt="月龄 9 天，克拉维斯和第谷"></span><figcaption><b>9 天：第谷、克拉维斯</b><span class="d">下方的大坑是克拉维斯，里面有一串由大到小的坑。上方带中央峰的是第谷。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/moon10d.jpg" width="420" height="420" alt="月龄 10 天，虹湾和侏罗山脉"></span><figcaption><b>10 天：虹湾</b><span class="d">弧形山脉先亮起来，像伸进黑暗的金色把手。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/moon12.jpg" width="420" height="420" alt="月龄 11 到 12 天，伽桑狄和风暴洋"></span><figcaption><b>11–12 天：伽桑狄、阿里斯塔克斯</b><span class="d">下方那个圆环是伽桑狄。大片深色是风暴洋。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/moonfull.jpg" width="480" height="480" alt="满月，没有影子，第谷和哥白尼的辐射纹明显"></span><figcaption><b>满月：辐射纹</b><span class="d">影子全没了，坑都看不见，只剩月海和第谷、哥白尼的亮纹。</span></figcaption></figure>
+</div>
+<div class="two" style="margin-top:1em">
+<figure class="fig" style="max-width:26rem"><svg viewBox="40 10 320 322" role="img" aria-label="月面图，标出十四个地形和不同月龄的明暗线位置">
+<circle cx="200" cy="170" r="150" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.5"/>
+<g style="fill:var(--muted);opacity:.38"><ellipse cx="166" cy="89" rx="42" ry="36"/><ellipse cx="240" cy="100" rx="25" ry="23"/><ellipse cx="275" cy="148" rx="31" ry="23"/><ellipse cx="323" cy="126" rx="11" ry="18"/><ellipse cx="316" cy="188" rx="16" ry="26"/><ellipse cx="284" cy="209" rx="12" ry="13"/><path d="M118 82Q66 110 64 160Q72 212 104 214Q130 190 122 150Q140 122 118 82Z"/><ellipse cx="115" cy="233" rx="14" ry="15"/><ellipse cx="160" cy="222" rx="27" ry="21"/></g>
+<g style="fill:none;stroke:var(--warn);stroke-width:1.6;stroke-dasharray:5 4"><path d="M200 20A66 150 0 0 1 200 320"/><path d="M200 20A26 150 0 0 0 200 320"/><path d="M200 20A84 150 0 0 0 200 320"/><path d="M200 20A129 150 0 0 0 200 320"/></g>
+<g style="fill:var(--accent)"><circle cx="329" cy="193" r="8"/><circle cx="265" cy="200" r="8"/><circle cx="264" cy="87" r="8"/><circle cx="208" cy="58" r="8"/><circle cx="199" cy="121" r="8"/><circle cx="197" cy="203" r="8"/><circle cx="179" cy="229" r="8"/><circle cx="184" cy="50" r="8"/><circle cx="178" cy="273" r="8"/><circle cx="180" cy="298" r="8"/><circle cx="149" cy="145" r="8"/><circle cx="144" cy="66" r="8"/><circle cx="106" cy="213" r="8"/><circle cx="96" cy="108" r="8"/></g>
+<g style="fill:var(--paper);font-size:10.5px;font-weight:700;text-anchor:middle"><text x="329" y="197" style="fill:inherit;font-size:inherit">1</text><text x="265" y="204" style="fill:inherit;font-size:inherit">2</text><text x="264" y="91" style="fill:inherit;font-size:inherit">3</text><text x="208" y="62" style="fill:inherit;font-size:inherit">4</text><text x="199" y="125" style="fill:inherit;font-size:inherit">5</text><text x="197" y="207" style="fill:inherit;font-size:inherit">6</text><text x="179" y="233" style="fill:inherit;font-size:inherit">7</text><text x="184" y="54" style="fill:inherit;font-size:inherit">8</text><text x="178" y="277" style="fill:inherit;font-size:inherit">9</text><text x="180" y="302" style="fill:inherit;font-size:inherit">10</text><text x="149" y="149" style="fill:inherit;font-size:inherit">11</text><text x="144" y="70" style="fill:inherit;font-size:inherit">12</text><text x="106" y="217" style="fill:inherit;font-size:inherit">13</text><text x="96" y="112" style="fill:inherit;font-size:inherit">14</text></g>
+</svg><figcaption>位置图：上北，右侧先被照亮，和目镜里一致。红虚线从右到左是月龄 5、8、10、12 天的明暗线。</figcaption></figure>
+<ol style="columns:2;max-width:26rem;padding-left:1.8em"><li>朗格伦</li><li>狄奥菲勒斯</li><li>波希多尼</li><li>阿尔卑斯谷</li><li>亚平宁山脉</li><li>托勒密三连坑</li><li>直壁</li><li>柏拉图</li><li>第谷</li><li>克拉维斯</li><li>哥白尼</li><li>虹湾</li><li>伽桑狄</li><li>阿里斯塔克斯</li></ol>
+</div></article>
+
+<article class="t" id="jupiter"><h3><svg class="sym pl"><use href="#s-pl"/></svg>木星</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>2 月到 5 月晚上，狮子座里最亮的那颗</dd><dt>目镜</dt><dd>23 mm 看卫星，10 mm 看条纹</dd><dt>难度</dt><dd>好找，细节要练</dd><dt>条件</dt><dd>城里可以，等它升过 30°</dd></dl>
+<div><div class="eyes">
+<figure><span class="e"><img loading="lazy" src="img/jup23.jpg" width="420" height="420" alt="40 倍视场里的木星，亮点两侧排着卫星"></span><figcaption><b>40 倍</b><br>整个视场</figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/jup10.jpg" width="420" height="420" alt="91 倍视场里的木星和四颗卫星"></span><figcaption><b>91 倍</b><br>整个视场</figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/jupz.jpg" width="420" height="420" alt="木星圆面放大，两条深色带，北带上有卫星影子，南带有淡色大红斑"></span><figcaption><b>放大中央</b><br>空气很稳时的细节</figcaption></figure>
+</div>
+<h4>观测步骤</h4><ol><li>40 倍居中，先数旁边排成一线的卫星，最多四颗。</li><li>画下它们的位置，两三小时后再看，木卫一已经挪动了。</li><li>换 91 倍，盯着圆面看几分钟。先认出赤道两侧两条深色带。</li><li>用手机星图查大红斑过中央的时刻，在前后一小时内看南侧那条带。</li><li>查卫星凌木和影子凌木的时间。影子是一个墨点，图里在北侧那条带上，最值得等。</li></ol>
+<h4>实际看到的样子</h4><p>91 倍时，圆面看起来约有肉眼月亮的两倍多宽，米白色，有点扁，两条带清楚。大红斑颜色很淡，像南带上的一处凹陷，要在很稳的夜晚才看得到。</p>
+<h4>看不清时</h4><p>先怀疑没同温和大气，再怀疑镜子。木星约 10 小时转一圈，隔两小时看到的就是另一面。</p></div></div></article>
+
+<article class="t" id="saturn"><h3><svg class="sym pl"><use href="#s-pl"/></svg>土星</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>10 月到 12 月。1 月上旬 18–20 点在南到西南方也能看</dd><dt>目镜</dt><dd>23 mm 已能看出光环，10 mm 最合适</dd><dt>难度</dt><dd>容易，第一眼就会惊呼</dd><dt>条件</dt><dd>城里可以</dd></dl>
+<div><div class="eyes">
+<figure><span class="e"><img loading="lazy" src="img/sat10.jpg" width="420" height="420" alt="91 倍视场里的土星，小小的带环圆球，旁边是土卫六"></span><figcaption><b>91 倍</b><br>整个视场，旁边那点是土卫六</figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/satz.jpg" width="420" height="420" alt="土星放大，光环两端能看到卡西尼缝"></span><figcaption><b>放大中央</b><br>2027 年 10 月的光环角度</figcaption></figure>
+</div>
+<h4>观测步骤</h4><ol><li>40 倍居中，看到一个小小的带环圆球。</li><li>换 91 倍，看光环和本体之间的黑缝。</li><li>盯住光环的左右两端，找把环分成内外两圈的细黑线，这是卡西尼缝。</li><li>在附近找土卫六，8 等多，离土星几个光环宽，每天都在移动。</li></ol>
+<h4>实际看到的样子</h4><p>小而锐利，淡黄色。2025 年光环几乎侧对我们，2027 年 10 月重新张开到约 13°，比前两年好看得多。卡西尼缝只在两端时隐时现，要空气稳。</p></div></div></article>
+
+<article class="t" id="mars"><h3><svg class="sym pl"><use href="#s-pl"/></svg>火星</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>2 月 10 日到 3 月 15 日，机会只有这一个多月</dd><dt>目镜</dt><dd>10 mm 起步，6 mm 更好</dd><dt>难度</dt><dd>找着容易，看细节最难</dd><dt>条件</dt><dd>等它升到最高，大约午夜前后</dd></dl>
+<div><div class="eyes">
+<figure><span class="e"><img loading="lazy" src="img/mars10.jpg" width="420" height="420" alt="91 倍视场里的火星，一个橙色小点"></span><figcaption><b>91 倍</b><br>整个视场，真的就这么小</figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/marsz.jpg" width="420" height="420" alt="火星放大，北边有白色极冠，圆面有淡淡暗斑"></span><figcaption><b>放大中央</b><br>空气最稳时的极限</figcaption></figure>
+</div>
+<h4>观测步骤</h4><ol><li>在狮子座找一颗不闪的橙红色亮星。3 月中旬它离木星约 5°，一眼能看到两颗。</li><li>91 倍下对焦，要反复微调。</li><li>先找北边缘的小白点，那是北极冠，今年整段时间都朝向我们。</li><li>拧上红色滤镜，再找圆面上的灰暗斑块。一晚看不到就隔几天再看，朝向我们的那一面会变。</li></ol>
+<h4>实际看到的样子</h4><p>一个小橙色圆面，91 倍时比肉眼看月亮还小一圈。这次冲日离得远，只有 13.8″，是偏小的一次。能认出极冠就算成功。</p></div></div></article>
+
+<article class="t" id="inner"><h3><svg class="sym pl"><use href="#s-pl"/></svg>金星和水星</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>金星 1 月清晨。水星 2 月 3 日、5 月 28 日前后傍晚</dd><dt>目镜</dt><dd>23 mm 找，10 mm 看</dd><dt>难度</dt><dd>金星容易，水星要抢时间</dd><dt>条件</dt><dd>地平线开阔</dd></dl>
+<div><div class="eyes">
+<figure><span class="e"><img loading="lazy" src="img/ven1.jpg" width="420" height="420" alt="1 月初的金星，左侧亮的半圆"></span><figcaption><b>金星，1 月初</b><br>放大中央，25″</figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/ven3.jpg" width="420" height="420" alt="3 月中旬的金星，变小变圆"></span><figcaption><b>金星，3 月中</b><br>同比例，约 15″</figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/mer.jpg" width="420" height="420" alt="2 月初的水星，很小的半圆"></span><figcaption><b>水星，2 月初</b><br>同比例，7″</figcaption></figure>
+</div>
+<h4>观测步骤</h4><ol><li>金星：日出前 40–60 分钟看东南方最亮的那颗，天微亮时看反而不刺眼。</li><li>隔两周看一次。1 月初是半圆，3 月胖成大半圆，同时越来越小。</li><li>水星：日落 30 分钟后用寻星镜扫西方低空，找到后再上高倍。</li></ol>
+<h4>实际看到的样子</h4><p>只有相位，没有表面细节。亮边带一圈紫色是消色差物镜的正常表现。水星位置低，圆面常常抖得厉害。</p>
+<p><b>安全：</b>太阳必须完全落下之后，或还没升起之前，才能用镜子扫。</p></div></div></article>
+
+<article class="t" id="outer"><h3><svg class="sym pl"><use href="#s-pl"/></svg>天王星和海王星</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>天王星 1 月就在昴星团东南约 5°。海王星等 10–12 月</dd><dt>目镜</dt><dd>23 mm 找，10 mm 确认</dd><dt>难度</dt><dd>要会对照星图</dd><dt>条件</dt><dd>海王星最好在郊外</dd></dl>
+<div><div class="eyes">
+<figure><span class="e"><img loading="lazy" src="img/ura.jpg" width="420" height="420" alt="天王星是青绿色的极小圆面，旁边是恒星"></span><figcaption><b>天王星，正中央</b><br>放大中央，旁边是恒星</figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/nep.jpg" width="420" height="420" alt="海王星是一个淡蓝灰色的点"></span><figcaption><b>海王星，正中央</b><br>同比例，和恒星几乎一样</figcaption></figure>
+</div>
+<h4>观测步骤</h4><ol><li>用手机星图打出当晚 1.5° 范围的星点。</li><li>40 倍下逐颗对照，记下疑似的那颗。</li><li>换 91 倍。天王星会从一个点变成极小的青绿色圆面，恒星仍然是点。</li><li>海王星在这台镜子里分不出圆面。画下星图，隔几天再看，挪了位置的就是它。</li></ol>
+<h4>实际看到的样子</h4><p>一个淡青绿、一个淡蓝灰的点。乐趣在于确认。海王星是 1846 年先由计算预言位置、再用望远镜找到的，你可以把“它动了”这一步亲手重做一遍。</p></div></div></article>
+
+<article class="t" id="double"><h3><svg class="sym ds"><use href="#s-ds"/></svg>双星</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>全年，月夜和城里都行</dd><dt>目镜</dt><dd>先 23 mm，分不开再 10 mm</dd><dt>难度</dt><dd>由宽到窄，正好用来练手</dd><dt>条件</dt><dd>空气要稳，不怕光害</dd></dl>
+<div><p>长焦折射镜的强项，也是检验镜子和大气的尺子。对好焦后，亮星应当是一个小圆点，外面套一圈淡环。</p><p>下面每张图的直径都是 1′，是把中央放大后的同一比例，可以直接比较谁宽谁窄。颜色略微加重。</p></div></div>
+<div class="rows">
+<figure><span class="e"><img loading="lazy" src="img/d_alb.jpg" width="300" height="300" alt="辇道增七，橙黄亮星和蓝色伴星"></span><figcaption><b>辇道增七（天鹅座 β）</b><br>夏秋｜3.2 和 4.7 等｜约 35″｜40 倍<span class="d">金黄配蓝，公认最漂亮。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/d_miz.jpg" width="300" height="300" alt="开阳，两颗白星"></span><figcaption><b>开阳（大熊座 ζ）</b><br>春夏｜2.2 和 3.9 等｜14″｜40 倍<span class="d">勺柄第二颗。同一视场还有辅星，共三颗。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/d_cor.jpg" width="300" height="300" alt="常陈一，蓝白亮星和较暗伴星"></span><figcaption><b>常陈一（猎犬座 α）</b><br>春夏｜2.9 和 5.5 等｜19″｜40 倍<span class="d">蓝白配淡黄。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/d_pol.jpg" width="300" height="300" alt="北极星和极暗的伴星"></span><figcaption><b>北极星</b><br>全年｜2.1 和 9.1 等｜18″｜91 倍<span class="d">伴星在右下方，极暗，考验耐心。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/d_alm.jpg" width="300" height="300" alt="天大将军一，橙色亮星和蓝色伴星"></span><figcaption><b>天大将军一（仙女座 γ）</b><br>秋冬｜2.3 和 5.0 等｜约 10″｜91 倍<span class="d">橙黄配蓝，秋天的辇道增七。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/d_mes.jpg" width="300" height="300" alt="娄宿二，一对等亮白星"></span><figcaption><b>娄宿二（白羊座 γ）</b><br>秋冬｜4.5 和 4.6 等｜7.5″｜40–91 倍<span class="d">一对等亮的白星，像车灯。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/d_mon.jpg" width="300" height="300" alt="麒麟座 β，三颗星排在一起"></span><figcaption><b>麒麟座 β</b><br>冬｜4.6、5.0、5.3 等｜7″ 和 3″｜91 倍<span class="d">三合星，先分成二，再分成三。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/d_cas.jpg" width="300" height="300" alt="北河二，两颗白星靠得很近"></span><figcaption><b>北河二（双子座 α）</b><br>冬春｜1.9 和 3.0 等｜约 5″｜91 倍<span class="d">两颗亮白星几乎贴着。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/d_alg.jpg" width="300" height="300" alt="轩辕十二，两颗金黄星"></span><figcaption><b>轩辕十二（狮子座 γ）</b><br>春｜2.4 和 3.6 等｜4.6″｜91 倍<span class="d">一对金黄，今年木星和火星都在附近。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/d_eps.jpg" width="300" height="300" alt="织女二，上下两对很近的双星"></span><figcaption><b>织女二（天琴座 ε）</b><br>夏秋｜四颗 5–6 等｜每对 2.3″｜91–152 倍<span class="d">双双星。两对实际相隔 208″，图里挪近了。分成四颗说明镜子和大气都很好。</span></figcaption></figure>
+</div></article>
+
+<article class="t" id="open"><h3><svg class="sym oc"><use href="#s-oc"/></svg>疏散星团</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>冬天最多，1 月正当季</dd><dt>目镜</dt><dd>32 mm 和 23 mm</dd><dt>难度</dt><dd>容易，深空入门首选</dd><dt>条件</dt><dd>近郊就很好，城里能看亮的</dd></dl>
+<div><p>低倍、居中、慢慢晃动镜筒，暗星会一颗颗冒出来。星团的美在于和周围天空的对比，倍率高了反而散掉。</p><p>图都是整个视场。亮星按星表位置画，暗星的数量和疏密接近实际，位置是示意。</p></div></div>
+<div class="rows">
+<figure><span class="e"><img loading="lazy" src="img/m45.jpg" width="420" height="420" alt="昴星团"></span><figcaption><b>昴星团 M45</b>｜32 mm<span class="d">肉眼就是一小撮星，寻星镜直接压上去。七八颗蓝白亮星排成小勺子，带几十颗小星。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m44.jpg" width="420" height="420" alt="鬼星团"></span><figcaption><b>鬼星团 M44</b>｜32 mm<span class="d">在北河三到轩辕十四的中间，偏北河三。明亮稀疏，正好装下。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/dbl.jpg" width="420" height="420" alt="英仙双星团，两团星并排"></span><figcaption><b>英仙双星团</b>｜23 mm<span class="d">仙后座 W 和英仙座之间的朦胧亮斑。两团星并排，相距约 28′，这台镜子最出彩的星团。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m35.jpg" width="420" height="420" alt="M35"></span><figcaption><b>M35</b>｜23 mm<span class="d">双子座西边“脚尖”的星，往西北约 2°。一片细碎星点，和满月差不多大。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m37.jpg" width="420" height="420" alt="M37，密集的细小星点"></span><figcaption><b>M37</b>｜23 mm<span class="d">御夫座五边形东南外侧。三个里最密，像撒了一把盐。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m36.jpg" width="420" height="420" alt="M36，小而稀疏"></span><figcaption><b>M36</b>｜23 mm<span class="d">从 M37 往西北约 4°。小而松散，十几颗稍亮的星。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m38.jpg" width="420" height="420" alt="M38"></span><figcaption><b>M38</b>｜23 mm<span class="d">再往西北约 2°。比 M36 大而暗，三个连着看最有意思。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m11.jpg" width="420" height="420" alt="野鸭星团，密集小星加朦胧底光"></span><figcaption><b>野鸭星团 M11</b>｜10 mm<span class="d">天鹰座尾部的星往西南约 4°。40 倍是带颗粒的雾斑，91 倍散成密集小星。</span></figcaption></figure>
+</div></article>
+
+<article class="t" id="m42"><h3><svg class="sym nb"><use href="#s-nb"/></svg>猎户座大星云 M42</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>12 月到 3 月，正南方</dd><dt>目镜</dt><dd>23 mm 看星云，10 mm 看中央四星</dd><dt>难度</dt><dd>最容易的星云</dd><dt>条件</dt><dd>城里能看到核心，郊外好很多</dd></dl>
+<div><div class="eyes">
+<figure><span class="e"><img loading="lazy" src="img/m42.jpg" width="480" height="480" alt="40 倍视场里的猎户座大星云，明亮核心和两侧张开的翅膀"></span><figcaption><b>40 倍</b><br>整个视场，郊外暗夜</figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m42z.jpg" width="420" height="420" alt="星云中央的猎户四边形和鱼嘴暗区"></span><figcaption><b>91 倍，放大中央</b><br>四边形和左上的“鱼嘴”</figcaption></figure>
+</div>
+<h4>观测步骤</h4><ol><li>找到腰带三星，往下看“佩剑”，中间那颗发虚的就是它，寻星镜里已经能看出雾气。</li><li>40 倍居中，暗适应后用侧视，看两侧伸开的翅膀。</li><li>看中央的猎户四边形，四颗小星挤成一个梯形，40 倍就能看出来。</li><li>换 91 倍，看四边形旁边切进来的一块暗区，像鱼嘴。</li><li>往南移半度，看猎户座 ι，它自己也是一组聚星。</li></ol>
+<h4>实际看到的样子</h4><p>灰白略带青绿的扇形薄雾，围着四颗钻石一样的星。红紫色只在照片里有。月亮亮的时候翅膀会消失大半，城里基本只剩核心。</p></div></div></article>
+
+<article class="t" id="neb"><h3><svg class="sym nb"><use href="#s-nb"/></svg>其他星云</h3>
+<div class="rows">
+<figure><span class="e"><img loading="lazy" src="img/m57.jpg" width="420" height="420" alt="91 倍视场里的环状星云，很小的灰色圆斑"></span><figcaption><b>环状星云 M57</b>｜夏秋｜91 倍，整个视场<span class="d">织女星下方平行四边形的底边有两颗星，M57 在它们之间，略靠西边那颗。40 倍像一颗没对上焦的星。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m57z.jpg" width="420" height="420" alt="环状星云放大，中间略暗的椭圆"></span><figcaption><b>M57，放大中央</b><span class="d">要侧视才隐约看出中间发暗。看成一个实心的灰斑也正常。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m27.jpg" width="420" height="420" alt="哑铃星云，一小块灰色光斑"></span><figcaption><b>哑铃星云 M27</b>｜夏秋｜40 倍，整个视场<span class="d">天箭座箭头那颗星往北约 3°。一小块两头宽的灰色光斑，比 M57 大得多，要暗夜。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m8.jpg" width="420" height="420" alt="礁湖星云，薄雾里有一小群星，中间一道暗带"></span><figcaption><b>礁湖星云 M8</b>｜7–8 月｜40 倍，整个视场<span class="d">人马座茶壶的壶嘴往上。薄雾裹着一小群星，中间有一道暗带。在上海最高约 34°，挑正南无遮挡的地方看。</span></figcaption></figure>
+</div></article>
+
+<article class="t" id="glob"><h3><svg class="sym gc"><use href="#s-gc"/></svg>球状星团</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>5 月到 9 月</dd><dt>目镜</dt><dd>23 mm 找，10 mm 看</dd><dt>难度</dt><dd>中等</dd><dt>条件</dt><dd>近郊以外，无月</dd></dl>
+<div><p>90 mm 口径分不开核心里的星。目标定成“看出颗粒感”就对了：91 倍、侧视、等稳的瞬间，边缘会像撒了糖粒。</p><p>图都是 91 倍的整个视场，按郊外暗夜画。城里只剩中间一团。</p></div></div>
+<div class="rows">
+<figure><span class="e"><img loading="lazy" src="img/m13.jpg" width="420" height="420" alt="M13，明亮的圆形光斑，边缘有颗粒"></span><figcaption><b>M13</b>｜5.8 等<span class="d">武仙座四边形的西边，从北边那颗往南三分之一处。北天最有名的一个，7 月晚上在头顶。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m3.jpg" width="420" height="420" alt="M3，核心很亮"></span><figcaption><b>M3</b>｜6.2 等<span class="d">大角星和常陈一连线的中点附近。春末最高，核心很亮。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m5.jpg" width="420" height="420" alt="M5"></span><figcaption><b>M5</b>｜5.6 等<span class="d">巨蛇座 5 号星旁边约 0.4°。比 M13 还亮一点，常被忽略。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m22.jpg" width="420" height="420" alt="M22，又大又松，颗粒明显"></span><figcaption><b>M22</b>｜5.1 等<span class="d">人马座茶壶的壶盖顶往东北约 2.4°。又大又松，最容易看出颗粒。在上海最高约 35°，8 月晚上 9 点前后正好在南边。</span></figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m15.jpg" width="420" height="420" alt="M15，核心极亮极小"></span><figcaption><b>M15</b>｜6.2 等<span class="d">飞马座的“鼻子”危宿三往西北约 4°。秋天看，核心像一颗虚掉的星。</span></figcaption></figure>
+</div></article>
+
+<article class="t" id="gal"><h3><svg class="sym gx"><use href="#s-gx"/></svg>星系</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>M31 在 10–1 月，M81 和 M82 在 2–5 月</dd><dt>目镜</dt><dd>32 mm 和 23 mm</dd><dt>难度</dt><dd>最难，最依赖暗夜</dd><dt>条件</dt><dd>郊外、无月、充分暗适应</dd></dl>
+<div><div class="eyes">
+<figure><span class="e"><img loading="lazy" src="img/m31.jpg" width="420" height="420" alt="仙女座星系，明亮核心向两侧淡出，下方是伴星系 M32"></span><figcaption><b>M31，28 倍</b><br>整个视场，下方小点是 M32</figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/m81.jpg" width="420" height="420" alt="M81 和 M82 在同一视场，一个椭圆一个细长"></span><figcaption><b>M82（上）和 M81（下）</b><br>40 倍，整个视场</figcaption></figure>
+</div>
+<h4>仙女座星系 M31</h4><ol><li>从奎宿九往西北跳两颗越来越暗的星，第二颗旁边约 1.3° 就是它。</li><li>28 倍看到一个明亮的椭圆核心，向两侧淡出。</li><li>在核心南边找一颗发虚的“星”，那是伴星系 M32。</li></ol><p>它全长约 3°，比 32 mm 的视场还长，所以你看到的只是中间一段。旋臂在这台镜子里看不到。城里通常只剩核心一小团。</p>
+<h4>M81 和 M82</h4><ol><li>从北斗勺底的天玑连到勺口的天枢，再往前延长同样的距离。</li><li>40 倍下两个同时在视场里，相距约 37′。</li></ol><p>M81 是椭圆光斑，M82 是一根细长的光条。一个正着、一个侧着，形状差别一眼可见。</p></div></div></article>
+
+<article class="t" id="sun"><h3><svg class="sym su"><use href="#s-su"/></svg>太阳（必须另买前置滤镜）</h3><div class="g">
+<dl><dt>最佳时机</dt><dd>上午，地面还没晒热</dd><dt>目镜</dt><dd>23 mm 看全貌，10 mm 看黑子</dd><dt>难度</dt><dd>容易，准备工作不能省</dd><dt>条件</dt><dd>套在镜筒外的全口径滤镜</dd></dl>
+<div><div class="eyes">
+<figure><span class="e"><img loading="lazy" src="img/sun23.jpg" width="420" height="420" alt="40 倍视场里的太阳，圆面上有几处小黑子"></span><figcaption><b>40 倍</b><br>整个视场</figcaption></figure>
+<figure><span class="e"><img loading="lazy" src="img/sunz.jpg" width="420" height="420" alt="一组黑子，深色本影外围着灰色半影"></span><figcaption><b>91 倍，放大一组黑子</b><br>黑子位置是示意</figcaption></figure>
+</div>
+<h4>观测步骤</h4><ol><li>每次先对着光检查滤镜有没有针孔和划痕，有就扔掉。</li><li>装在镜筒最前端，用胶带再固定一道，防风吹掉。</li><li>寻星镜盖上盖子或拆掉。</li><li>不要用眼睛瞄。看镜筒在地上的影子，影子缩成最小的圆就对准了。</li><li>40 倍看黑子的位置，连看几天，能看出太阳在自转。</li></ol>
+<p>颜色取决于滤镜，有的偏黄，有的是白色。日食眼镜不能代替滤镜，戴着它看没装滤镜的望远镜同样会失明。有孩子在旁边时，镜子一刻都不能离人。</p></div></div></article>
+</section>
+
+<section id="plan">
+<h2>前四次观测：2027 年 1 月到 3 月</h2>
+<div class="scroll"><table><thead><tr><th>次序</th><th>时间</th><th>做什么</th><th>达成标准</th></tr></thead><tbody>
+<tr><th>第 1 次</th><td>任意白天</td><td>配平、校准寻星镜、熟悉两个锁、两个微动和离合</td><td>十字丝指哪，23 mm 里就有哪</td></tr>
+<tr><th>第 2 次</th><td>1 月 2 日到 11 日晚，几乎没有月亮</td><td>18 点半先看土星，20 点后看 M42、昴星团、M35、天王星</td><td>看清猎户四边形的四颗星</td></tr>
+<tr><th>第 3 次</th><td>1 月 13 日到 17 日晚</td><td>对极轴、开电跟，沿月亮的明暗线走一遍</td><td>91 倍下同一个环形山停住 10 分钟</td></tr>
+<tr><th>第 4 次</th><td>2 月 11 日到 3 月 15 日</td><td>先木星后火星，顺路看轩辕十二</td><td>木星两条带，火星一个极冠</td></tr>
+</tbody></table></div>
+<h3>记录格式</h3>
+<p class="lead">每个目标记一行就够。两个月后回头看，能分清是天气、器材还是眼力在进步。</p>
+<div class="f">日期和时间 ｜ 地点 ｜ 视宁 1–5 ｜ 透明 1–5 ｜ 目标 ｜ 目镜 ｜ 看到了什么 ｜ 没看到什么</div>
+</section>
+
+<section id="upgrade">
+<h2>配件：先别急着买</h2>
+<p class="lead">原配三支目镜已经覆盖低、中、高倍，比多数入门镜齐全。真要加，按这个顺序。</p>
+<div class="scroll"><table><thead><tr><th>次序</th><th>什么</th><th>解决什么</th></tr></thead><tbody>
+<tr><th>0</th><td>不花钱：腿缩短、置物盘压重物</td><td>抖动。这是这类赤道仪最大的短板</td></tr>
+<tr><th>1</th><td>1.25 英寸 90° 普通天顶镜</td><td>看头顶的目标不用仰脖子，也去掉亮星上的细光。代价是画面左右相反</td></tr>
+<tr><th>2</th><td>6 mm 目镜</td><td>152 倍，接近实用上限，看行星和近双星</td></tr>
+<tr><th>3</th><td>前置太阳滤镜</td><td>白天也能观测。只买套在镜筒外的全口径款</td></tr>
+<tr><th>别用</th><td>商家附送的 5 倍增倍镜</td><td>配 10 mm 是 455 倍，远超有效倍率，只会更大更糊更暗</td></tr>
+</tbody></table></div>
+<p class="lead">拍照的话，手机支架加 23 mm 目镜拍月亮效果就很好。深空长曝光不适合这台赤道仪。</p>
+</section>
+
+<section id="src" style="padding-bottom:5em">
+<h2>把握程度与来源</h2>
+<div class="scroll"><table><thead><tr><th>内容</th><th>把握</th><th>依据</th></tr></thead><tbody>
+<tr><th>90DX 参数和配件</th><td>中高</td><td>中关村在线参数页和牧夫天文网的新品帖互相吻合。没找到星特朗官网的页面，以你箱子里的为准</td></tr>
+<tr><th>赤经微动行程、单向顶丝</th><td>中</td><td>只来自一篇玩家测评</td></tr>
+<tr><th>电跟的开关和旋钮</th><td>中</td><td>按同类 EQ2 单轴电跟的通用做法写，没看到 90DX 的说明书原文</td></tr>
+<tr><th>装配、配平、对极轴</th><td>高</td><td>EQ2 赤道仪说明书和星特朗同级赤道仪说明书</td></tr>
+<tr><th>2027 年高度和日期</th><td>高</td><td>用天文历表程序按上海的位置计算。木星、火星、土星冲日日期和公开资料一致</td></tr>
+<tr><th>10 mm 目镜的视场</th><td>中低</td><td>没找到标称视场角，按 45° 左右估成 0.5°，所以给了自测方法</td></tr>
+<tr><th>目镜里的模拟图</th><td>中</td><td>大小、角度、双星间距按数据算。亮度、颗粒感和行星纹理是参照同口径观测记录画的，会随天气、光害和经验变化</td></tr>
+</tbody></table></div>
+<p class="lead tag">模拟图细节：月海和主要环形山按月面坐标放置，小坑随机生成。疏散星团的亮星来自依巴谷星表，暗星位置随机。木星条纹、火星暗斑和太阳黑子不对应某个具体时刻。</p>
+<ul style="font-size:.92rem;padding-left:1.2em">
+<li><a href="https://detail.zol.com.cn/1400/1399946/param.shtml">中关村在线：星特朗 90DX 参数</a></li>
+<li><a href="https://bbs.imufu.cn/forum.php?mod=viewthread&amp;tid=364370">牧夫天文网：90DX 新品参数帖</a></li>
+<li><a href="https://bbs.imufu.cn/thread-372926-1-1.html">牧夫天文网：90DX 玩家测评</a></li>
+<li><a href="https://www.firstlightoptics.com/user/manuals/sky-watcher-eq1-eq2-mount-instructions.pdf">EQ1、EQ2 赤道仪说明书（PDF，英文）</a></li>
+<li><a href="https://www.adorama.com/col/productManuals/CNAM90EQ.pdf">星特朗 90EQ 说明书（PDF，英文）</a>，同级赤道仪的操作参考</li>
+<li><a href="https://telescopicwatch.com/celestron-astromaster-90eq-refractor-review/">TelescopicWatch：同口径 90EQ 评测</a></li>
+<li><a href="https://www.cambridge.org/turnleft/pages/the_planets/jupiter_and_saturn_2027">Turn Left at Orion：2027 年木星和土星</a></li>
+<li><a href="https://www.cambridge.org/turnleft/downloads/TLAO_Multiple_Stars_Table.txt">Turn Left at Orion：聚星表</a></li>
+<li><a href="https://alpo-astronomy.org/jbeish/2027_MARS.htm">ALPO：2026–2027 火星观测季</a></li>
+<li><a href="https://skyandtelescope.org/stargazing-and-observing/a-month-of-moonwatching/">Sky &amp; Telescope：一个月的月面观测</a></li>
+<li><a href="https://skyandtelescope.org/stargazing-and-observing/jupiter-an-observing-guide/">Sky &amp; Telescope：木星观测指南</a></li>
+<li><a href="https://www.weasner.com/etx/buyer-newuser-tips/night.html">90 mm 口径的实际观测记录</a></li>
+<li><a href="https://astropixels.com/messier/messiercat.html">梅西耶天体表</a></li>
+<li><a href="https://eclipse.aas.org/eye-safety/optics-filters">美国天文学会：望远镜太阳滤镜安全</a></li>
+</ul>
+</section>
+
+<style>
+#red{position:fixed;right:20px;bottom:20px;opacity:0;width:1px;height:1px}
+#red+label{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:5;background:#1a0503;color:#f06a58;border:1px solid #7a2014;border-radius:999px;padding:9px 16px;font-size:.9rem;line-height:1.3;cursor:pointer}
+#red:checked+label{background:#000;color:#dd4332}
+@media print{#red+label{display:none}}
+</style>
+<input type="checkbox" id="red"><label for="red">红光夜视</label>
+</body>
+</html>

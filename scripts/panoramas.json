@@ -17,6 +17,31 @@
   ],
   "pages": [
     {
+      "slug": "celestron-90dx-guide",
+      "title": "星特朗 90DX 观测手册",
+      "subtitle": "一台 90 mm 折射镜，在上海能看到什么？",
+      "description": "从部件、光路和赤道仪讲到对极轴、电动跟踪，再按月查 2027 年上海夜空里 20 个目标的高度。月亮、行星、双星、星团和星云都配有按口径与视场计算的目镜模拟图。",
+      "category": "数学与科学",
+      "tags": [
+        "星特朗 90DX",
+        "天文望远镜",
+        "折射望远镜",
+        "EQ2 赤道仪",
+        "对极轴",
+        "目镜模拟图",
+        "月面观测",
+        "行星观测",
+        "双星",
+        "深空天体",
+        "上海夜空",
+        "2027 年天象"
+      ],
+      "source": "src/panoramas/celestron-90dx-guide.html",
+      "updatedAt": "2027-01-01",
+      "updateSummary": "新上线。15 个部件图解、20 个目标的逐月高度表、2027 年行星关键日期，以及 56 张目镜模拟图。",
+      "sourceSha256": "0f0cd3fc7c2731f0226b330b7b54a9dd69f428d5247f27dd4fefbfbfb7ec49c6"
+    },
+    {
       "slug": "us-china-leadership-teams",
       "title": "美中最高领导人班底对比",
       "subtitle": "美国总统和中国主席，身边各有一套怎样的班底？",

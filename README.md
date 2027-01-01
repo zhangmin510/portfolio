@@ -12,7 +12,7 @@
 - [三条学习路线](https://zhangmin.name/#paths)提供练习清单和深度链接。学习进度与专题收藏保存在浏览器本地，分享链接不带这些数据
 - [年岁有词](https://zhangmin.name/keyword-film/)支持按六个有记录的年份定位，不自动播放
 - 首页直接提供十三个网站入口，`sites` / `websites` 命令可查看介绍，`cd sites` 可按目录浏览
-- `panoramas` 命令与全景图入口，连接 51 张独立目录发布的交互图谱
+- `panoramas` 命令与全景图入口，连接 52 张独立目录发布的交互图谱
 - 评测探索局：12 关游戏式知识地图、24 道情境挑战、4 个实验与全书阅读，进度本地保存
 - 全景图目录支持主题筛选、关键词搜索与手机浏览，可切换[更新摘要](https://zhangmin.name/panoramas/?view=updates)查看每张图最近补充的内容。详见[本轮资料与统计期](docs/panoramas-2027-01-01.md)
 - 真实表单驱动的命令行交互，兼容键盘、触屏与屏幕阅读器
@@ -75,6 +75,7 @@ Ctrl+L 清屏，Ctrl+A / E 移动到行首 / 行尾。页面内容以终端输�
 
 | 全景图 | 目录链接 |
 | --- | --- |
+| 星特朗 90DX 观测手册 | [celestron-90dx-guide/](https://zhangmin.name/panoramas/celestron-90dx-guide/) |
 | 美中最高领导人班底对比 | [us-china-leadership-teams/](https://zhangmin.name/panoramas/us-china-leadership-teams/) |
 | 新兴编程语言全景图 | [emerging-languages/](https://zhangmin.name/panoramas/emerging-languages/) |
 | AI 使用痛点与解决方案全景图 | [ai-pain-points/](https://zhangmin.name/panoramas/ai-pain-points/) |

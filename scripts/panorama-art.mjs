@@ -2,6 +2,14 @@
 // Pages with an original photograph/illustration keep the cover in their source.
 const cards = [
   [
+    'celestron-90dx-guide',
+    '目镜里的土星，',
+    '到底有多大？',
+    '按口径和视场算出 56 张模拟图。',
+    '找目标 看大小 逐月查',
+    'telescope',
+  ],
+  [
     'us-china-leadership-teams',
     '两位领导人，',
     '身边都有谁？',
@@ -388,6 +396,8 @@ const cards = [
 ]
 
 const icons = {
+  telescope:
+    'M12 52L66 20L76 37L22 69ZM66 20L80 12L92 32L76 37M8 55L14 51L23 67L17 70ZM48 54V66M48 66L30 92M48 66L66 92M48 66V90',
   languages:
     'M2 57L50 81L98 57M2 71L50 95L98 71M2 43L50 67L98 43L50 19ZM39 37L28 43L39 49M61 37L72 43L61 49M54 34L46 52',
   context:

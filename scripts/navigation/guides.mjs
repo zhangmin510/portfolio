@@ -1,5 +1,10 @@
 // Two actions per topic and one hand-picked continuation, independent of publication order.
 export const guides = {
+  'celestron-90dx-guide': [
+    '先看开头三张图，比一比月亮、木星和昴星团在目镜里各占多大。',
+    '查当月的高度表，挑一个 30° 以上的目标，按步骤找到它，再和模拟图对照。',
+    'riemann-hypothesis',
+  ],
   'us-china-leadership-teams': [
     '先看开头的对齐说明，弄清为什么要拿总书记、国家主席、军委主席三个职务合起来和美国总统比。',
     '在四圈人里各挑一个美国和中国的岗位，对照谁任命、管什么，再看中国条目标的是官方、研究、媒体还是推断。',
