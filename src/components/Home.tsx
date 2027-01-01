@@ -67,6 +67,12 @@ const works = [
 
 const selections = [
   {
+    slug: 'celestron-90dx-guide',
+    date: '2027-01-01',
+    title: '一台 90 mm 望远镜，在上海能看到什么？',
+    summary: '按月查 20 个目标的高度，再用模拟图看看它们在目镜里有多大。',
+  },
+  {
     slug: 'us-china-leadership-teams',
     date: '2027-01-01',
     title: '美中最高领导人，身边各有一套怎样的班底？',
