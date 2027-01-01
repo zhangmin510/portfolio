@@ -171,8 +171,9 @@ export function entryPage(r, en = false) {
   const volume = sized[0]?.volume
   const license = r.paths.find((path) => path.license)?.license
   const kindName = tr(kind[recordKind(r)])
+  const kindWord = { suite: t('评测套件', 'suite'), index: t('评测指数', 'index') }[r.type] ?? t('评测基准', 'benchmark')
   const title = [
-    en ? `${r.name}: ` : `${r.name}：`,
+    `${r.name} ${kindWord}${t('：', ': ')}`,
     join([
       volume ? t('题量', 'size') : t('评分方法', 'scoring'),
       license ? t('数据许可', 'data license') : t('使用条件', 'requirements'),
@@ -180,7 +181,7 @@ export function entryPage(r, en = false) {
     ]),
     ' · Benchmark Explorer',
   ].join('')
-  const description = clip([tr(r.desc), tr(r.io), tr(r.metric)].join(en ? ' ' : ''), en ? 165 : 110)
+  const description = clip([tr(r.desc), tr(r.io), tr(r.metric)].map((text) => (/[。.！!？?]$/.test(text) ? text : text + t('。', '.'))).join(t('', ' ')), en ? 165 : 110)
   const domain = r.domains[0]
   const paths = r.paths.map((path) => `<h3>${h(tr(path.scope))}</h3>
 <dl>${[
