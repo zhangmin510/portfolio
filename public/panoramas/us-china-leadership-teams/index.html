@@ -29,6 +29,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161e;--ink:#e6eaf0;--dim:#9da8b8;--line:#2e3846;--us:#8fbaf3;--cn:#f29a8f;--ust:#18273c;--cnt:#351f1f;--card:#18202b}}
 :root[data-theme="dark"]{--bg:#11161e;--ink:#e6eaf0;--dim:#9da8b8;--line:#2e3846;--us:#8fbaf3;--cn:#f29a8f;--ust:#18273c;--cnt:#351f1f;--card:#18202b}
 *{box-sizing:border-box}
+a{color:var(--us)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-wrap:anywhere}
 h1,h2{font-family:"Songti SC","Noto Serif SC","SimSun",serif;text-wrap:balance;line-height:1.3}
 </style>
@@ -106,7 +107,7 @@ body:has(>.portfolio-navigation[data-placement="page"]) .topbar,body:has(>.portf
 <div style="background:var(--ust);padding:18px;border-radius:10px"><div style="color:var(--us);font-weight:700">美国：总统一人负责</div><div style="margin-top:6px">特朗普。核心管家是白宫幕僚长斯蒂芬·米勒，2026 年 11 月 9 日接任。</div></div>
 <div style="background:var(--cnt);padding:18px;border-radius:10px"><div style="color:var(--cn);font-weight:700">中国：三个职务合在一人身上</div><div style="margin-top:6px">习近平。核心管家是中央办公厅主任蔡奇，2023 年 3 月起任职。</div></div>
 </div>
-<p style="color:var(--dim);font-size:14px;margin:18px 0 0">人员信息核对到 2027 年 1 月 1 日。两边公开程度相差很大，所以中国部分的关键条目标了依据：<b>官方</b>是官方文件或通稿，<b>研究</b>是学术著作，<b>媒体</b>是新闻报道，<b>推断</b>是媒体从画面、座次等线索推出来的。</p>
+<p style="color:var(--dim);font-size:14px;margin:18px 0 0">人员信息核对到 2027 年 1 月 1 日。两边公开程度相差很大，所以中国部分的关键条目标了依据：<b>官方</b>是官方文件或通稿，<b>美方官方</b>是白宫公布的名单，<b>研究</b>是学术著作，<b>媒体</b>是新闻报道。</p>
 </div>
 </header>
 
@@ -156,7 +157,7 @@ h3{font-size:17px;margin:26px 0 8px}
 </style>
 <section>
 <h2>四圈人：从贴身到执行</h2>
-<p class="lead">按离领导人的远近分成四圈，同一圈里左右对照。这种分法是我为了方便比较做的，不是官方划分。</p>
+<p class="lead">按离领导人的远近分成四圈，同一圈里左右对照。这种分法只为方便比较，不是官方划分。</p>
 <div class="ring"><div><h3>第一圈：贴身</h3><p class="n">秘书、随从、警卫</p></div>
 <div class="pair">
 <div class="u"><ul class="who">
@@ -166,7 +167,6 @@ h3{font-size:17px;margin:26px 0 8px}
 <li><b>特勤局</b>隶属国土安全部，不归幕僚长管</li></ul></div>
 <div class="c"><ul class="who">
 <li><b>吕录华</b>白宫 2026 年 9 月国宴名单上写的是“主席秘书” <span class="t">美方官方</span></li>
-<li><b>韩世明</b>国家主席办公室主任，依据是 2024 年外事活动桌牌 <span class="t">推断</span></li>
 <li><b>周洪许</b>中央警卫局局长，兼中办副主任，同一份国宴名单写明 <span class="t">美方官方</span></li></ul></div>
 </div></div>
 <div class="ring"><div><h3>第二圈：中枢</h3><p class="n">管人、管文件、管日程</p></div>
@@ -193,7 +193,7 @@ h3{font-size:17px;margin:26px 0 8px}
 <li><b>中央外事工作委员会办公室</b>主任王毅，兼外交部部长 <span class="t">官方</span></li>
 <li><b>中央财经委员会办公室</b>主任何立峰（2023 年起见于报道），兼国务院副总理；韩文秀分管日常 <span class="t">媒体</span></li>
 <li><b>中央政策研究室</b>主任唐方裕，2026 年 1 月接任 <span class="t">官方</span></li>
-<li><b>中央国家安全委员会办公室</b>我没查到现任主任的官方公开信息</li></ul></div>
+<li><b>中央国家安全委员会办公室</b>没有查到现任主任的官方公开信息</li></ul></div>
 </div></div>
 <div class="ring"><div><h3>第四圈：执行与发声</h3><p class="n">落实决定，对外说明</p></div>
 <div class="pair">
@@ -303,7 +303,7 @@ tbody th{white-space:nowrap;font-weight:600}
 <h2>规模和钱：一边能查，一边不公开</h2>
 <div class="num">
 <div><b>411 人</b><span>白宫办公厅 2026 年 7 月名册，平均年薪 11.55 万美元</span></div>
-<div><b>约 1,900 人</b><span>总统行政办公室 2026 财年预算编制，由我把各单位相加</span></div>
+<div><b>约 1,900 人</b><span>总统行政办公室 2026 财年预算编制，由各单位编制相加得出</span></div>
 <div><b>55 人</b><span>NSC 与国土安全委员会预算编制，另有各部借调人员</span></div>
 <div><b>8,252 人</b><span>特勤局全员，2026 年 2 月，含非保卫岗位</span></div>
 </div>
@@ -331,16 +331,16 @@ tbody th{white-space:nowrap;font-weight:600}
 <h2>读的时候请留意</h2>
 <ul style="padding-left:1.2em;max-width:44em">
 <li><b>白宫正在大换人：</b>11 月中期选举后，幕僚长、通讯主任、新闻秘书和政治主任都在更替，名单几周内可能又变。</li>
-<li><b>中国的秘书班底最不确定：</b>吕录华的头衔来自白宫公布的名单，韩世明的职务是媒体根据桌牌推断的，中方都没有公布。</li>
+<li><b>中国的秘书班底最不确定：</b>吕录华的头衔来自白宫公布的名单，中方没有公布。国家主席办公室负责人没有查到官方公开信息，所以没有列出。</li>
 <li><b>流程图是标准路径：</b>两边的实际运作都会因领导人的习惯走样。</li>
 </ul>
-<h3>主要依据</h3>
+<h3>资料来源</h3>
 <ul style="padding-left:1.2em;font-size:15px;color:var(--dim)">
-<li>中国官方：宪法；《中国共产党中央委员会工作条例》（2020）；《中国共产党工作机关条例》（2025 年修订）；《党政机关公文处理工作条例》；新华社、外交部、人民网 2026 年通稿和简历</li>
-<li>美国官方：白宫国宴宾客名单（2026 年 9 月，加州大学圣巴巴拉分校总统文献库存档）；总统行政办公室 2027 财年预算</li>
-<li>研究：澳大利亚国立大学出版社关于中共中央机构的专著第 1、4 章；白宫过渡项目关于幕僚长和文书主任的报告；国会研究处关于特勤局和总统助理的报告；布鲁金斯学会人员更替追踪；亚洲协会中国政治数据库；蔡文轩等关于批示制度的论文，经“政见”转述</li>
-<li>媒体和百科：CBS、Quartz、Ballotpedia、Nacionale、英文维基百科的白宫任命名单</li>
-<li>任期规则、历任幕僚长人数、监督和发声方式等背景，部分来自通用知识，没有逐条查证</li>
+<li><b>中国官方：</b><a href="https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958942.html" rel="noopener">宪法（国家统计局转载）</a>；<a href="https://www.12371.cn/2020/10/12/ARTI1602498113740862.shtml" rel="noopener">中央委员会工作条例</a>；<a href="https://www.news.cn/politics/zywj/20251207/2a7d31bcd9fd44a2b886f350d487d62a/c.html" rel="noopener">党的工作机关条例</a>；<a href="https://www.gov.cn/gongbao/content/2013/content_2344541.htm" rel="noopener">党政机关公文处理工作条例</a>；<a href="https://www.news.cn/politics/leaders/20260622/ee225363f1b5439ca328d4a5b542c943/c.html" rel="noopener">蔡奇简历</a>；<a href="https://www.mfa.gov.cn/wjbz_673089/grjl_673095/" rel="noopener">王毅简历</a>；<a href="https://cpc.people.com.cn/n1/2026/1030/c462852-40824653.html" rel="noopener">唐方裕职务</a>；<a href="https://www.cac.gov.cn/2026-01/08/c_1769601622262321.htm" rel="noopener">2026 年 1 月 8 日常委会会议</a>；<a href="https://cpc.people.com.cn/GB/64162/448478/index.html" rel="noopener">历次政治局会议</a>；<a href="https://www.news.cn/politics/leaders/20261207/23bb94c77d7d4d9ab041722328efad32/c.html" rel="noopener">12 月 7 日政治局会议</a>；<a href="https://www.news.cn/politics/leaders/20261217/415d00b964a443df8507ce065f0297bd/c.html" rel="noopener">G20 迈阿密峰会随行人员</a></li>
+<li><b>美国官方：</b><a href="https://www.presidency.ucsb.edu/documents/white-house-press-release-invited-guests-for-china-state-dinner" rel="noopener">2026 年 9 月国宴宾客名单</a>；<a href="https://www.whitehouse.gov/wp-content/uploads/2026/04/eop_fy2027.pdf" rel="noopener">总统行政办公室 2027 财年预算</a></li>
+<li><b>研究：</b><a href="https://press-files.anu.edu.au/downloads/press/n14614/html/ch04.xhtml" rel="noopener">ANU 出版社：中央办公厅一章</a>；<a href="https://press-files.anu.edu.au/downloads/press/n14614/html/ch01.xhtml" rel="noopener">ANU 出版社：领导小组一章</a>；<a href="https://www.whitehousetransitionproject.org/wp-content/uploads/2024/03/WHTP-20-Chief-of-Staff.pdf" rel="noopener">白宫过渡项目：幕僚长</a>；<a href="https://www.whitehousetransitionproject.org/wp-content/uploads/2024/03/WHTP-22-Staff-Secretary.pdf" rel="noopener">白宫过渡项目：文书主任</a>；<a href="https://www.everycrsreport.com/reports/R40856.html" rel="noopener">CRS：总统助理与国会监督</a>；<a href="https://www.everycrsreport.com/reports/R48129.html" rel="noopener">CRS：特勤局经费与人员</a>；<a href="https://www.brookings.edu/articles/tracking-turnover-in-the-second-trump-administration" rel="noopener">布鲁金斯学会：人员更替</a>；<a href="https://asiasociety.org/node/32863" rel="noopener">亚洲协会：中国政治数据库</a>；<a href="https://chinadigitaltimes.net/chinese/558199.html" rel="noopener">批示制度研究（政见转述）</a></li>
+<li><b>媒体和百科：</b><a href="https://www.nacionale.com/en/articles/who-is-stephen-miller-white-house-chief-of-staff-what-has-he-changed" rel="noopener">幕僚长更替后的变化</a>；<a href="https://qz.com/who-is-leaving-the-white-house-as-stephen-miller-becomes-chief" rel="noopener">白宫离任名单</a>；<a href="https://wjla.com/news/nation-world/agen-to-take-over-white-house-communications-post-alongside-incoming-press-secretary-waltz" rel="noopener">新任通讯主任与新闻秘书</a>；<a href="https://news.ballotpedia.org/2026/07/14/trump-white-house-has-411-employees-according-to-annual-report/" rel="noopener">2026 年白宫人员名册</a>；<a href="https://en.wikipedia.org/wiki/Executive_Office_appointments_of_the_second_Trump_administration" rel="noopener">白宫任命名单</a>；<a href="https://en.wikipedia.org/wiki/Oval_Office_Operations" rel="noopener">椭圆形办公室运营</a>；<a href="https://en.wikipedia.org/wiki/List_of_executive_orders_in_the_second_Trump_presidency" rel="noopener">行政令清单</a>；<a href="https://www.yahoo.com/news/trump-national-security-council-flailing-090000301.html" rel="noopener">NSC 缩编</a>；<a href="https://thelibraryestate.com/today-in-washington-dc-thursday-december-3-2026/" rel="noopener">12 月 3 日日程</a>；<a href="https://www.nacionale.com/en/articles/who-was-purged-china-military-pla-generals-pentagon-report-taiwan" rel="noopener">中央军委现有成员</a>；<a href="https://www.sohu.com/a/732254345_137462" rel="noopener">何立峰任中央财办主任</a>；<a href="https://www.cs.com.cn/xwzx/01/2026/03/23/detail_202603237100078.html" rel="noopener">韩文秀分管日常工作</a>；<a href="https://www.yahoo.com/news/politics/article/who-is-natalie-harp-trumps-human-printer-and-why-are-democrats-and-republicans-fighting-about-her-online-163739622.html" rel="noopener">哈普的角色</a></li>
+<li>任期规则、历任幕僚长人数、监督和发声方式等背景部分来自通用知识，没有逐条查证。</li>
 </ul>
 </section>
 </body>
