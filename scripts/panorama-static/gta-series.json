@@ -1,0 +1,30 @@
+{
+ "source": "f24d69c717d3ca87d93a4455842f3345af77ce4c6f9e125d7d7f767e1739b567",
+ "fragments": [
+  {
+   "index": 6,
+   "tag": "div",
+   "html": "<button class=\"game-row\" type=\"button\" data-game=\"gta1\" aria-pressed=\"true\">\n      <span class=\"year\">1997</span><span class=\"name\">Grand Theft Auto</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"london69\" aria-pressed=\"false\">\n      <span class=\"year\">1999</span><span class=\"name\">London 1969</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"london61\" aria-pressed=\"false\">\n      <span class=\"year\">1999</span><span class=\"name\">London 1961</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"gta2\" aria-pressed=\"false\">\n      <span class=\"year\">1999</span><span class=\"name\">GTA 2</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"gta3\" aria-pressed=\"false\">\n      <span class=\"year\">2001</span><span class=\"name\">GTA III</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"vice\" aria-pressed=\"false\">\n      <span class=\"year\">2002</span><span class=\"name\">Vice City</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"advance\" aria-pressed=\"false\">\n      <span class=\"year\">2004</span><span class=\"name\">GTA Advance</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"san\" aria-pressed=\"false\">\n      <span class=\"year\">2004</span><span class=\"name\">San Andreas</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"lcs\" aria-pressed=\"false\">\n      <span class=\"year\">2005</span><span class=\"name\">Liberty City Stories</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"vcs\" aria-pressed=\"false\">\n      <span class=\"year\">2006</span><span class=\"name\">Vice City Stories</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"gta4\" aria-pressed=\"false\">\n      <span class=\"year\">2008</span><span class=\"name\">GTA IV</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"lost\" aria-pressed=\"false\">\n      <span class=\"year\">2009</span><span class=\"name\">The Lost and Damned</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"chinatown\" aria-pressed=\"false\">\n      <span class=\"year\">2009</span><span class=\"name\">Chinatown Wars</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"ballad\" aria-pressed=\"false\">\n      <span class=\"year\">2009</span><span class=\"name\">The Ballad of Gay Tony</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"gta5\" aria-pressed=\"false\">\n      <span class=\"year\">2013</span><span class=\"name\">GTA V</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"online\" aria-pressed=\"false\">\n      <span class=\"year\">2013</span><span class=\"name\">GTA Online</span>\n    </button>\n    <button class=\"game-row\" type=\"button\" data-game=\"gta6\" aria-pressed=\"false\">\n      <span class=\"year\">2026</span><span class=\"name\">GTA VI</span>\n    </button>"
+  },
+  {
+   "index": 7,
+   "tag": "div",
+   "html": "<figure class=\"record-art\"><img class=\"record-cover\" src=\"./covers/gta1.webp\" alt=\"Grand Theft Auto 官方作品图像\" width=\"300\" height=\"400\"><figcaption>官方作品图像</figcaption></figure>\n    <div class=\"record-header\">\n      <p class=\"record-tag\">1997 年首发 · 2D 时代 · 主系列</p>\n      <h3 class=\"record-name\" lang=\"en\">Grand Theft Auto</h3>\n      <p class=\"record-zh\">侠盗猎车手</p>\n      <dl class=\"record-facts\"><dt>舞台</dt><dd>自由城、圣安地列斯、罪恶都市</dd><dt>首发平台</dt><dd>PC（DOS / Windows）</dd></dl>\n    </div>\n    <div class=\"record-body\">\n      \n      <h4 class=\"record-headline\">一通公用电话，三座陌生城市</h4>\n      <p class=\"record-text\">玩家从一名无名小卒做起。街角的电话亭响了，接起来便有活干。旅程从自由城出发，经过圣安地列斯，抵达罪恶都市。这些后来各自撑起整部游戏的名字，在初代同属一张行程表。</p><p class=\"record-text\">从街区上空俯瞰，地图像一张能开进去的街道图。任务给出目标和报酬，路线由玩家选择。认出捷径、摸清车速和街口的位置，往往比一直踩油门更有用。</p>\n      <a class=\"record-source\" href=\"https://ir.take2games.com/static-files/863edafe-3083-474b-935c-265b19554be6\">Take-Two 年报 · 国际首发记录</a>\n    </div>"
+  },
+  {
+   "index": 9,
+   "tag": "article",
+   "html": "<div><h3>自由城的三个入口</h3><p>初代从高空看这座城。《GTA III》让人从波特兰岛一路认到海岸之谷。《GTA IV》又从移民抵达的码头重新画起，随后两部剧情扩展让人用摩托车手和夜店雇员的身份重走那些街道。</p></div>\n    <nav class=\"lineage\" aria-label=\"在此地登场的作品\"><a href=\"#game-gta1\"><time>1997</time>Grand Theft Auto</a><a href=\"#game-gta3\"><time>2001</time>GTA III</a><a href=\"#game-advance\"><time>2004</time>GTA Advance</a><a href=\"#game-lcs\"><time>2005</time>Liberty City Stories</a><a href=\"#game-gta4\"><time>2008</time>GTA IV</a><a href=\"#game-lost\"><time>2009</time>The Lost and Damned</a><a href=\"#game-chinatown\"><time>2009</time>Chinatown Wars</a><a href=\"#game-ballad\"><time>2009</time>The Ballad of Gay Tony</a></nav>"
+  },
+  {
+   "index": 10,
+   "tag": "div",
+   "html": "<button type=\"button\" data-comparison=\"0\" aria-pressed=\"true\">镜头与街道</button><button type=\"button\" data-comparison=\"1\" aria-pressed=\"false\">城市的尺度</button><button type=\"button\" data-comparison=\"2\" aria-pressed=\"false\">掌机的取舍</button><button type=\"button\" data-comparison=\"3\" aria-pressed=\"false\">谁坐在副驾</button>"
+  },
+  {
+   "index": 11,
+   "tag": "div",
+   "html": "<div class=\"comparison-grid\"><article><time>1997</time><h3>从街区上空选路</h3><p>路口和车流同时铺在眼前。玩家可以先看出哪条支路通往目标，再决定在哪里转弯。读地图本身就是驾驶的一部分。</p><a href=\"#game-gta1\">Grand Theft Auto 作品档案</a></article><article><time>2001</time><h3>从车窗边认路</h3><p>镜头落到街面，前方的建筑挡住下一个路口。桥头的坡度、街角的店面和转弯后出现的天际线，成了记路的线索。</p><a href=\"#game-gta3\">GTA III 作品档案</a></article></div>"
+  }
+ ]
+}

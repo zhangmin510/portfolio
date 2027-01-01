@@ -243,6 +243,7 @@ public/cube-guide/           # 二阶魔方交互教程与高清图解
 scripts/panoramas.json       # 标题、分类、原始文件映射与校验值
 scripts/sync-panoramas.mjs    # 同步原始页面、生成目录、sitemap、RSS 与 llms.txt 并校验快照
 scripts/panorama-seo.mjs      # 全景图的标题、canonical、分享卡片与结构化数据
+scripts/panorama-static/      # 录好的全景图正文，构建时写入 HTML
 sites/eval-quest/            # 评测探索局的便携源码、内容快照与构建脚本
 src/data/portfolio.ts        # 个人资料、能力方向与项目
 src/commands/index.ts        # 终端命令注册
@@ -295,6 +296,21 @@ npm run check
 但不进入 sitemap、RSS、llms.txt 和首页的最新列表。sitemap 里其他页面的更新日取自 git 中最近一次相关提交；
 相关文件有未提交改动时取当天。
 确认结果后，将清单、同步脚本与发布快照一起提交，再按上述部署流程发布。
+
+多数全景图的列表和表格由脚本生成，直接下载的 HTML 里几乎没有正文，不运行脚本的爬虫读不到。构建时
+`scripts/panorama-static.mjs` 会把 `scripts/panorama-static/<主题>.json` 里录好的正文写回 `dist/` 中对应的空容器。
+页面脚本加载后用同样的内容覆盖，读者看到的页面不变。
+
+录制结果只用于录制时的那一版源文件。修改过的页面会照常发布，但暂时不带这部分正文，构建日志会列出它们。
+改完页面并运行 `npm run sync:panoramas` 后，重新录制并一起提交：
+
+```bash
+npm run capture:panoramas              # 只录改动过的页面
+npm run capture:panoramas -- --all     # 全部重录
+```
+
+录制需要 Playwright，可用 `PLAYWRIGHT_MODULE` 和 `CHROMIUM_PATH` 指定本机的安装位置。工具会在电脑和手机宽度下比对
+加入正文前后的页面，不一致就报错；随日期变化的内容不录。
 
 `public/_headers` 为 `/panoramas/` 配置专用 CSP，支持页面内联交互与搜索图谱的内嵌页面。
 发布快照不再加载 Google 字体。Chart.js 和 html-to-image 从本站的 `vendor/` 目录加载。

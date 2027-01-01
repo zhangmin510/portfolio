@@ -1,0 +1,15 @@
+{
+ "source": "32789bb062cafb357b4b2a75ee15dbf671bf3f0cdc5da25a736bb1a22739b772",
+ "fragments": [
+  {
+   "index": 1,
+   "tag": "p",
+   "html": "目标是在值班群发布一条有证据的故障更新。先固定告警时间窗，再读取指标和发布记录。"
+  },
+  {
+   "index": 2,
+   "tag": "ol",
+   "html": "<li data-state=\"current\" aria-current=\"step\">锁定告警范围 · 当前步骤</li><li data-state=\"pending\">读取指标和发布记录</li><li data-state=\"pending\">整理初步判断与下一步</li><li data-state=\"pending\">确认是否发往值班群</li>"
+  }
+ ]
+}
