@@ -12,6 +12,15 @@
 
 [目录打包脚本](../scripts/benchmark-build.mjs)在网站构建末尾生成带内容指纹的静态文件，目录首次打开使用启动程序、应用、证据表、样式和地球插图共五份资源。帮助页另外加载自己的样式与脚本。入口 HTML 保持重新验证，原始资料、模块与下载地址保持可用。启动程序独立于证据表，搜索框可提前输入。输入法确认选词后才更新查询，下载失败时可保留地址中的查询、筛选和对比清单并重试。未编辑的版本详情链接保持原样。自动化检查使用 `#q[data-ready]` 等待首批结果，避免把输入框可用的时间当成目录就绪的时间。
 
+## 每个基准的独立页面
+
+[页面生成脚本](../scripts/benchmark-pages.mjs)在网站构建末尾为每个基准、套件、分项和指数各写中英文两个静态页，地址是 `/benchmark-explorer/<id>/` 和 `/benchmark-explorer/en/<id>/`。内容全部取自目录数据并保留原始链接，页面不需要脚本。榜单和平台的说明很短，只在 Explorer 里显示。原有的 `#item=<id>` 链接照常打开详情弹窗，弹窗里有“独立页面”入口。
+
+- [条目目录](https://zhangmin.name/benchmark-explorer/all/)和[英文目录](https://zhangmin.name/benchmark-explorer/en/)只列提交给搜索引擎的条目。
+- 搜索引擎会把大量内容单薄的生成页当成垃圾页面，所以只有资料充分的条目进入 sitemap，其余页面可以访问和分享，但带 `noindex`。门槛是 `LIMITS`：首批名单 `FIRST` 里的条目至少有 300 字整理说明，其他条目至少有 600 字说明、3 份可核对的评测报告，并做过版本、勘误或复测核对。
+- 看到收录和点击数据后，调低 `LIMITS` 就能扩大范围。再运行 `npm run sync:panoramas` 更新 sitemap，和改动一起提交。
+- 条目的 `id` 就是网址，上线后不要改名。
+
 ## 2026-12-18 核对具体文件、评分方法与实车动作
 
 [核对本地文件](https://zhangmin.name/benchmark-explorer/help#files) · [从实车测试追到具体动作](https://zhangmin.name/benchmark-explorer/help#controls) · [动态网页成对复测](benchmark-fixtures.md) · [复核清单](../public/benchmark-explorer/followup-20261218.csv)

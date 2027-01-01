@@ -1,4 +1,5 @@
 import { painFeed } from './ai-pain-points/feed.mjs'
+import { sitemapEntries } from './benchmark-pages.mjs'
 import { notePages, noteURLs } from './notes.mjs'
 import { decoratePanorama, stripNavigation, navigation, css } from './navigation/render.mjs'
 import { COLLECTION_URL, SITE_URL, directoryHeadTags, escapeMarkup, isIndexable, llmsText, panoramaFeed, panoramaUrl, sitemapXml } from './panorama-seo.mjs'
@@ -287,6 +288,7 @@ await saveOrCheck(sitemapPath, sitemapXml([
   ...noteURLs(),
   ...manifest.pages.filter(isIndexable).map((page) => ({ loc: panoramaUrl(page.slug), lastmod: page.updatedAt })),
   ...standalonePages.map(([pathname, sources]) => ({ loc: `${SITE_URL}/${pathname}`, lastmod: lastChanged(`${SITE_URL}/${pathname}`, sources) })),
+  ...sitemapEntries(),
 ]))
 const llmsPath = path.join(projectDir, 'public/llms.txt')
 await saveOrCheck(llmsPath, llmsText(await readFile(llmsPath, 'utf8'), manifest))

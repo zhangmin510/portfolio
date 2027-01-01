@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve, join } from 'node:path'
+import { buildPages } from './benchmark-pages.mjs'
 
 const source = fileURLToPath(new URL('../public/benchmark-explorer/', import.meta.url))
 const assetPath = 'assets/benchmark-explorer'
@@ -113,6 +114,8 @@ export async function buildCatalog(destination) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const out = process.argv.includes('--portfolio') ? 'dist/client' : 'dist'
-  const files = await buildCatalog(fileURLToPath(new URL('../' + out + '/', import.meta.url)))
+  const destination = fileURLToPath(new URL('../' + out + '/', import.meta.url))
+  const files = await buildCatalog(destination)
+  console.log('Benchmark Explorer · ' + (await buildPages(destination)) + ' static pages')
   console.log('Benchmark Explorer · ' + files.length + ' versioned assets in ' + out + '/' + assetPath)
 }
