@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 搜索评测论文全景图</title>
-<meta name="description" content="交互对比 41 个 AI 搜索评测基准与 8 项方法研究，探索选题空白、估算样本量并逐项检查投稿准备。">
+<meta name="description" content="交互对比 43 个 AI 搜索评测基准与 8 项方法研究，探索选题空白、估算样本量并逐项检查投稿准备。">
 <style>
 /* VOICE 工作文档：研究规划手册，密集、可核查，结论先行
    IDEA 工程数据手册（datasheet）：钴蓝标题条 + 一格一格精确面板
@@ -84,8 +84,8 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px;fil
 </style>
 <header class="top band"><div class="wrap">
 <h1>AI 搜索评测论文全景图</h1>
-<p>模型答对一道题，靠的是检索还是记忆？从 41 个基准出发，找出中文口语、时效与成本等维度的研究空白，再设计对照实验、估算样本量，写成一篇可复现的评测论文。</p>
-<div class="asof">原稿 2026-12-08 · 12-25 增补 · 41 个基准条目 + 8 篇方法论工作 · 资料出处与未核实项见页尾</div>
+<p>模型答对一道题，靠的是检索还是记忆？从 43 个基准出发，找出中文口语、时效与成本等维度的研究空白，再设计对照实验、估算样本量，写成一篇可复现的评测论文。</p>
+<div class="asof">原稿 2026-12-08 · 2027-01-01 增补 · 43 个基准条目 + 8 篇方法论工作 · 资料出处与未核实项见页尾</div>
 </div></header>
 <nav class="nav" aria-label="章节">
 <a href="#map">版图</a><a href="#sat">饱和与污染</a><a href="#retrieval">查准与查全</a><a href="#gaps">空白查找</a><a href="#ideas">选题矩阵</a><a href="#influence">影响力自检</a><a href="#design">设计决策</a><a href="#stats">样本量</a><a href="#exp">实验矩阵</a><a href="#paper">论文骨架</a><a href="#release">发布</a><a href="#road">路线图</a><a href="#risks">审稿攻击面</a><a href="#limits">待核实</a><a href="#sources">Sources</a>
@@ -398,7 +398,7 @@ input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--co);height:32px
 <li>版图坐标、维度标注、选题打分均为编者判断（推断），用于结构化讨论，不是测量。</li>
 <li>LiveBrowseComp 摘要写“下降 25–40 分”，正文表格差值约 23–36 分；本页用表格数。该文与 DeepWeb-Bench、GISA 等多为未经同行评审的预印本。</li>
 <li>FreshQA 的记忆污染风险来自既有笔记，本轮未复查原文措辞；CRAG 的会议归属、DeepResearch Bench 的细节未逐篇回到原文核对。</li>
-<li>NeurIPS 2027 日期未公布；SIGIR 2027 全文截稿日来自第三方截稿站，以官网为准。</li>
+<li>NeurIPS 2027 日期未公布；SIGIR 2027 官网列出摘要与全文分别在 1 月 14 日、21 日截止。</li>
 <li>部分基准的机构未在摘录中出现，表中写“—”。</li>
 </ul>
 </div></section>
@@ -419,6 +419,8 @@ const sset=(k,v)=>{try{store&&store.setItem(k,JSON.stringify(v))}catch(e){}};
 
 const S={
 s_saga:['EnterpriseSaga：跨系统证据检索与推理','https://arxiv.org/abs/2612.25235v1','2026-10-20 投稿','预印本'],
+s_survival:['EvidenceSurvivalBench：更多证据会改变判断吗？','https://arxiv.org/abs/2612.44877v1','2026-12-28','预印本'],
+s_poly:['PolysemyQA：同名实体下的知识图谱检索','https://arxiv.org/abs/2612.48147v1','2026-12-30','预印本'],
 s_lex:['LexBench-Web-Fetch（Webstone，v5.0.0 数据集）','https://arxiv.org/abs/2612.28703v1','2026-12-17','预印本'],
 s_arb:['AutoResearchBench：科学文献发现，v2','https://arxiv.org/abs/2604.25256v2','2026-04-28 初稿，12-22 修订','预印本'],
 s_evq:['EvidenceQuest：可重放的网页 Agent 评测','https://arxiv.org/abs/2612.16826v1','2026-12-10','预印本'],
@@ -477,7 +479,7 @@ s_ned:['NeurIPS 2026 Evaluations & Datasets Track CFP','https://neurips.cc/Confe
 s_nedr:['Reflections on the NeurIPS 2026 E&D Track','https://blog.neurips.cc/?p=1823','2026','官方'],
 s_icml:['ICML 2027 Dates','https://icml.cc/Conferences/2027/Dates','2026','官方'],
 s_acl:['ACL 2027 First Call for Papers','https://www.aclweb.org/portal/content/acl-2027-first-call-papers','2026','官方'],
-s_sigir:['SIGIR 2027 截稿（第三方截稿站）','https://mldeadlines.com/conference/sigir-2027/','2026','聚合'],
+s_sigir:['SIGIR 2027 全文轨道征稿','https://sigir2027.org/pages/submit-full.html','2027','官方'],
 s_sigirw:['SIGIR’27 Call for Workshop Proposals','https://www.aclweb.org/portal/node/14631','2026','官方']
 };
 
@@ -491,6 +493,8 @@ const ST={sat:'饱和',act:'活跃',new:'新兴',risk:'污染风险',ref:'基线
 const DIM={acc:'答案正确性',evid:'证据召回',cite:'引文支持度',fresh:'时效',breadth:'广度 / 完整性',process:'过程 / 轨迹',cost:'成本 / 延迟',robust:'噪声 / 冲突',real:'真实用户分布',zh:'中文',oral:'口语短 query',mm:'多模态',human:'人类偏好',repro:'可复现',contam:'抗污染'};
 
 const B=[
+{id:'evidence-survival',n:'EvidenceSurvivalBench',fam:'live',d:'2026-12',org:'Zhou 与 Wang',sz:'1,200 条主张 + 120 条在线压力测试',env:'mixed',ans:'forecast',key:'保留每一轮证据，预测追加搜索后判断会不会改变、向哪个方向改变。转载按原始来源去重。把继续检索的预算固定在 60% 时，SIEVE-Guard 找到 89.6% 的后续翻转，仅用置信度筛选找到 80.7%。这里统计的是发现翻转的比例。',st:'new',x:.71,y:.89,dims:['evid','process','cost','robust','repro'],src:['s_survival']},
+{id:'polysemyqa',n:'PolysemyQA',fam:'qa',d:'2026-12',org:'Xu 等',sz:'同名多义实体问答',env:'fixed',ans:'short',key:'检查图谱按名字合并节点后，另一个同名实体的材料是否混入答案。作者将混合节点拆成可独立选取的知识，再按上下文过滤。可同时记录找对实体与答对问题两项指标。',st:'new',x:.31,y:.21,dims:['acc','evid','robust'],src:['s_poly']},
 {id:'lexbench-fetch',n:'LexBench-Web-Fetch',fam:'live',d:'2026-12',org:'Mai 等',sz:'532 项 · 8 类',env:'web',ans:'artifact',key:'对同一网页分别检查主体和完整内容。按任务校验实际交付的文本、记录、链接或文件；一次成功的 HTTP 请求仍可能缺失要求的内容。',st:'new',x:.47,y:.67,dims:['evid','repro','process'],src:['s_lex']},
 {id:'autoresearchbench',n:'AutoResearchBench',fam:'wide',d:'2026-04',org:'Xiong 等',sz:'深搜与广搜两类',env:'fixed',ans:'paper',key:'在 DeepXiv 科学文献库中，逐条追线索查找指定论文，或找齐符合条件的一组论文。12 月 22 日修订稿的最好深搜准确率为 9.39%，广搜交并比为 9.31%。',st:'act',x:.56,y:.13,dims:['acc','evid','breadth','repro'],src:['s_arb']},
 {id:'enterprisesaga',n:'EnterpriseSaga',fam:'qa',d:'2026-10',org:'Qiao 等',sz:'966 题 · 12 套系统',env:'fixed',ans:'mixed',key:'在一家模拟企业的 18 个月记录中跨系统找证据。作者让问题和标准证据保持不变，扩大背景语料后，系统的问答表现下降。含多跳问答与综合题。',st:'new',x:.47,y:.09,dims:['acc','evid','breadth','repro'],src:['s_saga']},
@@ -736,7 +740,7 @@ const REL=[['数据','HuggingFace 发布，题目与答案加密，附 canary GU
 $('#release-grid').innerHTML=REL.map(([h,t])=>`<div class="panel"><h3>${h}</h3><p style="font-size:14px;margin:0">${esc(t)}</p></div>`).join('');
 
 /* ---------- timeline ---------- */
-const TL=[['2026-12-08','定构念与选题（本页）','建议','now'],['2026-12 下旬','pilot 100 题 + judge 与人工校准 + 估 ψ','建议',''],['2027-01-04','ACL 2027 ARR 截稿：不赶','官方','no'],['2027-01-14 / 21','SIGIR 2027 摘要 / 全文：不赶','聚合','no'],['2027-01-22','ICML 2027 全文：不赶','官方','no'],['2027-01 至 02','规模化到 ≥500 题；接入 ≥12 个系统；四档条件全跑','建议',''],['2027-03','arXiv v1 + leaderboard + harness 开源','建议',''],['2027-04','第二版刷新（2704）；收社区提交','建议',''],['2027-04-17','SIGIR 2027 workshop 论文建议截稿','官方',''],['约 2027-05','NeurIPS 2027 E&D 主投（日期未公布）','推断',''],['2027-07-18 至 24','SIGIR 2027，San Jose，天津卫星会场','官方','']];
+const TL=[['2026-12-08','定构念与选题（本页）','建议',''],['2026-12 下旬','pilot 100 题 + judge 与人工校准 + 估 ψ','建议',''],['2027-01-04','ACL 2027 ARR 截稿：不赶','官方','no'],['2027-01-14 / 21','SIGIR 2027 摘要 / 全文：不赶','官方','no'],['2027-01-14 / 22','ICML 2027 摘要 / 全文：不赶','官方','no'],['2027-01 至 02','先检查试跑分歧，再扩到 ≥500 题，接入 ≥12 个系统，四档条件全跑','建议','now'],['2027-03','arXiv v1 + leaderboard + harness 开源','建议',''],['2027-04','第二版刷新（2704）；收社区提交','建议',''],['2027-04-17','SIGIR 2027 workshop 论文建议截稿','官方',''],['约 2027-05','NeurIPS 2027 E&D 主投（日期未公布）','推断',''],['2027-07-18 至 24','SIGIR 2027，San Jose，天津卫星会场','官方','']];
 $('#timeline').innerHTML=TL.map(([d,t,k,c])=>`<li class="${c}"><span class="dt">${d}</span>${esc(t)}<span class="k">${k}</span></li>`).join('');
 
 /* ---------- risks ---------- */

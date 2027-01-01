@@ -497,7 +497,7 @@ textarea{width:100%;resize:vertical;padding:10px;margin:12px 0}
  </section>
  <footer>
   <h2>资料与版本</h2>
-  <p>2026 年 12 月 10 日核对。这里的 PStack 是 Lauren Tan（@poteto）发布在 Cursor 插件仓库的工程技能集。分类按 v0.15.51 快照计算，60 个技能目录中有 24 个用于工程原则，另有 22 份任务手册。图中分层用于解释它们的关系。</p>
+  <p>2027 年 1 月 1 日复核了 Cursor 官方版与社区镜像。这里的 PStack 是 Lauren Tan（@poteto）发布在 Cursor 插件仓库的工程技能集。分类按 v0.15.51 快照计算，60 个技能目录中有 24 个用于工程原则，另有 22 份任务手册。图中分层用于解释它们的关系。</p>
   <p>安装与调用方式按项目文档整理。场景、提示词和模拟实验为教学示例，具体执行能力取决于已安装版本、模型、工具与项目权限。使用涉及历史对话或外部服务的技能前，先检查资料范围并移除敏感数据。</p>
   <div id="sources"></div><a href="#top" class="return">回到顶部 ↑</a>
  </footer>
@@ -553,7 +553,7 @@ const hosts = {
     name:'Codex',prefix:'$',origin:'社区镜像 · backnotprop/pstack',url:mirror,
     install:['npx skills add backnotprop/pstack'],place:'在项目终端安装',hint:'先检查镜像和安装脚本，再在有 Node.js 与 npx 的终端运行。选择 Codex 和所需技能。要使用完整模式，建议勾选全套依赖。',
     config:'~/.agents/pstack-models.md',check:'重开 Codex，在对话里用 $ 选择技能。配置可用模型和预算，镜像在分配角色时读取设置。若只装了 how，可直接试用第三步。',
-    issue:'检查项目或用户目录下的 .agents/skills/，确认有对应的 SKILL.md。单装 poteto-mode 会缺少它引用的其他技能与原则。社区版本可能与本页快照不同。'
+    issue:'检查项目或用户目录下的 .agents/skills/，确认有对应的 SKILL.md。单装 poteto-mode 会缺少它引用的其他技能与原则。社区镜像在 2026 年 12 月 29 日修正了工作树审查脚本。若没有安装 rg，或项目路径含方括号等正则字符，旧版可能漏掉最近的对话。更新后可在含方括号的示例目录里核对已知对话。'
   }
 }
 const products = [
@@ -1064,7 +1064,7 @@ function init(){
   $('#tools').innerHTML=products.map(item=>`<button data-product="${item.id}" aria-controls="tool-info"><strong>${item.name}</strong><span>${item.use}</span>${icon('right')}</button>`).join('')
   $('#sources').innerHTML=[
     ['PStack 源码快照',repo+'tree/'+revision+'/pstack'],['工作流指南',source+'docs/guide/02-poteto-mode.md'],
-    ['验收与交付',source+'docs/guide/06-verify-and-ship.md'],['Claude Code 适配',hosts.claude.url],['Codex 社区镜像',mirror],
+    ['验收与交付',source+'docs/guide/06-verify-and-ship.md'],['Claude Code 适配',hosts.claude.url],['Codex 社区镜像',mirror],['12 月 29 日 · 工作树审查修正','https://github.com/backnotprop/pstack/commit/0ddd358a6d20d4a257a60b94251537ee54ea2266'],
     ...products.slice(1).map(item=>[item.name,item.url])
   ].map(([label,url])=>external(label,url)).join('')
   hostView()

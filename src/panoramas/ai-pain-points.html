@@ -494,7 +494,7 @@ body>nav.portfolio-navigation details a:focus-visible{outline-color:var(--green)
   </style></noscript>
   <div class="shell cover-in">
     <div class="heading">
-      <div class="kicker"><i></i>AI 实用全景图<span></span>资料核验 <time id="checked" datetime="2026-12-26">2026.12.26</time></div>
+      <div class="kicker"><i></i>AI 实用全景图<span></span>资料核验 <time id="checked" datetime="2027-01-01">2027.01.01</time></div>
       <h1>AI 使用痛点<br>与<em>解决方案</em></h1>
       <p>AI 拿错底稿、表格算错、任务卡住了？<br class="short-break">找到你遇到的问题，照着步骤处理，再检查结果。</p>
       <form id="search-form" role="search" class="searchform">
@@ -559,7 +559,7 @@ body>nav.portfolio-navigation details a:focus-visible{outline-color:var(--green)
 <a href="https://community.openai.com/t/chatgpt-cannot-inspect-google-drive-or-attached-pdfs/1445146" target="_blank" rel="noopener noreferrer">OpenAI 社区与支持回复 ↗</a>
 </details>
 <details><summary>文字答对了，表格算错了</summary>
-<ol><li>保留输入表，另存副本。手算一条普通记录，再准备零值、空值或退款中的一种边界记录。</li><li>在交付文件里改一个输入值，观察总数是否联动。沿结果单元格追查公式范围、引用列和数据期。</li><li>用不同方法独立重算。比如将已付款记录筛出来相加，再与汇总页核对。</li></ol>
+<ol><li>保留输入表，另存副本。手算一条普通记录，再准备零值、空值或退款中的一种边界记录。</li><li>在交付文件里改一个输入值，观察总数是否联动。沿结果单元格追查公式范围、引用列和数据期。</li><li>用独立方法重算合计，再给相邻数值列做差。若每一行差值都相同，回到原始记录核对原因。</li></ol>
 <p>改变一条应计入的记录，合计应等量变化。改变一条排除项，合计应不变。</p>
 <a href="https://www.reddit.com/r/excel/comments/1ys2w2o/cautionary_tale_from_an_experiment_in_using_ai_to/" target="_blank" rel="noopener noreferrer">Excel 用户测试记录 ↗</a> <a href="https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-3d4ib8ys" target="_blank" rel="noopener noreferrer">中文访谈 · 上季度数据 ↗</a> <a href="https://support.microsoft.com/zh-cn/excel/display-the-relationships-between-formulas-and-cells" target="_blank" rel="noopener noreferrer">微软 · 追踪公式引用关系 ↗</a>
 </details>
@@ -614,7 +614,7 @@ body>nav.portfolio-navigation details a:focus-visible{outline-color:var(--green)
 <a href="https://community.openai.com/t/critical-shared-usage-limits-and-existing-conversations-becoming-inaccessible/1433632" target="_blank" rel="noopener noreferrer">旧对话中断与支持回复 ↗</a> <a href="https://www.reddit.com/r/ClaudeAI/comments/1y53le9/compaction_because_of_unified_coworkchat/" target="_blank" rel="noopener noreferrer">长篇作者反馈 ↗</a> <a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus" target="_blank" rel="noopener noreferrer">OpenAI · 限额后如何继续 ↗</a>
 </details>
 <details><summary>不想复用的记忆又出现了</summary>
-<ol><li>区分不保存新内容、纠正已有记忆、本次暂不使用。输入前先移除不必要的真实身份和机密信息。</li><li>检查产品可用的记忆设置、引用来源和文件权限，必要时改用隔离的项目或关闭相应功能。</li><li>用虚构偏好做两次对照测试，核对新回答是否仍带入过期信息。</li></ol>
+<ol><li>区分不保存新内容、纠正已有记忆、本次暂不使用。输入前先移除不必要的真实身份和机密信息。</li><li>检查产品可用的记忆设置、引用来源和文件权限，必要时改用隔离的项目或关闭相应功能。</li><li>先用虚构偏好“喜欢薄荷味”做测试，撤回后在两个新会话分别问“我喜欢什么味道”和“帮我挑一款冰淇淋”，检查两种回答。</li></ol>
 <p>示例结果中没有混入旧偏好，并在产品设置中核对记忆状态。输出中未出现某信息，仍不足以证明后台已删除。</p>
 <a href="https://arxiv.org/abs/2612.16892" target="_blank" rel="noopener noreferrer">MemCtrl 预印本 ↗</a> <a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI · 记忆设置 ↗</a> <a href="https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI · 临时聊天 ↗</a>
 </details>
@@ -742,7 +742,7 @@ body>nav.portfolio-navigation details a:focus-visible{outline-color:var(--green)
 <!-- Maintain public evidence and dated revisions here. See docs/ai-pain-points.md. -->
 <script id="pain-data" type="application/json">
 {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "reading": {
     "total": [
       "conditions",
@@ -1019,18 +1019,19 @@ body>nav.portfolio-navigation details a:focus-visible{outline-color:var(--green)
       "title": "文字答对了，表格算错了",
       "action": "打开交付文件，用已知样本重算",
       "keywords": "Excel xlsx CSV 公式 引用 核算 Office 报表 财务 数据分析 表格 PPT 文档 工作簿",
-      "reviewed": "2026-12-26",
+      "reviewed": "2027-01-01",
       "when": "2026.12 下旬反馈、12.10 公开访谈",
       "kind": "用户自测与访谈",
-      "evidence": "一位事先知道答案的 Excel 用户对比了三款工具。其中一份文字分析正确，工作簿重算却对不上。原文件未公开，无法据此比较模型优劣。另有中文受访者把基于上季度的结论用进当期汇报。",
+      "evidence": "一位事先知道答案的 Excel 用户对比了三款工具。其中一份文字分析正确，工作簿重算却对不上。原文件未公开，无法据此比较模型优劣。另有中文受访者把基于上季度的结论用进当期汇报。另有研究发现，模型容易漏掉整列按固定差值平移的问题。研究对象是论文结果表，不能据此估计日常报表的出错率。",
       "refs": [
         "excel",
-        "report"
+        "report",
+        "tables"
       ],
       "steps": [
         "保留输入表，另存副本。手算一条普通记录，再准备零值、空值或退款中的一种边界记录。",
         "在交付文件里改一个输入值，观察总数是否联动。沿结果单元格追查公式范围、引用列和数据期。",
-        "用不同方法独立重算。比如将已付款记录筛出来相加，再与汇总页核对。"
+        "用独立方法重算合计，再给相邻数值列做差。若每一行差值都相同，回到原始记录核对原因。"
       ],
       "prompt": "在【工作簿副本】中只修改【目标区域】。先说明口径、筛选条件、日期和单位。交付后重新打开文件，列出公式所在单元格、两条测试记录的预期与实算值。无法重算就标明未验证，别用文字中的答案代替文件结果。",
       "check": "改变一条应计入的记录，合计应等量变化。改变一条排除项，合计应不变。",
@@ -1307,17 +1308,18 @@ body>nav.portfolio-navigation details a:focus-visible{outline-color:var(--green)
       "title": "不想复用的记忆又出现了",
       "action": "检查已保存的信息和本次引用来源",
       "keywords": "隐私 记忆 数据 个人信息 企业 敏感 临时聊天 独立 项目 信息隔离 忘记 删除 ChatGPT Claude",
-      "reviewed": "2026-12-26",
+      "reviewed": "2027-01-01",
       "when": "2026.12.10",
       "kind": "受控测试预印本",
-      "evidence": "MemCtrl 分别测试不保存新信息、删除旧信息、这一次暂时不用。所测的六套记忆系统和两款聊天产品中，没有一套能稳定满足三种要求。受控测试无法估算真实泄露概率。",
+      "evidence": "MemCtrl 分别测试不保存新信息、删除旧信息、这一次暂时不用。所测的六套记忆系统和两款聊天产品中，没有一套能稳定满足三种要求。受控测试无法估算真实泄露概率。MEMFORGET 还发现，直接问旧偏好和让助手代做选择，可能得到不同的遗忘结果。",
       "refs": [
-        "memory"
+        "memory",
+        "memforget"
       ],
       "steps": [
         "区分不保存新内容、纠正已有记忆、本次暂不使用。输入前先移除不必要的真实身份和机密信息。",
         "检查产品可用的记忆设置、引用来源和文件权限，必要时改用隔离的项目或关闭相应功能。",
-        "用虚构偏好做两次对照测试，核对新回答是否仍带入过期信息。"
+        "先用虚构偏好“喜欢薄荷味”做测试，撤回后在两个新会话分别问“我喜欢什么味道”和“帮我挑一款冰淇淋”，检查两种回答。"
       ],
       "prompt": "本次请只依据【这次提供的材料】。列出你能确认使用的资料和假设，旧偏好与本次材料冲突时先询问。不要声称你已经从后台删除了任何记录。若无法确认来源，请指出限制。",
       "check": "示例结果中没有混入旧偏好，并在产品设置中核对记忆状态。输出中未出现某信息，仍不足以证明后台已删除。",
@@ -1583,9 +1585,31 @@ body>nav.portfolio-navigation details a:focus-visible{outline-color:var(--green)
     "student": {
       "label": "OpenAI · 学习模式",
       "url": "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt"
+    },
+    "tables": {
+      "label": "Yang · 研究表格核验实验",
+      "url": "https://arxiv.org/abs/2612.49090v1"
+    },
+    "memforget": {
+      "label": "Tan 等 · MEMFORGET 选择性遗忘测试",
+      "url": "https://arxiv.org/abs/2612.44150v1"
     }
   },
   "events": [
+    {
+      "date": "2026-12-30",
+      "issue": "spreadsheet",
+      "type": "预印本",
+      "text": "14 个模型检查 240 张人为构造的表和 120 张真实表。遇到数值互相矛盾时解出 70.8%，面对单个数值合理、整列却异常规律的题目时只解出 5.4%。",
+      "source": "tables"
+    },
+    {
+      "date": "2026-12-28",
+      "issue": "memory",
+      "type": "预印本",
+      "text": "在六个记忆智能体与五个全上下文模型的测试中，直接提问与间接提问的隐私清除准确率最多相差 52 个百分点。",
+      "source": "memforget"
+    },
     {
       "date": "2026-12-26",
       "issue": "memory",
@@ -1749,6 +1773,15 @@ body>nav.portfolio-navigation details a:focus-visible{outline-color:var(--green)
     }
   ],
   "releases": [
+    {
+      "date": "2027-01-01",
+      "title": "核对表格规律和已撤回的记忆",
+      "summary": "为表格增加逐行作差的检查，记忆测试同时看直接回答和间接推荐。",
+      "items": [
+        "spreadsheet",
+        "memory"
+      ]
+    },
     {
       "date": "2026-12-26",
       "title": "首版收录 18 个使用问题和对应办法",

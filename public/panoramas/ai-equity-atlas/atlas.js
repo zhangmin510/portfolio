@@ -213,19 +213,25 @@ function fundButton(p) {
 
 function prepareFunds(instruments) {
   const sourceMap = new Map(blocks.flatMap(b => b.sources.map(s => [b.market + '/' + s.id, s])))
-  const membersByUrl = new Map()
+  // A single disclosure can cover multiple accounts. Cross-market holdings
+  // are listed explicitly in memberListings.
+  const membersBySource = new Map()
   for (const r of records) {
     if (r.linkedFrom) continue
     for (const source of r.refs.filter(s => ['index','fund'].includes(s.kind) && !r.excludedMemberSources?.includes(s.id))) {
-      const key = source.url + '|' + source.asOf
-      if (!membersByUrl.has(key)) membersByUrl.set(key, new Set())
-      membersByUrl.get(key).add(r.key)
+      const key = r.market + '/' + source.id
+      if (!membersBySource.has(key)) membersBySource.set(key, new Set())
+      membersBySource.get(key).add(r.key)
     }
   }
   for (const fund of instruments) {
     const key = fund.market + '-' + fund.type + '-' + fund.code
     const memberRefs = (fund.memberSources || []).map(id => sourceMap.get(fund.market + '/' + id)).filter(Boolean)
-    const members = new Set(memberRefs.flatMap(ref => [...(membersByUrl.get(ref.url + '|' + ref.asOf) || [])]))
+    const members = new Set()
+    for (const ref of memberRefs) {
+      const listings = membersBySource.get(fund.market + '/' + ref.id)
+      for (const listing of listings || []) members.add(listing)
+    }
     for (const ticker of fund.memberTickers || []) {
       const listing = fund.market + '-' + ticker
       if (byKey.has(listing)) members.add(listing)

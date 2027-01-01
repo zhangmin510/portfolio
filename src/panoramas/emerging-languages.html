@@ -757,7 +757,7 @@
   <main id="main-content">
     <section id="hero" class="wrap intro animate" aria-labelledby="title">
       <header>
-        <div class="kicker"><svg width="25" height="21" viewBox="0 0 25 21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 4 2 10.5 8 17M17 4l6 6.5-6 6.5M14 1l-4 19"/></svg> LANGUAGE ATLAS <i></i> 2026.12.26</div>
+        <div class="kicker"><svg width="25" height="21" viewBox="0 0 25 21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 4 2 10.5 8 17M17 4l6 6.5-6 6.5M14 1l-4 19"/></svg> LANGUAGE ATLAS <i></i> 2027.01.01</div>
         <h1 id="title">新兴编程语言全景图</h1>
         <p class="lede">Bun 从 Zig 转向 Rust，为什么你的 TypeScript 还能照常运行？从一个项目看懂<span>语言、运行时与工具链</span>的分工。</p>
         <div class="actions">
@@ -1021,7 +1021,7 @@
     </div>
     <div class="wrap end">
       <details id="dictionary"><summary>术语速查 <span>14 个常见概念</span></summary><dl id="words"></dl></details>
-      <details id="method"><summary>收录范围与来源 <span>2026 年 12 月 26 日</span></summary>
+      <details id="method"><summary>收录范围与来源 <span>2027 年 1 月 1 日</span></summary>
         <div class="method">
           <p>选取 27 门编程语言、12 门按具体应用领域介绍的语言，以及 3 个 JavaScript 运行时。Rust、Go、TypeScript 等用于追溯今天的设计选择，Node.js 作为运行时参照。AnTT 按书写证明的专门语言收录，Lean 4 同时也是通用函数式编程语言。收录标准是有公开的设计材料，也有能检查的实现、软件或样例。范围有限，尚未覆盖所有新语言。</p>
           <p>每项按一个主要问题归类，另有用途可以通过搜索找到。“产品实践”表示采用方或项目方有公开记录，其中包含历史用例。框架、教程和实验分别标识。项目可以跨语言，所以技术对应记录数会多于软件数量。</p>
@@ -1038,7 +1038,7 @@
   <div hidden id="print-area"></div>
   <script id="language-data" type="application/json">
 {
-  "date": "2026-12-26",
+  "date": "2027-01-01",
   "routes": [
     [
       "系统开发",
@@ -1547,6 +1547,10 @@
         [
           "案例目录",
           "https://github.com/anomalyco/blood/blob/dev/examples/README.md"
+        ],
+        [
+          "Blood 0.0.29",
+          "https://github.com/anomalyco/blood/releases/tag/v0.0.29"
         ]
       ],
       "alias": "预览 测试 结构化并发 依赖注入 OpenCode Anomaly 验证 模型检查"
@@ -1817,6 +1821,10 @@
         [
           "事件循环",
           "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop"
+        ],
+        [
+          "Node.js 27 Alpha 预览",
+          "https://github.com/nodejs/node/releases/tag/v27.0.0-alpha.0.6.0"
         ]
       ],
       "alias": "NodeJS JavaScript TypeScript JS TS libuv 参照"
@@ -2036,6 +2044,14 @@
         [
           "工具链",
           "https://gleam.run/"
+        ],
+        [
+          "Gleam 1.20.0",
+          "https://github.com/gleam-lang/gleam/releases/tag/v1.20.0"
+        ],
+        [
+          "1.20.0 变更日志",
+          "https://github.com/gleam-lang/gleam/blob/v1.20.0/CHANGELOG.md"
         ]
       ],
       "alias": "BEAM Erlang JavaScript 函数式"
@@ -2468,6 +2484,14 @@
         [
           "多重派发",
           "https://docs.julialang.org/en/v1/manual/methods/"
+        ],
+        [
+          "Julia 1.13.6",
+          "https://github.com/JuliaLang/julia/releases/tag/v1.13.6"
+        ],
+        [
+          "1.14.0 候选版 2",
+          "https://github.com/JuliaLang/julia/releases/tag/v1.14.0-rc2"
         ]
       ],
       "alias": "科学计算 数值 仿真 LLVM"
@@ -2911,6 +2935,34 @@
     }
   ],
   "news": [
+    {
+      "day": "2026-12-31",
+      "id": "blood",
+      "title": "Blood 0.0.29",
+      "note": "12 月 31 日 20:45 UTC 发布，新加坡已是 1 月 1 日。新增 @sealed 和更严格的实现可见性规则。检查、测试、构建都按包选择存储版本，还能用内存日志做测试。",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.29"
+    },
+    {
+      "day": "2026-12-30",
+      "id": "gleam",
+      "title": "Gleam 1.20.0",
+      "note": "构建工具会核对 Hex 清单中的包名和仓库名。变更日志落款 12 月 29 日，GitHub 正式版发布于 30 日。",
+      "url": "https://github.com/gleam-lang/gleam/releases/tag/v1.20.0"
+    },
+    {
+      "day": "2026-12-30",
+      "id": "node",
+      "title": "Node.js 27 Alpha 预览",
+      "note": "此预览版将 URLPattern 标为稳定，便于按网址模式提取路径参数。这个标记只描述该接口，运行时本身仍在 Alpha 测试。",
+      "url": "https://github.com/nodejs/node/releases/tag/v27.0.0-alpha.0.6.0"
+    },
+    {
+      "day": "2026-12-28",
+      "id": "julia",
+      "title": "Julia 1.13.6",
+      "note": "1.13 分支发布维护版。项目锁定 1.13 时，可对照 1.13.5 的差异重跑已有数值测试。前一天发布的 1.14.0-rc2 属于下一系列的候选版。",
+      "url": "https://github.com/JuliaLang/julia/releases/tag/v1.13.6"
+    },
     {
       "day": "2026-12-25",
       "id": "blood",
@@ -4407,7 +4459,7 @@
     }
     function downloadData() {
       var snapshot={...data,surveyAttribution:'Stack Overflow Developer Survey 2026, Stack Exchange Inc. / ODbL 1.0. See links[0–4].',labEnvironment:'macOS arm64, 2026-12-26, node 24.22.3, bun 1.5.0, deno 2.9.10, tsc 7.1.2, rustc 1.97.1. Each result is [exit code, output or diagnostic].'};
-      saveBlob('language-atlas-2026-12-26.json',new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json;charset=utf-8'}));
+      saveBlob('language-atlas-2027-01-01.json',new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json;charset=utf-8'}));
     }
     // Keep the reader's search, open panel and local bookmarks out of exported files.
     var templatePage;
@@ -4434,7 +4486,7 @@
       if(typeof htmlToImage==='undefined'){announce('图片组件尚未载入，可先打印或保存 HTML');return;}
       var temp=document.createElement('div');
       temp.className='poster';temp.setAttribute('aria-hidden','true');
-      temp.innerHTML=`<div class="kicker">LANGUAGE ATLAS　　 2026.12.26</div><h2>新兴编程语言全景图</h2>
+      temp.innerHTML=`<div class="kicker">LANGUAGE ATLAS　　 2027.01.01</div><h2>新兴编程语言全景图</h2>
         <div class="poster-map">${mapGrid(data.entries)}</div><div class="footnote"><span>○　编程语言 27　　 ◇　领域语言 12　　 □　运行时 3</span><span>zhangmin.name/panoramas/emerging-languages/</span></div>`;
       document.body.append(temp);
       try{

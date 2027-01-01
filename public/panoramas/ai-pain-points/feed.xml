@@ -6,7 +6,14 @@
     <atom:link href="https://zhangmin.name/panoramas/ai-pain-points/feed.xml" rel="self" type="application/rss+xml"/>
     <description>追踪 AI 实际使用中的问题、可操作的解决方案、验证方法与产品限制。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0800</lastBuildDate>
+    <item>
+      <title>核对表格规律和已撤回的记忆</title>
+      <link>https://zhangmin.name/panoramas/ai-pain-points/#changes</link>
+      <guid isPermaLink="false">https://zhangmin.name/panoramas/ai-pain-points/#release-2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+      <description>&lt;p&gt;为表格增加逐行作差的检查，记忆测试同时看直接回答和间接推荐。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/spreadsheet&quot;&gt;文字答对了，表格算错了&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://zhangmin.name/panoramas/ai-pain-points/#issue/memory&quot;&gt;不想复用的记忆又出现了&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>首版收录 18 个使用问题和对应办法</title>
       <link>https://zhangmin.name/panoramas/ai-pain-points/#changes</link>

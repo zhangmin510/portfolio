@@ -261,6 +261,7 @@
             <article class="layer-panel" id="layer-tools">
               <h3>工具调用和代码执行有各自的边界</h3>
               <p>应用工具、MCP 服务和内置工具都要验证参数和身份。代码执行放进短生命周期环境，并限制文件、网络、CPU 和凭据。</p>
+              <p>例如让 AgentCore 同时读取两份独立的日志。按 AWS 2026 年 12 月 22 日的说明，同一轮模型发出的工具请求默认可并行执行。如果这次调用配置了内联函数，所有工具会按请求顺序逐个执行。</p>
               <dl><dt>读取工具</dt><dd>监控指标、代码差异、文档检索等，可按错误类型有限重试。</dd><dt>执行工具</dt><dd>命令、文件操作和写入系统分别授权，按需注入短期凭据。</dd></dl>
             </article>
             <article class="layer-panel" id="layer-approval">
@@ -313,7 +314,7 @@
             <li class="platform" data-mode="loop runtime">
               <div><h3>Amazon Bedrock AgentCore</h3><div class="sources"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">版本记录</a><a href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-harness-generally-available/">正式发布</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html">Harness</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html">运行会话</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html#runtime-cpu-architecture">CPU 架构</a></div></div>
               <p data-label="托管范围">AgentCore Harness 已正式可用，提供配置驱动的编排。Runtime 也可运行自带代码。12 月起新建运行时默认用 V2，从快照启动。存量运行时保留原版本，GovCloud（美国西部）新建仍用 V1。Rust SDK 支持 Runtime 与 Identity。用 CLI 新建 V2 微虚机时，默认选择 ARM64，也可用 <code>--cpu-configurations</code> 指定 x86_64。架构创建后固定，部署前要确认容器镜像和依赖包与之匹配。</p>
-              <p data-label="状态与工具">AWS 于 12 月 11 日归档原 Starter Toolkit，最终版本为 0.3.15，计划于 2027 年 6 月 10 日弃用。新项目使用 AgentCore CLI，已有项目可按迁移指南更换客户端，已部署的运行时继续服务。隔离运行会话，可选 AgentCore Memory。V2 运行时已正式支持在 PUBLIC 网络模式挂载 EFS 与 S3 Files 接入点，应用可直接使用获准的文件系统。工具可通过 Gateway、MCP 或内置浏览器和代码执行器接入。Gateway 的 Web Search 工具已在法兰克福和新加坡开放。</p>
+              <p data-label="状态与工具">2026 年 12 月 29 日，Harness 默认关闭待办清单工具 <code>todo_write</code>。即使用了通配符，也要在 <code>allowedTools</code> 中单列它，才能继续写入待办清单。AWS 于 12 月 11 日归档原 Starter Toolkit，最终版本为 0.3.15，计划于 2027 年 6 月 10 日弃用。新项目使用 AgentCore CLI，已有项目可按迁移指南更换客户端，已部署的运行时继续服务。隔离运行会话，可选 AgentCore Memory。V2 运行时已正式支持在 PUBLIC 网络模式挂载 EFS 与 S3 Files 接入点，应用可直接使用获准的文件系统。工具可通过 Gateway、MCP 或内置浏览器和代码执行器接入。Gateway 的 Web Search 工具已在法兰克福和新加坡开放。</p>
             </li>
             <li class="platform" data-mode="loop">
               <div><h3>Amazon Bedrock Managed Agents, powered by OpenAI</h3><div class="sources"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html">Bedrock 开发指南</a></div></div>
@@ -438,9 +439,10 @@
       <div class="wrap">
         <header class="section-header">
           <h2>来源与口径</h2>
-          <p>本次于 <time datetime="2026-12-25">2026 年 12 月 25 日</time> 复核 Claude、Google 和 AWS 的托管能力。地区、预览资格、数据保留、配额和计费应按目标部署核实。</p>
+          <p>本次于 <time datetime="2027-01-01">2027 年 1 月 1 日</time> 复核 Claude、Google 和 AWS 的托管能力。地区、预览资格、数据保留、配额和计费应按目标部署核实。</p>
         </header>
         <ul class="source-notes">
+          <li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html#_harness_todo_write_is_off_by_default_2">AWS · 12 月 29 日待办清单工具与 22 日并行调用说明</a></li>
           <li><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude · 12 月 22 日消息续传与沙箱更新记录</a></li>
           <li><a href="https://ai.google.dev/gemini-api/docs/changelog">Google · 12 月 8 日控制台更新</a></li>
           <li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic · 工作流与 Agent 架构</a></li>
