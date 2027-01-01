@@ -19,7 +19,7 @@
 
 ## Selected projects
 
-- A Chinese interactive edition of Bojie Li's AI infrastructure book with the full text, twelve chapter quizzes, and parameter experiments. [AI Infra Interactive Reader](https://zhangmin.name/panoramas/ai-infra-book/)
+- A Chinese eight-layer map of AI infrastructure with 2026 breakthroughs and open problems, joined to an interactive edition of Bojie Li's book with the full text, twelve chapter quizzes, and parameter experiments. [AI Infra Panorama and Reader](https://zhangmin.name/panoramas/ai-infra-book/)
 
 - An interactive Chinese field guide to the DeepSeek Harness runtime, workflows, public cases and plugin ecosystem. [DeepSeek Harness Atlas](https://zhangmin.name/panoramas/deepseek-harness/)
 
@@ -67,7 +67,7 @@ All 50 indexable Chinese interactive panoramas, in the order of the [directory](
 - [黎曼猜想全景图](https://zhangmin.name/panoramas/riemann-hypothesis/)：从素数的分布到最新形式化证明。从欧拉、黎曼等人的工作走向 Lean 证明，用显式公式重建素数幂的分布，沿七步路线读懂关键估计与独立核验记录。（更新于 2026-12-25）
 - [红果短剧制作全景图](https://zhangmin.name/panoramas/hongguo-short-drama/)：从第一行剧本到红果上线。跟拍《底片未取》，拆解《持械入宋》主创方法与首季前五集，使用字节工具制作五集原创 AI 短剧，准备送审与上线。（更新于 2027-01-01）
 - [AI 全产业链上市公司图谱](https://zhangmin.name/panoramas/ai-equity-atlas/)：A 股、港股、美股的上市公司、ETF 与指数。沿芯片、算力、模型与机器人查找三地上市公司，核对业务依据，探索主题 ETF、跟踪指数及关联成分。（更新于 2027-01-01）
-- [AI Infra 交互读本](https://zhangmin.name/panoramas/ai-infra-book/)：《深入理解 AI Infra》十二章交互阅读版。阅读李博杰 2026 年 12 月 4 日版《深入理解 AI Infra》的前言与十二章，检索正文、做自测，试算前缀共享能节省多少显存，以及推理和通信开销。（更新于 2026-12-10）
+- [AI Infra 全景图](https://zhangmin.name/panoramas/ai-infra-book/)：八层剖面与《深入理解 AI Infra》十二章读本。从供电、芯片、网络到推理引擎和 Agent 运行时，分八层看内容、关键技术、难点与 2026 年突破，再进入李博杰《深入理解 AI Infra》十二章，检索正文、做自测和参数实验。（更新于 2027-01-01）
 - [DeepSeek Harness 全景图](https://zhangmin.name/panoramas/deepseek-harness/)：从一次文件读取看懂智能体运行时。沿六个节点跟踪模型请求与工具调用，探索五种使用场景、四个公开案例，以及插件生态和六款热门社区插件。（更新于 2027-01-01）
 - [大模型评测图鉴](https://zhangmin.name/panoramas/model-benchmark-atlas/)：三家厂商 · 三年官方 Benchmark。按厂商和年份查阅 OpenAI、Anthropic 与 Google 的模型评测，逐项阅读题目示例、指标、评测方式和官方成绩。（更新于 2026-12-25）
 - [Mac mini 使用场景全景图](https://zhangmin.name/panoramas/mac-mini-use-cases/)：从桌面办公到家庭服务器。从六个使用场景中挑选你想完成的任务，通过十二个案例了解 Mac mini 需要搭配哪些设备和软件、怎样操作、最后能得到什么。（更新于 2026-12-10）

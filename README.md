@@ -103,7 +103,7 @@ Ctrl+L 清屏，Ctrl+A / E 移动到行首 / 行尾。页面内容以终端输�
 | 黎曼猜想全景图 | [riemann-hypothesis/](https://zhangmin.name/panoramas/riemann-hypothesis/) |
 | 红果短剧制作全景图 | [hongguo-short-drama/](https://zhangmin.name/panoramas/hongguo-short-drama/) |
 | AI 全产业链上市公司图谱 | [ai-equity-atlas/](https://zhangmin.name/panoramas/ai-equity-atlas/) |
-| AI Infra 交互读本 | [ai-infra-book/](https://zhangmin.name/panoramas/ai-infra-book/) |
+| AI Infra 全景图 | [ai-infra-book/](https://zhangmin.name/panoramas/ai-infra-book/) |
 | DeepSeek Harness 全景图 | [deepseek-harness/](https://zhangmin.name/panoramas/deepseek-harness/) |
 | 大模型评测图鉴 | [model-benchmark-atlas/](https://zhangmin.name/panoramas/model-benchmark-atlas/) |
 | Mac mini 使用场景全景图 | [mac-mini-use-cases/](https://zhangmin.name/panoramas/mac-mini-use-cases/) |
@@ -268,7 +268,7 @@ worker/index.js              # 私人空间、留言接口与影片字节范围�
 [新兴编程语言全景图](src/panoramas/emerging-languages.html) 将语言档案、原始资料、项目和调查摘录保存在 `language-data`。更新时核对版本、调查分母与代码运行环境，运行 `npm test -- scripts/emerging-languages.test.mjs`。页面工具菜单可导出单文件离线版。
 [AI 使用痛点与解决方案全景图](src/panoramas/ai-pain-points.html) 支持离线查询和本机跟踪。[维护说明](docs/ai-pain-points.md) 记录了每周的来源核验、样本复算和发布检查。
 [个人与企业上下文全景图](src/panoramas/personal-enterprise-context.html) 也可离线打开。论文、原表链接、产品与验收用例在页面的 `context-data` 中维护，三个虚构场景的规则在 `context-rules` 中。更新资料时请同步核对图表单位、版本日期和来源索引，运行 `npm test -- scripts/personal-enterprise-context.test.mjs` 检查引用与全部场景组合。
-AI Infra 交互读本的[完整 HTML](src/panoramas/ai-infra-book.html) 可直接离线打开。同步脚本将前言、十二章原文及搜索索引拆到 `public/panoramas/ai-infra-book/chapters/`，在线阅读时按需加载。Worker 给这些章节片段加 `X-Robots-Tag: noindex`，它们只在读本页面里显示，不单独进入搜索结果。
+AI Infra 全景图的[完整 HTML](src/panoramas/ai-infra-book.html) 可直接离线打开，前半是本站整理的八层剖面，后半是李博杰《深入理解 AI Infra》的交互读本。同步脚本将前言、十二章原文及搜索索引拆到 `public/panoramas/ai-infra-book/chapters/`，在线阅读时按需加载。Worker 给这些章节片段加 `X-Robots-Tag: noindex`，它们只在读本页面里显示，不单独进入搜索结果。
 RSI 的“逐轮案例”包含 Self-Refine、STaR、DGM、STOP 四组教学轨迹，支持阶段回放、自动播放、冻结改进器对照与轮次深链接；DGM 工具样例在浏览器内执行验证。
 
 需要更新内容时，可编辑清单映射的原始页面：它们默认位于仓库旁的
