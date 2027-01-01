@@ -192,6 +192,14 @@
 <description>&lt;p&gt;沿芯片、算力、模型与机器人查找三地上市公司，核对业务依据，探索主题 ETF、跟踪指数及关联成分。&lt;/p&gt;&lt;p&gt;本次更新：55 个 A 股指数和 4 个港股中证指数采用 12 月 31 日成分表。更新 10 只港股、15 只美股 ETF 实际持仓，分开显示 CHAT 和 HUMN 的关联证券。诺泰生物可按新旧简称搜索。&lt;/p&gt;</description>
 </item>
 <item>
+<title>AI Infra 全景图：八层剖面与《深入理解 AI Infra》十二章读本</title>
+<link>https://zhangmin.name/panoramas/ai-infra-book/</link>
+<guid isPermaLink="false">https://zhangmin.name/panoramas/ai-infra-book/#2027-01-01</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+<category>行业与基础设施</category>
+<description>&lt;p&gt;从供电、芯片、网络到推理引擎和 Agent 运行时，分八层看内容、关键技术、难点与 2026 年突破，再进入李博杰《深入理解 AI Infra》十二章，检索正文、做自测和参数实验。&lt;/p&gt;&lt;p&gt;本次更新：新增八层全景图，收录 8 项 2026 年突破、5 个难题、芯片对照和 31 条来源。每一层都连到原书对应的小节，原有章节、检索、自测与实验保持不变。&lt;/p&gt;</description>
+</item>
+<item>
 <title>DeepSeek Harness 全景图：从一次文件读取看懂智能体运行时</title>
 <link>https://zhangmin.name/panoramas/deepseek-harness/</link>
 <guid isPermaLink="false">https://zhangmin.name/panoramas/deepseek-harness/#2027-01-01</guid>
@@ -382,14 +390,6 @@
 <pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
 <category>生活与成长</category>
 <description>&lt;p&gt;对读熊浩的听书与电子书，探索四项沟通原则、作者报告的 TKI 样本和五种冲突应对方式，在五段日常对话中比较十五种回应。&lt;/p&gt;&lt;p&gt;本次更新：新增“接送变动”练习，比较三种回应，练习问清到场时间和备用安排。&lt;/p&gt;</description>
-</item>
-<item>
-<title>AI Infra 交互读本：《深入理解 AI Infra》十二章交互阅读版</title>
-<link>https://zhangmin.name/panoramas/ai-infra-book/</link>
-<guid isPermaLink="false">https://zhangmin.name/panoramas/ai-infra-book/#2026-12-10</guid>
-<pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
-<category>行业与基础设施</category>
-<description>&lt;p&gt;阅读李博杰 2026 年 12 月 4 日版《深入理解 AI Infra》的前言与十二章，检索正文、做自测，试算前缀共享能节省多少显存，以及推理和通信开销。&lt;/p&gt;&lt;p&gt;本次更新：根据第 8 章新增共同前缀滑杆，按 16 个 token 一块试算多请求共享 KV 缓存能节省多少显存。&lt;/p&gt;</description>
 </item>
 <item>
 <title>Mac mini 使用场景全景图：从桌面办公到家庭服务器</title>

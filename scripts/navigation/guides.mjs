@@ -138,8 +138,8 @@ export const guides = {
     'ai-company-atlas',
   ],
   'ai-infra-book': [
-    '打开目录，挑一个想弄懂的硬件或系统概念。',
-    '在正文里搜索这个概念，读完相关章节后试一道自测题。',
+    '从八层剖面里点开一个标橙色的层，看它卡在哪里、2026 年有什么突破。',
+    '沿着这一层的「原书怎么算」进入对应小节，读完试一道自测题。',
     'llm-train-infer-pipeline',
   ],
   'deepseek-harness': [

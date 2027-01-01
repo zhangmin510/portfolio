@@ -633,20 +633,21 @@
     },
     {
       "slug": "ai-infra-book",
-      "title": "AI Infra 交互读本",
-      "subtitle": "《深入理解 AI Infra》十二章交互阅读版",
-      "description": "阅读李博杰 2026 年 12 月 4 日版《深入理解 AI Infra》的前言与十二章，检索正文、做自测，试算前缀共享能节省多少显存，以及推理和通信开销。",
+      "title": "AI Infra 全景图",
+      "subtitle": "八层剖面与《深入理解 AI Infra》十二章读本",
+      "description": "从供电、芯片、网络到推理引擎和 Agent 运行时，分八层看内容、关键技术、难点与 2026 年突破，再进入李博杰《深入理解 AI Infra》十二章，检索正文、做自测和参数实验。",
       "category": "行业与基础设施",
       "tags": [
         "AI Infra",
         "推理与训练",
-        "系统设计"
+        "系统设计",
+        "HBM 与互联"
       ],
       "source": "src/panoramas/ai-infra-book.html",
       "chapterTemplateCount": 13,
-      "updatedAt": "2026-12-10",
-      "sourceSha256": "bd23aea457e6a9069032ae328d32e396d61776551495ecb3f122528be018d63d",
-      "updateSummary": "根据第 8 章新增共同前缀滑杆，按 16 个 token 一块试算多请求共享 KV 缓存能节省多少显存。"
+      "updatedAt": "2027-01-01",
+      "sourceSha256": "8d8e1ad0bf1e92d5495885f969173d6fbd0f181e7918f6be0c74fe403c25eac6",
+      "updateSummary": "新增八层全景图，收录 8 项 2026 年突破、5 个难题、芯片对照和 31 条来源。每一层都连到原书对应的小节，原有章节、检索、自测与实验保持不变。"
     },
     {
       "slug": "deepseek-harness",
