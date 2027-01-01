@@ -1,3 +1,4 @@
+import { sitemapEntries } from './benchmark-pages.mjs'
 import { noteURLs } from './notes.mjs'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
@@ -104,6 +105,6 @@ describe('published panorama metadata', () => {
       expect(urls).toContain(`https://zhangmin.name/${pathname}`)
     }
     for (const note of noteURLs()) expect(urls).toContain(note.loc)
-    expect(urls).toHaveLength(indexable.length + 8 + noteURLs().length)
+    expect(urls).toHaveLength(indexable.length + 8 + noteURLs().length + sitemapEntries().length)
   })
 })

@@ -28,6 +28,7 @@ Terminal-style portfolio built with React + TypeScript + Vite.
 - `public/_headers` - Security and cache headers for static responses; Cloudflare serves pages and files without running the Worker
 - `worker/index.js` - Feedback API and keyword-film byte ranges (the only routes in `run_worker_first`); keeps the same headers and 404 handling, and `worker/headers.test.js` checks both stay in step
 - `src/data/keyboardLayout.ts` - Keyboard layout data using `KeyboardEvent.code` for physical key mapping
+- `scripts/benchmark-pages.mjs` - Builds a Chinese and an English static page per Benchmark Explorer entry from the catalog; `LIMITS` decides which are indexed. After catalog edits run `npm run sync:panoramas` so the sitemap matches
 - `src/styles/index.css` - CSS variables for theming (colors defined in `:root`)
 
 ### Adding a New Command

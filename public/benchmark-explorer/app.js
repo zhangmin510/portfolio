@@ -77,6 +77,7 @@ import { fileView } from './file-view.js'
 import { fileManifest } from './file-check.js'
 import { ictSheets } from './ict.js'
 import { renderPanel, renderDocs, reruns, renderDate } from './render-check.js'
+import { directoryPath, hasPage, pagePath } from './pages.js'
 // The same query API is available from the page module in both builds.
 export { intent, results, topics, domains, langs }
 const $ = (s) => document.querySelector(s),
@@ -649,7 +650,7 @@ function header() {
       .map((a) => btn('sample', tr(a), tr(a)))
       .join('')
   $('#foot').innerHTML =
-    `<a href="/">← ZhangMin.name</a>${helpDoc()}${btn('watchlist', '', t('变更订阅', 'Following') + (waiting().length ? ' · ' + waiting().length : ''))}${btn('about', '', t('收录与排序说明', 'About the catalog'))}${btn('feedback', '', t('纠错与推荐', 'Corrections & suggestions'))}<span>${t('目录快照', 'Snapshot')} · ${catalogDate}</span>`
+    `<a href="/">← ZhangMin.name</a><a href="${directoryPath(en)}">${t('条目目录', 'All entries')}</a>${helpDoc()}${btn('watchlist', '', t('变更订阅', 'Following') + (waiting().length ? ' · ' + waiting().length : ''))}${btn('about', '', t('收录与排序说明', 'About the catalog'))}${btn('feedback', '', t('纠错与推荐', 'Corrections & suggestions'))}<span>${t('目录快照', 'Snapshot')} · ${catalogDate}</span>`
 }
 function sidebar() {
   const base = { ...filters }
@@ -1397,7 +1398,7 @@ function detailView(r) {
  ${snapRef && snapRef !== r.snapshotRef?.ref ? `<p class="warn">${t('分享链接中的快照与当前资料不同，请核对版本。', 'The shared snapshot differs from the current reference. Check the edition before comparing.')}</p>` : ''}
  <p>${h(tr(r.desc))}</p>
  <div class="chips">${badges(r)}</div>
- <div class="chips links">${pairButton(r, chosenEdition)}${extLinks(r)}</div>
+ <div class="chips links">${pairButton(r, chosenEdition)}${extLinks(r)}${hasPage(r) ? `<a class="outline" href="${pagePath(r.id, en)}">${t('独立页面', 'Full page')}</a>` : ''}</div>
  ${r.id === 'lexbench-web-fetch' ? caseIndex() : ''}
  ${r.id === 'web-extraction-eval' ? loadingPanel() : ''}
  ${renderPanel(r.id, { t, tr, section, out })}

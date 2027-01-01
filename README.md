@@ -247,6 +247,7 @@ scripts/panorama-static/      # 录好的全景图正文，构建时写入 HTML
 sites/eval-quest/            # 评测探索局的便携源码、内容快照与构建脚本
 src/data/portfolio.ts        # 个人资料、能力方向与项目
 src/commands/index.ts        # 终端命令注册
+scripts/benchmark-pages.mjs   # 构建时生成每个基准的中英文独立页面
 public/_headers              # Cloudflare 静态资源的安全头与缓存
 worker/entry.js              # 站内私密存储绑定和 Worker 入口
 worker/index.js              # 私人空间、留言接口与影片字节范围，也带同一套安全头、缓存与 404
