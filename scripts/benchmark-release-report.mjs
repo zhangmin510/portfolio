@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { records, recordKind, maintenanceLabel } from '../public/benchmark-explorer/catalog.js'
+import { atDecember18Review, records, recordKind, maintenanceLabel } from '../public/benchmark-explorer/catalog.js'
 import { versionScopes, reviewKinds } from '../public/benchmark-explorer/facets.js'
 import {
   fileKinds,
@@ -70,7 +70,8 @@ export function releaseExtracts() {
   const checks = [],
     notes = [],
     files = []
-  for (const r of records) {
+  for (const { id } of records) {
+    const r = atDecember18Review(id)
     if (r.releaseReview?.date === checkDate)
       for (const c of r.releaseReview.checks) {
         const rows = ['maintenance', 'terms'].includes(c.kind) ? checks : notes

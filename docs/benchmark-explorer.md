@@ -20,6 +20,17 @@
 - 搜索引擎会把大量内容单薄的生成页当成垃圾页面，所以只有资料充分的条目进入 sitemap，其余页面可以访问和分享，但带 `noindex`。门槛是 `LIMITS`：首批名单 `FIRST` 里的条目至少有 300 字整理说明，其他条目至少有 600 字说明、3 份可核对的评测报告，并做过版本、勘误或复测核对。
 - 看到收录和点击数据后，调低 `LIMITS` 就能扩大范围。再运行 `npm run sync:panoramas` 更新 sitemap，和改动一起提交。
 - 条目的 `id` 就是网址，上线后不要改名。
+- 基准对比页写在 [benchmark-comparisons.mjs](../scripts/benchmark-comparisons.mjs)，和条目页共用模板，地址是 `/benchmark-explorer/<slug>/` 和 `/benchmark-explorer/en/<slug>/`。发布机构、语言、判分和许可取自条目，其余每格自带来源，找不到资料时直接写明。相关条目页和条目目录会自动链接过去。重新核对后更新 `comparedOn`。
+
+## 2027-01-02 补充智能体、编程和检索基准
+
+共 597 条公开记录，含 407 个独立基准、64 个套件、30 个单列任务或版本、5 个指数、82 个榜单与结果入口、9 个平台。中国机构参与的独立基准 139 个，美国机构参与的 202 个。
+
+- 新增 13 项：SWE-bench Pro、OSWorld 2.1、MCP-Atlas、LiveMCPBench、Toolathlon、DeepSWE、AutomationBench、Agents' Last Exam、LiveBrowseComp、BrowseComp-Plus、SealQA、FutureX 和 RTEB。数据在 [agentic.js](../public/benchmark-explorer/agentic.js)。
+- Terminal-Bench 4.1 和 BFCL V4 单列为新版本，原条目继续记录 2.1 和 V3。τ²-bench 标出现名，C-Eval 标出官方 README 的矛盾说法。对旧条目的改动在同一文件的 `revisions` 里。
+- 审查结论写明由谁做、抽了多少题、是人工还是模型判断。抽样结果不能当成全集比例。
+- 新增 10 个基准对比页。“能分辨的最小差距”是估算，假设写在表格下方。
+- 2026-12-18 的两份清单是当时的存档，不含本次新增和改动的条目。
 
 ## 2026-12-18 核对具体文件、评分方法与实车动作
 

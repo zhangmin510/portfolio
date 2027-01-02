@@ -193,7 +193,7 @@ export function systemType(u) {
     return 'model'
   return undefined
 }
-export const catalogDate = '2026-12-18'
+export const catalogDate = '2027-01-02'
 function monthsAgo(months, asOf) {
   const [year, month, day] = asOf.split('-').map(Number)
   const last = new Date(Date.UTC(year, month - months, 0)).getUTCDate()

@@ -79,6 +79,8 @@ describe('Benchmark Explorer · public catalog', () => {
       'swe-bench',
       'swe-bench-multilingual',
       'swe-lancer',
+      'swe-bench-pro',
+      'deepswe',
     ])
     expect(ids('我有一批候选段落，想测谁排得更好')[0]).toBe('t2reranking')
     expect(ids('中文检索重排，必须可离线')[0]).toBe('t2reranking')
