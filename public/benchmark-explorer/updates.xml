@@ -6,6 +6,15 @@
 <atom:link href="https://zhangmin.name/benchmark-explorer/updates.xml" rel="self" type="application/rss+xml"/>
 <description>实质更新、榜单成绩与评测报告。Benchmark revisions, board results and evaluation reports.</description>
 <item>
+<guid isPermaLink="false">be-96dc4b9187ec64059e2cddcc2092e38fdbf6323ebe88b192d9ef9bb08245526f</guid>
+<title>Agents’ Last Exam · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=agents-last-exam</link>
+<category>revision</category>
+<dc:date>2026-12-30</dc:date>
+<pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-30&lt;br/&gt;发布 v1.5，112 题里 94 题是新题，其余 18 题重做环境和判分，运行框架换成 Orbit。&lt;br/&gt;Released v1.5 with 112 tasks, 94 of them new and 18 rebuilt with revised environments and graders, on the new Orbit framework.&lt;br/&gt;&lt;a href=&quot;https://github.com/rdi-berkeley/agents-last-exam/commit/db160ba42e4682ef687a47c4b5e1c29df519bda8&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-14d56cc47f401c092dd0f9e686a0f10211c4b711b6fa165d0b1f59d27390d075</guid>
 <title>LexBench Web Fetch · Dynamic · 实质更新 / Revision</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=lexbench-web-fetch</link>
@@ -132,6 +141,15 @@
 <description>2026-12-12&lt;br/&gt;原榜顶部标注的更新日期。&lt;br/&gt;Update stated at the top of the leaderboard.&lt;br/&gt;&lt;a href=&quot;https://huggingface.co/spaces/hf-audio/open_asr_leaderboard&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-876da3ccdfeaffc60f2f0e152b8f4c5d9e7a158ebccd342ee88132e4ef9942de</guid>
+<title>AutomationBench · 实质更新 / Revision</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=automationbench</link>
+<category>revision</category>
+<dc:date>2026-12-11</dc:date>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-11&lt;br/&gt;发布 1.5。公开集从 600 题换成 30 题，私有题全部更新，主指标改为五次全过的比例。&lt;br/&gt;Released 1.5. The public set went from 600 to 30 tasks, the private tasks were replaced and the headline metric became the share of tasks passed on all five runs.&lt;br/&gt;&lt;a href=&quot;https://github.com/zapier/AutomationBench/blob/e1d85becb7390225abee492e154712c9a2566098/CHANGELOG.md&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-2d83624468b31d1007c8e6c89159acfd8f226aa8ad835fdd61e5a4b66d239eb2</guid>
 <title>UZH-FPV · ORB-SLAM3-OF-U · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=uzh-fpv</link>
@@ -231,6 +249,15 @@
 <description>2026-12-08&lt;br/&gt;整数答案判分器不再把带小数的提取结果直接截断为整数，并增加了回归测试。&lt;br/&gt;The integer scorer no longer truncates fractional extractions to integers. Regression tests were added.&lt;br/&gt;&lt;a href=&quot;https://github.com/lupantech/MathVista/commit/749b9125ca93f2ee7b4800d461484e55b87b830f&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-8790733c52d123479e80e74b509ab6c7ac78b7a6b1d16e6513a309807411ee20</guid>
+<title>AutomationBench · Gemini 4 Neon xhigh · 第三方评测 / Third party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=automationbench</link>
+<category>report</category>
+<dc:date>2026-12-07</dc:date>
+<pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-07&lt;br/&gt;Zapier · 1.5&lt;br/&gt;开发方榜单 · 1.5 私有集 · 五次全过 71%，其余都不超过 55%。&lt;br/&gt;Developer board · 1.5 private set · 71% on all five runs. No other entry exceeds 55%.&lt;br/&gt;&lt;a href=&quot;https://zapier.com/blog/behind-the-scenes-automationbench-1-5/&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-bb45b0380eb742d0897ab9fb1a1b6692923aafbcfc69b11f4d807b2aa849c419</guid>
 <title>Human3.6M · VideoPose3D · 第三方评测 / Third party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=human36m</link>
@@ -285,6 +312,15 @@
 <description>2026-12-03&lt;br/&gt;Exa&lt;br/&gt;页面修订日。单次请求对比表使用 1,266 个查询，列出 Agent High 与对照系统的结果及单次费用。&lt;br/&gt;Page revision date. The comparison covers 1,266 queries and reports both Agent High results and per-request cost.&lt;br/&gt;&lt;a href=&quot;https://exa.ai/versus/parallel&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
+<guid isPermaLink="false">be-ba57c51f95f5a4e7be4bdad16a762996821392cf63f12077825bafd1a1589ac3</guid>
+<title>OSWorld 2.1 · MiniMax-M4 · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=osworld-2-1</link>
+<category>report</category>
+<dc:date>2026-12-03</dc:date>
+<pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-03&lt;br/&gt;MiniMax · 2.1&lt;br/&gt;技术报告第 55 页 · 80.0。附录第 77 页说明在全集上用 Claude Code 加自家 Computer-Use MCP 内部运行，没写是完成率还是部分分。&lt;br/&gt;Technical report, p. 55 · 80.0. Page 77 says it ran internally on the full set with Claude Code and its own computer-use MCP, without naming the metric.&lt;br/&gt;&lt;a href=&quot;https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
 <guid isPermaLink="false">be-f12997ecf273eae028c205867ac549b62331cf9868a1af6a4b471ddc08a947e7</guid>
 <title>DeepSearchQA · Exa Agent High · 开发方公开采用 / First party</title>
 <link>https://zhangmin.name/benchmark-explorer/#item=deepsearchqa</link>
@@ -310,6 +346,15 @@
 <dc:date>2026-12-02</dc:date>
 <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
 <description>2026-12-02&lt;br/&gt;数据和模型检查点默认从临时目录转到 ~/.clrs。&lt;br/&gt;Moved default data and checkpoint storage from temporary space to ~/.clrs.&lt;br/&gt;&lt;a href=&quot;https://github.com/google-deepmind/clrs/commit/876167ac9db53b8c353965d75015269b2d837e3e&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
+</item>
+<item>
+<guid isPermaLink="false">be-7d60d8de644c44b81261c2ec98e95955fab503ce440ed708f69df02b23f5838d</guid>
+<title>RTEB · Nemotron 3.5 Embed 8B · 开发方公开采用 / First party</title>
+<link>https://zhangmin.name/benchmark-explorer/#item=rteb</link>
+<category>report</category>
+<dc:date>2026-12-01</dc:date>
+<pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+<description>2026-12-01&lt;br/&gt;NVIDIA · RTEB(beta)&lt;br/&gt;论文表 2 · 17 个公开任务平均 74.57，13 个私有任务平均 86.13。&lt;br/&gt;Paper, Table 2 · 74.57 average on 17 public tasks and 86.13 on 13 private tasks.&lt;br/&gt;&lt;a href=&quot;https://arxiv.org/html/2612.02850&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 <item>
 <guid isPermaLink="false">be-bc237abe5757bd0e367a8a2412c1ad8a9e00a79ef4c0665b96cd1bf51995b465</guid>
@@ -409,51 +454,6 @@
 <dc:date>2026-11-23</dc:date>
 <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
 <description>2026-11-23&lt;br/&gt;Parallel&lt;br/&gt;搜索 API 成本与质量表。抽取 100 个任务，按每题所需项目的正确采集比例给部分分后再平均。使用低成本档。&lt;br/&gt;Search API cost and quality table. A 100-task sample with partial credit for the fraction of required items correctly gathered per task, averaged over tasks. Low-cost tier.&lt;br/&gt;&lt;a href=&quot;https://parallel.ai/articles/how-we-evaluate-web-search-apis&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
-</item>
-<item>
-<guid isPermaLink="false">be-3706f17b5e86ea3756e3cb7ed68903925ea3567b94733653c63c0b5fe0c3d937</guid>
-<title>BrowseComp · Parallel Search Advanced · 开发方公开采用 / First party</title>
-<link>https://zhangmin.name/benchmark-explorer/#item=browsecomp</link>
-<category>report</category>
-<dc:date>2026-11-23</dc:date>
-<pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
-<description>2026-11-23&lt;br/&gt;Parallel&lt;br/&gt;搜索 API 成本与质量表。抽取 50 题，评估工具接入后的最终回答。使用高算力档。&lt;br/&gt;Search API cost and quality table. A 50-question sample, scored on the final answer after tool use. Frontier tier.&lt;br/&gt;&lt;a href=&quot;https://parallel.ai/articles/how-we-evaluate-web-search-apis&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
-</item>
-<item>
-<guid isPermaLink="false">be-92dd04dda21a84b61768fcdc3cb145168f32a3d1e727c59e158c4cf7c8541a01</guid>
-<title>WideSearch · Parallel Search Advanced · 开发方公开采用 / First party</title>
-<link>https://zhangmin.name/benchmark-explorer/#item=widesearch</link>
-<category>report</category>
-<dc:date>2026-11-23</dc:date>
-<pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
-<description>2026-11-23&lt;br/&gt;Parallel&lt;br/&gt;搜索 API 成本与质量表。抽取 100 个任务，按每题所需项目的正确采集比例给部分分后再平均。使用高算力档。&lt;br/&gt;Search API cost and quality table. A 100-task sample with partial credit for the fraction of required items correctly gathered per task, averaged over tasks. Frontier tier.&lt;br/&gt;&lt;a href=&quot;https://parallel.ai/articles/how-we-evaluate-web-search-apis&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
-</item>
-<item>
-<guid isPermaLink="false">be-e34fa887d8fde39022e2a0acb89d6cbb78b88914e2cae67dcde79eee1a6a539a</guid>
-<title>BrowseComp · Parallel Search Fast · 开发方公开采用 / First party</title>
-<link>https://zhangmin.name/benchmark-explorer/#item=browsecomp</link>
-<category>report</category>
-<dc:date>2026-11-23</dc:date>
-<pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
-<description>2026-11-23&lt;br/&gt;Parallel&lt;br/&gt;搜索 API 成本与质量表。抽取 50 题，评估工具接入后的最终回答。使用低成本档。&lt;br/&gt;Search API cost and quality table. A 50-question sample, scored on the final answer after tool use. Low-cost tier.&lt;br/&gt;&lt;a href=&quot;https://parallel.ai/articles/how-we-evaluate-web-search-apis&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
-</item>
-<item>
-<guid isPermaLink="false">be-ffac904e1cc7c42df9abc5a949e861366ff84df2ebaa9dbb91506c3a13f586af</guid>
-<title>SimpleQA Verified · Parallel Search Advanced · 开发方公开采用 / First party</title>
-<link>https://zhangmin.name/benchmark-explorer/#item=simpleqa-verified</link>
-<category>report</category>
-<dc:date>2026-11-23</dc:date>
-<pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
-<description>2026-11-23&lt;br/&gt;Parallel · Verified&lt;br/&gt;仅取 Verified 的 100 题。搜索辅助配置按答案准确率比较，不能等同全量闭卷 F1。&lt;br/&gt;100 Verified questions. Search-assisted accuracy is distinct from full-set closed-book F1.&lt;br/&gt;&lt;a href=&quot;https://parallel.ai/articles/how-we-evaluate-web-search-apis&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
-</item>
-<item>
-<guid isPermaLink="false">be-d9e82a18b13b994ec8cd81889a934443acf74408b4734e474d6bd00d63b7dfb2</guid>
-<title>CompassRank · LLM · 榜单成绩 / Board results</title>
-<link>https://zhangmin.name/benchmark-explorer/#item=compassrank</link>
-<category>board</category>
-<dc:date>2026-11-20</dc:date>
-<pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
-<description>2026-11-20&lt;br/&gt;官方评测榜新增模型成绩。&lt;br/&gt;The official leaderboard added a model result.&lt;br/&gt;&lt;a href=&quot;https://rank.opencompass.org.cn/leaderboard/llm&quot;&gt;原始出处 / Source&lt;/a&gt;</description>
 </item>
 </channel>
 </rss>

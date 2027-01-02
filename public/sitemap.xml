@@ -62,7 +62,17 @@
   <url><loc>https://zhangmin.name/china-civ/cities/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://zhangmin.name/cube-guide/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://zhangmin.name/keyword-film/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/all/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/all/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/swe-bench-verified-vs-swe-bench-pro/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/browsecomp-vs-browsecomp-zh/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/terminal-bench-2-1-vs-4-1/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/browsecomp-zh-vs-xbench-deepsearch/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/osworld-verified-vs-osworld-2-1/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/c-eval-vs-cmmlu/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/simpleqa-verified-vs-chinese-simpleqa/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/mcp-atlas-vs-livemcpbench/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/mteb-vs-c-mteb-vs-rteb/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/gaia-vs-browsecomp/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/browsecomp-zh/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/swe-bench-verified/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/mmlu/</loc><lastmod>2026-12-16</lastmod></url>
@@ -71,7 +81,7 @@
   <url><loc>https://zhangmin.name/benchmark-explorer/gpqa/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/tau2-bench/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/browsecomp/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/ceval/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/ceval/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/mmbench/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/deepresearch-bench/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/osworld/</loc><lastmod>2026-12-18</lastmod></url>
@@ -162,7 +172,32 @@
   <url><loc>https://zhangmin.name/benchmark-explorer/nuscenes/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/ict300-voice/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/euro-ncap-controls/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/en/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/swe-bench-pro/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/osworld-2-1/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/mcp-atlas/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/livemcpbench/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/toolathlon/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/deepswe/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/automationbench/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/agents-last-exam/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/livebrowsecomp/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/browsecomp-plus/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/sealqa/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/futurex/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/rteb/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/terminal-bench-4/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/bfcl-v4/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/swe-bench-verified-vs-swe-bench-pro/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/browsecomp-vs-browsecomp-zh/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/terminal-bench-2-1-vs-4-1/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/browsecomp-zh-vs-xbench-deepsearch/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/osworld-verified-vs-osworld-2-1/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/c-eval-vs-cmmlu/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/simpleqa-verified-vs-chinese-simpleqa/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/mcp-atlas-vs-livemcpbench/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/mteb-vs-c-mteb-vs-rteb/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/gaia-vs-browsecomp/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/browsecomp-zh/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/swe-bench-verified/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/mmlu/</loc><lastmod>2026-12-16</lastmod></url>
@@ -171,7 +206,7 @@
   <url><loc>https://zhangmin.name/benchmark-explorer/en/gpqa/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/tau2-bench/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/browsecomp/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/en/ceval/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/ceval/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/mmbench/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/deepresearch-bench/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/osworld/</loc><lastmod>2026-12-18</lastmod></url>
@@ -262,4 +297,19 @@
   <url><loc>https://zhangmin.name/benchmark-explorer/en/nuscenes/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/ict300-voice/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/euro-ncap-controls/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/swe-bench-pro/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/osworld-2-1/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/mcp-atlas/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/livemcpbench/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/toolathlon/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/deepswe/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/automationbench/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/agents-last-exam/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/livebrowsecomp/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/browsecomp-plus/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/sealqa/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/futurex/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/rteb/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/terminal-bench-4/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/bfcl-v4/</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>

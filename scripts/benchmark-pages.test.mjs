@@ -1,16 +1,19 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { directoryPath, hasPage, pagePath } from '../public/benchmark-explorer/pages.js'
-import { LIMITS, checkedOn, directoryPage, entryPage, indexedRecords, isIndexed, pageRecords, sitemapEntries } from './benchmark-pages.mjs'
+import comparisons, { comparedOn, smallestGap } from './benchmark-comparisons.mjs'
+import { LIMITS, checkedOn, comparisonPage, directoryPage, entryPage, indexedRecords, isIndexed, pageRecords, sitemapEntries } from './benchmark-pages.mjs'
 
 const site = 'https://zhangmin.name'
 const count = (text, pattern) => (text.match(pattern) || []).length
 const all = [false, true].flatMap((en) => pageRecords.map((r) => ({ r, en, html: entryPage(r, en) })))
-const addresses = new Set([false, true].flatMap((en) => [directoryPath(en), ...pageRecords.map((r) => pagePath(r.id, en))]))
+const addresses = new Set([false, true].flatMap((en) => [
+  directoryPath(en), ...comparisons.map(({ slug }) => pagePath(slug, en)), ...pageRecords.map((r) => pagePath(r.id, en)),
+]))
 
 describe('benchmark pages', () => {
   it('gives every benchmark, suite and index its own address in both languages', () => {
-    expect(addresses.size).toBe(2 * (pageRecords.length + 1))
+    expect(addresses.size).toBe(2 * (pageRecords.length + comparisons.length + 1))
     expect(pageRecords.every(hasPage)).toBe(true)
     const files = readdirSync(new URL('../public/benchmark-explorer/', import.meta.url))
     for (const { id } of pageRecords) {
@@ -65,7 +68,43 @@ describe('benchmark pages', () => {
     for (const en of [false, true]) {
       const html = directoryPage(en)
       for (const r of indexedRecords) expect(html).toContain(`<a href="${pagePath(r.id, en)}">`)
-      expect(count(html, /<li><a href="/g)).toBe(indexedRecords.length)
+      expect(count(html, /<li><a href="/g)).toBe(indexedRecords.length + comparisons.length)
     }
+  })
+
+  it('compares benchmarks with sourced facts, a direct answer and links both ways', () => {
+    const titles = new Set()
+    for (const item of comparisons) for (const en of [false, true]) {
+      const html = comparisonPage(item, en)
+      const name = `${item.slug} ${en ? 'en' : 'zh'}`
+      expect(item.slug, name).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+      expect(item.ids.every((id) => pageRecords.some((r) => r.id === id && isIndexed(r))), name).toBe(true)
+      for (const pair of [item.question, item.answer, ...item.choose, ...item.avoid, ...item.rows.flatMap((row) => [row.label, ...row.cells.map((cell) => cell.text)])]) {
+        expect(pair, name).toHaveLength(2)
+        expect(pair[1], name).not.toMatch(/[\u4e00-\u9fff]/)
+      }
+      for (const row of item.rows) {
+        expect(row.cells, `${name} ${row.label[1]}`).toHaveLength(item.ids.length)
+        for (const cell of row.cells) {
+          expect(cell.urls.every((url) => /^https:\/\/[^\s]+$/.test(url)), name).toBe(true)
+          if (!cell.urls.length) expect(cell.text[1], name).toMatch(/^(?:No |The same audit gives no)/)
+        }
+      }
+      if (item.items) expect(item.items, name).toHaveLength(item.ids.length)
+      expect(count(html, /<h1>/g), name).toBe(1)
+      expect(html.replace(/<[^>]+>/g, ' '), name).not.toMatch(/\bundefined\b|\[object |\bNaN\b/)
+      expect(html, name).not.toMatch(/ style="| on[a-z]+="/)
+      for (const [, path] of html.matchAll(/href="(\/benchmark-explorer\/[^"#.]+\/)(?:#[^"]*)?"/g)) expect(addresses, `${name} → ${path}`).toContain(path)
+      expect(html, name).toContain(`<link rel="canonical" href="${site}${pagePath(item.slug, en)}">`)
+      expect(html, name).toContain(`<link rel="alternate" hreflang="${en ? 'zh-CN' : 'en'}" href="${site}${pagePath(item.slug, !en)}">`)
+      expect(JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'][0].dateModified).toBe(comparedOn)
+      for (const id of item.ids) {
+        expect(html, name).toContain(`<a href="${pagePath(id, en)}">`)
+        expect(entryPage(pageRecords.find((r) => r.id === id), en), `${id} → ${name}`).toContain(`<a href="${pagePath(item.slug, en)}">`)
+      }
+      titles.add(html.match(/<title>(.*?)<\/title>/)[1])
+    }
+    expect(titles.size).toBe(2 * comparisons.length)
+    expect(smallestGap(500)).toBeCloseTo(5.7, 1)
   })
 })

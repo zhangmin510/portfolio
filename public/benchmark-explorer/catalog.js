@@ -43,6 +43,7 @@ import { subtopics, assignedTasks, scenario, requiresOnePage } from './scenarios
 import { evidenceRules, localLawNames, localeRules, taskPhrase, unknownSubject } from './qualifiers.js'
 import ecosystem from './ecosystem.js'
 import adoption from './adoption.js'
+import agentic, { revisions } from './agentic.js'
 
 export const domains = {
   search: ['搜索与信息检索', 'Search & retrieval'],
@@ -273,6 +274,7 @@ const order = [
 ]
 // Keep the source of the dated review extracts stable when new evidence arrives.
 const preReleaseReview = new Map()
+const preRevision = new Map()
 export const records = [
   ...search,
   ...globalData,
@@ -291,6 +293,7 @@ export const records = [
   ...xcx,
   ...ict,
   ...driverControls,
+  ...agentic,
 ]
   .map((base) => {
     const update = reviews[base.id]
@@ -350,12 +353,24 @@ export const records = [
     const entry = patch
       ? { ...assembled, ...patch, links: { ...assembled.links, ...patch.links } }
       : assembled
-    return {
-      ...entry,
-      ...classify(entry),
-      ...usageFacets(entry),
+    const finish = (item) => ({
+      ...item,
+      ...classify(item),
+      ...usageFacets(item),
       order: order.includes(r.id) ? order.indexOf(r.id) : 100,
-    }
+    })
+    const revision = revisions[base.id]
+    if (!revision) return finish(entry)
+    preRevision.set(base.id, finish(entry))
+    return finish({
+      ...entry,
+      ...revision,
+      ...(revision.references && { references: [...(entry.references || []), ...revision.references] }),
+      ...(revision.related && { related: [...new Set([...(entry.related || []), ...revision.related])] }),
+      uses: [...(revision.uses || []), ...entry.uses].sort((a, b) =>
+        (b.date || '').localeCompare(a.date || ''),
+      ),
+    })
   })
   .sort((a, b) => a.order - b.order)
 // These entries remain independently searchable without inflating the project count.
@@ -367,6 +382,8 @@ export const recordKind = (r) =>
 export const projects = records.filter((r) => recordKind(r) === 'bench')
 export const byId = new Map(records.map((r) => [r.id, r]))
 export const atDecember17Review = (id) => preReleaseReview.get(id) ?? byId.get(id)
+// The December files describe entries as they stood before the January 2027 review.
+export const atDecember18Review = (id) => preRevision.get(id) ?? byId.get(id)
 export const unique = (a) => [...new Set(a)]
 const countryNames = ['zh', 'en'].map((l) => new Intl.DisplayNames([l], { type: 'region' }))
 const languageNames = ['zh', 'en'].map((l) => new Intl.DisplayNames([l], { type: 'language' }))

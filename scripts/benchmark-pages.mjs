@@ -11,6 +11,7 @@ import { conditionOptions, costLabel, evidenceFields, inspectionKinds, volumeLab
 import { accessLevels, catalogDate, resourceTypes, reviewKinds } from '../public/benchmark-explorer/facets.js'
 import { fileKinds, filePath } from '../public/benchmark-explorer/file-check.js'
 import { directoryPath, hasPage, pagePath } from '../public/benchmark-explorer/pages.js'
+import comparisons, { comparedOn, smallestGap } from './benchmark-comparisons.mjs'
 import { SITE_NAME, SITE_URL, escapeMarkup as h } from './panorama-seo.mjs'
 
 // The first benchmarks to offer to search engines: widely reported ones with
@@ -20,7 +21,8 @@ ceval superclue-index chinese-simpleqa writingbench cmmlu ocrbench widesearch de
 osworld-verified simpleqa-verified mteb c-mteb mmbench cfinbench safetybench wenetspeech alignbench cmb fineval
 mathbench cmath gaokao-bench swe-bench swe-bench-multilingual mle-bench paperbench webarena androidworld
 livecodebench humaneval webwalkerqa deepresearch-bench deepresearch-bench-ii freshqa simpleqa financebench
-crud-rag`.split(/\s+/))
+crud-rag swe-bench-pro osworld-2-1 mcp-atlas livemcpbench toolathlon deepswe automationbench agents-last-exam
+livebrowsecomp browsecomp-plus sealqa futurex rteb terminal-bench-4 bfcl-v4`.split(/\s+/))
 
 const unique = (values) => [...new Set(values)]
 function notes(r) {
@@ -58,6 +60,7 @@ export const checkedOn = (r) => [
 
 export const sitemapEntries = () => [false, true].flatMap((en) => [
   { loc: SITE_URL + directoryPath(en), lastmod: catalogDate },
+  ...comparisons.map(({ slug }) => ({ loc: SITE_URL + pagePath(slug, en), lastmod: comparedOn })),
   ...indexedRecords.map((r) => ({ loc: SITE_URL + pagePath(r.id, en), lastmod: checkedOn(r) })),
 ])
 
@@ -158,6 +161,12 @@ const breadcrumb = (items) => ({
   itemListElement: items.map(([name, item], index) => ({ '@type': 'ListItem', position: index + 1, name, item })),
 })
 
+const comparisonName = (item, en) => {
+  const names = item.names || item.ids.map((id) => byId.get(id).name)
+  return en ? names.join(' vs ') : `${names.slice(0, -1).join('、')} 与 ${names.at(-1)}`
+}
+const comparisonList = (items, en) => `<ul class="list">${items.map((item) => `<li><a href="${pagePath(item.slug, en)}">${h(comparisonName(item, en))}</a><small>${h(item.question[+en])}</small></li>`).join('\n')}</ul>`
+
 // What links between two records, in either direction.
 const relatedTo = (r) => pageRecords.filter((x) => x.id !== r.id && (
   x.related?.includes(r.id) || r.related?.includes(x.id) || x.parent === r.id || r.parent === x.id
@@ -219,6 +228,7 @@ export function entryPage(r, en = false) {
   const parts = edition?.parts?.length && `<p>${h(edition.version)}${edition.summary ? ` · ${h(tr(edition.summary))}` : ''} ${sources(edition)}</p><ul class="list">${edition.parts.map((part) => `<li>${h(tr(part.label) || part.name || byId.get(part.id)?.name || part.id)}${part.weight ? ` · ${h(part.weight)}` : ''}<small>${h(tr(part.note))}</small></li>`).join('')}</ul>`
   const entryList = (list) => `<ul class="list">${list.map((x) => `<li><a href="${pagePath(x.id, en)}">${h(x.name)}</a><small>${h(tr(x.desc))}</small></li>`).join('\n')}</ul>`
   const related = relatedTo(r)
+  const compared = comparisons.filter((item) => item.ids.includes(r.id))
   const similar = indexedRecords.filter((x) => x.id !== r.id && !related.includes(x)
     && x.tasks.some((task) => r.tasks.includes(task) && !['qa', 'multilingual'].includes(task))).slice(0, 6)
   const links = Object.entries(r.links)
@@ -258,6 +268,7 @@ ${section(t('维护与更新', 'Maintenance and revisions'), [
     revisions.length && `<dl>${revisions.map((item) => row(item.date, `${item.tool ? `${h(item.tool)} · ` : ''}${noted(item.change, item.url)}`)).join('')}</dl>`,
   ].filter(Boolean).join(''))}
 ${section(t('文件校验', 'File checksums'), files)}
+${section(t('常被拿来对比', 'Often compared'), compared.length && comparisonList(compared, en))}
 ${section(t('相关条目', 'Related entries'), related.length && entryList(related))}
 ${section(t('同类任务', 'Similar tasks'), similar.length && entryList(similar))}
 ${section(t('补充来源', 'Additional sources'), r.references?.length && `<ul class="list">${r.references.map((item) => `<li>${out(item.url, tr(item.label))}</li>`).join('')}</ul>`)}`
@@ -302,6 +313,80 @@ ${section(t('补充来源', 'Additional sources'), r.references?.length && `<ul 
   })
 }
 
+export function comparisonPage(item, en = false) {
+  const l = language(en)
+  const { t, tr, out, section } = l
+  const entries = item.ids.map((id) => byId.get(id))
+  const names = item.names || entries.map((r) => r.name)
+  const title = `${comparisonName(item, en)}${t('：区别、缺陷和怎么选', ': differences, defects and how to choose')} · Benchmark Explorer`
+  const description = clip(tr(item.answer), en ? 165 : 110)
+  const path = pagePath(item.slug, en)
+  const license = (r) => r.paths.find((part) => ['declared', 'research'].includes(part.license?.policy))?.license
+  const cell = (body, index) => `<td data-label="${h(names[index])}">${body}</td>`
+  const line = (label, cells) => `<tr><th scope="row">${h(label)}</th>${cells.map(cell).join('')}</tr>`
+  const common = (label, value) => line(label, entries.map((r) => value(r) || t('见条目页', 'See the entry page')))
+  const cited = ({ text, urls }) => [
+    h(tr(text)),
+    ...urls.map((url, index) => out(url, `${t('来源', 'Source')}${urls.length > 1 ? ` ${index + 1}` : ''}`)),
+  ].join(' ')
+  const gap = item.items && line(t('能分辨的最小差距', 'Smallest gap it can resolve'), item.items.map((count) => t(
+    `约 ${smallestGap(count).toFixed(1)} 分（按 ${count.toLocaleString('en')} 题估算）`,
+    `About ${smallestGap(count).toFixed(1)} points (estimated for ${count.toLocaleString('en')} items)`,
+  )))
+  const list = (items) => `<ul>${items.map((text) => `<li>${h(tr(text))}</li>`).join('\n')}</ul>`
+  const others = comparisons.filter((x) => x !== item && x.ids.some((id) => item.ids.includes(id)))
+  const body = `<nav class="crumbs" aria-label="${t('位置', 'Breadcrumb')}"><a href="/benchmark-explorer/">Benchmark Explorer</a> / <a href="${directoryPath(en)}#compare">${t('基准对比', 'Comparisons')}</a></nav>
+<h1>${h(comparisonName(item, en))}</h1>
+<p class="lead"><strong>${h(tr(item.question))}</strong></p>
+<p>${h(tr(item.answer))}</p>
+<p class="links">${entries.map((r, index) => `<a href="${pagePath(r.id, en)}">${h(t(`${names[index]} 条目`, `${names[index]} entry`))}</a>`).join('')}<a href="/benchmark-explorer/#compare=${item.ids.map(encodeURIComponent).join(",")}&amp;panel=compare">${t('在 Explorer 中并排查看', 'Open side by side in the Explorer')}</a></p>
+${section(t('并排对比', 'Side by side'), `<table class="compare"><thead><tr><th></th>${names.map((name) => `<th scope="col">${h(name)}</th>`).join('')}</tr></thead><tbody>${[
+    common(t('发布机构', 'Publisher'), (r) => h(r.org)),
+    common(t('语言', 'Languages'), (r) => h(l.languages(r.langs))),
+    item.items && line(t('公开题量', 'Public items'), item.items.map((count) => count.toLocaleString('en'))),
+    common(t('判分', 'Scoring'), (r) => h(tr(r.metric))),
+    ...item.rows.map((row) => line(tr(row.label), row.cells.map(cited))),
+    gap,
+    common(t('数据许可', 'Data license'), (r) => license(r) && `${h(license(r).name)} ${out(license(r).url, t('来源', 'Source'))}`),
+  ].filter(Boolean).join('\n')}</tbody></table>${gap ? `<p class="note">${t(
+    '最小差距是估算：两个模型各做一遍同样的题，正确率约七成，两侧 5% 显著性，80% 把握，逐题结果相关系数取 0.5。实际差距还受裁判、重跑波动和题目缺陷影响，通常更大。',
+    'The smallest gap is an estimate. It assumes two models answer the same items once, about 70% accuracy, a two-sided 5% test, 80% power and a 0.5 correlation between paired outcomes. Judges, rerun noise and faulty items usually make the real figure larger.',
+  )}</p>` : ''}`)}
+${section(t('怎么选', 'How to choose'), list(item.choose))}
+${section(t('哪些比较不成立', 'Comparisons that do not hold'), list(item.avoid))}
+${section(t('相关对比', 'Related comparisons'), others.length && comparisonList(others, en))}`.replace(/\n{2,}/g, '\n')
+  return shell(l, {
+    title,
+    description,
+    path,
+    alternate: pagePath(item.slug, !en),
+    indexed: true,
+    lastmod: comparedOn,
+    body,
+    data: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': SITE_URL + path,
+          url: SITE_URL + path,
+          name: title,
+          description,
+          inLanguage: l.locale,
+          dateModified: comparedOn,
+          author: { '@type': 'Person', name: en ? 'Zhang Min' : '张敏', url: `${SITE_URL}/` },
+          about: entries.map((r, index) => ({ '@type': 'CreativeWork', name: names[index], url: SITE_URL + pagePath(r.id, en) })),
+        },
+        breadcrumb([
+          ['Benchmark Explorer', `${SITE_URL}/benchmark-explorer/`],
+          [t('条目目录', 'All entries'), SITE_URL + directoryPath(en)],
+          [comparisonName(item, en), SITE_URL + path],
+        ]),
+      ],
+    },
+  })
+}
+
 export function directoryPage(en = false) {
   const l = language(en)
   const { t, tr, section } = l
@@ -318,7 +403,8 @@ export function directoryPage(en = false) {
 <h1>${t('AI 评测基准目录', 'AI benchmark directory')}</h1>
 <p class="lead">${h(description)}</p>
 <p>${t(`全部 ${records.length} 条记录（含榜单与平台）可在 <a href="/benchmark-explorer/">Benchmark Explorer</a> 中检索和对比。`, `Search and compare all ${records.length} records, including leaderboards and platforms, in the <a href="/benchmark-explorer/">Benchmark Explorer</a>.`)}</p>
-<p class="links">${groups.map(([key, name, list]) => `<a href="#${key}">${h(name)} (${list.length})</a>`).join('')}</p>
+<p class="links"><a href="#compare">${t('基准对比', 'Comparisons')} (${comparisons.length})</a>${groups.map(([key, name, list]) => `<a href="#${key}">${h(name)} (${list.length})</a>`).join('')}</p>
+${section(t('基准对比', 'Comparisons'), comparisonList(comparisons, en)).replace('<section>', '<section id="compare">')}
 ${groups.map(([key, name, list]) => section(name, `<ul class="list">${list.map((r) => `<li><a href="${pagePath(r.id, en)}">${h(r.name)}</a><small>${h(tr(r.desc))}</small></li>`).join('\n')}</ul>`).replace('<section>', `<section id="${key}">`)).join('\n')}`
   return shell(l, {
     title,
@@ -359,6 +445,7 @@ export async function buildPages(destination) {
   await writeFile(join(root, style), css)
   const pages = [false, true].flatMap((en) => [
     [directoryPath(en), () => directoryPage(en)],
+    ...comparisons.map((item) => [pagePath(item.slug, en), () => comparisonPage(item, en)]),
     ...pageRecords.map((r) => [pagePath(r.id, en), () => entryPage(r, en)]),
   ])
   if (new Set(pages.map(([path]) => path)).size !== pages.length) throw new Error('Two benchmark pages share an address')
