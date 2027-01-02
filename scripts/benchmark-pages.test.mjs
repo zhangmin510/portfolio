@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { revisions } from '../public/benchmark-explorer/agentic.js'
 import { directoryPath, hasPage, pagePath } from '../public/benchmark-explorer/pages.js'
 import comparisons, { comparedOn, smallestGap } from './benchmark-comparisons.mjs'
 import { LIMITS, checkedOn, comparisonPage, directoryPage, entryPage, indexedRecords, isIndexed, pageRecords, sitemapEntries } from './benchmark-pages.mjs'
@@ -70,6 +71,10 @@ describe('benchmark pages', () => {
       for (const r of indexedRecords) expect(html).toContain(`<a href="${pagePath(r.id, en)}">`)
       expect(count(html, /<li><a href="/g)).toBe(indexedRecords.length + comparisons.length)
     }
+  })
+
+  it('dates entries by their latest revision', () => {
+    for (const r of pageRecords.filter(({ id }) => revisions[id])) expect(checkedOn(r), r.id).toBe(revisions[r.id].reviewedOn)
   })
 
   it('compares benchmarks with sourced facts, a direct answer and links both ways', () => {
