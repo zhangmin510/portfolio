@@ -2384,6 +2384,7 @@ export default [
 // the listed fields. The dated December files keep the earlier wording.
 export const revisions = {
   'terminal-bench': {
+    reviewedOn: checked,
     status: 'replaced',
     maintenanceScope: 'release',
     maintenance: [
@@ -2406,12 +2407,14 @@ export const revisions = {
     ],
   },
   bfcl: {
+    reviewedOn: checked,
     limit: [
       '不能从单轮调用正确率推断长任务成功率。V3 与 V4 的权重和类别不同，总分不能比。',
       'Single-turn accuracy does not predict long-horizon completion. V3 and V4 differ in weights and categories, so overall scores do not compare.',
     ],
   },
   'tau2-bench': {
+    reviewedOn: checked,
     alias: 'τ-bench 2.0 tau-bench τ³-bench tau3-bench τ-i18n 客服智能体 多语言 语音',
     versionNote: [
       '仓库现在把这一版叫 τ-bench 2.0，与 1.x 分开列榜。2.0 换了 50 道零售和 50 道电信题，改了裁判和模拟用户，不能与 1.x 比。',
@@ -2431,6 +2434,7 @@ export const revisions = {
     ],
   },
   ceval: {
+    reviewedOn: checked,
     references: [
       note(
         blob('hkust-nlp/ceval', 'cba65ae93bcf189149ced9f66ae0c958201faed9')('README.md'),
@@ -2447,6 +2451,7 @@ export const revisions = {
     ]),
   },
   'osworld-verified': {
+    reviewedOn: checked,
     related: ['osworld-2-1'],
     limit: [
       '初版与 Verified 的评分器不同。OSWorld 2.0 和 2.1 是另一套 108 题的长流程任务，分数不能混用。',

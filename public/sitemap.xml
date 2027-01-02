@@ -79,7 +79,7 @@
   <url><loc>https://zhangmin.name/benchmark-explorer/widesearch/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/mmmu/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/gpqa/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/tau2-bench/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/tau2-bench/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/browsecomp/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/ceval/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/mmbench/</loc><lastmod>2026-12-18</lastmod></url>
@@ -95,12 +95,12 @@
   <url><loc>https://zhangmin.name/benchmark-explorer/swe-bench/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/simpleqa-verified/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/swe-bench-multilingual/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/osworld-verified/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/osworld-verified/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/gsm8k/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/chartqa/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/simpleqa/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/geneval/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/bfcl/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/bfcl/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/cmmlu/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/gaokao-bench/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/cmrc2018/</loc><lastmod>2026-12-18</lastmod></url>
@@ -156,7 +156,7 @@
   <url><loc>https://zhangmin.name/benchmark-explorer/textvqa/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/finqa/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/financebench/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/terminal-bench/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/terminal-bench/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/gaia/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/mteb/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/docvqa/</loc><lastmod>2026-12-18</lastmod></url>
@@ -204,7 +204,7 @@
   <url><loc>https://zhangmin.name/benchmark-explorer/en/widesearch/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/mmmu/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/gpqa/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/en/tau2-bench/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/tau2-bench/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/browsecomp/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/ceval/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/mmbench/</loc><lastmod>2026-12-18</lastmod></url>
@@ -220,12 +220,12 @@
   <url><loc>https://zhangmin.name/benchmark-explorer/en/swe-bench/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/simpleqa-verified/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/swe-bench-multilingual/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/en/osworld-verified/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/osworld-verified/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/gsm8k/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/chartqa/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/simpleqa/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/geneval/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/en/bfcl/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/bfcl/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/cmmlu/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/gaokao-bench/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/cmrc2018/</loc><lastmod>2026-12-18</lastmod></url>
@@ -281,7 +281,7 @@
   <url><loc>https://zhangmin.name/benchmark-explorer/en/textvqa/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/finqa/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/financebench/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://zhangmin.name/benchmark-explorer/en/terminal-bench/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://zhangmin.name/benchmark-explorer/en/terminal-bench/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/gaia/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/mteb/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://zhangmin.name/benchmark-explorer/en/docvqa/</loc><lastmod>2026-12-18</lastmod></url>
